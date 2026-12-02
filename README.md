@@ -2,7 +2,7 @@
 
 Generated MoonBit FFI and platform binding artifacts for `opraying/mbt-*` repositories.
 
-Each module stores its generated tree on an **independent orphan branch** (one branch per module) and mounts it at `generated/` as a shallow git submodule:
+Each module stores its generated tree on an **independent orphan branch** (one branch per module) and mounts it at `generated/` as a shallow git submodule (`url = ../mbt-generated.git`, `shallow = true`):
 
 | Branch | Parent Repository | Mount Path |
 | --- | --- | --- |
@@ -11,6 +11,11 @@ Each module stores its generated tree on an **independent orphan branch** (one b
 | `linux` | `opraying/mbt-linux` | `generated/` |
 | `js` | `opraying/mbt-js` | `generated/` |
 | `win32` | `opraying/mbt-win32` | `generated/` |
+| `alchemy` | `opraying/mbt-alchemy` | `generated/` |
+| `effect` | `opraying/mbt-effect` | `generated/` |
+| `agent` | `opraying/mbt-agent` | `generated/` |
+| `effect-ui` | `opraying/mbt-effect-ui` | `generated/` |
+| `playwright` | `opraying/mbt-playwright` | `generated/` |
 
 ## Cloning a parent repo
 
