@@ -1,0 +1,5 @@
+{
+  "package": "opraying/win32/Dpapi",
+  "dlls": ["crypt32.dll"],
+  "msvc_libs": ["crypt32.lib"]
+}

@@ -1,0 +1,5 @@
+{
+  "package": "opraying/win32/Htmlhelp",
+  "dlls": ["hhctrl.ocx"],
+  "msvc_libs": ["htmlhelp.lib"]
+}

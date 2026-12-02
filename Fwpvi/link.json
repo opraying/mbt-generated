@@ -1,0 +1,5 @@
+{
+  "package": "opraying/win32/Fwpvi",
+  "dlls": ["fwpuclnt.dll"],
+  "msvc_libs": ["fwpuclnt.lib"]
+}

@@ -1,0 +1,5 @@
+{
+  "package": "opraying/win32/Dvdevcod",
+  "dlls": [],
+  "msvc_libs": ["kernel32.lib"]
+}

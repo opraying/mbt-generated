@@ -1,0 +1,5 @@
+{
+  "package": "opraying/win32/Joystickapi",
+  "dlls": ["winmm.dll"],
+  "msvc_libs": ["winmm.lib"]
+}

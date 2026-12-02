@@ -1,0 +1,5 @@
+{
+  "package": "opraying/win32/Cryptxml",
+  "dlls": ["cryptxml.dll"],
+  "msvc_libs": ["cryptxml.lib"]
+}

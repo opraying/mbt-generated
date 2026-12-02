@@ -1,0 +1,5 @@
+{
+  "package": "opraying/win32/Sspi",
+  "dlls": ["secur32.dll"],
+  "msvc_libs": ["secur32.lib"]
+}

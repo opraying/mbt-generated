@@ -1,0 +1,5 @@
+{
+  "package": "opraying/win32/Newdev",
+  "dlls": ["newdev.dll"],
+  "msvc_libs": ["newdev.lib"]
+}

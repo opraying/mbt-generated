@@ -1,0 +1,5 @@
+{
+  "package": "opraying/win32/Winscard",
+  "dlls": ["winscard.dll"],
+  "msvc_libs": ["winscard.lib"]
+}

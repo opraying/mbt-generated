@@ -1,0 +1,5 @@
+{
+  "package": "opraying/win32/Msiquery",
+  "dlls": ["msi.dll"],
+  "msvc_libs": ["msi.lib"]
+}

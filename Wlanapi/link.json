@@ -1,0 +1,5 @@
+{
+  "package": "opraying/win32/Wlanapi",
+  "dlls": ["wlanapi.dll"],
+  "msvc_libs": ["wlanapi.lib"]
+}

@@ -1,0 +1,5 @@
+{
+  "package": "opraying/win32/Avrt",
+  "dlls": ["avrt.dll"],
+  "msvc_libs": ["avrt.lib"]
+}

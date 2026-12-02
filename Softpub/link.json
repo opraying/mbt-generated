@@ -1,0 +1,5 @@
+{
+  "package": "opraying/win32/Softpub",
+  "dlls": [],
+  "msvc_libs": ["wintrust.lib"]
+}

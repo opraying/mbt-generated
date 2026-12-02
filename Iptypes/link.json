@@ -1,0 +1,5 @@
+{
+  "package": "opraying/win32/Iptypes",
+  "dlls": [],
+  "msvc_libs": ["kernel32.lib"]
+}

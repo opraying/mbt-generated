@@ -1,0 +1,5 @@
+{
+  "package": "opraying/win32/Httpfilt",
+  "dlls": ["rpcproxy.dll"],
+  "msvc_libs": ["rpcproxy.lib"]
+}
