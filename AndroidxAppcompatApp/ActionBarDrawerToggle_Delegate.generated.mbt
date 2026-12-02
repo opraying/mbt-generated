@@ -1,0 +1,112 @@
+/// Docs: <https://developer.android.com/reference/androidx/appcompat/app/ActionBarDrawerToggle.Delegate>
+/// java: androidx.appcompat.app.ActionBarDrawerToggle$Delegate
+pub struct ActionBarDrawerToggle_Delegate(@JniRuntime.JObject)
+
+pub impl @JniRuntime.JavaObject for ActionBarDrawerToggle_Delegate with as_jobject(self) {
+  self.0
+}
+
+pub impl @JniRuntime.JavaObject for ActionBarDrawerToggle_Delegate with from_jobject(obj) {
+  ActionBarDrawerToggle_Delegate(obj)
+}
+
+pub impl @JniRuntime.JavaObject for ActionBarDrawerToggle_Delegate with static_class_name() {
+  Some(b"androidx/appcompat/app/ActionBarDrawerToggle$Delegate")
+}
+
+pub impl Eq for ActionBarDrawerToggle_Delegate with equal(self, other) {
+  self.0 == other.0
+}
+
+pub impl Hash for ActionBarDrawerToggle_Delegate with hash_combine(self, hasher) {
+  hasher.combine_int(self.0.hash())
+}
+
+pub impl Show for ActionBarDrawerToggle_Delegate with output(self, logger) {
+  logger.write_string(self.0.to_string())
+}
+
+pub extend ActionBarDrawerToggle_Delegate with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+
+pub extend ActionBarDrawerToggle_Delegate with Eq::{equal, not_equal}
+
+pub extend ActionBarDrawerToggle_Delegate with Hash::{hash_combine, hash}
+
+pub extend ActionBarDrawerToggle_Delegate with Show::{output, to_string}
+
+pub impl @debug.Debug for ActionBarDrawerToggle_Delegate with to_repr(self) {
+  @debug.Repr::opaque_("ActionBarDrawerToggle_Delegate", @debug.Repr::literal(self.0.to_string()))
+}
+
+pub extend ActionBarDrawerToggle_Delegate with @debug.Debug::{to_repr}
+
+pub(open) trait IsActionBarDrawerToggle_Delegate {
+  as_action_bar_drawer_toggle_delegate(Self) -> ActionBarDrawerToggle_Delegate
+}
+
+pub impl IsActionBarDrawerToggle_Delegate for ActionBarDrawerToggle_Delegate with as_action_bar_drawer_toggle_delegate(self) {
+  self
+}
+
+pub extend ActionBarDrawerToggle_Delegate with IsActionBarDrawerToggle_Delegate::{as_action_bar_drawer_toggle_delegate}
+
+pub impl @JavaLang.IsObject for ActionBarDrawerToggle_Delegate with as_object(self) {
+  @JavaLang.Object::from_jobject(self.0)
+}
+
+pub extend ActionBarDrawerToggle_Delegate with @JavaLang.IsObject::{as_object}
+
+let m_action_bar_drawer_toggle_delegate__action_bar_themed_context : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/app/ActionBarDrawerToggle$Delegate", b"getActionBarThemedContext", b"()Landroid/content/Context;", false)
+/// Returns the context of ActionBar
+/// Docs: <https://developer.android.com/reference/androidx/appcompat/app/ActionBarDrawerToggle.Delegate#getActionBarThemedContext()>
+pub fn ActionBarDrawerToggle_Delegate::action_bar_themed_context(self : ActionBarDrawerToggle_Delegate) -> @AndroidContent.Context? {
+  let value = m_action_bar_drawer_toggle_delegate__action_bar_themed_context.invoke_obj_0(self.0)
+  match value {
+    None => None
+    Some(obj) => Some(@AndroidContent.Context::from_jobject(obj))
+  }
+}
+
+let m_action_bar_drawer_toggle_delegate__is_navigation_visible : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/app/ActionBarDrawerToggle$Delegate", b"isNavigationVisible", b"()Z", false)
+/// Returns whether navigation icon is visible or not.
+/// Docs: <https://developer.android.com/reference/androidx/appcompat/app/ActionBarDrawerToggle.Delegate#isNavigationVisible()>
+pub fn ActionBarDrawerToggle_Delegate::is_navigation_visible(self : ActionBarDrawerToggle_Delegate) -> Bool {
+  let value = m_action_bar_drawer_toggle_delegate__is_navigation_visible.invoke_bool_0(self.0)
+  value
+}
+
+let m_action_bar_drawer_toggle_delegate__set_action_bar_description : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/app/ActionBarDrawerToggle$Delegate", b"setActionBarDescription", b"(I)V", false)
+/// Set the Action Bar's up indicator content description.
+/// Docs: <https://developer.android.com/reference/androidx/appcompat/app/ActionBarDrawerToggle.Delegate#setActionBarDescription(int)>
+pub fn ActionBarDrawerToggle_Delegate::set_action_bar_description(self : ActionBarDrawerToggle_Delegate, content_desc_res : Int) -> Unit {
+  m_action_bar_drawer_toggle_delegate__set_action_bar_description.invoke_void_i32(self.0, content_desc_res)
+}
+
+let m_action_bar_drawer_toggle_delegate__set_action_bar_up_indicator : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/app/ActionBarDrawerToggle$Delegate", b"setActionBarUpIndicator", b"(Landroid/graphics/drawable/Drawable;I)V", false)
+/// Set the Action Bar's up indicator drawable and content description.
+/// Docs: <https://developer.android.com/reference/androidx/appcompat/app/ActionBarDrawerToggle.Delegate#setActionBarUpIndicator(android.graphics.drawable.Drawable,%20int)>
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ActionBarDrawerToggle_Delegate::set_action_bar_up_indicator(self : ActionBarDrawerToggle_Delegate, up_drawable : T, content_desc_res : Int) -> Unit {
+  let args = m_action_bar_drawer_toggle_delegate__set_action_bar_up_indicator.borrow_args(2)
+  let held0 = up_drawable.as_drawable().as_jobject()
+  args.set_obj(0, held0)
+  args.set_i32(1, content_desc_res)
+  m_action_bar_drawer_toggle_delegate__set_action_bar_up_indicator.invoke_void(self.0, args)
+  m_action_bar_drawer_toggle_delegate__set_action_bar_up_indicator.release_args()
+  @JniRuntime.keepalive(held0)
+}
+
+let m_action_bar_drawer_toggle_delegate__theme_up_indicator : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/app/ActionBarDrawerToggle$Delegate", b"getThemeUpIndicator", b"()Landroid/graphics/drawable/Drawable;", false)
+/// Returns the drawable to be set as up button when DrawerToggle is disabled
+/// Docs: <https://developer.android.com/reference/androidx/appcompat/app/ActionBarDrawerToggle.Delegate#getThemeUpIndicator()>
+pub fn ActionBarDrawerToggle_Delegate::theme_up_indicator(self : ActionBarDrawerToggle_Delegate) -> @AndroidGraphicsDrawable.Drawable? {
+  let value = m_action_bar_drawer_toggle_delegate__theme_up_indicator.invoke_obj_0(self.0)
+  match value {
+    None => None
+    Some(obj) => Some(@AndroidGraphicsDrawable.Drawable::from_jobject(obj))
+  }
+}
+
+pub fn[T : @JniRuntime.JavaObject] ActionBarDrawerToggle_Delegate::cast(obj : T) -> ActionBarDrawerToggle_Delegate? {
+  @JniRuntime.cast(obj.as_jobject())
+}
+

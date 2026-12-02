@@ -1,0 +1,17 @@
+class mbt/sub/androidx/appcompat/app/AppCompatActivity
+super androidx/appcompat/app/AppCompatActivity
+ctor ()V
+ctor (I)V
+method onConfigurationChanged (Landroid/content/res/Configuration;)V on_configuration_changed super
+method onStart ()V on_start super
+method onStop ()V on_stop super
+method onDestroy ()V on_destroy super
+method onActivityResult (IILandroid/content/Intent;)V on_activity_result_ret_void super
+method onCreate (Landroid/os/Bundle;)V on_create_ret_void super
+method onPause ()V on_pause super
+method onResume ()V on_resume super
+method onRequestPermissionsResult (I[Ljava/lang/String;[I)V on_request_permissions_result_ret_void super
+method onSaveInstanceState (Landroid/os/Bundle;)V on_save_instance_state_ret_void super
+method onNewIntent (Landroid/content/Intent;)V on_new_intent_ret_void super
+method onCreate (Landroid/os/Bundle;Landroid/os/PersistableBundle;)V on_create super
+method onSaveInstanceState (Landroid/os/Bundle;Landroid/os/PersistableBundle;)V on_save_instance_state super

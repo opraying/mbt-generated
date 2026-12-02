@@ -1,0 +1,19 @@
+class mbt/sub/android/view/View
+super android/view/View
+ctor (Landroid/content/Context;)V
+ctor (Landroid/content/Context;Landroid/util/AttributeSet;)V
+ctor (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+ctor (Landroid/content/Context;Landroid/util/AttributeSet;II)V
+method onFocusChanged (ZILandroid/graphics/Rect;)V on_focus_changed super
+method dispatchKeyEvent (Landroid/view/KeyEvent;)Z dispatch_key_event own
+method onWindowFocusChanged (Z)V on_window_focus_changed super
+method onVisibilityChanged (Landroid/view/View;I)V on_visibility_changed super
+method onKeyDown (ILandroid/view/KeyEvent;)Z on_key_down own
+method onKeyUp (ILandroid/view/KeyEvent;)Z on_key_up own
+method onTouchEvent (Landroid/view/MotionEvent;)Z on_touch_event own
+method onSizeChanged (IIII)V on_size_changed own
+method onDraw (Landroid/graphics/Canvas;)V on_draw own
+method onAttachedToWindow ()V on_attached_to_window super
+method onDetachedFromWindow ()V on_detached_from_window super
+method onLayout (ZIIII)V on_layout own
+method onMeasure (II)V on_measure own

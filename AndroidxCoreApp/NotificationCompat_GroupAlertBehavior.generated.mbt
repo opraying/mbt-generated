@@ -1,0 +1,84 @@
+/// Docs: <https://developer.android.com/reference/androidx/core/app/NotificationCompat.GroupAlertBehavior>
+/// java: androidx.core.app.NotificationCompat$GroupAlertBehavior
+pub struct NotificationCompat_GroupAlertBehavior(@JniRuntime.JObject)
+
+pub impl @JniRuntime.JavaObject for NotificationCompat_GroupAlertBehavior with as_jobject(self) {
+  self.0
+}
+
+pub impl @JniRuntime.JavaObject for NotificationCompat_GroupAlertBehavior with from_jobject(obj) {
+  NotificationCompat_GroupAlertBehavior(obj)
+}
+
+pub impl @JniRuntime.JavaObject for NotificationCompat_GroupAlertBehavior with static_class_name() {
+  Some(b"androidx/core/app/NotificationCompat$GroupAlertBehavior")
+}
+
+pub impl Eq for NotificationCompat_GroupAlertBehavior with equal(self, other) {
+  self.0 == other.0
+}
+
+pub impl Hash for NotificationCompat_GroupAlertBehavior with hash_combine(self, hasher) {
+  hasher.combine_int(self.0.hash())
+}
+
+pub impl Show for NotificationCompat_GroupAlertBehavior with output(self, logger) {
+  logger.write_string(self.0.to_string())
+}
+
+pub extend NotificationCompat_GroupAlertBehavior with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+
+pub extend NotificationCompat_GroupAlertBehavior with Eq::{equal, not_equal}
+
+pub extend NotificationCompat_GroupAlertBehavior with Hash::{hash_combine, hash}
+
+pub extend NotificationCompat_GroupAlertBehavior with Show::{output, to_string}
+
+pub impl @debug.Debug for NotificationCompat_GroupAlertBehavior with to_repr(self) {
+  @debug.Repr::opaque_("NotificationCompat_GroupAlertBehavior", @debug.Repr::literal(self.0.to_string()))
+}
+
+pub extend NotificationCompat_GroupAlertBehavior with @debug.Debug::{to_repr}
+
+pub(open) trait IsNotificationCompat_GroupAlertBehavior {
+  as_notification_compat_group_alert_behavior(Self) -> NotificationCompat_GroupAlertBehavior
+}
+
+pub impl IsNotificationCompat_GroupAlertBehavior for NotificationCompat_GroupAlertBehavior with as_notification_compat_group_alert_behavior(self) {
+  self
+}
+
+pub extend NotificationCompat_GroupAlertBehavior with IsNotificationCompat_GroupAlertBehavior::{as_notification_compat_group_alert_behavior}
+
+pub impl @JavaLang.IsObject for NotificationCompat_GroupAlertBehavior with as_object(self) {
+  @JavaLang.Object::from_jobject(self.0)
+}
+
+pub extend NotificationCompat_GroupAlertBehavior with @JavaLang.IsObject::{as_object}
+
+pub impl @JavaLangAnnotation.IsAnnotation for NotificationCompat_GroupAlertBehavior with as_annotation(self) {
+  @JavaLangAnnotation.Annotation::from_jobject(self.0)
+}
+
+pub extend NotificationCompat_GroupAlertBehavior with @JavaLangAnnotation.IsAnnotation::{as_annotation}
+
+pub fn[T : @JniRuntime.JavaObject] NotificationCompat_GroupAlertBehavior::cast(obj : T) -> NotificationCompat_GroupAlertBehavior? {
+  @JniRuntime.cast(obj.as_jobject())
+}
+
+///|
+/// Proxy implementing `androidx.core.app.NotificationCompat$GroupAlertBehavior.annotationType`.
+pub fn NotificationCompat_GroupAlertBehavior::implement(annotation_type : () -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> NotificationCompat_GroupAlertBehavior raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/core/app/NotificationCompat$GroupAlertBehavior"], (__sig, _args) => {
+    if __sig == "annotationType()Ljava/lang/Class;" {
+      match annotation_type() {
+        None => None
+        Some(__v) => Some(__v.as_jobject())
+      }
+    } else {
+      None
+    }
+  })
+  NotificationCompat_GroupAlertBehavior::from_jobject(__proxy)
+}
+

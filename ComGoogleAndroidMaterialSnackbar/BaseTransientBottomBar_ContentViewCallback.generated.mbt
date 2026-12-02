@@ -1,0 +1,81 @@
+/// Interface that defines the behavior of the main content of a transient bottom bar.
+/// Docs: <https://developer.android.com/reference/com/google/android/material/snackbar/BaseTransientBottomBar.ContentViewCallback>
+/// java: com.google.android.material.snackbar.BaseTransientBottomBar$ContentViewCallback
+pub struct BaseTransientBottomBar_ContentViewCallback(@JniRuntime.JObject)
+
+pub impl @JniRuntime.JavaObject for BaseTransientBottomBar_ContentViewCallback with as_jobject(self) {
+  self.0
+}
+
+pub impl @JniRuntime.JavaObject for BaseTransientBottomBar_ContentViewCallback with from_jobject(obj) {
+  BaseTransientBottomBar_ContentViewCallback(obj)
+}
+
+pub impl @JniRuntime.JavaObject for BaseTransientBottomBar_ContentViewCallback with static_class_name() {
+  Some(b"com/google/android/material/snackbar/BaseTransientBottomBar$ContentViewCallback")
+}
+
+pub impl Eq for BaseTransientBottomBar_ContentViewCallback with equal(self, other) {
+  self.0 == other.0
+}
+
+pub impl Hash for BaseTransientBottomBar_ContentViewCallback with hash_combine(self, hasher) {
+  hasher.combine_int(self.0.hash())
+}
+
+pub impl Show for BaseTransientBottomBar_ContentViewCallback with output(self, logger) {
+  logger.write_string(self.0.to_string())
+}
+
+pub extend BaseTransientBottomBar_ContentViewCallback with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+
+pub extend BaseTransientBottomBar_ContentViewCallback with Eq::{equal, not_equal}
+
+pub extend BaseTransientBottomBar_ContentViewCallback with Hash::{hash_combine, hash}
+
+pub extend BaseTransientBottomBar_ContentViewCallback with Show::{output, to_string}
+
+pub impl @debug.Debug for BaseTransientBottomBar_ContentViewCallback with to_repr(self) {
+  @debug.Repr::opaque_("BaseTransientBottomBar_ContentViewCallback", @debug.Repr::literal(self.0.to_string()))
+}
+
+pub extend BaseTransientBottomBar_ContentViewCallback with @debug.Debug::{to_repr}
+
+pub(open) trait IsBaseTransientBottomBar_ContentViewCallback {
+  as_base_transient_bottom_bar_content_view_callback(Self) -> BaseTransientBottomBar_ContentViewCallback
+}
+
+pub impl IsBaseTransientBottomBar_ContentViewCallback for BaseTransientBottomBar_ContentViewCallback with as_base_transient_bottom_bar_content_view_callback(self) {
+  self
+}
+
+pub extend BaseTransientBottomBar_ContentViewCallback with IsBaseTransientBottomBar_ContentViewCallback::{as_base_transient_bottom_bar_content_view_callback}
+
+pub impl IsContentViewCallback for BaseTransientBottomBar_ContentViewCallback with as_content_view_callback(self) {
+  ContentViewCallback::from_jobject(self.0)
+}
+
+pub extend BaseTransientBottomBar_ContentViewCallback with IsContentViewCallback::{as_content_view_callback}
+
+pub impl @JavaLang.IsObject for BaseTransientBottomBar_ContentViewCallback with as_object(self) {
+  @JavaLang.Object::from_jobject(self.0)
+}
+
+pub extend BaseTransientBottomBar_ContentViewCallback with @JavaLang.IsObject::{as_object}
+
+pub fn[T : @JniRuntime.JavaObject] BaseTransientBottomBar_ContentViewCallback::cast(obj : T) -> BaseTransientBottomBar_ContentViewCallback? {
+  @JniRuntime.cast(obj.as_jobject())
+}
+
+/// Animates the content of the transient bottom bar in.
+/// Docs: <https://developer.android.com/reference/com/google/android/material/snackbar/ContentViewCallback#animateContentIn(int,%20int)>
+pub fn BaseTransientBottomBar_ContentViewCallback::animate_content_in(self : BaseTransientBottomBar_ContentViewCallback, delay : Int, duration : Int) -> Unit {
+  self.as_content_view_callback().animate_content_in(delay, duration)
+}
+
+/// Animates the content of the transient bottom bar out.
+/// Docs: <https://developer.android.com/reference/com/google/android/material/snackbar/ContentViewCallback#animateContentOut(int,%20int)>
+pub fn BaseTransientBottomBar_ContentViewCallback::animate_content_out(self : BaseTransientBottomBar_ContentViewCallback, delay : Int, duration : Int) -> Unit {
+  self.as_content_view_callback().animate_content_out(delay, duration)
+}
+

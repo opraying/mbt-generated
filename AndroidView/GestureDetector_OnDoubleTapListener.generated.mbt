@@ -1,0 +1,87 @@
+/// The listener that is used to notify when a double-tap or a confirmed single-tap occur.
+/// Docs: <https://developer.android.com/reference/android/view/GestureDetector.OnDoubleTapListener>
+/// java: android.view.GestureDetector$OnDoubleTapListener
+pub struct GestureDetector_OnDoubleTapListener(@JniRuntime.JObject)
+
+pub impl @JniRuntime.JavaObject for GestureDetector_OnDoubleTapListener with as_jobject(self) {
+  self.0
+}
+
+pub impl @JniRuntime.JavaObject for GestureDetector_OnDoubleTapListener with from_jobject(obj) {
+  GestureDetector_OnDoubleTapListener(obj)
+}
+
+pub impl @JniRuntime.JavaObject for GestureDetector_OnDoubleTapListener with static_class_name() {
+  Some(b"android/view/GestureDetector$OnDoubleTapListener")
+}
+
+pub impl Eq for GestureDetector_OnDoubleTapListener with equal(self, other) {
+  self.0 == other.0
+}
+
+pub impl Hash for GestureDetector_OnDoubleTapListener with hash_combine(self, hasher) {
+  hasher.combine_int(self.0.hash())
+}
+
+pub impl Show for GestureDetector_OnDoubleTapListener with output(self, logger) {
+  logger.write_string(self.0.to_string())
+}
+
+pub extend GestureDetector_OnDoubleTapListener with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+
+pub extend GestureDetector_OnDoubleTapListener with Eq::{equal, not_equal}
+
+pub extend GestureDetector_OnDoubleTapListener with Hash::{hash_combine, hash}
+
+pub extend GestureDetector_OnDoubleTapListener with Show::{output, to_string}
+
+pub impl @debug.Debug for GestureDetector_OnDoubleTapListener with to_repr(self) {
+  @debug.Repr::opaque_("GestureDetector_OnDoubleTapListener", @debug.Repr::literal(self.0.to_string()))
+}
+
+pub extend GestureDetector_OnDoubleTapListener with @debug.Debug::{to_repr}
+
+pub(open) trait IsGestureDetector_OnDoubleTapListener {
+  as_gesture_detector_on_double_tap_listener(Self) -> GestureDetector_OnDoubleTapListener
+}
+
+pub impl IsGestureDetector_OnDoubleTapListener for GestureDetector_OnDoubleTapListener with as_gesture_detector_on_double_tap_listener(self) {
+  self
+}
+
+pub extend GestureDetector_OnDoubleTapListener with IsGestureDetector_OnDoubleTapListener::{as_gesture_detector_on_double_tap_listener}
+
+pub impl @JavaLang.IsObject for GestureDetector_OnDoubleTapListener with as_object(self) {
+  @JavaLang.Object::from_jobject(self.0)
+}
+
+pub extend GestureDetector_OnDoubleTapListener with @JavaLang.IsObject::{as_object}
+
+let m_gesture_detector_on_double_tap_listener__on_double_tap : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/GestureDetector$OnDoubleTapListener", b"onDoubleTap", b"(Landroid/view/MotionEvent;)Z", false)
+/// Notified when a double-tap occurs.
+/// Docs: <https://developer.android.com/reference/android/view/GestureDetector.OnDoubleTapListener#onDoubleTap(android.view.MotionEvent)>
+pub fn[T : IsMotionEvent] GestureDetector_OnDoubleTapListener::on_double_tap(self : GestureDetector_OnDoubleTapListener, e : T) -> Bool {
+  let value = m_gesture_detector_on_double_tap_listener__on_double_tap.invoke_bool_obj(self.0, e.as_motion_event().as_jobject())
+  value
+}
+
+let m_gesture_detector_on_double_tap_listener__on_double_tap_event : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/GestureDetector$OnDoubleTapListener", b"onDoubleTapEvent", b"(Landroid/view/MotionEvent;)Z", false)
+/// Notified when an event within a double-tap gesture occurs, including the down, move, and up events.
+/// Docs: <https://developer.android.com/reference/android/view/GestureDetector.OnDoubleTapListener#onDoubleTapEvent(android.view.MotionEvent)>
+pub fn[T : IsMotionEvent] GestureDetector_OnDoubleTapListener::on_double_tap_event(self : GestureDetector_OnDoubleTapListener, e : T) -> Bool {
+  let value = m_gesture_detector_on_double_tap_listener__on_double_tap_event.invoke_bool_obj(self.0, e.as_motion_event().as_jobject())
+  value
+}
+
+let m_gesture_detector_on_double_tap_listener__on_single_tap_confirmed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/GestureDetector$OnDoubleTapListener", b"onSingleTapConfirmed", b"(Landroid/view/MotionEvent;)Z", false)
+/// Notified when a single-tap occurs.
+/// Docs: <https://developer.android.com/reference/android/view/GestureDetector.OnDoubleTapListener#onSingleTapConfirmed(android.view.MotionEvent)>
+pub fn[T : IsMotionEvent] GestureDetector_OnDoubleTapListener::on_single_tap_confirmed(self : GestureDetector_OnDoubleTapListener, e : T) -> Bool {
+  let value = m_gesture_detector_on_double_tap_listener__on_single_tap_confirmed.invoke_bool_obj(self.0, e.as_motion_event().as_jobject())
+  value
+}
+
+pub fn[T : @JniRuntime.JavaObject] GestureDetector_OnDoubleTapListener::cast(obj : T) -> GestureDetector_OnDoubleTapListener? {
+  @JniRuntime.cast(obj.as_jobject())
+}
+

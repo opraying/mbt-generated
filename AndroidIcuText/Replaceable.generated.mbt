@@ -1,0 +1,142 @@
+/// Docs: <https://developer.android.com/reference/android/icu/text/Replaceable>
+/// java: android.icu.text.Replaceable
+pub struct Replaceable(@JniRuntime.JObject)
+
+pub impl @JniRuntime.JavaObject for Replaceable with as_jobject(self) {
+  self.0
+}
+
+pub impl @JniRuntime.JavaObject for Replaceable with from_jobject(obj) {
+  Replaceable(obj)
+}
+
+pub impl @JniRuntime.JavaObject for Replaceable with static_class_name() {
+  Some(b"android/icu/text/Replaceable")
+}
+
+pub impl Eq for Replaceable with equal(self, other) {
+  self.0 == other.0
+}
+
+pub impl Hash for Replaceable with hash_combine(self, hasher) {
+  hasher.combine_int(self.0.hash())
+}
+
+pub impl Show for Replaceable with output(self, logger) {
+  logger.write_string(self.0.to_string())
+}
+
+pub extend Replaceable with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+
+pub extend Replaceable with Eq::{equal, not_equal}
+
+pub extend Replaceable with Hash::{hash_combine, hash}
+
+pub extend Replaceable with Show::{output, to_string}
+
+pub impl @debug.Debug for Replaceable with to_repr(self) {
+  @debug.Repr::opaque_("Replaceable", @debug.Repr::literal(self.0.to_string()))
+}
+
+pub extend Replaceable with @debug.Debug::{to_repr}
+
+pub(open) trait IsReplaceable {
+  as_replaceable(Self) -> Replaceable
+}
+
+pub impl IsReplaceable for Replaceable with as_replaceable(self) {
+  self
+}
+
+pub extend Replaceable with IsReplaceable::{as_replaceable}
+
+pub impl @JavaLang.IsObject for Replaceable with as_object(self) {
+  @JavaLang.Object::from_jobject(self.0)
+}
+
+pub extend Replaceable with @JavaLang.IsObject::{as_object}
+
+let m_replaceable__char32at : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/Replaceable", b"char32At", b"(I)I", false)
+/// Docs: <https://developer.android.com/reference/android/icu/text/Replaceable#char32At(int)>
+pub fn Replaceable::char32at(self : Replaceable, arg0 : Int) -> Int {
+  let value = m_replaceable__char32at.invoke_i32_i32(self.0, arg0)
+  value
+}
+
+let m_replaceable__char_at : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/Replaceable", b"charAt", b"(I)C", false)
+/// Docs: <https://developer.android.com/reference/android/icu/text/Replaceable#charAt(int)>
+pub fn Replaceable::char_at(self : Replaceable, arg0 : Int) -> UInt16 {
+  let value = m_replaceable__char_at.invoke_char_i32(self.0, arg0)
+  value
+}
+
+let m_replaceable__copy : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/Replaceable", b"copy", b"(III)V", false)
+/// Docs: <https://developer.android.com/reference/android/icu/text/Replaceable#copy(int,%20int,%20int)>
+pub fn Replaceable::copy(self : Replaceable, arg0 : Int, arg1 : Int, arg2 : Int) -> Unit {
+  let args = m_replaceable__copy.borrow_args(3)
+  args.set_i32(0, arg0)
+  args.set_i32(1, arg1)
+  args.set_i32(2, arg2)
+  m_replaceable__copy.invoke_void(self.0, args)
+  m_replaceable__copy.release_args()
+}
+
+let m_replaceable__get_chars : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/Replaceable", b"getChars", b"(II[CI)V", false)
+/// Docs: <https://developer.android.com/reference/android/icu/text/Replaceable#getChars(int,%20int,%20char[],%20int)>
+pub fn Replaceable::get_chars(self : Replaceable, arg0 : Int, arg1 : Int, arg2 : @JniRuntime.JCharArray, arg3 : Int) -> Unit {
+  let args = m_replaceable__get_chars.borrow_args(4)
+  args.set_i32(0, arg0)
+  args.set_i32(1, arg1)
+  let held2 = arg2.as_jobject()
+  args.set_obj(2, held2)
+  args.set_i32(3, arg3)
+  m_replaceable__get_chars.invoke_void(self.0, args)
+  m_replaceable__get_chars.release_args()
+  @JniRuntime.keepalive(held2)
+}
+
+let m_replaceable__has_meta_data : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/Replaceable", b"hasMetaData", b"()Z", false)
+/// Docs: <https://developer.android.com/reference/android/icu/text/Replaceable#hasMetaData()>
+pub fn Replaceable::has_meta_data(self : Replaceable) -> Bool {
+  let value = m_replaceable__has_meta_data.invoke_bool_0(self.0)
+  value
+}
+
+let m_replaceable__length : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/Replaceable", b"length", b"()I", false)
+/// Docs: <https://developer.android.com/reference/android/icu/text/Replaceable#length()>
+pub fn Replaceable::length(self : Replaceable) -> Int {
+  let value = m_replaceable__length.invoke_i32_0(self.0)
+  value
+}
+
+let m_replaceable__replace : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/Replaceable", b"replace", b"(IILjava/lang/String;)V", false)
+/// Docs: <https://developer.android.com/reference/android/icu/text/Replaceable#replace(int,%20int,%20java.lang.String)>
+pub fn Replaceable::replace(self : Replaceable, start : Int, end : Int, str : String) -> Unit {
+  let args = m_replaceable__replace.borrow_args(3)
+  args.set_i32(0, start)
+  args.set_i32(1, end)
+  args.set_string(2, str)
+  m_replaceable__replace.invoke_void(self.0, args)
+  args.drop_locals()
+  m_replaceable__replace.release_args()
+}
+
+let m_replaceable__replace_array_char_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/Replaceable", b"replace", b"(II[CII)V", false)
+/// Docs: <https://developer.android.com/reference/android/icu/text/Replaceable#replace(int,%20int,%20char[],%20int,%20int)>
+pub fn Replaceable::replace_array_char_int_int(self : Replaceable, arg0 : Int, arg1 : Int, arg2 : @JniRuntime.JCharArray, arg3 : Int, arg4 : Int) -> Unit {
+  let args = m_replaceable__replace_array_char_int_int.borrow_args(5)
+  args.set_i32(0, arg0)
+  args.set_i32(1, arg1)
+  let held2 = arg2.as_jobject()
+  args.set_obj(2, held2)
+  args.set_i32(3, arg3)
+  args.set_i32(4, arg4)
+  m_replaceable__replace_array_char_int_int.invoke_void(self.0, args)
+  m_replaceable__replace_array_char_int_int.release_args()
+  @JniRuntime.keepalive(held2)
+}
+
+pub fn[T : @JniRuntime.JavaObject] Replaceable::cast(obj : T) -> Replaceable? {
+  @JniRuntime.cast(obj.as_jobject())
+}
+

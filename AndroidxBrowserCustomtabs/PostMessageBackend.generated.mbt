@@ -1,0 +1,100 @@
+/// Abstracts a receiver of postMessage events.
+/// Docs: <https://developer.android.com/reference/androidx/browser/customtabs/PostMessageBackend>
+/// java: androidx.browser.customtabs.PostMessageBackend
+pub struct PostMessageBackend(@JniRuntime.JObject)
+
+pub impl @JniRuntime.JavaObject for PostMessageBackend with as_jobject(self) {
+  self.0
+}
+
+pub impl @JniRuntime.JavaObject for PostMessageBackend with from_jobject(obj) {
+  PostMessageBackend(obj)
+}
+
+pub impl @JniRuntime.JavaObject for PostMessageBackend with static_class_name() {
+  Some(b"androidx/browser/customtabs/PostMessageBackend")
+}
+
+pub impl Eq for PostMessageBackend with equal(self, other) {
+  self.0 == other.0
+}
+
+pub impl Hash for PostMessageBackend with hash_combine(self, hasher) {
+  hasher.combine_int(self.0.hash())
+}
+
+pub impl Show for PostMessageBackend with output(self, logger) {
+  logger.write_string(self.0.to_string())
+}
+
+pub extend PostMessageBackend with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+
+pub extend PostMessageBackend with Eq::{equal, not_equal}
+
+pub extend PostMessageBackend with Hash::{hash_combine, hash}
+
+pub extend PostMessageBackend with Show::{output, to_string}
+
+pub impl @debug.Debug for PostMessageBackend with to_repr(self) {
+  @debug.Repr::opaque_("PostMessageBackend", @debug.Repr::literal(self.0.to_string()))
+}
+
+pub extend PostMessageBackend with @debug.Debug::{to_repr}
+
+pub(open) trait IsPostMessageBackend {
+  as_post_message_backend(Self) -> PostMessageBackend
+}
+
+pub impl IsPostMessageBackend for PostMessageBackend with as_post_message_backend(self) {
+  self
+}
+
+pub extend PostMessageBackend with IsPostMessageBackend::{as_post_message_backend}
+
+pub impl @JavaLang.IsObject for PostMessageBackend with as_object(self) {
+  @JavaLang.Object::from_jobject(self.0)
+}
+
+pub extend PostMessageBackend with @JavaLang.IsObject::{as_object}
+
+let m_post_message_backend__on_disconnect_channel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/browser/customtabs/PostMessageBackend", b"onDisconnectChannel", b"(Landroid/content/Context;)V", false)
+/// Notifies the client that the channel has been disconnected.
+/// Docs: <https://developer.android.com/reference/androidx/browser/customtabs/PostMessageBackend#onDisconnectChannel(android.content.Context)>
+pub fn[T : @AndroidContent.IsContext] PostMessageBackend::on_disconnect_channel(self : PostMessageBackend, app_context : T) -> Unit {
+  m_post_message_backend__on_disconnect_channel.invoke_void_obj(self.0, app_context.as_context().as_jobject())
+}
+
+let m_post_message_backend__on_notify_message_channel_ready : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/browser/customtabs/PostMessageBackend", b"onNotifyMessageChannelReady", b"(Landroid/os/Bundle;)Z", false)
+/// Notifies the client that the postMessage channel is ready to be used.
+/// Docs: <https://developer.android.com/reference/androidx/browser/customtabs/PostMessageBackend#onNotifyMessageChannelReady(android.os.Bundle)>
+pub fn[T : @AndroidOs.IsBundle] PostMessageBackend::on_notify_message_channel_ready(self : PostMessageBackend, extras : T?) -> Bool {
+  let held0 = match extras {
+    None => @JniRuntime.null_object()
+    Some(obj) => obj.as_bundle().as_jobject()
+  }
+  let value = m_post_message_backend__on_notify_message_channel_ready.invoke_bool_obj(self.0, held0)
+  value
+}
+
+let m_post_message_backend__on_post_message : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/browser/customtabs/PostMessageBackend", b"onPostMessage", b"(Ljava/lang/String;Landroid/os/Bundle;)Z", false)
+/// Posts a message to the client.
+/// Docs: <https://developer.android.com/reference/androidx/browser/customtabs/PostMessageBackend#onPostMessage(java.lang.String,%20android.os.Bundle)>
+pub fn[T : @AndroidOs.IsBundle] PostMessageBackend::on_post_message(self : PostMessageBackend, message : String, extras : T?) -> Bool {
+  let args = m_post_message_backend__on_post_message.borrow_args(2)
+  args.set_string(0, message)
+  let held1 = match extras {
+    None => @JniRuntime.null_object()
+    Some(obj) => obj.as_bundle().as_jobject()
+  }
+  args.set_obj(1, held1)
+  let value = m_post_message_backend__on_post_message.invoke_bool(self.0, args)
+  args.drop_locals()
+  m_post_message_backend__on_post_message.release_args()
+  @JniRuntime.keepalive(held1)
+  value
+}
+
+pub fn[T : @JniRuntime.JavaObject] PostMessageBackend::cast(obj : T) -> PostMessageBackend? {
+  @JniRuntime.cast(obj.as_jobject())
+}
+

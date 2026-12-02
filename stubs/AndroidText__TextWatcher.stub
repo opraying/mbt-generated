@@ -1,0 +1,7 @@
+class mbt/sub/android/text/TextWatcher
+super java/lang/Object
+iface android/text/TextWatcher
+ctor ()V
+method beforeTextChanged (Ljava/lang/CharSequence;III)V before_text_changed own
+method onTextChanged (Ljava/lang/CharSequence;III)V on_text_changed own
+method afterTextChanged (Landroid/text/Editable;)V after_text_changed own

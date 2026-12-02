@@ -1,0 +1,1020 @@
+/// This API is not generally intended for third party application developers.
+/// Since: Android 29 (API 29) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/media/MediaSession2Service>
+/// java: android.media.MediaSession2Service
+pub struct MediaSession2Service(@JniRuntime.JObject)
+
+pub impl @JniRuntime.JavaObject for MediaSession2Service with as_jobject(self) {
+  self.0
+}
+
+pub impl @JniRuntime.JavaObject for MediaSession2Service with from_jobject(obj) {
+  MediaSession2Service(obj)
+}
+
+pub impl @JniRuntime.JavaObject for MediaSession2Service with static_class_name() {
+  Some(b"android/media/MediaSession2Service")
+}
+
+pub impl Eq for MediaSession2Service with equal(self, other) {
+  self.0 == other.0
+}
+
+pub impl Hash for MediaSession2Service with hash_combine(self, hasher) {
+  hasher.combine_int(self.0.hash())
+}
+
+pub impl Show for MediaSession2Service with output(self, logger) {
+  logger.write_string(self.0.to_string())
+}
+
+pub extend MediaSession2Service with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+
+pub extend MediaSession2Service with Eq::{equal, not_equal}
+
+pub extend MediaSession2Service with Hash::{hash_combine, hash}
+
+pub extend MediaSession2Service with Show::{output, to_string}
+
+pub impl @debug.Debug for MediaSession2Service with to_repr(self) {
+  @debug.Repr::opaque_("MediaSession2Service", @debug.Repr::literal(self.0.to_string()))
+}
+
+pub extend MediaSession2Service with @debug.Debug::{to_repr}
+
+pub(open) trait IsMediaSession2Service {
+  as_media_session2service(Self) -> MediaSession2Service
+}
+
+pub impl IsMediaSession2Service for MediaSession2Service with as_media_session2service(self) {
+  self
+}
+
+pub extend MediaSession2Service with IsMediaSession2Service::{as_media_session2service}
+
+pub fn MediaSession2Service::as_service(self : MediaSession2Service) -> @JniRuntime.JObject {
+  self.0
+}
+
+pub impl @AndroidContent.IsComponentCallbacks for MediaSession2Service with as_component_callbacks(self) {
+  @AndroidContent.ComponentCallbacks::from_jobject(self.0)
+}
+
+pub extend MediaSession2Service with @AndroidContent.IsComponentCallbacks::{as_component_callbacks}
+
+pub impl @AndroidContent.IsComponentCallbacks2 for MediaSession2Service with as_component_callbacks2(self) {
+  @AndroidContent.ComponentCallbacks2::from_jobject(self.0)
+}
+
+pub extend MediaSession2Service with @AndroidContent.IsComponentCallbacks2::{as_component_callbacks2}
+
+pub impl @AndroidContent.IsContext for MediaSession2Service with as_context(self) {
+  @AndroidContent.Context::from_jobject(self.0)
+}
+
+pub extend MediaSession2Service with @AndroidContent.IsContext::{as_context}
+
+pub impl @AndroidContent.IsContextWrapper for MediaSession2Service with as_context_wrapper(self) {
+  @AndroidContent.ContextWrapper::from_jobject(self.0)
+}
+
+pub extend MediaSession2Service with @AndroidContent.IsContextWrapper::{as_context_wrapper}
+
+pub impl @JavaLang.IsObject for MediaSession2Service with as_object(self) {
+  @JavaLang.Object::from_jobject(self.0)
+}
+
+pub extend MediaSession2Service with @JavaLang.IsObject::{as_object}
+
+/// Docs: <https://developer.android.com/reference/android/media/MediaSession2Service#SERVICE_INTERFACE>
+pub const MediaSession2Service_SERVICE_INTERFACE : String = "android.media.MediaSession2Service"
+
+let m_media_session2service__add_session : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/MediaSession2Service", b"addSession", b"(Landroid/media/MediaSession2;)V", false)
+/// Adds a session to this service.
+/// Since: Android 29 (API 29) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/media/MediaSession2Service#addSession(android.media.MediaSession2)>
+pub fn[T : IsMediaSession2] MediaSession2Service::add_session(self : MediaSession2Service, session : T) -> Unit raise @JniRuntime.JniError {
+  @JniRuntime.require_api(29)
+  m_media_session2service__add_session.invoke_void_obj(self.0, session.as_media_session2().as_jobject())
+}
+pub fn MediaSession2Service::add_session_available() -> Bool {
+  @JniRuntime.api_available(29)
+}
+
+let m_media_session2service__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/MediaSession2Service", b"<init>", b"()V", false)
+/// Since: Android 29 (API 29) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/media/MediaSession2Service#MediaSession2Service()>
+pub fn MediaSession2Service::new() -> MediaSession2Service raise @JniRuntime.JniError {
+  @JniRuntime.require_api(29)
+  let made = m_media_session2service__new.invoke_new_0()
+  match made {
+    Some(obj) => MediaSession2Service::from_jobject(obj)
+    None => {
+      @JniRuntime.abort_null()
+      MediaSession2Service::from_jobject(@JniRuntime.null_object())
+    }
+  }
+}
+pub fn MediaSession2Service::new_available() -> Bool {
+  @JniRuntime.api_available(29)
+}
+
+let m_media_session2service__on_bind : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/MediaSession2Service", b"onBind", b"(Landroid/content/Intent;)Landroid/os/IBinder;", false)
+/// Since: Android 29 (API 29) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/media/MediaSession2Service#onBind(android.content.Intent)>
+pub fn[T : @AndroidContent.IsIntent] MediaSession2Service::on_bind(self : MediaSession2Service, intent : T) -> @AndroidOs.IBinder? raise @JniRuntime.JniError {
+  @JniRuntime.require_api(29)
+  let value = m_media_session2service__on_bind.invoke_obj_obj(self.0, intent.as_intent().as_jobject())
+  match value {
+    None => None
+    Some(obj) => Some(@AndroidOs.IBinder::from_jobject(obj))
+  }
+}
+pub fn MediaSession2Service::on_bind_available() -> Bool {
+  @JniRuntime.api_available(29)
+}
+
+let m_media_session2service__on_create : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/MediaSession2Service", b"onCreate", b"()V", false)
+/// Called by the system when the service is first created.
+/// Since: Android 29 (API 29) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/media/MediaSession2Service#onCreate()>
+pub fn MediaSession2Service::on_create(self : MediaSession2Service) -> Unit raise @JniRuntime.JniError {
+  @JniRuntime.require_api(29)
+  m_media_session2service__on_create.invoke_void_0(self.0)
+}
+pub fn MediaSession2Service::on_create_available() -> Bool {
+  @JniRuntime.api_available(29)
+}
+
+let m_media_session2service__on_destroy : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/MediaSession2Service", b"onDestroy", b"()V", false)
+/// Called by the system to notify that it is no longer used and is being removed.
+/// Since: Android 29 (API 29) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/media/MediaSession2Service#onDestroy()>
+pub fn MediaSession2Service::on_destroy(self : MediaSession2Service) -> Unit raise @JniRuntime.JniError {
+  @JniRuntime.require_api(29)
+  m_media_session2service__on_destroy.invoke_void_0(self.0)
+}
+pub fn MediaSession2Service::on_destroy_available() -> Bool {
+  @JniRuntime.api_available(29)
+}
+
+let m_media_session2service__on_get_session : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/MediaSession2Service", b"onGetSession", b"(Landroid/media/MediaSession2$ControllerInfo;)Landroid/media/MediaSession2;", false)
+/// Called when a `MediaController2` is created with the this service's `Session2Token`.
+/// Since: Android 29 (API 29) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/media/MediaSession2Service#onGetSession(android.media.MediaSession2.ControllerInfo)>
+pub fn[T : IsMediaSession2_ControllerInfo] MediaSession2Service::on_get_session(self : MediaSession2Service, controller_info : T) -> MediaSession2? raise @JniRuntime.JniError {
+  @JniRuntime.require_api(29)
+  let value = m_media_session2service__on_get_session.invoke_obj_obj(self.0, controller_info.as_media_session2_controller_info().as_jobject())
+  match value {
+    None => None
+    Some(obj) => Some(MediaSession2::from_jobject(obj))
+  }
+}
+pub fn MediaSession2Service::on_get_session_available() -> Bool {
+  @JniRuntime.api_available(29)
+}
+
+let m_media_session2service__on_update_notification : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/MediaSession2Service", b"onUpdateNotification", b"(Landroid/media/MediaSession2;)Landroid/media/MediaSession2Service$MediaNotification;", false)
+/// Called to update the media notification when the playback state changes.
+/// Since: Android 29 (API 29) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/media/MediaSession2Service#onUpdateNotification(android.media.MediaSession2)>
+pub fn[T : IsMediaSession2] MediaSession2Service::on_update_notification(self : MediaSession2Service, session : T) -> MediaSession2Service_MediaNotification? raise @JniRuntime.JniError {
+  @JniRuntime.require_api(29)
+  let value = m_media_session2service__on_update_notification.invoke_obj_obj(self.0, session.as_media_session2().as_jobject())
+  match value {
+    None => None
+    Some(obj) => Some(MediaSession2Service_MediaNotification::from_jobject(obj))
+  }
+}
+pub fn MediaSession2Service::on_update_notification_available() -> Bool {
+  @JniRuntime.api_available(29)
+}
+
+let m_media_session2service__remove_session : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/MediaSession2Service", b"removeSession", b"(Landroid/media/MediaSession2;)V", false)
+/// Removes a session from this service.
+/// Since: Android 29 (API 29) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/media/MediaSession2Service#removeSession(android.media.MediaSession2)>
+pub fn[T : IsMediaSession2] MediaSession2Service::remove_session(self : MediaSession2Service, session : T) -> Unit raise @JniRuntime.JniError {
+  @JniRuntime.require_api(29)
+  m_media_session2service__remove_session.invoke_void_obj(self.0, session.as_media_session2().as_jobject())
+}
+pub fn MediaSession2Service::remove_session_available() -> Bool {
+  @JniRuntime.api_available(29)
+}
+
+let m_media_session2service__sessions : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/MediaSession2Service", b"getSessions", b"()Ljava/util/List;", false)
+/// Gets the list of `MediaSession2`s that you've added to this service.
+/// signature: ()Ljava/util/List<Landroid/media/MediaSession2;>;
+/// Since: Android 29 (API 29) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/media/MediaSession2Service#getSessions()>
+pub fn MediaSession2Service::sessions(self : MediaSession2Service) -> @JavaUtil.List[MediaSession2] raise @JniRuntime.JniError {
+  @JniRuntime.require_api(29)
+  let value = m_media_session2service__sessions.invoke_obj_0(self.0)
+  match value {
+    None => {
+      @JniRuntime.abort_null()
+      @JavaUtil.List::from_jobject(@JniRuntime.null_object())
+    }
+    Some(obj) => @JavaUtil.List::from_jobject(obj)
+  }
+}
+pub fn MediaSession2Service::sessions_available() -> Bool {
+  @JniRuntime.api_available(29)
+}
+
+pub fn[T : @JniRuntime.JavaObject] MediaSession2Service::cast(obj : T) -> MediaSession2Service? {
+  @JniRuntime.cast(obj.as_jobject())
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getBaseContext()>
+pub fn MediaSession2Service::base_context(self : MediaSession2Service) -> @AndroidContent.Context? {
+  self.as_context_wrapper().base_context()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getAssets()>
+pub fn MediaSession2Service::assets(self : MediaSession2Service) -> @AndroidContentRes.AssetManager {
+  self.as_context_wrapper().assets()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getResources()>
+pub fn MediaSession2Service::resources(self : MediaSession2Service) -> @AndroidContentRes.Resources {
+  self.as_context_wrapper().resources()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getContentResolver()>
+pub fn MediaSession2Service::content_resolver(self : MediaSession2Service) -> @AndroidContent.ContentResolver {
+  self.as_context_wrapper().content_resolver()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getMainLooper()>
+pub fn MediaSession2Service::main_looper(self : MediaSession2Service) -> @AndroidOs.Looper {
+  self.as_context_wrapper().main_looper()
+}
+
+/// Since: Android 28 (API 28) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getMainExecutor()>
+pub fn MediaSession2Service::main_executor(self : MediaSession2Service) -> @JavaUtilConcurrent.Executor? raise @JniRuntime.JniError {
+  self.as_context_wrapper().main_executor()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getApplicationContext()>
+pub fn MediaSession2Service::application_context(self : MediaSession2Service) -> @AndroidContent.Context {
+  self.as_context_wrapper().application_context()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#setTheme(int)>
+pub fn MediaSession2Service::set_theme(self : MediaSession2Service, resid : Int) -> Unit {
+  self.as_context_wrapper().set_theme(resid)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getTheme()>
+pub fn MediaSession2Service::theme(self : MediaSession2Service) -> @AndroidContentRes.Resources_Theme {
+  self.as_context_wrapper().theme()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getClassLoader()>
+pub fn MediaSession2Service::class_loader(self : MediaSession2Service) -> @JavaLang.ClassLoader {
+  self.as_context_wrapper().class_loader()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getPackageName()>
+pub fn MediaSession2Service::package_name(self : MediaSession2Service) -> String {
+  self.as_context_wrapper().package_name()
+}
+
+/// Since: Android 29 (API 29) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getOpPackageName()>
+pub fn MediaSession2Service::op_package_name(self : MediaSession2Service) -> String? raise @JniRuntime.JniError {
+  self.as_context_wrapper().op_package_name()
+}
+
+/// Since: Android 30 (API 30) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getAttributionTag()>
+pub fn MediaSession2Service::attribution_tag(self : MediaSession2Service) -> String? raise @JniRuntime.JniError {
+  self.as_context_wrapper().attribution_tag()
+}
+
+/// Since: Android 31 (API 31) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getParams()>
+pub fn MediaSession2Service::params(self : MediaSession2Service) -> @AndroidContent.ContextParams? raise @JniRuntime.JniError {
+  self.as_context_wrapper().params()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getPackageResourcePath()>
+pub fn MediaSession2Service::package_resource_path(self : MediaSession2Service) -> String? {
+  self.as_context_wrapper().package_resource_path()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getPackageCodePath()>
+pub fn MediaSession2Service::package_code_path(self : MediaSession2Service) -> String? {
+  self.as_context_wrapper().package_code_path()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getSharedPreferences(java.lang.String,%20int)>
+pub fn MediaSession2Service::get_shared_preferences(self : MediaSession2Service, name : String, mode : Int) -> @AndroidContent.SharedPreferences {
+  self.as_context_wrapper().get_shared_preferences(name, mode)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#moveSharedPreferencesFrom(android.content.Context,%20java.lang.String)>
+pub fn[T : @AndroidContent.IsContext] MediaSession2Service::move_shared_preferences_from(self : MediaSession2Service, source_context : T, name : String) -> Bool {
+  self.as_context_wrapper().move_shared_preferences_from(source_context, name)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#deleteSharedPreferences(java.lang.String)>
+pub fn MediaSession2Service::delete_shared_preferences(self : MediaSession2Service, name : String) -> Bool {
+  self.as_context_wrapper().delete_shared_preferences(name)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#openFileInput(java.lang.String)>
+pub fn MediaSession2Service::open_file_input(self : MediaSession2Service, name : String) -> @JavaIo.FileInputStream? raise @JniRuntime.JniError {
+  self.as_context_wrapper().open_file_input(name)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#openFileOutput(java.lang.String,%20int)>
+pub fn MediaSession2Service::open_file_output(self : MediaSession2Service, name : String, mode : Int) -> @JavaIo.FileOutputStream? raise @JniRuntime.JniError {
+  self.as_context_wrapper().open_file_output(name, mode)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#deleteFile(java.lang.String)>
+pub fn MediaSession2Service::delete_file(self : MediaSession2Service, name : String) -> Bool {
+  self.as_context_wrapper().delete_file(name)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getFileStreamPath(java.lang.String)>
+pub fn MediaSession2Service::get_file_stream_path(self : MediaSession2Service, name : String) -> @JavaIo.File? {
+  self.as_context_wrapper().get_file_stream_path(name)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#fileList()>
+pub fn MediaSession2Service::file_list(self : MediaSession2Service) -> @JniRuntime.JObjectArray[@JavaLang.JString]? {
+  self.as_context_wrapper().file_list()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getDataDir()>
+pub fn MediaSession2Service::data_dir(self : MediaSession2Service) -> @JavaIo.File? {
+  self.as_context_wrapper().data_dir()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getFilesDir()>
+pub fn MediaSession2Service::files_dir(self : MediaSession2Service) -> @JavaIo.File {
+  self.as_context_wrapper().files_dir()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getNoBackupFilesDir()>
+pub fn MediaSession2Service::no_backup_files_dir(self : MediaSession2Service) -> @JavaIo.File? {
+  self.as_context_wrapper().no_backup_files_dir()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getExternalFilesDir(java.lang.String)>
+pub fn MediaSession2Service::get_external_files_dir(self : MediaSession2Service, type_ : String?) -> @JavaIo.File? {
+  self.as_context_wrapper().get_external_files_dir(type_)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getExternalFilesDirs(java.lang.String)>
+pub fn MediaSession2Service::get_external_files_dirs(self : MediaSession2Service, type_ : String) -> @JniRuntime.JObjectArray[@JavaIo.File]? {
+  self.as_context_wrapper().get_external_files_dirs(type_)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getObbDir()>
+pub fn MediaSession2Service::obb_dir(self : MediaSession2Service) -> @JavaIo.File? {
+  self.as_context_wrapper().obb_dir()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getObbDirs()>
+pub fn MediaSession2Service::obb_dirs(self : MediaSession2Service) -> @JniRuntime.JObjectArray[@JavaIo.File]? {
+  self.as_context_wrapper().obb_dirs()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getCacheDir()>
+pub fn MediaSession2Service::cache_dir(self : MediaSession2Service) -> @JavaIo.File {
+  self.as_context_wrapper().cache_dir()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getCodeCacheDir()>
+pub fn MediaSession2Service::code_cache_dir(self : MediaSession2Service) -> @JavaIo.File? {
+  self.as_context_wrapper().code_cache_dir()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getExternalCacheDir()>
+pub fn MediaSession2Service::external_cache_dir(self : MediaSession2Service) -> @JavaIo.File? {
+  self.as_context_wrapper().external_cache_dir()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getExternalCacheDirs()>
+pub fn MediaSession2Service::external_cache_dirs(self : MediaSession2Service) -> @JniRuntime.JObjectArray[@JavaIo.File]? {
+  self.as_context_wrapper().external_cache_dirs()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getExternalMediaDirs()>
+pub fn MediaSession2Service::external_media_dirs(self : MediaSession2Service) -> @JniRuntime.JObjectArray[@JavaIo.File]? {
+  self.as_context_wrapper().external_media_dirs()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getDir(java.lang.String,%20int)>
+pub fn MediaSession2Service::get_dir(self : MediaSession2Service, name : String, mode : Int) -> @JavaIo.File? {
+  self.as_context_wrapper().get_dir(name, mode)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#moveDatabaseFrom(android.content.Context,%20java.lang.String)>
+pub fn[T : @AndroidContent.IsContext] MediaSession2Service::move_database_from(self : MediaSession2Service, source_context : T, name : String) -> Bool {
+  self.as_context_wrapper().move_database_from(source_context, name)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#deleteDatabase(java.lang.String)>
+pub fn MediaSession2Service::delete_database(self : MediaSession2Service, name : String) -> Bool {
+  self.as_context_wrapper().delete_database(name)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getDatabasePath(java.lang.String)>
+pub fn MediaSession2Service::get_database_path(self : MediaSession2Service, name : String) -> @JavaIo.File? {
+  self.as_context_wrapper().get_database_path(name)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#databaseList()>
+pub fn MediaSession2Service::database_list(self : MediaSession2Service) -> @JniRuntime.JObjectArray[@JavaLang.JString]? {
+  self.as_context_wrapper().database_list()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getWallpaper()>
+pub fn MediaSession2Service::wallpaper(self : MediaSession2Service) -> @AndroidGraphicsDrawable.Drawable? {
+  self.as_context_wrapper().wallpaper()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#peekWallpaper()>
+pub fn MediaSession2Service::peek_wallpaper(self : MediaSession2Service) -> @AndroidGraphicsDrawable.Drawable? {
+  self.as_context_wrapper().peek_wallpaper()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getWallpaperDesiredMinimumWidth()>
+pub fn MediaSession2Service::wallpaper_desired_minimum_width(self : MediaSession2Service) -> Int {
+  self.as_context_wrapper().wallpaper_desired_minimum_width()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getWallpaperDesiredMinimumHeight()>
+pub fn MediaSession2Service::wallpaper_desired_minimum_height(self : MediaSession2Service) -> Int {
+  self.as_context_wrapper().wallpaper_desired_minimum_height()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#setWallpaper(android.graphics.Bitmap)>
+pub fn[T : @AndroidGraphics.IsBitmap] MediaSession2Service::set_wallpaper(self : MediaSession2Service, bitmap : T) -> Unit raise @JniRuntime.JniError {
+  self.as_context_wrapper().set_wallpaper(bitmap)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#setWallpaper(java.io.InputStream)>
+pub fn[T : @JavaIo.IsInputStream] MediaSession2Service::set_wallpaper_input_stream(self : MediaSession2Service, data : T) -> Unit raise @JniRuntime.JniError {
+  self.as_context_wrapper().set_wallpaper_input_stream(data)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#clearWallpaper()>
+pub fn MediaSession2Service::clear_wallpaper(self : MediaSession2Service) -> Unit raise @JniRuntime.JniError {
+  self.as_context_wrapper().clear_wallpaper()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#startActivity(android.content.Intent)>
+pub fn[T : @AndroidContent.IsIntent] MediaSession2Service::start_activity(self : MediaSession2Service, intent : T) -> Unit {
+  self.as_context_wrapper().start_activity(intent)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#startActivity(android.content.Intent,%20android.os.Bundle)>
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsBundle] MediaSession2Service::start_activity_bundle(self : MediaSession2Service, intent : T0, options : T1?) -> Unit {
+  self.as_context_wrapper().start_activity_bundle(intent, options)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#startActivities(android.content.Intent[])>
+pub fn MediaSession2Service::start_activities(self : MediaSession2Service, intents : @JniRuntime.JObjectArray[@AndroidContent.Intent]) -> Unit {
+  self.as_context_wrapper().start_activities(intents)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#startActivities(android.content.Intent[],%20android.os.Bundle)>
+pub fn[T : @AndroidOs.IsBundle] MediaSession2Service::start_activities_bundle(self : MediaSession2Service, intents : @JniRuntime.JObjectArray[@AndroidContent.Intent], options : T?) -> Unit {
+  self.as_context_wrapper().start_activities_bundle(intents, options)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#startIntentSender(android.content.IntentSender,%20android.content.Intent,%20int,%20int,%20int)>
+pub fn[T0 : @AndroidContent.IsIntentSender, T1 : @AndroidContent.IsIntent] MediaSession2Service::start_intent_sender(self : MediaSession2Service, intent : T0, fill_in_intent : T1?, flags_mask : Int, flags_values : Int, extra_flags : Int) -> Unit raise @JniRuntime.JniError {
+  self.as_context_wrapper().start_intent_sender(intent, fill_in_intent, flags_mask, flags_values, extra_flags)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#startIntentSender(android.content.IntentSender,%20android.content.Intent,%20int,%20int,%20int,%20android.os.Bundle)>
+pub fn[T0 : @AndroidContent.IsIntentSender, T1 : @AndroidContent.IsIntent, T5 : @AndroidOs.IsBundle] MediaSession2Service::start_intent_sender_bundle(self : MediaSession2Service, intent : T0, fill_in_intent : T1?, flags_mask : Int, flags_values : Int, extra_flags : Int, options : T5?) -> Unit raise @JniRuntime.JniError {
+  self.as_context_wrapper().start_intent_sender_bundle(intent, fill_in_intent, flags_mask, flags_values, extra_flags, options)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#sendBroadcast(android.content.Intent)>
+pub fn[T : @AndroidContent.IsIntent] MediaSession2Service::send_broadcast(self : MediaSession2Service, intent : T) -> Unit {
+  self.as_context_wrapper().send_broadcast(intent)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#sendBroadcast(android.content.Intent,%20java.lang.String)>
+pub fn[T : @AndroidContent.IsIntent] MediaSession2Service::send_broadcast_string(self : MediaSession2Service, intent : T, receiver_permission : String?) -> Unit {
+  self.as_context_wrapper().send_broadcast_string(intent, receiver_permission)
+}
+
+/// Since: Android 14 (API 34) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#sendBroadcast(android.content.Intent,%20java.lang.String,%20android.os.Bundle)>
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @AndroidOs.IsBundle] MediaSession2Service::send_broadcast_string_bundle(self : MediaSession2Service, intent : T0, receiver_permission : String?, options : T2?) -> Unit raise @JniRuntime.JniError {
+  self.as_context_wrapper().send_broadcast_string_bundle(intent, receiver_permission, options)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#sendOrderedBroadcast(android.content.Intent,%20java.lang.String)>
+pub fn[T : @AndroidContent.IsIntent] MediaSession2Service::send_ordered_broadcast(self : MediaSession2Service, intent : T, receiver_permission : String?) -> Unit {
+  self.as_context_wrapper().send_ordered_broadcast(intent, receiver_permission)
+}
+
+/// Since: Android 14 (API 34) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#sendOrderedBroadcast(android.content.Intent,%20java.lang.String,%20android.os.Bundle)>
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @AndroidOs.IsBundle] MediaSession2Service::send_ordered_broadcast_bundle(self : MediaSession2Service, intent : T0, receiver_permission : String?, options : T2?) -> Unit raise @JniRuntime.JniError {
+  self.as_context_wrapper().send_ordered_broadcast_bundle(intent, receiver_permission, options)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#sendOrderedBroadcast(android.content.Intent,%20java.lang.String,%20android.content.BroadcastReceiver,%20android.os.Handler,%20int,%20java.lang.String,%20android.os.Bundle)>
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @AndroidContent.IsBroadcastReceiver, T3 : @AndroidOs.IsHandler, T6 : @AndroidOs.IsBundle] MediaSession2Service::send_ordered_broadcast_broadcast_receiver_handler_int_string_bundle(self : MediaSession2Service, intent : T0, receiver_permission : String?, result_receiver : T2?, scheduler : T3?, initial_code : Int, initial_data : String?, initial_extras : T6?) -> Unit {
+  self.as_context_wrapper().send_ordered_broadcast_broadcast_receiver_handler_int_string_bundle(intent, receiver_permission, result_receiver, scheduler, initial_code, initial_data, initial_extras)
+}
+
+/// Since: Android 14 (API 34) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#sendOrderedBroadcast(android.content.Intent,%20java.lang.String,%20android.os.Bundle,%20android.content.BroadcastReceiver,%20android.os.Handler,%20int,%20java.lang.String,%20android.os.Bundle)>
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @AndroidOs.IsBundle, T3 : @AndroidContent.IsBroadcastReceiver, T4 : @AndroidOs.IsHandler, T7 : @AndroidOs.IsBundle] MediaSession2Service::send_ordered_broadcast_bundle_broadcast_receiver_handler_int_string_bundle(self : MediaSession2Service, intent : T0, receiver_permission : String?, options : T2?, result_receiver : T3?, scheduler : T4?, initial_code : Int, initial_data : String?, initial_extras : T7?) -> Unit raise @JniRuntime.JniError {
+  self.as_context_wrapper().send_ordered_broadcast_bundle_broadcast_receiver_handler_int_string_bundle(intent, receiver_permission, options, result_receiver, scheduler, initial_code, initial_data, initial_extras)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#sendBroadcastAsUser(android.content.Intent,%20android.os.UserHandle)>
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle] MediaSession2Service::send_broadcast_as_user(self : MediaSession2Service, intent : T0, user : T1) -> Unit {
+  self.as_context_wrapper().send_broadcast_as_user(intent, user)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#sendBroadcastAsUser(android.content.Intent,%20android.os.UserHandle,%20java.lang.String)>
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle] MediaSession2Service::send_broadcast_as_user_string(self : MediaSession2Service, intent : T0, user : T1, receiver_permission : String) -> Unit {
+  self.as_context_wrapper().send_broadcast_as_user_string(intent, user, receiver_permission)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#sendOrderedBroadcastAsUser(android.content.Intent,%20android.os.UserHandle,%20java.lang.String,%20android.content.BroadcastReceiver,%20android.os.Handler,%20int,%20java.lang.String,%20android.os.Bundle)>
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle, T3 : @AndroidContent.IsBroadcastReceiver, T4 : @AndroidOs.IsHandler, T7 : @AndroidOs.IsBundle] MediaSession2Service::send_ordered_broadcast_as_user(self : MediaSession2Service, intent : T0, user : T1, receiver_permission : String?, result_receiver : T3?, scheduler : T4?, initial_code : Int, initial_data : String?, initial_extras : T7?) -> Unit {
+  self.as_context_wrapper().send_ordered_broadcast_as_user(intent, user, receiver_permission, result_receiver, scheduler, initial_code, initial_data, initial_extras)
+}
+
+/// Since: Android 30 (API 30) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#sendOrderedBroadcast(android.content.Intent,%20java.lang.String,%20java.lang.String,%20android.content.BroadcastReceiver,%20android.os.Handler,%20int,%20java.lang.String,%20android.os.Bundle)>
+pub fn[T0 : @AndroidContent.IsIntent, T3 : @AndroidContent.IsBroadcastReceiver, T4 : @AndroidOs.IsHandler, T7 : @AndroidOs.IsBundle] MediaSession2Service::send_ordered_broadcast_string_broadcast_receiver_handler_int_string_bundle(self : MediaSession2Service, intent : T0, receiver_permission : String?, receiver_app_op : String?, result_receiver : T3?, scheduler : T4?, initial_code : Int, initial_data : String?, initial_extras : T7?) -> Unit raise @JniRuntime.JniError {
+  self.as_context_wrapper().send_ordered_broadcast_string_broadcast_receiver_handler_int_string_bundle(intent, receiver_permission, receiver_app_op, result_receiver, scheduler, initial_code, initial_data, initial_extras)
+}
+
+/// Since: Android 30 (API 30) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#sendOrderedBroadcast(android.content.Intent,%20int,%20java.lang.String,%20java.lang.String,%20android.content.BroadcastReceiver,%20android.os.Handler,%20java.lang.String,%20android.os.Bundle,%20android.os.Bundle)>
+pub fn[T0 : @AndroidContent.IsIntent, T4 : @AndroidContent.IsBroadcastReceiver, T5 : @AndroidOs.IsHandler, T7 : @AndroidOs.IsBundle, T8 : @AndroidOs.IsBundle] MediaSession2Service::send_ordered_broadcast_int_string_string_broadcast_receiver_handler_string_bundle_bundle(self : MediaSession2Service, intent : T0, initial_code : Int, receiver_permission : String?, receiver_app_op : String?, result_receiver : T4?, scheduler : T5?, initial_data : String?, initial_extras : T7?, options : T8?) -> Unit raise @JniRuntime.JniError {
+  self.as_context_wrapper().send_ordered_broadcast_int_string_string_broadcast_receiver_handler_string_bundle_bundle(intent, initial_code, receiver_permission, receiver_app_op, result_receiver, scheduler, initial_data, initial_extras, options)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#sendStickyBroadcast(android.content.Intent)>
+pub fn[T : @AndroidContent.IsIntent] MediaSession2Service::send_sticky_broadcast(self : MediaSession2Service, intent : T) -> Unit {
+  self.as_context_wrapper().send_sticky_broadcast(intent)
+}
+
+/// Perform a `#sendBroadcast(Intent)` that is "sticky," meaning the Intent you are sending stays around after the broadcast is complete, so that others can quickly retrieve that data through
+/// Since: Android 31 (API 31) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#sendStickyBroadcast(android.content.Intent,%20android.os.Bundle)>
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsBundle] MediaSession2Service::send_sticky_broadcast_bundle(self : MediaSession2Service, intent : T0, options : T1?) -> Unit raise @JniRuntime.JniError {
+  self.as_context_wrapper().send_sticky_broadcast_bundle(intent, options)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#sendStickyOrderedBroadcast(android.content.Intent,%20android.content.BroadcastReceiver,%20android.os.Handler,%20int,%20java.lang.String,%20android.os.Bundle)>
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsBroadcastReceiver, T2 : @AndroidOs.IsHandler, T5 : @AndroidOs.IsBundle] MediaSession2Service::send_sticky_ordered_broadcast(self : MediaSession2Service, intent : T0, result_receiver : T1?, scheduler : T2?, initial_code : Int, initial_data : String?, initial_extras : T5?) -> Unit {
+  self.as_context_wrapper().send_sticky_ordered_broadcast(intent, result_receiver, scheduler, initial_code, initial_data, initial_extras)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#removeStickyBroadcast(android.content.Intent)>
+pub fn[T : @AndroidContent.IsIntent] MediaSession2Service::remove_sticky_broadcast(self : MediaSession2Service, intent : T) -> Unit {
+  self.as_context_wrapper().remove_sticky_broadcast(intent)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#sendStickyBroadcastAsUser(android.content.Intent,%20android.os.UserHandle)>
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle] MediaSession2Service::send_sticky_broadcast_as_user(self : MediaSession2Service, intent : T0, user : T1) -> Unit {
+  self.as_context_wrapper().send_sticky_broadcast_as_user(intent, user)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#sendStickyOrderedBroadcastAsUser(android.content.Intent,%20android.os.UserHandle,%20android.content.BroadcastReceiver,%20android.os.Handler,%20int,%20java.lang.String,%20android.os.Bundle)>
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle, T2 : @AndroidContent.IsBroadcastReceiver, T3 : @AndroidOs.IsHandler, T6 : @AndroidOs.IsBundle] MediaSession2Service::send_sticky_ordered_broadcast_as_user(self : MediaSession2Service, intent : T0, user : T1, result_receiver : T2?, scheduler : T3?, initial_code : Int, initial_data : String?, initial_extras : T6?) -> Unit {
+  self.as_context_wrapper().send_sticky_ordered_broadcast_as_user(intent, user, result_receiver, scheduler, initial_code, initial_data, initial_extras)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#removeStickyBroadcastAsUser(android.content.Intent,%20android.os.UserHandle)>
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle] MediaSession2Service::remove_sticky_broadcast_as_user(self : MediaSession2Service, intent : T0, user : T1) -> Unit {
+  self.as_context_wrapper().remove_sticky_broadcast_as_user(intent, user)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#registerReceiver(android.content.BroadcastReceiver,%20android.content.IntentFilter)>
+pub fn[T0 : @AndroidContent.IsBroadcastReceiver, T1 : @AndroidContent.IsIntentFilter] MediaSession2Service::register_receiver(self : MediaSession2Service, receiver : T0?, filter : T1) -> @AndroidContent.Intent? {
+  self.as_context_wrapper().register_receiver(receiver, filter)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#registerReceiver(android.content.BroadcastReceiver,%20android.content.IntentFilter,%20int)>
+pub fn[T0 : @AndroidContent.IsBroadcastReceiver, T1 : @AndroidContent.IsIntentFilter] MediaSession2Service::register_receiver_int(self : MediaSession2Service, receiver : T0?, filter : T1, flags : Int) -> @AndroidContent.Intent? {
+  self.as_context_wrapper().register_receiver_int(receiver, filter, flags)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#registerReceiver(android.content.BroadcastReceiver,%20android.content.IntentFilter,%20java.lang.String,%20android.os.Handler)>
+pub fn[T0 : @AndroidContent.IsBroadcastReceiver, T1 : @AndroidContent.IsIntentFilter, T3 : @AndroidOs.IsHandler] MediaSession2Service::register_receiver_string_handler(self : MediaSession2Service, receiver : T0?, filter : T1, broadcast_permission : String?, scheduler : T3?) -> @AndroidContent.Intent? {
+  self.as_context_wrapper().register_receiver_string_handler(receiver, filter, broadcast_permission, scheduler)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#registerReceiver(android.content.BroadcastReceiver,%20android.content.IntentFilter,%20java.lang.String,%20android.os.Handler,%20int)>
+pub fn[T0 : @AndroidContent.IsBroadcastReceiver, T1 : @AndroidContent.IsIntentFilter, T3 : @AndroidOs.IsHandler] MediaSession2Service::register_receiver_string_handler_int(self : MediaSession2Service, receiver : T0?, filter : T1, broadcast_permission : String?, scheduler : T3?, flags : Int) -> @AndroidContent.Intent? {
+  self.as_context_wrapper().register_receiver_string_handler_int(receiver, filter, broadcast_permission, scheduler, flags)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#unregisterReceiver(android.content.BroadcastReceiver)>
+pub fn[T : @AndroidContent.IsBroadcastReceiver] MediaSession2Service::unregister_receiver(self : MediaSession2Service, receiver : T) -> Unit {
+  self.as_context_wrapper().unregister_receiver(receiver)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#startService(android.content.Intent)>
+pub fn[T : @AndroidContent.IsIntent] MediaSession2Service::start_service(self : MediaSession2Service, service : T) -> @AndroidContent.ComponentName? {
+  self.as_context_wrapper().start_service(service)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#startForegroundService(android.content.Intent)>
+pub fn[T : @AndroidContent.IsIntent] MediaSession2Service::start_foreground_service(self : MediaSession2Service, service : T) -> @AndroidContent.ComponentName? {
+  self.as_context_wrapper().start_foreground_service(service)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#stopService(android.content.Intent)>
+pub fn[T : @AndroidContent.IsIntent] MediaSession2Service::stop_service(self : MediaSession2Service, name : T) -> Bool {
+  self.as_context_wrapper().stop_service(name)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#bindService(android.content.Intent,%20android.content.ServiceConnection,%20int)>
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsServiceConnection] MediaSession2Service::bind_service(self : MediaSession2Service, service : T0, conn : T1, flags : Int) -> Bool {
+  self.as_context_wrapper().bind_service(service, conn, flags)
+}
+
+/// Since: Android 14 (API 34) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#bindService(android.content.Intent,%20android.content.ServiceConnection,%20android.content.Context.BindServiceFlags)>
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsServiceConnection, T2 : @AndroidContent.IsContext_BindServiceFlags] MediaSession2Service::bind_service_bind_service_flags(self : MediaSession2Service, service : T0, conn : T1, flags : T2) -> Bool raise @JniRuntime.JniError {
+  self.as_context_wrapper().bind_service_bind_service_flags(service, conn, flags)
+}
+
+/// Since: Android 29 (API 29) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#bindService(android.content.Intent,%20int,%20java.util.concurrent.Executor,%20android.content.ServiceConnection)>
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @JavaUtilConcurrent.IsExecutor, T3 : @AndroidContent.IsServiceConnection] MediaSession2Service::bind_service_int_executor_service_connection(self : MediaSession2Service, service : T0, flags : Int, executor : T2, conn : T3) -> Bool raise @JniRuntime.JniError {
+  self.as_context_wrapper().bind_service_int_executor_service_connection(service, flags, executor, conn)
+}
+
+/// Since: Android 14 (API 34) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#bindService(android.content.Intent,%20android.content.Context.BindServiceFlags,%20java.util.concurrent.Executor,%20android.content.ServiceConnection)>
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsContext_BindServiceFlags, T2 : @JavaUtilConcurrent.IsExecutor, T3 : @AndroidContent.IsServiceConnection] MediaSession2Service::bind_service_bind_service_flags_executor_service_connection(self : MediaSession2Service, service : T0, flags : T1, executor : T2, conn : T3) -> Bool raise @JniRuntime.JniError {
+  self.as_context_wrapper().bind_service_bind_service_flags_executor_service_connection(service, flags, executor, conn)
+}
+
+/// Since: Android 29 (API 29) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#bindIsolatedService(android.content.Intent,%20int,%20java.lang.String,%20java.util.concurrent.Executor,%20android.content.ServiceConnection)>
+pub fn[T0 : @AndroidContent.IsIntent, T3 : @JavaUtilConcurrent.IsExecutor, T4 : @AndroidContent.IsServiceConnection] MediaSession2Service::bind_isolated_service(self : MediaSession2Service, service : T0, flags : Int, instance_name : String, executor : T3, conn : T4) -> Bool raise @JniRuntime.JniError {
+  self.as_context_wrapper().bind_isolated_service(service, flags, instance_name, executor, conn)
+}
+
+/// Since: Android 30 (API 30) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#bindServiceAsUser(android.content.Intent,%20android.content.ServiceConnection,%20int,%20android.os.UserHandle)>
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsServiceConnection, T3 : @AndroidOs.IsUserHandle] MediaSession2Service::bind_service_as_user(self : MediaSession2Service, service : T0, conn : T1, flags : Int, user : T3) -> Bool raise @JniRuntime.JniError {
+  self.as_context_wrapper().bind_service_as_user(service, conn, flags, user)
+}
+
+/// Since: Android 14 (API 34) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#bindServiceAsUser(android.content.Intent,%20android.content.ServiceConnection,%20android.content.Context.BindServiceFlags,%20android.os.UserHandle)>
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsServiceConnection, T2 : @AndroidContent.IsContext_BindServiceFlags, T3 : @AndroidOs.IsUserHandle] MediaSession2Service::bind_service_as_user_bind_service_flags_user_handle(self : MediaSession2Service, service : T0, conn : T1, flags : T2, user : T3) -> Bool raise @JniRuntime.JniError {
+  self.as_context_wrapper().bind_service_as_user_bind_service_flags_user_handle(service, conn, flags, user)
+}
+
+/// Since: Android 29 (API 29) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#updateServiceGroup(android.content.ServiceConnection,%20int,%20int)>
+pub fn[T : @AndroidContent.IsServiceConnection] MediaSession2Service::update_service_group(self : MediaSession2Service, conn : T, group : Int, importance : Int) -> Unit raise @JniRuntime.JniError {
+  self.as_context_wrapper().update_service_group(conn, group, importance)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#unbindService(android.content.ServiceConnection)>
+pub fn[T : @AndroidContent.IsServiceConnection] MediaSession2Service::unbind_service(self : MediaSession2Service, conn : T) -> Unit {
+  self.as_context_wrapper().unbind_service(conn)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#startInstrumentation(android.content.ComponentName,%20java.lang.String,%20android.os.Bundle)>
+pub fn[T0 : @AndroidContent.IsComponentName, T2 : @AndroidOs.IsBundle] MediaSession2Service::start_instrumentation(self : MediaSession2Service, class_name : T0, profile_file : String?, arguments : T2?) -> Bool {
+  self.as_context_wrapper().start_instrumentation(class_name, profile_file, arguments)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getSystemService(java.lang.String)>
+pub fn MediaSession2Service::get_system_service(self : MediaSession2Service, name : String) -> @JavaLang.Object? {
+  self.as_context_wrapper().get_system_service(name)
+}
+
+/// signature: (Ljava/lang/Class<*>;)Ljava/lang/String;
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getSystemServiceName(java.lang.Class)>
+pub fn[T : @JavaLang.IsClass] MediaSession2Service::get_system_service_name(self : MediaSession2Service, service_class : T) -> String? {
+  self.as_context_wrapper().get_system_service_name(service_class)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#checkPermission(java.lang.String,%20int,%20int)>
+pub fn MediaSession2Service::check_permission(self : MediaSession2Service, permission : String, pid : Int, uid : Int) -> Int {
+  self.as_context_wrapper().check_permission(permission, pid, uid)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#checkCallingPermission(java.lang.String)>
+pub fn MediaSession2Service::check_calling_permission(self : MediaSession2Service, permission : String) -> Int {
+  self.as_context_wrapper().check_calling_permission(permission)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#checkCallingOrSelfPermission(java.lang.String)>
+pub fn MediaSession2Service::check_calling_or_self_permission(self : MediaSession2Service, permission : String) -> Int {
+  self.as_context_wrapper().check_calling_or_self_permission(permission)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#checkSelfPermission(java.lang.String)>
+pub fn MediaSession2Service::check_self_permission(self : MediaSession2Service, permission : String) -> Int {
+  self.as_context_wrapper().check_self_permission(permission)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#enforcePermission(java.lang.String,%20int,%20int,%20java.lang.String)>
+pub fn MediaSession2Service::enforce_permission(self : MediaSession2Service, permission : String, pid : Int, uid : Int, message : String?) -> Unit {
+  self.as_context_wrapper().enforce_permission(permission, pid, uid, message)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#enforceCallingPermission(java.lang.String,%20java.lang.String)>
+pub fn MediaSession2Service::enforce_calling_permission(self : MediaSession2Service, permission : String, message : String?) -> Unit {
+  self.as_context_wrapper().enforce_calling_permission(permission, message)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#enforceCallingOrSelfPermission(java.lang.String,%20java.lang.String)>
+pub fn MediaSession2Service::enforce_calling_or_self_permission(self : MediaSession2Service, permission : String, message : String?) -> Unit {
+  self.as_context_wrapper().enforce_calling_or_self_permission(permission, message)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#grantUriPermission(java.lang.String,%20android.net.Uri,%20int)>
+pub fn[T : @AndroidNet.IsUri] MediaSession2Service::grant_uri_permission(self : MediaSession2Service, to_package : String, uri : T, mode_flags : Int) -> Unit {
+  self.as_context_wrapper().grant_uri_permission(to_package, uri, mode_flags)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#revokeUriPermission(android.net.Uri,%20int)>
+pub fn[T : @AndroidNet.IsUri] MediaSession2Service::revoke_uri_permission(self : MediaSession2Service, uri : T, mode_flags : Int) -> Unit {
+  self.as_context_wrapper().revoke_uri_permission(uri, mode_flags)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#revokeUriPermission(java.lang.String,%20android.net.Uri,%20int)>
+pub fn[T : @AndroidNet.IsUri] MediaSession2Service::revoke_uri_permission_string_uri_int(self : MediaSession2Service, target_package : String, uri : T, mode_flags : Int) -> Unit {
+  self.as_context_wrapper().revoke_uri_permission_string_uri_int(target_package, uri, mode_flags)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#checkUriPermission(android.net.Uri,%20int,%20int,%20int)>
+pub fn[T : @AndroidNet.IsUri] MediaSession2Service::check_uri_permission(self : MediaSession2Service, uri : T, pid : Int, uid : Int, mode_flags : Int) -> Int {
+  self.as_context_wrapper().check_uri_permission(uri, pid, uid, mode_flags)
+}
+
+/// Since: Android 15 (API 35) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#checkContentUriPermissionFull(android.net.Uri,%20int,%20int,%20int)>
+pub fn[T : @AndroidNet.IsUri] MediaSession2Service::check_content_uri_permission_full(self : MediaSession2Service, uri : T, pid : Int, uid : Int, mode_flags : Int) -> Int raise @JniRuntime.JniError {
+  self.as_context_wrapper().check_content_uri_permission_full(uri, pid, uid, mode_flags)
+}
+
+/// signature: (Ljava/util/List<Landroid/net/Uri;>;III)[I
+/// Since: Android 31 (API 31) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#checkUriPermissions(java.util.List,%20int,%20int,%20int)>
+pub fn[T : @JavaUtil.IsList] MediaSession2Service::check_uri_permissions(self : MediaSession2Service, uris : T, pid : Int, uid : Int, mode_flags : Int) -> @JniRuntime.JIntArray raise @JniRuntime.JniError {
+  self.as_context_wrapper().check_uri_permissions(uris, pid, uid, mode_flags)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#checkCallingUriPermission(android.net.Uri,%20int)>
+pub fn[T : @AndroidNet.IsUri] MediaSession2Service::check_calling_uri_permission(self : MediaSession2Service, uri : T, mode_flags : Int) -> Int {
+  self.as_context_wrapper().check_calling_uri_permission(uri, mode_flags)
+}
+
+/// signature: (Ljava/util/List<Landroid/net/Uri;>;I)[I
+/// Since: Android 31 (API 31) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#checkCallingUriPermissions(java.util.List,%20int)>
+pub fn[T : @JavaUtil.IsList] MediaSession2Service::check_calling_uri_permissions(self : MediaSession2Service, uris : T, mode_flags : Int) -> @JniRuntime.JIntArray raise @JniRuntime.JniError {
+  self.as_context_wrapper().check_calling_uri_permissions(uris, mode_flags)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#checkCallingOrSelfUriPermission(android.net.Uri,%20int)>
+pub fn[T : @AndroidNet.IsUri] MediaSession2Service::check_calling_or_self_uri_permission(self : MediaSession2Service, uri : T, mode_flags : Int) -> Int {
+  self.as_context_wrapper().check_calling_or_self_uri_permission(uri, mode_flags)
+}
+
+/// signature: (Ljava/util/List<Landroid/net/Uri;>;I)[I
+/// Since: Android 31 (API 31) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#checkCallingOrSelfUriPermissions(java.util.List,%20int)>
+pub fn[T : @JavaUtil.IsList] MediaSession2Service::check_calling_or_self_uri_permissions(self : MediaSession2Service, uris : T, mode_flags : Int) -> @JniRuntime.JIntArray raise @JniRuntime.JniError {
+  self.as_context_wrapper().check_calling_or_self_uri_permissions(uris, mode_flags)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#checkUriPermission(android.net.Uri,%20java.lang.String,%20java.lang.String,%20int,%20int,%20int)>
+pub fn[T : @AndroidNet.IsUri] MediaSession2Service::check_uri_permission_string_string_int_int_int(self : MediaSession2Service, uri : T?, read_permission : String?, write_permission : String?, pid : Int, uid : Int, mode_flags : Int) -> Int {
+  self.as_context_wrapper().check_uri_permission_string_string_int_int_int(uri, read_permission, write_permission, pid, uid, mode_flags)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#enforceUriPermission(android.net.Uri,%20int,%20int,%20int,%20java.lang.String)>
+pub fn[T : @AndroidNet.IsUri] MediaSession2Service::enforce_uri_permission(self : MediaSession2Service, uri : T, pid : Int, uid : Int, mode_flags : Int, message : String) -> Unit {
+  self.as_context_wrapper().enforce_uri_permission(uri, pid, uid, mode_flags, message)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#enforceCallingUriPermission(android.net.Uri,%20int,%20java.lang.String)>
+pub fn[T : @AndroidNet.IsUri] MediaSession2Service::enforce_calling_uri_permission(self : MediaSession2Service, uri : T, mode_flags : Int, message : String) -> Unit {
+  self.as_context_wrapper().enforce_calling_uri_permission(uri, mode_flags, message)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#enforceCallingOrSelfUriPermission(android.net.Uri,%20int,%20java.lang.String)>
+pub fn[T : @AndroidNet.IsUri] MediaSession2Service::enforce_calling_or_self_uri_permission(self : MediaSession2Service, uri : T, mode_flags : Int, message : String) -> Unit {
+  self.as_context_wrapper().enforce_calling_or_self_uri_permission(uri, mode_flags, message)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#enforceUriPermission(android.net.Uri,%20java.lang.String,%20java.lang.String,%20int,%20int,%20int,%20java.lang.String)>
+pub fn[T : @AndroidNet.IsUri] MediaSession2Service::enforce_uri_permission_string_string_int_int_int_string(self : MediaSession2Service, uri : T?, read_permission : String?, write_permission : String?, pid : Int, uid : Int, mode_flags : Int, message : String?) -> Unit {
+  self.as_context_wrapper().enforce_uri_permission_string_string_int_int_int_string(uri, read_permission, write_permission, pid, uid, mode_flags, message)
+}
+
+/// signature: (Ljava/util/Collection<Ljava/lang/String;>;)V
+/// Since: Android 33 (API 33) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#revokeSelfPermissionsOnKill(java.util.Collection)>
+pub fn[T : @JavaUtil.IsCollection] MediaSession2Service::revoke_self_permissions_on_kill(self : MediaSession2Service, permissions : T) -> Unit raise @JniRuntime.JniError {
+  self.as_context_wrapper().revoke_self_permissions_on_kill(permissions)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#createPackageContext(java.lang.String,%20int)>
+pub fn MediaSession2Service::create_package_context(self : MediaSession2Service, package_name : String, flags : Int) -> @AndroidContent.Context? raise @JniRuntime.JniError {
+  self.as_context_wrapper().create_package_context(package_name, flags)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#createContextForSplit(java.lang.String)>
+pub fn MediaSession2Service::create_context_for_split(self : MediaSession2Service, split_name : String) -> @AndroidContent.Context? raise @JniRuntime.JniError {
+  self.as_context_wrapper().create_context_for_split(split_name)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#createConfigurationContext(android.content.res.Configuration)>
+pub fn[T : @AndroidContentRes.IsConfiguration] MediaSession2Service::create_configuration_context(self : MediaSession2Service, override_configuration : T) -> @AndroidContent.Context? {
+  self.as_context_wrapper().create_configuration_context(override_configuration)
+}
+
+/// Since: Android 14 (API 34) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#createDeviceContext(int)>
+pub fn MediaSession2Service::create_device_context(self : MediaSession2Service, device_id : Int) -> @AndroidContent.Context raise @JniRuntime.JniError {
+  self.as_context_wrapper().create_device_context(device_id)
+}
+
+/// Since: Android 30 (API 30) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#createWindowContext(int,%20android.os.Bundle)>
+pub fn[T : @AndroidOs.IsBundle] MediaSession2Service::create_window_context(self : MediaSession2Service, type_ : Int, options : T?) -> @AndroidContent.Context raise @JniRuntime.JniError {
+  self.as_context_wrapper().create_window_context(type_, options)
+}
+
+/// Since: Android 31 (API 31) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#createContext(android.content.ContextParams)>
+pub fn[T : @AndroidContent.IsContextParams] MediaSession2Service::create_context(self : MediaSession2Service, context_params : T) -> @AndroidContent.Context raise @JniRuntime.JniError {
+  self.as_context_wrapper().create_context(context_params)
+}
+
+/// Since: Android 30 (API 30) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#createAttributionContext(java.lang.String)>
+pub fn MediaSession2Service::create_attribution_context(self : MediaSession2Service, attribution_tag : String?) -> @AndroidContent.Context raise @JniRuntime.JniError {
+  self.as_context_wrapper().create_attribution_context(attribution_tag)
+}
+
+/// Since: Android 31 (API 31) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getAttributionSource()>
+pub fn MediaSession2Service::attribution_source(self : MediaSession2Service) -> @AndroidContent.AttributionSource raise @JniRuntime.JniError {
+  self.as_context_wrapper().attribution_source()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#isRestricted()>
+pub fn MediaSession2Service::is_restricted(self : MediaSession2Service) -> Bool {
+  self.as_context_wrapper().is_restricted()
+}
+
+/// Since: Android 14 (API 34) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getDeviceId()>
+pub fn MediaSession2Service::device_id(self : MediaSession2Service) -> Int raise @JniRuntime.JniError {
+  self.as_context_wrapper().device_id()
+}
+
+/// Since: Android 14 (API 34) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#registerDeviceIdChangeListener(java.util.concurrent.Executor,%20java.util.function.IntConsumer)>
+pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : @JavaUtilFunction.IsIntConsumer] MediaSession2Service::register_device_id_change_listener(self : MediaSession2Service, executor : T0, listener : T1) -> Unit raise @JniRuntime.JniError {
+  self.as_context_wrapper().register_device_id_change_listener(executor, listener)
+}
+
+/// Since: Android 14 (API 34) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#unregisterDeviceIdChangeListener(java.util.function.IntConsumer)>
+pub fn[T : @JavaUtilFunction.IsIntConsumer] MediaSession2Service::unregister_device_id_change_listener(self : MediaSession2Service, listener : T) -> Unit raise @JniRuntime.JniError {
+  self.as_context_wrapper().unregister_device_id_change_listener(listener)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#createDeviceProtectedStorageContext()>
+pub fn MediaSession2Service::create_device_protected_storage_context(self : MediaSession2Service) -> @AndroidContent.Context? {
+  self.as_context_wrapper().create_device_protected_storage_context()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#isDeviceProtectedStorage()>
+pub fn MediaSession2Service::is_device_protected_storage(self : MediaSession2Service) -> Bool {
+  self.as_context_wrapper().is_device_protected_storage()
+}
+
+/// Since: Android 31 (API 31) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#isUiContext()>
+pub fn MediaSession2Service::is_ui_context(self : MediaSession2Service) -> Bool raise @JniRuntime.JniError {
+  self.as_context_wrapper().is_ui_context()
+}
+
+/// Add a new `ComponentCallbacks` to the base application of the Context, which will be called at the same times as the ComponentCallbacks methods of activities and other components are
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#registerComponentCallbacks(android.content.ComponentCallbacks)>
+pub fn[T : @AndroidContent.IsComponentCallbacks] MediaSession2Service::register_component_callbacks(self : MediaSession2Service, callback : T) -> Unit {
+  self.as_context_wrapper().register_component_callbacks(callback)
+}
+
+/// Remove a `ComponentCallbacks` object that was previously registered with `#registerComponentCallbacks(ComponentCallbacks)`.
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#unregisterComponentCallbacks(android.content.ComponentCallbacks)>
+pub fn[T : @AndroidContent.IsComponentCallbacks] MediaSession2Service::unregister_component_callbacks(self : MediaSession2Service, callback : T) -> Unit {
+  self.as_context_wrapper().unregister_component_callbacks(callback)
+}
+
+/// Return a localized, styled CharSequence from the application's package's default string table.
+/// Docs: <https://developer.android.com/reference/android/content/Context#getText(int)>
+pub fn MediaSession2Service::get_text(self : MediaSession2Service, res_id : Int) -> @JavaLang.CharSequence {
+  self.as_context().get_text(res_id)
+}
+
+/// Returns a localized string from the application's package's default string table.
+/// Docs: <https://developer.android.com/reference/android/content/Context#getString(int)>
+pub fn MediaSession2Service::get_string(self : MediaSession2Service, res_id : Int) -> String {
+  self.as_context().get_string(res_id)
+}
+
+/// Returns a localized formatted string from the application's package's default string table, substituting the format arguments as defined in `java.util.Formatter` and `java.lang.String#format`.
+/// Docs: <https://developer.android.com/reference/android/content/Context#getString(int,%20java.lang.Object[])>
+pub fn MediaSession2Service::get_string_array_object(self : MediaSession2Service, res_id : Int, format_args : @JniRuntime.JObjectArray[@JavaLang.Object]) -> String {
+  self.as_context().get_string_array_object(res_id, format_args)
+}
+
+/// Returns a color associated with a particular resource ID and styled for the current theme.
+/// Docs: <https://developer.android.com/reference/android/content/Context#getColor(int)>
+pub fn MediaSession2Service::get_color(self : MediaSession2Service, id : Int) -> Int {
+  self.as_context().get_color(id)
+}
+
+/// Returns a drawable object associated with a particular resource ID and styled for the current theme.
+/// Docs: <https://developer.android.com/reference/android/content/Context#getDrawable(int)>
+pub fn MediaSession2Service::get_drawable(self : MediaSession2Service, id : Int) -> @AndroidGraphicsDrawable.Drawable? {
+  self.as_context().get_drawable(id)
+}
+
+/// Returns a color state list associated with a particular resource ID and styled for the current theme.
+/// Docs: <https://developer.android.com/reference/android/content/Context#getColorStateList(int)>
+pub fn MediaSession2Service::get_color_state_list(self : MediaSession2Service, id : Int) -> @AndroidContentRes.ColorStateList {
+  self.as_context().get_color_state_list(id)
+}
+
+/// Retrieve styled attribute information in this Context's theme.
+/// Docs: <https://developer.android.com/reference/android/content/Context#obtainStyledAttributes(int[])>
+pub fn MediaSession2Service::obtain_styled_attributes(self : MediaSession2Service, attrs : @JniRuntime.JIntArray) -> @AndroidContentRes.TypedArray {
+  self.as_context().obtain_styled_attributes(attrs)
+}
+
+/// Retrieve styled attribute information in this Context's theme.
+/// Docs: <https://developer.android.com/reference/android/content/Context#obtainStyledAttributes(int,%20int[])>
+pub fn MediaSession2Service::obtain_styled_attributes_int_array_int(self : MediaSession2Service, resid : Int, attrs : @JniRuntime.JIntArray) -> @AndroidContentRes.TypedArray {
+  self.as_context().obtain_styled_attributes_int_array_int(resid, attrs)
+}
+
+/// Retrieve styled attribute information in this Context's theme.
+/// Docs: <https://developer.android.com/reference/android/content/Context#obtainStyledAttributes(android.util.AttributeSet,%20int[])>
+pub fn[T : @AndroidUtil.IsAttributeSet] MediaSession2Service::obtain_styled_attributes_attribute_set_array_int(self : MediaSession2Service, set : T?, attrs : @JniRuntime.JIntArray) -> @AndroidContentRes.TypedArray {
+  self.as_context().obtain_styled_attributes_attribute_set_array_int(set, attrs)
+}
+
+/// Retrieve styled attribute information in this Context's theme.
+/// Docs: <https://developer.android.com/reference/android/content/Context#obtainStyledAttributes(android.util.AttributeSet,%20int[],%20int,%20int)>
+pub fn[T : @AndroidUtil.IsAttributeSet] MediaSession2Service::obtain_styled_attributes_attribute_set_array_int_int_int(self : MediaSession2Service, set : T?, attrs : @JniRuntime.JIntArray, def_style_attr : Int, def_style_res : Int) -> @AndroidContentRes.TypedArray {
+  self.as_context().obtain_styled_attributes_attribute_set_array_int_int_int(set, attrs, def_style_attr, def_style_res)
+}
+
+/// Broadcast the given intent to all interested BroadcastReceivers, allowing an array of required permissions to be enforced.
+/// Since: Android 30 (API 30) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/Context#sendBroadcastWithMultiplePermissions(android.content.Intent,%20java.lang.String[])>
+pub fn[T : @AndroidContent.IsIntent] MediaSession2Service::send_broadcast_with_multiple_permissions(self : MediaSession2Service, intent : T, receiver_permissions : @JniRuntime.JObjectArray[@JavaLang.JString]) -> Unit raise @JniRuntime.JniError {
+  self.as_context().send_broadcast_with_multiple_permissions(intent, receiver_permissions)
+}
+
+/// See `#bindIsolatedService(Intent, int, String, Executor,ServiceConnection)` Call `BindServiceFlags#of(long)` to obtain a BindServiceFlags object.
+/// Since: Android 14 (API 34) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/Context#bindIsolatedService(android.content.Intent,%20android.content.Context.BindServiceFlags,%20java.lang.String,%20java.util.concurrent.Executor,%20android.content.ServiceConnection)>
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsContext_BindServiceFlags, T3 : @JavaUtilConcurrent.IsExecutor, T4 : @AndroidContent.IsServiceConnection] MediaSession2Service::bind_isolated_service_bind_service_flags_string_executor_service_connection(self : MediaSession2Service, service : T0, flags : T1, instance_name : String, executor : T3, conn : T4) -> Bool raise @JniRuntime.JniError {
+  self.as_context().bind_isolated_service_bind_service_flags_string_executor_service_connection(service, flags, instance_name, executor, conn)
+}
+
+/// Return the handle to a system-level service by class.
+/// signature: <T:Ljava/lang/Object;>(Ljava/lang/Class<TT;>;)TT;
+/// Docs: <https://developer.android.com/reference/android/content/Context#getSystemService(java.lang.Class)>
+pub fn[T : @JniRuntime.JavaObject] MediaSession2Service::get_system_service_class(self : MediaSession2Service, service_class : @JavaLang.Class[T]) -> T? {
+  self.as_context().get_system_service_class(service_class)
+}
+
+/// Triggers the asynchronous revocation of a runtime permission.
+/// Since: Android 33 (API 33) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/Context#revokeSelfPermissionOnKill(java.lang.String)>
+pub fn MediaSession2Service::revoke_self_permission_on_kill(self : MediaSession2Service, perm_name : String) -> Unit raise @JniRuntime.JniError {
+  self.as_context().revoke_self_permission_on_kill(perm_name)
+}
+

@@ -1,0 +1,7 @@
+class mbt/sub/com/google/android/material/tabs/TabLayout$OnTabSelectedListener
+super java/lang/Object
+iface com/google/android/material/tabs/TabLayout$OnTabSelectedListener
+ctor ()V
+method onTabSelected (Lcom/google/android/material/tabs/TabLayout$Tab;)V on_tab_selected own
+method onTabUnselected (Lcom/google/android/material/tabs/TabLayout$Tab;)V on_tab_unselected own
+method onTabReselected (Lcom/google/android/material/tabs/TabLayout$Tab;)V on_tab_reselected own

@@ -1,0 +1,969 @@
+/// A `Preference` that displays a list of entries as a dialog.
+/// Docs: <https://developer.android.com/reference/androidx/preference/ListPreference>
+/// java: androidx.preference.ListPreference
+pub struct ListPreference(@JniRuntime.JObject)
+
+pub impl @JniRuntime.JavaObject for ListPreference with as_jobject(self) {
+  self.0
+}
+
+pub impl @JniRuntime.JavaObject for ListPreference with from_jobject(obj) {
+  ListPreference(obj)
+}
+
+pub impl @JniRuntime.JavaObject for ListPreference with static_class_name() {
+  Some(b"androidx/preference/ListPreference")
+}
+
+pub impl Eq for ListPreference with equal(self, other) {
+  self.0 == other.0
+}
+
+pub impl Hash for ListPreference with hash_combine(self, hasher) {
+  hasher.combine_int(self.0.hash())
+}
+
+pub impl Show for ListPreference with output(self, logger) {
+  logger.write_string(self.0.to_string())
+}
+
+pub extend ListPreference with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+
+pub extend ListPreference with Eq::{equal, not_equal}
+
+pub extend ListPreference with Hash::{hash_combine, hash}
+
+pub extend ListPreference with Show::{output, to_string}
+
+pub impl @debug.Debug for ListPreference with to_repr(self) {
+  @debug.Repr::opaque_("ListPreference", @debug.Repr::literal(self.0.to_string()))
+}
+
+pub extend ListPreference with @debug.Debug::{to_repr}
+
+pub(open) trait IsListPreference {
+  as_list_preference(Self) -> ListPreference
+}
+
+pub impl IsListPreference for ListPreference with as_list_preference(self) {
+  self
+}
+
+pub extend ListPreference with IsListPreference::{as_list_preference}
+
+pub impl IsDialogPreference for ListPreference with as_dialog_preference(self) {
+  DialogPreference::from_jobject(self.0)
+}
+
+pub extend ListPreference with IsDialogPreference::{as_dialog_preference}
+
+pub impl IsPreference for ListPreference with as_preference(self) {
+  Preference::from_jobject(self.0)
+}
+
+pub extend ListPreference with IsPreference::{as_preference}
+
+pub impl @JavaLang.IsComparable for ListPreference with as_comparable(self) {
+  @JavaLang.Comparable::from_jobject(self.0)
+}
+
+pub extend ListPreference with @JavaLang.IsComparable::{as_comparable}
+
+pub impl @JavaLang.IsObject for ListPreference with as_object(self) {
+  @JavaLang.Object::from_jobject(self.0)
+}
+
+pub extend ListPreference with @JavaLang.IsObject::{as_object}
+
+let m_list_preference__entries : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/preference/ListPreference", b"getEntries", b"()[Ljava/lang/CharSequence;", false)
+/// The list of entries to be shown in the list in subsequent dialogs.
+/// Docs: <https://developer.android.com/reference/androidx/preference/ListPreference#getEntries()>
+pub fn ListPreference::entries(self : ListPreference) -> @JniRuntime.JObjectArray[@JavaLang.CharSequence]? {
+  let value = m_list_preference__entries.invoke_obj_0(self.0)
+  match value {
+    None => None
+    Some(obj) => Some(@JniRuntime.JObjectArray::from_jobject(obj))
+  }
+}
+
+let m_list_preference__entry : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/preference/ListPreference", b"getEntry", b"()Ljava/lang/CharSequence;", false)
+/// Returns the entry corresponding to the current value.
+/// Docs: <https://developer.android.com/reference/androidx/preference/ListPreference#getEntry()>
+pub fn ListPreference::entry(self : ListPreference) -> @JavaLang.CharSequence? {
+  let value = m_list_preference__entry.invoke_obj_0(self.0)
+  match value {
+    None => None
+    Some(obj) => Some(@JavaLang.CharSequence::from_jobject(obj))
+  }
+}
+
+let m_list_preference__entry_values : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/preference/ListPreference", b"getEntryValues", b"()[Ljava/lang/CharSequence;", false)
+/// Returns the array of values to be saved for the preference.
+/// Docs: <https://developer.android.com/reference/androidx/preference/ListPreference#getEntryValues()>
+pub fn ListPreference::entry_values(self : ListPreference) -> @JniRuntime.JObjectArray[@JavaLang.CharSequence]? {
+  let value = m_list_preference__entry_values.invoke_obj_0(self.0)
+  match value {
+    None => None
+    Some(obj) => Some(@JniRuntime.JObjectArray::from_jobject(obj))
+  }
+}
+
+let m_list_preference__find_index_of_value : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/preference/ListPreference", b"findIndexOfValue", b"(Ljava/lang/String;)I", false)
+/// Returns the index of the given value (in the entry values array).
+/// Docs: <https://developer.android.com/reference/androidx/preference/ListPreference#findIndexOfValue(java.lang.String)>
+pub fn ListPreference::find_index_of_value(self : ListPreference, value : String) -> Int {
+  let args = m_list_preference__find_index_of_value.borrow_args(1)
+  args.set_string(0, value)
+  let value = m_list_preference__find_index_of_value.invoke_i32(self.0, args)
+  args.drop_locals()
+  m_list_preference__find_index_of_value.release_args()
+  value
+}
+
+let m_list_preference__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/preference/ListPreference", b"<init>", b"(Landroid/content/Context;)V", false)
+/// Docs: <https://developer.android.com/reference/androidx/preference/ListPreference#ListPreference(android.content.Context)>
+pub fn[T : @AndroidContent.IsContext] ListPreference::new(context : T) -> ListPreference {
+  let made = m_list_preference__new.invoke_new_obj(context.as_context().as_jobject())
+  match made {
+    Some(obj) => ListPreference::from_jobject(obj)
+    None => {
+      @JniRuntime.abort_null()
+      ListPreference::from_jobject(@JniRuntime.null_object())
+    }
+  }
+}
+
+let m_list_preference__new_attribute_set : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/preference/ListPreference", b"<init>", b"(Landroid/content/Context;Landroid/util/AttributeSet;)V", false)
+/// Docs: <https://developer.android.com/reference/androidx/preference/ListPreference#ListPreference(android.content.Context,%20android.util.AttributeSet)>
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] ListPreference::new_attribute_set(context : T0, attrs : T1?) -> ListPreference {
+  let args = m_list_preference__new_attribute_set.borrow_args(2)
+  let held0 = context.as_context().as_jobject()
+  args.set_obj(0, held0)
+  let held1 = match attrs {
+    None => @JniRuntime.null_object()
+    Some(obj) => obj.as_attribute_set().as_jobject()
+  }
+  args.set_obj(1, held1)
+  let made = m_list_preference__new_attribute_set.invoke_new(args)
+  m_list_preference__new_attribute_set.release_args()
+  @JniRuntime.keepalive(held0)
+  @JniRuntime.keepalive(held1)
+  match made {
+    Some(obj) => ListPreference::from_jobject(obj)
+    None => {
+      @JniRuntime.abort_null()
+      ListPreference::from_jobject(@JniRuntime.null_object())
+    }
+  }
+}
+
+let m_list_preference__new_attribute_set_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/preference/ListPreference", b"<init>", b"(Landroid/content/Context;Landroid/util/AttributeSet;I)V", false)
+/// Docs: <https://developer.android.com/reference/androidx/preference/ListPreference#ListPreference(android.content.Context,%20android.util.AttributeSet,%20int)>
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] ListPreference::new_attribute_set_int(context : T0, attrs : T1?, def_style_attr : Int) -> ListPreference {
+  let args = m_list_preference__new_attribute_set_int.borrow_args(3)
+  let held0 = context.as_context().as_jobject()
+  args.set_obj(0, held0)
+  let held1 = match attrs {
+    None => @JniRuntime.null_object()
+    Some(obj) => obj.as_attribute_set().as_jobject()
+  }
+  args.set_obj(1, held1)
+  args.set_i32(2, def_style_attr)
+  let made = m_list_preference__new_attribute_set_int.invoke_new(args)
+  m_list_preference__new_attribute_set_int.release_args()
+  @JniRuntime.keepalive(held0)
+  @JniRuntime.keepalive(held1)
+  match made {
+    Some(obj) => ListPreference::from_jobject(obj)
+    None => {
+      @JniRuntime.abort_null()
+      ListPreference::from_jobject(@JniRuntime.null_object())
+    }
+  }
+}
+
+let m_list_preference__new_attribute_set_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/preference/ListPreference", b"<init>", b"(Landroid/content/Context;Landroid/util/AttributeSet;II)V", false)
+/// Docs: <https://developer.android.com/reference/androidx/preference/ListPreference#ListPreference(android.content.Context,%20android.util.AttributeSet,%20int,%20int)>
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] ListPreference::new_attribute_set_int_int(context : T0, attrs : T1?, def_style_attr : Int, def_style_res : Int) -> ListPreference {
+  let args = m_list_preference__new_attribute_set_int_int.borrow_args(4)
+  let held0 = context.as_context().as_jobject()
+  args.set_obj(0, held0)
+  let held1 = match attrs {
+    None => @JniRuntime.null_object()
+    Some(obj) => obj.as_attribute_set().as_jobject()
+  }
+  args.set_obj(1, held1)
+  args.set_i32(2, def_style_attr)
+  args.set_i32(3, def_style_res)
+  let made = m_list_preference__new_attribute_set_int_int.invoke_new(args)
+  m_list_preference__new_attribute_set_int_int.release_args()
+  @JniRuntime.keepalive(held0)
+  @JniRuntime.keepalive(held1)
+  match made {
+    Some(obj) => ListPreference::from_jobject(obj)
+    None => {
+      @JniRuntime.abort_null()
+      ListPreference::from_jobject(@JniRuntime.null_object())
+    }
+  }
+}
+
+let m_list_preference__on_get_default_value : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/preference/ListPreference", b"onGetDefaultValue", b"(Landroid/content/res/TypedArray;I)Ljava/lang/Object;", false)
+/// Docs: <https://developer.android.com/reference/androidx/preference/ListPreference#onGetDefaultValue(android.content.res.TypedArray,%20int)>
+pub fn[T : @AndroidContentRes.IsTypedArray] ListPreference::on_get_default_value(self : ListPreference, a : T, index : Int) -> @JavaLang.Object? {
+  let args = m_list_preference__on_get_default_value.borrow_args(2)
+  let held0 = a.as_typed_array().as_jobject()
+  args.set_obj(0, held0)
+  args.set_i32(1, index)
+  let value = m_list_preference__on_get_default_value.invoke_obj(self.0, args)
+  m_list_preference__on_get_default_value.release_args()
+  @JniRuntime.keepalive(held0)
+  match value {
+    None => None
+    Some(obj) => Some(@JavaLang.Object::from_jobject(obj))
+  }
+}
+
+let m_list_preference__on_restore_instance_state : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/preference/ListPreference", b"onRestoreInstanceState", b"(Landroid/os/Parcelable;)V", false)
+/// Docs: <https://developer.android.com/reference/androidx/preference/ListPreference#onRestoreInstanceState(android.os.Parcelable)>
+pub fn[T : @AndroidOs.IsParcelable] ListPreference::on_restore_instance_state(self : ListPreference, state : T?) -> Unit {
+  let held0 = match state {
+    None => @JniRuntime.null_object()
+    Some(obj) => obj.as_parcelable().as_jobject()
+  }
+  m_list_preference__on_restore_instance_state.invoke_void_obj(self.0, held0)
+}
+
+let m_list_preference__on_save_instance_state : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/preference/ListPreference", b"onSaveInstanceState", b"()Landroid/os/Parcelable;", false)
+/// Docs: <https://developer.android.com/reference/androidx/preference/ListPreference#onSaveInstanceState()>
+pub fn ListPreference::on_save_instance_state(self : ListPreference) -> @AndroidOs.Parcelable? {
+  let value = m_list_preference__on_save_instance_state.invoke_obj_0(self.0)
+  match value {
+    None => None
+    Some(obj) => Some(@AndroidOs.Parcelable::from_jobject(obj))
+  }
+}
+
+let m_list_preference__on_set_initial_value : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/preference/ListPreference", b"onSetInitialValue", b"(Ljava/lang/Object;)V", false)
+/// Docs: <https://developer.android.com/reference/androidx/preference/ListPreference#onSetInitialValue(java.lang.Object)>
+pub fn[T : @JavaLang.IsObject] ListPreference::on_set_initial_value(self : ListPreference, default_value : T) -> Unit {
+  m_list_preference__on_set_initial_value.invoke_void_obj(self.0, default_value.as_object().as_jobject())
+}
+
+let m_list_preference__set_entries : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/preference/ListPreference", b"setEntries", b"([Ljava/lang/CharSequence;)V", false)
+/// Sets the human-readable entries to be shown in the list.
+/// Docs: <https://developer.android.com/reference/androidx/preference/ListPreference#setEntries(java.lang.CharSequence[])>
+pub fn ListPreference::set_entries(self : ListPreference, entries : @JniRuntime.JObjectArray[@JavaLang.CharSequence]) -> Unit {
+  m_list_preference__set_entries.invoke_void_obj(self.0, entries.as_jobject())
+}
+
+let m_list_preference__set_entries_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/preference/ListPreference", b"setEntries", b"(I)V", false)
+/// Docs: <https://developer.android.com/reference/androidx/preference/ListPreference#setEntries(int)>
+pub fn ListPreference::set_entries_int(self : ListPreference, entries_res_id : Int) -> Unit {
+  m_list_preference__set_entries_int.invoke_void_i32(self.0, entries_res_id)
+}
+
+let m_list_preference__set_entry_values : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/preference/ListPreference", b"setEntryValues", b"([Ljava/lang/CharSequence;)V", false)
+/// The array to find the value to save for a preference when an entry from entries is selected.
+/// Docs: <https://developer.android.com/reference/androidx/preference/ListPreference#setEntryValues(java.lang.CharSequence[])>
+pub fn ListPreference::set_entry_values(self : ListPreference, entry_values : @JniRuntime.JObjectArray[@JavaLang.CharSequence]) -> Unit {
+  m_list_preference__set_entry_values.invoke_void_obj(self.0, entry_values.as_jobject())
+}
+
+let m_list_preference__set_entry_values_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/preference/ListPreference", b"setEntryValues", b"(I)V", false)
+/// Docs: <https://developer.android.com/reference/androidx/preference/ListPreference#setEntryValues(int)>
+pub fn ListPreference::set_entry_values_int(self : ListPreference, entry_values_res_id : Int) -> Unit {
+  m_list_preference__set_entry_values_int.invoke_void_i32(self.0, entry_values_res_id)
+}
+
+let m_list_preference__set_summary : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/preference/ListPreference", b"setSummary", b"(Ljava/lang/CharSequence;)V", false)
+/// Docs: <https://developer.android.com/reference/androidx/preference/ListPreference#setSummary(java.lang.CharSequence)>
+pub fn[T : @JavaLang.ToCharSequence] ListPreference::set_summary(self : ListPreference, summary : T) -> Unit {
+  m_list_preference__set_summary.invoke_void_obj(self.0, summary.to_char_sequence())
+}
+
+let m_list_preference__set_value : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/preference/ListPreference", b"setValue", b"(Ljava/lang/String;)V", false)
+/// Sets the value of the key.
+/// Docs: <https://developer.android.com/reference/androidx/preference/ListPreference#setValue(java.lang.String)>
+pub fn ListPreference::set_value(self : ListPreference, value : String) -> Unit {
+  let args = m_list_preference__set_value.borrow_args(1)
+  args.set_string(0, value)
+  m_list_preference__set_value.invoke_void(self.0, args)
+  args.drop_locals()
+  m_list_preference__set_value.release_args()
+}
+
+let m_list_preference__set_value_index : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/preference/ListPreference", b"setValueIndex", b"(I)V", false)
+/// Sets the value to the given index from the entry values.
+/// Docs: <https://developer.android.com/reference/androidx/preference/ListPreference#setValueIndex(int)>
+pub fn ListPreference::set_value_index(self : ListPreference, index : Int) -> Unit {
+  m_list_preference__set_value_index.invoke_void_i32(self.0, index)
+}
+
+let m_list_preference__summary : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/preference/ListPreference", b"getSummary", b"()Ljava/lang/CharSequence;", false)
+/// Docs: <https://developer.android.com/reference/androidx/preference/ListPreference#getSummary()>
+pub fn ListPreference::summary(self : ListPreference) -> @JavaLang.CharSequence? {
+  let value = m_list_preference__summary.invoke_obj_0(self.0)
+  match value {
+    None => None
+    Some(obj) => Some(@JavaLang.CharSequence::from_jobject(obj))
+  }
+}
+
+let m_list_preference__value : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/preference/ListPreference", b"getValue", b"()Ljava/lang/String;", false)
+/// Returns the value of the key.
+/// Docs: <https://developer.android.com/reference/androidx/preference/ListPreference#getValue()>
+pub fn ListPreference::value(self : ListPreference) -> String? {
+  let value = m_list_preference__value.invoke_string_0(self.0)
+  value
+}
+
+pub fn[T : @JniRuntime.JavaObject] ListPreference::cast(obj : T) -> ListPreference? {
+  @JniRuntime.cast(obj.as_jobject())
+}
+
+/// Sets the title of the dialog.
+/// Docs: <https://developer.android.com/reference/androidx/preference/DialogPreference#setDialogTitle(java.lang.CharSequence)>
+pub fn[T : @JavaLang.ToCharSequence] ListPreference::set_dialog_title(self : ListPreference, dialog_title : T) -> Unit {
+  self.as_dialog_preference().set_dialog_title(dialog_title)
+}
+
+/// Docs: <https://developer.android.com/reference/androidx/preference/DialogPreference#setDialogTitle(int)>
+pub fn ListPreference::set_dialog_title_int(self : ListPreference, dialog_title_res_id : Int) -> Unit {
+  self.as_dialog_preference().set_dialog_title_int(dialog_title_res_id)
+}
+
+/// Returns the title to be shown on subsequent dialogs.
+/// Docs: <https://developer.android.com/reference/androidx/preference/DialogPreference#getDialogTitle()>
+pub fn ListPreference::dialog_title(self : ListPreference) -> @JavaLang.CharSequence? {
+  self.as_dialog_preference().dialog_title()
+}
+
+/// Sets the message of the dialog.
+/// Docs: <https://developer.android.com/reference/androidx/preference/DialogPreference#setDialogMessage(java.lang.CharSequence)>
+pub fn[T : @JavaLang.ToCharSequence] ListPreference::set_dialog_message(self : ListPreference, dialog_message : T) -> Unit {
+  self.as_dialog_preference().set_dialog_message(dialog_message)
+}
+
+/// Docs: <https://developer.android.com/reference/androidx/preference/DialogPreference#setDialogMessage(int)>
+pub fn ListPreference::set_dialog_message_int(self : ListPreference, dialog_message_res_id : Int) -> Unit {
+  self.as_dialog_preference().set_dialog_message_int(dialog_message_res_id)
+}
+
+/// Returns the message to be shown on subsequent dialogs.
+/// Docs: <https://developer.android.com/reference/androidx/preference/DialogPreference#getDialogMessage()>
+pub fn ListPreference::dialog_message(self : ListPreference) -> @JavaLang.CharSequence? {
+  self.as_dialog_preference().dialog_message()
+}
+
+/// Sets the icon of the dialog.
+/// Docs: <https://developer.android.com/reference/androidx/preference/DialogPreference#setDialogIcon(android.graphics.drawable.Drawable)>
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ListPreference::set_dialog_icon(self : ListPreference, dialog_icon : T?) -> Unit {
+  self.as_dialog_preference().set_dialog_icon(dialog_icon)
+}
+
+/// Sets the icon (resource ID) of the dialog.
+/// Docs: <https://developer.android.com/reference/androidx/preference/DialogPreference#setDialogIcon(int)>
+pub fn ListPreference::set_dialog_icon_int(self : ListPreference, dialog_icon_res : Int) -> Unit {
+  self.as_dialog_preference().set_dialog_icon_int(dialog_icon_res)
+}
+
+/// Returns the icon to be shown on subsequent dialogs.
+/// Docs: <https://developer.android.com/reference/androidx/preference/DialogPreference#getDialogIcon()>
+pub fn ListPreference::dialog_icon(self : ListPreference) -> @AndroidGraphicsDrawable.Drawable? {
+  self.as_dialog_preference().dialog_icon()
+}
+
+/// Sets the text of the positive button of the dialog.
+/// Docs: <https://developer.android.com/reference/androidx/preference/DialogPreference#setPositiveButtonText(java.lang.CharSequence)>
+pub fn[T : @JavaLang.ToCharSequence] ListPreference::set_positive_button_text(self : ListPreference, positive_button_text : T) -> Unit {
+  self.as_dialog_preference().set_positive_button_text(positive_button_text)
+}
+
+/// Docs: <https://developer.android.com/reference/androidx/preference/DialogPreference#setPositiveButtonText(int)>
+pub fn ListPreference::set_positive_button_text_int(self : ListPreference, positive_button_text_res_id : Int) -> Unit {
+  self.as_dialog_preference().set_positive_button_text_int(positive_button_text_res_id)
+}
+
+/// Returns the text of the positive button to be shown on subsequent dialogs.
+/// Docs: <https://developer.android.com/reference/androidx/preference/DialogPreference#getPositiveButtonText()>
+pub fn ListPreference::positive_button_text(self : ListPreference) -> @JavaLang.CharSequence? {
+  self.as_dialog_preference().positive_button_text()
+}
+
+/// Sets the text of the negative button of the dialog.
+/// Docs: <https://developer.android.com/reference/androidx/preference/DialogPreference#setNegativeButtonText(java.lang.CharSequence)>
+pub fn[T : @JavaLang.ToCharSequence] ListPreference::set_negative_button_text(self : ListPreference, negative_button_text : T) -> Unit {
+  self.as_dialog_preference().set_negative_button_text(negative_button_text)
+}
+
+/// Docs: <https://developer.android.com/reference/androidx/preference/DialogPreference#setNegativeButtonText(int)>
+pub fn ListPreference::set_negative_button_text_int(self : ListPreference, negative_button_text_res_id : Int) -> Unit {
+  self.as_dialog_preference().set_negative_button_text_int(negative_button_text_res_id)
+}
+
+/// Returns the text of the negative button to be shown on subsequent dialogs.
+/// Docs: <https://developer.android.com/reference/androidx/preference/DialogPreference#getNegativeButtonText()>
+pub fn ListPreference::negative_button_text(self : ListPreference) -> @JavaLang.CharSequence? {
+  self.as_dialog_preference().negative_button_text()
+}
+
+/// Sets the layout resource that is inflated as the `View` to be shown as the content view of subsequent dialogs.
+/// Docs: <https://developer.android.com/reference/androidx/preference/DialogPreference#setDialogLayoutResource(int)>
+pub fn ListPreference::set_dialog_layout_resource(self : ListPreference, dialog_layout_res_id : Int) -> Unit {
+  self.as_dialog_preference().set_dialog_layout_resource(dialog_layout_res_id)
+}
+
+/// Returns the layout resource that is used as the content view for subsequent dialogs.
+/// Docs: <https://developer.android.com/reference/androidx/preference/DialogPreference#getDialogLayoutResource()>
+pub fn ListPreference::dialog_layout_resource(self : ListPreference) -> Int {
+  self.as_dialog_preference().dialog_layout_resource()
+}
+
+/// Docs: <https://developer.android.com/reference/androidx/preference/DialogPreference#onClick()>
+pub fn ListPreference::on_click(self : ListPreference) -> Unit {
+  self.as_dialog_preference().on_click()
+}
+
+/// Sets an `Intent` to be used for `Context#startActivity(Intent)` when this preference is clicked.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#setIntent(android.content.Intent)>
+pub fn[T : @AndroidContent.IsIntent] ListPreference::set_intent(self : ListPreference, intent : T?) -> Unit {
+  self.as_preference().set_intent(intent)
+}
+
+/// Return the `Intent` associated with this preference.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#getIntent()>
+pub fn ListPreference::intent(self : ListPreference) -> @AndroidContent.Intent? {
+  self.as_preference().intent()
+}
+
+/// Sets the class name of a fragment to be shown when this preference is clicked.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#setFragment(java.lang.String)>
+pub fn ListPreference::set_fragment(self : ListPreference, fragment : String?) -> Unit {
+  self.as_preference().set_fragment(fragment)
+}
+
+/// Return the fragment class name associated with this preference.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#getFragment()>
+pub fn ListPreference::fragment(self : ListPreference) -> String? {
+  self.as_preference().fragment()
+}
+
+/// Sets a `PreferenceDataStore` to be used by this preference instead of using `SharedPreferences`.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#setPreferenceDataStore(androidx.preference.PreferenceDataStore)>
+pub fn[T : IsPreferenceDataStore] ListPreference::set_preference_data_store(self : ListPreference, data_store : T?) -> Unit {
+  self.as_preference().set_preference_data_store(data_store)
+}
+
+/// Returns `PreferenceDataStore` used by this preference.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#getPreferenceDataStore()>
+pub fn ListPreference::preference_data_store(self : ListPreference) -> PreferenceDataStore? {
+  self.as_preference().preference_data_store()
+}
+
+/// Return the extras Bundle object associated with this preference, creating a new Bundle if there currently isn't one.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#getExtras()>
+pub fn ListPreference::extras(self : ListPreference) -> @AndroidOs.Bundle {
+  self.as_preference().extras()
+}
+
+/// Return the extras Bundle object associated with this preference, returning `null` if there is not currently one.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#peekExtras()>
+pub fn ListPreference::peek_extras(self : ListPreference) -> @AndroidOs.Bundle? {
+  self.as_preference().peek_extras()
+}
+
+/// Sets the layout resource that is inflated as the `View` to be shown for this preference.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#setLayoutResource(int)>
+pub fn ListPreference::set_layout_resource(self : ListPreference, layout_res_id : Int) -> Unit {
+  self.as_preference().set_layout_resource(layout_res_id)
+}
+
+/// Gets the layout resource that will be shown as the `View` for this preference.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#getLayoutResource()>
+pub fn ListPreference::layout_resource(self : ListPreference) -> Int {
+  self.as_preference().layout_resource()
+}
+
+/// Sets the layout for the controllable widget portion of this preference.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#setWidgetLayoutResource(int)>
+pub fn ListPreference::set_widget_layout_resource(self : ListPreference, widget_layout_res_id : Int) -> Unit {
+  self.as_preference().set_widget_layout_resource(widget_layout_res_id)
+}
+
+/// Gets the layout resource for the controllable widget portion of this preference.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#getWidgetLayoutResource()>
+pub fn ListPreference::widget_layout_resource(self : ListPreference) -> Int {
+  self.as_preference().widget_layout_resource()
+}
+
+/// Binds the created View to the data for this preference.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#onBindViewHolder(androidx.preference.PreferenceViewHolder)>
+pub fn[T : IsPreferenceViewHolder] ListPreference::on_bind_view_holder(self : ListPreference, holder : T) -> Unit {
+  self.as_preference().on_bind_view_holder(holder)
+}
+
+/// Sets the order of this preference with respect to other preference objects on the same level.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#setOrder(int)>
+pub fn ListPreference::set_order(self : ListPreference, order : Int) -> Unit {
+  self.as_preference().set_order(order)
+}
+
+/// Gets the order of this preference with respect to other preference objects on the same level.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#getOrder()>
+pub fn ListPreference::order(self : ListPreference) -> Int {
+  self.as_preference().order()
+}
+
+/// Set the ID that will be assigned to the overall View representing this preference, once bound.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#setViewId(int)>
+pub fn ListPreference::set_view_id(self : ListPreference, view_id : Int) -> Unit {
+  self.as_preference().set_view_id(view_id)
+}
+
+/// Sets the title for this preference with a CharSequence.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#setTitle(java.lang.CharSequence)>
+pub fn[T : @JavaLang.ToCharSequence] ListPreference::set_title(self : ListPreference, title : T) -> Unit {
+  self.as_preference().set_title(title)
+}
+
+/// Sets the title for this preference with a resource ID.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#setTitle(int)>
+pub fn ListPreference::set_title_int(self : ListPreference, title_res_id : Int) -> Unit {
+  self.as_preference().set_title_int(title_res_id)
+}
+
+/// Returns the title of this preference.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#getTitle()>
+pub fn ListPreference::title(self : ListPreference) -> @JavaLang.CharSequence? {
+  self.as_preference().title()
+}
+
+/// Sets the icon for this preference with a Drawable.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#setIcon(android.graphics.drawable.Drawable)>
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ListPreference::set_icon(self : ListPreference, icon : T?) -> Unit {
+  self.as_preference().set_icon(icon)
+}
+
+/// Sets the icon for this preference with a resource ID.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#setIcon(int)>
+pub fn ListPreference::set_icon_int(self : ListPreference, icon_res_id : Int) -> Unit {
+  self.as_preference().set_icon_int(icon_res_id)
+}
+
+/// Returns the icon of this preference.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#getIcon()>
+pub fn ListPreference::icon(self : ListPreference) -> @AndroidGraphicsDrawable.Drawable? {
+  self.as_preference().icon()
+}
+
+/// Sets the summary for this preference with a resource ID.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#setSummary(int)>
+pub fn ListPreference::set_summary_int(self : ListPreference, summary_res_id : Int) -> Unit {
+  self.as_preference().set_summary_int(summary_res_id)
+}
+
+/// Sets whether this preference is enabled.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#setEnabled(boolean)>
+pub fn ListPreference::set_enabled(self : ListPreference, enabled : Bool) -> Unit {
+  self.as_preference().set_enabled(enabled)
+}
+
+/// Checks whether this preference should be enabled in the list.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#isEnabled()>
+pub fn ListPreference::is_enabled(self : ListPreference) -> Bool {
+  self.as_preference().is_enabled()
+}
+
+/// Sets whether this preference is selectable.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#setSelectable(boolean)>
+pub fn ListPreference::set_selectable(self : ListPreference, selectable : Bool) -> Unit {
+  self.as_preference().set_selectable(selectable)
+}
+
+/// Checks whether this preference should be selectable in the list.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#isSelectable()>
+pub fn ListPreference::is_selectable(self : ListPreference) -> Bool {
+  self.as_preference().is_selectable()
+}
+
+/// Sets whether this preference should disable its view when it gets disabled.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#setShouldDisableView(boolean)>
+pub fn ListPreference::set_should_disable_view(self : ListPreference, should_disable_view : Bool) -> Unit {
+  self.as_preference().set_should_disable_view(should_disable_view)
+}
+
+/// Checks whether this preference should disable its view when it's action is disabled.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#getShouldDisableView()>
+pub fn ListPreference::should_disable_view(self : ListPreference) -> Bool {
+  self.as_preference().should_disable_view()
+}
+
+/// Sets whether this preference should be visible to the user.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#setVisible(boolean)>
+pub fn ListPreference::set_visible(self : ListPreference, visible : Bool) -> Unit {
+  self.as_preference().set_visible(visible)
+}
+
+/// Checks whether this preference should be visible to the user.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#isVisible()>
+pub fn ListPreference::is_visible(self : ListPreference) -> Bool {
+  self.as_preference().is_visible()
+}
+
+/// Checks whether this preference is shown to the user in the hierarchy.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#isShown()>
+pub fn ListPreference::is_shown(self : ListPreference) -> Bool {
+  self.as_preference().is_shown()
+}
+
+/// Sets the key for this preference, which is used as a key to the `SharedPreferences` or `PreferenceDataStore`.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#setKey(java.lang.String)>
+pub fn ListPreference::set_key(self : ListPreference, key : String) -> Unit {
+  self.as_preference().set_key(key)
+}
+
+/// Gets the key for this preference, which is also the key used for storing values into `SharedPreferences` or `PreferenceDataStore`.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#getKey()>
+pub fn ListPreference::key(self : ListPreference) -> String? {
+  self.as_preference().key()
+}
+
+/// Checks whether this preference has a valid key.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#hasKey()>
+pub fn ListPreference::has_key(self : ListPreference) -> Bool {
+  self.as_preference().has_key()
+}
+
+/// Checks whether this preference is persistent.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#isPersistent()>
+pub fn ListPreference::is_persistent(self : ListPreference) -> Bool {
+  self.as_preference().is_persistent()
+}
+
+/// Checks whether, at the given time this method is called, this preference should store/restore its value(s) into the `SharedPreferences` or into `PreferenceDataStore` if assigned.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#shouldPersist()>
+pub fn ListPreference::should_persist(self : ListPreference) -> Bool {
+  self.as_preference().should_persist()
+}
+
+/// Sets whether this preference is persistent.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#setPersistent(boolean)>
+pub fn ListPreference::set_persistent(self : ListPreference, persistent : Bool) -> Unit {
+  self.as_preference().set_persistent(persistent)
+}
+
+/// Sets whether to constrain the title of this preference to a single line instead of letting it wrap onto multiple lines.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#setSingleLineTitle(boolean)>
+pub fn ListPreference::set_single_line_title(self : ListPreference, single_line_title : Bool) -> Unit {
+  self.as_preference().set_single_line_title(single_line_title)
+}
+
+/// Gets whether the title of this preference is constrained to a single line.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#isSingleLineTitle()>
+pub fn ListPreference::is_single_line_title(self : ListPreference) -> Bool {
+  self.as_preference().is_single_line_title()
+}
+
+/// Sets whether to reserve the space of this preference icon view when no icon is provided.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#setIconSpaceReserved(boolean)>
+pub fn ListPreference::set_icon_space_reserved(self : ListPreference, icon_space_reserved : Bool) -> Unit {
+  self.as_preference().set_icon_space_reserved(icon_space_reserved)
+}
+
+/// Returns whether the space of this preference icon view is reserved.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#isIconSpaceReserved()>
+pub fn ListPreference::is_icon_space_reserved(self : ListPreference) -> Bool {
+  self.as_preference().is_icon_space_reserved()
+}
+
+/// Sets whether the summary of this preference can be copied to the clipboard by long pressing on the preference.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#setCopyingEnabled(boolean)>
+pub fn ListPreference::set_copying_enabled(self : ListPreference, enabled : Bool) -> Unit {
+  self.as_preference().set_copying_enabled(enabled)
+}
+
+/// Returns whether the summary of this preference can be copied to the clipboard by long pressing on the preference.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#isCopyingEnabled()>
+pub fn ListPreference::is_copying_enabled(self : ListPreference) -> Bool {
+  self.as_preference().is_copying_enabled()
+}
+
+/// Set a `SummaryProvider` that will be invoked whenever the summary of this preference is requested.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#setSummaryProvider(androidx.preference.Preference.SummaryProvider)>
+pub fn[T : IsPreference_SummaryProvider] ListPreference::set_summary_provider(self : ListPreference, summary_provider : T?) -> Unit {
+  self.as_preference().set_summary_provider(summary_provider)
+}
+
+/// Returns the `SummaryProvider` used to configure the summary of this preference.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#getSummaryProvider()>
+pub fn ListPreference::summary_provider(self : ListPreference) -> Preference_SummaryProvider[@JniRuntime.JObject]? {
+  self.as_preference().summary_provider()
+}
+
+/// Call this method after the user changes the preference, but before the internal state is set.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#callChangeListener(java.lang.Object)>
+pub fn[T : @JavaLang.IsObject] ListPreference::call_change_listener(self : ListPreference, new_value : T) -> Bool {
+  self.as_preference().call_change_listener(new_value)
+}
+
+/// Sets the callback to be invoked when this preference is changed by the user (but before the internal state has been updated).
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#setOnPreferenceChangeListener(androidx.preference.Preference.OnPreferenceChangeListener)>
+pub fn[T : IsPreference_OnPreferenceChangeListener] ListPreference::set_on_preference_change_listener(self : ListPreference, on_preference_change_listener : T?) -> Unit {
+  self.as_preference().set_on_preference_change_listener(on_preference_change_listener)
+}
+
+/// Returns the callback to be invoked when this preference is changed by the user (but before the internal state has been updated).
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#getOnPreferenceChangeListener()>
+pub fn ListPreference::on_preference_change_listener(self : ListPreference) -> Preference_OnPreferenceChangeListener? {
+  self.as_preference().on_preference_change_listener()
+}
+
+/// Sets the callback to be invoked when this preference is clicked.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#setOnPreferenceClickListener(androidx.preference.Preference.OnPreferenceClickListener)>
+pub fn[T : IsPreference_OnPreferenceClickListener] ListPreference::set_on_preference_click_listener(self : ListPreference, on_preference_click_listener : T?) -> Unit {
+  self.as_preference().set_on_preference_click_listener(on_preference_click_listener)
+}
+
+/// Returns the callback to be invoked when this preference is clicked.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#getOnPreferenceClickListener()>
+pub fn ListPreference::on_preference_click_listener(self : ListPreference) -> Preference_OnPreferenceClickListener? {
+  self.as_preference().on_preference_click_listener()
+}
+
+/// Used by Settings.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#performClick(android.view.View)>
+pub fn[T : @AndroidView.IsView] ListPreference::perform_click_view(self : ListPreference, view : T) -> Unit {
+  self.as_preference().perform_click_view(view)
+}
+
+/// Called when a click should be performed.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#performClick()>
+pub fn ListPreference::perform_click(self : ListPreference) -> Unit {
+  self.as_preference().perform_click()
+}
+
+/// Returns the `Context` of this preference.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#getContext()>
+pub fn ListPreference::context(self : ListPreference) -> @AndroidContent.Context {
+  self.as_preference().context()
+}
+
+/// Returns the `SharedPreferences` where this preference can read its value(s).
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#getSharedPreferences()>
+pub fn ListPreference::shared_preferences(self : ListPreference) -> @AndroidContent.SharedPreferences? {
+  self.as_preference().shared_preferences()
+}
+
+/// Compares preference objects based on order (if set), otherwise alphabetically on the titles.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#compareTo(androidx.preference.Preference)>
+pub fn[T : IsPreference] ListPreference::compare_to(self : ListPreference, another : T) -> Int {
+  self.as_preference().compare_to(another)
+}
+
+/// Should be called when the data of this `Preference` has changed.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#notifyChanged()>
+pub fn ListPreference::notify_changed(self : ListPreference) -> Unit {
+  self.as_preference().notify_changed()
+}
+
+/// Should be called when a preference has been added/removed from this group, or the ordering should be re-evaluated.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#notifyHierarchyChanged()>
+pub fn ListPreference::notify_hierarchy_changed(self : ListPreference) -> Unit {
+  self.as_preference().notify_hierarchy_changed()
+}
+
+/// Gets the `PreferenceManager` that manages this preference object's tree.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#getPreferenceManager()>
+pub fn ListPreference::preference_manager(self : ListPreference) -> PreferenceManager? {
+  self.as_preference().preference_manager()
+}
+
+/// Called when this preference has been attached to a preference hierarchy.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#onAttachedToHierarchy(androidx.preference.PreferenceManager)>
+pub fn[T : IsPreferenceManager] ListPreference::on_attached_to_hierarchy(self : ListPreference, preference_manager : T) -> Unit {
+  self.as_preference().on_attached_to_hierarchy(preference_manager)
+}
+
+/// Called from `PreferenceGroup` to pass in an ID for reuse.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#onAttachedToHierarchy(androidx.preference.PreferenceManager,%20long)>
+pub fn[T : IsPreferenceManager] ListPreference::on_attached_to_hierarchy_long(self : ListPreference, preference_manager : T, id : Int64) -> Unit {
+  self.as_preference().on_attached_to_hierarchy_long(preference_manager, id)
+}
+
+/// Called when the preference hierarchy has been attached to the list of preferences.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#onAttached()>
+pub fn ListPreference::on_attached(self : ListPreference) -> Unit {
+  self.as_preference().on_attached()
+}
+
+/// Called when the preference hierarchy has been detached from the list of preferences.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#onDetached()>
+pub fn ListPreference::on_detached(self : ListPreference) -> Unit {
+  self.as_preference().on_detached()
+}
+
+/// Finds a preference in the entire hierarchy (above or below this preference) with the given key.
+/// signature: <T:Landroidx/preference/Preference;>(Ljava/lang/String;)TT;
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#findPreferenceInHierarchy(java.lang.String)>
+pub fn ListPreference::find_preference_in_hierarchy(self : ListPreference, key : String) -> Preference? {
+  self.as_preference().find_preference_in_hierarchy(key)
+}
+
+/// Notifies any listening dependents of a change that affects the dependency.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#notifyDependencyChange(boolean)>
+pub fn ListPreference::notify_dependency_change(self : ListPreference, disable_dependents : Bool) -> Unit {
+  self.as_preference().notify_dependency_change(disable_dependents)
+}
+
+/// Called when the dependency changes.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#onDependencyChanged(androidx.preference.Preference,%20boolean)>
+pub fn[T : IsPreference] ListPreference::on_dependency_changed(self : ListPreference, dependency : T, disable_dependent : Bool) -> Unit {
+  self.as_preference().on_dependency_changed(dependency, disable_dependent)
+}
+
+/// Called when the implicit parent dependency changes.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#onParentChanged(androidx.preference.Preference,%20boolean)>
+pub fn[T : IsPreference] ListPreference::on_parent_changed(self : ListPreference, parent : T, disable_child : Bool) -> Unit {
+  self.as_preference().on_parent_changed(parent, disable_child)
+}
+
+/// Checks whether this preference's dependents should currently be disabled.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#shouldDisableDependents()>
+pub fn ListPreference::should_disable_dependents(self : ListPreference) -> Bool {
+  self.as_preference().should_disable_dependents()
+}
+
+/// Sets the key of a preference that this preference will depend on.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#setDependency(java.lang.String)>
+pub fn ListPreference::set_dependency(self : ListPreference, dependency_key : String?) -> Unit {
+  self.as_preference().set_dependency(dependency_key)
+}
+
+/// Returns the key of the dependency on this preference.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#getDependency()>
+pub fn ListPreference::dependency(self : ListPreference) -> String? {
+  self.as_preference().dependency()
+}
+
+/// Returns the `PreferenceGroup` which is this preference assigned to or `null` if this preference is not assigned to any group or is a root preference.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#getParent()>
+pub fn ListPreference::parent(self : ListPreference) -> PreferenceGroup? {
+  self.as_preference().parent()
+}
+
+/// Called when this preference is being removed from the hierarchy.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#onPrepareForRemoval()>
+pub fn ListPreference::on_prepare_for_removal(self : ListPreference) -> Unit {
+  self.as_preference().on_prepare_for_removal()
+}
+
+/// Sets the default value for this preference, which will be set either if persistence is off or persistence is on and the preference is not found in the persistent storage.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#setDefaultValue(java.lang.Object)>
+pub fn[T : @JavaLang.IsObject] ListPreference::set_default_value(self : ListPreference, default_value : T) -> Unit {
+  self.as_preference().set_default_value(default_value)
+}
+
+/// Implement this to set the initial value of the preference.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#onSetInitialValue(boolean,%20java.lang.Object)>
+pub fn[T : @JavaLang.IsObject] ListPreference::on_set_initial_value_bool_object(self : ListPreference, restore_persisted_value : Bool, default_value : T) -> Unit {
+  self.as_preference().on_set_initial_value_bool_object(restore_persisted_value, default_value)
+}
+
+/// Attempts to persist a `String` if this preference is persistent.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#persistString(java.lang.String)>
+pub fn ListPreference::persist_string(self : ListPreference, value : String) -> Bool {
+  self.as_preference().persist_string(value)
+}
+
+/// Attempts to get a persisted set of Strings if this preference is persistent.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#getPersistedString(java.lang.String)>
+pub fn ListPreference::get_persisted_string(self : ListPreference, default_return_value : String) -> String? {
+  self.as_preference().get_persisted_string(default_return_value)
+}
+
+/// Attempts to persist a set of Strings if this preference is persistent.
+/// signature: (Ljava/util/Set<Ljava/lang/String;>;)Z
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#persistStringSet(java.util.Set)>
+pub fn[T : @JavaUtil.IsSet] ListPreference::persist_string_set(self : ListPreference, values : T) -> Bool {
+  self.as_preference().persist_string_set(values)
+}
+
+/// Attempts to get a persisted set of Strings if this preference is persistent.
+/// signature: (Ljava/util/Set<Ljava/lang/String;>;)Ljava/util/Set<Ljava/lang/String;>;
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#getPersistedStringSet(java.util.Set)>
+pub fn[T : @JavaUtil.IsSet] ListPreference::get_persisted_string_set(self : ListPreference, default_return_value : T) -> @JavaUtil.Set[@JavaLang.JString]? {
+  self.as_preference().get_persisted_string_set(default_return_value)
+}
+
+/// Attempts to persist an `Integer` if this preference is persistent.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#persistInt(int)>
+pub fn ListPreference::persist_int(self : ListPreference, value : Int) -> Bool {
+  self.as_preference().persist_int(value)
+}
+
+/// Attempts to get a persisted `Integer` if this preference is persistent.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#getPersistedInt(int)>
+pub fn ListPreference::get_persisted_int(self : ListPreference, default_return_value : Int) -> Int {
+  self.as_preference().get_persisted_int(default_return_value)
+}
+
+/// Attempts to persist a `Float` if this preference is persistent.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#persistFloat(float)>
+pub fn ListPreference::persist_float(self : ListPreference, value : Float) -> Bool {
+  self.as_preference().persist_float(value)
+}
+
+/// Attempts to get a persisted `Float` if this preference is persistent.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#getPersistedFloat(float)>
+pub fn ListPreference::get_persisted_float(self : ListPreference, default_return_value : Float) -> Float {
+  self.as_preference().get_persisted_float(default_return_value)
+}
+
+/// Attempts to persist a `Long` if this preference is persistent.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#persistLong(long)>
+pub fn ListPreference::persist_long(self : ListPreference, value : Int64) -> Bool {
+  self.as_preference().persist_long(value)
+}
+
+/// Attempts to get a persisted `Long` if this preference is persistent.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#getPersistedLong(long)>
+pub fn ListPreference::get_persisted_long(self : ListPreference, default_return_value : Int64) -> Int64 {
+  self.as_preference().get_persisted_long(default_return_value)
+}
+
+/// Attempts to persist a `Boolean` if this preference is persistent.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#persistBoolean(boolean)>
+pub fn ListPreference::persist_boolean(self : ListPreference, value : Bool) -> Bool {
+  self.as_preference().persist_boolean(value)
+}
+
+/// Attempts to get a persisted `Boolean` if this preference is persistent.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#getPersistedBoolean(boolean)>
+pub fn ListPreference::get_persisted_boolean(self : ListPreference, default_return_value : Bool) -> Bool {
+  self.as_preference().get_persisted_boolean(default_return_value)
+}
+
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#toString()>
+pub fn ListPreference::to_string_(self : ListPreference) -> String {
+  self.as_preference().to_string_()
+}
+
+/// Store this preference hierarchy's frozen state into the given container.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#saveHierarchyState(android.os.Bundle)>
+pub fn[T : @AndroidOs.IsBundle] ListPreference::save_hierarchy_state(self : ListPreference, container : T) -> Unit {
+  self.as_preference().save_hierarchy_state(container)
+}
+
+/// Restore this preference hierarchy's previously saved state from the given container.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#restoreHierarchyState(android.os.Bundle)>
+pub fn[T : @AndroidOs.IsBundle] ListPreference::restore_hierarchy_state(self : ListPreference, container : T) -> Unit {
+  self.as_preference().restore_hierarchy_state(container)
+}
+
+/// Initializes an `android.view.accessibility.AccessibilityNodeInfo` with information about the View for this preference.
+/// Docs: <https://developer.android.com/reference/androidx/preference/Preference#onInitializeAccessibilityNodeInfo(androidx.core.view.accessibility.AccessibilityNodeInfoCompat)>
+pub fn[T : @AndroidxCoreViewAccessibility.IsAccessibilityNodeInfoCompat] ListPreference::on_initialize_accessibility_node_info(self : ListPreference, info : T) -> Unit {
+  self.as_preference().on_initialize_accessibility_node_info(info)
+}
+

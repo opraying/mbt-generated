@@ -1,0 +1,5 @@
+class mbt/sub/com/google/android/material/navigation/NavigationBarView$OnItemSelectedListener
+super java/lang/Object
+iface com/google/android/material/navigation/NavigationBarView$OnItemSelectedListener
+ctor ()V
+method onNavigationItemSelected (Landroid/view/MenuItem;)Z on_navigation_item_selected own

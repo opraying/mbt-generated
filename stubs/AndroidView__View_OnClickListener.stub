@@ -1,0 +1,5 @@
+class mbt/sub/android/view/View$OnClickListener
+super java/lang/Object
+iface android/view/View$OnClickListener
+ctor ()V
+method onClick (Landroid/view/View;)V on_click own

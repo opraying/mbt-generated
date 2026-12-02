@@ -1,0 +1,84 @@
+/// Docs: <https://developer.android.com/reference/androidx/core/app/NotificationCompat.Action.SemanticAction>
+/// java: androidx.core.app.NotificationCompat$Action$SemanticAction
+pub struct NotificationCompat_Action_SemanticAction(@JniRuntime.JObject)
+
+pub impl @JniRuntime.JavaObject for NotificationCompat_Action_SemanticAction with as_jobject(self) {
+  self.0
+}
+
+pub impl @JniRuntime.JavaObject for NotificationCompat_Action_SemanticAction with from_jobject(obj) {
+  NotificationCompat_Action_SemanticAction(obj)
+}
+
+pub impl @JniRuntime.JavaObject for NotificationCompat_Action_SemanticAction with static_class_name() {
+  Some(b"androidx/core/app/NotificationCompat$Action$SemanticAction")
+}
+
+pub impl Eq for NotificationCompat_Action_SemanticAction with equal(self, other) {
+  self.0 == other.0
+}
+
+pub impl Hash for NotificationCompat_Action_SemanticAction with hash_combine(self, hasher) {
+  hasher.combine_int(self.0.hash())
+}
+
+pub impl Show for NotificationCompat_Action_SemanticAction with output(self, logger) {
+  logger.write_string(self.0.to_string())
+}
+
+pub extend NotificationCompat_Action_SemanticAction with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+
+pub extend NotificationCompat_Action_SemanticAction with Eq::{equal, not_equal}
+
+pub extend NotificationCompat_Action_SemanticAction with Hash::{hash_combine, hash}
+
+pub extend NotificationCompat_Action_SemanticAction with Show::{output, to_string}
+
+pub impl @debug.Debug for NotificationCompat_Action_SemanticAction with to_repr(self) {
+  @debug.Repr::opaque_("NotificationCompat_Action_SemanticAction", @debug.Repr::literal(self.0.to_string()))
+}
+
+pub extend NotificationCompat_Action_SemanticAction with @debug.Debug::{to_repr}
+
+pub(open) trait IsNotificationCompat_Action_SemanticAction {
+  as_notification_compat_action_semantic_action(Self) -> NotificationCompat_Action_SemanticAction
+}
+
+pub impl IsNotificationCompat_Action_SemanticAction for NotificationCompat_Action_SemanticAction with as_notification_compat_action_semantic_action(self) {
+  self
+}
+
+pub extend NotificationCompat_Action_SemanticAction with IsNotificationCompat_Action_SemanticAction::{as_notification_compat_action_semantic_action}
+
+pub impl @JavaLang.IsObject for NotificationCompat_Action_SemanticAction with as_object(self) {
+  @JavaLang.Object::from_jobject(self.0)
+}
+
+pub extend NotificationCompat_Action_SemanticAction with @JavaLang.IsObject::{as_object}
+
+pub impl @JavaLangAnnotation.IsAnnotation for NotificationCompat_Action_SemanticAction with as_annotation(self) {
+  @JavaLangAnnotation.Annotation::from_jobject(self.0)
+}
+
+pub extend NotificationCompat_Action_SemanticAction with @JavaLangAnnotation.IsAnnotation::{as_annotation}
+
+pub fn[T : @JniRuntime.JavaObject] NotificationCompat_Action_SemanticAction::cast(obj : T) -> NotificationCompat_Action_SemanticAction? {
+  @JniRuntime.cast(obj.as_jobject())
+}
+
+///|
+/// Proxy implementing `androidx.core.app.NotificationCompat$Action$SemanticAction.annotationType`.
+pub fn NotificationCompat_Action_SemanticAction::implement(annotation_type : () -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> NotificationCompat_Action_SemanticAction raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/core/app/NotificationCompat$Action$SemanticAction"], (__sig, _args) => {
+    if __sig == "annotationType()Ljava/lang/Class;" {
+      match annotation_type() {
+        None => None
+        Some(__v) => Some(__v.as_jobject())
+      }
+    } else {
+      None
+    }
+  })
+  NotificationCompat_Action_SemanticAction::from_jobject(__proxy)
+}
+

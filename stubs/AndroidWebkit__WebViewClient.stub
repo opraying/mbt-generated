@@ -1,0 +1,11 @@
+class mbt/sub/android/webkit/WebViewClient
+super android/webkit/WebViewClient
+ctor ()V
+method shouldOverrideUrlLoading (Landroid/webkit/WebView;Ljava/lang/String;)Z should_override_url_loading own
+method shouldOverrideUrlLoading (Landroid/webkit/WebView;Landroid/webkit/WebResourceRequest;)Z should_override_url_loading_web_resource_request own
+method onPageStarted (Landroid/webkit/WebView;Ljava/lang/String;Landroid/graphics/Bitmap;)V on_page_started super
+method onPageFinished (Landroid/webkit/WebView;Ljava/lang/String;)V on_page_finished super
+method shouldInterceptRequest (Landroid/webkit/WebView;Ljava/lang/String;)Landroid/webkit/WebResourceResponse; should_intercept_request own
+method shouldInterceptRequest (Landroid/webkit/WebView;Landroid/webkit/WebResourceRequest;)Landroid/webkit/WebResourceResponse; should_intercept_request_web_resource_request own
+method onReceivedError (Landroid/webkit/WebView;ILjava/lang/String;Ljava/lang/String;)V on_received_error super
+method onReceivedError (Landroid/webkit/WebView;Landroid/webkit/WebResourceRequest;Landroid/webkit/WebResourceError;)V on_received_error_web_resource_request_web_resource_error super

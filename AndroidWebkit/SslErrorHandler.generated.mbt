@@ -1,0 +1,274 @@
+/// Represents a request for handling an SSL error.
+/// Docs: <https://developer.android.com/reference/android/webkit/SslErrorHandler>
+/// java: android.webkit.SslErrorHandler
+pub struct SslErrorHandler(@JniRuntime.JObject)
+
+pub impl @JniRuntime.JavaObject for SslErrorHandler with as_jobject(self) {
+  self.0
+}
+
+pub impl @JniRuntime.JavaObject for SslErrorHandler with from_jobject(obj) {
+  SslErrorHandler(obj)
+}
+
+pub impl @JniRuntime.JavaObject for SslErrorHandler with static_class_name() {
+  Some(b"android/webkit/SslErrorHandler")
+}
+
+pub impl Eq for SslErrorHandler with equal(self, other) {
+  self.0 == other.0
+}
+
+pub impl Hash for SslErrorHandler with hash_combine(self, hasher) {
+  hasher.combine_int(self.0.hash())
+}
+
+pub impl Show for SslErrorHandler with output(self, logger) {
+  logger.write_string(self.0.to_string())
+}
+
+pub extend SslErrorHandler with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+
+pub extend SslErrorHandler with Eq::{equal, not_equal}
+
+pub extend SslErrorHandler with Hash::{hash_combine, hash}
+
+pub extend SslErrorHandler with Show::{output, to_string}
+
+pub impl @debug.Debug for SslErrorHandler with to_repr(self) {
+  @debug.Repr::opaque_("SslErrorHandler", @debug.Repr::literal(self.0.to_string()))
+}
+
+pub extend SslErrorHandler with @debug.Debug::{to_repr}
+
+pub(open) trait IsSslErrorHandler {
+  as_ssl_error_handler(Self) -> SslErrorHandler
+}
+
+pub impl IsSslErrorHandler for SslErrorHandler with as_ssl_error_handler(self) {
+  self
+}
+
+pub extend SslErrorHandler with IsSslErrorHandler::{as_ssl_error_handler}
+
+pub impl @AndroidOs.IsHandler for SslErrorHandler with as_handler(self) {
+  @AndroidOs.Handler::from_jobject(self.0)
+}
+
+pub extend SslErrorHandler with @AndroidOs.IsHandler::{as_handler}
+
+pub impl @JavaLang.IsObject for SslErrorHandler with as_object(self) {
+  @JavaLang.Object::from_jobject(self.0)
+}
+
+pub extend SslErrorHandler with @JavaLang.IsObject::{as_object}
+
+let m_ssl_error_handler__cancel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/webkit/SslErrorHandler", b"cancel", b"()V", false)
+/// Instructs the `WebView` that encountered the SSL certificate error to terminate communication with the server.
+/// Docs: <https://developer.android.com/reference/android/webkit/SslErrorHandler#cancel()>
+pub fn SslErrorHandler::cancel(self : SslErrorHandler) -> Unit {
+  m_ssl_error_handler__cancel.invoke_void_0(self.0)
+}
+
+let m_ssl_error_handler__proceed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/webkit/SslErrorHandler", b"proceed", b"()V", false)
+/// Instructs the `WebView` that encountered the SSL certificate error to ignore the error and continue communicating with the server.
+/// Docs: <https://developer.android.com/reference/android/webkit/SslErrorHandler#proceed()>
+pub fn SslErrorHandler::proceed(self : SslErrorHandler) -> Unit {
+  m_ssl_error_handler__proceed.invoke_void_0(self.0)
+}
+
+pub fn[T : @JniRuntime.JavaObject] SslErrorHandler::cast(obj : T) -> SslErrorHandler? {
+  @JniRuntime.cast(obj.as_jobject())
+}
+
+/// Subclasses must implement this to receive messages.
+/// Docs: <https://developer.android.com/reference/android/os/Handler#handleMessage(android.os.Message)>
+pub fn[T : @AndroidOs.IsMessage] SslErrorHandler::handle_message(self : SslErrorHandler, msg : T) -> Unit {
+  self.as_handler().handle_message(msg)
+}
+
+/// Handle system messages here.
+/// Docs: <https://developer.android.com/reference/android/os/Handler#dispatchMessage(android.os.Message)>
+pub fn[T : @AndroidOs.IsMessage] SslErrorHandler::dispatch_message(self : SslErrorHandler, msg : T) -> Unit {
+  self.as_handler().dispatch_message(msg)
+}
+
+/// Returns a string representing the name of the specified message.
+/// Docs: <https://developer.android.com/reference/android/os/Handler#getMessageName(android.os.Message)>
+pub fn[T : @AndroidOs.IsMessage] SslErrorHandler::get_message_name(self : SslErrorHandler, message : T) -> String {
+  self.as_handler().get_message_name(message)
+}
+
+/// Returns a new `android.os.Message Message` from the global message pool.
+/// Docs: <https://developer.android.com/reference/android/os/Handler#obtainMessage()>
+pub fn SslErrorHandler::obtain_message(self : SslErrorHandler) -> @AndroidOs.Message {
+  self.as_handler().obtain_message()
+}
+
+/// Same as `#obtainMessage()`, except that it also sets the what member of the returned Message.
+/// Docs: <https://developer.android.com/reference/android/os/Handler#obtainMessage(int)>
+pub fn SslErrorHandler::obtain_message_int(self : SslErrorHandler, what : Int) -> @AndroidOs.Message {
+  self.as_handler().obtain_message_int(what)
+}
+
+/// Same as `#obtainMessage()`, except that it also sets the what and obj members of the returned Message.
+/// Docs: <https://developer.android.com/reference/android/os/Handler#obtainMessage(int,%20java.lang.Object)>
+pub fn[T : @JavaLang.IsObject] SslErrorHandler::obtain_message_int_object(self : SslErrorHandler, what : Int, obj : T?) -> @AndroidOs.Message {
+  self.as_handler().obtain_message_int_object(what, obj)
+}
+
+/// Same as `#obtainMessage()`, except that it also sets the what, arg1 and arg2 members of the returned Message.
+/// Docs: <https://developer.android.com/reference/android/os/Handler#obtainMessage(int,%20int,%20int)>
+pub fn SslErrorHandler::obtain_message_int_int_int(self : SslErrorHandler, what : Int, arg1 : Int, arg2 : Int) -> @AndroidOs.Message {
+  self.as_handler().obtain_message_int_int_int(what, arg1, arg2)
+}
+
+/// Same as `#obtainMessage()`, except that it also sets the what, obj, arg1,and arg2 values on the returned Message.
+/// Docs: <https://developer.android.com/reference/android/os/Handler#obtainMessage(int,%20int,%20int,%20java.lang.Object)>
+pub fn[T : @JavaLang.IsObject] SslErrorHandler::obtain_message_int_int_int_object(self : SslErrorHandler, what : Int, arg1 : Int, arg2 : Int, obj : T?) -> @AndroidOs.Message {
+  self.as_handler().obtain_message_int_int_int_object(what, arg1, arg2, obj)
+}
+
+/// Causes the Runnable r to be added to the message queue.
+/// Docs: <https://developer.android.com/reference/android/os/Handler#post(java.lang.Runnable)>
+pub fn[T : @JavaLang.IsRunnable] SslErrorHandler::post(self : SslErrorHandler, r : T) -> Bool {
+  self.as_handler().post(r)
+}
+
+/// Causes the Runnable r to be added to the message queue, to be run at a specific time given by uptimeMillis.
+/// Docs: <https://developer.android.com/reference/android/os/Handler#postAtTime(java.lang.Runnable,%20long)>
+pub fn[T : @JavaLang.IsRunnable] SslErrorHandler::post_at_time(self : SslErrorHandler, r : T, uptime_millis : Int64) -> Bool {
+  self.as_handler().post_at_time(r, uptime_millis)
+}
+
+/// Causes the Runnable r to be added to the message queue, to be run at a specific time given by uptimeMillis.
+/// Docs: <https://developer.android.com/reference/android/os/Handler#postAtTime(java.lang.Runnable,%20java.lang.Object,%20long)>
+pub fn[T0 : @JavaLang.IsRunnable, T1 : @JavaLang.IsObject] SslErrorHandler::post_at_time_object_long(self : SslErrorHandler, r : T0, token : T1?, uptime_millis : Int64) -> Bool {
+  self.as_handler().post_at_time_object_long(r, token, uptime_millis)
+}
+
+/// Causes the Runnable r to be added to the message queue, to be run after the specified amount of time elapses.
+/// Docs: <https://developer.android.com/reference/android/os/Handler#postDelayed(java.lang.Runnable,%20long)>
+pub fn[T : @JavaLang.IsRunnable] SslErrorHandler::post_delayed(self : SslErrorHandler, r : T, delay_millis : Int64) -> Bool {
+  self.as_handler().post_delayed(r, delay_millis)
+}
+
+/// Causes the Runnable r to be added to the message queue, to be run after the specified amount of time elapses.
+/// Since: Android 28 (API 28) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/os/Handler#postDelayed(java.lang.Runnable,%20java.lang.Object,%20long)>
+pub fn[T0 : @JavaLang.IsRunnable, T1 : @JavaLang.IsObject] SslErrorHandler::post_delayed_object_long(self : SslErrorHandler, r : T0, token : T1?, delay_millis : Int64) -> Bool raise @JniRuntime.JniError {
+  self.as_handler().post_delayed_object_long(r, token, delay_millis)
+}
+
+/// Posts a message to an object that implements Runnable.
+/// Docs: <https://developer.android.com/reference/android/os/Handler#postAtFrontOfQueue(java.lang.Runnable)>
+pub fn[T : @JavaLang.IsRunnable] SslErrorHandler::post_at_front_of_queue(self : SslErrorHandler, r : T) -> Bool {
+  self.as_handler().post_at_front_of_queue(r)
+}
+
+/// Remove any pending posts of Runnable r that are in the message queue.
+/// Docs: <https://developer.android.com/reference/android/os/Handler#removeCallbacks(java.lang.Runnable)>
+pub fn[T : @JavaLang.IsRunnable] SslErrorHandler::remove_callbacks(self : SslErrorHandler, r : T) -> Unit {
+  self.as_handler().remove_callbacks(r)
+}
+
+/// Remove any pending posts of Runnable r with Object token that are in the message queue.
+/// Docs: <https://developer.android.com/reference/android/os/Handler#removeCallbacks(java.lang.Runnable,%20java.lang.Object)>
+pub fn[T0 : @JavaLang.IsRunnable, T1 : @JavaLang.IsObject] SslErrorHandler::remove_callbacks_object(self : SslErrorHandler, r : T0, token : T1?) -> Unit {
+  self.as_handler().remove_callbacks_object(r, token)
+}
+
+/// Pushes a message onto the end of the message queue after all pending messages before the current time.
+/// Docs: <https://developer.android.com/reference/android/os/Handler#sendMessage(android.os.Message)>
+pub fn[T : @AndroidOs.IsMessage] SslErrorHandler::send_message(self : SslErrorHandler, msg : T) -> Bool {
+  self.as_handler().send_message(msg)
+}
+
+/// Sends a Message containing only the what value.
+/// Docs: <https://developer.android.com/reference/android/os/Handler#sendEmptyMessage(int)>
+pub fn SslErrorHandler::send_empty_message(self : SslErrorHandler, what : Int) -> Bool {
+  self.as_handler().send_empty_message(what)
+}
+
+/// Sends a Message containing only the what value, to be delivered after the specified amount of time elapses.
+/// Docs: <https://developer.android.com/reference/android/os/Handler#sendEmptyMessageDelayed(int,%20long)>
+pub fn SslErrorHandler::send_empty_message_delayed(self : SslErrorHandler, what : Int, delay_millis : Int64) -> Bool {
+  self.as_handler().send_empty_message_delayed(what, delay_millis)
+}
+
+/// Sends a Message containing only the what value, to be delivered at a specific time.
+/// Docs: <https://developer.android.com/reference/android/os/Handler#sendEmptyMessageAtTime(int,%20long)>
+pub fn SslErrorHandler::send_empty_message_at_time(self : SslErrorHandler, what : Int, uptime_millis : Int64) -> Bool {
+  self.as_handler().send_empty_message_at_time(what, uptime_millis)
+}
+
+/// Enqueue a message into the message queue after all pending messages before (current time + delayMillis).
+/// Docs: <https://developer.android.com/reference/android/os/Handler#sendMessageDelayed(android.os.Message,%20long)>
+pub fn[T : @AndroidOs.IsMessage] SslErrorHandler::send_message_delayed(self : SslErrorHandler, msg : T, delay_millis : Int64) -> Bool {
+  self.as_handler().send_message_delayed(msg, delay_millis)
+}
+
+/// Enqueue a message into the message queue after all pending messages before the absolute time (in milliseconds) uptimeMillis.
+/// Docs: <https://developer.android.com/reference/android/os/Handler#sendMessageAtTime(android.os.Message,%20long)>
+pub fn[T : @AndroidOs.IsMessage] SslErrorHandler::send_message_at_time(self : SslErrorHandler, msg : T, uptime_millis : Int64) -> Bool {
+  self.as_handler().send_message_at_time(msg, uptime_millis)
+}
+
+/// Enqueue a message at the front of the message queue, to be processed on the next iteration of the message loop.
+/// Docs: <https://developer.android.com/reference/android/os/Handler#sendMessageAtFrontOfQueue(android.os.Message)>
+pub fn[T : @AndroidOs.IsMessage] SslErrorHandler::send_message_at_front_of_queue(self : SslErrorHandler, msg : T) -> Bool {
+  self.as_handler().send_message_at_front_of_queue(msg)
+}
+
+/// Remove any pending posts of messages with code 'what' that are in the message queue.
+/// Docs: <https://developer.android.com/reference/android/os/Handler#removeMessages(int)>
+pub fn SslErrorHandler::remove_messages(self : SslErrorHandler, what : Int) -> Unit {
+  self.as_handler().remove_messages(what)
+}
+
+/// Remove any pending posts of messages with code 'what' and whose obj is 'object' that are in the message queue.
+/// Docs: <https://developer.android.com/reference/android/os/Handler#removeMessages(int,%20java.lang.Object)>
+pub fn[T : @JavaLang.IsObject] SslErrorHandler::remove_messages_object(self : SslErrorHandler, what : Int, object : T?) -> Unit {
+  self.as_handler().remove_messages_object(what, object)
+}
+
+/// Remove any pending posts of callbacks and sent messages whose obj is token.
+/// Docs: <https://developer.android.com/reference/android/os/Handler#removeCallbacksAndMessages(java.lang.Object)>
+pub fn[T : @JavaLang.IsObject] SslErrorHandler::remove_callbacks_and_messages(self : SslErrorHandler, token : T?) -> Unit {
+  self.as_handler().remove_callbacks_and_messages(token)
+}
+
+/// Check if there are any pending posts of messages with code 'what' in the message queue.
+/// Docs: <https://developer.android.com/reference/android/os/Handler#hasMessages(int)>
+pub fn SslErrorHandler::has_messages(self : SslErrorHandler, what : Int) -> Bool {
+  self.as_handler().has_messages(what)
+}
+
+/// Check if there are any pending posts of messages with code 'what' and whose obj is 'object' in the message queue.
+/// Docs: <https://developer.android.com/reference/android/os/Handler#hasMessages(int,%20java.lang.Object)>
+pub fn[T : @JavaLang.IsObject] SslErrorHandler::has_messages_object(self : SslErrorHandler, what : Int, object : T?) -> Bool {
+  self.as_handler().has_messages_object(what, object)
+}
+
+/// Check if there are any pending posts of messages with callback r in the message queue.
+/// Since: Android 29 (API 29) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/os/Handler#hasCallbacks(java.lang.Runnable)>
+pub fn[T : @JavaLang.IsRunnable] SslErrorHandler::has_callbacks(self : SslErrorHandler, r : T) -> Bool raise @JniRuntime.JniError {
+  self.as_handler().has_callbacks(r)
+}
+
+/// Docs: <https://developer.android.com/reference/android/os/Handler#getLooper()>
+pub fn SslErrorHandler::looper(self : SslErrorHandler) -> @AndroidOs.Looper {
+  self.as_handler().looper()
+}
+
+/// Docs: <https://developer.android.com/reference/android/os/Handler#dump(android.util.Printer,%20java.lang.String)>
+pub fn[T : @AndroidUtil.IsPrinter] SslErrorHandler::dump(self : SslErrorHandler, pw : T, prefix : String) -> Unit {
+  self.as_handler().dump(pw, prefix)
+}
+
+/// Docs: <https://developer.android.com/reference/android/os/Handler#toString()>
+pub fn SslErrorHandler::to_string_(self : SslErrorHandler) -> String? {
+  self.as_handler().to_string_()
+}
+

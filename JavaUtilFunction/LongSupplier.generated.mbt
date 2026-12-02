@@ -1,0 +1,52 @@
+/// java: java.util.function.LongSupplier
+/// shell: name only
+pub struct LongSupplier(@JniRuntime.JObject)
+
+pub impl @JniRuntime.JavaObject for LongSupplier with as_jobject(self) {
+  self.0
+}
+
+pub impl @JniRuntime.JavaObject for LongSupplier with from_jobject(obj) {
+  LongSupplier(obj)
+}
+
+pub impl @JniRuntime.JavaObject for LongSupplier with static_class_name() {
+  Some(b"java/util/function/LongSupplier")
+}
+
+pub impl Eq for LongSupplier with equal(self, other) {
+  self.0 == other.0
+}
+
+pub impl Hash for LongSupplier with hash_combine(self, hasher) {
+  hasher.combine_int(self.0.hash())
+}
+
+pub impl Show for LongSupplier with output(self, logger) {
+  logger.write_string(self.0.to_string())
+}
+
+pub extend LongSupplier with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+
+pub extend LongSupplier with Eq::{equal, not_equal}
+
+pub extend LongSupplier with Hash::{hash_combine, hash}
+
+pub extend LongSupplier with Show::{output, to_string}
+
+pub impl @debug.Debug for LongSupplier with to_repr(self) {
+  @debug.Repr::opaque_("LongSupplier", @debug.Repr::literal(self.0.to_string()))
+}
+
+pub extend LongSupplier with @debug.Debug::{to_repr}
+
+pub(open) trait IsLongSupplier {
+  as_long_supplier(Self) -> LongSupplier
+}
+
+pub impl IsLongSupplier for LongSupplier with as_long_supplier(self) {
+  self
+}
+
+pub extend LongSupplier with IsLongSupplier::{as_long_supplier}
+

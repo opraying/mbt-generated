@@ -1,0 +1,100 @@
+/// Interface for indicating that a component will be supplying `MenuItem`s to the component owning the app bar.
+/// Docs: <https://developer.android.com/reference/androidx/core/view/MenuProvider>
+/// java: androidx.core.view.MenuProvider
+pub struct MenuProvider(@JniRuntime.JObject)
+
+pub impl @JniRuntime.JavaObject for MenuProvider with as_jobject(self) {
+  self.0
+}
+
+pub impl @JniRuntime.JavaObject for MenuProvider with from_jobject(obj) {
+  MenuProvider(obj)
+}
+
+pub impl @JniRuntime.JavaObject for MenuProvider with static_class_name() {
+  Some(b"androidx/core/view/MenuProvider")
+}
+
+pub impl Eq for MenuProvider with equal(self, other) {
+  self.0 == other.0
+}
+
+pub impl Hash for MenuProvider with hash_combine(self, hasher) {
+  hasher.combine_int(self.0.hash())
+}
+
+pub impl Show for MenuProvider with output(self, logger) {
+  logger.write_string(self.0.to_string())
+}
+
+pub extend MenuProvider with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+
+pub extend MenuProvider with Eq::{equal, not_equal}
+
+pub extend MenuProvider with Hash::{hash_combine, hash}
+
+pub extend MenuProvider with Show::{output, to_string}
+
+pub impl @debug.Debug for MenuProvider with to_repr(self) {
+  @debug.Repr::opaque_("MenuProvider", @debug.Repr::literal(self.0.to_string()))
+}
+
+pub extend MenuProvider with @debug.Debug::{to_repr}
+
+pub(open) trait IsMenuProvider {
+  as_menu_provider(Self) -> MenuProvider
+}
+
+pub impl IsMenuProvider for MenuProvider with as_menu_provider(self) {
+  self
+}
+
+pub extend MenuProvider with IsMenuProvider::{as_menu_provider}
+
+pub impl @JavaLang.IsObject for MenuProvider with as_object(self) {
+  @JavaLang.Object::from_jobject(self.0)
+}
+
+pub extend MenuProvider with @JavaLang.IsObject::{as_object}
+
+let m_menu_provider__on_create_menu : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/core/view/MenuProvider", b"onCreateMenu", b"(Landroid/view/Menu;Landroid/view/MenuInflater;)V", false)
+/// Called by the `MenuHost` to allow the `MenuProvider` to inflate `MenuItem`s into the menu.
+/// Docs: <https://developer.android.com/reference/androidx/core/view/MenuProvider#onCreateMenu(android.view.Menu,%20android.view.MenuInflater)>
+pub fn[T0 : @AndroidView.IsMenu, T1 : @AndroidView.IsMenuInflater] MenuProvider::on_create_menu(self : MenuProvider, menu : T0, menu_inflater : T1) -> Unit {
+  let args = m_menu_provider__on_create_menu.borrow_args(2)
+  let held0 = menu.as_menu().as_jobject()
+  args.set_obj(0, held0)
+  let held1 = menu_inflater.as_menu_inflater().as_jobject()
+  args.set_obj(1, held1)
+  m_menu_provider__on_create_menu.invoke_void(self.0, args)
+  m_menu_provider__on_create_menu.release_args()
+  @JniRuntime.keepalive(held0)
+  @JniRuntime.keepalive(held1)
+}
+
+let m_menu_provider__on_menu_closed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/core/view/MenuProvider", b"onMenuClosed", b"(Landroid/view/Menu;)V", false)
+/// Called by the `MenuHost` when the `Menu` is closed.
+/// Docs: <https://developer.android.com/reference/androidx/core/view/MenuProvider#onMenuClosed(android.view.Menu)>
+pub fn[T : @AndroidView.IsMenu] MenuProvider::on_menu_closed(self : MenuProvider, menu : T) -> Unit {
+  m_menu_provider__on_menu_closed.invoke_void_obj(self.0, menu.as_menu().as_jobject())
+}
+
+let m_menu_provider__on_menu_item_selected : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/core/view/MenuProvider", b"onMenuItemSelected", b"(Landroid/view/MenuItem;)Z", false)
+/// Called by the `MenuHost` when a `MenuItem` is selected from the menu.
+/// Docs: <https://developer.android.com/reference/androidx/core/view/MenuProvider#onMenuItemSelected(android.view.MenuItem)>
+pub fn[T : @AndroidView.IsMenuItem] MenuProvider::on_menu_item_selected(self : MenuProvider, menu_item : T) -> Bool {
+  let value = m_menu_provider__on_menu_item_selected.invoke_bool_obj(self.0, menu_item.as_menu_item().as_jobject())
+  value
+}
+
+let m_menu_provider__on_prepare_menu : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/core/view/MenuProvider", b"onPrepareMenu", b"(Landroid/view/Menu;)V", false)
+/// Called by the `MenuHost` right before the `Menu` is shown.
+/// Docs: <https://developer.android.com/reference/androidx/core/view/MenuProvider#onPrepareMenu(android.view.Menu)>
+pub fn[T : @AndroidView.IsMenu] MenuProvider::on_prepare_menu(self : MenuProvider, menu : T) -> Unit {
+  m_menu_provider__on_prepare_menu.invoke_void_obj(self.0, menu.as_menu().as_jobject())
+}
+
+pub fn[T : @JniRuntime.JavaObject] MenuProvider::cast(obj : T) -> MenuProvider? {
+  @JniRuntime.cast(obj.as_jobject())
+}
+

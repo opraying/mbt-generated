@@ -1,0 +1,77 @@
+/// Interface definition for a callback to be invoked when this view is attached or detached from its window.
+/// Docs: <https://developer.android.com/reference/android/view/View.OnAttachStateChangeListener>
+/// java: android.view.View$OnAttachStateChangeListener
+pub struct View_OnAttachStateChangeListener(@JniRuntime.JObject)
+
+pub impl @JniRuntime.JavaObject for View_OnAttachStateChangeListener with as_jobject(self) {
+  self.0
+}
+
+pub impl @JniRuntime.JavaObject for View_OnAttachStateChangeListener with from_jobject(obj) {
+  View_OnAttachStateChangeListener(obj)
+}
+
+pub impl @JniRuntime.JavaObject for View_OnAttachStateChangeListener with static_class_name() {
+  Some(b"android/view/View$OnAttachStateChangeListener")
+}
+
+pub impl Eq for View_OnAttachStateChangeListener with equal(self, other) {
+  self.0 == other.0
+}
+
+pub impl Hash for View_OnAttachStateChangeListener with hash_combine(self, hasher) {
+  hasher.combine_int(self.0.hash())
+}
+
+pub impl Show for View_OnAttachStateChangeListener with output(self, logger) {
+  logger.write_string(self.0.to_string())
+}
+
+pub extend View_OnAttachStateChangeListener with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+
+pub extend View_OnAttachStateChangeListener with Eq::{equal, not_equal}
+
+pub extend View_OnAttachStateChangeListener with Hash::{hash_combine, hash}
+
+pub extend View_OnAttachStateChangeListener with Show::{output, to_string}
+
+pub impl @debug.Debug for View_OnAttachStateChangeListener with to_repr(self) {
+  @debug.Repr::opaque_("View_OnAttachStateChangeListener", @debug.Repr::literal(self.0.to_string()))
+}
+
+pub extend View_OnAttachStateChangeListener with @debug.Debug::{to_repr}
+
+pub(open) trait IsView_OnAttachStateChangeListener {
+  as_view_on_attach_state_change_listener(Self) -> View_OnAttachStateChangeListener
+}
+
+pub impl IsView_OnAttachStateChangeListener for View_OnAttachStateChangeListener with as_view_on_attach_state_change_listener(self) {
+  self
+}
+
+pub extend View_OnAttachStateChangeListener with IsView_OnAttachStateChangeListener::{as_view_on_attach_state_change_listener}
+
+pub impl @JavaLang.IsObject for View_OnAttachStateChangeListener with as_object(self) {
+  @JavaLang.Object::from_jobject(self.0)
+}
+
+pub extend View_OnAttachStateChangeListener with @JavaLang.IsObject::{as_object}
+
+let m_view_on_attach_state_change_listener__on_view_attached_to_window : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/View$OnAttachStateChangeListener", b"onViewAttachedToWindow", b"(Landroid/view/View;)V", false)
+/// Called when the view is attached to a window.
+/// Docs: <https://developer.android.com/reference/android/view/View.OnAttachStateChangeListener#onViewAttachedToWindow(android.view.View)>
+pub fn[T : IsView] View_OnAttachStateChangeListener::on_view_attached_to_window(self : View_OnAttachStateChangeListener, v : T) -> Unit {
+  m_view_on_attach_state_change_listener__on_view_attached_to_window.invoke_void_obj(self.0, v.as_view().as_jobject())
+}
+
+let m_view_on_attach_state_change_listener__on_view_detached_from_window : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/View$OnAttachStateChangeListener", b"onViewDetachedFromWindow", b"(Landroid/view/View;)V", false)
+/// Called when the view is detached from a window.
+/// Docs: <https://developer.android.com/reference/android/view/View.OnAttachStateChangeListener#onViewDetachedFromWindow(android.view.View)>
+pub fn[T : IsView] View_OnAttachStateChangeListener::on_view_detached_from_window(self : View_OnAttachStateChangeListener, v : T) -> Unit {
+  m_view_on_attach_state_change_listener__on_view_detached_from_window.invoke_void_obj(self.0, v.as_view().as_jobject())
+}
+
+pub fn[T : @JniRuntime.JavaObject] View_OnAttachStateChangeListener::cast(obj : T) -> View_OnAttachStateChangeListener? {
+  @JniRuntime.cast(obj.as_jobject())
+}
+

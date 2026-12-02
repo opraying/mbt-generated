@@ -1,0 +1,605 @@
+/// A primary toolbar within the activity that may display the activity title, application-level navigation affordances, and other interactive items.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar>
+/// java: android.app.ActionBar
+pub struct ActionBar(@JniRuntime.JObject)
+
+pub impl @JniRuntime.JavaObject for ActionBar with as_jobject(self) {
+  self.0
+}
+
+pub impl @JniRuntime.JavaObject for ActionBar with from_jobject(obj) {
+  ActionBar(obj)
+}
+
+pub impl @JniRuntime.JavaObject for ActionBar with static_class_name() {
+  Some(b"android/app/ActionBar")
+}
+
+pub impl Eq for ActionBar with equal(self, other) {
+  self.0 == other.0
+}
+
+pub impl Hash for ActionBar with hash_combine(self, hasher) {
+  hasher.combine_int(self.0.hash())
+}
+
+pub impl Show for ActionBar with output(self, logger) {
+  logger.write_string(self.0.to_string())
+}
+
+pub extend ActionBar with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+
+pub extend ActionBar with Eq::{equal, not_equal}
+
+pub extend ActionBar with Hash::{hash_combine, hash}
+
+pub extend ActionBar with Show::{output, to_string}
+
+pub impl @debug.Debug for ActionBar with to_repr(self) {
+  @debug.Repr::opaque_("ActionBar", @debug.Repr::literal(self.0.to_string()))
+}
+
+pub extend ActionBar with @debug.Debug::{to_repr}
+
+pub(open) trait IsActionBar {
+  as_action_bar(Self) -> ActionBar
+}
+
+pub impl IsActionBar for ActionBar with as_action_bar(self) {
+  self
+}
+
+pub extend ActionBar with IsActionBar::{as_action_bar}
+
+pub impl @JavaLang.IsObject for ActionBar with as_object(self) {
+  @JavaLang.Object::from_jobject(self.0)
+}
+
+pub extend ActionBar with @JavaLang.IsObject::{as_object}
+
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#DISPLAY_HOME_AS_UP>
+pub const ActionBar_DISPLAY_HOME_AS_UP : Int = 4
+
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#DISPLAY_SHOW_CUSTOM>
+pub const ActionBar_DISPLAY_SHOW_CUSTOM : Int = 16
+
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#DISPLAY_SHOW_HOME>
+pub const ActionBar_DISPLAY_SHOW_HOME : Int = 2
+
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#DISPLAY_SHOW_TITLE>
+pub const ActionBar_DISPLAY_SHOW_TITLE : Int = 8
+
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#DISPLAY_USE_LOGO>
+pub const ActionBar_DISPLAY_USE_LOGO : Int = 1
+
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#NAVIGATION_MODE_LIST>
+pub const ActionBar_NAVIGATION_MODE_LIST : Int = 1
+
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#NAVIGATION_MODE_STANDARD>
+pub const ActionBar_NAVIGATION_MODE_STANDARD : Int = 0
+
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#NAVIGATION_MODE_TABS>
+pub const ActionBar_NAVIGATION_MODE_TABS : Int = 2
+
+let m_action_bar__add_on_menu_visibility_listener : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"addOnMenuVisibilityListener", b"(Landroid/app/ActionBar$OnMenuVisibilityListener;)V", false)
+/// Add a listener that will respond to menu visibility change events.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#addOnMenuVisibilityListener(android.app.ActionBar.OnMenuVisibilityListener)>
+pub fn[T : IsActionBar_OnMenuVisibilityListener] ActionBar::add_on_menu_visibility_listener(self : ActionBar, listener : T) -> Unit {
+  m_action_bar__add_on_menu_visibility_listener.invoke_void_obj(self.0, listener.as_action_bar_on_menu_visibility_listener().as_jobject())
+}
+
+let m_action_bar__add_tab : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"addTab", b"(Landroid/app/ActionBar$Tab;)V", false)
+/// Add a tab for use in tabbed navigation mode.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#addTab(android.app.ActionBar.Tab)>
+pub fn[T : IsActionBar_Tab] ActionBar::add_tab(self : ActionBar, tab : T) -> Unit {
+  m_action_bar__add_tab.invoke_void_obj(self.0, tab.as_action_bar_tab().as_jobject())
+}
+
+let m_action_bar__add_tab_bool : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"addTab", b"(Landroid/app/ActionBar$Tab;Z)V", false)
+/// Add a tab for use in tabbed navigation mode.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#addTab(android.app.ActionBar.Tab,%20boolean)>
+pub fn[T : IsActionBar_Tab] ActionBar::add_tab_bool(self : ActionBar, tab : T, set_selected : Bool) -> Unit {
+  let args = m_action_bar__add_tab_bool.borrow_args(2)
+  let held0 = tab.as_action_bar_tab().as_jobject()
+  args.set_obj(0, held0)
+  args.set_bool(1, set_selected)
+  m_action_bar__add_tab_bool.invoke_void(self.0, args)
+  m_action_bar__add_tab_bool.release_args()
+  @JniRuntime.keepalive(held0)
+}
+
+let m_action_bar__add_tab_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"addTab", b"(Landroid/app/ActionBar$Tab;I)V", false)
+/// Add a tab for use in tabbed navigation mode.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#addTab(android.app.ActionBar.Tab,%20int)>
+pub fn[T : IsActionBar_Tab] ActionBar::add_tab_int(self : ActionBar, tab : T, position : Int) -> Unit {
+  let args = m_action_bar__add_tab_int.borrow_args(2)
+  let held0 = tab.as_action_bar_tab().as_jobject()
+  args.set_obj(0, held0)
+  args.set_i32(1, position)
+  m_action_bar__add_tab_int.invoke_void(self.0, args)
+  m_action_bar__add_tab_int.release_args()
+  @JniRuntime.keepalive(held0)
+}
+
+let m_action_bar__add_tab_int_bool : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"addTab", b"(Landroid/app/ActionBar$Tab;IZ)V", false)
+/// Add a tab for use in tabbed navigation mode.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#addTab(android.app.ActionBar.Tab,%20int,%20boolean)>
+pub fn[T : IsActionBar_Tab] ActionBar::add_tab_int_bool(self : ActionBar, tab : T, position : Int, set_selected : Bool) -> Unit {
+  let args = m_action_bar__add_tab_int_bool.borrow_args(3)
+  let held0 = tab.as_action_bar_tab().as_jobject()
+  args.set_obj(0, held0)
+  args.set_i32(1, position)
+  args.set_bool(2, set_selected)
+  m_action_bar__add_tab_int_bool.invoke_void(self.0, args)
+  m_action_bar__add_tab_int_bool.release_args()
+  @JniRuntime.keepalive(held0)
+}
+
+let m_action_bar__custom_view : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"getCustomView", b"()Landroid/view/View;", false)
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#getCustomView()>
+pub fn ActionBar::custom_view(self : ActionBar) -> @AndroidView.View? {
+  let value = m_action_bar__custom_view.invoke_obj_0(self.0)
+  match value {
+    None => None
+    Some(obj) => Some(@AndroidView.View::from_jobject(obj))
+  }
+}
+
+let m_action_bar__display_options : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"getDisplayOptions", b"()I", false)
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#getDisplayOptions()>
+pub fn ActionBar::display_options(self : ActionBar) -> Int {
+  let value = m_action_bar__display_options.invoke_i32_0(self.0)
+  value
+}
+
+let m_action_bar__elevation : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"getElevation", b"()F", false)
+/// Get the Z-axis elevation of the action bar in pixels.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#getElevation()>
+pub fn ActionBar::elevation(self : ActionBar) -> Float {
+  let value = m_action_bar__elevation.invoke_f32_0(self.0)
+  value
+}
+
+let m_action_bar__get_tab_at : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"getTabAt", b"(I)Landroid/app/ActionBar$Tab;", false)
+/// Returns the tab at the specified index.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#getTabAt(int)>
+pub fn ActionBar::get_tab_at(self : ActionBar, index : Int) -> ActionBar_Tab? {
+  let value = m_action_bar__get_tab_at.invoke_obj_i32(self.0, index)
+  match value {
+    None => None
+    Some(obj) => Some(ActionBar_Tab::from_jobject(obj))
+  }
+}
+
+let m_action_bar__height : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"getHeight", b"()I", false)
+/// Retrieve the current height of the ActionBar.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#getHeight()>
+pub fn ActionBar::height(self : ActionBar) -> Int {
+  let value = m_action_bar__height.invoke_i32_0(self.0)
+  value
+}
+
+let m_action_bar__hide : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"hide", b"()V", false)
+/// Hide the ActionBar if it is currently showing.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#hide()>
+pub fn ActionBar::hide(self : ActionBar) -> Unit {
+  m_action_bar__hide.invoke_void_0(self.0)
+}
+
+let m_action_bar__hide_offset : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"getHideOffset", b"()I", false)
+/// Return the current vertical offset of the action bar.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#getHideOffset()>
+pub fn ActionBar::hide_offset(self : ActionBar) -> Int {
+  let value = m_action_bar__hide_offset.invoke_i32_0(self.0)
+  value
+}
+
+let m_action_bar__is_hide_on_content_scroll_enabled : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"isHideOnContentScrollEnabled", b"()Z", false)
+/// Return whether the action bar is configured to scroll out of sight along with a `View#setNestedScrollingEnabled(boolean) nested scrolling child`.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#isHideOnContentScrollEnabled()>
+pub fn ActionBar::is_hide_on_content_scroll_enabled(self : ActionBar) -> Bool {
+  let value = m_action_bar__is_hide_on_content_scroll_enabled.invoke_bool_0(self.0)
+  value
+}
+
+let m_action_bar__is_showing : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"isShowing", b"()Z", false)
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#isShowing()>
+pub fn ActionBar::is_showing(self : ActionBar) -> Bool {
+  let value = m_action_bar__is_showing.invoke_bool_0(self.0)
+  value
+}
+
+let m_action_bar__navigation_item_count : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"getNavigationItemCount", b"()I", false)
+/// Get the number of navigation items present in the current navigation mode.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#getNavigationItemCount()>
+pub fn ActionBar::navigation_item_count(self : ActionBar) -> Int {
+  let value = m_action_bar__navigation_item_count.invoke_i32_0(self.0)
+  value
+}
+
+let m_action_bar__navigation_mode : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"getNavigationMode", b"()I", false)
+/// Returns the current navigation mode.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#getNavigationMode()>
+pub fn ActionBar::navigation_mode(self : ActionBar) -> Int {
+  let value = m_action_bar__navigation_mode.invoke_i32_0(self.0)
+  value
+}
+
+let m_action_bar__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"<init>", b"()V", false)
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#ActionBar()>
+pub fn ActionBar::new() -> ActionBar {
+  let made = m_action_bar__new.invoke_new_0()
+  match made {
+    Some(obj) => ActionBar::from_jobject(obj)
+    None => {
+      @JniRuntime.abort_null()
+      ActionBar::from_jobject(@JniRuntime.null_object())
+    }
+  }
+}
+
+let m_action_bar__new_tab : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"newTab", b"()Landroid/app/ActionBar$Tab;", false)
+/// Create and return a new `Tab`.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#newTab()>
+pub fn ActionBar::new_tab(self : ActionBar) -> ActionBar_Tab? {
+  let value = m_action_bar__new_tab.invoke_obj_0(self.0)
+  match value {
+    None => None
+    Some(obj) => Some(ActionBar_Tab::from_jobject(obj))
+  }
+}
+
+let m_action_bar__remove_all_tabs : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"removeAllTabs", b"()V", false)
+/// Remove all tabs from the action bar and deselect the current tab.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#removeAllTabs()>
+pub fn ActionBar::remove_all_tabs(self : ActionBar) -> Unit {
+  m_action_bar__remove_all_tabs.invoke_void_0(self.0)
+}
+
+let m_action_bar__remove_on_menu_visibility_listener : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"removeOnMenuVisibilityListener", b"(Landroid/app/ActionBar$OnMenuVisibilityListener;)V", false)
+/// Remove a menu visibility listener.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#removeOnMenuVisibilityListener(android.app.ActionBar.OnMenuVisibilityListener)>
+pub fn[T : IsActionBar_OnMenuVisibilityListener] ActionBar::remove_on_menu_visibility_listener(self : ActionBar, listener : T) -> Unit {
+  m_action_bar__remove_on_menu_visibility_listener.invoke_void_obj(self.0, listener.as_action_bar_on_menu_visibility_listener().as_jobject())
+}
+
+let m_action_bar__remove_tab : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"removeTab", b"(Landroid/app/ActionBar$Tab;)V", false)
+/// Remove a tab from the action bar.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#removeTab(android.app.ActionBar.Tab)>
+pub fn[T : IsActionBar_Tab] ActionBar::remove_tab(self : ActionBar, tab : T) -> Unit {
+  m_action_bar__remove_tab.invoke_void_obj(self.0, tab.as_action_bar_tab().as_jobject())
+}
+
+let m_action_bar__remove_tab_at : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"removeTabAt", b"(I)V", false)
+/// Remove a tab from the action bar.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#removeTabAt(int)>
+pub fn ActionBar::remove_tab_at(self : ActionBar, position : Int) -> Unit {
+  m_action_bar__remove_tab_at.invoke_void_i32(self.0, position)
+}
+
+let m_action_bar__select_tab : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"selectTab", b"(Landroid/app/ActionBar$Tab;)V", false)
+/// Select the specified tab.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#selectTab(android.app.ActionBar.Tab)>
+pub fn[T : IsActionBar_Tab] ActionBar::select_tab(self : ActionBar, tab : T) -> Unit {
+  m_action_bar__select_tab.invoke_void_obj(self.0, tab.as_action_bar_tab().as_jobject())
+}
+
+let m_action_bar__selected_navigation_index : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"getSelectedNavigationIndex", b"()I", false)
+/// Get the position of the selected navigation item in list or tabbed navigation modes.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#getSelectedNavigationIndex()>
+pub fn ActionBar::selected_navigation_index(self : ActionBar) -> Int {
+  let value = m_action_bar__selected_navigation_index.invoke_i32_0(self.0)
+  value
+}
+
+let m_action_bar__selected_tab : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"getSelectedTab", b"()Landroid/app/ActionBar$Tab;", false)
+/// Returns the currently selected tab if in tabbed navigation mode and there is at least one tab present.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#getSelectedTab()>
+pub fn ActionBar::selected_tab(self : ActionBar) -> ActionBar_Tab? {
+  let value = m_action_bar__selected_tab.invoke_obj_0(self.0)
+  match value {
+    None => None
+    Some(obj) => Some(ActionBar_Tab::from_jobject(obj))
+  }
+}
+
+let m_action_bar__set_background_drawable : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"setBackgroundDrawable", b"(Landroid/graphics/drawable/Drawable;)V", false)
+/// Set the ActionBar's background.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#setBackgroundDrawable(android.graphics.drawable.Drawable)>
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ActionBar::set_background_drawable(self : ActionBar, d : T?) -> Unit {
+  let held0 = match d {
+    None => @JniRuntime.null_object()
+    Some(obj) => obj.as_drawable().as_jobject()
+  }
+  m_action_bar__set_background_drawable.invoke_void_obj(self.0, held0)
+}
+
+let m_action_bar__set_custom_view : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"setCustomView", b"(Landroid/view/View;)V", false)
+/// Set the action bar into custom navigation mode, supplying a view for custom navigation.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#setCustomView(android.view.View)>
+pub fn[T : @AndroidView.IsView] ActionBar::set_custom_view(self : ActionBar, view : T) -> Unit {
+  m_action_bar__set_custom_view.invoke_void_obj(self.0, view.as_view().as_jobject())
+}
+
+let m_action_bar__set_custom_view_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"setCustomView", b"(I)V", false)
+/// Set the action bar into custom navigation mode, supplying a view for custom navigation.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#setCustomView(int)>
+pub fn ActionBar::set_custom_view_int(self : ActionBar, res_id : Int) -> Unit {
+  m_action_bar__set_custom_view_int.invoke_void_i32(self.0, res_id)
+}
+
+let m_action_bar__set_custom_view_layout_params : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"setCustomView", b"(Landroid/view/View;Landroid/app/ActionBar$LayoutParams;)V", false)
+/// Set the action bar into custom navigation mode, supplying a view for custom navigation.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#setCustomView(android.view.View,%20android.app.ActionBar.LayoutParams)>
+pub fn[T0 : @AndroidView.IsView, T1 : IsActionBar_LayoutParams] ActionBar::set_custom_view_layout_params(self : ActionBar, view : T0, layout_params : T1) -> Unit {
+  let args = m_action_bar__set_custom_view_layout_params.borrow_args(2)
+  let held0 = view.as_view().as_jobject()
+  args.set_obj(0, held0)
+  let held1 = layout_params.as_action_bar_layout_params().as_jobject()
+  args.set_obj(1, held1)
+  m_action_bar__set_custom_view_layout_params.invoke_void(self.0, args)
+  m_action_bar__set_custom_view_layout_params.release_args()
+  @JniRuntime.keepalive(held0)
+  @JniRuntime.keepalive(held1)
+}
+
+let m_action_bar__set_display_home_as_up_enabled : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"setDisplayHomeAsUpEnabled", b"(Z)V", false)
+/// Set whether home should be displayed as an "up" affordance.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#setDisplayHomeAsUpEnabled(boolean)>
+pub fn ActionBar::set_display_home_as_up_enabled(self : ActionBar, show_home_as_up : Bool) -> Unit {
+  m_action_bar__set_display_home_as_up_enabled.invoke_void_bool(self.0, show_home_as_up)
+}
+
+let m_action_bar__set_display_options : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"setDisplayOptions", b"(I)V", false)
+/// Set display options.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#setDisplayOptions(int)>
+pub fn ActionBar::set_display_options(self : ActionBar, options : Int) -> Unit {
+  m_action_bar__set_display_options.invoke_void_i32(self.0, options)
+}
+
+let m_action_bar__set_display_options_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"setDisplayOptions", b"(II)V", false)
+/// Set selected display options.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#setDisplayOptions(int,%20int)>
+pub fn ActionBar::set_display_options_int(self : ActionBar, options : Int, mask : Int) -> Unit {
+  let args = m_action_bar__set_display_options_int.borrow_args(2)
+  args.set_i32(0, options)
+  args.set_i32(1, mask)
+  m_action_bar__set_display_options_int.invoke_void(self.0, args)
+  m_action_bar__set_display_options_int.release_args()
+}
+
+let m_action_bar__set_display_show_custom_enabled : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"setDisplayShowCustomEnabled", b"(Z)V", false)
+/// Set whether a custom view should be displayed, if set.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#setDisplayShowCustomEnabled(boolean)>
+pub fn ActionBar::set_display_show_custom_enabled(self : ActionBar, show_custom : Bool) -> Unit {
+  m_action_bar__set_display_show_custom_enabled.invoke_void_bool(self.0, show_custom)
+}
+
+let m_action_bar__set_display_show_home_enabled : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"setDisplayShowHomeEnabled", b"(Z)V", false)
+/// Set whether to include the application home affordance in the action bar.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#setDisplayShowHomeEnabled(boolean)>
+pub fn ActionBar::set_display_show_home_enabled(self : ActionBar, show_home : Bool) -> Unit {
+  m_action_bar__set_display_show_home_enabled.invoke_void_bool(self.0, show_home)
+}
+
+let m_action_bar__set_display_show_title_enabled : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"setDisplayShowTitleEnabled", b"(Z)V", false)
+/// Set whether an activity title/subtitle should be displayed.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#setDisplayShowTitleEnabled(boolean)>
+pub fn ActionBar::set_display_show_title_enabled(self : ActionBar, show_title : Bool) -> Unit {
+  m_action_bar__set_display_show_title_enabled.invoke_void_bool(self.0, show_title)
+}
+
+let m_action_bar__set_display_use_logo_enabled : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"setDisplayUseLogoEnabled", b"(Z)V", false)
+/// Set whether to display the activity logo rather than the activity icon.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#setDisplayUseLogoEnabled(boolean)>
+pub fn ActionBar::set_display_use_logo_enabled(self : ActionBar, use_logo : Bool) -> Unit {
+  m_action_bar__set_display_use_logo_enabled.invoke_void_bool(self.0, use_logo)
+}
+
+let m_action_bar__set_elevation : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"setElevation", b"(F)V", false)
+/// Set the Z-axis elevation of the action bar in pixels.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#setElevation(float)>
+pub fn ActionBar::set_elevation(self : ActionBar, elevation : Float) -> Unit {
+  m_action_bar__set_elevation.invoke_void_f32(self.0, elevation)
+}
+
+let m_action_bar__set_hide_offset : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"setHideOffset", b"(I)V", false)
+/// Set the current hide offset of the action bar.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#setHideOffset(int)>
+pub fn ActionBar::set_hide_offset(self : ActionBar, offset : Int) -> Unit {
+  m_action_bar__set_hide_offset.invoke_void_i32(self.0, offset)
+}
+
+let m_action_bar__set_hide_on_content_scroll_enabled : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"setHideOnContentScrollEnabled", b"(Z)V", false)
+/// Enable hiding the action bar on content scroll.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#setHideOnContentScrollEnabled(boolean)>
+pub fn ActionBar::set_hide_on_content_scroll_enabled(self : ActionBar, hide_on_content_scroll : Bool) -> Unit {
+  m_action_bar__set_hide_on_content_scroll_enabled.invoke_void_bool(self.0, hide_on_content_scroll)
+}
+
+let m_action_bar__set_home_action_content_description : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"setHomeActionContentDescription", b"(Ljava/lang/CharSequence;)V", false)
+/// Set an alternate description for the Home/Up action, when enabled.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#setHomeActionContentDescription(java.lang.CharSequence)>
+pub fn[T : @JavaLang.ToCharSequence] ActionBar::set_home_action_content_description(self : ActionBar, description : T) -> Unit {
+  m_action_bar__set_home_action_content_description.invoke_void_obj(self.0, description.to_char_sequence())
+}
+
+let m_action_bar__set_home_action_content_description_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"setHomeActionContentDescription", b"(I)V", false)
+/// Set an alternate description for the Home/Up action, when enabled.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#setHomeActionContentDescription(int)>
+pub fn ActionBar::set_home_action_content_description_int(self : ActionBar, res_id : Int) -> Unit {
+  m_action_bar__set_home_action_content_description_int.invoke_void_i32(self.0, res_id)
+}
+
+let m_action_bar__set_home_as_up_indicator : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"setHomeAsUpIndicator", b"(Landroid/graphics/drawable/Drawable;)V", false)
+/// Set an alternate drawable to display next to the icon/logo/title when `#DISPLAY_HOME_AS_UP` is enabled.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#setHomeAsUpIndicator(android.graphics.drawable.Drawable)>
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ActionBar::set_home_as_up_indicator(self : ActionBar, indicator : T) -> Unit {
+  m_action_bar__set_home_as_up_indicator.invoke_void_obj(self.0, indicator.as_drawable().as_jobject())
+}
+
+let m_action_bar__set_home_as_up_indicator_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"setHomeAsUpIndicator", b"(I)V", false)
+/// Set an alternate drawable to display next to the icon/logo/title when `#DISPLAY_HOME_AS_UP` is enabled.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#setHomeAsUpIndicator(int)>
+pub fn ActionBar::set_home_as_up_indicator_int(self : ActionBar, res_id : Int) -> Unit {
+  m_action_bar__set_home_as_up_indicator_int.invoke_void_i32(self.0, res_id)
+}
+
+let m_action_bar__set_home_button_enabled : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"setHomeButtonEnabled", b"(Z)V", false)
+/// Enable or disable the "home" button in the corner of the action bar.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#setHomeButtonEnabled(boolean)>
+pub fn ActionBar::set_home_button_enabled(self : ActionBar, enabled : Bool) -> Unit {
+  m_action_bar__set_home_button_enabled.invoke_void_bool(self.0, enabled)
+}
+
+let m_action_bar__set_icon : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"setIcon", b"(Landroid/graphics/drawable/Drawable;)V", false)
+/// Set the icon to display in the 'home' section of the action bar.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#setIcon(android.graphics.drawable.Drawable)>
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ActionBar::set_icon(self : ActionBar, icon : T) -> Unit {
+  m_action_bar__set_icon.invoke_void_obj(self.0, icon.as_drawable().as_jobject())
+}
+
+let m_action_bar__set_icon_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"setIcon", b"(I)V", false)
+/// Set the icon to display in the 'home' section of the action bar.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#setIcon(int)>
+pub fn ActionBar::set_icon_int(self : ActionBar, res_id : Int) -> Unit {
+  m_action_bar__set_icon_int.invoke_void_i32(self.0, res_id)
+}
+
+let m_action_bar__set_list_navigation_callbacks : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"setListNavigationCallbacks", b"(Landroid/widget/SpinnerAdapter;Landroid/app/ActionBar$OnNavigationListener;)V", false)
+/// Set the adapter and navigation callback for list navigation mode.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#setListNavigationCallbacks(android.widget.SpinnerAdapter,%20android.app.ActionBar.OnNavigationListener)>
+pub fn[T0 : @AndroidWidget.IsSpinnerAdapter, T1 : IsActionBar_OnNavigationListener] ActionBar::set_list_navigation_callbacks(self : ActionBar, adapter : T0, callback : T1) -> Unit {
+  let args = m_action_bar__set_list_navigation_callbacks.borrow_args(2)
+  let held0 = adapter.as_spinner_adapter().as_jobject()
+  args.set_obj(0, held0)
+  let held1 = callback.as_action_bar_on_navigation_listener().as_jobject()
+  args.set_obj(1, held1)
+  m_action_bar__set_list_navigation_callbacks.invoke_void(self.0, args)
+  m_action_bar__set_list_navigation_callbacks.release_args()
+  @JniRuntime.keepalive(held0)
+  @JniRuntime.keepalive(held1)
+}
+
+let m_action_bar__set_logo : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"setLogo", b"(Landroid/graphics/drawable/Drawable;)V", false)
+/// Set the logo to display in the 'home' section of the action bar.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#setLogo(android.graphics.drawable.Drawable)>
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ActionBar::set_logo(self : ActionBar, logo : T) -> Unit {
+  m_action_bar__set_logo.invoke_void_obj(self.0, logo.as_drawable().as_jobject())
+}
+
+let m_action_bar__set_logo_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"setLogo", b"(I)V", false)
+/// Set the logo to display in the 'home' section of the action bar.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#setLogo(int)>
+pub fn ActionBar::set_logo_int(self : ActionBar, res_id : Int) -> Unit {
+  m_action_bar__set_logo_int.invoke_void_i32(self.0, res_id)
+}
+
+let m_action_bar__set_navigation_mode : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"setNavigationMode", b"(I)V", false)
+/// Set the current navigation mode.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#setNavigationMode(int)>
+pub fn ActionBar::set_navigation_mode(self : ActionBar, mode : Int) -> Unit {
+  m_action_bar__set_navigation_mode.invoke_void_i32(self.0, mode)
+}
+
+let m_action_bar__set_selected_navigation_item : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"setSelectedNavigationItem", b"(I)V", false)
+/// Set the selected navigation item in list or tabbed navigation modes.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#setSelectedNavigationItem(int)>
+pub fn ActionBar::set_selected_navigation_item(self : ActionBar, position : Int) -> Unit {
+  m_action_bar__set_selected_navigation_item.invoke_void_i32(self.0, position)
+}
+
+let m_action_bar__set_split_background_drawable : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"setSplitBackgroundDrawable", b"(Landroid/graphics/drawable/Drawable;)V", false)
+/// Set the ActionBar's split background.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#setSplitBackgroundDrawable(android.graphics.drawable.Drawable)>
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ActionBar::set_split_background_drawable(self : ActionBar, d : T) -> Unit {
+  m_action_bar__set_split_background_drawable.invoke_void_obj(self.0, d.as_drawable().as_jobject())
+}
+
+let m_action_bar__set_stacked_background_drawable : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"setStackedBackgroundDrawable", b"(Landroid/graphics/drawable/Drawable;)V", false)
+/// Set the ActionBar's stacked background.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#setStackedBackgroundDrawable(android.graphics.drawable.Drawable)>
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ActionBar::set_stacked_background_drawable(self : ActionBar, d : T) -> Unit {
+  m_action_bar__set_stacked_background_drawable.invoke_void_obj(self.0, d.as_drawable().as_jobject())
+}
+
+let m_action_bar__set_subtitle : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"setSubtitle", b"(Ljava/lang/CharSequence;)V", false)
+/// Set the action bar's subtitle.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#setSubtitle(java.lang.CharSequence)>
+pub fn[T : @JavaLang.ToCharSequence] ActionBar::set_subtitle(self : ActionBar, subtitle : T) -> Unit {
+  m_action_bar__set_subtitle.invoke_void_obj(self.0, subtitle.to_char_sequence())
+}
+
+let m_action_bar__set_subtitle_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"setSubtitle", b"(I)V", false)
+/// Set the action bar's subtitle.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#setSubtitle(int)>
+pub fn ActionBar::set_subtitle_int(self : ActionBar, res_id : Int) -> Unit {
+  m_action_bar__set_subtitle_int.invoke_void_i32(self.0, res_id)
+}
+
+let m_action_bar__set_title : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"setTitle", b"(Ljava/lang/CharSequence;)V", false)
+/// Set the action bar's title.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#setTitle(java.lang.CharSequence)>
+pub fn[T : @JavaLang.ToCharSequence] ActionBar::set_title(self : ActionBar, title : T) -> Unit {
+  m_action_bar__set_title.invoke_void_obj(self.0, title.to_char_sequence())
+}
+
+let m_action_bar__set_title_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"setTitle", b"(I)V", false)
+/// Set the action bar's title.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#setTitle(int)>
+pub fn ActionBar::set_title_int(self : ActionBar, res_id : Int) -> Unit {
+  m_action_bar__set_title_int.invoke_void_i32(self.0, res_id)
+}
+
+let m_action_bar__show : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"show", b"()V", false)
+/// Show the ActionBar if it is not currently showing.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#show()>
+pub fn ActionBar::show(self : ActionBar) -> Unit {
+  m_action_bar__show.invoke_void_0(self.0)
+}
+
+let m_action_bar__subtitle : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"getSubtitle", b"()Ljava/lang/CharSequence;", false)
+/// Returns the current ActionBar subtitle in standard mode.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#getSubtitle()>
+pub fn ActionBar::subtitle(self : ActionBar) -> @JavaLang.CharSequence? {
+  let value = m_action_bar__subtitle.invoke_obj_0(self.0)
+  match value {
+    None => None
+    Some(obj) => Some(@JavaLang.CharSequence::from_jobject(obj))
+  }
+}
+
+let m_action_bar__tab_count : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"getTabCount", b"()I", false)
+/// Returns the number of tabs currently registered with the action bar.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#getTabCount()>
+pub fn ActionBar::tab_count(self : ActionBar) -> Int {
+  let value = m_action_bar__tab_count.invoke_i32_0(self.0)
+  value
+}
+
+let m_action_bar__themed_context : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"getThemedContext", b"()Landroid/content/Context;", false)
+/// Returns a `Context` with an appropriate theme for creating views that will appear in the action bar.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#getThemedContext()>
+pub fn ActionBar::themed_context(self : ActionBar) -> @AndroidContent.Context? {
+  let value = m_action_bar__themed_context.invoke_obj_0(self.0)
+  match value {
+    None => None
+    Some(obj) => Some(@AndroidContent.Context::from_jobject(obj))
+  }
+}
+
+let m_action_bar__title : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"getTitle", b"()Ljava/lang/CharSequence;", false)
+/// Returns the current ActionBar title in standard mode.
+/// Docs: <https://developer.android.com/reference/android/app/ActionBar#getTitle()>
+pub fn ActionBar::title(self : ActionBar) -> @JavaLang.CharSequence? {
+  let value = m_action_bar__title.invoke_obj_0(self.0)
+  match value {
+    None => None
+    Some(obj) => Some(@JavaLang.CharSequence::from_jobject(obj))
+  }
+}
+
+pub fn[T : @JniRuntime.JavaObject] ActionBar::cast(obj : T) -> ActionBar? {
+  @JniRuntime.cast(obj.as_jobject())
+}
+

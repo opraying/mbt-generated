@@ -1,0 +1,98 @@
+/// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/ActionBarOverlayLayout.ActionBarVisibilityCallback>
+/// java: androidx.appcompat.widget.ActionBarOverlayLayout$ActionBarVisibilityCallback
+pub struct ActionBarOverlayLayout_ActionBarVisibilityCallback(@JniRuntime.JObject)
+
+pub impl @JniRuntime.JavaObject for ActionBarOverlayLayout_ActionBarVisibilityCallback with as_jobject(self) {
+  self.0
+}
+
+pub impl @JniRuntime.JavaObject for ActionBarOverlayLayout_ActionBarVisibilityCallback with from_jobject(obj) {
+  ActionBarOverlayLayout_ActionBarVisibilityCallback(obj)
+}
+
+pub impl @JniRuntime.JavaObject for ActionBarOverlayLayout_ActionBarVisibilityCallback with static_class_name() {
+  Some(b"androidx/appcompat/widget/ActionBarOverlayLayout$ActionBarVisibilityCallback")
+}
+
+pub impl Eq for ActionBarOverlayLayout_ActionBarVisibilityCallback with equal(self, other) {
+  self.0 == other.0
+}
+
+pub impl Hash for ActionBarOverlayLayout_ActionBarVisibilityCallback with hash_combine(self, hasher) {
+  hasher.combine_int(self.0.hash())
+}
+
+pub impl Show for ActionBarOverlayLayout_ActionBarVisibilityCallback with output(self, logger) {
+  logger.write_string(self.0.to_string())
+}
+
+pub extend ActionBarOverlayLayout_ActionBarVisibilityCallback with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+
+pub extend ActionBarOverlayLayout_ActionBarVisibilityCallback with Eq::{equal, not_equal}
+
+pub extend ActionBarOverlayLayout_ActionBarVisibilityCallback with Hash::{hash_combine, hash}
+
+pub extend ActionBarOverlayLayout_ActionBarVisibilityCallback with Show::{output, to_string}
+
+pub impl @debug.Debug for ActionBarOverlayLayout_ActionBarVisibilityCallback with to_repr(self) {
+  @debug.Repr::opaque_("ActionBarOverlayLayout_ActionBarVisibilityCallback", @debug.Repr::literal(self.0.to_string()))
+}
+
+pub extend ActionBarOverlayLayout_ActionBarVisibilityCallback with @debug.Debug::{to_repr}
+
+pub(open) trait IsActionBarOverlayLayout_ActionBarVisibilityCallback {
+  as_action_bar_overlay_layout_action_bar_visibility_callback(Self) -> ActionBarOverlayLayout_ActionBarVisibilityCallback
+}
+
+pub impl IsActionBarOverlayLayout_ActionBarVisibilityCallback for ActionBarOverlayLayout_ActionBarVisibilityCallback with as_action_bar_overlay_layout_action_bar_visibility_callback(self) {
+  self
+}
+
+pub extend ActionBarOverlayLayout_ActionBarVisibilityCallback with IsActionBarOverlayLayout_ActionBarVisibilityCallback::{as_action_bar_overlay_layout_action_bar_visibility_callback}
+
+pub impl @JavaLang.IsObject for ActionBarOverlayLayout_ActionBarVisibilityCallback with as_object(self) {
+  @JavaLang.Object::from_jobject(self.0)
+}
+
+pub extend ActionBarOverlayLayout_ActionBarVisibilityCallback with @JavaLang.IsObject::{as_object}
+
+let m_action_bar_overlay_layout_action_bar_visibility_callback__enable_content_animations : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/ActionBarOverlayLayout$ActionBarVisibilityCallback", b"enableContentAnimations", b"(Z)V", false)
+/// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/ActionBarOverlayLayout.ActionBarVisibilityCallback#enableContentAnimations(boolean)>
+pub fn ActionBarOverlayLayout_ActionBarVisibilityCallback::enable_content_animations(self : ActionBarOverlayLayout_ActionBarVisibilityCallback, enable : Bool) -> Unit {
+  m_action_bar_overlay_layout_action_bar_visibility_callback__enable_content_animations.invoke_void_bool(self.0, enable)
+}
+
+let m_action_bar_overlay_layout_action_bar_visibility_callback__hide_for_system : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/ActionBarOverlayLayout$ActionBarVisibilityCallback", b"hideForSystem", b"()V", false)
+/// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/ActionBarOverlayLayout.ActionBarVisibilityCallback#hideForSystem()>
+pub fn ActionBarOverlayLayout_ActionBarVisibilityCallback::hide_for_system(self : ActionBarOverlayLayout_ActionBarVisibilityCallback) -> Unit {
+  m_action_bar_overlay_layout_action_bar_visibility_callback__hide_for_system.invoke_void_0(self.0)
+}
+
+let m_action_bar_overlay_layout_action_bar_visibility_callback__on_content_scroll_started : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/ActionBarOverlayLayout$ActionBarVisibilityCallback", b"onContentScrollStarted", b"()V", false)
+/// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/ActionBarOverlayLayout.ActionBarVisibilityCallback#onContentScrollStarted()>
+pub fn ActionBarOverlayLayout_ActionBarVisibilityCallback::on_content_scroll_started(self : ActionBarOverlayLayout_ActionBarVisibilityCallback) -> Unit {
+  m_action_bar_overlay_layout_action_bar_visibility_callback__on_content_scroll_started.invoke_void_0(self.0)
+}
+
+let m_action_bar_overlay_layout_action_bar_visibility_callback__on_content_scroll_stopped : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/ActionBarOverlayLayout$ActionBarVisibilityCallback", b"onContentScrollStopped", b"()V", false)
+/// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/ActionBarOverlayLayout.ActionBarVisibilityCallback#onContentScrollStopped()>
+pub fn ActionBarOverlayLayout_ActionBarVisibilityCallback::on_content_scroll_stopped(self : ActionBarOverlayLayout_ActionBarVisibilityCallback) -> Unit {
+  m_action_bar_overlay_layout_action_bar_visibility_callback__on_content_scroll_stopped.invoke_void_0(self.0)
+}
+
+let m_action_bar_overlay_layout_action_bar_visibility_callback__on_window_visibility_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/ActionBarOverlayLayout$ActionBarVisibilityCallback", b"onWindowVisibilityChanged", b"(I)V", false)
+/// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/ActionBarOverlayLayout.ActionBarVisibilityCallback#onWindowVisibilityChanged(int)>
+pub fn ActionBarOverlayLayout_ActionBarVisibilityCallback::on_window_visibility_changed(self : ActionBarOverlayLayout_ActionBarVisibilityCallback, visibility : Int) -> Unit {
+  m_action_bar_overlay_layout_action_bar_visibility_callback__on_window_visibility_changed.invoke_void_i32(self.0, visibility)
+}
+
+let m_action_bar_overlay_layout_action_bar_visibility_callback__show_for_system : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/ActionBarOverlayLayout$ActionBarVisibilityCallback", b"showForSystem", b"()V", false)
+/// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/ActionBarOverlayLayout.ActionBarVisibilityCallback#showForSystem()>
+pub fn ActionBarOverlayLayout_ActionBarVisibilityCallback::show_for_system(self : ActionBarOverlayLayout_ActionBarVisibilityCallback) -> Unit {
+  m_action_bar_overlay_layout_action_bar_visibility_callback__show_for_system.invoke_void_0(self.0)
+}
+
+pub fn[T : @JniRuntime.JavaObject] ActionBarOverlayLayout_ActionBarVisibilityCallback::cast(obj : T) -> ActionBarOverlayLayout_ActionBarVisibilityCallback? {
+  @JniRuntime.cast(obj.as_jobject())
+}
+

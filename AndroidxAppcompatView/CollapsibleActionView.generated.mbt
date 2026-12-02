@@ -1,0 +1,52 @@
+/// java: androidx.appcompat.view.CollapsibleActionView
+/// shell: name only
+pub struct CollapsibleActionView(@JniRuntime.JObject)
+
+pub impl @JniRuntime.JavaObject for CollapsibleActionView with as_jobject(self) {
+  self.0
+}
+
+pub impl @JniRuntime.JavaObject for CollapsibleActionView with from_jobject(obj) {
+  CollapsibleActionView(obj)
+}
+
+pub impl @JniRuntime.JavaObject for CollapsibleActionView with static_class_name() {
+  Some(b"androidx/appcompat/view/CollapsibleActionView")
+}
+
+pub impl Eq for CollapsibleActionView with equal(self, other) {
+  self.0 == other.0
+}
+
+pub impl Hash for CollapsibleActionView with hash_combine(self, hasher) {
+  hasher.combine_int(self.0.hash())
+}
+
+pub impl Show for CollapsibleActionView with output(self, logger) {
+  logger.write_string(self.0.to_string())
+}
+
+pub extend CollapsibleActionView with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+
+pub extend CollapsibleActionView with Eq::{equal, not_equal}
+
+pub extend CollapsibleActionView with Hash::{hash_combine, hash}
+
+pub extend CollapsibleActionView with Show::{output, to_string}
+
+pub impl @debug.Debug for CollapsibleActionView with to_repr(self) {
+  @debug.Repr::opaque_("CollapsibleActionView", @debug.Repr::literal(self.0.to_string()))
+}
+
+pub extend CollapsibleActionView with @debug.Debug::{to_repr}
+
+pub(open) trait IsCollapsibleActionView {
+  as_collapsible_action_view(Self) -> CollapsibleActionView
+}
+
+pub impl IsCollapsibleActionView for CollapsibleActionView with as_collapsible_action_view(self) {
+  self
+}
+
+pub extend CollapsibleActionView with IsCollapsibleActionView::{as_collapsible_action_view}
+

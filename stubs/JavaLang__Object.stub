@@ -1,0 +1,4 @@
+class mbt/sub/java/lang/Object
+super java/lang/Object
+ctor ()V
+method postMessage (Ljava/lang/String;)V post_message own Landroid/webkit/JavascriptInterface;

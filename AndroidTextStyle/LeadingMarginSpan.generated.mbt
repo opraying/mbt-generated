@@ -1,0 +1,106 @@
+/// Docs: <https://developer.android.com/reference/android/text/style/LeadingMarginSpan>
+/// java: android.text.style.LeadingMarginSpan
+pub struct LeadingMarginSpan(@JniRuntime.JObject)
+
+pub impl @JniRuntime.JavaObject for LeadingMarginSpan with as_jobject(self) {
+  self.0
+}
+
+pub impl @JniRuntime.JavaObject for LeadingMarginSpan with from_jobject(obj) {
+  LeadingMarginSpan(obj)
+}
+
+pub impl @JniRuntime.JavaObject for LeadingMarginSpan with static_class_name() {
+  Some(b"android/text/style/LeadingMarginSpan")
+}
+
+pub impl Eq for LeadingMarginSpan with equal(self, other) {
+  self.0 == other.0
+}
+
+pub impl Hash for LeadingMarginSpan with hash_combine(self, hasher) {
+  hasher.combine_int(self.0.hash())
+}
+
+pub impl Show for LeadingMarginSpan with output(self, logger) {
+  logger.write_string(self.0.to_string())
+}
+
+pub extend LeadingMarginSpan with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+
+pub extend LeadingMarginSpan with Eq::{equal, not_equal}
+
+pub extend LeadingMarginSpan with Hash::{hash_combine, hash}
+
+pub extend LeadingMarginSpan with Show::{output, to_string}
+
+pub impl @debug.Debug for LeadingMarginSpan with to_repr(self) {
+  @debug.Repr::opaque_("LeadingMarginSpan", @debug.Repr::literal(self.0.to_string()))
+}
+
+pub extend LeadingMarginSpan with @debug.Debug::{to_repr}
+
+pub(open) trait IsLeadingMarginSpan {
+  as_leading_margin_span(Self) -> LeadingMarginSpan
+}
+
+pub impl IsLeadingMarginSpan for LeadingMarginSpan with as_leading_margin_span(self) {
+  self
+}
+
+pub extend LeadingMarginSpan with IsLeadingMarginSpan::{as_leading_margin_span}
+
+pub impl IsParagraphStyle for LeadingMarginSpan with as_paragraph_style(self) {
+  ParagraphStyle::from_jobject(self.0)
+}
+
+pub extend LeadingMarginSpan with IsParagraphStyle::{as_paragraph_style}
+
+pub impl @JavaLang.IsObject for LeadingMarginSpan with as_object(self) {
+  @JavaLang.Object::from_jobject(self.0)
+}
+
+pub extend LeadingMarginSpan with @JavaLang.IsObject::{as_object}
+
+let m_leading_margin_span__draw_leading_margin : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/text/style/LeadingMarginSpan", b"drawLeadingMargin", b"(Landroid/graphics/Canvas;Landroid/graphics/Paint;IIIIILjava/lang/CharSequence;IIZLandroid/text/Layout;)V", false)
+/// Docs: <https://developer.android.com/reference/android/text/style/LeadingMarginSpan#drawLeadingMargin(android.graphics.Canvas,%20android.graphics.Paint,%20int,%20int,%20int,%20int,%20int,%20java.lang.CharSequence,%20int,%20int,%20boolean,%20android.text.Layout)>
+pub fn[T0 : @AndroidGraphics.IsCanvas, T1 : @AndroidGraphics.IsPaint, T7 : @JavaLang.ToCharSequence, T11 : @AndroidText.IsLayout] LeadingMarginSpan::draw_leading_margin(self : LeadingMarginSpan, arg0 : T0, arg1 : T1, arg2 : Int, arg3 : Int, arg4 : Int, arg5 : Int, arg6 : Int, arg7 : T7, arg8 : Int, arg9 : Int, arg10 : Bool, arg11 : T11) -> Unit {
+  let args = m_leading_margin_span__draw_leading_margin.borrow_args(12)
+  let held0 = arg0.as_canvas().as_jobject()
+  args.set_obj(0, held0)
+  let held1 = arg1.as_paint().as_jobject()
+  args.set_obj(1, held1)
+  args.set_i32(2, arg2)
+  args.set_i32(3, arg3)
+  args.set_i32(4, arg4)
+  args.set_i32(5, arg5)
+  args.set_i32(6, arg6)
+  let held7 = arg7.to_char_sequence()
+  args.set_obj(7, held7)
+  args.set_i32(8, arg8)
+  args.set_i32(9, arg9)
+  args.set_bool(10, arg10)
+  let held11 = arg11.as_layout().as_jobject()
+  args.set_obj(11, held11)
+  m_leading_margin_span__draw_leading_margin.invoke_void(self.0, args)
+  m_leading_margin_span__draw_leading_margin.release_args()
+  @JniRuntime.keepalive(held0)
+  @JniRuntime.keepalive(held1)
+  @JniRuntime.keepalive(held7)
+  @JniRuntime.keepalive(held11)
+}
+
+let m_leading_margin_span__get_leading_margin : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/text/style/LeadingMarginSpan", b"getLeadingMargin", b"(Z)I", false)
+/// Docs: <https://developer.android.com/reference/android/text/style/LeadingMarginSpan#getLeadingMargin(boolean)>
+pub fn LeadingMarginSpan::get_leading_margin(self : LeadingMarginSpan, arg0 : Bool) -> Int {
+  let args = m_leading_margin_span__get_leading_margin.borrow_args(1)
+  args.set_bool(0, arg0)
+  let value = m_leading_margin_span__get_leading_margin.invoke_i32(self.0, args)
+  m_leading_margin_span__get_leading_margin.release_args()
+  value
+}
+
+pub fn[T : @JniRuntime.JavaObject] LeadingMarginSpan::cast(obj : T) -> LeadingMarginSpan? {
+  @JniRuntime.cast(obj.as_jobject())
+}
+

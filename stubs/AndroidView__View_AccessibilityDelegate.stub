@@ -1,0 +1,7 @@
+class mbt/sub/android/view/View$AccessibilityDelegate
+super android/view/View$AccessibilityDelegate
+ctor ()V
+method sendAccessibilityEvent (Landroid/view/View;I)V send_accessibility_event super
+method performAccessibilityAction (Landroid/view/View;ILandroid/os/Bundle;)Z perform_accessibility_action own
+method onInitializeAccessibilityEvent (Landroid/view/View;Landroid/view/accessibility/AccessibilityEvent;)V on_initialize_accessibility_event super
+method onInitializeAccessibilityNodeInfo (Landroid/view/View;Landroid/view/accessibility/AccessibilityNodeInfo;)V on_initialize_accessibility_node_info super

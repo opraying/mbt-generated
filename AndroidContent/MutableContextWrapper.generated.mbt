@@ -1,0 +1,930 @@
+/// Special version of `ContextWrapper` that allows the base context to be modified after it is initially set.
+/// Docs: <https://developer.android.com/reference/android/content/MutableContextWrapper>
+/// java: android.content.MutableContextWrapper
+pub struct MutableContextWrapper(@JniRuntime.JObject)
+
+pub impl @JniRuntime.JavaObject for MutableContextWrapper with as_jobject(self) {
+  self.0
+}
+
+pub impl @JniRuntime.JavaObject for MutableContextWrapper with from_jobject(obj) {
+  MutableContextWrapper(obj)
+}
+
+pub impl @JniRuntime.JavaObject for MutableContextWrapper with static_class_name() {
+  Some(b"android/content/MutableContextWrapper")
+}
+
+pub impl Eq for MutableContextWrapper with equal(self, other) {
+  self.0 == other.0
+}
+
+pub impl Hash for MutableContextWrapper with hash_combine(self, hasher) {
+  hasher.combine_int(self.0.hash())
+}
+
+pub impl Show for MutableContextWrapper with output(self, logger) {
+  logger.write_string(self.0.to_string())
+}
+
+pub extend MutableContextWrapper with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+
+pub extend MutableContextWrapper with Eq::{equal, not_equal}
+
+pub extend MutableContextWrapper with Hash::{hash_combine, hash}
+
+pub extend MutableContextWrapper with Show::{output, to_string}
+
+pub impl @debug.Debug for MutableContextWrapper with to_repr(self) {
+  @debug.Repr::opaque_("MutableContextWrapper", @debug.Repr::literal(self.0.to_string()))
+}
+
+pub extend MutableContextWrapper with @debug.Debug::{to_repr}
+
+pub(open) trait IsMutableContextWrapper {
+  as_mutable_context_wrapper(Self) -> MutableContextWrapper
+}
+
+pub impl IsMutableContextWrapper for MutableContextWrapper with as_mutable_context_wrapper(self) {
+  self
+}
+
+pub extend MutableContextWrapper with IsMutableContextWrapper::{as_mutable_context_wrapper}
+
+pub impl IsContext for MutableContextWrapper with as_context(self) {
+  Context::from_jobject(self.0)
+}
+
+pub extend MutableContextWrapper with IsContext::{as_context}
+
+pub impl IsContextWrapper for MutableContextWrapper with as_context_wrapper(self) {
+  ContextWrapper::from_jobject(self.0)
+}
+
+pub extend MutableContextWrapper with IsContextWrapper::{as_context_wrapper}
+
+pub impl @JavaLang.IsObject for MutableContextWrapper with as_object(self) {
+  @JavaLang.Object::from_jobject(self.0)
+}
+
+pub extend MutableContextWrapper with @JavaLang.IsObject::{as_object}
+
+let m_mutable_context_wrapper__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/MutableContextWrapper", b"<init>", b"(Landroid/content/Context;)V", false)
+/// Docs: <https://developer.android.com/reference/android/content/MutableContextWrapper#MutableContextWrapper(android.content.Context)>
+pub fn[T : IsContext] MutableContextWrapper::new(base : T) -> MutableContextWrapper {
+  let made = m_mutable_context_wrapper__new.invoke_new_obj(base.as_context().as_jobject())
+  match made {
+    Some(obj) => MutableContextWrapper::from_jobject(obj)
+    None => {
+      @JniRuntime.abort_null()
+      MutableContextWrapper::from_jobject(@JniRuntime.null_object())
+    }
+  }
+}
+
+let m_mutable_context_wrapper__set_base_context : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/MutableContextWrapper", b"setBaseContext", b"(Landroid/content/Context;)V", false)
+/// Change the base context for this ContextWrapper.
+/// Docs: <https://developer.android.com/reference/android/content/MutableContextWrapper#setBaseContext(android.content.Context)>
+pub fn[T : IsContext] MutableContextWrapper::set_base_context(self : MutableContextWrapper, base : T) -> Unit {
+  m_mutable_context_wrapper__set_base_context.invoke_void_obj(self.0, base.as_context().as_jobject())
+}
+
+pub fn[T : @JniRuntime.JavaObject] MutableContextWrapper::cast(obj : T) -> MutableContextWrapper? {
+  @JniRuntime.cast(obj.as_jobject())
+}
+
+/// Set the base context for this ContextWrapper.
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#attachBaseContext(android.content.Context)>
+pub fn[T : IsContext] MutableContextWrapper::attach_base_context(self : MutableContextWrapper, base : T) -> Unit {
+  self.as_context_wrapper().attach_base_context(base)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getBaseContext()>
+pub fn MutableContextWrapper::base_context(self : MutableContextWrapper) -> Context? {
+  self.as_context_wrapper().base_context()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getAssets()>
+pub fn MutableContextWrapper::assets(self : MutableContextWrapper) -> @AndroidContentRes.AssetManager {
+  self.as_context_wrapper().assets()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getResources()>
+pub fn MutableContextWrapper::resources(self : MutableContextWrapper) -> @AndroidContentRes.Resources {
+  self.as_context_wrapper().resources()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getPackageManager()>
+pub fn MutableContextWrapper::package_manager(self : MutableContextWrapper) -> @JniRuntime.JObject {
+  self.as_context_wrapper().package_manager()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getContentResolver()>
+pub fn MutableContextWrapper::content_resolver(self : MutableContextWrapper) -> ContentResolver {
+  self.as_context_wrapper().content_resolver()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getMainLooper()>
+pub fn MutableContextWrapper::main_looper(self : MutableContextWrapper) -> @AndroidOs.Looper {
+  self.as_context_wrapper().main_looper()
+}
+
+/// Since: Android 28 (API 28) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getMainExecutor()>
+pub fn MutableContextWrapper::main_executor(self : MutableContextWrapper) -> @JavaUtilConcurrent.Executor? raise @JniRuntime.JniError {
+  self.as_context_wrapper().main_executor()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getApplicationContext()>
+pub fn MutableContextWrapper::application_context(self : MutableContextWrapper) -> Context {
+  self.as_context_wrapper().application_context()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#setTheme(int)>
+pub fn MutableContextWrapper::set_theme(self : MutableContextWrapper, resid : Int) -> Unit {
+  self.as_context_wrapper().set_theme(resid)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getTheme()>
+pub fn MutableContextWrapper::theme(self : MutableContextWrapper) -> @AndroidContentRes.Resources_Theme {
+  self.as_context_wrapper().theme()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getClassLoader()>
+pub fn MutableContextWrapper::class_loader(self : MutableContextWrapper) -> @JavaLang.ClassLoader {
+  self.as_context_wrapper().class_loader()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getPackageName()>
+pub fn MutableContextWrapper::package_name(self : MutableContextWrapper) -> String {
+  self.as_context_wrapper().package_name()
+}
+
+/// Since: Android 29 (API 29) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getOpPackageName()>
+pub fn MutableContextWrapper::op_package_name(self : MutableContextWrapper) -> String? raise @JniRuntime.JniError {
+  self.as_context_wrapper().op_package_name()
+}
+
+/// Since: Android 30 (API 30) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getAttributionTag()>
+pub fn MutableContextWrapper::attribution_tag(self : MutableContextWrapper) -> String? raise @JniRuntime.JniError {
+  self.as_context_wrapper().attribution_tag()
+}
+
+/// Since: Android 31 (API 31) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getParams()>
+pub fn MutableContextWrapper::params(self : MutableContextWrapper) -> ContextParams? raise @JniRuntime.JniError {
+  self.as_context_wrapper().params()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getApplicationInfo()>
+pub fn MutableContextWrapper::application_info(self : MutableContextWrapper) -> @JniRuntime.JObject? {
+  self.as_context_wrapper().application_info()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getPackageResourcePath()>
+pub fn MutableContextWrapper::package_resource_path(self : MutableContextWrapper) -> String? {
+  self.as_context_wrapper().package_resource_path()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getPackageCodePath()>
+pub fn MutableContextWrapper::package_code_path(self : MutableContextWrapper) -> String? {
+  self.as_context_wrapper().package_code_path()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getSharedPreferences(java.lang.String,%20int)>
+pub fn MutableContextWrapper::get_shared_preferences(self : MutableContextWrapper, name : String, mode : Int) -> SharedPreferences {
+  self.as_context_wrapper().get_shared_preferences(name, mode)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#moveSharedPreferencesFrom(android.content.Context,%20java.lang.String)>
+pub fn[T : IsContext] MutableContextWrapper::move_shared_preferences_from(self : MutableContextWrapper, source_context : T, name : String) -> Bool {
+  self.as_context_wrapper().move_shared_preferences_from(source_context, name)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#deleteSharedPreferences(java.lang.String)>
+pub fn MutableContextWrapper::delete_shared_preferences(self : MutableContextWrapper, name : String) -> Bool {
+  self.as_context_wrapper().delete_shared_preferences(name)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#openFileInput(java.lang.String)>
+pub fn MutableContextWrapper::open_file_input(self : MutableContextWrapper, name : String) -> @JavaIo.FileInputStream? raise @JniRuntime.JniError {
+  self.as_context_wrapper().open_file_input(name)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#openFileOutput(java.lang.String,%20int)>
+pub fn MutableContextWrapper::open_file_output(self : MutableContextWrapper, name : String, mode : Int) -> @JavaIo.FileOutputStream? raise @JniRuntime.JniError {
+  self.as_context_wrapper().open_file_output(name, mode)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#deleteFile(java.lang.String)>
+pub fn MutableContextWrapper::delete_file(self : MutableContextWrapper, name : String) -> Bool {
+  self.as_context_wrapper().delete_file(name)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getFileStreamPath(java.lang.String)>
+pub fn MutableContextWrapper::get_file_stream_path(self : MutableContextWrapper, name : String) -> @JavaIo.File? {
+  self.as_context_wrapper().get_file_stream_path(name)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#fileList()>
+pub fn MutableContextWrapper::file_list(self : MutableContextWrapper) -> @JniRuntime.JObjectArray[@JavaLang.JString]? {
+  self.as_context_wrapper().file_list()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getDataDir()>
+pub fn MutableContextWrapper::data_dir(self : MutableContextWrapper) -> @JavaIo.File? {
+  self.as_context_wrapper().data_dir()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getFilesDir()>
+pub fn MutableContextWrapper::files_dir(self : MutableContextWrapper) -> @JavaIo.File {
+  self.as_context_wrapper().files_dir()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getNoBackupFilesDir()>
+pub fn MutableContextWrapper::no_backup_files_dir(self : MutableContextWrapper) -> @JavaIo.File? {
+  self.as_context_wrapper().no_backup_files_dir()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getExternalFilesDir(java.lang.String)>
+pub fn MutableContextWrapper::get_external_files_dir(self : MutableContextWrapper, type_ : String?) -> @JavaIo.File? {
+  self.as_context_wrapper().get_external_files_dir(type_)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getExternalFilesDirs(java.lang.String)>
+pub fn MutableContextWrapper::get_external_files_dirs(self : MutableContextWrapper, type_ : String) -> @JniRuntime.JObjectArray[@JavaIo.File]? {
+  self.as_context_wrapper().get_external_files_dirs(type_)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getObbDir()>
+pub fn MutableContextWrapper::obb_dir(self : MutableContextWrapper) -> @JavaIo.File? {
+  self.as_context_wrapper().obb_dir()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getObbDirs()>
+pub fn MutableContextWrapper::obb_dirs(self : MutableContextWrapper) -> @JniRuntime.JObjectArray[@JavaIo.File]? {
+  self.as_context_wrapper().obb_dirs()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getCacheDir()>
+pub fn MutableContextWrapper::cache_dir(self : MutableContextWrapper) -> @JavaIo.File {
+  self.as_context_wrapper().cache_dir()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getCodeCacheDir()>
+pub fn MutableContextWrapper::code_cache_dir(self : MutableContextWrapper) -> @JavaIo.File? {
+  self.as_context_wrapper().code_cache_dir()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getExternalCacheDir()>
+pub fn MutableContextWrapper::external_cache_dir(self : MutableContextWrapper) -> @JavaIo.File? {
+  self.as_context_wrapper().external_cache_dir()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getExternalCacheDirs()>
+pub fn MutableContextWrapper::external_cache_dirs(self : MutableContextWrapper) -> @JniRuntime.JObjectArray[@JavaIo.File]? {
+  self.as_context_wrapper().external_cache_dirs()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getExternalMediaDirs()>
+pub fn MutableContextWrapper::external_media_dirs(self : MutableContextWrapper) -> @JniRuntime.JObjectArray[@JavaIo.File]? {
+  self.as_context_wrapper().external_media_dirs()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getDir(java.lang.String,%20int)>
+pub fn MutableContextWrapper::get_dir(self : MutableContextWrapper, name : String, mode : Int) -> @JavaIo.File? {
+  self.as_context_wrapper().get_dir(name, mode)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#openOrCreateDatabase(java.lang.String,%20int,%20android.database.sqlite.SQLiteDatabase.CursorFactory)>
+pub fn MutableContextWrapper::open_or_create_database(self : MutableContextWrapper, name : String, mode : Int, factory : @JniRuntime.JObject) -> @JniRuntime.JObject? {
+  self.as_context_wrapper().open_or_create_database(name, mode, factory)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#openOrCreateDatabase(java.lang.String,%20int,%20android.database.sqlite.SQLiteDatabase.CursorFactory,%20android.database.DatabaseErrorHandler)>
+pub fn MutableContextWrapper::open_or_create_database_database_error_handler(self : MutableContextWrapper, name : String, mode : Int, factory : @JniRuntime.JObject, error_handler : @JniRuntime.JObject?) -> @JniRuntime.JObject? {
+  self.as_context_wrapper().open_or_create_database_database_error_handler(name, mode, factory, error_handler)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#moveDatabaseFrom(android.content.Context,%20java.lang.String)>
+pub fn[T : IsContext] MutableContextWrapper::move_database_from(self : MutableContextWrapper, source_context : T, name : String) -> Bool {
+  self.as_context_wrapper().move_database_from(source_context, name)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#deleteDatabase(java.lang.String)>
+pub fn MutableContextWrapper::delete_database(self : MutableContextWrapper, name : String) -> Bool {
+  self.as_context_wrapper().delete_database(name)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getDatabasePath(java.lang.String)>
+pub fn MutableContextWrapper::get_database_path(self : MutableContextWrapper, name : String) -> @JavaIo.File? {
+  self.as_context_wrapper().get_database_path(name)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#databaseList()>
+pub fn MutableContextWrapper::database_list(self : MutableContextWrapper) -> @JniRuntime.JObjectArray[@JavaLang.JString]? {
+  self.as_context_wrapper().database_list()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getWallpaper()>
+pub fn MutableContextWrapper::wallpaper(self : MutableContextWrapper) -> @AndroidGraphicsDrawable.Drawable? {
+  self.as_context_wrapper().wallpaper()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#peekWallpaper()>
+pub fn MutableContextWrapper::peek_wallpaper(self : MutableContextWrapper) -> @AndroidGraphicsDrawable.Drawable? {
+  self.as_context_wrapper().peek_wallpaper()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getWallpaperDesiredMinimumWidth()>
+pub fn MutableContextWrapper::wallpaper_desired_minimum_width(self : MutableContextWrapper) -> Int {
+  self.as_context_wrapper().wallpaper_desired_minimum_width()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getWallpaperDesiredMinimumHeight()>
+pub fn MutableContextWrapper::wallpaper_desired_minimum_height(self : MutableContextWrapper) -> Int {
+  self.as_context_wrapper().wallpaper_desired_minimum_height()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#setWallpaper(android.graphics.Bitmap)>
+pub fn[T : @AndroidGraphics.IsBitmap] MutableContextWrapper::set_wallpaper(self : MutableContextWrapper, bitmap : T) -> Unit raise @JniRuntime.JniError {
+  self.as_context_wrapper().set_wallpaper(bitmap)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#setWallpaper(java.io.InputStream)>
+pub fn[T : @JavaIo.IsInputStream] MutableContextWrapper::set_wallpaper_input_stream(self : MutableContextWrapper, data : T) -> Unit raise @JniRuntime.JniError {
+  self.as_context_wrapper().set_wallpaper_input_stream(data)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#clearWallpaper()>
+pub fn MutableContextWrapper::clear_wallpaper(self : MutableContextWrapper) -> Unit raise @JniRuntime.JniError {
+  self.as_context_wrapper().clear_wallpaper()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#startActivity(android.content.Intent)>
+pub fn[T : IsIntent] MutableContextWrapper::start_activity(self : MutableContextWrapper, intent : T) -> Unit {
+  self.as_context_wrapper().start_activity(intent)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#startActivity(android.content.Intent,%20android.os.Bundle)>
+pub fn[T0 : IsIntent, T1 : @AndroidOs.IsBundle] MutableContextWrapper::start_activity_bundle(self : MutableContextWrapper, intent : T0, options : T1?) -> Unit {
+  self.as_context_wrapper().start_activity_bundle(intent, options)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#startActivities(android.content.Intent[])>
+pub fn MutableContextWrapper::start_activities(self : MutableContextWrapper, intents : @JniRuntime.JObjectArray[Intent]) -> Unit {
+  self.as_context_wrapper().start_activities(intents)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#startActivities(android.content.Intent[],%20android.os.Bundle)>
+pub fn[T : @AndroidOs.IsBundle] MutableContextWrapper::start_activities_bundle(self : MutableContextWrapper, intents : @JniRuntime.JObjectArray[Intent], options : T?) -> Unit {
+  self.as_context_wrapper().start_activities_bundle(intents, options)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#startIntentSender(android.content.IntentSender,%20android.content.Intent,%20int,%20int,%20int)>
+pub fn[T0 : IsIntentSender, T1 : IsIntent] MutableContextWrapper::start_intent_sender(self : MutableContextWrapper, intent : T0, fill_in_intent : T1?, flags_mask : Int, flags_values : Int, extra_flags : Int) -> Unit raise @JniRuntime.JniError {
+  self.as_context_wrapper().start_intent_sender(intent, fill_in_intent, flags_mask, flags_values, extra_flags)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#startIntentSender(android.content.IntentSender,%20android.content.Intent,%20int,%20int,%20int,%20android.os.Bundle)>
+pub fn[T0 : IsIntentSender, T1 : IsIntent, T5 : @AndroidOs.IsBundle] MutableContextWrapper::start_intent_sender_bundle(self : MutableContextWrapper, intent : T0, fill_in_intent : T1?, flags_mask : Int, flags_values : Int, extra_flags : Int, options : T5?) -> Unit raise @JniRuntime.JniError {
+  self.as_context_wrapper().start_intent_sender_bundle(intent, fill_in_intent, flags_mask, flags_values, extra_flags, options)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#sendBroadcast(android.content.Intent)>
+pub fn[T : IsIntent] MutableContextWrapper::send_broadcast(self : MutableContextWrapper, intent : T) -> Unit {
+  self.as_context_wrapper().send_broadcast(intent)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#sendBroadcast(android.content.Intent,%20java.lang.String)>
+pub fn[T : IsIntent] MutableContextWrapper::send_broadcast_string(self : MutableContextWrapper, intent : T, receiver_permission : String?) -> Unit {
+  self.as_context_wrapper().send_broadcast_string(intent, receiver_permission)
+}
+
+/// Since: Android 14 (API 34) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#sendBroadcast(android.content.Intent,%20java.lang.String,%20android.os.Bundle)>
+pub fn[T0 : IsIntent, T2 : @AndroidOs.IsBundle] MutableContextWrapper::send_broadcast_string_bundle(self : MutableContextWrapper, intent : T0, receiver_permission : String?, options : T2?) -> Unit raise @JniRuntime.JniError {
+  self.as_context_wrapper().send_broadcast_string_bundle(intent, receiver_permission, options)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#sendOrderedBroadcast(android.content.Intent,%20java.lang.String)>
+pub fn[T : IsIntent] MutableContextWrapper::send_ordered_broadcast(self : MutableContextWrapper, intent : T, receiver_permission : String?) -> Unit {
+  self.as_context_wrapper().send_ordered_broadcast(intent, receiver_permission)
+}
+
+/// Since: Android 14 (API 34) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#sendOrderedBroadcast(android.content.Intent,%20java.lang.String,%20android.os.Bundle)>
+pub fn[T0 : IsIntent, T2 : @AndroidOs.IsBundle] MutableContextWrapper::send_ordered_broadcast_bundle(self : MutableContextWrapper, intent : T0, receiver_permission : String?, options : T2?) -> Unit raise @JniRuntime.JniError {
+  self.as_context_wrapper().send_ordered_broadcast_bundle(intent, receiver_permission, options)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#sendOrderedBroadcast(android.content.Intent,%20java.lang.String,%20android.content.BroadcastReceiver,%20android.os.Handler,%20int,%20java.lang.String,%20android.os.Bundle)>
+pub fn[T0 : IsIntent, T2 : IsBroadcastReceiver, T3 : @AndroidOs.IsHandler, T6 : @AndroidOs.IsBundle] MutableContextWrapper::send_ordered_broadcast_broadcast_receiver_handler_int_string_bundle(self : MutableContextWrapper, intent : T0, receiver_permission : String?, result_receiver : T2?, scheduler : T3?, initial_code : Int, initial_data : String?, initial_extras : T6?) -> Unit {
+  self.as_context_wrapper().send_ordered_broadcast_broadcast_receiver_handler_int_string_bundle(intent, receiver_permission, result_receiver, scheduler, initial_code, initial_data, initial_extras)
+}
+
+/// Since: Android 14 (API 34) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#sendOrderedBroadcast(android.content.Intent,%20java.lang.String,%20android.os.Bundle,%20android.content.BroadcastReceiver,%20android.os.Handler,%20int,%20java.lang.String,%20android.os.Bundle)>
+pub fn[T0 : IsIntent, T2 : @AndroidOs.IsBundle, T3 : IsBroadcastReceiver, T4 : @AndroidOs.IsHandler, T7 : @AndroidOs.IsBundle] MutableContextWrapper::send_ordered_broadcast_bundle_broadcast_receiver_handler_int_string_bundle(self : MutableContextWrapper, intent : T0, receiver_permission : String?, options : T2?, result_receiver : T3?, scheduler : T4?, initial_code : Int, initial_data : String?, initial_extras : T7?) -> Unit raise @JniRuntime.JniError {
+  self.as_context_wrapper().send_ordered_broadcast_bundle_broadcast_receiver_handler_int_string_bundle(intent, receiver_permission, options, result_receiver, scheduler, initial_code, initial_data, initial_extras)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#sendBroadcastAsUser(android.content.Intent,%20android.os.UserHandle)>
+pub fn[T0 : IsIntent, T1 : @AndroidOs.IsUserHandle] MutableContextWrapper::send_broadcast_as_user(self : MutableContextWrapper, intent : T0, user : T1) -> Unit {
+  self.as_context_wrapper().send_broadcast_as_user(intent, user)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#sendBroadcastAsUser(android.content.Intent,%20android.os.UserHandle,%20java.lang.String)>
+pub fn[T0 : IsIntent, T1 : @AndroidOs.IsUserHandle] MutableContextWrapper::send_broadcast_as_user_string(self : MutableContextWrapper, intent : T0, user : T1, receiver_permission : String) -> Unit {
+  self.as_context_wrapper().send_broadcast_as_user_string(intent, user, receiver_permission)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#sendOrderedBroadcastAsUser(android.content.Intent,%20android.os.UserHandle,%20java.lang.String,%20android.content.BroadcastReceiver,%20android.os.Handler,%20int,%20java.lang.String,%20android.os.Bundle)>
+pub fn[T0 : IsIntent, T1 : @AndroidOs.IsUserHandle, T3 : IsBroadcastReceiver, T4 : @AndroidOs.IsHandler, T7 : @AndroidOs.IsBundle] MutableContextWrapper::send_ordered_broadcast_as_user(self : MutableContextWrapper, intent : T0, user : T1, receiver_permission : String?, result_receiver : T3?, scheduler : T4?, initial_code : Int, initial_data : String?, initial_extras : T7?) -> Unit {
+  self.as_context_wrapper().send_ordered_broadcast_as_user(intent, user, receiver_permission, result_receiver, scheduler, initial_code, initial_data, initial_extras)
+}
+
+/// Since: Android 30 (API 30) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#sendOrderedBroadcast(android.content.Intent,%20java.lang.String,%20java.lang.String,%20android.content.BroadcastReceiver,%20android.os.Handler,%20int,%20java.lang.String,%20android.os.Bundle)>
+pub fn[T0 : IsIntent, T3 : IsBroadcastReceiver, T4 : @AndroidOs.IsHandler, T7 : @AndroidOs.IsBundle] MutableContextWrapper::send_ordered_broadcast_string_broadcast_receiver_handler_int_string_bundle(self : MutableContextWrapper, intent : T0, receiver_permission : String?, receiver_app_op : String?, result_receiver : T3?, scheduler : T4?, initial_code : Int, initial_data : String?, initial_extras : T7?) -> Unit raise @JniRuntime.JniError {
+  self.as_context_wrapper().send_ordered_broadcast_string_broadcast_receiver_handler_int_string_bundle(intent, receiver_permission, receiver_app_op, result_receiver, scheduler, initial_code, initial_data, initial_extras)
+}
+
+/// Since: Android 30 (API 30) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#sendOrderedBroadcast(android.content.Intent,%20int,%20java.lang.String,%20java.lang.String,%20android.content.BroadcastReceiver,%20android.os.Handler,%20java.lang.String,%20android.os.Bundle,%20android.os.Bundle)>
+pub fn[T0 : IsIntent, T4 : IsBroadcastReceiver, T5 : @AndroidOs.IsHandler, T7 : @AndroidOs.IsBundle, T8 : @AndroidOs.IsBundle] MutableContextWrapper::send_ordered_broadcast_int_string_string_broadcast_receiver_handler_string_bundle_bundle(self : MutableContextWrapper, intent : T0, initial_code : Int, receiver_permission : String?, receiver_app_op : String?, result_receiver : T4?, scheduler : T5?, initial_data : String?, initial_extras : T7?, options : T8?) -> Unit raise @JniRuntime.JniError {
+  self.as_context_wrapper().send_ordered_broadcast_int_string_string_broadcast_receiver_handler_string_bundle_bundle(intent, initial_code, receiver_permission, receiver_app_op, result_receiver, scheduler, initial_data, initial_extras, options)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#sendStickyBroadcast(android.content.Intent)>
+pub fn[T : IsIntent] MutableContextWrapper::send_sticky_broadcast(self : MutableContextWrapper, intent : T) -> Unit {
+  self.as_context_wrapper().send_sticky_broadcast(intent)
+}
+
+/// Perform a `#sendBroadcast(Intent)` that is "sticky," meaning the Intent you are sending stays around after the broadcast is complete, so that others can quickly retrieve that data through
+/// Since: Android 31 (API 31) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#sendStickyBroadcast(android.content.Intent,%20android.os.Bundle)>
+pub fn[T0 : IsIntent, T1 : @AndroidOs.IsBundle] MutableContextWrapper::send_sticky_broadcast_bundle(self : MutableContextWrapper, intent : T0, options : T1?) -> Unit raise @JniRuntime.JniError {
+  self.as_context_wrapper().send_sticky_broadcast_bundle(intent, options)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#sendStickyOrderedBroadcast(android.content.Intent,%20android.content.BroadcastReceiver,%20android.os.Handler,%20int,%20java.lang.String,%20android.os.Bundle)>
+pub fn[T0 : IsIntent, T1 : IsBroadcastReceiver, T2 : @AndroidOs.IsHandler, T5 : @AndroidOs.IsBundle] MutableContextWrapper::send_sticky_ordered_broadcast(self : MutableContextWrapper, intent : T0, result_receiver : T1?, scheduler : T2?, initial_code : Int, initial_data : String?, initial_extras : T5?) -> Unit {
+  self.as_context_wrapper().send_sticky_ordered_broadcast(intent, result_receiver, scheduler, initial_code, initial_data, initial_extras)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#removeStickyBroadcast(android.content.Intent)>
+pub fn[T : IsIntent] MutableContextWrapper::remove_sticky_broadcast(self : MutableContextWrapper, intent : T) -> Unit {
+  self.as_context_wrapper().remove_sticky_broadcast(intent)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#sendStickyBroadcastAsUser(android.content.Intent,%20android.os.UserHandle)>
+pub fn[T0 : IsIntent, T1 : @AndroidOs.IsUserHandle] MutableContextWrapper::send_sticky_broadcast_as_user(self : MutableContextWrapper, intent : T0, user : T1) -> Unit {
+  self.as_context_wrapper().send_sticky_broadcast_as_user(intent, user)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#sendStickyOrderedBroadcastAsUser(android.content.Intent,%20android.os.UserHandle,%20android.content.BroadcastReceiver,%20android.os.Handler,%20int,%20java.lang.String,%20android.os.Bundle)>
+pub fn[T0 : IsIntent, T1 : @AndroidOs.IsUserHandle, T2 : IsBroadcastReceiver, T3 : @AndroidOs.IsHandler, T6 : @AndroidOs.IsBundle] MutableContextWrapper::send_sticky_ordered_broadcast_as_user(self : MutableContextWrapper, intent : T0, user : T1, result_receiver : T2?, scheduler : T3?, initial_code : Int, initial_data : String?, initial_extras : T6?) -> Unit {
+  self.as_context_wrapper().send_sticky_ordered_broadcast_as_user(intent, user, result_receiver, scheduler, initial_code, initial_data, initial_extras)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#removeStickyBroadcastAsUser(android.content.Intent,%20android.os.UserHandle)>
+pub fn[T0 : IsIntent, T1 : @AndroidOs.IsUserHandle] MutableContextWrapper::remove_sticky_broadcast_as_user(self : MutableContextWrapper, intent : T0, user : T1) -> Unit {
+  self.as_context_wrapper().remove_sticky_broadcast_as_user(intent, user)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#registerReceiver(android.content.BroadcastReceiver,%20android.content.IntentFilter)>
+pub fn[T0 : IsBroadcastReceiver, T1 : IsIntentFilter] MutableContextWrapper::register_receiver(self : MutableContextWrapper, receiver : T0?, filter : T1) -> Intent? {
+  self.as_context_wrapper().register_receiver(receiver, filter)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#registerReceiver(android.content.BroadcastReceiver,%20android.content.IntentFilter,%20int)>
+pub fn[T0 : IsBroadcastReceiver, T1 : IsIntentFilter] MutableContextWrapper::register_receiver_int(self : MutableContextWrapper, receiver : T0?, filter : T1, flags : Int) -> Intent? {
+  self.as_context_wrapper().register_receiver_int(receiver, filter, flags)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#registerReceiver(android.content.BroadcastReceiver,%20android.content.IntentFilter,%20java.lang.String,%20android.os.Handler)>
+pub fn[T0 : IsBroadcastReceiver, T1 : IsIntentFilter, T3 : @AndroidOs.IsHandler] MutableContextWrapper::register_receiver_string_handler(self : MutableContextWrapper, receiver : T0?, filter : T1, broadcast_permission : String?, scheduler : T3?) -> Intent? {
+  self.as_context_wrapper().register_receiver_string_handler(receiver, filter, broadcast_permission, scheduler)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#registerReceiver(android.content.BroadcastReceiver,%20android.content.IntentFilter,%20java.lang.String,%20android.os.Handler,%20int)>
+pub fn[T0 : IsBroadcastReceiver, T1 : IsIntentFilter, T3 : @AndroidOs.IsHandler] MutableContextWrapper::register_receiver_string_handler_int(self : MutableContextWrapper, receiver : T0?, filter : T1, broadcast_permission : String?, scheduler : T3?, flags : Int) -> Intent? {
+  self.as_context_wrapper().register_receiver_string_handler_int(receiver, filter, broadcast_permission, scheduler, flags)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#unregisterReceiver(android.content.BroadcastReceiver)>
+pub fn[T : IsBroadcastReceiver] MutableContextWrapper::unregister_receiver(self : MutableContextWrapper, receiver : T) -> Unit {
+  self.as_context_wrapper().unregister_receiver(receiver)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#startService(android.content.Intent)>
+pub fn[T : IsIntent] MutableContextWrapper::start_service(self : MutableContextWrapper, service : T) -> ComponentName? {
+  self.as_context_wrapper().start_service(service)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#startForegroundService(android.content.Intent)>
+pub fn[T : IsIntent] MutableContextWrapper::start_foreground_service(self : MutableContextWrapper, service : T) -> ComponentName? {
+  self.as_context_wrapper().start_foreground_service(service)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#stopService(android.content.Intent)>
+pub fn[T : IsIntent] MutableContextWrapper::stop_service(self : MutableContextWrapper, name : T) -> Bool {
+  self.as_context_wrapper().stop_service(name)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#bindService(android.content.Intent,%20android.content.ServiceConnection,%20int)>
+pub fn[T0 : IsIntent, T1 : IsServiceConnection] MutableContextWrapper::bind_service(self : MutableContextWrapper, service : T0, conn : T1, flags : Int) -> Bool {
+  self.as_context_wrapper().bind_service(service, conn, flags)
+}
+
+/// Since: Android 14 (API 34) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#bindService(android.content.Intent,%20android.content.ServiceConnection,%20android.content.Context.BindServiceFlags)>
+pub fn[T0 : IsIntent, T1 : IsServiceConnection, T2 : IsContext_BindServiceFlags] MutableContextWrapper::bind_service_bind_service_flags(self : MutableContextWrapper, service : T0, conn : T1, flags : T2) -> Bool raise @JniRuntime.JniError {
+  self.as_context_wrapper().bind_service_bind_service_flags(service, conn, flags)
+}
+
+/// Since: Android 29 (API 29) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#bindService(android.content.Intent,%20int,%20java.util.concurrent.Executor,%20android.content.ServiceConnection)>
+pub fn[T0 : IsIntent, T2 : @JavaUtilConcurrent.IsExecutor, T3 : IsServiceConnection] MutableContextWrapper::bind_service_int_executor_service_connection(self : MutableContextWrapper, service : T0, flags : Int, executor : T2, conn : T3) -> Bool raise @JniRuntime.JniError {
+  self.as_context_wrapper().bind_service_int_executor_service_connection(service, flags, executor, conn)
+}
+
+/// Since: Android 14 (API 34) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#bindService(android.content.Intent,%20android.content.Context.BindServiceFlags,%20java.util.concurrent.Executor,%20android.content.ServiceConnection)>
+pub fn[T0 : IsIntent, T1 : IsContext_BindServiceFlags, T2 : @JavaUtilConcurrent.IsExecutor, T3 : IsServiceConnection] MutableContextWrapper::bind_service_bind_service_flags_executor_service_connection(self : MutableContextWrapper, service : T0, flags : T1, executor : T2, conn : T3) -> Bool raise @JniRuntime.JniError {
+  self.as_context_wrapper().bind_service_bind_service_flags_executor_service_connection(service, flags, executor, conn)
+}
+
+/// Since: Android 29 (API 29) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#bindIsolatedService(android.content.Intent,%20int,%20java.lang.String,%20java.util.concurrent.Executor,%20android.content.ServiceConnection)>
+pub fn[T0 : IsIntent, T3 : @JavaUtilConcurrent.IsExecutor, T4 : IsServiceConnection] MutableContextWrapper::bind_isolated_service(self : MutableContextWrapper, service : T0, flags : Int, instance_name : String, executor : T3, conn : T4) -> Bool raise @JniRuntime.JniError {
+  self.as_context_wrapper().bind_isolated_service(service, flags, instance_name, executor, conn)
+}
+
+/// Since: Android 30 (API 30) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#bindServiceAsUser(android.content.Intent,%20android.content.ServiceConnection,%20int,%20android.os.UserHandle)>
+pub fn[T0 : IsIntent, T1 : IsServiceConnection, T3 : @AndroidOs.IsUserHandle] MutableContextWrapper::bind_service_as_user(self : MutableContextWrapper, service : T0, conn : T1, flags : Int, user : T3) -> Bool raise @JniRuntime.JniError {
+  self.as_context_wrapper().bind_service_as_user(service, conn, flags, user)
+}
+
+/// Since: Android 14 (API 34) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#bindServiceAsUser(android.content.Intent,%20android.content.ServiceConnection,%20android.content.Context.BindServiceFlags,%20android.os.UserHandle)>
+pub fn[T0 : IsIntent, T1 : IsServiceConnection, T2 : IsContext_BindServiceFlags, T3 : @AndroidOs.IsUserHandle] MutableContextWrapper::bind_service_as_user_bind_service_flags_user_handle(self : MutableContextWrapper, service : T0, conn : T1, flags : T2, user : T3) -> Bool raise @JniRuntime.JniError {
+  self.as_context_wrapper().bind_service_as_user_bind_service_flags_user_handle(service, conn, flags, user)
+}
+
+/// Since: Android 29 (API 29) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#updateServiceGroup(android.content.ServiceConnection,%20int,%20int)>
+pub fn[T : IsServiceConnection] MutableContextWrapper::update_service_group(self : MutableContextWrapper, conn : T, group : Int, importance : Int) -> Unit raise @JniRuntime.JniError {
+  self.as_context_wrapper().update_service_group(conn, group, importance)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#unbindService(android.content.ServiceConnection)>
+pub fn[T : IsServiceConnection] MutableContextWrapper::unbind_service(self : MutableContextWrapper, conn : T) -> Unit {
+  self.as_context_wrapper().unbind_service(conn)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#startInstrumentation(android.content.ComponentName,%20java.lang.String,%20android.os.Bundle)>
+pub fn[T0 : IsComponentName, T2 : @AndroidOs.IsBundle] MutableContextWrapper::start_instrumentation(self : MutableContextWrapper, class_name : T0, profile_file : String?, arguments : T2?) -> Bool {
+  self.as_context_wrapper().start_instrumentation(class_name, profile_file, arguments)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getSystemService(java.lang.String)>
+pub fn MutableContextWrapper::get_system_service(self : MutableContextWrapper, name : String) -> @JavaLang.Object? {
+  self.as_context_wrapper().get_system_service(name)
+}
+
+/// signature: (Ljava/lang/Class<*>;)Ljava/lang/String;
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getSystemServiceName(java.lang.Class)>
+pub fn[T : @JavaLang.IsClass] MutableContextWrapper::get_system_service_name(self : MutableContextWrapper, service_class : T) -> String? {
+  self.as_context_wrapper().get_system_service_name(service_class)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#checkPermission(java.lang.String,%20int,%20int)>
+pub fn MutableContextWrapper::check_permission(self : MutableContextWrapper, permission : String, pid : Int, uid : Int) -> Int {
+  self.as_context_wrapper().check_permission(permission, pid, uid)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#checkCallingPermission(java.lang.String)>
+pub fn MutableContextWrapper::check_calling_permission(self : MutableContextWrapper, permission : String) -> Int {
+  self.as_context_wrapper().check_calling_permission(permission)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#checkCallingOrSelfPermission(java.lang.String)>
+pub fn MutableContextWrapper::check_calling_or_self_permission(self : MutableContextWrapper, permission : String) -> Int {
+  self.as_context_wrapper().check_calling_or_self_permission(permission)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#checkSelfPermission(java.lang.String)>
+pub fn MutableContextWrapper::check_self_permission(self : MutableContextWrapper, permission : String) -> Int {
+  self.as_context_wrapper().check_self_permission(permission)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#enforcePermission(java.lang.String,%20int,%20int,%20java.lang.String)>
+pub fn MutableContextWrapper::enforce_permission(self : MutableContextWrapper, permission : String, pid : Int, uid : Int, message : String?) -> Unit {
+  self.as_context_wrapper().enforce_permission(permission, pid, uid, message)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#enforceCallingPermission(java.lang.String,%20java.lang.String)>
+pub fn MutableContextWrapper::enforce_calling_permission(self : MutableContextWrapper, permission : String, message : String?) -> Unit {
+  self.as_context_wrapper().enforce_calling_permission(permission, message)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#enforceCallingOrSelfPermission(java.lang.String,%20java.lang.String)>
+pub fn MutableContextWrapper::enforce_calling_or_self_permission(self : MutableContextWrapper, permission : String, message : String?) -> Unit {
+  self.as_context_wrapper().enforce_calling_or_self_permission(permission, message)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#grantUriPermission(java.lang.String,%20android.net.Uri,%20int)>
+pub fn[T : @AndroidNet.IsUri] MutableContextWrapper::grant_uri_permission(self : MutableContextWrapper, to_package : String, uri : T, mode_flags : Int) -> Unit {
+  self.as_context_wrapper().grant_uri_permission(to_package, uri, mode_flags)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#revokeUriPermission(android.net.Uri,%20int)>
+pub fn[T : @AndroidNet.IsUri] MutableContextWrapper::revoke_uri_permission(self : MutableContextWrapper, uri : T, mode_flags : Int) -> Unit {
+  self.as_context_wrapper().revoke_uri_permission(uri, mode_flags)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#revokeUriPermission(java.lang.String,%20android.net.Uri,%20int)>
+pub fn[T : @AndroidNet.IsUri] MutableContextWrapper::revoke_uri_permission_string_uri_int(self : MutableContextWrapper, target_package : String, uri : T, mode_flags : Int) -> Unit {
+  self.as_context_wrapper().revoke_uri_permission_string_uri_int(target_package, uri, mode_flags)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#checkUriPermission(android.net.Uri,%20int,%20int,%20int)>
+pub fn[T : @AndroidNet.IsUri] MutableContextWrapper::check_uri_permission(self : MutableContextWrapper, uri : T, pid : Int, uid : Int, mode_flags : Int) -> Int {
+  self.as_context_wrapper().check_uri_permission(uri, pid, uid, mode_flags)
+}
+
+/// Since: Android 15 (API 35) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#checkContentUriPermissionFull(android.net.Uri,%20int,%20int,%20int)>
+pub fn[T : @AndroidNet.IsUri] MutableContextWrapper::check_content_uri_permission_full(self : MutableContextWrapper, uri : T, pid : Int, uid : Int, mode_flags : Int) -> Int raise @JniRuntime.JniError {
+  self.as_context_wrapper().check_content_uri_permission_full(uri, pid, uid, mode_flags)
+}
+
+/// signature: (Ljava/util/List<Landroid/net/Uri;>;III)[I
+/// Since: Android 31 (API 31) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#checkUriPermissions(java.util.List,%20int,%20int,%20int)>
+pub fn[T : @JavaUtil.IsList] MutableContextWrapper::check_uri_permissions(self : MutableContextWrapper, uris : T, pid : Int, uid : Int, mode_flags : Int) -> @JniRuntime.JIntArray raise @JniRuntime.JniError {
+  self.as_context_wrapper().check_uri_permissions(uris, pid, uid, mode_flags)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#checkCallingUriPermission(android.net.Uri,%20int)>
+pub fn[T : @AndroidNet.IsUri] MutableContextWrapper::check_calling_uri_permission(self : MutableContextWrapper, uri : T, mode_flags : Int) -> Int {
+  self.as_context_wrapper().check_calling_uri_permission(uri, mode_flags)
+}
+
+/// signature: (Ljava/util/List<Landroid/net/Uri;>;I)[I
+/// Since: Android 31 (API 31) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#checkCallingUriPermissions(java.util.List,%20int)>
+pub fn[T : @JavaUtil.IsList] MutableContextWrapper::check_calling_uri_permissions(self : MutableContextWrapper, uris : T, mode_flags : Int) -> @JniRuntime.JIntArray raise @JniRuntime.JniError {
+  self.as_context_wrapper().check_calling_uri_permissions(uris, mode_flags)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#checkCallingOrSelfUriPermission(android.net.Uri,%20int)>
+pub fn[T : @AndroidNet.IsUri] MutableContextWrapper::check_calling_or_self_uri_permission(self : MutableContextWrapper, uri : T, mode_flags : Int) -> Int {
+  self.as_context_wrapper().check_calling_or_self_uri_permission(uri, mode_flags)
+}
+
+/// signature: (Ljava/util/List<Landroid/net/Uri;>;I)[I
+/// Since: Android 31 (API 31) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#checkCallingOrSelfUriPermissions(java.util.List,%20int)>
+pub fn[T : @JavaUtil.IsList] MutableContextWrapper::check_calling_or_self_uri_permissions(self : MutableContextWrapper, uris : T, mode_flags : Int) -> @JniRuntime.JIntArray raise @JniRuntime.JniError {
+  self.as_context_wrapper().check_calling_or_self_uri_permissions(uris, mode_flags)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#checkUriPermission(android.net.Uri,%20java.lang.String,%20java.lang.String,%20int,%20int,%20int)>
+pub fn[T : @AndroidNet.IsUri] MutableContextWrapper::check_uri_permission_string_string_int_int_int(self : MutableContextWrapper, uri : T?, read_permission : String?, write_permission : String?, pid : Int, uid : Int, mode_flags : Int) -> Int {
+  self.as_context_wrapper().check_uri_permission_string_string_int_int_int(uri, read_permission, write_permission, pid, uid, mode_flags)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#enforceUriPermission(android.net.Uri,%20int,%20int,%20int,%20java.lang.String)>
+pub fn[T : @AndroidNet.IsUri] MutableContextWrapper::enforce_uri_permission(self : MutableContextWrapper, uri : T, pid : Int, uid : Int, mode_flags : Int, message : String) -> Unit {
+  self.as_context_wrapper().enforce_uri_permission(uri, pid, uid, mode_flags, message)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#enforceCallingUriPermission(android.net.Uri,%20int,%20java.lang.String)>
+pub fn[T : @AndroidNet.IsUri] MutableContextWrapper::enforce_calling_uri_permission(self : MutableContextWrapper, uri : T, mode_flags : Int, message : String) -> Unit {
+  self.as_context_wrapper().enforce_calling_uri_permission(uri, mode_flags, message)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#enforceCallingOrSelfUriPermission(android.net.Uri,%20int,%20java.lang.String)>
+pub fn[T : @AndroidNet.IsUri] MutableContextWrapper::enforce_calling_or_self_uri_permission(self : MutableContextWrapper, uri : T, mode_flags : Int, message : String) -> Unit {
+  self.as_context_wrapper().enforce_calling_or_self_uri_permission(uri, mode_flags, message)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#enforceUriPermission(android.net.Uri,%20java.lang.String,%20java.lang.String,%20int,%20int,%20int,%20java.lang.String)>
+pub fn[T : @AndroidNet.IsUri] MutableContextWrapper::enforce_uri_permission_string_string_int_int_int_string(self : MutableContextWrapper, uri : T?, read_permission : String?, write_permission : String?, pid : Int, uid : Int, mode_flags : Int, message : String?) -> Unit {
+  self.as_context_wrapper().enforce_uri_permission_string_string_int_int_int_string(uri, read_permission, write_permission, pid, uid, mode_flags, message)
+}
+
+/// signature: (Ljava/util/Collection<Ljava/lang/String;>;)V
+/// Since: Android 33 (API 33) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#revokeSelfPermissionsOnKill(java.util.Collection)>
+pub fn[T : @JavaUtil.IsCollection] MutableContextWrapper::revoke_self_permissions_on_kill(self : MutableContextWrapper, permissions : T) -> Unit raise @JniRuntime.JniError {
+  self.as_context_wrapper().revoke_self_permissions_on_kill(permissions)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#createPackageContext(java.lang.String,%20int)>
+pub fn MutableContextWrapper::create_package_context(self : MutableContextWrapper, package_name : String, flags : Int) -> Context? raise @JniRuntime.JniError {
+  self.as_context_wrapper().create_package_context(package_name, flags)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#createContextForSplit(java.lang.String)>
+pub fn MutableContextWrapper::create_context_for_split(self : MutableContextWrapper, split_name : String) -> Context? raise @JniRuntime.JniError {
+  self.as_context_wrapper().create_context_for_split(split_name)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#createConfigurationContext(android.content.res.Configuration)>
+pub fn[T : @AndroidContentRes.IsConfiguration] MutableContextWrapper::create_configuration_context(self : MutableContextWrapper, override_configuration : T) -> Context? {
+  self.as_context_wrapper().create_configuration_context(override_configuration)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#createDisplayContext(android.view.Display)>
+pub fn MutableContextWrapper::create_display_context(self : MutableContextWrapper, display : @JniRuntime.JObject) -> Context? {
+  self.as_context_wrapper().create_display_context(display)
+}
+
+/// Since: Android 14 (API 34) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#createDeviceContext(int)>
+pub fn MutableContextWrapper::create_device_context(self : MutableContextWrapper, device_id : Int) -> Context raise @JniRuntime.JniError {
+  self.as_context_wrapper().create_device_context(device_id)
+}
+
+/// Since: Android 30 (API 30) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#createWindowContext(int,%20android.os.Bundle)>
+pub fn[T : @AndroidOs.IsBundle] MutableContextWrapper::create_window_context(self : MutableContextWrapper, type_ : Int, options : T?) -> Context raise @JniRuntime.JniError {
+  self.as_context_wrapper().create_window_context(type_, options)
+}
+
+/// Since: Android 31 (API 31) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#createWindowContext(android.view.Display,%20int,%20android.os.Bundle)>
+pub fn[T : @AndroidOs.IsBundle] MutableContextWrapper::create_window_context_display_int_bundle(self : MutableContextWrapper, display : @JniRuntime.JObject, type_ : Int, options : T?) -> Context raise @JniRuntime.JniError {
+  self.as_context_wrapper().create_window_context_display_int_bundle(display, type_, options)
+}
+
+/// Since: Android 31 (API 31) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#createContext(android.content.ContextParams)>
+pub fn[T : IsContextParams] MutableContextWrapper::create_context(self : MutableContextWrapper, context_params : T) -> Context raise @JniRuntime.JniError {
+  self.as_context_wrapper().create_context(context_params)
+}
+
+/// Since: Android 30 (API 30) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#createAttributionContext(java.lang.String)>
+pub fn MutableContextWrapper::create_attribution_context(self : MutableContextWrapper, attribution_tag : String?) -> Context raise @JniRuntime.JniError {
+  self.as_context_wrapper().create_attribution_context(attribution_tag)
+}
+
+/// Since: Android 31 (API 31) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getAttributionSource()>
+pub fn MutableContextWrapper::attribution_source(self : MutableContextWrapper) -> AttributionSource raise @JniRuntime.JniError {
+  self.as_context_wrapper().attribution_source()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#isRestricted()>
+pub fn MutableContextWrapper::is_restricted(self : MutableContextWrapper) -> Bool {
+  self.as_context_wrapper().is_restricted()
+}
+
+/// Since: Android 30 (API 30) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getDisplay()>
+pub fn MutableContextWrapper::display(self : MutableContextWrapper) -> @JniRuntime.JObject? raise @JniRuntime.JniError {
+  self.as_context_wrapper().display()
+}
+
+/// Since: Android 14 (API 34) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#getDeviceId()>
+pub fn MutableContextWrapper::device_id(self : MutableContextWrapper) -> Int raise @JniRuntime.JniError {
+  self.as_context_wrapper().device_id()
+}
+
+/// Since: Android 14 (API 34) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#registerDeviceIdChangeListener(java.util.concurrent.Executor,%20java.util.function.IntConsumer)>
+pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : @JavaUtilFunction.IsIntConsumer] MutableContextWrapper::register_device_id_change_listener(self : MutableContextWrapper, executor : T0, listener : T1) -> Unit raise @JniRuntime.JniError {
+  self.as_context_wrapper().register_device_id_change_listener(executor, listener)
+}
+
+/// Since: Android 14 (API 34) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#unregisterDeviceIdChangeListener(java.util.function.IntConsumer)>
+pub fn[T : @JavaUtilFunction.IsIntConsumer] MutableContextWrapper::unregister_device_id_change_listener(self : MutableContextWrapper, listener : T) -> Unit raise @JniRuntime.JniError {
+  self.as_context_wrapper().unregister_device_id_change_listener(listener)
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#createDeviceProtectedStorageContext()>
+pub fn MutableContextWrapper::create_device_protected_storage_context(self : MutableContextWrapper) -> Context? {
+  self.as_context_wrapper().create_device_protected_storage_context()
+}
+
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#isDeviceProtectedStorage()>
+pub fn MutableContextWrapper::is_device_protected_storage(self : MutableContextWrapper) -> Bool {
+  self.as_context_wrapper().is_device_protected_storage()
+}
+
+/// Since: Android 31 (API 31) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#isUiContext()>
+pub fn MutableContextWrapper::is_ui_context(self : MutableContextWrapper) -> Bool raise @JniRuntime.JniError {
+  self.as_context_wrapper().is_ui_context()
+}
+
+/// Add a new `ComponentCallbacks` to the base application of the Context, which will be called at the same times as the ComponentCallbacks methods of activities and other components are
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#registerComponentCallbacks(android.content.ComponentCallbacks)>
+pub fn[T : IsComponentCallbacks] MutableContextWrapper::register_component_callbacks(self : MutableContextWrapper, callback : T) -> Unit {
+  self.as_context_wrapper().register_component_callbacks(callback)
+}
+
+/// Remove a `ComponentCallbacks` object that was previously registered with `#registerComponentCallbacks(ComponentCallbacks)`.
+/// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#unregisterComponentCallbacks(android.content.ComponentCallbacks)>
+pub fn[T : IsComponentCallbacks] MutableContextWrapper::unregister_component_callbacks(self : MutableContextWrapper, callback : T) -> Unit {
+  self.as_context_wrapper().unregister_component_callbacks(callback)
+}
+
+/// Return a localized, styled CharSequence from the application's package's default string table.
+/// Docs: <https://developer.android.com/reference/android/content/Context#getText(int)>
+pub fn MutableContextWrapper::get_text(self : MutableContextWrapper, res_id : Int) -> @JavaLang.CharSequence {
+  self.as_context().get_text(res_id)
+}
+
+/// Returns a localized string from the application's package's default string table.
+/// Docs: <https://developer.android.com/reference/android/content/Context#getString(int)>
+pub fn MutableContextWrapper::get_string(self : MutableContextWrapper, res_id : Int) -> String {
+  self.as_context().get_string(res_id)
+}
+
+/// Returns a localized formatted string from the application's package's default string table, substituting the format arguments as defined in `java.util.Formatter` and `java.lang.String#format`.
+/// Docs: <https://developer.android.com/reference/android/content/Context#getString(int,%20java.lang.Object[])>
+pub fn MutableContextWrapper::get_string_array_object(self : MutableContextWrapper, res_id : Int, format_args : @JniRuntime.JObjectArray[@JavaLang.Object]) -> String {
+  self.as_context().get_string_array_object(res_id, format_args)
+}
+
+/// Returns a color associated with a particular resource ID and styled for the current theme.
+/// Docs: <https://developer.android.com/reference/android/content/Context#getColor(int)>
+pub fn MutableContextWrapper::get_color(self : MutableContextWrapper, id : Int) -> Int {
+  self.as_context().get_color(id)
+}
+
+/// Returns a drawable object associated with a particular resource ID and styled for the current theme.
+/// Docs: <https://developer.android.com/reference/android/content/Context#getDrawable(int)>
+pub fn MutableContextWrapper::get_drawable(self : MutableContextWrapper, id : Int) -> @AndroidGraphicsDrawable.Drawable? {
+  self.as_context().get_drawable(id)
+}
+
+/// Returns a color state list associated with a particular resource ID and styled for the current theme.
+/// Docs: <https://developer.android.com/reference/android/content/Context#getColorStateList(int)>
+pub fn MutableContextWrapper::get_color_state_list(self : MutableContextWrapper, id : Int) -> @AndroidContentRes.ColorStateList {
+  self.as_context().get_color_state_list(id)
+}
+
+/// Retrieve styled attribute information in this Context's theme.
+/// Docs: <https://developer.android.com/reference/android/content/Context#obtainStyledAttributes(int[])>
+pub fn MutableContextWrapper::obtain_styled_attributes(self : MutableContextWrapper, attrs : @JniRuntime.JIntArray) -> @AndroidContentRes.TypedArray {
+  self.as_context().obtain_styled_attributes(attrs)
+}
+
+/// Retrieve styled attribute information in this Context's theme.
+/// Docs: <https://developer.android.com/reference/android/content/Context#obtainStyledAttributes(int,%20int[])>
+pub fn MutableContextWrapper::obtain_styled_attributes_int_array_int(self : MutableContextWrapper, resid : Int, attrs : @JniRuntime.JIntArray) -> @AndroidContentRes.TypedArray {
+  self.as_context().obtain_styled_attributes_int_array_int(resid, attrs)
+}
+
+/// Retrieve styled attribute information in this Context's theme.
+/// Docs: <https://developer.android.com/reference/android/content/Context#obtainStyledAttributes(android.util.AttributeSet,%20int[])>
+pub fn[T : @AndroidUtil.IsAttributeSet] MutableContextWrapper::obtain_styled_attributes_attribute_set_array_int(self : MutableContextWrapper, set : T?, attrs : @JniRuntime.JIntArray) -> @AndroidContentRes.TypedArray {
+  self.as_context().obtain_styled_attributes_attribute_set_array_int(set, attrs)
+}
+
+/// Retrieve styled attribute information in this Context's theme.
+/// Docs: <https://developer.android.com/reference/android/content/Context#obtainStyledAttributes(android.util.AttributeSet,%20int[],%20int,%20int)>
+pub fn[T : @AndroidUtil.IsAttributeSet] MutableContextWrapper::obtain_styled_attributes_attribute_set_array_int_int_int(self : MutableContextWrapper, set : T?, attrs : @JniRuntime.JIntArray, def_style_attr : Int, def_style_res : Int) -> @AndroidContentRes.TypedArray {
+  self.as_context().obtain_styled_attributes_attribute_set_array_int_int_int(set, attrs, def_style_attr, def_style_res)
+}
+
+/// Broadcast the given intent to all interested BroadcastReceivers, allowing an array of required permissions to be enforced.
+/// Since: Android 30 (API 30) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/Context#sendBroadcastWithMultiplePermissions(android.content.Intent,%20java.lang.String[])>
+pub fn[T : IsIntent] MutableContextWrapper::send_broadcast_with_multiple_permissions(self : MutableContextWrapper, intent : T, receiver_permissions : @JniRuntime.JObjectArray[@JavaLang.JString]) -> Unit raise @JniRuntime.JniError {
+  self.as_context().send_broadcast_with_multiple_permissions(intent, receiver_permissions)
+}
+
+/// See `#bindIsolatedService(Intent, int, String, Executor,ServiceConnection)` Call `BindServiceFlags#of(long)` to obtain a BindServiceFlags object.
+/// Since: Android 14 (API 34) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/Context#bindIsolatedService(android.content.Intent,%20android.content.Context.BindServiceFlags,%20java.lang.String,%20java.util.concurrent.Executor,%20android.content.ServiceConnection)>
+pub fn[T0 : IsIntent, T1 : IsContext_BindServiceFlags, T3 : @JavaUtilConcurrent.IsExecutor, T4 : IsServiceConnection] MutableContextWrapper::bind_isolated_service_bind_service_flags_string_executor_service_connection(self : MutableContextWrapper, service : T0, flags : T1, instance_name : String, executor : T3, conn : T4) -> Bool raise @JniRuntime.JniError {
+  self.as_context().bind_isolated_service_bind_service_flags_string_executor_service_connection(service, flags, instance_name, executor, conn)
+}
+
+/// Return the handle to a system-level service by class.
+/// signature: <T:Ljava/lang/Object;>(Ljava/lang/Class<TT;>;)TT;
+/// Docs: <https://developer.android.com/reference/android/content/Context#getSystemService(java.lang.Class)>
+pub fn[T : @JniRuntime.JavaObject] MutableContextWrapper::get_system_service_class(self : MutableContextWrapper, service_class : @JavaLang.Class[T]) -> T? {
+  self.as_context().get_system_service_class(service_class)
+}
+
+/// Triggers the asynchronous revocation of a runtime permission.
+/// Since: Android 33 (API 33) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/content/Context#revokeSelfPermissionOnKill(java.lang.String)>
+pub fn MutableContextWrapper::revoke_self_permission_on_kill(self : MutableContextWrapper, perm_name : String) -> Unit raise @JniRuntime.JniError {
+  self.as_context().revoke_self_permission_on_kill(perm_name)
+}
+

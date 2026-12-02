@@ -1,0 +1,118 @@
+/// An object to which `char` sequences and values can be appended.
+/// Docs: <https://developer.android.com/reference/java/lang/Appendable>
+/// java: java.lang.Appendable
+pub struct Appendable(@JniRuntime.JObject)
+
+pub impl @JniRuntime.JavaObject for Appendable with as_jobject(self) {
+  self.0
+}
+
+pub impl @JniRuntime.JavaObject for Appendable with from_jobject(obj) {
+  Appendable(obj)
+}
+
+pub impl @JniRuntime.JavaObject for Appendable with static_class_name() {
+  Some(b"java/lang/Appendable")
+}
+
+pub impl Eq for Appendable with equal(self, other) {
+  self.0 == other.0
+}
+
+pub impl Hash for Appendable with hash_combine(self, hasher) {
+  hasher.combine_int(self.0.hash())
+}
+
+pub impl Show for Appendable with output(self, logger) {
+  logger.write_string(self.0.to_string())
+}
+
+pub extend Appendable with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+
+pub extend Appendable with Eq::{equal, not_equal}
+
+pub extend Appendable with Hash::{hash_combine, hash}
+
+pub extend Appendable with Show::{output, to_string}
+
+pub impl @debug.Debug for Appendable with to_repr(self) {
+  @debug.Repr::opaque_("Appendable", @debug.Repr::literal(self.0.to_string()))
+}
+
+pub extend Appendable with @debug.Debug::{to_repr}
+
+pub(open) trait IsAppendable {
+  as_appendable(Self) -> Appendable
+}
+
+pub impl IsAppendable for Appendable with as_appendable(self) {
+  self
+}
+
+pub extend Appendable with IsAppendable::{as_appendable}
+
+pub impl IsObject for Appendable with as_object(self) {
+  Object::from_jobject(self.0)
+}
+
+pub extend Appendable with IsObject::{as_object}
+
+let m_appendable__append : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Appendable", b"append", b"(Ljava/lang/CharSequence;)Ljava/lang/Appendable;", false)
+/// Appends the specified character sequence to this `Appendable`.
+/// Docs: <https://developer.android.com/reference/java/lang/Appendable#append(java.lang.CharSequence)>
+pub fn[T : ToCharSequence] Appendable::append(self : Appendable, csq : T) -> Appendable raise @JniRuntime.JniError {
+  let value = m_appendable__append.invoke_obj_obj(self.0, csq.to_char_sequence())
+  @JniRuntime.check_jni()
+  match value {
+    None => {
+      @JniRuntime.abort_null()
+      Appendable::from_jobject(@JniRuntime.null_object())
+    }
+    Some(obj) => Appendable::from_jobject(obj)
+  }
+}
+
+let m_appendable__append_char : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Appendable", b"append", b"(C)Ljava/lang/Appendable;", false)
+/// Appends the specified character to this `Appendable`.
+/// Docs: <https://developer.android.com/reference/java/lang/Appendable#append(char)>
+pub fn Appendable::append_char(self : Appendable, c : UInt16) -> Appendable raise @JniRuntime.JniError {
+  let args = m_appendable__append_char.borrow_args(1)
+  args.set_u16(0, c)
+  let value = m_appendable__append_char.invoke_obj(self.0, args)
+  m_appendable__append_char.release_args()
+  @JniRuntime.check_jni()
+  match value {
+    None => {
+      @JniRuntime.abort_null()
+      Appendable::from_jobject(@JniRuntime.null_object())
+    }
+    Some(obj) => Appendable::from_jobject(obj)
+  }
+}
+
+let m_appendable__append_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/Appendable", b"append", b"(Ljava/lang/CharSequence;II)Ljava/lang/Appendable;", false)
+/// Appends a subsequence of the specified character sequence to this `Appendable`.
+/// Docs: <https://developer.android.com/reference/java/lang/Appendable#append(java.lang.CharSequence,%20int,%20int)>
+pub fn[T : ToCharSequence] Appendable::append_int_int(self : Appendable, csq : T, start : Int, end : Int) -> Appendable raise @JniRuntime.JniError {
+  let args = m_appendable__append_int_int.borrow_args(3)
+  let held0 = csq.to_char_sequence()
+  args.set_obj(0, held0)
+  args.set_i32(1, start)
+  args.set_i32(2, end)
+  let value = m_appendable__append_int_int.invoke_obj(self.0, args)
+  m_appendable__append_int_int.release_args()
+  @JniRuntime.keepalive(held0)
+  @JniRuntime.check_jni()
+  match value {
+    None => {
+      @JniRuntime.abort_null()
+      Appendable::from_jobject(@JniRuntime.null_object())
+    }
+    Some(obj) => Appendable::from_jobject(obj)
+  }
+}
+
+pub fn[T : @JniRuntime.JavaObject] Appendable::cast(obj : T) -> Appendable? {
+  @JniRuntime.cast(obj.as_jobject())
+}
+

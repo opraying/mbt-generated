@@ -1,0 +1,84 @@
+/// Docs: <https://developer.android.com/reference/androidx/webkit/WebViewCompat.ExperimentalNavigate>
+/// java: androidx.webkit.WebViewCompat$ExperimentalNavigate
+pub struct WebViewCompat_ExperimentalNavigate(@JniRuntime.JObject)
+
+pub impl @JniRuntime.JavaObject for WebViewCompat_ExperimentalNavigate with as_jobject(self) {
+  self.0
+}
+
+pub impl @JniRuntime.JavaObject for WebViewCompat_ExperimentalNavigate with from_jobject(obj) {
+  WebViewCompat_ExperimentalNavigate(obj)
+}
+
+pub impl @JniRuntime.JavaObject for WebViewCompat_ExperimentalNavigate with static_class_name() {
+  Some(b"androidx/webkit/WebViewCompat$ExperimentalNavigate")
+}
+
+pub impl Eq for WebViewCompat_ExperimentalNavigate with equal(self, other) {
+  self.0 == other.0
+}
+
+pub impl Hash for WebViewCompat_ExperimentalNavigate with hash_combine(self, hasher) {
+  hasher.combine_int(self.0.hash())
+}
+
+pub impl Show for WebViewCompat_ExperimentalNavigate with output(self, logger) {
+  logger.write_string(self.0.to_string())
+}
+
+pub extend WebViewCompat_ExperimentalNavigate with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+
+pub extend WebViewCompat_ExperimentalNavigate with Eq::{equal, not_equal}
+
+pub extend WebViewCompat_ExperimentalNavigate with Hash::{hash_combine, hash}
+
+pub extend WebViewCompat_ExperimentalNavigate with Show::{output, to_string}
+
+pub impl @debug.Debug for WebViewCompat_ExperimentalNavigate with to_repr(self) {
+  @debug.Repr::opaque_("WebViewCompat_ExperimentalNavigate", @debug.Repr::literal(self.0.to_string()))
+}
+
+pub extend WebViewCompat_ExperimentalNavigate with @debug.Debug::{to_repr}
+
+pub(open) trait IsWebViewCompat_ExperimentalNavigate {
+  as_web_view_compat_experimental_navigate(Self) -> WebViewCompat_ExperimentalNavigate
+}
+
+pub impl IsWebViewCompat_ExperimentalNavigate for WebViewCompat_ExperimentalNavigate with as_web_view_compat_experimental_navigate(self) {
+  self
+}
+
+pub extend WebViewCompat_ExperimentalNavigate with IsWebViewCompat_ExperimentalNavigate::{as_web_view_compat_experimental_navigate}
+
+pub impl @JavaLang.IsObject for WebViewCompat_ExperimentalNavigate with as_object(self) {
+  @JavaLang.Object::from_jobject(self.0)
+}
+
+pub extend WebViewCompat_ExperimentalNavigate with @JavaLang.IsObject::{as_object}
+
+pub impl @JavaLangAnnotation.IsAnnotation for WebViewCompat_ExperimentalNavigate with as_annotation(self) {
+  @JavaLangAnnotation.Annotation::from_jobject(self.0)
+}
+
+pub extend WebViewCompat_ExperimentalNavigate with @JavaLangAnnotation.IsAnnotation::{as_annotation}
+
+pub fn[T : @JniRuntime.JavaObject] WebViewCompat_ExperimentalNavigate::cast(obj : T) -> WebViewCompat_ExperimentalNavigate? {
+  @JniRuntime.cast(obj.as_jobject())
+}
+
+///|
+/// Proxy implementing `androidx.webkit.WebViewCompat$ExperimentalNavigate.annotationType`.
+pub fn WebViewCompat_ExperimentalNavigate::implement(annotation_type : () -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> WebViewCompat_ExperimentalNavigate raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/webkit/WebViewCompat$ExperimentalNavigate"], (__sig, _args) => {
+    if __sig == "annotationType()Ljava/lang/Class;" {
+      match annotation_type() {
+        None => None
+        Some(__v) => Some(__v.as_jobject())
+      }
+    } else {
+      None
+    }
+  })
+  WebViewCompat_ExperimentalNavigate::from_jobject(__proxy)
+}
+

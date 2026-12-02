@@ -1,0 +1,231 @@
+/// This class provides utility methods to obtain thumbnails for various `Video` items.
+/// Docs: <https://developer.android.com/reference/android/provider/MediaStore.Video.Thumbnails>
+/// java: android.provider.MediaStore$Video$Thumbnails
+pub struct MediaStore_Video_Thumbnails(@JniRuntime.JObject)
+
+pub impl @JniRuntime.JavaObject for MediaStore_Video_Thumbnails with as_jobject(self) {
+  self.0
+}
+
+pub impl @JniRuntime.JavaObject for MediaStore_Video_Thumbnails with from_jobject(obj) {
+  MediaStore_Video_Thumbnails(obj)
+}
+
+pub impl @JniRuntime.JavaObject for MediaStore_Video_Thumbnails with static_class_name() {
+  Some(b"android/provider/MediaStore$Video$Thumbnails")
+}
+
+pub impl Eq for MediaStore_Video_Thumbnails with equal(self, other) {
+  self.0 == other.0
+}
+
+pub impl Hash for MediaStore_Video_Thumbnails with hash_combine(self, hasher) {
+  hasher.combine_int(self.0.hash())
+}
+
+pub impl Show for MediaStore_Video_Thumbnails with output(self, logger) {
+  logger.write_string(self.0.to_string())
+}
+
+pub extend MediaStore_Video_Thumbnails with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+
+pub extend MediaStore_Video_Thumbnails with Eq::{equal, not_equal}
+
+pub extend MediaStore_Video_Thumbnails with Hash::{hash_combine, hash}
+
+pub extend MediaStore_Video_Thumbnails with Show::{output, to_string}
+
+pub impl @debug.Debug for MediaStore_Video_Thumbnails with to_repr(self) {
+  @debug.Repr::opaque_("MediaStore_Video_Thumbnails", @debug.Repr::literal(self.0.to_string()))
+}
+
+pub extend MediaStore_Video_Thumbnails with @debug.Debug::{to_repr}
+
+pub(open) trait IsMediaStore_Video_Thumbnails {
+  as_media_store_video_thumbnails(Self) -> MediaStore_Video_Thumbnails
+}
+
+pub impl IsMediaStore_Video_Thumbnails for MediaStore_Video_Thumbnails with as_media_store_video_thumbnails(self) {
+  self
+}
+
+pub extend MediaStore_Video_Thumbnails with IsMediaStore_Video_Thumbnails::{as_media_store_video_thumbnails}
+
+pub impl IsBaseColumns for MediaStore_Video_Thumbnails with as_base_columns(self) {
+  BaseColumns::from_jobject(self.0)
+}
+
+pub extend MediaStore_Video_Thumbnails with IsBaseColumns::{as_base_columns}
+
+pub impl @JavaLang.IsObject for MediaStore_Video_Thumbnails with as_object(self) {
+  @JavaLang.Object::from_jobject(self.0)
+}
+
+pub extend MediaStore_Video_Thumbnails with @JavaLang.IsObject::{as_object}
+
+/// Docs: <https://developer.android.com/reference/android/provider/MediaStore.Video.Thumbnails#DATA>
+pub const MediaStore_Video_Thumbnails_DATA : String = "_data"
+
+/// Docs: <https://developer.android.com/reference/android/provider/MediaStore.Video.Thumbnails#DEFAULT_SORT_ORDER>
+pub const MediaStore_Video_Thumbnails_DEFAULT_SORT_ORDER : String = "video_id ASC"
+
+let f_media_store_video_thumbnails__external_content_uri : @JniRuntime.FieldCell = @JniRuntime.FieldCell::make(b"android/provider/MediaStore$Video$Thumbnails", b"EXTERNAL_CONTENT_URI", b"Landroid/net/Uri;", true)
+/// Docs: <https://developer.android.com/reference/android/provider/MediaStore.Video.Thumbnails#EXTERNAL_CONTENT_URI>
+pub fn MediaStore_Video_Thumbnails::get_external_content_uri() -> @AndroidNet.Uri? {
+  match f_media_store_video_thumbnails__external_content_uri.get_static_obj() {
+    None => None
+    Some(obj) => Some(@AndroidNet.Uri::from_jobject(obj))
+  }
+}
+
+/// Docs: <https://developer.android.com/reference/android/provider/MediaStore.Video.Thumbnails#FULL_SCREEN_KIND>
+pub const MediaStore_Video_Thumbnails_FULL_SCREEN_KIND : Int = 2
+
+/// Docs: <https://developer.android.com/reference/android/provider/MediaStore.Video.Thumbnails#HEIGHT>
+pub const MediaStore_Video_Thumbnails_HEIGHT : String = "height"
+
+let f_media_store_video_thumbnails__internal_content_uri : @JniRuntime.FieldCell = @JniRuntime.FieldCell::make(b"android/provider/MediaStore$Video$Thumbnails", b"INTERNAL_CONTENT_URI", b"Landroid/net/Uri;", true)
+/// Docs: <https://developer.android.com/reference/android/provider/MediaStore.Video.Thumbnails#INTERNAL_CONTENT_URI>
+pub fn MediaStore_Video_Thumbnails::get_internal_content_uri() -> @AndroidNet.Uri? {
+  match f_media_store_video_thumbnails__internal_content_uri.get_static_obj() {
+    None => None
+    Some(obj) => Some(@AndroidNet.Uri::from_jobject(obj))
+  }
+}
+
+/// Docs: <https://developer.android.com/reference/android/provider/MediaStore.Video.Thumbnails#KIND>
+pub const MediaStore_Video_Thumbnails_KIND : String = "kind"
+
+/// Docs: <https://developer.android.com/reference/android/provider/MediaStore.Video.Thumbnails#MICRO_KIND>
+pub const MediaStore_Video_Thumbnails_MICRO_KIND : Int = 3
+
+/// Docs: <https://developer.android.com/reference/android/provider/MediaStore.Video.Thumbnails#MINI_KIND>
+pub const MediaStore_Video_Thumbnails_MINI_KIND : Int = 1
+
+/// Docs: <https://developer.android.com/reference/android/provider/MediaStore.Video.Thumbnails#VIDEO_ID>
+pub const MediaStore_Video_Thumbnails_VIDEO_ID : String = "video_id"
+
+/// Docs: <https://developer.android.com/reference/android/provider/MediaStore.Video.Thumbnails#WIDTH>
+pub const MediaStore_Video_Thumbnails_WIDTH : String = "width"
+
+let m_media_store_video_thumbnails__cancel_thumbnail_request : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/provider/MediaStore$Video$Thumbnails", b"cancelThumbnailRequest", b"(Landroid/content/ContentResolver;J)V", true)
+/// Cancel any outstanding `#getThumbnail` requests, causing them to return by throwing a `OperationCanceledException`.
+/// Docs: <https://developer.android.com/reference/android/provider/MediaStore.Video.Thumbnails#cancelThumbnailRequest(android.content.ContentResolver,%20long)>
+pub fn[T : @AndroidContent.IsContentResolver] MediaStore_Video_Thumbnails::cancel_thumbnail_request(cr : T, orig_id : Int64) -> Unit {
+  let args = m_media_store_video_thumbnails__cancel_thumbnail_request.borrow_args(2)
+  let held0 = cr.as_content_resolver().as_jobject()
+  args.set_obj(0, held0)
+  args.set_i64(1, orig_id)
+  m_media_store_video_thumbnails__cancel_thumbnail_request.invoke_static_void(args)
+  m_media_store_video_thumbnails__cancel_thumbnail_request.release_args()
+  @JniRuntime.keepalive(held0)
+}
+
+let m_media_store_video_thumbnails__cancel_thumbnail_request_long : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/provider/MediaStore$Video$Thumbnails", b"cancelThumbnailRequest", b"(Landroid/content/ContentResolver;JJ)V", true)
+/// Cancel any outstanding `#getThumbnail` requests, causing them to return by throwing a `OperationCanceledException`.
+/// Docs: <https://developer.android.com/reference/android/provider/MediaStore.Video.Thumbnails#cancelThumbnailRequest(android.content.ContentResolver,%20long,%20long)>
+pub fn[T : @AndroidContent.IsContentResolver] MediaStore_Video_Thumbnails::cancel_thumbnail_request_long(cr : T, video_id : Int64, group_id : Int64) -> Unit {
+  let args = m_media_store_video_thumbnails__cancel_thumbnail_request_long.borrow_args(3)
+  let held0 = cr.as_content_resolver().as_jobject()
+  args.set_obj(0, held0)
+  args.set_i64(1, video_id)
+  args.set_i64(2, group_id)
+  m_media_store_video_thumbnails__cancel_thumbnail_request_long.invoke_static_void(args)
+  m_media_store_video_thumbnails__cancel_thumbnail_request_long.release_args()
+  @JniRuntime.keepalive(held0)
+}
+
+let m_media_store_video_thumbnails__get_content_uri : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/provider/MediaStore$Video$Thumbnails", b"getContentUri", b"(Ljava/lang/String;)Landroid/net/Uri;", true)
+/// Get the content:// style URI for the image media table on the given volume.
+/// Docs: <https://developer.android.com/reference/android/provider/MediaStore.Video.Thumbnails#getContentUri(java.lang.String)>
+pub fn MediaStore_Video_Thumbnails::get_content_uri(volume_name : String) -> @AndroidNet.Uri? {
+  let args = m_media_store_video_thumbnails__get_content_uri.borrow_args(1)
+  args.set_string(0, volume_name)
+  let value = m_media_store_video_thumbnails__get_content_uri.invoke_static_obj(args)
+  args.drop_locals()
+  m_media_store_video_thumbnails__get_content_uri.release_args()
+  match value {
+    None => None
+    Some(obj) => Some(@AndroidNet.Uri::from_jobject(obj))
+  }
+}
+
+let m_media_store_video_thumbnails__get_kind_size : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/provider/MediaStore$Video$Thumbnails", b"getKindSize", b"(I)Landroid/util/Size;", true)
+/// Return the typical `Size` (in pixels) used internally when the given thumbnail kind is requested.
+/// Since: Android 30 (API 30) (floor API 26); older devices raise JniError (is_unavailable()).
+/// Docs: <https://developer.android.com/reference/android/provider/MediaStore.Video.Thumbnails#getKindSize(int)>
+pub fn MediaStore_Video_Thumbnails::get_kind_size(kind : Int) -> @AndroidUtil.Size raise @JniRuntime.JniError {
+  @JniRuntime.require_api(30)
+  let value = m_media_store_video_thumbnails__get_kind_size.invoke_static_obj_i32(kind)
+  match value {
+    None => {
+      @JniRuntime.abort_null()
+      @AndroidUtil.Size::from_jobject(@JniRuntime.null_object())
+    }
+    Some(obj) => @AndroidUtil.Size::from_jobject(obj)
+  }
+}
+pub fn MediaStore_Video_Thumbnails::get_kind_size_available() -> Bool {
+  @JniRuntime.api_available(30)
+}
+
+let m_media_store_video_thumbnails__get_thumbnail : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/provider/MediaStore$Video$Thumbnails", b"getThumbnail", b"(Landroid/content/ContentResolver;JILandroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;", true)
+/// Return thumbnail representing a specific video item.
+/// Docs: <https://developer.android.com/reference/android/provider/MediaStore.Video.Thumbnails#getThumbnail(android.content.ContentResolver,%20long,%20int,%20android.graphics.BitmapFactory.Options)>
+pub fn[T0 : @AndroidContent.IsContentResolver, T3 : @AndroidGraphics.IsBitmapFactory_Options] MediaStore_Video_Thumbnails::get_thumbnail(cr : T0, video_id : Int64, kind : Int, options : T3) -> @AndroidGraphics.Bitmap? {
+  let args = m_media_store_video_thumbnails__get_thumbnail.borrow_args(4)
+  let held0 = cr.as_content_resolver().as_jobject()
+  args.set_obj(0, held0)
+  args.set_i64(1, video_id)
+  args.set_i32(2, kind)
+  let held3 = options.as_bitmap_factory_options().as_jobject()
+  args.set_obj(3, held3)
+  let value = m_media_store_video_thumbnails__get_thumbnail.invoke_static_obj(args)
+  m_media_store_video_thumbnails__get_thumbnail.release_args()
+  @JniRuntime.keepalive(held0)
+  @JniRuntime.keepalive(held3)
+  match value {
+    None => None
+    Some(obj) => Some(@AndroidGraphics.Bitmap::from_jobject(obj))
+  }
+}
+
+let m_media_store_video_thumbnails__get_thumbnail_long_int_options : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/provider/MediaStore$Video$Thumbnails", b"getThumbnail", b"(Landroid/content/ContentResolver;JJILandroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;", true)
+/// Return thumbnail representing a specific video item.
+/// Docs: <https://developer.android.com/reference/android/provider/MediaStore.Video.Thumbnails#getThumbnail(android.content.ContentResolver,%20long,%20long,%20int,%20android.graphics.BitmapFactory.Options)>
+pub fn[T0 : @AndroidContent.IsContentResolver, T4 : @AndroidGraphics.IsBitmapFactory_Options] MediaStore_Video_Thumbnails::get_thumbnail_long_int_options(cr : T0, video_id : Int64, group_id : Int64, kind : Int, options : T4) -> @AndroidGraphics.Bitmap? {
+  let args = m_media_store_video_thumbnails__get_thumbnail_long_int_options.borrow_args(5)
+  let held0 = cr.as_content_resolver().as_jobject()
+  args.set_obj(0, held0)
+  args.set_i64(1, video_id)
+  args.set_i64(2, group_id)
+  args.set_i32(3, kind)
+  let held4 = options.as_bitmap_factory_options().as_jobject()
+  args.set_obj(4, held4)
+  let value = m_media_store_video_thumbnails__get_thumbnail_long_int_options.invoke_static_obj(args)
+  m_media_store_video_thumbnails__get_thumbnail_long_int_options.release_args()
+  @JniRuntime.keepalive(held0)
+  @JniRuntime.keepalive(held4)
+  match value {
+    None => None
+    Some(obj) => Some(@AndroidGraphics.Bitmap::from_jobject(obj))
+  }
+}
+
+let m_media_store_video_thumbnails__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/provider/MediaStore$Video$Thumbnails", b"<init>", b"()V", false)
+/// Docs: <https://developer.android.com/reference/android/provider/MediaStore.Video.Thumbnails#Thumbnails()>
+pub fn MediaStore_Video_Thumbnails::new() -> MediaStore_Video_Thumbnails {
+  let made = m_media_store_video_thumbnails__new.invoke_new_0()
+  match made {
+    Some(obj) => MediaStore_Video_Thumbnails::from_jobject(obj)
+    None => {
+      @JniRuntime.abort_null()
+      MediaStore_Video_Thumbnails::from_jobject(@JniRuntime.null_object())
+    }
+  }
+}
+
+pub fn[T : @JniRuntime.JavaObject] MediaStore_Video_Thumbnails::cast(obj : T) -> MediaStore_Video_Thumbnails? {
+  @JniRuntime.cast(obj.as_jobject())
+}
+

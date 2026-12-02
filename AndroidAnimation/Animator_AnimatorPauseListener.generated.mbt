@@ -1,0 +1,74 @@
+/// Docs: <https://developer.android.com/reference/android/animation/Animator.AnimatorPauseListener>
+/// java: android.animation.Animator$AnimatorPauseListener
+pub struct Animator_AnimatorPauseListener(@JniRuntime.JObject)
+
+pub impl @JniRuntime.JavaObject for Animator_AnimatorPauseListener with as_jobject(self) {
+  self.0
+}
+
+pub impl @JniRuntime.JavaObject for Animator_AnimatorPauseListener with from_jobject(obj) {
+  Animator_AnimatorPauseListener(obj)
+}
+
+pub impl @JniRuntime.JavaObject for Animator_AnimatorPauseListener with static_class_name() {
+  Some(b"android/animation/Animator$AnimatorPauseListener")
+}
+
+pub impl Eq for Animator_AnimatorPauseListener with equal(self, other) {
+  self.0 == other.0
+}
+
+pub impl Hash for Animator_AnimatorPauseListener with hash_combine(self, hasher) {
+  hasher.combine_int(self.0.hash())
+}
+
+pub impl Show for Animator_AnimatorPauseListener with output(self, logger) {
+  logger.write_string(self.0.to_string())
+}
+
+pub extend Animator_AnimatorPauseListener with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+
+pub extend Animator_AnimatorPauseListener with Eq::{equal, not_equal}
+
+pub extend Animator_AnimatorPauseListener with Hash::{hash_combine, hash}
+
+pub extend Animator_AnimatorPauseListener with Show::{output, to_string}
+
+pub impl @debug.Debug for Animator_AnimatorPauseListener with to_repr(self) {
+  @debug.Repr::opaque_("Animator_AnimatorPauseListener", @debug.Repr::literal(self.0.to_string()))
+}
+
+pub extend Animator_AnimatorPauseListener with @debug.Debug::{to_repr}
+
+pub(open) trait IsAnimator_AnimatorPauseListener {
+  as_animator_animator_pause_listener(Self) -> Animator_AnimatorPauseListener
+}
+
+pub impl IsAnimator_AnimatorPauseListener for Animator_AnimatorPauseListener with as_animator_animator_pause_listener(self) {
+  self
+}
+
+pub extend Animator_AnimatorPauseListener with IsAnimator_AnimatorPauseListener::{as_animator_animator_pause_listener}
+
+pub impl @JavaLang.IsObject for Animator_AnimatorPauseListener with as_object(self) {
+  @JavaLang.Object::from_jobject(self.0)
+}
+
+pub extend Animator_AnimatorPauseListener with @JavaLang.IsObject::{as_object}
+
+let m_animator_animator_pause_listener__on_animation_pause : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/animation/Animator$AnimatorPauseListener", b"onAnimationPause", b"(Landroid/animation/Animator;)V", false)
+/// Docs: <https://developer.android.com/reference/android/animation/Animator.AnimatorPauseListener#onAnimationPause(android.animation.Animator)>
+pub fn[T : IsAnimator] Animator_AnimatorPauseListener::on_animation_pause(self : Animator_AnimatorPauseListener, arg0 : T) -> Unit {
+  m_animator_animator_pause_listener__on_animation_pause.invoke_void_obj(self.0, arg0.as_animator().as_jobject())
+}
+
+let m_animator_animator_pause_listener__on_animation_resume : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/animation/Animator$AnimatorPauseListener", b"onAnimationResume", b"(Landroid/animation/Animator;)V", false)
+/// Docs: <https://developer.android.com/reference/android/animation/Animator.AnimatorPauseListener#onAnimationResume(android.animation.Animator)>
+pub fn[T : IsAnimator] Animator_AnimatorPauseListener::on_animation_resume(self : Animator_AnimatorPauseListener, arg0 : T) -> Unit {
+  m_animator_animator_pause_listener__on_animation_resume.invoke_void_obj(self.0, arg0.as_animator().as_jobject())
+}
+
+pub fn[T : @JniRuntime.JavaObject] Animator_AnimatorPauseListener::cast(obj : T) -> Animator_AnimatorPauseListener? {
+  @JniRuntime.cast(obj.as_jobject())
+}
+

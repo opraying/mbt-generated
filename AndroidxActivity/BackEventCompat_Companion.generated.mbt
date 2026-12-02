@@ -1,0 +1,62 @@
+/// Docs: <https://developer.android.com/reference/androidx/activity/BackEventCompat.Companion>
+/// java: androidx.activity.BackEventCompat$Companion
+pub struct BackEventCompat_Companion(@JniRuntime.JObject)
+
+pub impl @JniRuntime.JavaObject for BackEventCompat_Companion with as_jobject(self) {
+  self.0
+}
+
+pub impl @JniRuntime.JavaObject for BackEventCompat_Companion with from_jobject(obj) {
+  BackEventCompat_Companion(obj)
+}
+
+pub impl @JniRuntime.JavaObject for BackEventCompat_Companion with static_class_name() {
+  Some(b"androidx/activity/BackEventCompat$Companion")
+}
+
+pub impl Eq for BackEventCompat_Companion with equal(self, other) {
+  self.0 == other.0
+}
+
+pub impl Hash for BackEventCompat_Companion with hash_combine(self, hasher) {
+  hasher.combine_int(self.0.hash())
+}
+
+pub impl Show for BackEventCompat_Companion with output(self, logger) {
+  logger.write_string(self.0.to_string())
+}
+
+pub extend BackEventCompat_Companion with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+
+pub extend BackEventCompat_Companion with Eq::{equal, not_equal}
+
+pub extend BackEventCompat_Companion with Hash::{hash_combine, hash}
+
+pub extend BackEventCompat_Companion with Show::{output, to_string}
+
+pub impl @debug.Debug for BackEventCompat_Companion with to_repr(self) {
+  @debug.Repr::opaque_("BackEventCompat_Companion", @debug.Repr::literal(self.0.to_string()))
+}
+
+pub extend BackEventCompat_Companion with @debug.Debug::{to_repr}
+
+pub(open) trait IsBackEventCompat_Companion {
+  as_back_event_compat_companion(Self) -> BackEventCompat_Companion
+}
+
+pub impl IsBackEventCompat_Companion for BackEventCompat_Companion with as_back_event_compat_companion(self) {
+  self
+}
+
+pub extend BackEventCompat_Companion with IsBackEventCompat_Companion::{as_back_event_compat_companion}
+
+pub impl @JavaLang.IsObject for BackEventCompat_Companion with as_object(self) {
+  @JavaLang.Object::from_jobject(self.0)
+}
+
+pub extend BackEventCompat_Companion with @JavaLang.IsObject::{as_object}
+
+pub fn[T : @JniRuntime.JavaObject] BackEventCompat_Companion::cast(obj : T) -> BackEventCompat_Companion? {
+  @JniRuntime.cast(obj.as_jobject())
+}
+

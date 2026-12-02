@@ -1,0 +1,7 @@
+class mbt/sub/androidx/lifecycle/ViewModel
+super androidx/lifecycle/ViewModel
+ctor ()V
+ctor (Lkotlinx/coroutines/CoroutineScope;)V
+ctor ([Ljava/lang/AutoCloseable;)V
+ctor (Lkotlinx/coroutines/CoroutineScope;[Ljava/lang/AutoCloseable;)V
+method onCleared ()V on_cleared super

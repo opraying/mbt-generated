@@ -1,0 +1,6 @@
+class mbt/sub/androidx/biometric/BiometricPrompt$AuthenticationCallback
+super androidx/biometric/BiometricPrompt$AuthenticationCallback
+ctor ()V
+method onAuthenticationError (ILjava/lang/CharSequence;)V on_authentication_error super
+method onAuthenticationSucceeded (Landroidx/biometric/BiometricPrompt$AuthenticationResult;)V on_authentication_succeeded super
+method onAuthenticationFailed ()V on_authentication_failed super

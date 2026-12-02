@@ -1,0 +1,15 @@
+class mbt/sub/android/view/ViewGroup
+super android/view/ViewGroup
+ctor (Landroid/content/Context;)V
+ctor (Landroid/content/Context;Landroid/util/AttributeSet;)V
+ctor (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+ctor (Landroid/content/Context;Landroid/util/AttributeSet;II)V
+method onInterceptTouchEvent (Landroid/view/MotionEvent;)Z on_intercept_touch_event own
+method dispatchDraw (Landroid/graphics/Canvas;)V dispatch_draw own
+method onAttachedToWindow ()V on_attached_to_window super
+method onDetachedFromWindow ()V on_detached_from_window super
+method onLayout (ZIIII)V on_layout own
+method onTouchEvent (Landroid/view/MotionEvent;)Z on_touch_event own
+method onSizeChanged (IIII)V on_size_changed own
+method onDraw (Landroid/graphics/Canvas;)V on_draw own
+method onMeasure (II)V on_measure own

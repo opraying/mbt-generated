@@ -1,0 +1,95 @@
+/// Contains all text-based SMS messages.
+/// Docs: <https://developer.android.com/reference/android/provider/Telephony.Sms>
+/// java: android.provider.Telephony$Sms
+pub struct Telephony_Sms(@JniRuntime.JObject)
+
+pub impl @JniRuntime.JavaObject for Telephony_Sms with as_jobject(self) {
+  self.0
+}
+
+pub impl @JniRuntime.JavaObject for Telephony_Sms with from_jobject(obj) {
+  Telephony_Sms(obj)
+}
+
+pub impl @JniRuntime.JavaObject for Telephony_Sms with static_class_name() {
+  Some(b"android/provider/Telephony$Sms")
+}
+
+pub impl Eq for Telephony_Sms with equal(self, other) {
+  self.0 == other.0
+}
+
+pub impl Hash for Telephony_Sms with hash_combine(self, hasher) {
+  hasher.combine_int(self.0.hash())
+}
+
+pub impl Show for Telephony_Sms with output(self, logger) {
+  logger.write_string(self.0.to_string())
+}
+
+pub extend Telephony_Sms with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+
+pub extend Telephony_Sms with Eq::{equal, not_equal}
+
+pub extend Telephony_Sms with Hash::{hash_combine, hash}
+
+pub extend Telephony_Sms with Show::{output, to_string}
+
+pub impl @debug.Debug for Telephony_Sms with to_repr(self) {
+  @debug.Repr::opaque_("Telephony_Sms", @debug.Repr::literal(self.0.to_string()))
+}
+
+pub extend Telephony_Sms with @debug.Debug::{to_repr}
+
+pub(open) trait IsTelephony_Sms {
+  as_telephony_sms(Self) -> Telephony_Sms
+}
+
+pub impl IsTelephony_Sms for Telephony_Sms with as_telephony_sms(self) {
+  self
+}
+
+pub extend Telephony_Sms with IsTelephony_Sms::{as_telephony_sms}
+
+pub impl IsBaseColumns for Telephony_Sms with as_base_columns(self) {
+  BaseColumns::from_jobject(self.0)
+}
+
+pub extend Telephony_Sms with IsBaseColumns::{as_base_columns}
+
+pub impl IsTelephony_TextBasedSmsColumns for Telephony_Sms with as_telephony_text_based_sms_columns(self) {
+  Telephony_TextBasedSmsColumns::from_jobject(self.0)
+}
+
+pub extend Telephony_Sms with IsTelephony_TextBasedSmsColumns::{as_telephony_text_based_sms_columns}
+
+pub impl @JavaLang.IsObject for Telephony_Sms with as_object(self) {
+  @JavaLang.Object::from_jobject(self.0)
+}
+
+pub extend Telephony_Sms with @JavaLang.IsObject::{as_object}
+
+let f_telephony_sms__content_uri : @JniRuntime.FieldCell = @JniRuntime.FieldCell::make(b"android/provider/Telephony$Sms", b"CONTENT_URI", b"Landroid/net/Uri;", true)
+/// Docs: <https://developer.android.com/reference/android/provider/Telephony.Sms#CONTENT_URI>
+pub fn Telephony_Sms::get_content_uri() -> @AndroidNet.Uri? {
+  match f_telephony_sms__content_uri.get_static_obj() {
+    None => None
+    Some(obj) => Some(@AndroidNet.Uri::from_jobject(obj))
+  }
+}
+
+/// Docs: <https://developer.android.com/reference/android/provider/Telephony.Sms#DEFAULT_SORT_ORDER>
+pub const Telephony_Sms_DEFAULT_SORT_ORDER : String = "date DESC"
+
+let m_telephony_sms__get_default_sms_package : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/provider/Telephony$Sms", b"getDefaultSmsPackage", b"(Landroid/content/Context;)Ljava/lang/String;", true)
+/// Used to determine the currently configured default SMS package.
+/// Docs: <https://developer.android.com/reference/android/provider/Telephony.Sms#getDefaultSmsPackage(android.content.Context)>
+pub fn[T : @AndroidContent.IsContext] Telephony_Sms::get_default_sms_package(context : T) -> String? {
+  let value = m_telephony_sms__get_default_sms_package.invoke_static_string_obj(context.as_context().as_jobject())
+  value
+}
+
+pub fn[T : @JniRuntime.JavaObject] Telephony_Sms::cast(obj : T) -> Telephony_Sms? {
+  @JniRuntime.cast(obj.as_jobject())
+}
+

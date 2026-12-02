@@ -1,0 +1,119 @@
+/// Docs: <https://developer.android.com/reference/android/view/KeyEvent.Callback>
+/// java: android.view.KeyEvent$Callback
+pub struct KeyEvent_Callback(@JniRuntime.JObject)
+
+pub impl @JniRuntime.JavaObject for KeyEvent_Callback with as_jobject(self) {
+  self.0
+}
+
+pub impl @JniRuntime.JavaObject for KeyEvent_Callback with from_jobject(obj) {
+  KeyEvent_Callback(obj)
+}
+
+pub impl @JniRuntime.JavaObject for KeyEvent_Callback with static_class_name() {
+  Some(b"android/view/KeyEvent$Callback")
+}
+
+pub impl Eq for KeyEvent_Callback with equal(self, other) {
+  self.0 == other.0
+}
+
+pub impl Hash for KeyEvent_Callback with hash_combine(self, hasher) {
+  hasher.combine_int(self.0.hash())
+}
+
+pub impl Show for KeyEvent_Callback with output(self, logger) {
+  logger.write_string(self.0.to_string())
+}
+
+pub extend KeyEvent_Callback with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+
+pub extend KeyEvent_Callback with Eq::{equal, not_equal}
+
+pub extend KeyEvent_Callback with Hash::{hash_combine, hash}
+
+pub extend KeyEvent_Callback with Show::{output, to_string}
+
+pub impl @debug.Debug for KeyEvent_Callback with to_repr(self) {
+  @debug.Repr::opaque_("KeyEvent_Callback", @debug.Repr::literal(self.0.to_string()))
+}
+
+pub extend KeyEvent_Callback with @debug.Debug::{to_repr}
+
+pub(open) trait IsKeyEvent_Callback {
+  as_key_event_callback(Self) -> KeyEvent_Callback
+}
+
+pub impl IsKeyEvent_Callback for KeyEvent_Callback with as_key_event_callback(self) {
+  self
+}
+
+pub extend KeyEvent_Callback with IsKeyEvent_Callback::{as_key_event_callback}
+
+pub impl @JavaLang.IsObject for KeyEvent_Callback with as_object(self) {
+  @JavaLang.Object::from_jobject(self.0)
+}
+
+pub extend KeyEvent_Callback with @JavaLang.IsObject::{as_object}
+
+let m_key_event_callback__on_key_down : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/KeyEvent$Callback", b"onKeyDown", b"(ILandroid/view/KeyEvent;)Z", false)
+/// Called when a key down event has occurred.
+/// Docs: <https://developer.android.com/reference/android/view/KeyEvent.Callback#onKeyDown(int,%20android.view.KeyEvent)>
+pub fn[T : IsKeyEvent] KeyEvent_Callback::on_key_down(self : KeyEvent_Callback, key_code : Int, event : T) -> Bool {
+  let args = m_key_event_callback__on_key_down.borrow_args(2)
+  args.set_i32(0, key_code)
+  let held1 = event.as_key_event().as_jobject()
+  args.set_obj(1, held1)
+  let value = m_key_event_callback__on_key_down.invoke_bool(self.0, args)
+  m_key_event_callback__on_key_down.release_args()
+  @JniRuntime.keepalive(held1)
+  value
+}
+
+let m_key_event_callback__on_key_long_press : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/KeyEvent$Callback", b"onKeyLongPress", b"(ILandroid/view/KeyEvent;)Z", false)
+/// Called when a long press has occurred.
+/// Docs: <https://developer.android.com/reference/android/view/KeyEvent.Callback#onKeyLongPress(int,%20android.view.KeyEvent)>
+pub fn[T : IsKeyEvent] KeyEvent_Callback::on_key_long_press(self : KeyEvent_Callback, key_code : Int, event : T) -> Bool {
+  let args = m_key_event_callback__on_key_long_press.borrow_args(2)
+  args.set_i32(0, key_code)
+  let held1 = event.as_key_event().as_jobject()
+  args.set_obj(1, held1)
+  let value = m_key_event_callback__on_key_long_press.invoke_bool(self.0, args)
+  m_key_event_callback__on_key_long_press.release_args()
+  @JniRuntime.keepalive(held1)
+  value
+}
+
+let m_key_event_callback__on_key_multiple : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/KeyEvent$Callback", b"onKeyMultiple", b"(IILandroid/view/KeyEvent;)Z", false)
+/// Called when a user's interaction with an analog control, such as flinging a trackball, generates simulated down/up events for the same key multiple times in quick succession.
+/// Docs: <https://developer.android.com/reference/android/view/KeyEvent.Callback#onKeyMultiple(int,%20int,%20android.view.KeyEvent)>
+pub fn[T : IsKeyEvent] KeyEvent_Callback::on_key_multiple(self : KeyEvent_Callback, key_code : Int, count : Int, event : T) -> Bool {
+  let args = m_key_event_callback__on_key_multiple.borrow_args(3)
+  args.set_i32(0, key_code)
+  args.set_i32(1, count)
+  let held2 = event.as_key_event().as_jobject()
+  args.set_obj(2, held2)
+  let value = m_key_event_callback__on_key_multiple.invoke_bool(self.0, args)
+  m_key_event_callback__on_key_multiple.release_args()
+  @JniRuntime.keepalive(held2)
+  value
+}
+
+let m_key_event_callback__on_key_up : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/KeyEvent$Callback", b"onKeyUp", b"(ILandroid/view/KeyEvent;)Z", false)
+/// Called when a key up event has occurred.
+/// Docs: <https://developer.android.com/reference/android/view/KeyEvent.Callback#onKeyUp(int,%20android.view.KeyEvent)>
+pub fn[T : IsKeyEvent] KeyEvent_Callback::on_key_up(self : KeyEvent_Callback, key_code : Int, event : T) -> Bool {
+  let args = m_key_event_callback__on_key_up.borrow_args(2)
+  args.set_i32(0, key_code)
+  let held1 = event.as_key_event().as_jobject()
+  args.set_obj(1, held1)
+  let value = m_key_event_callback__on_key_up.invoke_bool(self.0, args)
+  m_key_event_callback__on_key_up.release_args()
+  @JniRuntime.keepalive(held1)
+  value
+}
+
+pub fn[T : @JniRuntime.JavaObject] KeyEvent_Callback::cast(obj : T) -> KeyEvent_Callback? {
+  @JniRuntime.cast(obj.as_jobject())
+}
+

@@ -1,0 +1,88 @@
+/// Implemented this in order for AppCompat to be able to callback in certain situations.
+/// Docs: <https://developer.android.com/reference/androidx/appcompat/app/AppCompatCallback>
+/// java: androidx.appcompat.app.AppCompatCallback
+pub struct AppCompatCallback(@JniRuntime.JObject)
+
+pub impl @JniRuntime.JavaObject for AppCompatCallback with as_jobject(self) {
+  self.0
+}
+
+pub impl @JniRuntime.JavaObject for AppCompatCallback with from_jobject(obj) {
+  AppCompatCallback(obj)
+}
+
+pub impl @JniRuntime.JavaObject for AppCompatCallback with static_class_name() {
+  Some(b"androidx/appcompat/app/AppCompatCallback")
+}
+
+pub impl Eq for AppCompatCallback with equal(self, other) {
+  self.0 == other.0
+}
+
+pub impl Hash for AppCompatCallback with hash_combine(self, hasher) {
+  hasher.combine_int(self.0.hash())
+}
+
+pub impl Show for AppCompatCallback with output(self, logger) {
+  logger.write_string(self.0.to_string())
+}
+
+pub extend AppCompatCallback with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+
+pub extend AppCompatCallback with Eq::{equal, not_equal}
+
+pub extend AppCompatCallback with Hash::{hash_combine, hash}
+
+pub extend AppCompatCallback with Show::{output, to_string}
+
+pub impl @debug.Debug for AppCompatCallback with to_repr(self) {
+  @debug.Repr::opaque_("AppCompatCallback", @debug.Repr::literal(self.0.to_string()))
+}
+
+pub extend AppCompatCallback with @debug.Debug::{to_repr}
+
+pub(open) trait IsAppCompatCallback {
+  as_app_compat_callback(Self) -> AppCompatCallback
+}
+
+pub impl IsAppCompatCallback for AppCompatCallback with as_app_compat_callback(self) {
+  self
+}
+
+pub extend AppCompatCallback with IsAppCompatCallback::{as_app_compat_callback}
+
+pub impl @JavaLang.IsObject for AppCompatCallback with as_object(self) {
+  @JavaLang.Object::from_jobject(self.0)
+}
+
+pub extend AppCompatCallback with @JavaLang.IsObject::{as_object}
+
+let m_app_compat_callback__on_support_action_mode_finished : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/app/AppCompatCallback", b"onSupportActionModeFinished", b"(Landroidx/appcompat/view/ActionMode;)V", false)
+/// Called when a support action mode has finished.
+/// Docs: <https://developer.android.com/reference/androidx/appcompat/app/AppCompatCallback#onSupportActionModeFinished(androidx.appcompat.view.ActionMode)>
+pub fn[T : @AndroidxAppcompatView.IsActionMode] AppCompatCallback::on_support_action_mode_finished(self : AppCompatCallback, mode : T) -> Unit {
+  m_app_compat_callback__on_support_action_mode_finished.invoke_void_obj(self.0, mode.as_action_mode().as_jobject())
+}
+
+let m_app_compat_callback__on_support_action_mode_started : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/app/AppCompatCallback", b"onSupportActionModeStarted", b"(Landroidx/appcompat/view/ActionMode;)V", false)
+/// Called when a support action mode has been started.
+/// Docs: <https://developer.android.com/reference/androidx/appcompat/app/AppCompatCallback#onSupportActionModeStarted(androidx.appcompat.view.ActionMode)>
+pub fn[T : @AndroidxAppcompatView.IsActionMode] AppCompatCallback::on_support_action_mode_started(self : AppCompatCallback, mode : T) -> Unit {
+  m_app_compat_callback__on_support_action_mode_started.invoke_void_obj(self.0, mode.as_action_mode().as_jobject())
+}
+
+let m_app_compat_callback__on_window_starting_support_action_mode : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/app/AppCompatCallback", b"onWindowStartingSupportActionMode", b"(Landroidx/appcompat/view/ActionMode$Callback;)Landroidx/appcompat/view/ActionMode;", false)
+/// Called when a support action mode is being started for this window.
+/// Docs: <https://developer.android.com/reference/androidx/appcompat/app/AppCompatCallback#onWindowStartingSupportActionMode(androidx.appcompat.view.ActionMode.Callback)>
+pub fn[T : @AndroidxAppcompatView.IsActionMode_Callback] AppCompatCallback::on_window_starting_support_action_mode(self : AppCompatCallback, callback : T) -> @AndroidxAppcompatView.ActionMode? {
+  let value = m_app_compat_callback__on_window_starting_support_action_mode.invoke_obj_obj(self.0, callback.as_action_mode_callback().as_jobject())
+  match value {
+    None => None
+    Some(obj) => Some(@AndroidxAppcompatView.ActionMode::from_jobject(obj))
+  }
+}
+
+pub fn[T : @JniRuntime.JavaObject] AppCompatCallback::cast(obj : T) -> AppCompatCallback? {
+  @JniRuntime.cast(obj.as_jobject())
+}
+

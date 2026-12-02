@@ -1,0 +1,84 @@
+/// Docs: <https://developer.android.com/reference/androidx/webkit/WebViewBuilder.Preset>
+/// java: androidx.webkit.WebViewBuilder$Preset
+pub struct WebViewBuilder_Preset(@JniRuntime.JObject)
+
+pub impl @JniRuntime.JavaObject for WebViewBuilder_Preset with as_jobject(self) {
+  self.0
+}
+
+pub impl @JniRuntime.JavaObject for WebViewBuilder_Preset with from_jobject(obj) {
+  WebViewBuilder_Preset(obj)
+}
+
+pub impl @JniRuntime.JavaObject for WebViewBuilder_Preset with static_class_name() {
+  Some(b"androidx/webkit/WebViewBuilder$Preset")
+}
+
+pub impl Eq for WebViewBuilder_Preset with equal(self, other) {
+  self.0 == other.0
+}
+
+pub impl Hash for WebViewBuilder_Preset with hash_combine(self, hasher) {
+  hasher.combine_int(self.0.hash())
+}
+
+pub impl Show for WebViewBuilder_Preset with output(self, logger) {
+  logger.write_string(self.0.to_string())
+}
+
+pub extend WebViewBuilder_Preset with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+
+pub extend WebViewBuilder_Preset with Eq::{equal, not_equal}
+
+pub extend WebViewBuilder_Preset with Hash::{hash_combine, hash}
+
+pub extend WebViewBuilder_Preset with Show::{output, to_string}
+
+pub impl @debug.Debug for WebViewBuilder_Preset with to_repr(self) {
+  @debug.Repr::opaque_("WebViewBuilder_Preset", @debug.Repr::literal(self.0.to_string()))
+}
+
+pub extend WebViewBuilder_Preset with @debug.Debug::{to_repr}
+
+pub(open) trait IsWebViewBuilder_Preset {
+  as_web_view_builder_preset(Self) -> WebViewBuilder_Preset
+}
+
+pub impl IsWebViewBuilder_Preset for WebViewBuilder_Preset with as_web_view_builder_preset(self) {
+  self
+}
+
+pub extend WebViewBuilder_Preset with IsWebViewBuilder_Preset::{as_web_view_builder_preset}
+
+pub impl @JavaLang.IsObject for WebViewBuilder_Preset with as_object(self) {
+  @JavaLang.Object::from_jobject(self.0)
+}
+
+pub extend WebViewBuilder_Preset with @JavaLang.IsObject::{as_object}
+
+pub impl @JavaLangAnnotation.IsAnnotation for WebViewBuilder_Preset with as_annotation(self) {
+  @JavaLangAnnotation.Annotation::from_jobject(self.0)
+}
+
+pub extend WebViewBuilder_Preset with @JavaLangAnnotation.IsAnnotation::{as_annotation}
+
+pub fn[T : @JniRuntime.JavaObject] WebViewBuilder_Preset::cast(obj : T) -> WebViewBuilder_Preset? {
+  @JniRuntime.cast(obj.as_jobject())
+}
+
+///|
+/// Proxy implementing `androidx.webkit.WebViewBuilder$Preset.annotationType`.
+pub fn WebViewBuilder_Preset::implement(annotation_type : () -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> WebViewBuilder_Preset raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/webkit/WebViewBuilder$Preset"], (__sig, _args) => {
+    if __sig == "annotationType()Ljava/lang/Class;" {
+      match annotation_type() {
+        None => None
+        Some(__v) => Some(__v.as_jobject())
+      }
+    } else {
+      None
+    }
+  })
+  WebViewBuilder_Preset::from_jobject(__proxy)
+}
+
