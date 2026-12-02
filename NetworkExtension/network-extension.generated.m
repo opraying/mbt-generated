@@ -15,20 +15,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -56,13 +87,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_ERR_VOID }
 #define OBJC2_END_CATCH_ZERO(ty) }
 #define OBJC2_END_CATCH_VOID }
-#endif
-
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
 #endif
 
 /* MoonBit-closure Blocks (Objc2Runtime/runtime.h; Objc2Tools/emit_block_gen.mbt). */
@@ -115,27 +139,17 @@ void *objc2_hop_strdup(const char *s);
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NEProvider_createTCPConnectionToEndpoint_enableTLS_TLSParameters_delegate_(void *obj, void *remote_endpoint, int32_t enable_tls, void *tls_parameters, void *delegate) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("createTCPConnectionToEndpoint:enableTLS:TLSParameters:delegate:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("createTCPConnectionToEndpoint:enableTLS:TLSParameters:delegate:", createTCPConnectionToEndpoint:enableTLS:TLSParameters:delegate:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, objc2_BOOL, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(remote_endpoint), (objc2_BOOL)enable_tls, objc2_unwrap(tls_parameters), objc2_unwrap(delegate)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(remote_endpoint), (objc2_BOOL)(enable_tls != 0), objc2_unwrap(tls_parameters), objc2_unwrap(delegate))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NEVPNManager_setAuthorization_(void *obj, void *authorization) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAuthorization:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAuthorization:", setAuthorization:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, authorization);
@@ -145,12 +159,7 @@ void objc2_NEVPNManager_setAuthorization_(void *obj, void *authorization) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NENetworkRule_initWithRemoteNetworkEndpoint_remotePrefix_localNetworkEndpoint_localPrefix_protocol_direction_(void *obj, void *remote_network, int64_t remote_prefix, void *local_network, int64_t local_prefix, int64_t protocol, int64_t direction) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithRemoteNetworkEndpoint:remotePrefix:localNetworkEndpoint:localPrefix:protocol:direction:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithRemoteNetworkEndpoint:remotePrefix:localNetworkEndpoint:localPrefix:protocol:direction:", initWithRemoteNetworkEndpoint:remotePrefix:localNetworkEndpoint:localPrefix:protocol:direction:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, void *, uint64_t, int64_t, int64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(remote_network), (uint64_t)remote_prefix, objc2_unwrap(local_network), (uint64_t)local_prefix, protocol, direction), OBJC2_FAMILY_INIT);
@@ -160,12 +169,7 @@ void *objc2_NENetworkRule_initWithRemoteNetworkEndpoint_remotePrefix_localNetwor
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NENetworkRule_initWithRemoteNetwork_remotePrefix_localNetwork_localPrefix_protocol_direction_(void *obj, void *remote_network, int64_t remote_prefix, void *local_network, int64_t local_prefix, int64_t protocol, int64_t direction) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithRemoteNetwork:remotePrefix:localNetwork:localPrefix:protocol:direction:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithRemoteNetwork:remotePrefix:localNetwork:localPrefix:protocol:direction:", initWithRemoteNetwork:remotePrefix:localNetwork:localPrefix:protocol:direction:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, void *, uint64_t, int64_t, int64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(remote_network), (uint64_t)remote_prefix, objc2_unwrap(local_network), (uint64_t)local_prefix, protocol, direction), OBJC2_FAMILY_INIT);
@@ -181,15 +185,10 @@ void *objc2_NEFilterNewFlowVerdict_filterDataVerdictWithFilterInbound_peekInboun
     objc2_c_ = (void *)objc_getClass("NEFilterNewFlowVerdict");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("filterDataVerdictWithFilterInbound:peekInboundBytes:filterOutbound:peekOutboundBytes:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("filterDataVerdictWithFilterInbound:peekInboundBytes:filterOutbound:peekOutboundBytes:", filterDataVerdictWithFilterInbound:peekInboundBytes:filterOutbound:peekOutboundBytes:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, objc2_BOOL, uint64_t, objc2_BOOL, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (objc2_BOOL)filter_inbound, (uint64_t)peek_inbound_bytes, (objc2_BOOL)filter_outbound, (uint64_t)peek_outbound_bytes), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (objc2_BOOL)(filter_inbound != 0), (uint64_t)peek_inbound_bytes, (objc2_BOOL)(filter_outbound != 0), (uint64_t)peek_outbound_bytes)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -202,15 +201,10 @@ void *objc2_NEFilterControlVerdict_filterDataVerdictWithFilterInbound_peekInboun
     objc2_c_ = (void *)objc_getClass("NEFilterControlVerdict");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("filterDataVerdictWithFilterInbound:peekInboundBytes:filterOutbound:peekOutboundBytes:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("filterDataVerdictWithFilterInbound:peekInboundBytes:filterOutbound:peekOutboundBytes:", filterDataVerdictWithFilterInbound:peekInboundBytes:filterOutbound:peekOutboundBytes:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, objc2_BOOL, uint64_t, objc2_BOOL, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (objc2_BOOL)filter_inbound, (uint64_t)peek_inbound_bytes, (objc2_BOOL)filter_outbound, (uint64_t)peek_outbound_bytes), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (objc2_BOOL)(filter_inbound != 0), (uint64_t)peek_inbound_bytes, (objc2_BOOL)(filter_outbound != 0), (uint64_t)peek_outbound_bytes)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -223,12 +217,7 @@ int32_t objc2_NEHotspotHelper_registerWithOptions_queue_handler_(void *options, 
     objc2_c_ = (void *)objc_getClass("NEHotspotHelper");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("registerWithOptions:queue:handler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("registerWithOptions:queue:handler:", registerWithOptions:queue:handler:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(options), objc2_unwrap(queue), objc2_unwrap(handler)) ? 1 : 0;
@@ -238,12 +227,7 @@ int32_t objc2_NEHotspotHelper_registerWithOptions_queue_handler_(void *options, 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NEHotspotEAPSettings_setIdentity_(void *obj, void *identity) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setIdentity:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setIdentity:", setIdentity:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, identity) ? 1 : 0;
@@ -253,27 +237,17 @@ int32_t objc2_NEHotspotEAPSettings_setIdentity_(void *obj, void *identity) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NEPacketTunnelProvider_createTCPConnectionThroughTunnelToEndpoint_enableTLS_TLSParameters_delegate_(void *obj, void *remote_endpoint, int32_t enable_tls, void *tls_parameters, void *delegate) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("createTCPConnectionThroughTunnelToEndpoint:enableTLS:TLSParameters:delegate:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("createTCPConnectionThroughTunnelToEndpoint:enableTLS:TLSParameters:delegate:", createTCPConnectionThroughTunnelToEndpoint:enableTLS:TLSParameters:delegate:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, objc2_BOOL, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(remote_endpoint), (objc2_BOOL)enable_tls, objc2_unwrap(tls_parameters), objc2_unwrap(delegate)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(remote_endpoint), (objc2_BOOL)(enable_tls != 0), objc2_unwrap(tls_parameters), objc2_unwrap(delegate))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NEPacket_initWithData_protocolFamily_(void *obj, void *data, int32_t protocol_family) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithData:protocolFamily:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithData:protocolFamily:", initWithData:protocolFamily:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, int32_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(data), protocol_family), OBJC2_FAMILY_INIT);
@@ -283,12 +257,7 @@ void *objc2_NEPacket_initWithData_protocolFamily_(void *obj, void *data, int32_t
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NETunnelProviderSession_sendProviderMessage_returnError_responseHandler_(void *obj, void *message_data, void *response_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sendProviderMessage:returnError:responseHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sendProviderMessage:returnError:responseHandler:", sendProviderMessage:returnError:responseHandler:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void **, void *);
@@ -301,12 +270,7 @@ int32_t objc2_NETunnelProviderSession_sendProviderMessage_returnError_responseHa
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NWTCPConnection_readMinimumLength_maximumLength_completionHandler_(void *obj, int64_t minimum, int64_t maximum, void *completion) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("readMinimumLength:maximumLength:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("readMinimumLength:maximumLength:completionHandler:", readMinimumLength:maximumLength:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)minimum, (uint64_t)maximum, objc2_unwrap(completion));

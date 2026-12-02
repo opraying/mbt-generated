@@ -18,20 +18,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -59,13 +90,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_ERR_VOID }
 #define OBJC2_END_CATCH_ZERO(ty) }
 #define OBJC2_END_CATCH_VOID }
-#endif
-
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
 #endif
 
 /* ODContextGetTypeID: not on every platform; resolved at run time. */
@@ -452,30 +476,20 @@ static void *objc2_wk_ODSessionCopyNodeNames;
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ODSession_configurationAuthorizationAllowingUserInteraction_error_(void *obj, int32_t allow_interaction) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("configurationAuthorizationAllowingUserInteraction:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("configurationAuthorizationAllowingUserInteraction:error:", configurationAuthorizationAllowingUserInteraction:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, objc2_BOOL, void **);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (objc2_BOOL)allow_interaction, &slot);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (objc2_BOOL)(allow_interaction != 0), &slot));
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_ERR_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_ODRecord_setNodeCredentialsWithRecordType_authenticationType_authenticationItems_continueItems_context_error_(void *obj, void *in_record_type, void *in_type, void *in_items, void *out_items, void *out_context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setNodeCredentialsWithRecordType:authenticationType:authenticationItems:continueItems:context:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setNodeCredentialsWithRecordType:authenticationType:authenticationItems:continueItems:context:error:", setNodeCredentialsWithRecordType:authenticationType:authenticationItems:continueItems:context:error:);
   void *out_slot_0 = objc2_unwrap(out_items);
   void *out_slot_1 = objc2_unwrap(out_context);
   void *slot = 0;
@@ -492,12 +506,7 @@ int32_t objc2_ODRecord_setNodeCredentialsWithRecordType_authenticationType_authe
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_ODRecord_verifyExtendedWithAuthenticationType_authenticationItems_continueItems_context_error_(void *obj, void *in_type, void *in_items, void *out_items, void *out_context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("verifyExtendedWithAuthenticationType:authenticationItems:continueItems:context:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("verifyExtendedWithAuthenticationType:authenticationItems:continueItems:context:error:", verifyExtendedWithAuthenticationType:authenticationItems:continueItems:context:error:);
   void *out_slot_0 = objc2_unwrap(out_items);
   void *out_slot_1 = objc2_unwrap(out_context);
   void *slot = 0;
@@ -520,30 +529,20 @@ void *objc2_ODNode_nodeWithSession_type_error_(void *in_session, int32_t in_type
     objc2_c_ = (void *)objc_getClass("ODNode");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("nodeWithSession:type:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("nodeWithSession:type:error:", nodeWithSession:type:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, int32_t, void **);
-  void *r = ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(in_session), in_type, &slot);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(in_session), in_type, &slot));
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_ERR_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ODNode_initWithSession_type_error_(void *obj, void *in_session, int32_t in_type) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithSession:type:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithSession:type:error:", initWithSession:type:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, int32_t, void **);
@@ -556,12 +555,7 @@ void *objc2_ODNode_initWithSession_type_error_(void *obj, void *in_session, int3
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_ODNode_setCredentialsWithRecordType_authenticationType_authenticationItems_continueItems_context_error_(void *obj, void *in_record_type, void *in_type, void *in_items, void *out_items, void *out_context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setCredentialsWithRecordType:authenticationType:authenticationItems:continueItems:context:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setCredentialsWithRecordType:authenticationType:authenticationItems:continueItems:context:error:", setCredentialsWithRecordType:authenticationType:authenticationItems:continueItems:context:error:);
   void *out_slot_0 = objc2_unwrap(out_items);
   void *out_slot_1 = objc2_unwrap(out_context);
   void *slot = 0;
@@ -578,18 +572,13 @@ int32_t objc2_ODNode_setCredentialsWithRecordType_authenticationType_authenticat
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ODNode_customCall_sendData_error_(void *obj, int64_t in_custom_code, void *in_send_data) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("customCall:sendData:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("customCall:sendData:error:", customCall:sendData:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, void *, void **);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, in_custom_code, objc2_unwrap(in_send_data), &slot);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, in_custom_code, objc2_unwrap(in_send_data), &slot));
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_ERR_RET(0)
 }
 
@@ -602,30 +591,20 @@ void *objc2_ODQuery_queryWithNode_forRecordTypes_attribute_matchType_queryValues
     objc2_c_ = (void *)objc_getClass("ODQuery");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("queryWithNode:forRecordTypes:attribute:matchType:queryValues:returnAttributes:maximumResults:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("queryWithNode:forRecordTypes:attribute:matchType:queryValues:returnAttributes:maximumResults:error:", queryWithNode:forRecordTypes:attribute:matchType:queryValues:returnAttributes:maximumResults:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, int32_t, void *, void *, int64_t, void **);
-  void *r = ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(in_node), objc2_unwrap(in_record_type_or_list), objc2_unwrap(in_attribute), in_match_type, objc2_unwrap(in_query_value_or_list), objc2_unwrap(in_return_attribute_or_list), in_maximum_results, &slot);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(in_node), objc2_unwrap(in_record_type_or_list), objc2_unwrap(in_attribute), in_match_type, objc2_unwrap(in_query_value_or_list), objc2_unwrap(in_return_attribute_or_list), in_maximum_results, &slot));
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_ERR_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ODQuery_initWithNode_forRecordTypes_attribute_matchType_queryValues_returnAttributes_maximumResults_error_(void *obj, void *in_node, void *in_record_type_or_list, void *in_attribute, int32_t in_match_type, void *in_query_value_or_list, void *in_return_attribute_or_list, int64_t in_maximum_results) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithNode:forRecordTypes:attribute:matchType:queryValues:returnAttributes:maximumResults:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithNode:forRecordTypes:attribute:matchType:queryValues:returnAttributes:maximumResults:error:", initWithNode:forRecordTypes:attribute:matchType:queryValues:returnAttributes:maximumResults:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, int32_t, void *, void *, int64_t, void **);
@@ -638,34 +617,24 @@ void *objc2_ODQuery_initWithNode_forRecordTypes_attribute_matchType_queryValues_
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ODQuery_resultsAllowingPartial_error_(void *obj, int32_t in_allow_partial_results) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("resultsAllowingPartial:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("resultsAllowingPartial:error:", resultsAllowingPartial:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, objc2_BOOL, void **);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (objc2_BOOL)in_allow_partial_results, &slot);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (objc2_BOOL)(in_allow_partial_results != 0), &slot));
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_ERR_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_ODConfiguration_addTrustType_trustAccount_trustPassword_username_password_joinExisting_error_(void *obj, void *trust_type, void *account, void *account_password, void *username, void *password, int32_t join) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addTrustType:trustAccount:trustPassword:username:password:joinExisting:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addTrustType:trustAccount:trustPassword:username:password:joinExisting:error:", addTrustType:trustAccount:trustPassword:username:password:joinExisting:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void *, void *, void *, void *, objc2_BOOL, void **);
-  objc2_BOOL r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(trust_type), objc2_unwrap(account), objc2_unwrap(account_password), objc2_unwrap(username), objc2_unwrap(password), (objc2_BOOL)join, &slot);
+  objc2_BOOL r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(trust_type), objc2_unwrap(account), objc2_unwrap(account_password), objc2_unwrap(username), objc2_unwrap(password), (objc2_BOOL)(join != 0), &slot);
   objc2_stash_nserror_failed(r ? 0 : slot, r ? 0 : 1);
   return r ? 1 : 0;
   OBJC2_END_CATCH_ERR_RET(0)
@@ -674,16 +643,11 @@ int32_t objc2_ODConfiguration_addTrustType_trustAccount_trustPassword_username_p
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_ODConfiguration_removeTrustUsingUsername_password_deleteTrustAccount_error_(void *obj, void *username, void *password, int32_t delete_account) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("removeTrustUsingUsername:password:deleteTrustAccount:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("removeTrustUsingUsername:password:deleteTrustAccount:error:", removeTrustUsingUsername:password:deleteTrustAccount:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void *, objc2_BOOL, void **);
-  objc2_BOOL r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(username), objc2_unwrap(password), (objc2_BOOL)delete_account, &slot);
+  objc2_BOOL r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(username), objc2_unwrap(password), (objc2_BOOL)(delete_account != 0), &slot);
   objc2_stash_nserror_failed(r ? 0 : slot, r ? 0 : 1);
   return r ? 1 : 0;
   OBJC2_END_CATCH_ERR_RET(0)

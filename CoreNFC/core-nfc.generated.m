@@ -15,20 +15,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -58,13 +89,12 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
+typedef struct {
+  int64_t location;
+  int64_t length;
+} objc2_struct__NSRange;
 
+///|
 /* MoonBit-closure Blocks (Objc2Runtime/runtime.h; Objc2Tools/emit_block_gen.mbt). */
 struct objc2_gen_block {
   void *isa;
@@ -115,12 +145,7 @@ void *objc2_hop_strdup(const char *s);
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NFCISO15693Tag_readSingleBlockWithRequestFlags_blockNumber_completionHandler_(void *obj, int32_t flags, int32_t block_number, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("readSingleBlockWithRequestFlags:blockNumber:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("readSingleBlockWithRequestFlags:blockNumber:completionHandler:", readSingleBlockWithRequestFlags:blockNumber:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int32_t, int32_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, flags, block_number, objc2_unwrap(completion_handler));
@@ -130,12 +155,7 @@ void objc2_NFCISO15693Tag_readSingleBlockWithRequestFlags_blockNumber_completion
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NFCISO15693Tag_writeSingleBlockWithRequestFlags_blockNumber_dataBlock_completionHandler_(void *obj, int32_t flags, int32_t block_number, void *data_block, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("writeSingleBlockWithRequestFlags:blockNumber:dataBlock:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("writeSingleBlockWithRequestFlags:blockNumber:dataBlock:completionHandler:", writeSingleBlockWithRequestFlags:blockNumber:dataBlock:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int32_t, int32_t, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, flags, block_number, objc2_unwrap(data_block), objc2_unwrap(completion_handler));
@@ -145,12 +165,7 @@ void objc2_NFCISO15693Tag_writeSingleBlockWithRequestFlags_blockNumber_dataBlock
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NFCISO15693Tag_lockBlockWithRequestFlags_blockNumber_completionHandler_(void *obj, int32_t flags, int32_t block_number, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("lockBlockWithRequestFlags:blockNumber:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("lockBlockWithRequestFlags:blockNumber:completionHandler:", lockBlockWithRequestFlags:blockNumber:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int32_t, int32_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, flags, block_number, objc2_unwrap(completion_handler));
@@ -160,42 +175,33 @@ void objc2_NFCISO15693Tag_lockBlockWithRequestFlags_blockNumber_completionHandle
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NFCISO15693Tag_readMultipleBlocksWithRequestFlags_blockRange_completionHandler_(void *obj, int32_t flags, int64_t block_range_location, int64_t block_range_length, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("readMultipleBlocksWithRequestFlags:blockRange:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("readMultipleBlocksWithRequestFlags:blockRange:completionHandler:", readMultipleBlocksWithRequestFlags:blockRange:completionHandler:);
+  objc2_struct__NSRange block_range;
+  block_range.location = block_range_location;
+  block_range.length = block_range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int32_t, int64_t, int64_t, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, flags, block_range_location, block_range_length, objc2_unwrap(completion_handler));
+  typedef void (*Send)(void *, void *, int32_t, objc2_struct__NSRange, void *);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, flags, block_range, objc2_unwrap(completion_handler));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NFCISO15693Tag_writeMultipleBlocksWithRequestFlags_blockRange_dataBlocks_completionHandler_(void *obj, int32_t flags, int64_t block_range_location, int64_t block_range_length, void *data_blocks, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("writeMultipleBlocksWithRequestFlags:blockRange:dataBlocks:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("writeMultipleBlocksWithRequestFlags:blockRange:dataBlocks:completionHandler:", writeMultipleBlocksWithRequestFlags:blockRange:dataBlocks:completionHandler:);
+  objc2_struct__NSRange block_range;
+  block_range.location = block_range_location;
+  block_range.length = block_range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int32_t, int64_t, int64_t, void *, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, flags, block_range_location, block_range_length, objc2_unwrap(data_blocks), objc2_unwrap(completion_handler));
+  typedef void (*Send)(void *, void *, int32_t, objc2_struct__NSRange, void *, void *);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, flags, block_range, objc2_unwrap(data_blocks), objc2_unwrap(completion_handler));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NFCISO15693Tag_writeAFIWithRequestFlag_afi_completionHandler_(void *obj, int32_t flags, int32_t afi, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("writeAFIWithRequestFlag:afi:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("writeAFIWithRequestFlag:afi:completionHandler:", writeAFIWithRequestFlag:afi:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int32_t, int32_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, flags, afi, objc2_unwrap(completion_handler));
@@ -205,12 +211,7 @@ void objc2_NFCISO15693Tag_writeAFIWithRequestFlag_afi_completionHandler_(void *o
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NFCISO15693Tag_writeDSFIDWithRequestFlag_dsfid_completionHandler_(void *obj, int32_t flags, int32_t dsfid, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("writeDSFIDWithRequestFlag:dsfid:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("writeDSFIDWithRequestFlag:dsfid:completionHandler:", writeDSFIDWithRequestFlag:dsfid:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int32_t, int32_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, flags, dsfid, objc2_unwrap(completion_handler));
@@ -220,42 +221,33 @@ void objc2_NFCISO15693Tag_writeDSFIDWithRequestFlag_dsfid_completionHandler_(voi
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NFCISO15693Tag_getMultipleBlockSecurityStatusWithRequestFlag_blockRange_completionHandler_(void *obj, int32_t flags, int64_t block_range_location, int64_t block_range_length, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getMultipleBlockSecurityStatusWithRequestFlag:blockRange:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getMultipleBlockSecurityStatusWithRequestFlag:blockRange:completionHandler:", getMultipleBlockSecurityStatusWithRequestFlag:blockRange:completionHandler:);
+  objc2_struct__NSRange block_range;
+  block_range.location = block_range_location;
+  block_range.length = block_range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int32_t, int64_t, int64_t, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, flags, block_range_location, block_range_length, objc2_unwrap(completion_handler));
+  typedef void (*Send)(void *, void *, int32_t, objc2_struct__NSRange, void *);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, flags, block_range, objc2_unwrap(completion_handler));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NFCISO15693Tag_fastReadMultipleBlocksWithRequestFlag_blockRange_completionHandler_(void *obj, int32_t flags, int64_t block_range_location, int64_t block_range_length, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("fastReadMultipleBlocksWithRequestFlag:blockRange:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("fastReadMultipleBlocksWithRequestFlag:blockRange:completionHandler:", fastReadMultipleBlocksWithRequestFlag:blockRange:completionHandler:);
+  objc2_struct__NSRange block_range;
+  block_range.location = block_range_location;
+  block_range.length = block_range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int32_t, int64_t, int64_t, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, flags, block_range_location, block_range_length, objc2_unwrap(completion_handler));
+  typedef void (*Send)(void *, void *, int32_t, objc2_struct__NSRange, void *);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, flags, block_range, objc2_unwrap(completion_handler));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NFCISO15693Tag_customCommandWithRequestFlag_customCommandCode_customRequestParameters_completionHandler_(void *obj, int32_t flags, int64_t custom_command_code, void *custom_request_parameters, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("customCommandWithRequestFlag:customCommandCode:customRequestParameters:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("customCommandWithRequestFlag:customCommandCode:customRequestParameters:completionHandler:", customCommandWithRequestFlag:customCommandCode:customRequestParameters:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int32_t, int64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, flags, custom_command_code, objc2_unwrap(custom_request_parameters), objc2_unwrap(completion_handler));
@@ -265,12 +257,7 @@ void objc2_NFCISO15693Tag_customCommandWithRequestFlag_customCommandCode_customR
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NFCISO15693Tag_extendedReadSingleBlockWithRequestFlags_blockNumber_completionHandler_(void *obj, int32_t flags, int64_t block_number, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("extendedReadSingleBlockWithRequestFlags:blockNumber:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("extendedReadSingleBlockWithRequestFlags:blockNumber:completionHandler:", extendedReadSingleBlockWithRequestFlags:blockNumber:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int32_t, int64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, flags, block_number, objc2_unwrap(completion_handler));
@@ -280,12 +267,7 @@ void objc2_NFCISO15693Tag_extendedReadSingleBlockWithRequestFlags_blockNumber_co
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NFCISO15693Tag_extendedWriteSingleBlockWithRequestFlags_blockNumber_dataBlock_completionHandler_(void *obj, int32_t flags, int64_t block_number, void *data_block, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("extendedWriteSingleBlockWithRequestFlags:blockNumber:dataBlock:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("extendedWriteSingleBlockWithRequestFlags:blockNumber:dataBlock:completionHandler:", extendedWriteSingleBlockWithRequestFlags:blockNumber:dataBlock:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int32_t, int64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, flags, block_number, objc2_unwrap(data_block), objc2_unwrap(completion_handler));
@@ -295,12 +277,7 @@ void objc2_NFCISO15693Tag_extendedWriteSingleBlockWithRequestFlags_blockNumber_d
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NFCISO15693Tag_extendedLockBlockWithRequestFlags_blockNumber_completionHandler_(void *obj, int32_t flags, int64_t block_number, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("extendedLockBlockWithRequestFlags:blockNumber:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("extendedLockBlockWithRequestFlags:blockNumber:completionHandler:", extendedLockBlockWithRequestFlags:blockNumber:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int32_t, int64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, flags, block_number, objc2_unwrap(completion_handler));
@@ -310,42 +287,33 @@ void objc2_NFCISO15693Tag_extendedLockBlockWithRequestFlags_blockNumber_completi
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NFCISO15693Tag_extendedReadMultipleBlocksWithRequestFlags_blockRange_completionHandler_(void *obj, int32_t flags, int64_t block_range_location, int64_t block_range_length, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("extendedReadMultipleBlocksWithRequestFlags:blockRange:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("extendedReadMultipleBlocksWithRequestFlags:blockRange:completionHandler:", extendedReadMultipleBlocksWithRequestFlags:blockRange:completionHandler:);
+  objc2_struct__NSRange block_range;
+  block_range.location = block_range_location;
+  block_range.length = block_range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int32_t, int64_t, int64_t, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, flags, block_range_location, block_range_length, objc2_unwrap(completion_handler));
+  typedef void (*Send)(void *, void *, int32_t, objc2_struct__NSRange, void *);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, flags, block_range, objc2_unwrap(completion_handler));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NFCISO15693Tag_extendedWriteMultipleBlocksWithRequestFlags_blockRange_dataBlocks_completionHandler_(void *obj, int32_t flags, int64_t block_range_location, int64_t block_range_length, void *data_blocks, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("extendedWriteMultipleBlocksWithRequestFlags:blockRange:dataBlocks:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("extendedWriteMultipleBlocksWithRequestFlags:blockRange:dataBlocks:completionHandler:", extendedWriteMultipleBlocksWithRequestFlags:blockRange:dataBlocks:completionHandler:);
+  objc2_struct__NSRange block_range;
+  block_range.location = block_range_location;
+  block_range.length = block_range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int32_t, int64_t, int64_t, void *, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, flags, block_range_location, block_range_length, objc2_unwrap(data_blocks), objc2_unwrap(completion_handler));
+  typedef void (*Send)(void *, void *, int32_t, objc2_struct__NSRange, void *, void *);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, flags, block_range, objc2_unwrap(data_blocks), objc2_unwrap(completion_handler));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NFCISO15693Tag_authenticateWithRequestFlags_cryptoSuiteIdentifier_message_completionHandler_(void *obj, int32_t flags, int64_t crypto_suite_identifier, void *message, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("authenticateWithRequestFlags:cryptoSuiteIdentifier:message:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("authenticateWithRequestFlags:cryptoSuiteIdentifier:message:completionHandler:", authenticateWithRequestFlags:cryptoSuiteIdentifier:message:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int32_t, int64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, flags, crypto_suite_identifier, objc2_unwrap(message), objc2_unwrap(completion_handler));
@@ -355,12 +323,7 @@ void objc2_NFCISO15693Tag_authenticateWithRequestFlags_cryptoSuiteIdentifier_mes
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NFCISO15693Tag_keyUpdateWithRequestFlags_keyIdentifier_message_completionHandler_(void *obj, int32_t flags, int64_t key_identifier, void *message, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("keyUpdateWithRequestFlags:keyIdentifier:message:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("keyUpdateWithRequestFlags:keyIdentifier:message:completionHandler:", keyUpdateWithRequestFlags:keyIdentifier:message:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int32_t, int64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, flags, key_identifier, objc2_unwrap(message), objc2_unwrap(completion_handler));
@@ -370,12 +333,7 @@ void objc2_NFCISO15693Tag_keyUpdateWithRequestFlags_keyIdentifier_message_comple
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NFCISO15693Tag_challengeWithRequestFlags_cryptoSuiteIdentifier_message_completionHandler_(void *obj, int32_t flags, int64_t crypto_suite_identifier, void *message, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("challengeWithRequestFlags:cryptoSuiteIdentifier:message:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("challengeWithRequestFlags:cryptoSuiteIdentifier:message:completionHandler:", challengeWithRequestFlags:cryptoSuiteIdentifier:message:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int32_t, int64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, flags, crypto_suite_identifier, objc2_unwrap(message), objc2_unwrap(completion_handler));
@@ -385,42 +343,33 @@ void objc2_NFCISO15693Tag_challengeWithRequestFlags_cryptoSuiteIdentifier_messag
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NFCISO15693Tag_extendedGetMultipleBlockSecurityStatusWithRequestFlag_blockRange_completionHandler_(void *obj, int32_t flags, int64_t block_range_location, int64_t block_range_length, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("extendedGetMultipleBlockSecurityStatusWithRequestFlag:blockRange:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("extendedGetMultipleBlockSecurityStatusWithRequestFlag:blockRange:completionHandler:", extendedGetMultipleBlockSecurityStatusWithRequestFlag:blockRange:completionHandler:);
+  objc2_struct__NSRange block_range;
+  block_range.location = block_range_location;
+  block_range.length = block_range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int32_t, int64_t, int64_t, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, flags, block_range_location, block_range_length, objc2_unwrap(completion_handler));
+  typedef void (*Send)(void *, void *, int32_t, objc2_struct__NSRange, void *);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, flags, block_range, objc2_unwrap(completion_handler));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NFCISO15693Tag_extendedFastReadMultipleBlocksWithRequestFlag_blockRange_completionHandler_(void *obj, int32_t flags, int64_t block_range_location, int64_t block_range_length, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("extendedFastReadMultipleBlocksWithRequestFlag:blockRange:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("extendedFastReadMultipleBlocksWithRequestFlag:blockRange:completionHandler:", extendedFastReadMultipleBlocksWithRequestFlag:blockRange:completionHandler:);
+  objc2_struct__NSRange block_range;
+  block_range.location = block_range_location;
+  block_range.length = block_range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int32_t, int64_t, int64_t, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, flags, block_range_location, block_range_length, objc2_unwrap(completion_handler));
+  typedef void (*Send)(void *, void *, int32_t, objc2_struct__NSRange, void *);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, flags, block_range, objc2_unwrap(completion_handler));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NFCISO15693Tag_sendRequestWithFlag_commandCode_data_completionHandler_(void *obj, int64_t flags, int64_t command_code, void *data, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sendRequestWithFlag:commandCode:data:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sendRequestWithFlag:commandCode:data:completionHandler:", sendRequestWithFlag:commandCode:data:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, int64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, flags, command_code, objc2_unwrap(data), objc2_unwrap(completion_handler));
@@ -430,12 +379,7 @@ void objc2_NFCISO15693Tag_sendRequestWithFlag_commandCode_data_completionHandler
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NFCFeliCaTag_pollingWithSystemCode_requestCode_timeSlot_completionHandler_(void *obj, void *system_code, int64_t request_code, int64_t time_slot, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("pollingWithSystemCode:requestCode:timeSlot:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("pollingWithSystemCode:requestCode:timeSlot:completionHandler:", pollingWithSystemCode:requestCode:timeSlot:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, int64_t, int64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(system_code), request_code, time_slot, objc2_unwrap(completion_handler));
@@ -445,12 +389,7 @@ void objc2_NFCFeliCaTag_pollingWithSystemCode_requestCode_timeSlot_completionHan
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NFCISO15693CustomCommandConfiguration_initWithManufacturerCode_customCommandCode_requestParameters_(void *obj, int64_t manufacturer_code, int64_t custom_command_code, void *request_parameters) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithManufacturerCode:customCommandCode:requestParameters:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithManufacturerCode:customCommandCode:requestParameters:", initWithManufacturerCode:customCommandCode:requestParameters:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, uint64_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, (uint64_t)manufacturer_code, (uint64_t)custom_command_code, objc2_unwrap(request_parameters)), OBJC2_FAMILY_INIT);
@@ -460,12 +399,7 @@ void *objc2_NFCISO15693CustomCommandConfiguration_initWithManufacturerCode_custo
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NFCISO15693CustomCommandConfiguration_initWithManufacturerCode_customCommandCode_requestParameters_maximumRetries_retryInterval_(void *obj, int64_t manufacturer_code, int64_t custom_command_code, void *request_parameters, int64_t maximum_retries, double retry_interval) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithManufacturerCode:customCommandCode:requestParameters:maximumRetries:retryInterval:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithManufacturerCode:customCommandCode:requestParameters:maximumRetries:retryInterval:", initWithManufacturerCode:customCommandCode:requestParameters:maximumRetries:retryInterval:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, uint64_t, void *, uint64_t, double);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, (uint64_t)manufacturer_code, (uint64_t)custom_command_code, objc2_unwrap(request_parameters), (uint64_t)maximum_retries, retry_interval), OBJC2_FAMILY_INIT);
@@ -475,42 +409,33 @@ void *objc2_NFCISO15693CustomCommandConfiguration_initWithManufacturerCode_custo
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NFCISO15693ReadMultipleBlocksConfiguration_initWithRange_chunkSize_(void *obj, int64_t range_location, int64_t range_length, int64_t chunk_size) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithRange:chunkSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithRange:chunkSize:", initWithRange:chunkSize:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, int64_t, int64_t, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, range_location, range_length, (uint64_t)chunk_size), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, objc2_struct__NSRange, uint64_t);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, range, (uint64_t)chunk_size), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NFCISO15693ReadMultipleBlocksConfiguration_initWithRange_chunkSize_maximumRetries_retryInterval_(void *obj, int64_t range_location, int64_t range_length, int64_t chunk_size, int64_t maximum_retries, double retry_interval) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithRange:chunkSize:maximumRetries:retryInterval:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithRange:chunkSize:maximumRetries:retryInterval:", initWithRange:chunkSize:maximumRetries:retryInterval:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, int64_t, int64_t, uint64_t, uint64_t, double);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, range_location, range_length, (uint64_t)chunk_size, (uint64_t)maximum_retries, retry_interval), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, objc2_struct__NSRange, uint64_t, uint64_t, double);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, range, (uint64_t)chunk_size, (uint64_t)maximum_retries, retry_interval), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NFCISO7816APDU_initWithInstructionClass_instructionCode_p1Parameter_p2Parameter_data_expectedResponseLength_(void *obj, int32_t instruction_class, int32_t instruction_code, int32_t p1_parameter, int32_t p2_parameter, void *data, int64_t expected_response_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithInstructionClass:instructionCode:p1Parameter:p2Parameter:data:expectedResponseLength:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithInstructionClass:instructionCode:p1Parameter:p2Parameter:data:expectedResponseLength:", initWithInstructionClass:instructionCode:p1Parameter:p2Parameter:data:expectedResponseLength:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, int32_t, int32_t, int32_t, void *, int64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, instruction_class, instruction_code, p1_parameter, p2_parameter, objc2_unwrap(data), expected_response_length), OBJC2_FAMILY_INIT);
@@ -520,12 +445,7 @@ void *objc2_NFCISO7816APDU_initWithInstructionClass_instructionCode_p1Parameter_
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NFCNDEFPayload_initWithFormat_type_identifier_payload_(void *obj, int32_t format, void *type_, void *identifier, void *payload) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithFormat:type:identifier:payload:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithFormat:type:identifier:payload:", initWithFormat:type:identifier:payload:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, format, objc2_unwrap(type_), objc2_unwrap(identifier), objc2_unwrap(payload)), OBJC2_FAMILY_INIT);
@@ -535,12 +455,7 @@ void *objc2_NFCNDEFPayload_initWithFormat_type_identifier_payload_(void *obj, in
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NFCNDEFPayload_initWithFormat_type_identifier_payload_chunkSize_(void *obj, int32_t format, void *type_, void *identifier, void *payload, int64_t chunk_size) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithFormat:type:identifier:payload:chunkSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithFormat:type:identifier:payload:chunkSize:", initWithFormat:type:identifier:payload:chunkSize:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, void *, void *, void *, uint64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, format, objc2_unwrap(type_), objc2_unwrap(identifier), objc2_unwrap(payload), (uint64_t)chunk_size), OBJC2_FAMILY_INIT);
@@ -550,18 +465,13 @@ void *objc2_NFCNDEFPayload_initWithFormat_type_identifier_payload_chunkSize_(voi
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NFCNDEFPayload_wellKnownTypeTextPayloadWithLocale_(void *obj, void *locale) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("wellKnownTypeTextPayloadWithLocale:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("wellKnownTypeTextPayloadWithLocale:", wellKnownTypeTextPayloadWithLocale:);
   void *out_slot_0 = objc2_unwrap(locale);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void **);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, &out_slot_0);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, &out_slot_0));
   objc2_stash_out_id(0, out_slot_0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_RET(0)
 }
 

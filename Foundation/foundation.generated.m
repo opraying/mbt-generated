@@ -17,20 +17,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -58,13 +89,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_ERR_VOID }
 #define OBJC2_END_CATCH_ZERO(ty) }
 #define OBJC2_END_CATCH_VOID }
-#endif
-
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
 #endif
 
 typedef struct {
@@ -236,11 +260,11 @@ void *NSCopyObject(void *object, int64_t extra_bytes, void *zone);
 ///|
 int32_t NSShouldRetainWithZone(void *an_object, void *requested_zone);
 ///|
-objc2_struct__NSRange NSUnionRange(int64_t range1_location, int64_t range1_length, int64_t range2_location, int64_t range2_length);
+objc2_struct__NSRange NSUnionRange(objc2_struct__NSRange range1, objc2_struct__NSRange range2);
 ///|
-objc2_struct__NSRange NSIntersectionRange(int64_t range1_location, int64_t range1_length, int64_t range2_location, int64_t range2_length);
+objc2_struct__NSRange NSIntersectionRange(objc2_struct__NSRange range1, objc2_struct__NSRange range2);
 ///|
-void *NSStringFromRange(int64_t range_location, int64_t range_length);
+void *NSStringFromRange(objc2_struct__NSRange range);
 ///|
 objc2_struct__NSRange NSRangeFromString(void *a_string);
 ///|
@@ -296,14 +320,14 @@ void *NSCreateHashTableWithZone(objc2_struct_anon_ppppp call_backs, int64_t capa
 void *NSCreateHashTable(objc2_struct_anon_ppppp call_backs, int64_t capacity);
 ///|
 /* NSEqualPoints: not on every platform; resolved at run time. */
-static int32_t objc2_na_NSEqualPoints(double a_point_f0, double a_point_f1, double b_point_f0, double b_point_f1) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static int32_t objc2_na_NSEqualPoints(objc2_struct_CGPoint a_point, objc2_struct_CGPoint b_point) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_NSEqualPoints;
-#define NSEqualPoints ((int32_t (*)(double a_point_f0, double a_point_f1, double b_point_f0, double b_point_f1))objc2_weak_symbol(&objc2_wk_NSEqualPoints, "NSEqualPoints", (void *)objc2_na_NSEqualPoints))
+#define NSEqualPoints ((int32_t (*)(objc2_struct_CGPoint a_point, objc2_struct_CGPoint b_point))objc2_weak_symbol(&objc2_wk_NSEqualPoints, "NSEqualPoints", (void *)objc2_na_NSEqualPoints))
 ///|
 /* NSEqualSizes: not on every platform; resolved at run time. */
-static int32_t objc2_na_NSEqualSizes(double a_size_f0, double a_size_f1, double b_size_f0, double b_size_f1) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static int32_t objc2_na_NSEqualSizes(objc2_struct_CGSize a_size, objc2_struct_CGSize b_size) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_NSEqualSizes;
-#define NSEqualSizes ((int32_t (*)(double a_size_f0, double a_size_f1, double b_size_f0, double b_size_f1))objc2_weak_symbol(&objc2_wk_NSEqualSizes, "NSEqualSizes", (void *)objc2_na_NSEqualSizes))
+#define NSEqualSizes ((int32_t (*)(objc2_struct_CGSize a_size, objc2_struct_CGSize b_size))objc2_weak_symbol(&objc2_wk_NSEqualSizes, "NSEqualSizes", (void *)objc2_na_NSEqualSizes))
 ///|
 /* NSEqualRects: not on every platform; resolved at run time. */
 static int32_t objc2_na_NSEqualRects(objc2_struct_CGRect a_rect, objc2_struct_CGRect b_rect) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -356,14 +380,14 @@ static void *objc2_wk_NSDivideRect;
 #define NSDivideRect ((void (*)(objc2_struct_CGRect in_rect, void *slice, void *rem, double amount, int64_t edge))objc2_weak_symbol(&objc2_wk_NSDivideRect, "NSDivideRect", (void *)objc2_na_NSDivideRect))
 ///|
 /* NSPointInRect: not on every platform; resolved at run time. */
-static int32_t objc2_na_NSPointInRect(double a_point_f0, double a_point_f1, objc2_struct_CGRect a_rect) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static int32_t objc2_na_NSPointInRect(objc2_struct_CGPoint a_point, objc2_struct_CGRect a_rect) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_NSPointInRect;
-#define NSPointInRect ((int32_t (*)(double a_point_f0, double a_point_f1, objc2_struct_CGRect a_rect))objc2_weak_symbol(&objc2_wk_NSPointInRect, "NSPointInRect", (void *)objc2_na_NSPointInRect))
+#define NSPointInRect ((int32_t (*)(objc2_struct_CGPoint a_point, objc2_struct_CGRect a_rect))objc2_weak_symbol(&objc2_wk_NSPointInRect, "NSPointInRect", (void *)objc2_na_NSPointInRect))
 ///|
 /* NSMouseInRect: not on every platform; resolved at run time. */
-static int32_t objc2_na_NSMouseInRect(double a_point_f0, double a_point_f1, objc2_struct_CGRect a_rect, int32_t flipped) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static int32_t objc2_na_NSMouseInRect(objc2_struct_CGPoint a_point, objc2_struct_CGRect a_rect, int32_t flipped) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_NSMouseInRect;
-#define NSMouseInRect ((int32_t (*)(double a_point_f0, double a_point_f1, objc2_struct_CGRect a_rect, int32_t flipped))objc2_weak_symbol(&objc2_wk_NSMouseInRect, "NSMouseInRect", (void *)objc2_na_NSMouseInRect))
+#define NSMouseInRect ((int32_t (*)(objc2_struct_CGPoint a_point, objc2_struct_CGRect a_rect, int32_t flipped))objc2_weak_symbol(&objc2_wk_NSMouseInRect, "NSMouseInRect", (void *)objc2_na_NSMouseInRect))
 ///|
 /* NSContainsRect: not on every platform; resolved at run time. */
 static int32_t objc2_na_NSContainsRect(objc2_struct_CGRect a_rect, objc2_struct_CGRect b_rect) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -376,14 +400,14 @@ static void *objc2_wk_NSIntersectsRect;
 #define NSIntersectsRect ((int32_t (*)(objc2_struct_CGRect a_rect, objc2_struct_CGRect b_rect))objc2_weak_symbol(&objc2_wk_NSIntersectsRect, "NSIntersectsRect", (void *)objc2_na_NSIntersectsRect))
 ///|
 /* NSStringFromPoint: not on every platform; resolved at run time. */
-static void *objc2_na_NSStringFromPoint(double a_point_f0, double a_point_f1) { void * objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static void *objc2_na_NSStringFromPoint(objc2_struct_CGPoint a_point) { void * objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_NSStringFromPoint;
-#define NSStringFromPoint ((void * (*)(double a_point_f0, double a_point_f1))objc2_weak_symbol(&objc2_wk_NSStringFromPoint, "NSStringFromPoint", (void *)objc2_na_NSStringFromPoint))
+#define NSStringFromPoint ((void * (*)(objc2_struct_CGPoint a_point))objc2_weak_symbol(&objc2_wk_NSStringFromPoint, "NSStringFromPoint", (void *)objc2_na_NSStringFromPoint))
 ///|
 /* NSStringFromSize: not on every platform; resolved at run time. */
-static void *objc2_na_NSStringFromSize(double a_size_f0, double a_size_f1) { void * objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static void *objc2_na_NSStringFromSize(objc2_struct_CGSize a_size) { void * objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_NSStringFromSize;
-#define NSStringFromSize ((void * (*)(double a_size_f0, double a_size_f1))objc2_weak_symbol(&objc2_wk_NSStringFromSize, "NSStringFromSize", (void *)objc2_na_NSStringFromSize))
+#define NSStringFromSize ((void * (*)(objc2_struct_CGSize a_size))objc2_weak_symbol(&objc2_wk_NSStringFromSize, "NSStringFromSize", (void *)objc2_na_NSStringFromSize))
 ///|
 /* NSStringFromRect: not on every platform; resolved at run time. */
 static void *objc2_na_NSStringFromRect(objc2_struct_CGRect a_rect) { void * objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -458,12 +482,7 @@ static void *objc2_wk_NSHFSTypeOfFile;
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSObject_methodForSelector_(void *obj, void *a_selector) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("methodForSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("methodForSelector:", methodForSelector:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, a_selector);
@@ -479,12 +498,7 @@ void *objc2_NSObject_instanceMethodForSelector_(void *a_selector) {
     objc2_c_ = (void *)objc_getClass("NSObject");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("instanceMethodForSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("instanceMethodForSelector:", instanceMethodForSelector:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, a_selector);
@@ -494,12 +508,7 @@ void *objc2_NSObject_instanceMethodForSelector_(void *a_selector) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSObject_attemptRecoveryFromError_optionIndex_delegate_didRecoverSelector_contextInfo_(void *obj, void *error, int64_t recovery_option_index, void *delegate, void *did_recover_selector, void *context_info) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("attemptRecoveryFromError:optionIndex:delegate:didRecoverSelector:contextInfo:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("attemptRecoveryFromError:optionIndex:delegate:didRecoverSelector:contextInfo:", attemptRecoveryFromError:optionIndex:delegate:didRecoverSelector:contextInfo:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(error), (uint64_t)recovery_option_index, objc2_unwrap(delegate), did_recover_selector, context_info);
@@ -509,12 +518,7 @@ void objc2_NSObject_attemptRecoveryFromError_optionIndex_delegate_didRecoverSele
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSObject_performSelector_withObject_afterDelay_inModes_(void *obj, void *a_selector, void *an_argument, double delay, void *modes) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("performSelector:withObject:afterDelay:inModes:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("performSelector:withObject:afterDelay:inModes:", performSelector:withObject:afterDelay:inModes:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, double, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, a_selector, objc2_unwrap(an_argument), delay, objc2_unwrap(modes));
@@ -524,12 +528,7 @@ void objc2_NSObject_performSelector_withObject_afterDelay_inModes_(void *obj, vo
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSObject_performSelector_withObject_afterDelay_(void *obj, void *a_selector, void *an_argument, double delay) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("performSelector:withObject:afterDelay:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("performSelector:withObject:afterDelay:", performSelector:withObject:afterDelay:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, double);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, a_selector, objc2_unwrap(an_argument), delay);
@@ -539,12 +538,7 @@ void objc2_NSObject_performSelector_withObject_afterDelay_(void *obj, void *a_se
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSObject_validateValue_forKey_error_(void *obj, void *io_value, void *in_key) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("validateValue:forKey:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("validateValue:forKey:error:", validateValue:forKey:error:);
   void *out_slot_0 = objc2_unwrap(io_value);
   void *slot = 0;
   OBJC2_TRY
@@ -559,12 +553,7 @@ int32_t objc2_NSObject_validateValue_forKey_error_(void *obj, void *io_value, vo
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSObject_validateValue_forKeyPath_error_(void *obj, void *io_value, void *in_key_path) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("validateValue:forKeyPath:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("validateValue:forKeyPath:error:", validateValue:forKeyPath:error:);
   void *out_slot_0 = objc2_unwrap(io_value);
   void *slot = 0;
   OBJC2_TRY
@@ -579,12 +568,7 @@ int32_t objc2_NSObject_validateValue_forKeyPath_error_(void *obj, void *io_value
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSObject_observeValueForKeyPath_ofObject_change_context_(void *obj, void *key_path, void *object, void *change, void *context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("observeValueForKeyPath:ofObject:change:context:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("observeValueForKeyPath:ofObject:change:context:", observeValueForKeyPath:ofObject:change:context:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(key_path), objc2_unwrap(object), objc2_unwrap(change), context);
@@ -594,12 +578,7 @@ void objc2_NSObject_observeValueForKeyPath_ofObject_change_context_(void *obj, v
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSObject_addObserver_forKeyPath_options_context_(void *obj, void *observer, void *key_path, int64_t options, void *context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addObserver:forKeyPath:options:context:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addObserver:forKeyPath:options:context:", addObserver:forKeyPath:options:context:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(observer), objc2_unwrap(key_path), (uint64_t)options, context);
@@ -609,12 +588,7 @@ void objc2_NSObject_addObserver_forKeyPath_options_context_(void *obj, void *obs
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSObject_removeObserver_forKeyPath_context_(void *obj, void *observer, void *key_path, void *context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("removeObserver:forKeyPath:context:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("removeObserver:forKeyPath:context:", removeObserver:forKeyPath:context:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(observer), objc2_unwrap(key_path), context);
@@ -624,72 +598,47 @@ void objc2_NSObject_removeObserver_forKeyPath_context_(void *obj, void *observer
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSObject_performSelectorOnMainThread_withObject_waitUntilDone_modes_(void *obj, void *a_selector, void *arg, int32_t wait, void *array) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("performSelectorOnMainThread:withObject:waitUntilDone:modes:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("performSelectorOnMainThread:withObject:waitUntilDone:modes:", performSelectorOnMainThread:withObject:waitUntilDone:modes:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, objc2_BOOL, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, a_selector, objc2_unwrap(arg), (objc2_BOOL)wait, objc2_unwrap(array));
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, a_selector, objc2_unwrap(arg), (objc2_BOOL)(wait != 0), objc2_unwrap(array));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSObject_performSelectorOnMainThread_withObject_waitUntilDone_(void *obj, void *a_selector, void *arg, int32_t wait) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("performSelectorOnMainThread:withObject:waitUntilDone:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("performSelectorOnMainThread:withObject:waitUntilDone:", performSelectorOnMainThread:withObject:waitUntilDone:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, a_selector, objc2_unwrap(arg), (objc2_BOOL)wait);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, a_selector, objc2_unwrap(arg), (objc2_BOOL)(wait != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSObject_performSelector_onThread_withObject_waitUntilDone_modes_(void *obj, void *a_selector, void *thr, void *arg, int32_t wait, void *array) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("performSelector:onThread:withObject:waitUntilDone:modes:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("performSelector:onThread:withObject:waitUntilDone:modes:", performSelector:onThread:withObject:waitUntilDone:modes:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, objc2_BOOL, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, a_selector, objc2_unwrap(thr), objc2_unwrap(arg), (objc2_BOOL)wait, objc2_unwrap(array));
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, a_selector, objc2_unwrap(thr), objc2_unwrap(arg), (objc2_BOOL)(wait != 0), objc2_unwrap(array));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSObject_performSelector_onThread_withObject_waitUntilDone_(void *obj, void *a_selector, void *thr, void *arg, int32_t wait) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("performSelector:onThread:withObject:waitUntilDone:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("performSelector:onThread:withObject:waitUntilDone:", performSelector:onThread:withObject:waitUntilDone:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, a_selector, objc2_unwrap(thr), objc2_unwrap(arg), (objc2_BOOL)wait);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, a_selector, objc2_unwrap(thr), objc2_unwrap(arg), (objc2_BOOL)(wait != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSObject_performSelectorInBackground_withObject_(void *obj, void *a_selector, void *arg) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("performSelectorInBackground:withObject:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("performSelectorInBackground:withObject:", performSelectorInBackground:withObject:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, a_selector, objc2_unwrap(arg));
@@ -699,12 +648,7 @@ void objc2_NSObject_performSelectorInBackground_withObject_(void *obj, void *a_s
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSObject_newScriptingObjectOfClass_forValueForKey_withContentsValue_properties_(void *obj, void *object_class, void *key, void *contents_value, void *properties) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("newScriptingObjectOfClass:forValueForKey:withContentsValue:properties:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("newScriptingObjectOfClass:forValueForKey:withContentsValue:properties:", newScriptingObjectOfClass:forValueForKey:withContentsValue:properties:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, object_class, objc2_unwrap(key), objc2_unwrap(contents_value), objc2_unwrap(properties)), OBJC2_FAMILY_NEW);
@@ -717,12 +661,7 @@ void *objc2_NSObject_newScriptingObjectOfClass_forValueForKey_withContentsValue_
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSValue_initWithBytes_objCType_(void *obj, void *value, void *type_) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBytes:objCType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBytes:objCType:", initWithBytes:objCType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, value, type_), OBJC2_FAMILY_INIT);
@@ -738,15 +677,10 @@ void *objc2_NSValue_valueWithBytes_objCType_(void *value, void *type_) {
     objc2_c_ = (void *)objc_getClass("NSValue");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("valueWithBytes:objCType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("valueWithBytes:objCType:", valueWithBytes:objCType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, value, type_), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, value, type_)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -759,15 +693,10 @@ void *objc2_NSValue_value_withObjCType_(void *value, void *type_) {
     objc2_c_ = (void *)objc_getClass("NSValue");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("value:withObjCType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("value:withObjCType:", value:withObjCType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, value, type_), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, value, type_)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -780,15 +709,10 @@ void *objc2_NSValue_valueWithPointer_(void *pointer) {
     objc2_c_ = (void *)objc_getClass("NSValue");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("valueWithPointer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("valueWithPointer:", valueWithPointer:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, pointer), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, pointer)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -798,12 +722,7 @@ void *objc2_NSValue_valueWithPointer_(void *pointer) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSNumber_initWithBytes_objCType_(void *obj, void *value, void *type_) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBytes:objCType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBytes:objCType:", initWithBytes:objCType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, value, type_), OBJC2_FAMILY_INIT);
@@ -819,15 +738,10 @@ void *objc2_NSNumber_valueWithBytes_objCType_(void *value, void *type_) {
     objc2_c_ = (void *)objc_getClass("NSNumber");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("valueWithBytes:objCType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("valueWithBytes:objCType:", valueWithBytes:objCType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, value, type_), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, value, type_)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -840,15 +754,10 @@ void *objc2_NSNumber_value_withObjCType_(void *value, void *type_) {
     objc2_c_ = (void *)objc_getClass("NSNumber");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("value:withObjCType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("value:withObjCType:", value:withObjCType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, value, type_), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, value, type_)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -861,15 +770,10 @@ void *objc2_NSNumber_valueWithPointer_(void *pointer) {
     objc2_c_ = (void *)objc_getClass("NSNumber");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("valueWithPointer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("valueWithPointer:", valueWithPointer:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, pointer), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, pointer)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -882,27 +786,17 @@ void *objc2_NSOrderedCollectionChange_changeWithObject_type_index_associatedInde
     objc2_c_ = (void *)objc_getClass("NSOrderedCollectionChange");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("changeWithObject:type:index:associatedIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("changeWithObject:type:index:associatedIndex:", changeWithObject:type:index:associatedIndex:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, int64_t, uint64_t, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(an_object), type_, (uint64_t)index, (uint64_t)associated_index), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(an_object), type_, (uint64_t)index, (uint64_t)associated_index)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSIndexSet_getIndexes_maxCount_inIndexRange_(void *obj, void *index_buffer, int64_t buffer_size) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getIndexes:maxCount:inIndexRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getIndexes:maxCount:inIndexRange:", getIndexes:maxCount:inIndexRange:);
   objc2_struct__NSRange range;
   __builtin_memset(&range, 0, sizeof(range));
   objc2_set_lane_i64(0, (int64_t)(range.location));
@@ -919,72 +813,59 @@ int64_t objc2_NSIndexSet_getIndexes_maxCount_inIndexRange_(void *obj, void *inde
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSIndexSet_countOfIndexesInRange_(void *obj, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("countOfIndexesInRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("countOfIndexesInRange:", countOfIndexesInRange:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef uint64_t (*Send)(void *, void *, int64_t, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range_location, range_length);
+  typedef uint64_t (*Send)(void *, void *, objc2_struct__NSRange);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSIndexSet_containsIndexesInRange_(void *obj, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("containsIndexesInRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("containsIndexesInRange:", containsIndexesInRange:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef objc2_BOOL (*Send)(void *, void *, int64_t, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range_location, range_length) ? 1 : 0;
+  typedef objc2_BOOL (*Send)(void *, void *, objc2_struct__NSRange);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range) ? 1 : 0;
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSIndexSet_intersectsIndexesInRange_(void *obj, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("intersectsIndexesInRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("intersectsIndexesInRange:", intersectsIndexesInRange:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef objc2_BOOL (*Send)(void *, void *, int64_t, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range_location, range_length) ? 1 : 0;
+  typedef objc2_BOOL (*Send)(void *, void *, objc2_struct__NSRange);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range) ? 1 : 0;
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSIndexSet_enumerateIndexesInRange_options_usingBlock_(void *obj, int64_t range_location, int64_t range_length, int64_t opts, void *block) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("enumerateIndexesInRange:options:usingBlock:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("enumerateIndexesInRange:options:usingBlock:", enumerateIndexesInRange:options:usingBlock:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int64_t, int64_t, uint64_t, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range_location, range_length, (uint64_t)opts, objc2_unwrap(block));
+  typedef void (*Send)(void *, void *, objc2_struct__NSRange, uint64_t, void *);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range, (uint64_t)opts, objc2_unwrap(block));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSIndexSet_indexWithOptions_passingTest_(void *obj, int64_t opts, void *predicate) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("indexWithOptions:passingTest:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("indexWithOptions:passingTest:", indexWithOptions:passingTest:);
   OBJC2_TRY
   typedef uint64_t (*Send)(void *, void *, uint64_t, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)opts, objc2_unwrap(predicate));
@@ -994,57 +875,46 @@ int64_t objc2_NSIndexSet_indexWithOptions_passingTest_(void *obj, int64_t opts, 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSIndexSet_indexInRange_options_passingTest_(void *obj, int64_t range_location, int64_t range_length, int64_t opts, void *predicate) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("indexInRange:options:passingTest:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("indexInRange:options:passingTest:", indexInRange:options:passingTest:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef uint64_t (*Send)(void *, void *, int64_t, int64_t, uint64_t, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range_location, range_length, (uint64_t)opts, objc2_unwrap(predicate));
+  typedef uint64_t (*Send)(void *, void *, objc2_struct__NSRange, uint64_t, void *);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range, (uint64_t)opts, objc2_unwrap(predicate));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSIndexSet_indexesInRange_options_passingTest_(void *obj, int64_t range_location, int64_t range_length, int64_t opts, void *predicate) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("indexesInRange:options:passingTest:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("indexesInRange:options:passingTest:", indexesInRange:options:passingTest:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, int64_t, int64_t, uint64_t, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range_location, range_length, (uint64_t)opts, objc2_unwrap(predicate)), OBJC2_FAMILY_OTHER);
+  typedef void * (*Send)(void *, void *, objc2_struct__NSRange, uint64_t, void *);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range, (uint64_t)opts, objc2_unwrap(predicate))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSIndexSet_enumerateRangesInRange_options_usingBlock_(void *obj, int64_t range_location, int64_t range_length, int64_t opts, void *block) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("enumerateRangesInRange:options:usingBlock:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("enumerateRangesInRange:options:usingBlock:", enumerateRangesInRange:options:usingBlock:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int64_t, int64_t, uint64_t, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range_location, range_length, (uint64_t)opts, objc2_unwrap(block));
+  typedef void (*Send)(void *, void *, objc2_struct__NSRange, uint64_t, void *);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range, (uint64_t)opts, objc2_unwrap(block));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSArray_initWithObjects_count_(void *obj, void **objects, int64_t objects_n, int64_t cnt) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithObjects:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithObjects:count:", initWithObjects:count:);
   void *objects_ids[objects_n > 0 ? objects_n : 1];
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
@@ -1061,72 +931,53 @@ void *objc2_NSArray_initWithObjects_count_(void *obj, void **objects, int64_t ob
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSArray_indexOfObject_inRange_(void *obj, void *an_object, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("indexOfObject:inRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("indexOfObject:inRange:", indexOfObject:inRange:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef uint64_t (*Send)(void *, void *, void *, int64_t, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(an_object), range_location, range_length);
+  typedef uint64_t (*Send)(void *, void *, void *, objc2_struct__NSRange);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(an_object), range);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSArray_indexOfObjectIdenticalTo_inRange_(void *obj, void *an_object, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("indexOfObjectIdenticalTo:inRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("indexOfObjectIdenticalTo:inRange:", indexOfObjectIdenticalTo:inRange:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef uint64_t (*Send)(void *, void *, void *, int64_t, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(an_object), range_location, range_length);
+  typedef uint64_t (*Send)(void *, void *, void *, objc2_struct__NSRange);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(an_object), range);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSArray_sortedArrayUsingFunction_context_(void *obj, void *comparator, void *context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sortedArrayUsingFunction:context:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sortedArrayUsingFunction:context:", sortedArrayUsingFunction:context:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, comparator, context), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, comparator, context)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSArray_sortedArrayUsingFunction_context_hint_(void *obj, void *comparator, void *context, void *hint) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sortedArrayUsingFunction:context:hint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sortedArrayUsingFunction:context:hint:", sortedArrayUsingFunction:context:hint:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, comparator, context, objc2_unwrap(hint)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, comparator, context, objc2_unwrap(hint))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSArray_makeObjectsPerformSelector_withObject_(void *obj, void *a_selector, void *argument) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("makeObjectsPerformSelector:withObject:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("makeObjectsPerformSelector:withObject:", makeObjectsPerformSelector:withObject:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, a_selector, objc2_unwrap(argument));
@@ -1136,12 +987,7 @@ void objc2_NSArray_makeObjectsPerformSelector_withObject_(void *obj, void *a_sel
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSArray_indexOfObjectWithOptions_passingTest_(void *obj, int64_t opts, void *predicate) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("indexOfObjectWithOptions:passingTest:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("indexOfObjectWithOptions:passingTest:", indexOfObjectWithOptions:passingTest:);
   OBJC2_TRY
   typedef uint64_t (*Send)(void *, void *, uint64_t, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)opts, objc2_unwrap(predicate));
@@ -1151,12 +997,7 @@ int64_t objc2_NSArray_indexOfObjectWithOptions_passingTest_(void *obj, int64_t o
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSArray_indexOfObjectAtIndexes_options_passingTest_(void *obj, void *s, int64_t opts, void *predicate) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("indexOfObjectAtIndexes:options:passingTest:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("indexOfObjectAtIndexes:options:passingTest:", indexOfObjectAtIndexes:options:passingTest:);
   OBJC2_TRY
   typedef uint64_t (*Send)(void *, void *, void *, uint64_t, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(s), (uint64_t)opts, objc2_unwrap(predicate));
@@ -1166,15 +1007,13 @@ int64_t objc2_NSArray_indexOfObjectAtIndexes_options_passingTest_(void *obj, voi
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSArray_indexOfObject_inSortedRange_options_usingComparator_(void *obj, void *obj_0, int64_t r_location, int64_t r_length, int64_t opts, void *cmp) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("indexOfObject:inSortedRange:options:usingComparator:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("indexOfObject:inSortedRange:options:usingComparator:", indexOfObject:inSortedRange:options:usingComparator:);
+  objc2_struct__NSRange r;
+  r.location = r_location;
+  r.length = r_length;
   OBJC2_TRY
-  typedef uint64_t (*Send)(void *, void *, void *, int64_t, int64_t, uint64_t, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(obj_0), r_location, r_length, (uint64_t)opts, objc2_unwrap(cmp));
+  typedef uint64_t (*Send)(void *, void *, void *, objc2_struct__NSRange, uint64_t, void *);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(obj_0), r, (uint64_t)opts, objc2_unwrap(cmp));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1187,19 +1026,14 @@ void *objc2_NSArray_arrayWithObjects_count_(void **objects, int64_t objects_n, i
     objc2_c_ = (void *)objc_getClass("NSArray");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("arrayWithObjects:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("arrayWithObjects:count:", arrayWithObjects:count:);
   void *objects_ids[objects_n > 0 ? objects_n : 1];
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
   }
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void **, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objects_ids, (uint64_t)cnt), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objects_ids, (uint64_t)cnt)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1209,12 +1043,7 @@ void *objc2_NSArray_arrayWithObjects_count_(void **objects, int64_t objects_n, i
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSArray_addObserver_toObjectsAtIndexes_forKeyPath_options_context_(void *obj, void *observer, void *indexes, void *key_path, int64_t options, void *context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addObserver:toObjectsAtIndexes:forKeyPath:options:context:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addObserver:toObjectsAtIndexes:forKeyPath:options:context:", addObserver:toObjectsAtIndexes:forKeyPath:options:context:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(observer), objc2_unwrap(indexes), objc2_unwrap(key_path), (uint64_t)options, context);
@@ -1224,12 +1053,7 @@ void objc2_NSArray_addObserver_toObjectsAtIndexes_forKeyPath_options_context_(vo
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSArray_removeObserver_fromObjectsAtIndexes_forKeyPath_context_(void *obj, void *observer, void *indexes, void *key_path, void *context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("removeObserver:fromObjectsAtIndexes:forKeyPath:context:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("removeObserver:fromObjectsAtIndexes:forKeyPath:context:", removeObserver:fromObjectsAtIndexes:forKeyPath:context:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(observer), objc2_unwrap(indexes), objc2_unwrap(key_path), context);
@@ -1239,12 +1063,7 @@ void objc2_NSArray_removeObserver_fromObjectsAtIndexes_forKeyPath_context_(void 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSArray_addObserver_forKeyPath_options_context_(void *obj, void *observer, void *key_path, int64_t options, void *context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addObserver:forKeyPath:options:context:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addObserver:forKeyPath:options:context:", addObserver:forKeyPath:options:context:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(observer), objc2_unwrap(key_path), (uint64_t)options, context);
@@ -1254,12 +1073,7 @@ void objc2_NSArray_addObserver_forKeyPath_options_context_(void *obj, void *obse
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSArray_removeObserver_forKeyPath_context_(void *obj, void *observer, void *key_path, void *context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("removeObserver:forKeyPath:context:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("removeObserver:forKeyPath:context:", removeObserver:forKeyPath:context:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(observer), objc2_unwrap(key_path), context);
@@ -1269,27 +1083,23 @@ void objc2_NSArray_removeObserver_forKeyPath_context_(void *obj, void *observer,
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSMutableArray_replaceObjectsInRange_withObjectsFromArray_range_(void *obj, int64_t range_location, int64_t range_length, void *other_array, int64_t other_range_location, int64_t other_range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("replaceObjectsInRange:withObjectsFromArray:range:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("replaceObjectsInRange:withObjectsFromArray:range:", replaceObjectsInRange:withObjectsFromArray:range:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
+  objc2_struct__NSRange other_range;
+  other_range.location = other_range_location;
+  other_range.length = other_range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int64_t, int64_t, void *, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range_location, range_length, objc2_unwrap(other_array), other_range_location, other_range_length);
+  typedef void (*Send)(void *, void *, objc2_struct__NSRange, void *, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range, objc2_unwrap(other_array), other_range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSMutableArray_sortUsingFunction_context_(void *obj, void *compare, void *context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sortUsingFunction:context:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sortUsingFunction:context:", sortUsingFunction:context:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, compare, context);
@@ -1299,12 +1109,7 @@ void objc2_NSMutableArray_sortUsingFunction_context_(void *obj, void *compare, v
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSMutableArray_initWithObjects_count_(void *obj, void **objects, int64_t objects_n, int64_t cnt) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithObjects:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithObjects:count:", initWithObjects:count:);
   void *objects_ids[objects_n > 0 ? objects_n : 1];
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
@@ -1324,31 +1129,21 @@ void *objc2_NSMutableArray_arrayWithObjects_count_(void **objects, int64_t objec
     objc2_c_ = (void *)objc_getClass("NSMutableArray");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("arrayWithObjects:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("arrayWithObjects:count:", arrayWithObjects:count:);
   void *objects_ids[objects_n > 0 ? objects_n : 1];
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
   }
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void **, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objects_ids, (uint64_t)cnt), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objects_ids, (uint64_t)cnt)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSItemProvider_registerFileRepresentationForTypeIdentifier_fileOptions_visibility_loadHandler_(void *obj, void *type_identifier, int64_t file_options, int64_t visibility, void *load_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("registerFileRepresentationForTypeIdentifier:fileOptions:visibility:loadHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("registerFileRepresentationForTypeIdentifier:fileOptions:visibility:loadHandler:", registerFileRepresentationForTypeIdentifier:fileOptions:visibility:loadHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, int64_t, int64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(type_identifier), file_options, visibility, objc2_unwrap(load_handler));
@@ -1358,12 +1153,7 @@ void objc2_NSItemProvider_registerFileRepresentationForTypeIdentifier_fileOption
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSItemProvider_registerObjectOfClass_visibility_loadHandler_(void *obj, void *a_class, int64_t visibility, void *load_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("registerObjectOfClass:visibility:loadHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("registerObjectOfClass:visibility:loadHandler:", registerObjectOfClass:visibility:loadHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, int64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, a_class, visibility, objc2_unwrap(load_handler));
@@ -1373,42 +1163,30 @@ void objc2_NSItemProvider_registerObjectOfClass_visibility_loadHandler_(void *ob
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSItemProvider_loadObjectOfClass_completionHandler_(void *obj, void *a_class, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("loadObjectOfClass:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("loadObjectOfClass:completionHandler:", loadObjectOfClass:completionHandler:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, a_class, objc2_unwrap(completion_handler)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, a_class, objc2_unwrap(completion_handler))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSString_getCharacters_range_(void *obj, void *buffer, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getCharacters:range:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getCharacters:range:", getCharacters:range:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void *, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, buffer, range_location, range_length);
+  typedef void (*Send)(void *, void *, void *, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, buffer, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSString_compare_options_(void *obj, void *string, int64_t mask) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("compare:options:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("compare:options:", compare:options:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, void *, uint64_t);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(string), (uint64_t)mask);
@@ -1418,74 +1196,55 @@ int64_t objc2_NSString_compare_options_(void *obj, void *string, int64_t mask) {
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSString_compare_options_range_(void *obj, void *string, int64_t mask, int64_t range_of_receiver_to_compare_location, int64_t range_of_receiver_to_compare_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("compare:options:range:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("compare:options:range:", compare:options:range:);
+  objc2_struct__NSRange range_of_receiver_to_compare;
+  range_of_receiver_to_compare.location = range_of_receiver_to_compare_location;
+  range_of_receiver_to_compare.length = range_of_receiver_to_compare_length;
   OBJC2_TRY
-  typedef int64_t (*Send)(void *, void *, void *, uint64_t, int64_t, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(string), (uint64_t)mask, range_of_receiver_to_compare_location, range_of_receiver_to_compare_length);
+  typedef int64_t (*Send)(void *, void *, void *, uint64_t, objc2_struct__NSRange);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(string), (uint64_t)mask, range_of_receiver_to_compare);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSString_compare_options_range_locale_(void *obj, void *string, int64_t mask, int64_t range_of_receiver_to_compare_location, int64_t range_of_receiver_to_compare_length, void *locale) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("compare:options:range:locale:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("compare:options:range:locale:", compare:options:range:locale:);
+  objc2_struct__NSRange range_of_receiver_to_compare;
+  range_of_receiver_to_compare.location = range_of_receiver_to_compare_location;
+  range_of_receiver_to_compare.length = range_of_receiver_to_compare_length;
   OBJC2_TRY
-  typedef int64_t (*Send)(void *, void *, void *, uint64_t, int64_t, int64_t, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(string), (uint64_t)mask, range_of_receiver_to_compare_location, range_of_receiver_to_compare_length, objc2_unwrap(locale));
+  typedef int64_t (*Send)(void *, void *, void *, uint64_t, objc2_struct__NSRange, void *);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(string), (uint64_t)mask, range_of_receiver_to_compare, objc2_unwrap(locale));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSString_localizedStandardRangeOfString__location(void *obj, void *str) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("localizedStandardRangeOfString:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("localizedStandardRangeOfString:", localizedStandardRangeOfString:);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(str)).location;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(str)).location;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSString_localizedStandardRangeOfString__length(void *obj, void *str) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("localizedStandardRangeOfString:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("localizedStandardRangeOfString:", localizedStandardRangeOfString:);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(str)).length;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(str)).length;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSString_localizedStandardRangeOfString__pack(void *obj, void *str) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("localizedStandardRangeOfString:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("localizedStandardRangeOfString:", localizedStandardRangeOfString:);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, void *);
-  objc2_struct__NSRange s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(str));
+  objc2_struct__NSRange s = OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(str));
   objc2_set_lane_i64(1, (int64_t)(s.length));
   return (int64_t)(s.location);
   OBJC2_END_CATCH_RET(0)
@@ -1494,44 +1253,29 @@ int64_t objc2_NSString_localizedStandardRangeOfString__pack(void *obj, void *str
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSString_rangeOfString__location(void *obj, void *search_string) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeOfString:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeOfString:", rangeOfString:);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_string)).location;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_string)).location;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSString_rangeOfString__length(void *obj, void *search_string) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeOfString:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeOfString:", rangeOfString:);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_string)).length;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_string)).length;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSString_rangeOfString__pack(void *obj, void *search_string) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeOfString:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeOfString:", rangeOfString:);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, void *);
-  objc2_struct__NSRange s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_string));
+  objc2_struct__NSRange s = OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_string));
   objc2_set_lane_i64(1, (int64_t)(s.length));
   return (int64_t)(s.location);
   OBJC2_END_CATCH_RET(0)
@@ -1540,44 +1284,29 @@ int64_t objc2_NSString_rangeOfString__pack(void *obj, void *search_string) {
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSString_rangeOfString_options__location(void *obj, void *search_string, int64_t mask) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeOfString:options:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeOfString:options:", rangeOfString:options:);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, void *, uint64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_string), (uint64_t)mask).location;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_string), (uint64_t)mask).location;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSString_rangeOfString_options__length(void *obj, void *search_string, int64_t mask) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeOfString:options:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeOfString:options:", rangeOfString:options:);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, void *, uint64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_string), (uint64_t)mask).length;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_string), (uint64_t)mask).length;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSString_rangeOfString_options__pack(void *obj, void *search_string, int64_t mask) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeOfString:options:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeOfString:options:", rangeOfString:options:);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, void *, uint64_t);
-  objc2_struct__NSRange s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_string), (uint64_t)mask);
+  objc2_struct__NSRange s = OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_string), (uint64_t)mask);
   objc2_set_lane_i64(1, (int64_t)(s.length));
   return (int64_t)(s.location);
   OBJC2_END_CATCH_RET(0)
@@ -1586,44 +1315,38 @@ int64_t objc2_NSString_rangeOfString_options__pack(void *obj, void *search_strin
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSString_rangeOfString_options_range__location(void *obj, void *search_string, int64_t mask, int64_t range_of_receiver_to_search_location, int64_t range_of_receiver_to_search_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeOfString:options:range:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeOfString:options:range:", rangeOfString:options:range:);
+  objc2_struct__NSRange range_of_receiver_to_search;
+  range_of_receiver_to_search.location = range_of_receiver_to_search_location;
+  range_of_receiver_to_search.length = range_of_receiver_to_search_length;
   OBJC2_TRY
-  typedef objc2_struct__NSRange (*Send)(void *, void *, void *, uint64_t, int64_t, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_string), (uint64_t)mask, range_of_receiver_to_search_location, range_of_receiver_to_search_length).location;
+  typedef objc2_struct__NSRange (*Send)(void *, void *, void *, uint64_t, objc2_struct__NSRange);
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_string), (uint64_t)mask, range_of_receiver_to_search).location;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSString_rangeOfString_options_range__length(void *obj, void *search_string, int64_t mask, int64_t range_of_receiver_to_search_location, int64_t range_of_receiver_to_search_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeOfString:options:range:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeOfString:options:range:", rangeOfString:options:range:);
+  objc2_struct__NSRange range_of_receiver_to_search;
+  range_of_receiver_to_search.location = range_of_receiver_to_search_location;
+  range_of_receiver_to_search.length = range_of_receiver_to_search_length;
   OBJC2_TRY
-  typedef objc2_struct__NSRange (*Send)(void *, void *, void *, uint64_t, int64_t, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_string), (uint64_t)mask, range_of_receiver_to_search_location, range_of_receiver_to_search_length).length;
+  typedef objc2_struct__NSRange (*Send)(void *, void *, void *, uint64_t, objc2_struct__NSRange);
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_string), (uint64_t)mask, range_of_receiver_to_search).length;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSString_rangeOfString_options_range__pack(void *obj, void *search_string, int64_t mask, int64_t range_of_receiver_to_search_location, int64_t range_of_receiver_to_search_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeOfString:options:range:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeOfString:options:range:", rangeOfString:options:range:);
+  objc2_struct__NSRange range_of_receiver_to_search;
+  range_of_receiver_to_search.location = range_of_receiver_to_search_location;
+  range_of_receiver_to_search.length = range_of_receiver_to_search_length;
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
-  typedef objc2_struct__NSRange (*Send)(void *, void *, void *, uint64_t, int64_t, int64_t);
-  objc2_struct__NSRange s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_string), (uint64_t)mask, range_of_receiver_to_search_location, range_of_receiver_to_search_length);
+  typedef objc2_struct__NSRange (*Send)(void *, void *, void *, uint64_t, objc2_struct__NSRange);
+  objc2_struct__NSRange s = OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_string), (uint64_t)mask, range_of_receiver_to_search);
   objc2_set_lane_i64(1, (int64_t)(s.length));
   return (int64_t)(s.location);
   OBJC2_END_CATCH_RET(0)
@@ -1632,44 +1355,38 @@ int64_t objc2_NSString_rangeOfString_options_range__pack(void *obj, void *search
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSString_rangeOfString_options_range_locale__location(void *obj, void *search_string, int64_t mask, int64_t range_of_receiver_to_search_location, int64_t range_of_receiver_to_search_length, void *locale) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeOfString:options:range:locale:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeOfString:options:range:locale:", rangeOfString:options:range:locale:);
+  objc2_struct__NSRange range_of_receiver_to_search;
+  range_of_receiver_to_search.location = range_of_receiver_to_search_location;
+  range_of_receiver_to_search.length = range_of_receiver_to_search_length;
   OBJC2_TRY
-  typedef objc2_struct__NSRange (*Send)(void *, void *, void *, uint64_t, int64_t, int64_t, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_string), (uint64_t)mask, range_of_receiver_to_search_location, range_of_receiver_to_search_length, objc2_unwrap(locale)).location;
+  typedef objc2_struct__NSRange (*Send)(void *, void *, void *, uint64_t, objc2_struct__NSRange, void *);
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_string), (uint64_t)mask, range_of_receiver_to_search, objc2_unwrap(locale)).location;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSString_rangeOfString_options_range_locale__length(void *obj, void *search_string, int64_t mask, int64_t range_of_receiver_to_search_location, int64_t range_of_receiver_to_search_length, void *locale) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeOfString:options:range:locale:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeOfString:options:range:locale:", rangeOfString:options:range:locale:);
+  objc2_struct__NSRange range_of_receiver_to_search;
+  range_of_receiver_to_search.location = range_of_receiver_to_search_location;
+  range_of_receiver_to_search.length = range_of_receiver_to_search_length;
   OBJC2_TRY
-  typedef objc2_struct__NSRange (*Send)(void *, void *, void *, uint64_t, int64_t, int64_t, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_string), (uint64_t)mask, range_of_receiver_to_search_location, range_of_receiver_to_search_length, objc2_unwrap(locale)).length;
+  typedef objc2_struct__NSRange (*Send)(void *, void *, void *, uint64_t, objc2_struct__NSRange, void *);
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_string), (uint64_t)mask, range_of_receiver_to_search, objc2_unwrap(locale)).length;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSString_rangeOfString_options_range_locale__pack(void *obj, void *search_string, int64_t mask, int64_t range_of_receiver_to_search_location, int64_t range_of_receiver_to_search_length, void *locale) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeOfString:options:range:locale:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeOfString:options:range:locale:", rangeOfString:options:range:locale:);
+  objc2_struct__NSRange range_of_receiver_to_search;
+  range_of_receiver_to_search.location = range_of_receiver_to_search_location;
+  range_of_receiver_to_search.length = range_of_receiver_to_search_length;
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
-  typedef objc2_struct__NSRange (*Send)(void *, void *, void *, uint64_t, int64_t, int64_t, void *);
-  objc2_struct__NSRange s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_string), (uint64_t)mask, range_of_receiver_to_search_location, range_of_receiver_to_search_length, objc2_unwrap(locale));
+  typedef objc2_struct__NSRange (*Send)(void *, void *, void *, uint64_t, objc2_struct__NSRange, void *);
+  objc2_struct__NSRange s = OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_string), (uint64_t)mask, range_of_receiver_to_search, objc2_unwrap(locale));
   objc2_set_lane_i64(1, (int64_t)(s.length));
   return (int64_t)(s.location);
   OBJC2_END_CATCH_RET(0)
@@ -1678,44 +1395,29 @@ int64_t objc2_NSString_rangeOfString_options_range_locale__pack(void *obj, void 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSString_rangeOfCharacterFromSet__location(void *obj, void *search_set) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeOfCharacterFromSet:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeOfCharacterFromSet:", rangeOfCharacterFromSet:);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_set)).location;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_set)).location;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSString_rangeOfCharacterFromSet__length(void *obj, void *search_set) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeOfCharacterFromSet:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeOfCharacterFromSet:", rangeOfCharacterFromSet:);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_set)).length;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_set)).length;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSString_rangeOfCharacterFromSet__pack(void *obj, void *search_set) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeOfCharacterFromSet:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeOfCharacterFromSet:", rangeOfCharacterFromSet:);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, void *);
-  objc2_struct__NSRange s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_set));
+  objc2_struct__NSRange s = OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_set));
   objc2_set_lane_i64(1, (int64_t)(s.length));
   return (int64_t)(s.location);
   OBJC2_END_CATCH_RET(0)
@@ -1724,44 +1426,29 @@ int64_t objc2_NSString_rangeOfCharacterFromSet__pack(void *obj, void *search_set
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSString_rangeOfCharacterFromSet_options__location(void *obj, void *search_set, int64_t mask) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeOfCharacterFromSet:options:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeOfCharacterFromSet:options:", rangeOfCharacterFromSet:options:);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, void *, uint64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_set), (uint64_t)mask).location;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_set), (uint64_t)mask).location;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSString_rangeOfCharacterFromSet_options__length(void *obj, void *search_set, int64_t mask) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeOfCharacterFromSet:options:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeOfCharacterFromSet:options:", rangeOfCharacterFromSet:options:);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, void *, uint64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_set), (uint64_t)mask).length;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_set), (uint64_t)mask).length;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSString_rangeOfCharacterFromSet_options__pack(void *obj, void *search_set, int64_t mask) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeOfCharacterFromSet:options:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeOfCharacterFromSet:options:", rangeOfCharacterFromSet:options:);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, void *, uint64_t);
-  objc2_struct__NSRange s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_set), (uint64_t)mask);
+  objc2_struct__NSRange s = OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_set), (uint64_t)mask);
   objc2_set_lane_i64(1, (int64_t)(s.length));
   return (int64_t)(s.location);
   OBJC2_END_CATCH_RET(0)
@@ -1770,44 +1457,38 @@ int64_t objc2_NSString_rangeOfCharacterFromSet_options__pack(void *obj, void *se
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSString_rangeOfCharacterFromSet_options_range__location(void *obj, void *search_set, int64_t mask, int64_t range_of_receiver_to_search_location, int64_t range_of_receiver_to_search_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeOfCharacterFromSet:options:range:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeOfCharacterFromSet:options:range:", rangeOfCharacterFromSet:options:range:);
+  objc2_struct__NSRange range_of_receiver_to_search;
+  range_of_receiver_to_search.location = range_of_receiver_to_search_location;
+  range_of_receiver_to_search.length = range_of_receiver_to_search_length;
   OBJC2_TRY
-  typedef objc2_struct__NSRange (*Send)(void *, void *, void *, uint64_t, int64_t, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_set), (uint64_t)mask, range_of_receiver_to_search_location, range_of_receiver_to_search_length).location;
+  typedef objc2_struct__NSRange (*Send)(void *, void *, void *, uint64_t, objc2_struct__NSRange);
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_set), (uint64_t)mask, range_of_receiver_to_search).location;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSString_rangeOfCharacterFromSet_options_range__length(void *obj, void *search_set, int64_t mask, int64_t range_of_receiver_to_search_location, int64_t range_of_receiver_to_search_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeOfCharacterFromSet:options:range:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeOfCharacterFromSet:options:range:", rangeOfCharacterFromSet:options:range:);
+  objc2_struct__NSRange range_of_receiver_to_search;
+  range_of_receiver_to_search.location = range_of_receiver_to_search_location;
+  range_of_receiver_to_search.length = range_of_receiver_to_search_length;
   OBJC2_TRY
-  typedef objc2_struct__NSRange (*Send)(void *, void *, void *, uint64_t, int64_t, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_set), (uint64_t)mask, range_of_receiver_to_search_location, range_of_receiver_to_search_length).length;
+  typedef objc2_struct__NSRange (*Send)(void *, void *, void *, uint64_t, objc2_struct__NSRange);
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_set), (uint64_t)mask, range_of_receiver_to_search).length;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSString_rangeOfCharacterFromSet_options_range__pack(void *obj, void *search_set, int64_t mask, int64_t range_of_receiver_to_search_location, int64_t range_of_receiver_to_search_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeOfCharacterFromSet:options:range:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeOfCharacterFromSet:options:range:", rangeOfCharacterFromSet:options:range:);
+  objc2_struct__NSRange range_of_receiver_to_search;
+  range_of_receiver_to_search.location = range_of_receiver_to_search_location;
+  range_of_receiver_to_search.length = range_of_receiver_to_search_length;
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
-  typedef objc2_struct__NSRange (*Send)(void *, void *, void *, uint64_t, int64_t, int64_t);
-  objc2_struct__NSRange s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_set), (uint64_t)mask, range_of_receiver_to_search_location, range_of_receiver_to_search_length);
+  typedef objc2_struct__NSRange (*Send)(void *, void *, void *, uint64_t, objc2_struct__NSRange);
+  objc2_struct__NSRange s = OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(search_set), (uint64_t)mask, range_of_receiver_to_search);
   objc2_set_lane_i64(1, (int64_t)(s.length));
   return (int64_t)(s.location);
   OBJC2_END_CATCH_RET(0)
@@ -1816,44 +1497,29 @@ int64_t objc2_NSString_rangeOfCharacterFromSet_options_range__pack(void *obj, vo
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSString_rangeOfComposedCharacterSequenceAtIndex__location(void *obj, int64_t index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeOfComposedCharacterSequenceAtIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeOfComposedCharacterSequenceAtIndex:", rangeOfComposedCharacterSequenceAtIndex:);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, uint64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)index).location;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)index).location;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSString_rangeOfComposedCharacterSequenceAtIndex__length(void *obj, int64_t index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeOfComposedCharacterSequenceAtIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeOfComposedCharacterSequenceAtIndex:", rangeOfComposedCharacterSequenceAtIndex:);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, uint64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)index).length;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)index).length;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSString_rangeOfComposedCharacterSequenceAtIndex__pack(void *obj, int64_t index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeOfComposedCharacterSequenceAtIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeOfComposedCharacterSequenceAtIndex:", rangeOfComposedCharacterSequenceAtIndex:);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, uint64_t);
-  objc2_struct__NSRange s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)index);
+  objc2_struct__NSRange s = OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)index);
   objc2_set_lane_i64(1, (int64_t)(s.length));
   return (int64_t)(s.location);
   OBJC2_END_CATCH_RET(0)
@@ -1862,44 +1528,38 @@ int64_t objc2_NSString_rangeOfComposedCharacterSequenceAtIndex__pack(void *obj, 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSString_rangeOfComposedCharacterSequencesForRange__location(void *obj, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeOfComposedCharacterSequencesForRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeOfComposedCharacterSequencesForRange:", rangeOfComposedCharacterSequencesForRange:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef objc2_struct__NSRange (*Send)(void *, void *, int64_t, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range_location, range_length).location;
+  typedef objc2_struct__NSRange (*Send)(void *, void *, objc2_struct__NSRange);
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, range).location;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSString_rangeOfComposedCharacterSequencesForRange__length(void *obj, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeOfComposedCharacterSequencesForRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeOfComposedCharacterSequencesForRange:", rangeOfComposedCharacterSequencesForRange:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef objc2_struct__NSRange (*Send)(void *, void *, int64_t, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range_location, range_length).length;
+  typedef objc2_struct__NSRange (*Send)(void *, void *, objc2_struct__NSRange);
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, range).length;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSString_rangeOfComposedCharacterSequencesForRange__pack(void *obj, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeOfComposedCharacterSequencesForRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeOfComposedCharacterSequencesForRange:", rangeOfComposedCharacterSequencesForRange:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
-  typedef objc2_struct__NSRange (*Send)(void *, void *, int64_t, int64_t);
-  objc2_struct__NSRange s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range_location, range_length);
+  typedef objc2_struct__NSRange (*Send)(void *, void *, objc2_struct__NSRange);
+  objc2_struct__NSRange s = OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, range);
   objc2_set_lane_i64(1, (int64_t)(s.length));
   return (int64_t)(s.location);
   OBJC2_END_CATCH_RET(0)
@@ -1908,59 +1568,51 @@ int64_t objc2_NSString_rangeOfComposedCharacterSequencesForRange__pack(void *obj
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSString_getLineStart_end_contentsEnd_forRange_(void *obj, void *start_ptr, void *line_end_ptr, void *contents_end_ptr, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getLineStart:end:contentsEnd:forRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getLineStart:end:contentsEnd:forRange:", getLineStart:end:contentsEnd:forRange:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void *, void *, void *, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, start_ptr, line_end_ptr, contents_end_ptr, range_location, range_length);
+  typedef void (*Send)(void *, void *, void *, void *, void *, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, start_ptr, line_end_ptr, contents_end_ptr, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSString_lineRangeForRange__location(void *obj, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("lineRangeForRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("lineRangeForRange:", lineRangeForRange:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef objc2_struct__NSRange (*Send)(void *, void *, int64_t, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range_location, range_length).location;
+  typedef objc2_struct__NSRange (*Send)(void *, void *, objc2_struct__NSRange);
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, range).location;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSString_lineRangeForRange__length(void *obj, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("lineRangeForRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("lineRangeForRange:", lineRangeForRange:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef objc2_struct__NSRange (*Send)(void *, void *, int64_t, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range_location, range_length).length;
+  typedef objc2_struct__NSRange (*Send)(void *, void *, objc2_struct__NSRange);
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, range).length;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSString_lineRangeForRange__pack(void *obj, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("lineRangeForRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("lineRangeForRange:", lineRangeForRange:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
-  typedef objc2_struct__NSRange (*Send)(void *, void *, int64_t, int64_t);
-  objc2_struct__NSRange s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range_location, range_length);
+  typedef objc2_struct__NSRange (*Send)(void *, void *, objc2_struct__NSRange);
+  objc2_struct__NSRange s = OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, range);
   objc2_set_lane_i64(1, (int64_t)(s.length));
   return (int64_t)(s.location);
   OBJC2_END_CATCH_RET(0)
@@ -1969,59 +1621,51 @@ int64_t objc2_NSString_lineRangeForRange__pack(void *obj, int64_t range_location
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSString_getParagraphStart_end_contentsEnd_forRange_(void *obj, void *start_ptr, void *par_end_ptr, void *contents_end_ptr, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getParagraphStart:end:contentsEnd:forRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getParagraphStart:end:contentsEnd:forRange:", getParagraphStart:end:contentsEnd:forRange:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void *, void *, void *, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, start_ptr, par_end_ptr, contents_end_ptr, range_location, range_length);
+  typedef void (*Send)(void *, void *, void *, void *, void *, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, start_ptr, par_end_ptr, contents_end_ptr, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSString_paragraphRangeForRange__location(void *obj, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("paragraphRangeForRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("paragraphRangeForRange:", paragraphRangeForRange:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef objc2_struct__NSRange (*Send)(void *, void *, int64_t, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range_location, range_length).location;
+  typedef objc2_struct__NSRange (*Send)(void *, void *, objc2_struct__NSRange);
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, range).location;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSString_paragraphRangeForRange__length(void *obj, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("paragraphRangeForRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("paragraphRangeForRange:", paragraphRangeForRange:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef objc2_struct__NSRange (*Send)(void *, void *, int64_t, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range_location, range_length).length;
+  typedef objc2_struct__NSRange (*Send)(void *, void *, objc2_struct__NSRange);
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, range).length;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSString_paragraphRangeForRange__pack(void *obj, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("paragraphRangeForRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("paragraphRangeForRange:", paragraphRangeForRange:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
-  typedef objc2_struct__NSRange (*Send)(void *, void *, int64_t, int64_t);
-  objc2_struct__NSRange s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range_location, range_length);
+  typedef objc2_struct__NSRange (*Send)(void *, void *, objc2_struct__NSRange);
+  objc2_struct__NSRange s = OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, range);
   objc2_set_lane_i64(1, (int64_t)(s.length));
   return (int64_t)(s.location);
   OBJC2_END_CATCH_RET(0)
@@ -2030,42 +1674,30 @@ int64_t objc2_NSString_paragraphRangeForRange__pack(void *obj, int64_t range_loc
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSString_enumerateSubstringsInRange_options_usingBlock_(void *obj, int64_t range_location, int64_t range_length, int64_t opts, void *block) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("enumerateSubstringsInRange:options:usingBlock:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("enumerateSubstringsInRange:options:usingBlock:", enumerateSubstringsInRange:options:usingBlock:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int64_t, int64_t, uint64_t, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range_location, range_length, (uint64_t)opts, objc2_unwrap(block));
+  typedef void (*Send)(void *, void *, objc2_struct__NSRange, uint64_t, void *);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range, (uint64_t)opts, objc2_unwrap(block));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSString_dataUsingEncoding_allowLossyConversion_(void *obj, int64_t encoding, int32_t lossy) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("dataUsingEncoding:allowLossyConversion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("dataUsingEncoding:allowLossyConversion:", dataUsingEncoding:allowLossyConversion:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)encoding, (objc2_BOOL)lossy), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)encoding, (objc2_BOOL)(lossy != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSString_cStringUsingEncoding_(void *obj, int64_t encoding) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("cStringUsingEncoding:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("cStringUsingEncoding:", cStringUsingEncoding:);
   OBJC2_TRY
   typedef const char * (*Send)(void *, void *, uint64_t);
   return objc2_cstr_to_bytes(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)encoding));
@@ -2075,12 +1707,7 @@ void *objc2_NSString_cStringUsingEncoding_(void *obj, int64_t encoding) {
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSString_getCString_maxLength_encoding_(void *obj, void *buffer, int64_t max_buffer_count, int64_t encoding) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getCString:maxLength:encoding:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getCString:maxLength:encoding:", getCString:maxLength:encoding:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, uint64_t, uint64_t);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, buffer, (uint64_t)max_buffer_count, (uint64_t)encoding) ? 1 : 0;
@@ -2090,19 +1717,17 @@ int32_t objc2_NSString_getCString_maxLength_encoding_(void *obj, void *buffer, i
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSString_getBytes_maxLength_usedLength_encoding_options_range_remainingRange_(void *obj, void *buffer, int64_t max_buffer_count, void *used_buffer_count, int64_t encoding, int64_t options, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getBytes:maxLength:usedLength:encoding:options:range:remainingRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getBytes:maxLength:usedLength:encoding:options:range:remainingRange:", getBytes:maxLength:usedLength:encoding:options:range:remainingRange:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   objc2_struct__NSRange leftover;
   __builtin_memset(&leftover, 0, sizeof(leftover));
   objc2_set_lane_i64(0, (int64_t)(leftover.location));
   objc2_set_lane_i64(1, (int64_t)(leftover.length));
   OBJC2_TRY
-  typedef objc2_BOOL (*Send)(void *, void *, void *, uint64_t, void *, uint64_t, uint64_t, int64_t, int64_t, void *);
-  objc2_BOOL r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, buffer, (uint64_t)max_buffer_count, used_buffer_count, (uint64_t)encoding, (uint64_t)options, range_location, range_length, (void *)&leftover);
+  typedef objc2_BOOL (*Send)(void *, void *, void *, uint64_t, void *, uint64_t, uint64_t, objc2_struct__NSRange, void *);
+  objc2_BOOL r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, buffer, (uint64_t)max_buffer_count, used_buffer_count, (uint64_t)encoding, (uint64_t)options, range, (void *)&leftover);
   objc2_set_lane_i64(0, (int64_t)(leftover.location));
   objc2_set_lane_i64(1, (int64_t)(leftover.length));
   return r ? 1 : 0;
@@ -2118,12 +1743,7 @@ void *objc2_NSString_availableStringEncodings(void) {
     objc2_c_ = (void *)objc_getClass("NSString");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("availableStringEncodings");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("availableStringEncodings", availableStringEncodings);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_);
@@ -2133,72 +1753,53 @@ void *objc2_NSString_availableStringEncodings(void) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSString_stringByPaddingToLength_withString_startingAtIndex_(void *obj, int64_t new_length, void *pad_string, int64_t pad_index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("stringByPaddingToLength:withString:startingAtIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("stringByPaddingToLength:withString:startingAtIndex:", stringByPaddingToLength:withString:startingAtIndex:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, void *, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)new_length, objc2_unwrap(pad_string), (uint64_t)pad_index), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)new_length, objc2_unwrap(pad_string), (uint64_t)pad_index)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSString_stringByReplacingOccurrencesOfString_withString_options_range_(void *obj, void *target, void *replacement, int64_t options, int64_t search_range_location, int64_t search_range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("stringByReplacingOccurrencesOfString:withString:options:range:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("stringByReplacingOccurrencesOfString:withString:options:range:", stringByReplacingOccurrencesOfString:withString:options:range:);
+  objc2_struct__NSRange search_range;
+  search_range.location = search_range_location;
+  search_range.length = search_range_length;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, void *, uint64_t, int64_t, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(target), objc2_unwrap(replacement), (uint64_t)options, search_range_location, search_range_length), OBJC2_FAMILY_OTHER);
+  typedef void * (*Send)(void *, void *, void *, void *, uint64_t, objc2_struct__NSRange);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(target), objc2_unwrap(replacement), (uint64_t)options, search_range)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSString_stringByReplacingCharactersInRange_withString_(void *obj, int64_t range_location, int64_t range_length, void *replacement) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("stringByReplacingCharactersInRange:withString:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("stringByReplacingCharactersInRange:withString:", stringByReplacingCharactersInRange:withString:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, int64_t, int64_t, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range_location, range_length, objc2_unwrap(replacement)), OBJC2_FAMILY_OTHER);
+  typedef void * (*Send)(void *, void *, objc2_struct__NSRange, void *);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range, objc2_unwrap(replacement))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSString_initWithCharactersNoCopy_length_freeWhenDone_(void *obj, void *characters, int64_t length, int32_t free_buffer) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCharactersNoCopy:length:freeWhenDone:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCharactersNoCopy:length:freeWhenDone:", initWithCharactersNoCopy:length:freeWhenDone:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, characters, (uint64_t)length, (objc2_BOOL)free_buffer), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, characters, (uint64_t)length, (objc2_BOOL)(free_buffer != 0)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSString_initWithCharactersNoCopy_length_deallocator_(void *obj, void *chars, int64_t len, void *deallocator) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCharactersNoCopy:length:deallocator:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCharactersNoCopy:length:deallocator:", initWithCharactersNoCopy:length:deallocator:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, chars, (uint64_t)len, objc2_unwrap(deallocator)), OBJC2_FAMILY_INIT);
@@ -2208,12 +1809,7 @@ void *objc2_NSString_initWithCharactersNoCopy_length_deallocator_(void *obj, voi
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSString_initWithCharacters_length_(void *obj, void *characters, int64_t length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCharacters:length:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCharacters:length:", initWithCharacters:length:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, characters, (uint64_t)length), OBJC2_FAMILY_INIT);
@@ -2223,12 +1819,7 @@ void *objc2_NSString_initWithCharacters_length_(void *obj, void *characters, int
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSString_initWithUTF8String_(void *obj, void *null_terminated_c_string) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithUTF8String:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithUTF8String:", initWithUTF8String:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, null_terminated_c_string), OBJC2_FAMILY_INIT);
@@ -2238,12 +1829,7 @@ void *objc2_NSString_initWithUTF8String_(void *obj, void *null_terminated_c_stri
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSString_initWithBytes_length_encoding_(void *obj, void *bytes, int64_t len, int64_t encoding) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBytes:length:encoding:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBytes:length:encoding:", initWithBytes:length:encoding:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, uint64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes, (uint64_t)len, (uint64_t)encoding), OBJC2_FAMILY_INIT);
@@ -2253,27 +1839,17 @@ void *objc2_NSString_initWithBytes_length_encoding_(void *obj, void *bytes, int6
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSString_initWithBytesNoCopy_length_encoding_freeWhenDone_(void *obj, void *bytes, int64_t len, int64_t encoding, int32_t free_buffer) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBytesNoCopy:length:encoding:freeWhenDone:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBytesNoCopy:length:encoding:freeWhenDone:", initWithBytesNoCopy:length:encoding:freeWhenDone:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, uint64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes, (uint64_t)len, (uint64_t)encoding, (objc2_BOOL)free_buffer), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes, (uint64_t)len, (uint64_t)encoding, (objc2_BOOL)(free_buffer != 0)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSString_initWithBytesNoCopy_length_encoding_deallocator_(void *obj, void *bytes, int64_t len, int64_t encoding, void *deallocator) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBytesNoCopy:length:encoding:deallocator:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBytesNoCopy:length:encoding:deallocator:", initWithBytesNoCopy:length:encoding:deallocator:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, uint64_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes, (uint64_t)len, (uint64_t)encoding, objc2_unwrap(deallocator)), OBJC2_FAMILY_INIT);
@@ -2283,12 +1859,7 @@ void *objc2_NSString_initWithBytesNoCopy_length_encoding_deallocator_(void *obj,
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSString_initWithCString_encoding_(void *obj, void *null_terminated_c_string, int64_t encoding) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCString:encoding:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCString:encoding:", initWithCString:encoding:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, null_terminated_c_string, (uint64_t)encoding), OBJC2_FAMILY_INIT);
@@ -2298,12 +1869,7 @@ void *objc2_NSString_initWithCString_encoding_(void *obj, void *null_terminated_
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSString_initWithContentsOfURL_usedEncoding_error_(void *obj, void *url, void *enc) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithContentsOfURL:usedEncoding:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithContentsOfURL:usedEncoding:error:", initWithContentsOfURL:usedEncoding:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void **);
@@ -2316,12 +1882,7 @@ void *objc2_NSString_initWithContentsOfURL_usedEncoding_error_(void *obj, void *
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSString_initWithContentsOfFile_usedEncoding_error_(void *obj, void *path, void *enc) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithContentsOfFile:usedEncoding:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithContentsOfFile:usedEncoding:error:", initWithContentsOfFile:usedEncoding:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void **);
@@ -2340,18 +1901,13 @@ void *objc2_NSString_stringWithContentsOfURL_usedEncoding_error_(void *url, void
     objc2_c_ = (void *)objc_getClass("NSString");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("stringWithContentsOfURL:usedEncoding:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("stringWithContentsOfURL:usedEncoding:error:", stringWithContentsOfURL:usedEncoding:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void **);
-  void *r = ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(url), enc, &slot);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(url), enc, &slot));
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_ERR_RET(0)
 }
 
@@ -2364,18 +1920,13 @@ void *objc2_NSString_stringWithContentsOfFile_usedEncoding_error_(void *path, vo
     objc2_c_ = (void *)objc_getClass("NSString");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("stringWithContentsOfFile:usedEncoding:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("stringWithContentsOfFile:usedEncoding:error:", stringWithContentsOfFile:usedEncoding:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void **);
-  void *r = ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(path), enc, &slot);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(path), enc, &slot));
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_ERR_RET(0)
 }
 
@@ -2388,12 +1939,7 @@ int64_t objc2_NSString_stringEncodingForData_encodingOptions_convertedString_use
     objc2_c_ = (void *)objc_getClass("NSString");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("stringEncodingForData:encodingOptions:convertedString:usedLossyConversion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("stringEncodingForData:encodingOptions:convertedString:usedLossyConversion:", stringEncodingForData:encodingOptions:convertedString:usedLossyConversion:);
   objc2_struct_scalar_b used_lossy_conversion;
   __builtin_memset(&used_lossy_conversion, 0, sizeof(used_lossy_conversion));
   void *out_slot_0 = objc2_unwrap(string);
@@ -2410,12 +1956,7 @@ int64_t objc2_NSString_stringEncodingForData_encodingOptions_convertedString_use
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSString_getCString_(void *obj, void *bytes) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getCString:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getCString:", getCString:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, bytes);
@@ -2425,12 +1966,7 @@ void objc2_NSString_getCString_(void *obj, void *bytes) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSString_getCString_maxLength_(void *obj, void *bytes, int64_t max_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getCString:maxLength:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getCString:maxLength:", getCString:maxLength:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, bytes, (uint64_t)max_length);
@@ -2440,19 +1976,17 @@ void objc2_NSString_getCString_maxLength_(void *obj, void *bytes, int64_t max_le
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSString_getCString_maxLength_range_remainingRange_(void *obj, void *bytes, int64_t max_length, int64_t a_range_location, int64_t a_range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getCString:maxLength:range:remainingRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getCString:maxLength:range:remainingRange:", getCString:maxLength:range:remainingRange:);
+  objc2_struct__NSRange a_range;
+  a_range.location = a_range_location;
+  a_range.length = a_range_length;
   objc2_struct__NSRange leftover_range;
   __builtin_memset(&leftover_range, 0, sizeof(leftover_range));
   objc2_set_lane_i64(0, (int64_t)(leftover_range.location));
   objc2_set_lane_i64(1, (int64_t)(leftover_range.length));
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void *, uint64_t, int64_t, int64_t, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, bytes, (uint64_t)max_length, a_range_location, a_range_length, (void *)&leftover_range);
+  typedef void (*Send)(void *, void *, void *, uint64_t, objc2_struct__NSRange, void *);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, bytes, (uint64_t)max_length, a_range, (void *)&leftover_range);
   objc2_set_lane_i64(0, (int64_t)(leftover_range.location));
   objc2_set_lane_i64(1, (int64_t)(leftover_range.length));
   OBJC2_END_CATCH_VOID
@@ -2461,27 +1995,17 @@ void objc2_NSString_getCString_maxLength_range_remainingRange_(void *obj, void *
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSString_initWithCStringNoCopy_length_freeWhenDone_(void *obj, void *bytes, int64_t length, int32_t free_buffer) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCStringNoCopy:length:freeWhenDone:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCStringNoCopy:length:freeWhenDone:", initWithCStringNoCopy:length:freeWhenDone:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes, (uint64_t)length, (objc2_BOOL)free_buffer), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes, (uint64_t)length, (objc2_BOOL)(free_buffer != 0)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSString_initWithCString_length_(void *obj, void *bytes, int64_t length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCString:length:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCString:length:", initWithCString:length:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes, (uint64_t)length), OBJC2_FAMILY_INIT);
@@ -2491,12 +2015,7 @@ void *objc2_NSString_initWithCString_length_(void *obj, void *bytes, int64_t len
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSString_initWithCString_(void *obj, void *bytes) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCString:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCString:", initWithCString:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes), OBJC2_FAMILY_INIT);
@@ -2506,17 +2025,12 @@ void *objc2_NSString_initWithCString_(void *obj, void *bytes) {
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSString_completePathIntoString_caseSensitive_matchesIntoArray_filterTypes_(void *obj, void *output_name, int32_t flag, void *output_array, void *filter_types) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("completePathIntoString:caseSensitive:matchesIntoArray:filterTypes:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("completePathIntoString:caseSensitive:matchesIntoArray:filterTypes:", completePathIntoString:caseSensitive:matchesIntoArray:filterTypes:);
   void *out_slot_0 = objc2_unwrap(output_name);
   void *out_slot_1 = objc2_unwrap(output_array);
   OBJC2_TRY
   typedef uint64_t (*Send)(void *, void *, void **, objc2_BOOL, void **, void *);
-  uint64_t r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, &out_slot_0, (objc2_BOOL)flag, &out_slot_1, objc2_unwrap(filter_types));
+  uint64_t r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, &out_slot_0, (objc2_BOOL)(flag != 0), &out_slot_1, objc2_unwrap(filter_types));
   objc2_stash_out_id(0, out_slot_0);
   objc2_stash_out_id(1, out_slot_1);
   return (int64_t)r;
@@ -2526,12 +2040,7 @@ int64_t objc2_NSString_completePathIntoString_caseSensitive_matchesIntoArray_fil
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSString_getFileSystemRepresentation_maxLength_(void *obj, void *cname, int64_t max) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getFileSystemRepresentation:maxLength:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getFileSystemRepresentation:maxLength:", getFileSystemRepresentation:maxLength:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, uint64_t);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, cname, (uint64_t)max) ? 1 : 0;
@@ -2541,67 +2050,59 @@ int32_t objc2_NSString_getFileSystemRepresentation_maxLength_(void *obj, void *c
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSString_linguisticTagsInRange_scheme_options_orthography_tokenRanges_(void *obj, int64_t range_location, int64_t range_length, void *scheme, int64_t options, void *orthography, void *token_ranges) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("linguisticTagsInRange:scheme:options:orthography:tokenRanges:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("linguisticTagsInRange:scheme:options:orthography:tokenRanges:", linguisticTagsInRange:scheme:options:orthography:tokenRanges:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   void *out_slot_0 = objc2_unwrap(token_ranges);
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, int64_t, int64_t, void *, uint64_t, void *, void **);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range_location, range_length, objc2_unwrap(scheme), (uint64_t)options, objc2_unwrap(orthography), &out_slot_0);
+  typedef void * (*Send)(void *, void *, objc2_struct__NSRange, void *, uint64_t, void *, void **);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range, objc2_unwrap(scheme), (uint64_t)options, objc2_unwrap(orthography), &out_slot_0));
   objc2_stash_out_id(0, out_slot_0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSString_enumerateLinguisticTagsInRange_scheme_options_orthography_usingBlock_(void *obj, int64_t range_location, int64_t range_length, void *scheme, int64_t options, void *orthography, void *block) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("enumerateLinguisticTagsInRange:scheme:options:orthography:usingBlock:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("enumerateLinguisticTagsInRange:scheme:options:orthography:usingBlock:", enumerateLinguisticTagsInRange:scheme:options:orthography:usingBlock:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int64_t, int64_t, void *, uint64_t, void *, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range_location, range_length, objc2_unwrap(scheme), (uint64_t)options, objc2_unwrap(orthography), objc2_unwrap(block));
+  typedef void (*Send)(void *, void *, objc2_struct__NSRange, void *, uint64_t, void *, void *);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range, objc2_unwrap(scheme), (uint64_t)options, objc2_unwrap(orthography), objc2_unwrap(block));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSMutableString_replaceOccurrencesOfString_withString_options_range_(void *obj, void *target, void *replacement, int64_t options, int64_t search_range_location, int64_t search_range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("replaceOccurrencesOfString:withString:options:range:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("replaceOccurrencesOfString:withString:options:range:", replaceOccurrencesOfString:withString:options:range:);
+  objc2_struct__NSRange search_range;
+  search_range.location = search_range_location;
+  search_range.length = search_range_length;
   OBJC2_TRY
-  typedef uint64_t (*Send)(void *, void *, void *, void *, uint64_t, int64_t, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(target), objc2_unwrap(replacement), (uint64_t)options, search_range_location, search_range_length);
+  typedef uint64_t (*Send)(void *, void *, void *, void *, uint64_t, objc2_struct__NSRange);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(target), objc2_unwrap(replacement), (uint64_t)options, search_range);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSMutableString_applyTransform_reverse_range_updatedRange_(void *obj, void *transform, int32_t reverse, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("applyTransform:reverse:range:updatedRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("applyTransform:reverse:range:updatedRange:", applyTransform:reverse:range:updatedRange:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   objc2_struct__NSRange resulting_range;
   __builtin_memset(&resulting_range, 0, sizeof(resulting_range));
   objc2_set_lane_i64(0, (int64_t)(resulting_range.location));
   objc2_set_lane_i64(1, (int64_t)(resulting_range.length));
   OBJC2_TRY
-  typedef objc2_BOOL (*Send)(void *, void *, void *, objc2_BOOL, int64_t, int64_t, void *);
-  objc2_BOOL r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(transform), (objc2_BOOL)reverse, range_location, range_length, (void *)&resulting_range);
+  typedef objc2_BOOL (*Send)(void *, void *, void *, objc2_BOOL, objc2_struct__NSRange, void *);
+  objc2_BOOL r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(transform), (objc2_BOOL)(reverse != 0), range, (void *)&resulting_range);
   objc2_set_lane_i64(0, (int64_t)(resulting_range.location));
   objc2_set_lane_i64(1, (int64_t)(resulting_range.length));
   return r ? 1 : 0;
@@ -2617,12 +2118,7 @@ void *objc2_NSMutableString_availableStringEncodings(void) {
     objc2_c_ = (void *)objc_getClass("NSMutableString");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("availableStringEncodings");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("availableStringEncodings", availableStringEncodings);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_);
@@ -2632,27 +2128,17 @@ void *objc2_NSMutableString_availableStringEncodings(void) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSMutableString_initWithCharactersNoCopy_length_freeWhenDone_(void *obj, void *characters, int64_t length, int32_t free_buffer) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCharactersNoCopy:length:freeWhenDone:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCharactersNoCopy:length:freeWhenDone:", initWithCharactersNoCopy:length:freeWhenDone:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, characters, (uint64_t)length, (objc2_BOOL)free_buffer), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, characters, (uint64_t)length, (objc2_BOOL)(free_buffer != 0)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSMutableString_initWithCharactersNoCopy_length_deallocator_(void *obj, void *chars, int64_t len, void *deallocator) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCharactersNoCopy:length:deallocator:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCharactersNoCopy:length:deallocator:", initWithCharactersNoCopy:length:deallocator:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, chars, (uint64_t)len, objc2_unwrap(deallocator)), OBJC2_FAMILY_INIT);
@@ -2662,12 +2148,7 @@ void *objc2_NSMutableString_initWithCharactersNoCopy_length_deallocator_(void *o
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSMutableString_initWithCharacters_length_(void *obj, void *characters, int64_t length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCharacters:length:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCharacters:length:", initWithCharacters:length:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, characters, (uint64_t)length), OBJC2_FAMILY_INIT);
@@ -2677,12 +2158,7 @@ void *objc2_NSMutableString_initWithCharacters_length_(void *obj, void *characte
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSMutableString_initWithUTF8String_(void *obj, void *null_terminated_c_string) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithUTF8String:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithUTF8String:", initWithUTF8String:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, null_terminated_c_string), OBJC2_FAMILY_INIT);
@@ -2692,12 +2168,7 @@ void *objc2_NSMutableString_initWithUTF8String_(void *obj, void *null_terminated
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSMutableString_initWithFormat_arguments_(void *obj, void *format, void *arg_list) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithFormat:arguments:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithFormat:arguments:", initWithFormat:arguments:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(format), arg_list), OBJC2_FAMILY_INIT);
@@ -2707,12 +2178,7 @@ void *objc2_NSMutableString_initWithFormat_arguments_(void *obj, void *format, v
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSMutableString_initWithFormat_locale_arguments_(void *obj, void *format, void *locale, void *arg_list) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithFormat:locale:arguments:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithFormat:locale:arguments:", initWithFormat:locale:arguments:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(format), objc2_unwrap(locale), arg_list), OBJC2_FAMILY_INIT);
@@ -2722,12 +2188,7 @@ void *objc2_NSMutableString_initWithFormat_locale_arguments_(void *obj, void *fo
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSMutableString_initWithValidatedFormat_validFormatSpecifiers_arguments_error_(void *obj, void *format, void *valid_format_specifiers, void *arg_list) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithValidatedFormat:validFormatSpecifiers:arguments:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithValidatedFormat:validFormatSpecifiers:arguments:error:", initWithValidatedFormat:validFormatSpecifiers:arguments:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void **);
@@ -2740,12 +2201,7 @@ void *objc2_NSMutableString_initWithValidatedFormat_validFormatSpecifiers_argume
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSMutableString_initWithValidatedFormat_validFormatSpecifiers_locale_arguments_error_(void *obj, void *format, void *valid_format_specifiers, void *locale, void *arg_list) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithValidatedFormat:validFormatSpecifiers:locale:arguments:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithValidatedFormat:validFormatSpecifiers:locale:arguments:error:", initWithValidatedFormat:validFormatSpecifiers:locale:arguments:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void **);
@@ -2758,12 +2214,7 @@ void *objc2_NSMutableString_initWithValidatedFormat_validFormatSpecifiers_locale
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSMutableString_initWithBytes_length_encoding_(void *obj, void *bytes, int64_t len, int64_t encoding) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBytes:length:encoding:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBytes:length:encoding:", initWithBytes:length:encoding:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, uint64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes, (uint64_t)len, (uint64_t)encoding), OBJC2_FAMILY_INIT);
@@ -2773,27 +2224,17 @@ void *objc2_NSMutableString_initWithBytes_length_encoding_(void *obj, void *byte
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSMutableString_initWithBytesNoCopy_length_encoding_freeWhenDone_(void *obj, void *bytes, int64_t len, int64_t encoding, int32_t free_buffer) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBytesNoCopy:length:encoding:freeWhenDone:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBytesNoCopy:length:encoding:freeWhenDone:", initWithBytesNoCopy:length:encoding:freeWhenDone:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, uint64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes, (uint64_t)len, (uint64_t)encoding, (objc2_BOOL)free_buffer), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes, (uint64_t)len, (uint64_t)encoding, (objc2_BOOL)(free_buffer != 0)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSMutableString_initWithBytesNoCopy_length_encoding_deallocator_(void *obj, void *bytes, int64_t len, int64_t encoding, void *deallocator) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBytesNoCopy:length:encoding:deallocator:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBytesNoCopy:length:encoding:deallocator:", initWithBytesNoCopy:length:encoding:deallocator:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, uint64_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes, (uint64_t)len, (uint64_t)encoding, objc2_unwrap(deallocator)), OBJC2_FAMILY_INIT);
@@ -2803,12 +2244,7 @@ void *objc2_NSMutableString_initWithBytesNoCopy_length_encoding_deallocator_(voi
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSMutableString_initWithCString_encoding_(void *obj, void *null_terminated_c_string, int64_t encoding) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCString:encoding:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCString:encoding:", initWithCString:encoding:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, null_terminated_c_string, (uint64_t)encoding), OBJC2_FAMILY_INIT);
@@ -2818,12 +2254,7 @@ void *objc2_NSMutableString_initWithCString_encoding_(void *obj, void *null_term
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSMutableString_initWithContentsOfURL_usedEncoding_error_(void *obj, void *url, void *enc) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithContentsOfURL:usedEncoding:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithContentsOfURL:usedEncoding:error:", initWithContentsOfURL:usedEncoding:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void **);
@@ -2836,12 +2267,7 @@ void *objc2_NSMutableString_initWithContentsOfURL_usedEncoding_error_(void *obj,
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSMutableString_initWithContentsOfFile_usedEncoding_error_(void *obj, void *path, void *enc) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithContentsOfFile:usedEncoding:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithContentsOfFile:usedEncoding:error:", initWithContentsOfFile:usedEncoding:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void **);
@@ -2860,18 +2286,13 @@ void *objc2_NSMutableString_stringWithContentsOfURL_usedEncoding_error_(void *ur
     objc2_c_ = (void *)objc_getClass("NSMutableString");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("stringWithContentsOfURL:usedEncoding:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("stringWithContentsOfURL:usedEncoding:error:", stringWithContentsOfURL:usedEncoding:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void **);
-  void *r = ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(url), enc, &slot);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(url), enc, &slot));
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_ERR_RET(0)
 }
 
@@ -2884,18 +2305,13 @@ void *objc2_NSMutableString_stringWithContentsOfFile_usedEncoding_error_(void *p
     objc2_c_ = (void *)objc_getClass("NSMutableString");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("stringWithContentsOfFile:usedEncoding:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("stringWithContentsOfFile:usedEncoding:error:", stringWithContentsOfFile:usedEncoding:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void **);
-  void *r = ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(path), enc, &slot);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(path), enc, &slot));
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_ERR_RET(0)
 }
 
@@ -2908,12 +2324,7 @@ int64_t objc2_NSMutableString_stringEncodingForData_encodingOptions_convertedStr
     objc2_c_ = (void *)objc_getClass("NSMutableString");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("stringEncodingForData:encodingOptions:convertedString:usedLossyConversion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("stringEncodingForData:encodingOptions:convertedString:usedLossyConversion:", stringEncodingForData:encodingOptions:convertedString:usedLossyConversion:);
   objc2_struct_scalar_b used_lossy_conversion;
   __builtin_memset(&used_lossy_conversion, 0, sizeof(used_lossy_conversion));
   void *out_slot_0 = objc2_unwrap(string);
@@ -2936,12 +2347,7 @@ void *objc2_NSSimpleCString_availableStringEncodings(void) {
     objc2_c_ = (void *)objc_getClass("NSSimpleCString");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("availableStringEncodings");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("availableStringEncodings", availableStringEncodings);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_);
@@ -2951,27 +2357,17 @@ void *objc2_NSSimpleCString_availableStringEncodings(void) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSSimpleCString_initWithCharactersNoCopy_length_freeWhenDone_(void *obj, void *characters, int64_t length, int32_t free_buffer) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCharactersNoCopy:length:freeWhenDone:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCharactersNoCopy:length:freeWhenDone:", initWithCharactersNoCopy:length:freeWhenDone:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, characters, (uint64_t)length, (objc2_BOOL)free_buffer), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, characters, (uint64_t)length, (objc2_BOOL)(free_buffer != 0)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSSimpleCString_initWithCharactersNoCopy_length_deallocator_(void *obj, void *chars, int64_t len, void *deallocator) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCharactersNoCopy:length:deallocator:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCharactersNoCopy:length:deallocator:", initWithCharactersNoCopy:length:deallocator:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, chars, (uint64_t)len, objc2_unwrap(deallocator)), OBJC2_FAMILY_INIT);
@@ -2981,12 +2377,7 @@ void *objc2_NSSimpleCString_initWithCharactersNoCopy_length_deallocator_(void *o
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSSimpleCString_initWithCharacters_length_(void *obj, void *characters, int64_t length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCharacters:length:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCharacters:length:", initWithCharacters:length:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, characters, (uint64_t)length), OBJC2_FAMILY_INIT);
@@ -2996,12 +2387,7 @@ void *objc2_NSSimpleCString_initWithCharacters_length_(void *obj, void *characte
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSSimpleCString_initWithUTF8String_(void *obj, void *null_terminated_c_string) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithUTF8String:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithUTF8String:", initWithUTF8String:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, null_terminated_c_string), OBJC2_FAMILY_INIT);
@@ -3011,12 +2397,7 @@ void *objc2_NSSimpleCString_initWithUTF8String_(void *obj, void *null_terminated
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSSimpleCString_initWithFormat_arguments_(void *obj, void *format, void *arg_list) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithFormat:arguments:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithFormat:arguments:", initWithFormat:arguments:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(format), arg_list), OBJC2_FAMILY_INIT);
@@ -3026,12 +2407,7 @@ void *objc2_NSSimpleCString_initWithFormat_arguments_(void *obj, void *format, v
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSSimpleCString_initWithFormat_locale_arguments_(void *obj, void *format, void *locale, void *arg_list) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithFormat:locale:arguments:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithFormat:locale:arguments:", initWithFormat:locale:arguments:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(format), objc2_unwrap(locale), arg_list), OBJC2_FAMILY_INIT);
@@ -3041,12 +2417,7 @@ void *objc2_NSSimpleCString_initWithFormat_locale_arguments_(void *obj, void *fo
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSSimpleCString_initWithValidatedFormat_validFormatSpecifiers_arguments_error_(void *obj, void *format, void *valid_format_specifiers, void *arg_list) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithValidatedFormat:validFormatSpecifiers:arguments:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithValidatedFormat:validFormatSpecifiers:arguments:error:", initWithValidatedFormat:validFormatSpecifiers:arguments:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void **);
@@ -3059,12 +2430,7 @@ void *objc2_NSSimpleCString_initWithValidatedFormat_validFormatSpecifiers_argume
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSSimpleCString_initWithValidatedFormat_validFormatSpecifiers_locale_arguments_error_(void *obj, void *format, void *valid_format_specifiers, void *locale, void *arg_list) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithValidatedFormat:validFormatSpecifiers:locale:arguments:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithValidatedFormat:validFormatSpecifiers:locale:arguments:error:", initWithValidatedFormat:validFormatSpecifiers:locale:arguments:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void **);
@@ -3077,12 +2443,7 @@ void *objc2_NSSimpleCString_initWithValidatedFormat_validFormatSpecifiers_locale
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSSimpleCString_initWithBytes_length_encoding_(void *obj, void *bytes, int64_t len, int64_t encoding) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBytes:length:encoding:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBytes:length:encoding:", initWithBytes:length:encoding:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, uint64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes, (uint64_t)len, (uint64_t)encoding), OBJC2_FAMILY_INIT);
@@ -3092,27 +2453,17 @@ void *objc2_NSSimpleCString_initWithBytes_length_encoding_(void *obj, void *byte
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSSimpleCString_initWithBytesNoCopy_length_encoding_freeWhenDone_(void *obj, void *bytes, int64_t len, int64_t encoding, int32_t free_buffer) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBytesNoCopy:length:encoding:freeWhenDone:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBytesNoCopy:length:encoding:freeWhenDone:", initWithBytesNoCopy:length:encoding:freeWhenDone:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, uint64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes, (uint64_t)len, (uint64_t)encoding, (objc2_BOOL)free_buffer), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes, (uint64_t)len, (uint64_t)encoding, (objc2_BOOL)(free_buffer != 0)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSSimpleCString_initWithBytesNoCopy_length_encoding_deallocator_(void *obj, void *bytes, int64_t len, int64_t encoding, void *deallocator) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBytesNoCopy:length:encoding:deallocator:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBytesNoCopy:length:encoding:deallocator:", initWithBytesNoCopy:length:encoding:deallocator:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, uint64_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes, (uint64_t)len, (uint64_t)encoding, objc2_unwrap(deallocator)), OBJC2_FAMILY_INIT);
@@ -3122,12 +2473,7 @@ void *objc2_NSSimpleCString_initWithBytesNoCopy_length_encoding_deallocator_(voi
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSSimpleCString_initWithCString_encoding_(void *obj, void *null_terminated_c_string, int64_t encoding) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCString:encoding:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCString:encoding:", initWithCString:encoding:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, null_terminated_c_string, (uint64_t)encoding), OBJC2_FAMILY_INIT);
@@ -3137,12 +2483,7 @@ void *objc2_NSSimpleCString_initWithCString_encoding_(void *obj, void *null_term
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSSimpleCString_initWithContentsOfURL_usedEncoding_error_(void *obj, void *url, void *enc) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithContentsOfURL:usedEncoding:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithContentsOfURL:usedEncoding:error:", initWithContentsOfURL:usedEncoding:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void **);
@@ -3155,12 +2496,7 @@ void *objc2_NSSimpleCString_initWithContentsOfURL_usedEncoding_error_(void *obj,
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSSimpleCString_initWithContentsOfFile_usedEncoding_error_(void *obj, void *path, void *enc) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithContentsOfFile:usedEncoding:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithContentsOfFile:usedEncoding:error:", initWithContentsOfFile:usedEncoding:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void **);
@@ -3179,18 +2515,13 @@ void *objc2_NSSimpleCString_stringWithContentsOfURL_usedEncoding_error_(void *ur
     objc2_c_ = (void *)objc_getClass("NSSimpleCString");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("stringWithContentsOfURL:usedEncoding:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("stringWithContentsOfURL:usedEncoding:error:", stringWithContentsOfURL:usedEncoding:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void **);
-  void *r = ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(url), enc, &slot);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(url), enc, &slot));
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_ERR_RET(0)
 }
 
@@ -3203,18 +2534,13 @@ void *objc2_NSSimpleCString_stringWithContentsOfFile_usedEncoding_error_(void *p
     objc2_c_ = (void *)objc_getClass("NSSimpleCString");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("stringWithContentsOfFile:usedEncoding:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("stringWithContentsOfFile:usedEncoding:error:", stringWithContentsOfFile:usedEncoding:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void **);
-  void *r = ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(path), enc, &slot);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(path), enc, &slot));
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_ERR_RET(0)
 }
 
@@ -3227,12 +2553,7 @@ int64_t objc2_NSSimpleCString_stringEncodingForData_encodingOptions_convertedStr
     objc2_c_ = (void *)objc_getClass("NSSimpleCString");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("stringEncodingForData:encodingOptions:convertedString:usedLossyConversion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("stringEncodingForData:encodingOptions:convertedString:usedLossyConversion:", stringEncodingForData:encodingOptions:convertedString:usedLossyConversion:);
   objc2_struct_scalar_b used_lossy_conversion;
   __builtin_memset(&used_lossy_conversion, 0, sizeof(used_lossy_conversion));
   void *out_slot_0 = objc2_unwrap(string);
@@ -3255,12 +2576,7 @@ void *objc2_NSConstantString_availableStringEncodings(void) {
     objc2_c_ = (void *)objc_getClass("NSConstantString");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("availableStringEncodings");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("availableStringEncodings", availableStringEncodings);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_);
@@ -3270,27 +2586,17 @@ void *objc2_NSConstantString_availableStringEncodings(void) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSConstantString_initWithCharactersNoCopy_length_freeWhenDone_(void *obj, void *characters, int64_t length, int32_t free_buffer) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCharactersNoCopy:length:freeWhenDone:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCharactersNoCopy:length:freeWhenDone:", initWithCharactersNoCopy:length:freeWhenDone:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, characters, (uint64_t)length, (objc2_BOOL)free_buffer), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, characters, (uint64_t)length, (objc2_BOOL)(free_buffer != 0)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSConstantString_initWithCharactersNoCopy_length_deallocator_(void *obj, void *chars, int64_t len, void *deallocator) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCharactersNoCopy:length:deallocator:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCharactersNoCopy:length:deallocator:", initWithCharactersNoCopy:length:deallocator:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, chars, (uint64_t)len, objc2_unwrap(deallocator)), OBJC2_FAMILY_INIT);
@@ -3300,12 +2606,7 @@ void *objc2_NSConstantString_initWithCharactersNoCopy_length_deallocator_(void *
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSConstantString_initWithCharacters_length_(void *obj, void *characters, int64_t length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCharacters:length:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCharacters:length:", initWithCharacters:length:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, characters, (uint64_t)length), OBJC2_FAMILY_INIT);
@@ -3315,12 +2616,7 @@ void *objc2_NSConstantString_initWithCharacters_length_(void *obj, void *charact
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSConstantString_initWithUTF8String_(void *obj, void *null_terminated_c_string) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithUTF8String:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithUTF8String:", initWithUTF8String:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, null_terminated_c_string), OBJC2_FAMILY_INIT);
@@ -3330,12 +2626,7 @@ void *objc2_NSConstantString_initWithUTF8String_(void *obj, void *null_terminate
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSConstantString_initWithFormat_arguments_(void *obj, void *format, void *arg_list) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithFormat:arguments:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithFormat:arguments:", initWithFormat:arguments:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(format), arg_list), OBJC2_FAMILY_INIT);
@@ -3345,12 +2636,7 @@ void *objc2_NSConstantString_initWithFormat_arguments_(void *obj, void *format, 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSConstantString_initWithFormat_locale_arguments_(void *obj, void *format, void *locale, void *arg_list) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithFormat:locale:arguments:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithFormat:locale:arguments:", initWithFormat:locale:arguments:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(format), objc2_unwrap(locale), arg_list), OBJC2_FAMILY_INIT);
@@ -3360,12 +2646,7 @@ void *objc2_NSConstantString_initWithFormat_locale_arguments_(void *obj, void *f
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSConstantString_initWithValidatedFormat_validFormatSpecifiers_arguments_error_(void *obj, void *format, void *valid_format_specifiers, void *arg_list) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithValidatedFormat:validFormatSpecifiers:arguments:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithValidatedFormat:validFormatSpecifiers:arguments:error:", initWithValidatedFormat:validFormatSpecifiers:arguments:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void **);
@@ -3378,12 +2659,7 @@ void *objc2_NSConstantString_initWithValidatedFormat_validFormatSpecifiers_argum
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSConstantString_initWithValidatedFormat_validFormatSpecifiers_locale_arguments_error_(void *obj, void *format, void *valid_format_specifiers, void *locale, void *arg_list) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithValidatedFormat:validFormatSpecifiers:locale:arguments:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithValidatedFormat:validFormatSpecifiers:locale:arguments:error:", initWithValidatedFormat:validFormatSpecifiers:locale:arguments:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void **);
@@ -3396,12 +2672,7 @@ void *objc2_NSConstantString_initWithValidatedFormat_validFormatSpecifiers_local
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSConstantString_initWithBytes_length_encoding_(void *obj, void *bytes, int64_t len, int64_t encoding) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBytes:length:encoding:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBytes:length:encoding:", initWithBytes:length:encoding:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, uint64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes, (uint64_t)len, (uint64_t)encoding), OBJC2_FAMILY_INIT);
@@ -3411,27 +2682,17 @@ void *objc2_NSConstantString_initWithBytes_length_encoding_(void *obj, void *byt
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSConstantString_initWithBytesNoCopy_length_encoding_freeWhenDone_(void *obj, void *bytes, int64_t len, int64_t encoding, int32_t free_buffer) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBytesNoCopy:length:encoding:freeWhenDone:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBytesNoCopy:length:encoding:freeWhenDone:", initWithBytesNoCopy:length:encoding:freeWhenDone:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, uint64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes, (uint64_t)len, (uint64_t)encoding, (objc2_BOOL)free_buffer), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes, (uint64_t)len, (uint64_t)encoding, (objc2_BOOL)(free_buffer != 0)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSConstantString_initWithBytesNoCopy_length_encoding_deallocator_(void *obj, void *bytes, int64_t len, int64_t encoding, void *deallocator) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBytesNoCopy:length:encoding:deallocator:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBytesNoCopy:length:encoding:deallocator:", initWithBytesNoCopy:length:encoding:deallocator:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, uint64_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes, (uint64_t)len, (uint64_t)encoding, objc2_unwrap(deallocator)), OBJC2_FAMILY_INIT);
@@ -3441,12 +2702,7 @@ void *objc2_NSConstantString_initWithBytesNoCopy_length_encoding_deallocator_(vo
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSConstantString_initWithCString_encoding_(void *obj, void *null_terminated_c_string, int64_t encoding) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCString:encoding:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCString:encoding:", initWithCString:encoding:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, null_terminated_c_string, (uint64_t)encoding), OBJC2_FAMILY_INIT);
@@ -3456,12 +2712,7 @@ void *objc2_NSConstantString_initWithCString_encoding_(void *obj, void *null_ter
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSConstantString_initWithContentsOfURL_usedEncoding_error_(void *obj, void *url, void *enc) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithContentsOfURL:usedEncoding:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithContentsOfURL:usedEncoding:error:", initWithContentsOfURL:usedEncoding:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void **);
@@ -3474,12 +2725,7 @@ void *objc2_NSConstantString_initWithContentsOfURL_usedEncoding_error_(void *obj
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSConstantString_initWithContentsOfFile_usedEncoding_error_(void *obj, void *path, void *enc) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithContentsOfFile:usedEncoding:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithContentsOfFile:usedEncoding:error:", initWithContentsOfFile:usedEncoding:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void **);
@@ -3498,18 +2744,13 @@ void *objc2_NSConstantString_stringWithContentsOfURL_usedEncoding_error_(void *u
     objc2_c_ = (void *)objc_getClass("NSConstantString");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("stringWithContentsOfURL:usedEncoding:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("stringWithContentsOfURL:usedEncoding:error:", stringWithContentsOfURL:usedEncoding:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void **);
-  void *r = ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(url), enc, &slot);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(url), enc, &slot));
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_ERR_RET(0)
 }
 
@@ -3522,18 +2763,13 @@ void *objc2_NSConstantString_stringWithContentsOfFile_usedEncoding_error_(void *
     objc2_c_ = (void *)objc_getClass("NSConstantString");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("stringWithContentsOfFile:usedEncoding:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("stringWithContentsOfFile:usedEncoding:error:", stringWithContentsOfFile:usedEncoding:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void **);
-  void *r = ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(path), enc, &slot);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(path), enc, &slot));
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_ERR_RET(0)
 }
 
@@ -3546,12 +2782,7 @@ int64_t objc2_NSConstantString_stringEncodingForData_encodingOptions_convertedSt
     objc2_c_ = (void *)objc_getClass("NSConstantString");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("stringEncodingForData:encodingOptions:convertedString:usedLossyConversion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("stringEncodingForData:encodingOptions:convertedString:usedLossyConversion:", stringEncodingForData:encodingOptions:convertedString:usedLossyConversion:);
   objc2_struct_scalar_b used_lossy_conversion;
   __builtin_memset(&used_lossy_conversion, 0, sizeof(used_lossy_conversion));
   void *out_slot_0 = objc2_unwrap(string);
@@ -3568,12 +2799,7 @@ int64_t objc2_NSConstantString_stringEncodingForData_encodingOptions_convertedSt
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSDictionary_initWithObjects_forKeys_count_(void *obj, void **objects, int64_t objects_n, void **keys, int64_t keys_n, int64_t cnt) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithObjects:forKeys:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithObjects:forKeys:count:", initWithObjects:forKeys:count:);
   void *objects_ids[objects_n > 0 ? objects_n : 1];
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
@@ -3603,12 +2829,7 @@ void *objc2_NSDictionary_dictionaryWithObjects_forKeys_count_(void **objects, in
     objc2_c_ = (void *)objc_getClass("NSDictionary");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("dictionaryWithObjects:forKeys:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("dictionaryWithObjects:forKeys:count:", dictionaryWithObjects:forKeys:count:);
   void *objects_ids[objects_n > 0 ? objects_n : 1];
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
@@ -3619,7 +2840,7 @@ void *objc2_NSDictionary_dictionaryWithObjects_forKeys_count_(void **objects, in
   }
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void **, void **, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objects_ids, keys_ids, (uint64_t)cnt), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objects_ids, keys_ids, (uint64_t)cnt)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -3629,12 +2850,7 @@ void *objc2_NSDictionary_dictionaryWithObjects_forKeys_count_(void **objects, in
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSMutableDictionary_initWithObjects_forKeys_count_(void *obj, void **objects, int64_t objects_n, void **keys, int64_t keys_n, int64_t cnt) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithObjects:forKeys:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithObjects:forKeys:count:", initWithObjects:forKeys:count:);
   void *objects_ids[objects_n > 0 ? objects_n : 1];
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
@@ -3658,12 +2874,7 @@ void *objc2_NSMutableDictionary_dictionaryWithObjects_forKeys_count_(void **obje
     objc2_c_ = (void *)objc_getClass("NSMutableDictionary");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("dictionaryWithObjects:forKeys:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("dictionaryWithObjects:forKeys:count:", dictionaryWithObjects:forKeys:count:);
   void *objects_ids[objects_n > 0 ? objects_n : 1];
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
@@ -3674,19 +2885,14 @@ void *objc2_NSMutableDictionary_dictionaryWithObjects_forKeys_count_(void **obje
   }
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void **, void **, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objects_ids, keys_ids, (uint64_t)cnt), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objects_ids, keys_ids, (uint64_t)cnt)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSSet_initWithObjects_count_(void *obj, void **objects, int64_t objects_n, int64_t cnt) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithObjects:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithObjects:count:", initWithObjects:count:);
   void *objects_ids[objects_n > 0 ? objects_n : 1];
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
@@ -3700,12 +2906,7 @@ void *objc2_NSSet_initWithObjects_count_(void *obj, void **objects, int64_t obje
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSSet_makeObjectsPerformSelector_withObject_(void *obj, void *a_selector, void *argument) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("makeObjectsPerformSelector:withObject:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("makeObjectsPerformSelector:withObject:", makeObjectsPerformSelector:withObject:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, a_selector, objc2_unwrap(argument));
@@ -3721,31 +2922,21 @@ void *objc2_NSSet_setWithObjects_count_(void **objects, int64_t objects_n, int64
     objc2_c_ = (void *)objc_getClass("NSSet");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setWithObjects:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setWithObjects:count:", setWithObjects:count:);
   void *objects_ids[objects_n > 0 ? objects_n : 1];
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
   }
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void **, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objects_ids, (uint64_t)cnt), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objects_ids, (uint64_t)cnt)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSSet_addObserver_forKeyPath_options_context_(void *obj, void *observer, void *key_path, int64_t options, void *context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addObserver:forKeyPath:options:context:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addObserver:forKeyPath:options:context:", addObserver:forKeyPath:options:context:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(observer), objc2_unwrap(key_path), (uint64_t)options, context);
@@ -3755,12 +2946,7 @@ void objc2_NSSet_addObserver_forKeyPath_options_context_(void *obj, void *observ
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSSet_removeObserver_forKeyPath_context_(void *obj, void *observer, void *key_path, void *context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("removeObserver:forKeyPath:context:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("removeObserver:forKeyPath:context:", removeObserver:forKeyPath:context:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(observer), objc2_unwrap(key_path), context);
@@ -3770,12 +2956,7 @@ void objc2_NSSet_removeObserver_forKeyPath_context_(void *obj, void *observer, v
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSMutableSet_initWithObjects_count_(void *obj, void **objects, int64_t objects_n, int64_t cnt) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithObjects:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithObjects:count:", initWithObjects:count:);
   void *objects_ids[objects_n > 0 ? objects_n : 1];
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
@@ -3795,31 +2976,21 @@ void *objc2_NSMutableSet_setWithObjects_count_(void **objects, int64_t objects_n
     objc2_c_ = (void *)objc_getClass("NSMutableSet");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setWithObjects:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setWithObjects:count:", setWithObjects:count:);
   void *objects_ids[objects_n > 0 ? objects_n : 1];
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
   }
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void **, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objects_ids, (uint64_t)cnt), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objects_ids, (uint64_t)cnt)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSCountedSet_initWithObjects_count_(void *obj, void **objects, int64_t objects_n, int64_t cnt) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithObjects:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithObjects:count:", initWithObjects:count:);
   void *objects_ids[objects_n > 0 ? objects_n : 1];
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
@@ -3839,19 +3010,14 @@ void *objc2_NSCountedSet_setWithObjects_count_(void **objects, int64_t objects_n
     objc2_c_ = (void *)objc_getClass("NSCountedSet");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setWithObjects:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setWithObjects:count:", setWithObjects:count:);
   void *objects_ids[objects_n > 0 ? objects_n : 1];
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
   }
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void **, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objects_ids, (uint64_t)cnt), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objects_ids, (uint64_t)cnt)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -3864,27 +3030,17 @@ void *objc2_NSProgress_progressWithTotalUnitCount_parent_pendingUnitCount_(int64
     objc2_c_ = (void *)objc_getClass("NSProgress");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("progressWithTotalUnitCount:parent:pendingUnitCount:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("progressWithTotalUnitCount:parent:pendingUnitCount:", progressWithTotalUnitCount:parent:pendingUnitCount:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, void *, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, unit_count, objc2_unwrap(parent), portion_of_parent_total_unit_count), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, unit_count, objc2_unwrap(parent), portion_of_parent_total_unit_count)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSNotificationCenter_addObserver_selector_name_object_(void *obj, void *observer, void *a_selector, void *a_name, void *an_object) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addObserver:selector:name:object:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addObserver:selector:name:object:", addObserver:selector:name:object:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(observer), a_selector, objc2_unwrap(a_name), objc2_unwrap(an_object));
@@ -3900,27 +3056,17 @@ void *objc2_NSBundle_bundleForClass_(void *a_class) {
     objc2_c_ = (void *)objc_getClass("NSBundle");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("bundleForClass:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("bundleForClass:", bundleForClass:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, a_class), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, a_class)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSBundle_classNamed_(void *obj, void *class_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("classNamed:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("classNamed:", classNamed:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(class_name));
@@ -3936,27 +3082,17 @@ void *objc2_NSDate_dateWithTimeInterval_sinceDate_(double secs_to_be_added, void
     objc2_c_ = (void *)objc_getClass("NSDate");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("dateWithTimeInterval:sinceDate:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("dateWithTimeInterval:sinceDate:", dateWithTimeInterval:sinceDate:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, double, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, secs_to_be_added, objc2_unwrap(date)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, secs_to_be_added, objc2_unwrap(date))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSDate_initWithTimeInterval_sinceDate_(void *obj, double secs_to_be_added, void *date) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithTimeInterval:sinceDate:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithTimeInterval:sinceDate:", initWithTimeInterval:sinceDate:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, double, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, secs_to_be_added, objc2_unwrap(date)), OBJC2_FAMILY_INIT);
@@ -3966,44 +3102,29 @@ void *objc2_NSDate_initWithTimeInterval_sinceDate_(void *obj, double secs_to_be_
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSCalendar_minimumRangeOfUnit__location(void *obj, int64_t unit) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("minimumRangeOfUnit:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("minimumRangeOfUnit:", minimumRangeOfUnit:);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, uint64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)unit).location;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)unit).location;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSCalendar_minimumRangeOfUnit__length(void *obj, int64_t unit) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("minimumRangeOfUnit:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("minimumRangeOfUnit:", minimumRangeOfUnit:);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, uint64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)unit).length;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)unit).length;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSCalendar_minimumRangeOfUnit__pack(void *obj, int64_t unit) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("minimumRangeOfUnit:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("minimumRangeOfUnit:", minimumRangeOfUnit:);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, uint64_t);
-  objc2_struct__NSRange s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)unit);
+  objc2_struct__NSRange s = OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)unit);
   objc2_set_lane_i64(1, (int64_t)(s.length));
   return (int64_t)(s.location);
   OBJC2_END_CATCH_RET(0)
@@ -4012,44 +3133,29 @@ int64_t objc2_NSCalendar_minimumRangeOfUnit__pack(void *obj, int64_t unit) {
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSCalendar_maximumRangeOfUnit__location(void *obj, int64_t unit) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("maximumRangeOfUnit:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("maximumRangeOfUnit:", maximumRangeOfUnit:);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, uint64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)unit).location;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)unit).location;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSCalendar_maximumRangeOfUnit__length(void *obj, int64_t unit) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("maximumRangeOfUnit:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("maximumRangeOfUnit:", maximumRangeOfUnit:);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, uint64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)unit).length;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)unit).length;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSCalendar_maximumRangeOfUnit__pack(void *obj, int64_t unit) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("maximumRangeOfUnit:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("maximumRangeOfUnit:", maximumRangeOfUnit:);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, uint64_t);
-  objc2_struct__NSRange s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)unit);
+  objc2_struct__NSRange s = OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)unit);
   objc2_set_lane_i64(1, (int64_t)(s.length));
   return (int64_t)(s.location);
   OBJC2_END_CATCH_RET(0)
@@ -4058,44 +3164,29 @@ int64_t objc2_NSCalendar_maximumRangeOfUnit__pack(void *obj, int64_t unit) {
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSCalendar_rangeOfUnit_inUnit_forDate__location(void *obj, int64_t smaller, int64_t larger, void *date) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeOfUnit:inUnit:forDate:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeOfUnit:inUnit:forDate:", rangeOfUnit:inUnit:forDate:);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, uint64_t, uint64_t, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)smaller, (uint64_t)larger, objc2_unwrap(date)).location;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)smaller, (uint64_t)larger, objc2_unwrap(date)).location;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSCalendar_rangeOfUnit_inUnit_forDate__length(void *obj, int64_t smaller, int64_t larger, void *date) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeOfUnit:inUnit:forDate:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeOfUnit:inUnit:forDate:", rangeOfUnit:inUnit:forDate:);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, uint64_t, uint64_t, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)smaller, (uint64_t)larger, objc2_unwrap(date)).length;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)smaller, (uint64_t)larger, objc2_unwrap(date)).length;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSCalendar_rangeOfUnit_inUnit_forDate__pack(void *obj, int64_t smaller, int64_t larger, void *date) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeOfUnit:inUnit:forDate:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeOfUnit:inUnit:forDate:", rangeOfUnit:inUnit:forDate:);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, uint64_t, uint64_t, void *);
-  objc2_struct__NSRange s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)smaller, (uint64_t)larger, objc2_unwrap(date));
+  objc2_struct__NSRange s = OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)smaller, (uint64_t)larger, objc2_unwrap(date));
   objc2_set_lane_i64(1, (int64_t)(s.length));
   return (int64_t)(s.location);
   OBJC2_END_CATCH_RET(0)
@@ -4104,12 +3195,7 @@ int64_t objc2_NSCalendar_rangeOfUnit_inUnit_forDate__pack(void *obj, int64_t sma
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSCalendar_ordinalityOfUnit_inUnit_forDate_(void *obj, int64_t smaller, int64_t larger, void *date) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("ordinalityOfUnit:inUnit:forDate:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("ordinalityOfUnit:inUnit:forDate:", ordinalityOfUnit:inUnit:forDate:);
   OBJC2_TRY
   typedef uint64_t (*Send)(void *, void *, uint64_t, uint64_t, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)smaller, (uint64_t)larger, objc2_unwrap(date));
@@ -4119,12 +3205,7 @@ int64_t objc2_NSCalendar_ordinalityOfUnit_inUnit_forDate_(void *obj, int64_t sma
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSCalendar_rangeOfUnit_startDate_interval_forDate_(void *obj, int64_t unit, void *datep, void *tip, void *date) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeOfUnit:startDate:interval:forDate:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeOfUnit:startDate:interval:forDate:", rangeOfUnit:startDate:interval:forDate:);
   void *out_slot_0 = objc2_unwrap(datep);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, uint64_t, void **, void *, void *);
@@ -4137,27 +3218,17 @@ int32_t objc2_NSCalendar_rangeOfUnit_startDate_interval_forDate_(void *obj, int6
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSCalendar_components_fromDate_toDate_options_(void *obj, int64_t unit_flags, void *starting_date, void *result_date, int64_t opts) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("components:fromDate:toDate:options:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("components:fromDate:toDate:options:", components:fromDate:toDate:options:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, void *, void *, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)unit_flags, objc2_unwrap(starting_date), objc2_unwrap(result_date), (uint64_t)opts), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)unit_flags, objc2_unwrap(starting_date), objc2_unwrap(result_date), (uint64_t)opts)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSCalendar_getEra_year_month_day_fromDate_(void *obj, void *era_value_pointer, void *year_value_pointer, void *month_value_pointer, void *day_value_pointer, void *date) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getEra:year:month:day:fromDate:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getEra:year:month:day:fromDate:", getEra:year:month:day:fromDate:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, era_value_pointer, year_value_pointer, month_value_pointer, day_value_pointer, objc2_unwrap(date));
@@ -4167,12 +3238,7 @@ void objc2_NSCalendar_getEra_year_month_day_fromDate_(void *obj, void *era_value
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSCalendar_getEra_yearForWeekOfYear_weekOfYear_weekday_fromDate_(void *obj, void *era_value_pointer, void *year_value_pointer, void *week_value_pointer, void *weekday_value_pointer, void *date) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getEra:yearForWeekOfYear:weekOfYear:weekday:fromDate:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getEra:yearForWeekOfYear:weekOfYear:weekday:fromDate:", getEra:yearForWeekOfYear:weekOfYear:weekday:fromDate:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, era_value_pointer, year_value_pointer, week_value_pointer, weekday_value_pointer, objc2_unwrap(date));
@@ -4182,12 +3248,7 @@ void objc2_NSCalendar_getEra_yearForWeekOfYear_weekOfYear_weekday_fromDate_(void
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSCalendar_getHour_minute_second_nanosecond_fromDate_(void *obj, void *hour_value_pointer, void *minute_value_pointer, void *second_value_pointer, void *nanosecond_value_pointer, void *date) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getHour:minute:second:nanosecond:fromDate:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getHour:minute:second:nanosecond:fromDate:", getHour:minute:second:nanosecond:fromDate:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, hour_value_pointer, minute_value_pointer, second_value_pointer, nanosecond_value_pointer, objc2_unwrap(date));
@@ -4197,12 +3258,7 @@ void objc2_NSCalendar_getHour_minute_second_nanosecond_fromDate_(void *obj, void
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSCalendar_component_fromDate_(void *obj, int64_t unit, void *date) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("component:fromDate:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("component:fromDate:", component:fromDate:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, uint64_t, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)unit, objc2_unwrap(date));
@@ -4212,42 +3268,27 @@ int64_t objc2_NSCalendar_component_fromDate_(void *obj, int64_t unit, void *date
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSCalendar_dateWithEra_year_month_day_hour_minute_second_nanosecond_(void *obj, int64_t era_value, int64_t year_value, int64_t month_value, int64_t day_value, int64_t hour_value, int64_t minute_value, int64_t second_value, int64_t nanosecond_value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("dateWithEra:year:month:day:hour:minute:second:nanosecond:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("dateWithEra:year:month:day:hour:minute:second:nanosecond:", dateWithEra:year:month:day:hour:minute:second:nanosecond:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, int64_t, int64_t, int64_t, int64_t, int64_t, int64_t, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, era_value, year_value, month_value, day_value, hour_value, minute_value, second_value, nanosecond_value), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, era_value, year_value, month_value, day_value, hour_value, minute_value, second_value, nanosecond_value)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSCalendar_dateWithEra_yearForWeekOfYear_weekOfYear_weekday_hour_minute_second_nanosecond_(void *obj, int64_t era_value, int64_t year_value, int64_t week_value, int64_t weekday_value, int64_t hour_value, int64_t minute_value, int64_t second_value, int64_t nanosecond_value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("dateWithEra:yearForWeekOfYear:weekOfYear:weekday:hour:minute:second:nanosecond:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("dateWithEra:yearForWeekOfYear:weekOfYear:weekday:hour:minute:second:nanosecond:", dateWithEra:yearForWeekOfYear:weekOfYear:weekday:hour:minute:second:nanosecond:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, int64_t, int64_t, int64_t, int64_t, int64_t, int64_t, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, era_value, year_value, week_value, weekday_value, hour_value, minute_value, second_value, nanosecond_value), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, era_value, year_value, week_value, weekday_value, hour_value, minute_value, second_value, nanosecond_value)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSCalendar_compareDate_toDate_toUnitGranularity_(void *obj, void *date1, void *date2, int64_t unit) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("compareDate:toDate:toUnitGranularity:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("compareDate:toDate:toUnitGranularity:", compareDate:toDate:toUnitGranularity:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, void *, void *, uint64_t);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(date1), objc2_unwrap(date2), (uint64_t)unit);
@@ -4257,12 +3298,7 @@ int64_t objc2_NSCalendar_compareDate_toDate_toUnitGranularity_(void *obj, void *
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSCalendar_rangeOfWeekendStartDate_interval_containingDate_(void *obj, void *datep, void *tip, void *date) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeOfWeekendStartDate:interval:containingDate:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeOfWeekendStartDate:interval:containingDate:", rangeOfWeekendStartDate:interval:containingDate:);
   void *out_slot_0 = objc2_unwrap(datep);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void **, void *, void *);
@@ -4275,12 +3311,7 @@ int32_t objc2_NSCalendar_rangeOfWeekendStartDate_interval_containingDate_(void *
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSCalendar_nextWeekendStartDate_interval_options_afterDate_(void *obj, void *datep, void *tip, int64_t options, void *date) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("nextWeekendStartDate:interval:options:afterDate:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("nextWeekendStartDate:interval:options:afterDate:", nextWeekendStartDate:interval:options:afterDate:);
   void *out_slot_0 = objc2_unwrap(datep);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void **, void *, uint64_t, void *);
@@ -4293,42 +3324,27 @@ int32_t objc2_NSCalendar_nextWeekendStartDate_interval_options_afterDate_(void *
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSCalendar_components_fromDateComponents_toDateComponents_options_(void *obj, int64_t unit_flags, void *starting_date_comp, void *result_date_comp, int64_t options) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("components:fromDateComponents:toDateComponents:options:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("components:fromDateComponents:toDateComponents:options:", components:fromDateComponents:toDateComponents:options:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, void *, void *, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)unit_flags, objc2_unwrap(starting_date_comp), objc2_unwrap(result_date_comp), (uint64_t)options), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)unit_flags, objc2_unwrap(starting_date_comp), objc2_unwrap(result_date_comp), (uint64_t)options)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSCalendar_dateByAddingUnit_value_toDate_options_(void *obj, int64_t unit, int64_t value, void *date, int64_t options) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("dateByAddingUnit:value:toDate:options:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("dateByAddingUnit:value:toDate:options:", dateByAddingUnit:value:toDate:options:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, int64_t, void *, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)unit, value, objc2_unwrap(date), (uint64_t)options), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)unit, value, objc2_unwrap(date), (uint64_t)options)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSCalendar_enumerateDatesStartingAfterDate_matchingComponents_options_usingBlock_(void *obj, void *start, void *comps, int64_t opts, void *block) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("enumerateDatesStartingAfterDate:matchingComponents:options:usingBlock:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("enumerateDatesStartingAfterDate:matchingComponents:options:usingBlock:", enumerateDatesStartingAfterDate:matchingComponents:options:usingBlock:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(start), objc2_unwrap(comps), (uint64_t)opts, objc2_unwrap(block));
@@ -4338,42 +3354,27 @@ void objc2_NSCalendar_enumerateDatesStartingAfterDate_matchingComponents_options
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSCalendar_dateBySettingUnit_value_ofDate_options_(void *obj, int64_t unit, int64_t v, void *date, int64_t opts) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("dateBySettingUnit:value:ofDate:options:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("dateBySettingUnit:value:ofDate:options:", dateBySettingUnit:value:ofDate:options:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, int64_t, void *, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)unit, v, objc2_unwrap(date), (uint64_t)opts), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)unit, v, objc2_unwrap(date), (uint64_t)opts)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSCalendar_dateBySettingHour_minute_second_ofDate_options_(void *obj, int64_t h, int64_t m, int64_t s, void *date, int64_t opts) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("dateBySettingHour:minute:second:ofDate:options:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("dateBySettingHour:minute:second:ofDate:options:", dateBySettingHour:minute:second:ofDate:options:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, int64_t, int64_t, void *, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, h, m, s, objc2_unwrap(date), (uint64_t)opts), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, h, m, s, objc2_unwrap(date), (uint64_t)opts)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSCharacterSet_characterIsMember_(void *obj, int32_t a_character) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("characterIsMember:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("characterIsMember:", characterIsMember:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, int32_t);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, a_character) ? 1 : 0;
@@ -4383,12 +3384,7 @@ int32_t objc2_NSCharacterSet_characterIsMember_(void *obj, int32_t a_character) 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSCharacterSet_longCharacterIsMember_(void *obj, int32_t the_long_char) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("longCharacterIsMember:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("longCharacterIsMember:", longCharacterIsMember:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, int32_t);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, the_long_char) ? 1 : 0;
@@ -4398,12 +3394,7 @@ int32_t objc2_NSCharacterSet_longCharacterIsMember_(void *obj, int32_t the_long_
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSCharacterSet_hasMemberInPlane_(void *obj, int32_t the_plane) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("hasMemberInPlane:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("hasMemberInPlane:", hasMemberInPlane:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, int32_t);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, the_plane) ? 1 : 0;
@@ -4413,12 +3404,7 @@ int32_t objc2_NSCharacterSet_hasMemberInPlane_(void *obj, int32_t the_plane) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSCoder_encodeValueOfObjCType_at_(void *obj, void *type_, void *addr) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("encodeValueOfObjCType:at:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("encodeValueOfObjCType:at:", encodeValueOfObjCType:at:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, type_, addr);
@@ -4428,12 +3414,7 @@ void objc2_NSCoder_encodeValueOfObjCType_at_(void *obj, void *type_, void *addr)
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSCoder_decodeValueOfObjCType_at_size_(void *obj, void *type_, void *data, int64_t size) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("decodeValueOfObjCType:at:size:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("decodeValueOfObjCType:at:size:", decodeValueOfObjCType:at:size:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, type_, data, (uint64_t)size);
@@ -4443,12 +3424,7 @@ void objc2_NSCoder_decodeValueOfObjCType_at_size_(void *obj, void *type_, void *
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSCoder_encodeArrayOfObjCType_count_at_(void *obj, void *type_, int64_t count, void *array) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("encodeArrayOfObjCType:count:at:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("encodeArrayOfObjCType:count:at:", encodeArrayOfObjCType:count:at:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, type_, (uint64_t)count, array);
@@ -4458,12 +3434,7 @@ void objc2_NSCoder_encodeArrayOfObjCType_count_at_(void *obj, void *type_, int64
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSCoder_decodeArrayOfObjCType_count_at_(void *obj, void *item_type, int64_t count, void *array) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("decodeArrayOfObjCType:count:at:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("decodeArrayOfObjCType:count:at:", decodeArrayOfObjCType:count:at:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, item_type, (uint64_t)count, array);
@@ -4473,12 +3444,7 @@ void objc2_NSCoder_decodeArrayOfObjCType_count_at_(void *obj, void *item_type, i
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSCoder_decodeBytesWithReturnedLength_(void *obj, void *lengthp) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("decodeBytesWithReturnedLength:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("decodeBytesWithReturnedLength:", decodeBytesWithReturnedLength:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, lengthp);
@@ -4488,12 +3454,7 @@ void *objc2_NSCoder_decodeBytesWithReturnedLength_(void *obj, void *lengthp) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSCoder_encodeFloat_forKey_(void *obj, double value, void *key) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("encodeFloat:forKey:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("encodeFloat:forKey:", encodeFloat:forKey:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, float, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (float)value, objc2_unwrap(key));
@@ -4503,12 +3464,7 @@ void objc2_NSCoder_encodeFloat_forKey_(void *obj, double value, void *key) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSCoder_encodeBytes_length_forKey_(void *obj, void *bytes, int64_t length, void *key) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("encodeBytes:length:forKey:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("encodeBytes:length:forKey:", encodeBytes:length:forKey:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, bytes, (uint64_t)length, objc2_unwrap(key));
@@ -4518,27 +3474,17 @@ void objc2_NSCoder_encodeBytes_length_forKey_(void *obj, void *bytes, int64_t le
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_NSCoder_decodeFloatForKey_(void *obj, void *key) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("decodeFloatForKey:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("decodeFloatForKey:", decodeFloatForKey:);
   OBJC2_TRY
   typedef float (*Send)(void *, void *, void *);
-  return (double)((Send)OBJC2_MSGSEND_FPRET)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(key));
+  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(key));
   OBJC2_END_CATCH_RET(0.0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSCoder_decodeBytesForKey_returnedLength_(void *obj, void *key, void *lengthp) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("decodeBytesForKey:returnedLength:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("decodeBytesForKey:returnedLength:", decodeBytesForKey:returnedLength:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(key), lengthp);
@@ -4548,12 +3494,7 @@ void *objc2_NSCoder_decodeBytesForKey_returnedLength_(void *obj, void *key, void
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSCoder_decodeBytesWithMinimumLength_(void *obj, int64_t length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("decodeBytesWithMinimumLength:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("decodeBytesWithMinimumLength:", decodeBytesWithMinimumLength:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)length);
@@ -4563,12 +3504,7 @@ void *objc2_NSCoder_decodeBytesWithMinimumLength_(void *obj, int64_t length) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSCoder_decodeBytesForKey_minimumLength_(void *obj, void *key, int64_t length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("decodeBytesForKey:minimumLength:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("decodeBytesForKey:minimumLength:", decodeBytesForKey:minimumLength:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(key), (uint64_t)length);
@@ -4578,57 +3514,37 @@ void *objc2_NSCoder_decodeBytesForKey_minimumLength_(void *obj, void *key, int64
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSCoder_decodeObjectOfClass_forKey_(void *obj, void *a_class, void *key) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("decodeObjectOfClass:forKey:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("decodeObjectOfClass:forKey:", decodeObjectOfClass:forKey:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, a_class, objc2_unwrap(key)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, a_class, objc2_unwrap(key))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSCoder_decodeArrayOfObjectsOfClass_forKey_(void *obj, void *cls, void *key) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("decodeArrayOfObjectsOfClass:forKey:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("decodeArrayOfObjectsOfClass:forKey:", decodeArrayOfObjectsOfClass:forKey:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, cls, objc2_unwrap(key)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, cls, objc2_unwrap(key))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSCoder_decodeDictionaryWithKeysOfClass_objectsOfClass_forKey_(void *obj, void *key_cls, void *object_cls, void *key) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("decodeDictionaryWithKeysOfClass:objectsOfClass:forKey:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("decodeDictionaryWithKeysOfClass:objectsOfClass:forKey:", decodeDictionaryWithKeysOfClass:objectsOfClass:forKey:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, key_cls, object_cls, objc2_unwrap(key)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, key_cls, object_cls, objc2_unwrap(key))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSCoder_decodeValueOfObjCType_at_(void *obj, void *type_, void *data) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("decodeValueOfObjCType:at:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("decodeValueOfObjCType:at:", decodeValueOfObjCType:at:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, type_, data);
@@ -4638,12 +3554,7 @@ void objc2_NSCoder_decodeValueOfObjCType_at_(void *obj, void *type_, void *data)
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSCoder_encodeRect_forKey_(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3, void *key) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("encodeRect:forKey:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("encodeRect:forKey:", encodeRect:forKey:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -4658,44 +3569,29 @@ void objc2_NSCoder_encodeRect_forKey_(void *obj, double rect_f0, double rect_f1,
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_NSCoder_decodePointForKey__f0(void *obj, void *key) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("decodePointForKey:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("decodePointForKey:", decodePointForKey:);
   OBJC2_TRY
   typedef objc2_struct_CGPoint (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(key)).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(key)).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_NSCoder_decodePointForKey__f1(void *obj, void *key) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("decodePointForKey:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("decodePointForKey:", decodePointForKey:);
   OBJC2_TRY
   typedef objc2_struct_CGPoint (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(key)).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(key)).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_NSCoder_decodePointForKey__pack(void *obj, void *key) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("decodePointForKey:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("decodePointForKey:", decodePointForKey:);
   objc2_set_lane_f64(1, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGPoint (*Send)(void *, void *, void *);
-  objc2_struct_CGPoint s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(key));
+  objc2_struct_CGPoint s = OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(key));
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
   OBJC2_END_CATCH_RET(0.0)
@@ -4704,44 +3600,29 @@ double objc2_NSCoder_decodePointForKey__pack(void *obj, void *key) {
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_NSCoder_decodeSizeForKey__f0(void *obj, void *key) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("decodeSizeForKey:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("decodeSizeForKey:", decodeSizeForKey:);
   OBJC2_TRY
   typedef objc2_struct_CGSize (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(key)).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGSize, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(key)).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_NSCoder_decodeSizeForKey__f1(void *obj, void *key) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("decodeSizeForKey:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("decodeSizeForKey:", decodeSizeForKey:);
   OBJC2_TRY
   typedef objc2_struct_CGSize (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(key)).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGSize, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(key)).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_NSCoder_decodeSizeForKey__pack(void *obj, void *key) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("decodeSizeForKey:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("decodeSizeForKey:", decodeSizeForKey:);
   objc2_set_lane_f64(1, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGSize (*Send)(void *, void *, void *);
-  objc2_struct_CGSize s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(key));
+  objc2_struct_CGSize s = OBJC2_SEND_STRUCT(objc2_struct_CGSize, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(key));
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
   OBJC2_END_CATCH_RET(0.0)
@@ -4750,74 +3631,49 @@ double objc2_NSCoder_decodeSizeForKey__pack(void *obj, void *key) {
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_NSCoder_decodeRectForKey__f0(void *obj, void *key) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("decodeRectForKey:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("decodeRectForKey:", decodeRectForKey:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(key)).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(key)).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_NSCoder_decodeRectForKey__f1(void *obj, void *key) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("decodeRectForKey:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("decodeRectForKey:", decodeRectForKey:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(key)).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(key)).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_NSCoder_decodeRectForKey__f2(void *obj, void *key) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("decodeRectForKey:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("decodeRectForKey:", decodeRectForKey:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(key)).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(key)).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_NSCoder_decodeRectForKey__f3(void *obj, void *key) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("decodeRectForKey:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("decodeRectForKey:", decodeRectForKey:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(key)).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(key)).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_NSCoder_decodeRectForKey__pack(void *obj, void *key) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("decodeRectForKey:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("decodeRectForKey:", decodeRectForKey:);
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, void *);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(key));
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(key));
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -4828,59 +3684,51 @@ double objc2_NSCoder_decodeRectForKey__pack(void *obj, void *key) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSData_getBytes_range_(void *obj, void *buffer, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getBytes:range:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getBytes:range:", getBytes:range:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void *, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, buffer, range_location, range_length);
+  typedef void (*Send)(void *, void *, void *, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, buffer, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSData_rangeOfData_options_range__location(void *obj, void *data_to_find, int64_t mask, int64_t search_range_location, int64_t search_range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeOfData:options:range:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeOfData:options:range:", rangeOfData:options:range:);
+  objc2_struct__NSRange search_range;
+  search_range.location = search_range_location;
+  search_range.length = search_range_length;
   OBJC2_TRY
-  typedef objc2_struct__NSRange (*Send)(void *, void *, void *, uint64_t, int64_t, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(data_to_find), (uint64_t)mask, search_range_location, search_range_length).location;
+  typedef objc2_struct__NSRange (*Send)(void *, void *, void *, uint64_t, objc2_struct__NSRange);
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(data_to_find), (uint64_t)mask, search_range).location;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSData_rangeOfData_options_range__length(void *obj, void *data_to_find, int64_t mask, int64_t search_range_location, int64_t search_range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeOfData:options:range:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeOfData:options:range:", rangeOfData:options:range:);
+  objc2_struct__NSRange search_range;
+  search_range.location = search_range_location;
+  search_range.length = search_range_length;
   OBJC2_TRY
-  typedef objc2_struct__NSRange (*Send)(void *, void *, void *, uint64_t, int64_t, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(data_to_find), (uint64_t)mask, search_range_location, search_range_length).length;
+  typedef objc2_struct__NSRange (*Send)(void *, void *, void *, uint64_t, objc2_struct__NSRange);
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(data_to_find), (uint64_t)mask, search_range).length;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSData_rangeOfData_options_range__pack(void *obj, void *data_to_find, int64_t mask, int64_t search_range_location, int64_t search_range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeOfData:options:range:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeOfData:options:range:", rangeOfData:options:range:);
+  objc2_struct__NSRange search_range;
+  search_range.location = search_range_location;
+  search_range.length = search_range_length;
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
-  typedef objc2_struct__NSRange (*Send)(void *, void *, void *, uint64_t, int64_t, int64_t);
-  objc2_struct__NSRange s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(data_to_find), (uint64_t)mask, search_range_location, search_range_length);
+  typedef objc2_struct__NSRange (*Send)(void *, void *, void *, uint64_t, objc2_struct__NSRange);
+  objc2_struct__NSRange s = OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(data_to_find), (uint64_t)mask, search_range);
   objc2_set_lane_i64(1, (int64_t)(s.length));
   return (int64_t)(s.location);
   OBJC2_END_CATCH_RET(0)
@@ -4895,27 +3743,17 @@ void *objc2_NSData_dataWithBytesNoCopy_length_freeWhenDone_(void *bytes, int64_t
     objc2_c_ = (void *)objc_getClass("NSData");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("dataWithBytesNoCopy:length:freeWhenDone:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("dataWithBytesNoCopy:length:freeWhenDone:", dataWithBytesNoCopy:length:freeWhenDone:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, bytes, (uint64_t)length, (objc2_BOOL)b), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, bytes, (uint64_t)length, (objc2_BOOL)(b != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSData_initWithBytes_length_(void *obj, void *bytes, int64_t length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBytes:length:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBytes:length:", initWithBytes:length:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes, (uint64_t)length), OBJC2_FAMILY_INIT);
@@ -4925,12 +3763,7 @@ void *objc2_NSData_initWithBytes_length_(void *obj, void *bytes, int64_t length)
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSData_initWithBytesNoCopy_length_(void *obj, void *bytes, int64_t length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBytesNoCopy:length:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBytesNoCopy:length:", initWithBytesNoCopy:length:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes, (uint64_t)length), OBJC2_FAMILY_INIT);
@@ -4940,27 +3773,17 @@ void *objc2_NSData_initWithBytesNoCopy_length_(void *obj, void *bytes, int64_t l
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSData_initWithBytesNoCopy_length_freeWhenDone_(void *obj, void *bytes, int64_t length, int32_t b) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBytesNoCopy:length:freeWhenDone:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBytesNoCopy:length:freeWhenDone:", initWithBytesNoCopy:length:freeWhenDone:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes, (uint64_t)length, (objc2_BOOL)b), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes, (uint64_t)length, (objc2_BOOL)(b != 0)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSData_initWithBytesNoCopy_length_deallocator_(void *obj, void *bytes, int64_t length, void *deallocator) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBytesNoCopy:length:deallocator:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBytesNoCopy:length:deallocator:", initWithBytesNoCopy:length:deallocator:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes, (uint64_t)length, objc2_unwrap(deallocator)), OBJC2_FAMILY_INIT);
@@ -4970,30 +3793,26 @@ void *objc2_NSData_initWithBytesNoCopy_length_deallocator_(void *obj, void *byte
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSMutableData_replaceBytesInRange_withBytes_(void *obj, int64_t range_location, int64_t range_length, void *bytes) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("replaceBytesInRange:withBytes:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("replaceBytesInRange:withBytes:", replaceBytesInRange:withBytes:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int64_t, int64_t, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range_location, range_length, bytes);
+  typedef void (*Send)(void *, void *, objc2_struct__NSRange, void *);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range, bytes);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSMutableData_replaceBytesInRange_withBytes_length_(void *obj, int64_t range_location, int64_t range_length, void *replacement_bytes, int64_t replacement_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("replaceBytesInRange:withBytes:length:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("replaceBytesInRange:withBytes:length:", replaceBytesInRange:withBytes:length:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int64_t, int64_t, void *, uint64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range_location, range_length, replacement_bytes, (uint64_t)replacement_length);
+  typedef void (*Send)(void *, void *, objc2_struct__NSRange, void *, uint64_t);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range, replacement_bytes, (uint64_t)replacement_length);
   OBJC2_END_CATCH_VOID
 }
 
@@ -5006,27 +3825,17 @@ void *objc2_NSMutableData_dataWithBytesNoCopy_length_freeWhenDone_(void *bytes, 
     objc2_c_ = (void *)objc_getClass("NSMutableData");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("dataWithBytesNoCopy:length:freeWhenDone:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("dataWithBytesNoCopy:length:freeWhenDone:", dataWithBytesNoCopy:length:freeWhenDone:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, bytes, (uint64_t)length, (objc2_BOOL)b), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, bytes, (uint64_t)length, (objc2_BOOL)(b != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSMutableData_initWithBytes_length_(void *obj, void *bytes, int64_t length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBytes:length:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBytes:length:", initWithBytes:length:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes, (uint64_t)length), OBJC2_FAMILY_INIT);
@@ -5036,12 +3845,7 @@ void *objc2_NSMutableData_initWithBytes_length_(void *obj, void *bytes, int64_t 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSMutableData_initWithBytesNoCopy_length_(void *obj, void *bytes, int64_t length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBytesNoCopy:length:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBytesNoCopy:length:", initWithBytesNoCopy:length:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes, (uint64_t)length), OBJC2_FAMILY_INIT);
@@ -5051,27 +3855,17 @@ void *objc2_NSMutableData_initWithBytesNoCopy_length_(void *obj, void *bytes, in
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSMutableData_initWithBytesNoCopy_length_freeWhenDone_(void *obj, void *bytes, int64_t length, int32_t b) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBytesNoCopy:length:freeWhenDone:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBytesNoCopy:length:freeWhenDone:", initWithBytesNoCopy:length:freeWhenDone:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes, (uint64_t)length, (objc2_BOOL)b), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes, (uint64_t)length, (objc2_BOOL)(b != 0)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSMutableData_initWithBytesNoCopy_length_deallocator_(void *obj, void *bytes, int64_t length, void *deallocator) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBytesNoCopy:length:deallocator:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBytesNoCopy:length:deallocator:", initWithBytesNoCopy:length:deallocator:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes, (uint64_t)length, objc2_unwrap(deallocator)), OBJC2_FAMILY_INIT);
@@ -5087,27 +3881,17 @@ void *objc2_NSPurgeableData_dataWithBytesNoCopy_length_freeWhenDone_(void *bytes
     objc2_c_ = (void *)objc_getClass("NSPurgeableData");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("dataWithBytesNoCopy:length:freeWhenDone:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("dataWithBytesNoCopy:length:freeWhenDone:", dataWithBytesNoCopy:length:freeWhenDone:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, bytes, (uint64_t)length, (objc2_BOOL)b), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, bytes, (uint64_t)length, (objc2_BOOL)(b != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSPurgeableData_initWithBytes_length_(void *obj, void *bytes, int64_t length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBytes:length:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBytes:length:", initWithBytes:length:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes, (uint64_t)length), OBJC2_FAMILY_INIT);
@@ -5117,12 +3901,7 @@ void *objc2_NSPurgeableData_initWithBytes_length_(void *obj, void *bytes, int64_
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSPurgeableData_initWithBytesNoCopy_length_(void *obj, void *bytes, int64_t length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBytesNoCopy:length:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBytesNoCopy:length:", initWithBytesNoCopy:length:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes, (uint64_t)length), OBJC2_FAMILY_INIT);
@@ -5132,27 +3911,17 @@ void *objc2_NSPurgeableData_initWithBytesNoCopy_length_(void *obj, void *bytes, 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSPurgeableData_initWithBytesNoCopy_length_freeWhenDone_(void *obj, void *bytes, int64_t length, int32_t b) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBytesNoCopy:length:freeWhenDone:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBytesNoCopy:length:freeWhenDone:", initWithBytesNoCopy:length:freeWhenDone:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes, (uint64_t)length, (objc2_BOOL)b), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes, (uint64_t)length, (objc2_BOOL)(b != 0)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSPurgeableData_initWithBytesNoCopy_length_deallocator_(void *obj, void *bytes, int64_t length, void *deallocator) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBytesNoCopy:length:deallocator:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBytesNoCopy:length:deallocator:", initWithBytesNoCopy:length:deallocator:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes, (uint64_t)length, objc2_unwrap(deallocator)), OBJC2_FAMILY_INIT);
@@ -5162,145 +3931,120 @@ void *objc2_NSPurgeableData_initWithBytesNoCopy_length_deallocator_(void *obj, v
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSAttributedString_attributesAtIndex_effectiveRange_(void *obj, int64_t location) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("attributesAtIndex:effectiveRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("attributesAtIndex:effectiveRange:", attributesAtIndex:effectiveRange:);
   objc2_struct__NSRange range;
   __builtin_memset(&range, 0, sizeof(range));
   objc2_set_lane_i64(0, (int64_t)(range.location));
   objc2_set_lane_i64(1, (int64_t)(range.length));
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, void *);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)location, (void *)&range);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)location, (void *)&range));
   objc2_set_lane_i64(0, (int64_t)(range.location));
   objc2_set_lane_i64(1, (int64_t)(range.length));
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSAttributedString_attribute_atIndex_effectiveRange_(void *obj, void *attr_name, int64_t location) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("attribute:atIndex:effectiveRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("attribute:atIndex:effectiveRange:", attribute:atIndex:effectiveRange:);
   objc2_struct__NSRange range;
   __builtin_memset(&range, 0, sizeof(range));
   objc2_set_lane_i64(0, (int64_t)(range.location));
   objc2_set_lane_i64(1, (int64_t)(range.length));
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, void *);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(attr_name), (uint64_t)location, (void *)&range);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(attr_name), (uint64_t)location, (void *)&range));
   objc2_set_lane_i64(0, (int64_t)(range.location));
   objc2_set_lane_i64(1, (int64_t)(range.length));
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSAttributedString_attributesAtIndex_longestEffectiveRange_inRange_(void *obj, int64_t location, int64_t range_limit_location, int64_t range_limit_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("attributesAtIndex:longestEffectiveRange:inRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("attributesAtIndex:longestEffectiveRange:inRange:", attributesAtIndex:longestEffectiveRange:inRange:);
   objc2_struct__NSRange range;
   __builtin_memset(&range, 0, sizeof(range));
+  objc2_struct__NSRange range_limit;
+  range_limit.location = range_limit_location;
+  range_limit.length = range_limit_length;
   objc2_set_lane_i64(0, (int64_t)(range.location));
   objc2_set_lane_i64(1, (int64_t)(range.length));
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, uint64_t, void *, int64_t, int64_t);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)location, (void *)&range, range_limit_location, range_limit_length);
+  typedef void * (*Send)(void *, void *, uint64_t, void *, objc2_struct__NSRange);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)location, (void *)&range, range_limit));
   objc2_set_lane_i64(0, (int64_t)(range.location));
   objc2_set_lane_i64(1, (int64_t)(range.length));
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSAttributedString_attribute_atIndex_longestEffectiveRange_inRange_(void *obj, void *attr_name, int64_t location, int64_t range_limit_location, int64_t range_limit_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("attribute:atIndex:longestEffectiveRange:inRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("attribute:atIndex:longestEffectiveRange:inRange:", attribute:atIndex:longestEffectiveRange:inRange:);
   objc2_struct__NSRange range;
   __builtin_memset(&range, 0, sizeof(range));
+  objc2_struct__NSRange range_limit;
+  range_limit.location = range_limit_location;
+  range_limit.length = range_limit_length;
   objc2_set_lane_i64(0, (int64_t)(range.location));
   objc2_set_lane_i64(1, (int64_t)(range.length));
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, uint64_t, void *, int64_t, int64_t);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(attr_name), (uint64_t)location, (void *)&range, range_limit_location, range_limit_length);
+  typedef void * (*Send)(void *, void *, void *, uint64_t, void *, objc2_struct__NSRange);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(attr_name), (uint64_t)location, (void *)&range, range_limit));
   objc2_set_lane_i64(0, (int64_t)(range.location));
   objc2_set_lane_i64(1, (int64_t)(range.length));
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSAttributedString_enumerateAttributesInRange_options_usingBlock_(void *obj, int64_t enumeration_range_location, int64_t enumeration_range_length, int64_t opts, void *block) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("enumerateAttributesInRange:options:usingBlock:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("enumerateAttributesInRange:options:usingBlock:", enumerateAttributesInRange:options:usingBlock:);
+  objc2_struct__NSRange enumeration_range;
+  enumeration_range.location = enumeration_range_location;
+  enumeration_range.length = enumeration_range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int64_t, int64_t, uint64_t, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, enumeration_range_location, enumeration_range_length, (uint64_t)opts, objc2_unwrap(block));
+  typedef void (*Send)(void *, void *, objc2_struct__NSRange, uint64_t, void *);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, enumeration_range, (uint64_t)opts, objc2_unwrap(block));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSAttributedString_enumerateAttribute_inRange_options_usingBlock_(void *obj, void *attr_name, int64_t enumeration_range_location, int64_t enumeration_range_length, int64_t opts, void *block) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("enumerateAttribute:inRange:options:usingBlock:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("enumerateAttribute:inRange:options:usingBlock:", enumerateAttribute:inRange:options:usingBlock:);
+  objc2_struct__NSRange enumeration_range;
+  enumeration_range.location = enumeration_range_location;
+  enumeration_range.length = enumeration_range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void *, int64_t, int64_t, uint64_t, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(attr_name), enumeration_range_location, enumeration_range_length, (uint64_t)opts, objc2_unwrap(block));
+  typedef void (*Send)(void *, void *, void *, objc2_struct__NSRange, uint64_t, void *);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(attr_name), enumeration_range, (uint64_t)opts, objc2_unwrap(block));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSMutableAttributedString_addAttribute_value_range_(void *obj, void *name, void *value, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addAttribute:value:range:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addAttribute:value:range:", addAttribute:value:range:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void *, void *, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(name), objc2_unwrap(value), range_location, range_length);
+  typedef void (*Send)(void *, void *, void *, void *, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(name), objc2_unwrap(value), range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSMutableAttributedString_initWithFormat_options_locale_arguments_(void *obj, void *format, int64_t options, void *locale, void *arguments) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithFormat:options:locale:arguments:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithFormat:options:locale:arguments:", initWithFormat:options:locale:arguments:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(format), (uint64_t)options, objc2_unwrap(locale), arguments), OBJC2_FAMILY_INIT);
@@ -5310,12 +4054,7 @@ void *objc2_NSMutableAttributedString_initWithFormat_options_locale_arguments_(v
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSAttributedStringMarkdownSourcePosition_initWithStartLine_startColumn_endLine_endColumn_(void *obj, int64_t start_line, int64_t start_column, int64_t end_line, int64_t end_column) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithStartLine:startColumn:endLine:endColumn:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithStartLine:startColumn:endLine:endColumn:", initWithStartLine:startColumn:endLine:endColumn:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, int64_t, int64_t, int64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, start_line, start_column, end_line, end_column), OBJC2_FAMILY_INIT);
@@ -5325,44 +4064,29 @@ void *objc2_NSAttributedStringMarkdownSourcePosition_initWithStartLine_startColu
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSAttributedStringMarkdownSourcePosition_rangeInString__location(void *obj, void *string) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeInString:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeInString:", rangeInString:);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(string)).location;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(string)).location;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSAttributedStringMarkdownSourcePosition_rangeInString__length(void *obj, void *string) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeInString:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeInString:", rangeInString:);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(string)).length;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(string)).length;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSAttributedStringMarkdownSourcePosition_rangeInString__pack(void *obj, void *string) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeInString:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeInString:", rangeInString:);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, void *);
-  objc2_struct__NSRange s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(string));
+  objc2_struct__NSRange s = OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(string));
   objc2_set_lane_i64(1, (int64_t)(s.length));
   return (int64_t)(s.location);
   OBJC2_END_CATCH_RET(0)
@@ -5377,27 +4101,17 @@ void *objc2_NSPresentationIntent_tableIntentWithIdentity_columnCount_alignments_
     objc2_c_ = (void *)objc_getClass("NSPresentationIntent");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tableIntentWithIdentity:columnCount:alignments:nestedInsideIntent:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tableIntentWithIdentity:columnCount:alignments:nestedInsideIntent:", tableIntentWithIdentity:columnCount:alignments:nestedInsideIntent:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, int64_t, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, identity, column_count, objc2_unwrap(alignments), objc2_unwrap(parent)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, identity, column_count, objc2_unwrap(alignments), objc2_unwrap(parent))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSFormatter_getObjectValue_forString_errorDescription_(void *obj, void *obj_0, void *string) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getObjectValue:forString:errorDescription:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getObjectValue:forString:errorDescription:", getObjectValue:forString:errorDescription:);
   void *out_slot_0 = objc2_unwrap(obj_0);
   void *slot = 0;
   OBJC2_TRY
@@ -5412,12 +4126,7 @@ int32_t objc2_NSFormatter_getObjectValue_forString_errorDescription_(void *obj, 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSFormatter_isPartialStringValid_newEditingString_errorDescription_(void *obj, void *partial_string, void *new_string) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("isPartialStringValid:newEditingString:errorDescription:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("isPartialStringValid:newEditingString:errorDescription:", isPartialStringValid:newEditingString:errorDescription:);
   void *out_slot_0 = objc2_unwrap(new_string);
   void *slot = 0;
   OBJC2_TRY
@@ -5432,21 +4141,19 @@ int32_t objc2_NSFormatter_isPartialStringValid_newEditingString_errorDescription
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSFormatter_isPartialStringValid_proposedSelectedRange_originalString_originalSelectedRange_errorDescription_(void *obj, void *partial_string_ptr, void *orig_string, int64_t orig_sel_range_location, int64_t orig_sel_range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("isPartialStringValid:proposedSelectedRange:originalString:originalSelectedRange:errorDescription:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("isPartialStringValid:proposedSelectedRange:originalString:originalSelectedRange:errorDescription:", isPartialStringValid:proposedSelectedRange:originalString:originalSelectedRange:errorDescription:);
   objc2_struct__NSRange proposed_sel_range_ptr;
   __builtin_memset(&proposed_sel_range_ptr, 0, sizeof(proposed_sel_range_ptr));
+  objc2_struct__NSRange orig_sel_range;
+  orig_sel_range.location = orig_sel_range_location;
+  orig_sel_range.length = orig_sel_range_length;
   void *out_slot_0 = objc2_unwrap(partial_string_ptr);
   objc2_set_lane_i64(0, (int64_t)(proposed_sel_range_ptr.location));
   objc2_set_lane_i64(1, (int64_t)(proposed_sel_range_ptr.length));
   void *slot = 0;
   OBJC2_TRY
-  typedef objc2_BOOL (*Send)(void *, void *, void **, void *, void *, int64_t, int64_t, void **);
-  objc2_BOOL r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, &out_slot_0, (void *)&proposed_sel_range_ptr, objc2_unwrap(orig_string), orig_sel_range_location, orig_sel_range_length, &slot);
+  typedef objc2_BOOL (*Send)(void *, void *, void **, void *, void *, objc2_struct__NSRange, void **);
+  objc2_BOOL r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, &out_slot_0, (void *)&proposed_sel_range_ptr, objc2_unwrap(orig_string), orig_sel_range, &slot);
   objc2_stash_out_id(0, out_slot_0);
   objc2_set_lane_i64(0, (int64_t)(proposed_sel_range_ptr.location));
   objc2_set_lane_i64(1, (int64_t)(proposed_sel_range_ptr.length));
@@ -5458,12 +4165,7 @@ int32_t objc2_NSFormatter_isPartialStringValid_proposedSelectedRange_originalStr
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSDateFormatter_getObjectValue_forString_range_error_(void *obj, void *obj_0, void *string) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getObjectValue:forString:range:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getObjectValue:forString:range:error:", getObjectValue:forString:range:error:);
   objc2_struct__NSRange rangep;
   __builtin_memset(&rangep, 0, sizeof(rangep));
   void *out_slot_0 = objc2_unwrap(obj_0);
@@ -5484,57 +4186,37 @@ int32_t objc2_NSDateFormatter_getObjectValue_forString_range_error_(void *obj, v
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSMassFormatter_stringFromValue_unit_(void *obj, double value, int64_t unit) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("stringFromValue:unit:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("stringFromValue:unit:", stringFromValue:unit:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, double, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value, unit), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value, unit)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSMassFormatter_unitStringFromValue_unit_(void *obj, double value, int64_t unit) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("unitStringFromValue:unit:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("unitStringFromValue:unit:", unitStringFromValue:unit:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, double, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value, unit), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value, unit)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSMassFormatter_unitStringFromKilograms_usedUnit_(void *obj, double number_in_kilograms, void *unitp) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("unitStringFromKilograms:usedUnit:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("unitStringFromKilograms:usedUnit:", unitStringFromKilograms:usedUnit:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, double, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, number_in_kilograms, unitp), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, number_in_kilograms, unitp)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSMassFormatter_getObjectValue_forString_errorDescription_(void *obj, void *obj_0, void *string) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getObjectValue:forString:errorDescription:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getObjectValue:forString:errorDescription:", getObjectValue:forString:errorDescription:);
   void *out_slot_0 = objc2_unwrap(obj_0);
   void *slot = 0;
   OBJC2_TRY
@@ -5549,57 +4231,37 @@ int32_t objc2_NSMassFormatter_getObjectValue_forString_errorDescription_(void *o
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSLengthFormatter_stringFromValue_unit_(void *obj, double value, int64_t unit) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("stringFromValue:unit:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("stringFromValue:unit:", stringFromValue:unit:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, double, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value, unit), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value, unit)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSLengthFormatter_unitStringFromValue_unit_(void *obj, double value, int64_t unit) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("unitStringFromValue:unit:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("unitStringFromValue:unit:", unitStringFromValue:unit:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, double, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value, unit), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value, unit)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSLengthFormatter_unitStringFromMeters_usedUnit_(void *obj, double number_in_meters, void *unitp) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("unitStringFromMeters:usedUnit:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("unitStringFromMeters:usedUnit:", unitStringFromMeters:usedUnit:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, double, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, number_in_meters, unitp), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, number_in_meters, unitp)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSLengthFormatter_getObjectValue_forString_errorDescription_(void *obj, void *obj_0, void *string) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getObjectValue:forString:errorDescription:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getObjectValue:forString:errorDescription:", getObjectValue:forString:errorDescription:);
   void *out_slot_0 = objc2_unwrap(obj_0);
   void *slot = 0;
   OBJC2_TRY
@@ -5614,57 +4276,37 @@ int32_t objc2_NSLengthFormatter_getObjectValue_forString_errorDescription_(void 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSEnergyFormatter_stringFromValue_unit_(void *obj, double value, int64_t unit) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("stringFromValue:unit:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("stringFromValue:unit:", stringFromValue:unit:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, double, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value, unit), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value, unit)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSEnergyFormatter_unitStringFromValue_unit_(void *obj, double value, int64_t unit) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("unitStringFromValue:unit:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("unitStringFromValue:unit:", unitStringFromValue:unit:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, double, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value, unit), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value, unit)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSEnergyFormatter_unitStringFromJoules_usedUnit_(void *obj, double number_in_joules, void *unitp) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("unitStringFromJoules:usedUnit:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("unitStringFromJoules:usedUnit:", unitStringFromJoules:usedUnit:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, double, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, number_in_joules, unitp), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, number_in_joules, unitp)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSEnergyFormatter_getObjectValue_forString_errorDescription_(void *obj, void *obj_0, void *string) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getObjectValue:forString:errorDescription:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getObjectValue:forString:errorDescription:", getObjectValue:forString:errorDescription:);
   void *out_slot_0 = objc2_unwrap(obj_0);
   void *slot = 0;
   OBJC2_TRY
@@ -5679,12 +4321,7 @@ int32_t objc2_NSEnergyFormatter_getObjectValue_forString_errorDescription_(void 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSNumberFormatter_getObjectValue_forString_range_error_(void *obj, void *obj_0, void *string) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getObjectValue:forString:range:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getObjectValue:forString:range:error:", getObjectValue:forString:range:error:);
   objc2_struct__NSRange rangep;
   __builtin_memset(&rangep, 0, sizeof(rangep));
   void *out_slot_0 = objc2_unwrap(obj_0);
@@ -5705,12 +4342,7 @@ int32_t objc2_NSNumberFormatter_getObjectValue_forString_range_error_(void *obj,
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSMeasurement_initWithDoubleValue_unit_(void *obj, double double_value, void *unit) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithDoubleValue:unit:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithDoubleValue:unit:", initWithDoubleValue:unit:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, double, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, double_value, objc2_unwrap(unit)), OBJC2_FAMILY_INIT);
@@ -5726,12 +4358,7 @@ int32_t objc2_NSLocale_windowsLocaleCodeFromLocaleIdentifier_(void *locale_ident
     objc2_c_ = (void *)objc_getClass("NSLocale");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("windowsLocaleCodeFromLocaleIdentifier:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("windowsLocaleCodeFromLocaleIdentifier:", windowsLocaleCodeFromLocaleIdentifier:);
   OBJC2_TRY
   typedef int32_t (*Send)(void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(locale_identifier));
@@ -5741,12 +4368,7 @@ int32_t objc2_NSLocale_windowsLocaleCodeFromLocaleIdentifier_(void *locale_ident
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSPersonNameComponentsFormatter_getObjectValue_forString_errorDescription_(void *obj, void *obj_0, void *string) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getObjectValue:forString:errorDescription:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getObjectValue:forString:errorDescription:", getObjectValue:forString:errorDescription:);
   void *out_slot_0 = objc2_unwrap(obj_0);
   void *slot = 0;
   OBJC2_TRY
@@ -5761,12 +4383,7 @@ int32_t objc2_NSPersonNameComponentsFormatter_getObjectValue_forString_errorDesc
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSScanner_scanInt_(void *obj, void *result) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("scanInt:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("scanInt:", scanInt:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, result) ? 1 : 0;
@@ -5776,12 +4393,7 @@ int32_t objc2_NSScanner_scanInt_(void *obj, void *result) {
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSScanner_scanInteger_(void *obj, void *result) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("scanInteger:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("scanInteger:", scanInteger:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, result) ? 1 : 0;
@@ -5791,12 +4403,7 @@ int32_t objc2_NSScanner_scanInteger_(void *obj, void *result) {
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSScanner_scanLongLong_(void *obj, void *result) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("scanLongLong:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("scanLongLong:", scanLongLong:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, result) ? 1 : 0;
@@ -5806,12 +4413,7 @@ int32_t objc2_NSScanner_scanLongLong_(void *obj, void *result) {
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSScanner_scanUnsignedLongLong_(void *obj, void *result) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("scanUnsignedLongLong:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("scanUnsignedLongLong:", scanUnsignedLongLong:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, result) ? 1 : 0;
@@ -5821,12 +4423,7 @@ int32_t objc2_NSScanner_scanUnsignedLongLong_(void *obj, void *result) {
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSScanner_scanFloat_(void *obj, void *result) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("scanFloat:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("scanFloat:", scanFloat:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, result) ? 1 : 0;
@@ -5836,12 +4433,7 @@ int32_t objc2_NSScanner_scanFloat_(void *obj, void *result) {
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSScanner_scanDouble_(void *obj, void *result) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("scanDouble:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("scanDouble:", scanDouble:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, result) ? 1 : 0;
@@ -5851,12 +4443,7 @@ int32_t objc2_NSScanner_scanDouble_(void *obj, void *result) {
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSScanner_scanHexInt_(void *obj, void *result) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("scanHexInt:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("scanHexInt:", scanHexInt:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, result) ? 1 : 0;
@@ -5866,12 +4453,7 @@ int32_t objc2_NSScanner_scanHexInt_(void *obj, void *result) {
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSScanner_scanHexLongLong_(void *obj, void *result) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("scanHexLongLong:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("scanHexLongLong:", scanHexLongLong:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, result) ? 1 : 0;
@@ -5881,12 +4463,7 @@ int32_t objc2_NSScanner_scanHexLongLong_(void *obj, void *result) {
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSScanner_scanHexFloat_(void *obj, void *result) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("scanHexFloat:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("scanHexFloat:", scanHexFloat:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, result) ? 1 : 0;
@@ -5896,12 +4473,7 @@ int32_t objc2_NSScanner_scanHexFloat_(void *obj, void *result) {
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSScanner_scanHexDouble_(void *obj, void *result) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("scanHexDouble:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("scanHexDouble:", scanHexDouble:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, result) ? 1 : 0;
@@ -5911,12 +4483,7 @@ int32_t objc2_NSScanner_scanHexDouble_(void *obj, void *result) {
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSScanner_scanString_intoString_(void *obj, void *string, void *result) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("scanString:intoString:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("scanString:intoString:", scanString:intoString:);
   void *out_slot_0 = objc2_unwrap(result);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void **);
@@ -5929,12 +4496,7 @@ int32_t objc2_NSScanner_scanString_intoString_(void *obj, void *string, void *re
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSScanner_scanCharactersFromSet_intoString_(void *obj, void *set, void *result) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("scanCharactersFromSet:intoString:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("scanCharactersFromSet:intoString:", scanCharactersFromSet:intoString:);
   void *out_slot_0 = objc2_unwrap(result);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void **);
@@ -5947,12 +4509,7 @@ int32_t objc2_NSScanner_scanCharactersFromSet_intoString_(void *obj, void *set, 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSScanner_scanUpToString_intoString_(void *obj, void *string, void *result) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("scanUpToString:intoString:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("scanUpToString:intoString:", scanUpToString:intoString:);
   void *out_slot_0 = objc2_unwrap(result);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void **);
@@ -5965,12 +4522,7 @@ int32_t objc2_NSScanner_scanUpToString_intoString_(void *obj, void *string, void
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSScanner_scanUpToCharactersFromSet_intoString_(void *obj, void *set, void *result) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("scanUpToCharactersFromSet:intoString:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("scanUpToCharactersFromSet:intoString:", scanUpToCharactersFromSet:intoString:);
   void *out_slot_0 = objc2_unwrap(result);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void **);
@@ -5983,12 +4535,7 @@ int32_t objc2_NSScanner_scanUpToCharactersFromSet_intoString_(void *obj, void *s
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSScanner_scanDecimal_(void *obj, void *dcm) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("scanDecimal:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("scanDecimal:", scanDecimal:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, dcm) ? 1 : 0;
@@ -5998,30 +4545,20 @@ int32_t objc2_NSScanner_scanDecimal_(void *obj, void *dcm) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSDecimalNumberBehaviors_exceptionDuringOperation_error_leftOperand_rightOperand_(void *obj, void *operation, int64_t error, void *left_operand, void *right_operand) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("exceptionDuringOperation:error:leftOperand:rightOperand:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("exceptionDuringOperation:error:leftOperand:rightOperand:", exceptionDuringOperation:error:leftOperand:rightOperand:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, operation, (uint64_t)error, objc2_unwrap(left_operand), objc2_unwrap(right_operand)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, operation, (uint64_t)error, objc2_unwrap(left_operand), objc2_unwrap(right_operand))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSDecimalNumber_initWithMantissa_exponent_isNegative_(void *obj, int64_t mantissa, int32_t exponent, int32_t flag) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithMantissa:exponent:isNegative:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithMantissa:exponent:isNegative:", initWithMantissa:exponent:isNegative:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, int32_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, (uint64_t)mantissa, exponent, (objc2_BOOL)flag), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, (uint64_t)mantissa, exponent, (objc2_BOOL)(flag != 0)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -6040,15 +4577,10 @@ void *objc2_NSDecimalNumber_decimalNumberWithMantissa_exponent_isNegative_(int64
     objc2_c_ = (void *)objc_getClass("NSDecimalNumber");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("decimalNumberWithMantissa:exponent:isNegative:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("decimalNumberWithMantissa:exponent:isNegative:", decimalNumberWithMantissa:exponent:isNegative:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, int32_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)mantissa, exponent, (objc2_BOOL)flag), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)mantissa, exponent, (objc2_BOOL)(flag != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -6058,27 +4590,17 @@ void *objc2_NSDecimalNumber_decimalNumberWithMantissa_exponent_isNegative_(int64
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSDecimalNumber_decimalNumberByMultiplyingByPowerOf10_withBehavior_(void *obj, int32_t power, void *behavior) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("decimalNumberByMultiplyingByPowerOf10:withBehavior:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("decimalNumberByMultiplyingByPowerOf10:withBehavior:", decimalNumberByMultiplyingByPowerOf10:withBehavior:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, power, objc2_unwrap(behavior)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, power, objc2_unwrap(behavior))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSDecimalNumber_initWithBytes_objCType_(void *obj, void *value, void *type_) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBytes:objCType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBytes:objCType:", initWithBytes:objCType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, value, type_), OBJC2_FAMILY_INIT);
@@ -6094,15 +4616,10 @@ void *objc2_NSDecimalNumber_valueWithBytes_objCType_(void *value, void *type_) {
     objc2_c_ = (void *)objc_getClass("NSDecimalNumber");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("valueWithBytes:objCType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("valueWithBytes:objCType:", valueWithBytes:objCType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, value, type_), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, value, type_)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -6115,15 +4632,10 @@ void *objc2_NSDecimalNumber_value_withObjCType_(void *value, void *type_) {
     objc2_c_ = (void *)objc_getClass("NSDecimalNumber");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("value:withObjCType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("value:withObjCType:", value:withObjCType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, value, type_), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, value, type_)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -6136,30 +4648,20 @@ void *objc2_NSDecimalNumber_valueWithPointer_(void *pointer) {
     objc2_c_ = (void *)objc_getClass("NSDecimalNumber");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("valueWithPointer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("valueWithPointer:", valueWithPointer:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, pointer), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, pointer)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSDecimalNumberHandler_initWithRoundingMode_scale_raiseOnExactness_raiseOnOverflow_raiseOnUnderflow_raiseOnDivideByZero_(void *obj, int64_t rounding_mode, int32_t scale, int32_t exact, int32_t overflow, int32_t underflow, int32_t divide_by_zero) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithRoundingMode:scale:raiseOnExactness:raiseOnOverflow:raiseOnUnderflow:raiseOnDivideByZero:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithRoundingMode:scale:raiseOnExactness:raiseOnOverflow:raiseOnUnderflow:raiseOnDivideByZero:", initWithRoundingMode:scale:raiseOnExactness:raiseOnOverflow:raiseOnUnderflow:raiseOnDivideByZero:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, int32_t, objc2_BOOL, objc2_BOOL, objc2_BOOL, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, (uint64_t)rounding_mode, scale, (objc2_BOOL)exact, (objc2_BOOL)overflow, (objc2_BOOL)underflow, (objc2_BOOL)divide_by_zero), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, (uint64_t)rounding_mode, scale, (objc2_BOOL)(exact != 0), (objc2_BOOL)(overflow != 0), (objc2_BOOL)(underflow != 0), (objc2_BOOL)(divide_by_zero != 0)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -6172,15 +4674,10 @@ void *objc2_NSDecimalNumberHandler_decimalNumberHandlerWithRoundingMode_scale_ra
     objc2_c_ = (void *)objc_getClass("NSDecimalNumberHandler");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("decimalNumberHandlerWithRoundingMode:scale:raiseOnExactness:raiseOnOverflow:raiseOnUnderflow:raiseOnDivideByZero:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("decimalNumberHandlerWithRoundingMode:scale:raiseOnExactness:raiseOnOverflow:raiseOnUnderflow:raiseOnDivideByZero:", decimalNumberHandlerWithRoundingMode:scale:raiseOnExactness:raiseOnOverflow:raiseOnUnderflow:raiseOnDivideByZero:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, int32_t, objc2_BOOL, objc2_BOOL, objc2_BOOL, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)rounding_mode, scale, (objc2_BOOL)exact, (objc2_BOOL)overflow, (objc2_BOOL)underflow, (objc2_BOOL)divide_by_zero), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)rounding_mode, scale, (objc2_BOOL)(exact != 0), (objc2_BOOL)(overflow != 0), (objc2_BOOL)(underflow != 0), (objc2_BOOL)(divide_by_zero != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -6193,12 +4690,7 @@ void *objc2_NSError_userInfoValueProviderForDomain_(void *error_domain) {
     objc2_c_ = (void *)objc_getClass("NSError");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInfoValueProviderForDomain:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInfoValueProviderForDomain:", userInfoValueProviderForDomain:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
   return objc2_wrap_block_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(error_domain)));
@@ -6208,12 +4700,7 @@ void *objc2_NSError_userInfoValueProviderForDomain_(void *error_domain) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSRunLoop_getCFRunLoop(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getCFRunLoop");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getCFRunLoop", getCFRunLoop);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -6223,12 +4710,7 @@ void *objc2_NSRunLoop_getCFRunLoop(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSRunLoop_performSelector_target_argument_order_modes_(void *obj, void *a_selector, void *target, void *arg, int64_t order, void *modes) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("performSelector:target:argument:order:modes:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("performSelector:target:argument:order:modes:", performSelector:target:argument:order:modes:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, a_selector, objc2_unwrap(target), objc2_unwrap(arg), (uint64_t)order, objc2_unwrap(modes));
@@ -6238,12 +4720,7 @@ void objc2_NSRunLoop_performSelector_target_argument_order_modes_(void *obj, voi
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSRunLoop_cancelPerformSelector_target_argument_(void *obj, void *a_selector, void *target, void *arg) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("cancelPerformSelector:target:argument:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("cancelPerformSelector:target:argument:", cancelPerformSelector:target:argument:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, a_selector, objc2_unwrap(target), objc2_unwrap(arg));
@@ -6253,27 +4730,17 @@ void objc2_NSRunLoop_cancelPerformSelector_target_argument_(void *obj, void *a_s
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSFileHandle_initWithFileDescriptor_closeOnDealloc_(void *obj, int32_t fd, int32_t closeopt) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithFileDescriptor:closeOnDealloc:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithFileDescriptor:closeOnDealloc:", initWithFileDescriptor:closeOnDealloc:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, fd, (objc2_BOOL)closeopt), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, fd, (objc2_BOOL)(closeopt != 0)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSFileHandle_getOffset_error_(void *obj, void *offset_in_file) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getOffset:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getOffset:error:", getOffset:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void **);
@@ -6286,12 +4753,7 @@ int32_t objc2_NSFileHandle_getOffset_error_(void *obj, void *offset_in_file) {
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSFileHandle_seekToEndReturningOffset_error_(void *obj, void *offset_in_file) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("seekToEndReturningOffset:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("seekToEndReturningOffset:error:", seekToEndReturningOffset:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void **);
@@ -6304,15 +4766,10 @@ int32_t objc2_NSFileHandle_seekToEndReturningOffset_error_(void *obj, void *offs
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSURL_initFileURLWithPath_isDirectory_relativeToURL_(void *obj, void *path, int32_t is_dir, void *base_url) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initFileURLWithPath:isDirectory:relativeToURL:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initFileURLWithPath:isDirectory:relativeToURL:", initFileURLWithPath:isDirectory:relativeToURL:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, objc2_BOOL, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(path), (objc2_BOOL)is_dir, objc2_unwrap(base_url)), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(path), (objc2_BOOL)(is_dir != 0), objc2_unwrap(base_url)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -6325,30 +4782,20 @@ void *objc2_NSURL_fileURLWithPath_isDirectory_relativeToURL_(void *path, int32_t
     objc2_c_ = (void *)objc_getClass("NSURL");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("fileURLWithPath:isDirectory:relativeToURL:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("fileURLWithPath:isDirectory:relativeToURL:", fileURLWithPath:isDirectory:relativeToURL:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, objc2_BOOL, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(path), (objc2_BOOL)is_dir, objc2_unwrap(base_url)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(path), (objc2_BOOL)(is_dir != 0), objc2_unwrap(base_url))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSURL_initFileURLWithFileSystemRepresentation_isDirectory_relativeToURL_(void *obj, void *path, int32_t is_dir, void *base_url) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initFileURLWithFileSystemRepresentation:isDirectory:relativeToURL:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initFileURLWithFileSystemRepresentation:isDirectory:relativeToURL:", initFileURLWithFileSystemRepresentation:isDirectory:relativeToURL:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, objc2_BOOL, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, path, (objc2_BOOL)is_dir, objc2_unwrap(base_url)), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, path, (objc2_BOOL)(is_dir != 0), objc2_unwrap(base_url)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -6361,27 +4808,17 @@ void *objc2_NSURL_fileURLWithFileSystemRepresentation_isDirectory_relativeToURL_
     objc2_c_ = (void *)objc_getClass("NSURL");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("fileURLWithFileSystemRepresentation:isDirectory:relativeToURL:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("fileURLWithFileSystemRepresentation:isDirectory:relativeToURL:", fileURLWithFileSystemRepresentation:isDirectory:relativeToURL:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, objc2_BOOL, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, path, (objc2_BOOL)is_dir, objc2_unwrap(base_url)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, path, (objc2_BOOL)(is_dir != 0), objc2_unwrap(base_url))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSURL_getFileSystemRepresentation_maxLength_(void *obj, void *buffer, int64_t max_buffer_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getFileSystemRepresentation:maxLength:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getFileSystemRepresentation:maxLength:", getFileSystemRepresentation:maxLength:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, uint64_t);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, buffer, (uint64_t)max_buffer_length) ? 1 : 0;
@@ -6391,12 +4828,7 @@ int32_t objc2_NSURL_getFileSystemRepresentation_maxLength_(void *obj, void *buff
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSURL_getResourceValue_forKey_error_(void *obj, void *value, void *key) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getResourceValue:forKey:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getResourceValue:forKey:error:", getResourceValue:forKey:error:);
   void *out_slot_0 = objc2_unwrap(value);
   void *slot = 0;
   OBJC2_TRY
@@ -6411,12 +4843,7 @@ int32_t objc2_NSURL_getResourceValue_forKey_error_(void *obj, void *value, void 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSURL_initByResolvingBookmarkData_options_relativeToURL_bookmarkDataIsStale_error_(void *obj, void *bookmark_data, int64_t options, void *relative_url) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initByResolvingBookmarkData:options:relativeToURL:bookmarkDataIsStale:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initByResolvingBookmarkData:options:relativeToURL:bookmarkDataIsStale:error:", initByResolvingBookmarkData:options:relativeToURL:bookmarkDataIsStale:error:);
   objc2_struct_scalar_b is_stale;
   __builtin_memset(&is_stale, 0, sizeof(is_stale));
   objc2_set_lane_i64(0, (is_stale.value) ? 1 : 0);
@@ -6439,34 +4866,24 @@ void *objc2_NSURL_URLByResolvingBookmarkData_options_relativeToURL_bookmarkDataI
     objc2_c_ = (void *)objc_getClass("NSURL");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("URLByResolvingBookmarkData:options:relativeToURL:bookmarkDataIsStale:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("URLByResolvingBookmarkData:options:relativeToURL:bookmarkDataIsStale:error:", URLByResolvingBookmarkData:options:relativeToURL:bookmarkDataIsStale:error:);
   objc2_struct_scalar_b is_stale;
   __builtin_memset(&is_stale, 0, sizeof(is_stale));
   objc2_set_lane_i64(0, (is_stale.value) ? 1 : 0);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, void *, void *, void **);
-  void *r = ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(bookmark_data), (uint64_t)options, objc2_unwrap(relative_url), (void *)&is_stale, &slot);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(bookmark_data), (uint64_t)options, objc2_unwrap(relative_url), (void *)&is_stale, &slot));
   objc2_set_lane_i64(0, (is_stale.value) ? 1 : 0);
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_ERR_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSURL_getPromisedItemResourceValue_forKey_error_(void *obj, void *value, void *key) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getPromisedItemResourceValue:forKey:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getPromisedItemResourceValue:forKey:error:", getPromisedItemResourceValue:forKey:error:);
   void *out_slot_0 = objc2_unwrap(value);
   void *slot = 0;
   OBJC2_TRY
@@ -6481,12 +4898,7 @@ int32_t objc2_NSURL_getPromisedItemResourceValue_forKey_error_(void *obj, void *
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSFileManager_getRelationship_ofDirectoryAtURL_toItemAtURL_error_(void *obj, void *directory_url, void *other_url) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getRelationship:ofDirectoryAtURL:toItemAtURL:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getRelationship:ofDirectoryAtURL:toItemAtURL:error:", getRelationship:ofDirectoryAtURL:toItemAtURL:error:);
   objc2_struct_scalar_i64 out_relationship;
   __builtin_memset(&out_relationship, 0, sizeof(out_relationship));
   objc2_set_lane_i64(0, (int64_t)(out_relationship.value));
@@ -6503,12 +4915,7 @@ int32_t objc2_NSFileManager_getRelationship_ofDirectoryAtURL_toItemAtURL_error_(
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSFileManager_getRelationship_ofDirectory_inDomain_toItemAtURL_error_(void *obj, int64_t directory, int64_t domain_mask, void *url) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getRelationship:ofDirectory:inDomain:toItemAtURL:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getRelationship:ofDirectory:inDomain:toItemAtURL:error:", getRelationship:ofDirectory:inDomain:toItemAtURL:error:);
   objc2_struct_scalar_i64 out_relationship;
   __builtin_memset(&out_relationship, 0, sizeof(out_relationship));
   objc2_set_lane_i64(0, (int64_t)(out_relationship.value));
@@ -6525,12 +4932,7 @@ int32_t objc2_NSFileManager_getRelationship_ofDirectory_inDomain_toItemAtURL_err
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSFileManager_trashItemAtURL_resultingItemURL_error_(void *obj, void *url, void *out_resulting_url) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("trashItemAtURL:resultingItemURL:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("trashItemAtURL:resultingItemURL:error:", trashItemAtURL:resultingItemURL:error:);
   void *out_slot_0 = objc2_unwrap(out_resulting_url);
   void *slot = 0;
   OBJC2_TRY
@@ -6545,12 +4947,7 @@ int32_t objc2_NSFileManager_trashItemAtURL_resultingItemURL_error_(void *obj, vo
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSFileManager_fileExistsAtPath_isDirectory_(void *obj, void *path) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("fileExistsAtPath:isDirectory:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("fileExistsAtPath:isDirectory:", fileExistsAtPath:isDirectory:);
   objc2_struct_scalar_b is_directory;
   __builtin_memset(&is_directory, 0, sizeof(is_directory));
   objc2_set_lane_i64(0, (is_directory.value) ? 1 : 0);
@@ -6565,12 +4962,7 @@ int32_t objc2_NSFileManager_fileExistsAtPath_isDirectory_(void *obj, void *path)
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSFileManager_fileSystemRepresentationWithPath_(void *obj, void *path) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("fileSystemRepresentationWithPath:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("fileSystemRepresentationWithPath:", fileSystemRepresentationWithPath:);
   OBJC2_TRY
   typedef const char * (*Send)(void *, void *, void *);
   return objc2_cstr_to_bytes(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(path)));
@@ -6580,27 +4972,17 @@ void *objc2_NSFileManager_fileSystemRepresentationWithPath_(void *obj, void *pat
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSFileManager_stringWithFileSystemRepresentation_length_(void *obj, void *str, int64_t len) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("stringWithFileSystemRepresentation:length:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("stringWithFileSystemRepresentation:length:", stringWithFileSystemRepresentation:length:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, str, (uint64_t)len), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, str, (uint64_t)len)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSFileManager_replaceItemAtURL_withItemAtURL_backupItemName_options_resultingItemURL_error_(void *obj, void *original_item_url, void *new_item_url, void *backup_item_name, int64_t options, void *resulting_url) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("replaceItemAtURL:withItemAtURL:backupItemName:options:resultingItemURL:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("replaceItemAtURL:withItemAtURL:backupItemName:options:resultingItemURL:error:", replaceItemAtURL:withItemAtURL:backupItemName:options:resultingItemURL:error:);
   void *out_slot_0 = objc2_unwrap(resulting_url);
   void *slot = 0;
   OBJC2_TRY
@@ -6615,32 +4997,22 @@ int32_t objc2_NSFileManager_replaceItemAtURL_withItemAtURL_backupItemName_option
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSFileManager_URLForPublishingUbiquitousItemAtURL_expirationDate_error_(void *obj, void *url, void *out_date) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("URLForPublishingUbiquitousItemAtURL:expirationDate:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("URLForPublishingUbiquitousItemAtURL:expirationDate:error:", URLForPublishingUbiquitousItemAtURL:expirationDate:error:);
   void *out_slot_0 = objc2_unwrap(out_date);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void **, void **);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(url), &out_slot_0, &slot);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(url), &out_slot_0, &slot));
   objc2_stash_out_id(0, out_slot_0);
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_ERR_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSPointerFunctions_hashFunction(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("hashFunction");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("hashFunction", hashFunction);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -6650,12 +5022,7 @@ void *objc2_NSPointerFunctions_hashFunction(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSPointerFunctions_setHashFunction_(void *obj, void *value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setHashFunction:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setHashFunction:", setHashFunction:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value);
@@ -6665,12 +5032,7 @@ void objc2_NSPointerFunctions_setHashFunction_(void *obj, void *value) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSPointerFunctions_isEqualFunction(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("isEqualFunction");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("isEqualFunction", isEqualFunction);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -6680,12 +5042,7 @@ void *objc2_NSPointerFunctions_isEqualFunction(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSPointerFunctions_setIsEqualFunction_(void *obj, void *value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setIsEqualFunction:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setIsEqualFunction:", setIsEqualFunction:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value);
@@ -6695,12 +5052,7 @@ void objc2_NSPointerFunctions_setIsEqualFunction_(void *obj, void *value) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSPointerFunctions_sizeFunction(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sizeFunction");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sizeFunction", sizeFunction);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -6710,12 +5062,7 @@ void *objc2_NSPointerFunctions_sizeFunction(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSPointerFunctions_setSizeFunction_(void *obj, void *value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setSizeFunction:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setSizeFunction:", setSizeFunction:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value);
@@ -6725,12 +5072,7 @@ void objc2_NSPointerFunctions_setSizeFunction_(void *obj, void *value) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSPointerFunctions_descriptionFunction(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("descriptionFunction");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("descriptionFunction", descriptionFunction);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -6740,12 +5082,7 @@ void *objc2_NSPointerFunctions_descriptionFunction(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSPointerFunctions_setDescriptionFunction_(void *obj, void *value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setDescriptionFunction:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setDescriptionFunction:", setDescriptionFunction:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value);
@@ -6755,12 +5092,7 @@ void objc2_NSPointerFunctions_setDescriptionFunction_(void *obj, void *value) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSPointerFunctions_relinquishFunction(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("relinquishFunction");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("relinquishFunction", relinquishFunction);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -6770,12 +5102,7 @@ void *objc2_NSPointerFunctions_relinquishFunction(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSPointerFunctions_setRelinquishFunction_(void *obj, void *value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setRelinquishFunction:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setRelinquishFunction:", setRelinquishFunction:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value);
@@ -6785,12 +5112,7 @@ void objc2_NSPointerFunctions_setRelinquishFunction_(void *obj, void *value) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSPointerFunctions_acquireFunction(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("acquireFunction");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("acquireFunction", acquireFunction);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -6800,12 +5122,7 @@ void *objc2_NSPointerFunctions_acquireFunction(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSPointerFunctions_setAcquireFunction_(void *obj, void *value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAcquireFunction:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAcquireFunction:", setAcquireFunction:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value);
@@ -6815,12 +5132,7 @@ void objc2_NSPointerFunctions_setAcquireFunction_(void *obj, void *value) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSIndexPath_initWithIndexes_length_(void *obj, void *indexes, int64_t length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithIndexes:length:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithIndexes:length:", initWithIndexes:length:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, indexes, (uint64_t)length), OBJC2_FAMILY_INIT);
@@ -6830,27 +5142,20 @@ void *objc2_NSIndexPath_initWithIndexes_length_(void *obj, void *indexes, int64_
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSIndexPath_getIndexes_range_(void *obj, void *indexes, int64_t position_range_location, int64_t position_range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getIndexes:range:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getIndexes:range:", getIndexes:range:);
+  objc2_struct__NSRange position_range;
+  position_range.location = position_range_location;
+  position_range.length = position_range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void *, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, indexes, position_range_location, position_range_length);
+  typedef void (*Send)(void *, void *, void *, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, indexes, position_range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSInvocation_invokeUsingIMP_(void *obj, void *imp) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("invokeUsingIMP:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("invokeUsingIMP:", invokeUsingIMP:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, imp);
@@ -6860,12 +5165,7 @@ void objc2_NSInvocation_invokeUsingIMP_(void *obj, void *imp) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSOrderedSet_initWithObjects_count_(void *obj, void **objects, int64_t objects_n, int64_t cnt) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithObjects:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithObjects:count:", initWithObjects:count:);
   void *objects_ids[objects_n > 0 ? objects_n : 1];
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
@@ -6882,12 +5182,7 @@ void *objc2_NSOrderedSet_initWithObjects_count_(void *obj, void **objects, int64
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSOrderedSet_indexOfObjectWithOptions_passingTest_(void *obj, int64_t opts, void *predicate) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("indexOfObjectWithOptions:passingTest:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("indexOfObjectWithOptions:passingTest:", indexOfObjectWithOptions:passingTest:);
   OBJC2_TRY
   typedef uint64_t (*Send)(void *, void *, uint64_t, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)opts, objc2_unwrap(predicate));
@@ -6897,12 +5192,7 @@ int64_t objc2_NSOrderedSet_indexOfObjectWithOptions_passingTest_(void *obj, int6
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSOrderedSet_indexOfObjectAtIndexes_options_passingTest_(void *obj, void *s, int64_t opts, void *predicate) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("indexOfObjectAtIndexes:options:passingTest:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("indexOfObjectAtIndexes:options:passingTest:", indexOfObjectAtIndexes:options:passingTest:);
   OBJC2_TRY
   typedef uint64_t (*Send)(void *, void *, void *, uint64_t, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(s), (uint64_t)opts, objc2_unwrap(predicate));
@@ -6912,15 +5202,13 @@ int64_t objc2_NSOrderedSet_indexOfObjectAtIndexes_options_passingTest_(void *obj
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSOrderedSet_indexOfObject_inSortedRange_options_usingComparator_(void *obj, void *object, int64_t range_location, int64_t range_length, int64_t opts, void *cmp) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("indexOfObject:inSortedRange:options:usingComparator:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("indexOfObject:inSortedRange:options:usingComparator:", indexOfObject:inSortedRange:options:usingComparator:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef uint64_t (*Send)(void *, void *, void *, int64_t, int64_t, uint64_t, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(object), range_location, range_length, (uint64_t)opts, objc2_unwrap(cmp));
+  typedef uint64_t (*Send)(void *, void *, void *, objc2_struct__NSRange, uint64_t, void *);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(object), range, (uint64_t)opts, objc2_unwrap(cmp));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -6933,19 +5221,14 @@ void *objc2_NSOrderedSet_orderedSetWithObjects_count_(void **objects, int64_t ob
     objc2_c_ = (void *)objc_getClass("NSOrderedSet");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("orderedSetWithObjects:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("orderedSetWithObjects:count:", orderedSetWithObjects:count:);
   void *objects_ids[objects_n > 0 ? objects_n : 1];
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
   }
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void **, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objects_ids, (uint64_t)cnt), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objects_ids, (uint64_t)cnt)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -6958,15 +5241,13 @@ void *objc2_NSOrderedSet_orderedSetWithOrderedSet_range_copyItems_(void *set, in
     objc2_c_ = (void *)objc_getClass("NSOrderedSet");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("orderedSetWithOrderedSet:range:copyItems:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("orderedSetWithOrderedSet:range:copyItems:", orderedSetWithOrderedSet:range:copyItems:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, int64_t, int64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(set), range_location, range_length, (objc2_BOOL)flag), OBJC2_FAMILY_OTHER);
+  typedef void * (*Send)(void *, void *, void *, objc2_struct__NSRange, objc2_BOOL);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(set), range, (objc2_BOOL)(flag != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -6979,57 +5260,46 @@ void *objc2_NSOrderedSet_orderedSetWithArray_range_copyItems_(void *array, int64
     objc2_c_ = (void *)objc_getClass("NSOrderedSet");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("orderedSetWithArray:range:copyItems:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("orderedSetWithArray:range:copyItems:", orderedSetWithArray:range:copyItems:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, int64_t, int64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(array), range_location, range_length, (objc2_BOOL)flag), OBJC2_FAMILY_OTHER);
+  typedef void * (*Send)(void *, void *, void *, objc2_struct__NSRange, objc2_BOOL);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(array), range, (objc2_BOOL)(flag != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSOrderedSet_initWithOrderedSet_range_copyItems_(void *obj, void *set, int64_t range_location, int64_t range_length, int32_t flag) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithOrderedSet:range:copyItems:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithOrderedSet:range:copyItems:", initWithOrderedSet:range:copyItems:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, int64_t, int64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(set), range_location, range_length, (objc2_BOOL)flag), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, void *, objc2_struct__NSRange, objc2_BOOL);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(set), range, (objc2_BOOL)(flag != 0)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSOrderedSet_initWithArray_range_copyItems_(void *obj, void *set, int64_t range_location, int64_t range_length, int32_t flag) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithArray:range:copyItems:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithArray:range:copyItems:", initWithArray:range:copyItems:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, int64_t, int64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(set), range_location, range_length, (objc2_BOOL)flag), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, void *, objc2_struct__NSRange, objc2_BOOL);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(set), range, (objc2_BOOL)(flag != 0)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSOrderedSet_addObserver_forKeyPath_options_context_(void *obj, void *observer, void *key_path, int64_t options, void *context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addObserver:forKeyPath:options:context:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addObserver:forKeyPath:options:context:", addObserver:forKeyPath:options:context:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(observer), objc2_unwrap(key_path), (uint64_t)options, context);
@@ -7039,12 +5309,7 @@ void objc2_NSOrderedSet_addObserver_forKeyPath_options_context_(void *obj, void 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSOrderedSet_removeObserver_forKeyPath_context_(void *obj, void *observer, void *key_path, void *context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("removeObserver:forKeyPath:context:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("removeObserver:forKeyPath:context:", removeObserver:forKeyPath:context:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(observer), objc2_unwrap(key_path), context);
@@ -7054,12 +5319,7 @@ void objc2_NSOrderedSet_removeObserver_forKeyPath_context_(void *obj, void *obse
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSMutableOrderedSet_addObjects_count_(void *obj, void **objects, int64_t objects_n, int64_t count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addObjects:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addObjects:count:", addObjects:count:);
   void *objects_ids[objects_n > 0 ? objects_n : 1];
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
@@ -7073,46 +5333,37 @@ void objc2_NSMutableOrderedSet_addObjects_count_(void *obj, void **objects, int6
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSMutableOrderedSet_replaceObjectsInRange_withObjects_count_(void *obj, int64_t range_location, int64_t range_length, void **objects, int64_t objects_n, int64_t count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("replaceObjectsInRange:withObjects:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("replaceObjectsInRange:withObjects:count:", replaceObjectsInRange:withObjects:count:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   void *objects_ids[objects_n > 0 ? objects_n : 1];
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
   }
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int64_t, int64_t, void **, uint64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range_location, range_length, objects_ids, (uint64_t)count);
+  typedef void (*Send)(void *, void *, objc2_struct__NSRange, void **, uint64_t);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range, objects_ids, (uint64_t)count);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSMutableOrderedSet_sortRange_options_usingComparator_(void *obj, int64_t range_location, int64_t range_length, int64_t opts, void *cmptr) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sortRange:options:usingComparator:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sortRange:options:usingComparator:", sortRange:options:usingComparator:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int64_t, int64_t, uint64_t, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range_location, range_length, (uint64_t)opts, objc2_unwrap(cmptr));
+  typedef void (*Send)(void *, void *, objc2_struct__NSRange, uint64_t, void *);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range, (uint64_t)opts, objc2_unwrap(cmptr));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSMutableOrderedSet_initWithObjects_count_(void *obj, void **objects, int64_t objects_n, int64_t cnt) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithObjects:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithObjects:count:", initWithObjects:count:);
   void *objects_ids[objects_n > 0 ? objects_n : 1];
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
@@ -7132,19 +5383,14 @@ void *objc2_NSMutableOrderedSet_orderedSetWithObjects_count_(void **objects, int
     objc2_c_ = (void *)objc_getClass("NSMutableOrderedSet");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("orderedSetWithObjects:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("orderedSetWithObjects:count:", orderedSetWithObjects:count:);
   void *objects_ids[objects_n > 0 ? objects_n : 1];
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
   }
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void **, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objects_ids, (uint64_t)cnt), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objects_ids, (uint64_t)cnt)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -7157,15 +5403,13 @@ void *objc2_NSMutableOrderedSet_orderedSetWithOrderedSet_range_copyItems_(void *
     objc2_c_ = (void *)objc_getClass("NSMutableOrderedSet");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("orderedSetWithOrderedSet:range:copyItems:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("orderedSetWithOrderedSet:range:copyItems:", orderedSetWithOrderedSet:range:copyItems:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, int64_t, int64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(set), range_location, range_length, (objc2_BOOL)flag), OBJC2_FAMILY_OTHER);
+  typedef void * (*Send)(void *, void *, void *, objc2_struct__NSRange, objc2_BOOL);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(set), range, (objc2_BOOL)(flag != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -7178,57 +5422,46 @@ void *objc2_NSMutableOrderedSet_orderedSetWithArray_range_copyItems_(void *array
     objc2_c_ = (void *)objc_getClass("NSMutableOrderedSet");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("orderedSetWithArray:range:copyItems:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("orderedSetWithArray:range:copyItems:", orderedSetWithArray:range:copyItems:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, int64_t, int64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(array), range_location, range_length, (objc2_BOOL)flag), OBJC2_FAMILY_OTHER);
+  typedef void * (*Send)(void *, void *, void *, objc2_struct__NSRange, objc2_BOOL);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(array), range, (objc2_BOOL)(flag != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSMutableOrderedSet_initWithOrderedSet_range_copyItems_(void *obj, void *set, int64_t range_location, int64_t range_length, int32_t flag) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithOrderedSet:range:copyItems:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithOrderedSet:range:copyItems:", initWithOrderedSet:range:copyItems:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, int64_t, int64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(set), range_location, range_length, (objc2_BOOL)flag), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, void *, objc2_struct__NSRange, objc2_BOOL);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(set), range, (objc2_BOOL)(flag != 0)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSMutableOrderedSet_initWithArray_range_copyItems_(void *obj, void *set, int64_t range_location, int64_t range_length, int32_t flag) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithArray:range:copyItems:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithArray:range:copyItems:", initWithArray:range:copyItems:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, int64_t, int64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(set), range_location, range_length, (objc2_BOOL)flag), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, void *, objc2_struct__NSRange, objc2_BOOL);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(set), range, (objc2_BOOL)(flag != 0)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSKeyValueSharedObservers_addSharedObserver_forKey_options_context_(void *obj, void *observer, void *key, int64_t options, void *context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addSharedObserver:forKey:options:context:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addSharedObserver:forKey:options:context:", addSharedObserver:forKey:options:context:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(observer), objc2_unwrap(key), (uint64_t)options, context);
@@ -7244,12 +5477,7 @@ int32_t objc2_NSPropertyListSerialization_propertyList_isValidForFormat_(void *p
     objc2_c_ = (void *)objc_getClass("NSPropertyListSerialization");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("propertyList:isValidForFormat:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("propertyList:isValidForFormat:", propertyList:isValidForFormat:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, uint64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(plist), (uint64_t)format) ? 1 : 0;
@@ -7265,18 +5493,13 @@ void *objc2_NSPropertyListSerialization_propertyListWithData_options_format_erro
     objc2_c_ = (void *)objc_getClass("NSPropertyListSerialization");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("propertyListWithData:options:format:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("propertyListWithData:options:format:error:", propertyListWithData:options:format:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, void *, void **);
-  void *r = ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(data), (uint64_t)opt, format, &slot);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(data), (uint64_t)opt, format, &slot));
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_ERR_RET(0)
 }
 
@@ -7289,18 +5512,13 @@ void *objc2_NSPropertyListSerialization_propertyListWithStream_options_format_er
     objc2_c_ = (void *)objc_getClass("NSPropertyListSerialization");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("propertyListWithStream:options:format:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("propertyListWithStream:options:format:error:", propertyListWithStream:options:format:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, void *, void **);
-  void *r = ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(stream), (uint64_t)opt, format, &slot);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(stream), (uint64_t)opt, format, &slot));
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_ERR_RET(0)
 }
 
@@ -7313,18 +5531,13 @@ void *objc2_NSPropertyListSerialization_dataFromPropertyList_format_errorDescrip
     objc2_c_ = (void *)objc_getClass("NSPropertyListSerialization");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("dataFromPropertyList:format:errorDescription:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("dataFromPropertyList:format:errorDescription:", dataFromPropertyList:format:errorDescription:);
   void *out_slot_0 = objc2_unwrap(error_string);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, void **);
-  void *r = ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(plist), (uint64_t)format, &out_slot_0);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(plist), (uint64_t)format, &out_slot_0));
   objc2_stash_out_id(0, out_slot_0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -7337,18 +5550,13 @@ void *objc2_NSPropertyListSerialization_propertyListFromData_mutabilityOption_fo
     objc2_c_ = (void *)objc_getClass("NSPropertyListSerialization");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("propertyListFromData:mutabilityOption:format:errorDescription:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("propertyListFromData:mutabilityOption:format:errorDescription:", propertyListFromData:mutabilityOption:format:errorDescription:);
   void *out_slot_0 = objc2_unwrap(error_string);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, void *, void **);
-  void *r = ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(data), (uint64_t)opt, format, &out_slot_0);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(data), (uint64_t)opt, format, &out_slot_0));
   objc2_stash_out_id(0, out_slot_0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -7361,12 +5569,7 @@ int32_t objc2_NSKeyedArchiver_archiveRootObject_toFile_(void *root_object, void 
     objc2_c_ = (void *)objc_getClass("NSKeyedArchiver");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("archiveRootObject:toFile:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("archiveRootObject:toFile:", archiveRootObject:toFile:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(root_object), objc2_unwrap(path)) ? 1 : 0;
@@ -7382,12 +5585,7 @@ void objc2_NSKeyedArchiver_setClassName_forClass__cls(void *coded_name, void *cl
     objc2_c_ = (void *)objc_getClass("NSKeyedArchiver");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setClassName:forClass:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setClassName:forClass:", setClassName:forClass:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(coded_name), cls);
@@ -7397,12 +5595,7 @@ void objc2_NSKeyedArchiver_setClassName_forClass__cls(void *coded_name, void *cl
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSKeyedArchiver_setClassName_forClass_(void *obj, void *coded_name, void *cls) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setClassName:forClass:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setClassName:forClass:", setClassName:forClass:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(coded_name), cls);
@@ -7418,27 +5611,17 @@ void *objc2_NSKeyedArchiver_classNameForClass__cls(void *cls) {
     objc2_c_ = (void *)objc_getClass("NSKeyedArchiver");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("classNameForClass:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("classNameForClass:", classNameForClass:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, cls), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, cls)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSKeyedArchiver_encodeFloat_forKey_(void *obj, double value, void *key) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("encodeFloat:forKey:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("encodeFloat:forKey:", encodeFloat:forKey:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, float, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (float)value, objc2_unwrap(key));
@@ -7448,12 +5631,7 @@ void objc2_NSKeyedArchiver_encodeFloat_forKey_(void *obj, double value, void *ke
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSKeyedArchiver_encodeBytes_length_forKey_(void *obj, void *bytes, int64_t length, void *key) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("encodeBytes:length:forKey:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("encodeBytes:length:forKey:", encodeBytes:length:forKey:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, bytes, (uint64_t)length, objc2_unwrap(key));
@@ -7469,12 +5647,7 @@ void objc2_NSKeyedUnarchiver_setClass_forClassName__cls(void *cls, void *coded_n
     objc2_c_ = (void *)objc_getClass("NSKeyedUnarchiver");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setClass:forClassName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setClass:forClassName:", setClass:forClassName:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, cls, objc2_unwrap(coded_name));
@@ -7484,12 +5657,7 @@ void objc2_NSKeyedUnarchiver_setClass_forClassName__cls(void *cls, void *coded_n
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSKeyedUnarchiver_setClass_forClassName_(void *obj, void *cls, void *coded_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setClass:forClassName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setClass:forClassName:", setClass:forClassName:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, cls, objc2_unwrap(coded_name));
@@ -7499,12 +5667,7 @@ void objc2_NSKeyedUnarchiver_setClass_forClassName_(void *obj, void *cls, void *
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSKeyedUnarchiver_classForClassName_(void *obj, void *coded_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("classForClassName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("classForClassName:", classForClassName:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(coded_name));
@@ -7514,27 +5677,17 @@ void *objc2_NSKeyedUnarchiver_classForClassName_(void *obj, void *coded_name) {
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_NSKeyedUnarchiver_decodeFloatForKey_(void *obj, void *key) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("decodeFloatForKey:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("decodeFloatForKey:", decodeFloatForKey:);
   OBJC2_TRY
   typedef float (*Send)(void *, void *, void *);
-  return (double)((Send)OBJC2_MSGSEND_FPRET)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(key));
+  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(key));
   OBJC2_END_CATCH_RET(0.0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSKeyedUnarchiver_decodeBytesForKey_returnedLength_(void *obj, void *key, void *lengthp) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("decodeBytesForKey:returnedLength:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("decodeBytesForKey:returnedLength:", decodeBytesForKey:returnedLength:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(key), lengthp);
@@ -7544,12 +5697,7 @@ void *objc2_NSKeyedUnarchiver_decodeBytesForKey_returnedLength_(void *obj, void 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSKeyedUnarchiverDelegate_unarchiver_cannotDecodeObjectOfClassName_originalClasses_(void *obj, void *unarchiver, void *name, void *class_names) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("unarchiver:cannotDecodeObjectOfClassName:originalClasses:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("unarchiver:cannotDecodeObjectOfClassName:originalClasses:", unarchiver:cannotDecodeObjectOfClassName:originalClasses:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(unarchiver), objc2_unwrap(name), objc2_unwrap(class_names));
@@ -7559,12 +5707,7 @@ void *objc2_NSKeyedUnarchiverDelegate_unarchiver_cannotDecodeObjectOfClassName_o
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSConditionLock_lockWhenCondition_beforeDate_(void *obj, int64_t condition, void *limit) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("lockWhenCondition:beforeDate:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("lockWhenCondition:beforeDate:", lockWhenCondition:beforeDate:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, int64_t, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, condition, objc2_unwrap(limit)) ? 1 : 0;
@@ -7574,12 +5717,7 @@ int32_t objc2_NSConditionLock_lockWhenCondition_beforeDate_(void *obj, int64_t c
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSMethodSignature_getArgumentTypeAtIndex_(void *obj, int64_t idx) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getArgumentTypeAtIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getArgumentTypeAtIndex:", getArgumentTypeAtIndex:);
   OBJC2_TRY
   typedef const char * (*Send)(void *, void *, uint64_t);
   return objc2_cstr_to_bytes(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)idx));
@@ -7589,12 +5727,7 @@ void *objc2_NSMethodSignature_getArgumentTypeAtIndex_(void *obj, int64_t idx) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSNotificationQueue_enqueueNotification_postingStyle_coalesceMask_forModes_(void *obj, void *notification, int64_t posting_style, int64_t coalesce_mask, void *modes) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("enqueueNotification:postingStyle:coalesceMask:forModes:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("enqueueNotification:postingStyle:coalesceMask:forModes:", enqueueNotification:postingStyle:coalesceMask:forModes:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(notification), (uint64_t)posting_style, (uint64_t)coalesce_mask, objc2_unwrap(modes));
@@ -7604,12 +5737,7 @@ void objc2_NSNotificationQueue_enqueueNotification_postingStyle_coalesceMask_for
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSInvocationOperation_initWithTarget_selector_object_(void *obj, void *target, void *sel, void *arg) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithTarget:selector:object:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithTarget:selector:object:", initWithTarget:selector:object:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(target), sel, objc2_unwrap(arg)), OBJC2_FAMILY_INIT);
@@ -7619,12 +5747,7 @@ void *objc2_NSInvocationOperation_initWithTarget_selector_object_(void *obj, voi
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSPointerArray_pointerAtIndex_(void *obj, int64_t index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("pointerAtIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("pointerAtIndex:", pointerAtIndex:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)index);
@@ -7634,12 +5757,7 @@ void *objc2_NSPointerArray_pointerAtIndex_(void *obj, int64_t index) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSPointerArray_replacePointerAtIndex_withPointer_(void *obj, int64_t index, void *item) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("replacePointerAtIndex:withPointer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("replacePointerAtIndex:withPointer:", replacePointerAtIndex:withPointer:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)index, item);
@@ -7649,12 +5767,7 @@ void objc2_NSPointerArray_replacePointerAtIndex_withPointer_(void *obj, int64_t 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSPort_sendBeforeDate_components_from_reserved_(void *obj, void *limit_date, void *components, void *receive_port, int64_t header_space_reserved) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sendBeforeDate:components:from:reserved:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sendBeforeDate:components:from:reserved:", sendBeforeDate:components:from:reserved:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void *, void *, uint64_t);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(limit_date), objc2_unwrap(components), objc2_unwrap(receive_port), (uint64_t)header_space_reserved) ? 1 : 0;
@@ -7664,12 +5777,7 @@ int32_t objc2_NSPort_sendBeforeDate_components_from_reserved_(void *obj, void *l
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSPort_sendBeforeDate_msgid_components_from_reserved_(void *obj, void *limit_date, int64_t msg_id, void *components, void *receive_port, int64_t header_space_reserved) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sendBeforeDate:msgid:components:from:reserved:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sendBeforeDate:msgid:components:from:reserved:", sendBeforeDate:msgid:components:from:reserved:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, uint64_t, void *, void *, uint64_t);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(limit_date), (uint64_t)msg_id, objc2_unwrap(components), objc2_unwrap(receive_port), (uint64_t)header_space_reserved) ? 1 : 0;
@@ -7685,27 +5793,17 @@ void *objc2_NSMachPort_portWithMachPort_options_(int32_t mach_port, int64_t f) {
     objc2_c_ = (void *)objc_getClass("NSMachPort");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("portWithMachPort:options:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("portWithMachPort:options:", portWithMachPort:options:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, mach_port, (uint64_t)f), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, mach_port, (uint64_t)f)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSMachPort_initWithMachPort_options_(void *obj, int32_t mach_port, int64_t f) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithMachPort:options:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithMachPort:options:", initWithMachPort:options:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, uint64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, mach_port, (uint64_t)f), OBJC2_FAMILY_INIT);
@@ -7715,12 +5813,7 @@ void *objc2_NSMachPort_initWithMachPort_options_(void *obj, int32_t mach_port, i
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSSocketPort_initWithProtocolFamily_socketType_protocol_address_(void *obj, int32_t family, int32_t type_, int32_t protocol, void *address) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithProtocolFamily:socketType:protocol:address:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithProtocolFamily:socketType:protocol:address:", initWithProtocolFamily:socketType:protocol:address:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, int32_t, int32_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, family, type_, protocol, objc2_unwrap(address)), OBJC2_FAMILY_INIT);
@@ -7730,12 +5823,7 @@ void *objc2_NSSocketPort_initWithProtocolFamily_socketType_protocol_address_(voi
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSSocketPort_initWithProtocolFamily_socketType_protocol_socket_(void *obj, int32_t family, int32_t type_, int32_t protocol, int32_t sock) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithProtocolFamily:socketType:protocol:socket:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithProtocolFamily:socketType:protocol:socket:", initWithProtocolFamily:socketType:protocol:socket:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, int32_t, int32_t, int32_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, family, type_, protocol, sock), OBJC2_FAMILY_INIT);
@@ -7745,12 +5833,7 @@ void *objc2_NSSocketPort_initWithProtocolFamily_socketType_protocol_socket_(void
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSSocketPort_initRemoteWithTCPPort_host_(void *obj, int32_t port, void *host_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initRemoteWithTCPPort:host:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initRemoteWithTCPPort:host:", initRemoteWithTCPPort:host:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, port, objc2_unwrap(host_name)), OBJC2_FAMILY_INIT);
@@ -7760,12 +5843,7 @@ void *objc2_NSSocketPort_initRemoteWithTCPPort_host_(void *obj, int32_t port, vo
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSSocketPort_initRemoteWithProtocolFamily_socketType_protocol_address_(void *obj, int32_t family, int32_t type_, int32_t protocol, void *address) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initRemoteWithProtocolFamily:socketType:protocol:address:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initRemoteWithProtocolFamily:socketType:protocol:address:", initRemoteWithProtocolFamily:socketType:protocol:address:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, int32_t, int32_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, family, type_, protocol, objc2_unwrap(address)), OBJC2_FAMILY_INIT);
@@ -7775,12 +5853,7 @@ void *objc2_NSSocketPort_initRemoteWithProtocolFamily_socketType_protocol_addres
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSProcessInfo_isOperatingSystemAtLeastVersion_(void *obj, int64_t version_f0, int64_t version_f1, int64_t version_f2) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("isOperatingSystemAtLeastVersion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("isOperatingSystemAtLeastVersion:", isOperatingSystemAtLeastVersion:);
   objc2_struct_NSOperatingSystemVersion version;
   version.f0 = version_f0;
   version.f1 = version_f1;
@@ -7794,44 +5867,29 @@ int32_t objc2_NSProcessInfo_isOperatingSystemAtLeastVersion_(void *obj, int64_t 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSTextCheckingResult_rangeAtIndex__location(void *obj, int64_t idx) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeAtIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeAtIndex:", rangeAtIndex:);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, uint64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)idx).location;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)idx).location;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSTextCheckingResult_rangeAtIndex__length(void *obj, int64_t idx) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeAtIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeAtIndex:", rangeAtIndex:);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, uint64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)idx).length;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)idx).length;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSTextCheckingResult_rangeAtIndex__pack(void *obj, int64_t idx) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeAtIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeAtIndex:", rangeAtIndex:);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, uint64_t);
-  objc2_struct__NSRange s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)idx);
+  objc2_struct__NSRange s = OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)idx);
   objc2_set_lane_i64(1, (int64_t)(s.length));
   return (int64_t)(s.location);
   OBJC2_END_CATCH_RET(0)
@@ -7840,44 +5898,29 @@ int64_t objc2_NSTextCheckingResult_rangeAtIndex__pack(void *obj, int64_t idx) {
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSTextCheckingResult_rangeWithName__location(void *obj, void *name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeWithName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeWithName:", rangeWithName:);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(name)).location;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(name)).location;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSTextCheckingResult_rangeWithName__length(void *obj, void *name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeWithName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeWithName:", rangeWithName:);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(name)).length;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(name)).length;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSTextCheckingResult_rangeWithName__pack(void *obj, void *name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeWithName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeWithName:", rangeWithName:);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, void *);
-  objc2_struct__NSRange s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(name));
+  objc2_struct__NSRange s = OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(name));
   objc2_set_lane_i64(1, (int64_t)(s.length));
   return (int64_t)(s.location);
   OBJC2_END_CATCH_RET(0)
@@ -7892,15 +5935,13 @@ void *objc2_NSTextCheckingResult_dateCheckingResultWithRange_date_timeZone_durat
     objc2_c_ = (void *)objc_getClass("NSTextCheckingResult");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("dateCheckingResultWithRange:date:timeZone:duration:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("dateCheckingResultWithRange:date:timeZone:duration:", dateCheckingResultWithRange:date:timeZone:duration:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, int64_t, int64_t, void *, void *, double);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, range_location, range_length, objc2_unwrap(date), objc2_unwrap(time_zone), duration), OBJC2_FAMILY_OTHER);
+  typedef void * (*Send)(void *, void *, objc2_struct__NSRange, void *, void *, double);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, range, objc2_unwrap(date), objc2_unwrap(time_zone), duration)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -7913,15 +5954,13 @@ void *objc2_NSTextCheckingResult_correctionCheckingResultWithRange_replacementSt
     objc2_c_ = (void *)objc_getClass("NSTextCheckingResult");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("correctionCheckingResultWithRange:replacementString:alternativeStrings:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("correctionCheckingResultWithRange:replacementString:alternativeStrings:", correctionCheckingResultWithRange:replacementString:alternativeStrings:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, int64_t, int64_t, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, range_location, range_length, objc2_unwrap(replacement_string), objc2_unwrap(alternative_strings)), OBJC2_FAMILY_OTHER);
+  typedef void * (*Send)(void *, void *, objc2_struct__NSRange, void *, void *);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, range, objc2_unwrap(replacement_string), objc2_unwrap(alternative_strings))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -7934,119 +5973,100 @@ void *objc2_NSTextCheckingResult_regularExpressionCheckingResultWithRanges_count
     objc2_c_ = (void *)objc_getClass("NSTextCheckingResult");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("regularExpressionCheckingResultWithRanges:count:regularExpression:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("regularExpressionCheckingResultWithRanges:count:regularExpression:", regularExpressionCheckingResultWithRanges:count:regularExpression:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, ranges, (uint64_t)count, objc2_unwrap(regular_expression)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, ranges, (uint64_t)count, objc2_unwrap(regular_expression))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSRegularExpression_enumerateMatchesInString_options_range_usingBlock_(void *obj, void *string, int64_t options, int64_t range_location, int64_t range_length, void *block) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("enumerateMatchesInString:options:range:usingBlock:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("enumerateMatchesInString:options:range:usingBlock:", enumerateMatchesInString:options:range:usingBlock:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void *, uint64_t, int64_t, int64_t, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(string), (uint64_t)options, range_location, range_length, objc2_unwrap(block));
+  typedef void (*Send)(void *, void *, void *, uint64_t, objc2_struct__NSRange, void *);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(string), (uint64_t)options, range, objc2_unwrap(block));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSRegularExpression_matchesInString_options_range_(void *obj, void *string, int64_t options, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("matchesInString:options:range:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("matchesInString:options:range:", matchesInString:options:range:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, uint64_t, int64_t, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(string), (uint64_t)options, range_location, range_length), OBJC2_FAMILY_OTHER);
+  typedef void * (*Send)(void *, void *, void *, uint64_t, objc2_struct__NSRange);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(string), (uint64_t)options, range)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSRegularExpression_numberOfMatchesInString_options_range_(void *obj, void *string, int64_t options, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("numberOfMatchesInString:options:range:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("numberOfMatchesInString:options:range:", numberOfMatchesInString:options:range:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef uint64_t (*Send)(void *, void *, void *, uint64_t, int64_t, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(string), (uint64_t)options, range_location, range_length);
+  typedef uint64_t (*Send)(void *, void *, void *, uint64_t, objc2_struct__NSRange);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(string), (uint64_t)options, range);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSRegularExpression_firstMatchInString_options_range_(void *obj, void *string, int64_t options, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("firstMatchInString:options:range:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("firstMatchInString:options:range:", firstMatchInString:options:range:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, uint64_t, int64_t, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(string), (uint64_t)options, range_location, range_length), OBJC2_FAMILY_OTHER);
+  typedef void * (*Send)(void *, void *, void *, uint64_t, objc2_struct__NSRange);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(string), (uint64_t)options, range)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSRegularExpression_rangeOfFirstMatchInString_options_range__location(void *obj, void *string, int64_t options, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeOfFirstMatchInString:options:range:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeOfFirstMatchInString:options:range:", rangeOfFirstMatchInString:options:range:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef objc2_struct__NSRange (*Send)(void *, void *, void *, uint64_t, int64_t, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(string), (uint64_t)options, range_location, range_length).location;
+  typedef objc2_struct__NSRange (*Send)(void *, void *, void *, uint64_t, objc2_struct__NSRange);
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(string), (uint64_t)options, range).location;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSRegularExpression_rangeOfFirstMatchInString_options_range__length(void *obj, void *string, int64_t options, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeOfFirstMatchInString:options:range:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeOfFirstMatchInString:options:range:", rangeOfFirstMatchInString:options:range:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef objc2_struct__NSRange (*Send)(void *, void *, void *, uint64_t, int64_t, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(string), (uint64_t)options, range_location, range_length).length;
+  typedef objc2_struct__NSRange (*Send)(void *, void *, void *, uint64_t, objc2_struct__NSRange);
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(string), (uint64_t)options, range).length;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSRegularExpression_rangeOfFirstMatchInString_options_range__pack(void *obj, void *string, int64_t options, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeOfFirstMatchInString:options:range:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeOfFirstMatchInString:options:range:", rangeOfFirstMatchInString:options:range:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
-  typedef objc2_struct__NSRange (*Send)(void *, void *, void *, uint64_t, int64_t, int64_t);
-  objc2_struct__NSRange s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(string), (uint64_t)options, range_location, range_length);
+  typedef objc2_struct__NSRange (*Send)(void *, void *, void *, uint64_t, objc2_struct__NSRange);
+  objc2_struct__NSRange s = OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(string), (uint64_t)options, range);
   objc2_set_lane_i64(1, (int64_t)(s.length));
   return (int64_t)(s.location);
   OBJC2_END_CATCH_RET(0)
@@ -8055,30 +6075,26 @@ int64_t objc2_NSRegularExpression_rangeOfFirstMatchInString_options_range__pack(
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSRegularExpression_stringByReplacingMatchesInString_options_range_withTemplate_(void *obj, void *string, int64_t options, int64_t range_location, int64_t range_length, void *templ) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("stringByReplacingMatchesInString:options:range:withTemplate:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("stringByReplacingMatchesInString:options:range:withTemplate:", stringByReplacingMatchesInString:options:range:withTemplate:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, uint64_t, int64_t, int64_t, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(string), (uint64_t)options, range_location, range_length, objc2_unwrap(templ)), OBJC2_FAMILY_OTHER);
+  typedef void * (*Send)(void *, void *, void *, uint64_t, objc2_struct__NSRange, void *);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(string), (uint64_t)options, range, objc2_unwrap(templ))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSRegularExpression_replaceMatchesInString_options_range_withTemplate_(void *obj, void *string, int64_t options, int64_t range_location, int64_t range_length, void *templ) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("replaceMatchesInString:options:range:withTemplate:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("replaceMatchesInString:options:range:withTemplate:", replaceMatchesInString:options:range:withTemplate:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef uint64_t (*Send)(void *, void *, void *, uint64_t, int64_t, int64_t, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(string), (uint64_t)options, range_location, range_length, objc2_unwrap(templ));
+  typedef uint64_t (*Send)(void *, void *, void *, uint64_t, objc2_struct__NSRange, void *);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(string), (uint64_t)options, range, objc2_unwrap(templ));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -8091,30 +6107,20 @@ void *objc2_NSSortDescriptor_sortDescriptorWithKey_ascending_selector_(void *key
     objc2_c_ = (void *)objc_getClass("NSSortDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sortDescriptorWithKey:ascending:selector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sortDescriptorWithKey:ascending:selector:", sortDescriptorWithKey:ascending:selector:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, objc2_BOOL, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(key), (objc2_BOOL)ascending, selector), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(key), (objc2_BOOL)(ascending != 0), selector)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSSortDescriptor_initWithKey_ascending_selector_(void *obj, void *key, int32_t ascending, void *selector) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithKey:ascending:selector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithKey:ascending:selector:", initWithKey:ascending:selector:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, objc2_BOOL, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(key), (objc2_BOOL)ascending, selector), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(key), (objc2_BOOL)(ascending != 0), selector), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -8127,30 +6133,20 @@ void *objc2_NSSortDescriptor_sortDescriptorWithKey_ascending_comparator_(void *k
     objc2_c_ = (void *)objc_getClass("NSSortDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sortDescriptorWithKey:ascending:comparator:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sortDescriptorWithKey:ascending:comparator:", sortDescriptorWithKey:ascending:comparator:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, objc2_BOOL, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(key), (objc2_BOOL)ascending, objc2_unwrap(cmptr)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(key), (objc2_BOOL)(ascending != 0), objc2_unwrap(cmptr))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSSortDescriptor_initWithKey_ascending_comparator_(void *obj, void *key, int32_t ascending, void *cmptr) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithKey:ascending:comparator:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithKey:ascending:comparator:", initWithKey:ascending:comparator:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, objc2_BOOL, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(key), (objc2_BOOL)ascending, objc2_unwrap(cmptr)), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(key), (objc2_BOOL)(ascending != 0), objc2_unwrap(cmptr)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -8163,12 +6159,7 @@ void objc2_NSStream_getStreamsToHostWithName_port_inputStream_outputStream_(void
     objc2_c_ = (void *)objc_getClass("NSStream");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getStreamsToHostWithName:port:inputStream:outputStream:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getStreamsToHostWithName:port:inputStream:outputStream:", getStreamsToHostWithName:port:inputStream:outputStream:);
   void *out_slot_0 = objc2_unwrap(input_stream);
   void *out_slot_1 = objc2_unwrap(output_stream);
   OBJC2_TRY
@@ -8188,12 +6179,7 @@ void objc2_NSStream_getStreamsToHost_port_inputStream_outputStream_(void *host, 
     objc2_c_ = (void *)objc_getClass("NSStream");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getStreamsToHost:port:inputStream:outputStream:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getStreamsToHost:port:inputStream:outputStream:", getStreamsToHost:port:inputStream:outputStream:);
   void *out_slot_0 = objc2_unwrap(input_stream);
   void *out_slot_1 = objc2_unwrap(output_stream);
   OBJC2_TRY
@@ -8213,12 +6199,7 @@ void objc2_NSStream_getBoundStreamsWithBufferSize_inputStream_outputStream_(int6
     objc2_c_ = (void *)objc_getClass("NSStream");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getBoundStreamsWithBufferSize:inputStream:outputStream:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getBoundStreamsWithBufferSize:inputStream:outputStream:", getBoundStreamsWithBufferSize:inputStream:outputStream:);
   void *out_slot_0 = objc2_unwrap(input_stream);
   void *out_slot_1 = objc2_unwrap(output_stream);
   OBJC2_TRY
@@ -8232,12 +6213,7 @@ void objc2_NSStream_getBoundStreamsWithBufferSize_inputStream_outputStream_(int6
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSInputStream_read_maxLength_(void *obj, void *buffer, int64_t len) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("read:maxLength:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("read:maxLength:", read:maxLength:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, void *, uint64_t);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, buffer, (uint64_t)len);
@@ -8247,12 +6223,7 @@ int64_t objc2_NSInputStream_read_maxLength_(void *obj, void *buffer, int64_t len
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSInputStream_getBuffer_length_(void *obj, void *buffer, void *len) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getBuffer:length:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getBuffer:length:", getBuffer:length:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_bytes_or_null(buffer), len) ? 1 : 0;
@@ -8268,12 +6239,7 @@ void objc2_NSInputStream_getStreamsToHostWithName_port_inputStream_outputStream_
     objc2_c_ = (void *)objc_getClass("NSInputStream");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getStreamsToHostWithName:port:inputStream:outputStream:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getStreamsToHostWithName:port:inputStream:outputStream:", getStreamsToHostWithName:port:inputStream:outputStream:);
   void *out_slot_0 = objc2_unwrap(input_stream);
   void *out_slot_1 = objc2_unwrap(output_stream);
   OBJC2_TRY
@@ -8293,12 +6259,7 @@ void objc2_NSInputStream_getStreamsToHost_port_inputStream_outputStream_(void *h
     objc2_c_ = (void *)objc_getClass("NSInputStream");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getStreamsToHost:port:inputStream:outputStream:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getStreamsToHost:port:inputStream:outputStream:", getStreamsToHost:port:inputStream:outputStream:);
   void *out_slot_0 = objc2_unwrap(input_stream);
   void *out_slot_1 = objc2_unwrap(output_stream);
   OBJC2_TRY
@@ -8318,12 +6279,7 @@ void objc2_NSInputStream_getBoundStreamsWithBufferSize_inputStream_outputStream_
     objc2_c_ = (void *)objc_getClass("NSInputStream");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getBoundStreamsWithBufferSize:inputStream:outputStream:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getBoundStreamsWithBufferSize:inputStream:outputStream:", getBoundStreamsWithBufferSize:inputStream:outputStream:);
   void *out_slot_0 = objc2_unwrap(input_stream);
   void *out_slot_1 = objc2_unwrap(output_stream);
   OBJC2_TRY
@@ -8337,12 +6293,7 @@ void objc2_NSInputStream_getBoundStreamsWithBufferSize_inputStream_outputStream_
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSOutputStream_write_maxLength_(void *obj, void *buffer, int64_t len) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("write:maxLength:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("write:maxLength:", write:maxLength:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, void *, uint64_t);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, buffer, (uint64_t)len);
@@ -8352,12 +6303,7 @@ int64_t objc2_NSOutputStream_write_maxLength_(void *obj, void *buffer, int64_t l
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSOutputStream_initToBuffer_capacity_(void *obj, void *buffer, int64_t capacity) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initToBuffer:capacity:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initToBuffer:capacity:", initToBuffer:capacity:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, buffer, (uint64_t)capacity), OBJC2_FAMILY_INIT);
@@ -8373,12 +6319,7 @@ void objc2_NSOutputStream_getStreamsToHostWithName_port_inputStream_outputStream
     objc2_c_ = (void *)objc_getClass("NSOutputStream");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getStreamsToHostWithName:port:inputStream:outputStream:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getStreamsToHostWithName:port:inputStream:outputStream:", getStreamsToHostWithName:port:inputStream:outputStream:);
   void *out_slot_0 = objc2_unwrap(input_stream);
   void *out_slot_1 = objc2_unwrap(output_stream);
   OBJC2_TRY
@@ -8398,12 +6339,7 @@ void objc2_NSOutputStream_getStreamsToHost_port_inputStream_outputStream_(void *
     objc2_c_ = (void *)objc_getClass("NSOutputStream");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getStreamsToHost:port:inputStream:outputStream:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getStreamsToHost:port:inputStream:outputStream:", getStreamsToHost:port:inputStream:outputStream:);
   void *out_slot_0 = objc2_unwrap(input_stream);
   void *out_slot_1 = objc2_unwrap(output_stream);
   OBJC2_TRY
@@ -8423,12 +6359,7 @@ void objc2_NSOutputStream_getBoundStreamsWithBufferSize_inputStream_outputStream
     objc2_c_ = (void *)objc_getClass("NSOutputStream");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getBoundStreamsWithBufferSize:inputStream:outputStream:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getBoundStreamsWithBufferSize:inputStream:outputStream:", getBoundStreamsWithBufferSize:inputStream:outputStream:);
   void *out_slot_0 = objc2_unwrap(input_stream);
   void *out_slot_1 = objc2_unwrap(output_stream);
   OBJC2_TRY
@@ -8448,12 +6379,7 @@ void objc2_NSThread_detachNewThreadSelector_toTarget_withObject_(void *selector,
     objc2_c_ = (void *)objc_getClass("NSThread");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("detachNewThreadSelector:toTarget:withObject:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("detachNewThreadSelector:toTarget:withObject:", detachNewThreadSelector:toTarget:withObject:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector, objc2_unwrap(target), objc2_unwrap(argument));
@@ -8469,12 +6395,7 @@ void objc2_NSThread_sleepForTimeInterval_(double ti) {
     objc2_c_ = (void *)objc_getClass("NSThread");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sleepForTimeInterval:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sleepForTimeInterval:", sleepForTimeInterval:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, ti);
@@ -8490,12 +6411,7 @@ int32_t objc2_NSThread_setThreadPriority__cls(double p) {
     objc2_c_ = (void *)objc_getClass("NSThread");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setThreadPriority:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setThreadPriority:", setThreadPriority:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, double);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, p) ? 1 : 0;
@@ -8505,12 +6421,7 @@ int32_t objc2_NSThread_setThreadPriority__cls(double p) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSThread_initWithTarget_selector_object_(void *obj, void *target, void *selector, void *argument) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithTarget:selector:object:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithTarget:selector:object:", initWithTarget:selector:object:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(target), selector, objc2_unwrap(argument)), OBJC2_FAMILY_INIT);
@@ -8526,15 +6437,10 @@ void *objc2_NSTimer_timerWithTimeInterval_invocation_repeats_(double ti, void *i
     objc2_c_ = (void *)objc_getClass("NSTimer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("timerWithTimeInterval:invocation:repeats:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("timerWithTimeInterval:invocation:repeats:", timerWithTimeInterval:invocation:repeats:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, double, void *, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, ti, objc2_unwrap(invocation), (objc2_BOOL)yes_or_no), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, ti, objc2_unwrap(invocation), (objc2_BOOL)(yes_or_no != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -8547,15 +6453,10 @@ void *objc2_NSTimer_scheduledTimerWithTimeInterval_invocation_repeats_(double ti
     objc2_c_ = (void *)objc_getClass("NSTimer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("scheduledTimerWithTimeInterval:invocation:repeats:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("scheduledTimerWithTimeInterval:invocation:repeats:", scheduledTimerWithTimeInterval:invocation:repeats:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, double, void *, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, ti, objc2_unwrap(invocation), (objc2_BOOL)yes_or_no), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, ti, objc2_unwrap(invocation), (objc2_BOOL)(yes_or_no != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -8568,15 +6469,10 @@ void *objc2_NSTimer_timerWithTimeInterval_target_selector_userInfo_repeats_(doub
     objc2_c_ = (void *)objc_getClass("NSTimer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("timerWithTimeInterval:target:selector:userInfo:repeats:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("timerWithTimeInterval:target:selector:userInfo:repeats:", timerWithTimeInterval:target:selector:userInfo:repeats:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, double, void *, void *, void *, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, ti, objc2_unwrap(a_target), a_selector, objc2_unwrap(user_info), (objc2_BOOL)yes_or_no), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, ti, objc2_unwrap(a_target), a_selector, objc2_unwrap(user_info), (objc2_BOOL)(yes_or_no != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -8589,15 +6485,10 @@ void *objc2_NSTimer_scheduledTimerWithTimeInterval_target_selector_userInfo_repe
     objc2_c_ = (void *)objc_getClass("NSTimer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("scheduledTimerWithTimeInterval:target:selector:userInfo:repeats:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("scheduledTimerWithTimeInterval:target:selector:userInfo:repeats:", scheduledTimerWithTimeInterval:target:selector:userInfo:repeats:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, double, void *, void *, void *, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, ti, objc2_unwrap(a_target), a_selector, objc2_unwrap(user_info), (objc2_BOOL)yes_or_no), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, ti, objc2_unwrap(a_target), a_selector, objc2_unwrap(user_info), (objc2_BOOL)(yes_or_no != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -8610,15 +6501,10 @@ void *objc2_NSTimer_timerWithTimeInterval_repeats_block_(double interval, int32_
     objc2_c_ = (void *)objc_getClass("NSTimer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("timerWithTimeInterval:repeats:block:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("timerWithTimeInterval:repeats:block:", timerWithTimeInterval:repeats:block:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, double, objc2_BOOL, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, interval, (objc2_BOOL)repeats, objc2_unwrap(block)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, interval, (objc2_BOOL)(repeats != 0), objc2_unwrap(block))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -8631,57 +6517,37 @@ void *objc2_NSTimer_scheduledTimerWithTimeInterval_repeats_block_(double interva
     objc2_c_ = (void *)objc_getClass("NSTimer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("scheduledTimerWithTimeInterval:repeats:block:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("scheduledTimerWithTimeInterval:repeats:block:", scheduledTimerWithTimeInterval:repeats:block:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, double, objc2_BOOL, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, interval, (objc2_BOOL)repeats, objc2_unwrap(block)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, interval, (objc2_BOOL)(repeats != 0), objc2_unwrap(block))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSTimer_initWithFireDate_interval_repeats_block_(void *obj, void *date, double interval, int32_t repeats, void *block) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithFireDate:interval:repeats:block:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithFireDate:interval:repeats:block:", initWithFireDate:interval:repeats:block:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, double, objc2_BOOL, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(date), interval, (objc2_BOOL)repeats, objc2_unwrap(block)), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(date), interval, (objc2_BOOL)(repeats != 0), objc2_unwrap(block)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSTimer_initWithFireDate_interval_target_selector_userInfo_repeats_(void *obj, void *date, double ti, void *t, void *s, void *ui, int32_t rep) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithFireDate:interval:target:selector:userInfo:repeats:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithFireDate:interval:target:selector:userInfo:repeats:", initWithFireDate:interval:target:selector:userInfo:repeats:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, double, void *, void *, void *, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(date), ti, objc2_unwrap(t), s, objc2_unwrap(ui), (objc2_BOOL)rep), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(date), ti, objc2_unwrap(t), s, objc2_unwrap(ui), (objc2_BOOL)(rep != 0)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSURLAuthenticationChallenge_initWithProtectionSpace_proposedCredential_previousFailureCount_failureResponse_error_sender_(void *obj, void *space, void *credential, int64_t previous_failure_count, void *response, void *error, void *sender) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithProtectionSpace:proposedCredential:previousFailureCount:failureResponse:error:sender:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithProtectionSpace:proposedCredential:previousFailureCount:failureResponse:error:sender:", initWithProtectionSpace:proposedCredential:previousFailureCount:failureResponse:error:sender:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, int64_t, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(space), objc2_unwrap(credential), previous_failure_count, objc2_unwrap(response), objc2_unwrap(error), objc2_unwrap(sender)), OBJC2_FAMILY_INIT);
@@ -8691,12 +6557,7 @@ void *objc2_NSURLAuthenticationChallenge_initWithProtectionSpace_proposedCredent
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSURLCache_initWithMemoryCapacity_diskCapacity_diskPath_(void *obj, int64_t memory_capacity, int64_t disk_capacity, void *path) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithMemoryCapacity:diskCapacity:diskPath:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithMemoryCapacity:diskCapacity:diskPath:", initWithMemoryCapacity:diskCapacity:diskPath:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, uint64_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, (uint64_t)memory_capacity, (uint64_t)disk_capacity, objc2_unwrap(path)), OBJC2_FAMILY_INIT);
@@ -8706,12 +6567,7 @@ void *objc2_NSURLCache_initWithMemoryCapacity_diskCapacity_diskPath_(void *obj, 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSURLCache_initWithMemoryCapacity_diskCapacity_directoryURL_(void *obj, int64_t memory_capacity, int64_t disk_capacity, void *directory_url) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithMemoryCapacity:diskCapacity:directoryURL:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithMemoryCapacity:diskCapacity:directoryURL:", initWithMemoryCapacity:diskCapacity:directoryURL:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, uint64_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, (uint64_t)memory_capacity, (uint64_t)disk_capacity, objc2_unwrap(directory_url)), OBJC2_FAMILY_INIT);
@@ -8727,32 +6583,22 @@ void *objc2_NSURLConnection_sendSynchronousRequest_returningResponse_error_(void
     objc2_c_ = (void *)objc_getClass("NSURLConnection");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sendSynchronousRequest:returningResponse:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sendSynchronousRequest:returningResponse:error:", sendSynchronousRequest:returningResponse:error:);
   void *out_slot_0 = objc2_unwrap(response);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void **, void **);
-  void *r = ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(request), &out_slot_0, &slot);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(request), &out_slot_0, &slot));
   objc2_stash_out_id(0, out_slot_0);
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_ERR_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSURLConnectionDataDelegate_connection_didSendBodyData_totalBytesWritten_totalBytesExpectedToWrite_(void *obj, void *connection, int64_t bytes_written, int64_t total_bytes_written, int64_t total_bytes_expected_to_write) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("connection:didSendBodyData:totalBytesWritten:totalBytesExpectedToWrite:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("connection:didSendBodyData:totalBytesWritten:totalBytesExpectedToWrite:", connection:didSendBodyData:totalBytesWritten:totalBytesExpectedToWrite:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, int64_t, int64_t, int64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(connection), bytes_written, total_bytes_written, total_bytes_expected_to_write);
@@ -8762,12 +6608,7 @@ void objc2_NSURLConnectionDataDelegate_connection_didSendBodyData_totalBytesWrit
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSURLConnectionDownloadDelegate_connection_didWriteData_totalBytesWritten_expectedTotalBytes_(void *obj, void *connection, int64_t bytes_written, int64_t total_bytes_written, int64_t expected_total_bytes) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("connection:didWriteData:totalBytesWritten:expectedTotalBytes:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("connection:didWriteData:totalBytesWritten:expectedTotalBytes:", connection:didWriteData:totalBytesWritten:expectedTotalBytes:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, int64_t, int64_t, int64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(connection), bytes_written, total_bytes_written, expected_total_bytes);
@@ -8777,12 +6618,7 @@ void objc2_NSURLConnectionDownloadDelegate_connection_didWriteData_totalBytesWri
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSURLProtectionSpace_initWithHost_port_protocol_realm_authenticationMethod_(void *obj, void *host, int64_t port, void *protocol, void *realm, void *authentication_method) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithHost:port:protocol:realm:authenticationMethod:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithHost:port:protocol:realm:authenticationMethod:", initWithHost:port:protocol:realm:authenticationMethod:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, int64_t, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(host), port, objc2_unwrap(protocol), objc2_unwrap(realm), objc2_unwrap(authentication_method)), OBJC2_FAMILY_INIT);
@@ -8792,12 +6628,7 @@ void *objc2_NSURLProtectionSpace_initWithHost_port_protocol_realm_authentication
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSURLProtectionSpace_initWithProxyHost_port_type_realm_authenticationMethod_(void *obj, void *host, int64_t port, void *type_, void *realm, void *authentication_method) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithProxyHost:port:type:realm:authenticationMethod:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithProxyHost:port:type:realm:authenticationMethod:", initWithProxyHost:port:type:realm:authenticationMethod:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, int64_t, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(host), port, objc2_unwrap(type_), objc2_unwrap(realm), objc2_unwrap(authentication_method)), OBJC2_FAMILY_INIT);
@@ -8813,12 +6644,7 @@ int32_t objc2_NSURLProtocol_requestIsCacheEquivalent_toRequest_(void *a, void *b
     objc2_c_ = (void *)objc_getClass("NSURLProtocol");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("requestIsCacheEquivalent:toRequest:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("requestIsCacheEquivalent:toRequest:", requestIsCacheEquivalent:toRequest:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(a), objc2_unwrap(b)) ? 1 : 0;
@@ -8834,27 +6660,17 @@ void *objc2_NSURLRequest_requestWithURL_cachePolicy_timeoutInterval_(void *url, 
     objc2_c_ = (void *)objc_getClass("NSURLRequest");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("requestWithURL:cachePolicy:timeoutInterval:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("requestWithURL:cachePolicy:timeoutInterval:", requestWithURL:cachePolicy:timeoutInterval:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, double);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(url), (uint64_t)cache_policy, timeout_interval), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(url), (uint64_t)cache_policy, timeout_interval)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSURLRequest_initWithURL_cachePolicy_timeoutInterval_(void *obj, void *url, int64_t cache_policy, double timeout_interval) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithURL:cachePolicy:timeoutInterval:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithURL:cachePolicy:timeoutInterval:", initWithURL:cachePolicy:timeoutInterval:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, double);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(url), (uint64_t)cache_policy, timeout_interval), OBJC2_FAMILY_INIT);
@@ -8870,27 +6686,17 @@ void *objc2_NSMutableURLRequest_requestWithURL_cachePolicy_timeoutInterval_(void
     objc2_c_ = (void *)objc_getClass("NSMutableURLRequest");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("requestWithURL:cachePolicy:timeoutInterval:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("requestWithURL:cachePolicy:timeoutInterval:", requestWithURL:cachePolicy:timeoutInterval:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, double);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(url), (uint64_t)cache_policy, timeout_interval), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(url), (uint64_t)cache_policy, timeout_interval)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSMutableURLRequest_initWithURL_cachePolicy_timeoutInterval_(void *obj, void *url, int64_t cache_policy, double timeout_interval) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithURL:cachePolicy:timeoutInterval:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithURL:cachePolicy:timeoutInterval:", initWithURL:cachePolicy:timeoutInterval:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, double);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(url), (uint64_t)cache_policy, timeout_interval), OBJC2_FAMILY_INIT);
@@ -8900,12 +6706,7 @@ void *objc2_NSMutableURLRequest_initWithURL_cachePolicy_timeoutInterval_(void *o
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSHTTPURLResponse_initWithURL_statusCode_HTTPVersion_headerFields_(void *obj, void *url, int64_t status_code, void *http_version, void *header_fields) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithURL:statusCode:HTTPVersion:headerFields:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithURL:statusCode:HTTPVersion:headerFields:", initWithURL:statusCode:HTTPVersion:headerFields:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, int64_t, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(url), status_code, objc2_unwrap(http_version), objc2_unwrap(header_fields)), OBJC2_FAMILY_INIT);
@@ -8915,27 +6716,17 @@ void *objc2_NSHTTPURLResponse_initWithURL_statusCode_HTTPVersion_headerFields_(v
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_NSUserDefaults_floatForKey_(void *obj, void *default_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("floatForKey:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("floatForKey:", floatForKey:);
   OBJC2_TRY
   typedef float (*Send)(void *, void *, void *);
-  return (double)((Send)OBJC2_MSGSEND_FPRET)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(default_name));
+  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(default_name));
   OBJC2_END_CATCH_RET(0.0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSUserDefaults_setFloat_forKey_(void *obj, double value, void *default_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setFloat:forKey:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setFloat:forKey:", setFloat:forKey:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, float, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (float)value, objc2_unwrap(default_name));
@@ -8945,60 +6736,40 @@ void objc2_NSUserDefaults_setFloat_forKey_(void *obj, double value, void *defaul
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSXPCInterface_setClasses_forSelector_argumentIndex_ofReply_(void *obj, void *classes, void *sel, int64_t arg, int32_t of_reply) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setClasses:forSelector:argumentIndex:ofReply:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setClasses:forSelector:argumentIndex:ofReply:", setClasses:forSelector:argumentIndex:ofReply:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, uint64_t, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(classes), sel, (uint64_t)arg, (objc2_BOOL)of_reply);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(classes), sel, (uint64_t)arg, (objc2_BOOL)(of_reply != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSXPCInterface_classesForSelector_argumentIndex_ofReply_(void *obj, void *sel, int64_t arg, int32_t of_reply) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("classesForSelector:argumentIndex:ofReply:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("classesForSelector:argumentIndex:ofReply:", classesForSelector:argumentIndex:ofReply:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, sel, (uint64_t)arg, (objc2_BOOL)of_reply), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, sel, (uint64_t)arg, (objc2_BOOL)(of_reply != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSXPCInterface_setInterface_forSelector_argumentIndex_ofReply_(void *obj, void *ifc, void *sel, int64_t arg, int32_t of_reply) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setInterface:forSelector:argumentIndex:ofReply:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setInterface:forSelector:argumentIndex:ofReply:", setInterface:forSelector:argumentIndex:ofReply:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, uint64_t, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(ifc), sel, (uint64_t)arg, (objc2_BOOL)of_reply);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(ifc), sel, (uint64_t)arg, (objc2_BOOL)(of_reply != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSXPCInterface_interfaceForSelector_argumentIndex_ofReply_(void *obj, void *sel, int64_t arg, int32_t of_reply) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("interfaceForSelector:argumentIndex:ofReply:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("interfaceForSelector:argumentIndex:ofReply:", interfaceForSelector:argumentIndex:ofReply:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, sel, (uint64_t)arg, (objc2_BOOL)of_reply), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, sel, (uint64_t)arg, (objc2_BOOL)(of_reply != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -9011,27 +6782,17 @@ void *objc2_NSComparisonPredicate_predicateWithLeftExpression_rightExpression_mo
     objc2_c_ = (void *)objc_getClass("NSComparisonPredicate");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("predicateWithLeftExpression:rightExpression:modifier:type:options:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("predicateWithLeftExpression:rightExpression:modifier:type:options:", predicateWithLeftExpression:rightExpression:modifier:type:options:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, uint64_t, uint64_t, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(lhs), objc2_unwrap(rhs), (uint64_t)modifier, (uint64_t)type_, (uint64_t)options), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(lhs), objc2_unwrap(rhs), (uint64_t)modifier, (uint64_t)type_, (uint64_t)options)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSComparisonPredicate_initWithLeftExpression_rightExpression_modifier_type_options_(void *obj, void *lhs, void *rhs, int64_t modifier, int64_t type_, int64_t options) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithLeftExpression:rightExpression:modifier:type:options:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithLeftExpression:rightExpression:modifier:type:options:", initWithLeftExpression:rightExpression:modifier:type:options:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, uint64_t, uint64_t, uint64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(lhs), objc2_unwrap(rhs), (uint64_t)modifier, (uint64_t)type_, (uint64_t)options), OBJC2_FAMILY_INIT);
@@ -9041,12 +6802,7 @@ void *objc2_NSComparisonPredicate_initWithLeftExpression_rightExpression_modifie
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSComparisonPredicate_initWithLeftExpression_rightExpression_customSelector_(void *obj, void *lhs, void *rhs, void *selector) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithLeftExpression:rightExpression:customSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithLeftExpression:rightExpression:customSelector:", initWithLeftExpression:rightExpression:customSelector:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(lhs), objc2_unwrap(rhs), selector), OBJC2_FAMILY_INIT);
@@ -9062,15 +6818,10 @@ void *objc2_NSComparisonPredicate_predicateWithFormat_arguments_(void *predicate
     objc2_c_ = (void *)objc_getClass("NSComparisonPredicate");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("predicateWithFormat:arguments:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("predicateWithFormat:arguments:", predicateWithFormat:arguments:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(predicate_format), arg_list), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(predicate_format), arg_list)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -9083,27 +6834,17 @@ void *objc2_NSCompoundPredicate_predicateWithFormat_arguments_(void *predicate_f
     objc2_c_ = (void *)objc_getClass("NSCompoundPredicate");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("predicateWithFormat:arguments:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("predicateWithFormat:arguments:", predicateWithFormat:arguments:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(predicate_format), arg_list), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(predicate_format), arg_list)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSDateComponentsFormatter_getObjectValue_forString_errorDescription_(void *obj, void *obj_0, void *string) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getObjectValue:forString:errorDescription:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getObjectValue:forString:errorDescription:", getObjectValue:forString:errorDescription:);
   void *out_slot_0 = objc2_unwrap(obj_0);
   void *slot = 0;
   OBJC2_TRY
@@ -9118,12 +6859,7 @@ int32_t objc2_NSDateComponentsFormatter_getObjectValue_forString_errorDescriptio
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSFileCoordinator_coordinateReadingItemAtURL_options_error_byAccessor_(void *obj, void *url, int64_t options, void *reader) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("coordinateReadingItemAtURL:options:error:byAccessor:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("coordinateReadingItemAtURL:options:error:byAccessor:", coordinateReadingItemAtURL:options:error:byAccessor:);
   void *slot = 0;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t, void **, void *);
@@ -9135,12 +6871,7 @@ void objc2_NSFileCoordinator_coordinateReadingItemAtURL_options_error_byAccessor
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSFileCoordinator_coordinateWritingItemAtURL_options_error_byAccessor_(void *obj, void *url, int64_t options, void *writer) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("coordinateWritingItemAtURL:options:error:byAccessor:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("coordinateWritingItemAtURL:options:error:byAccessor:", coordinateWritingItemAtURL:options:error:byAccessor:);
   void *slot = 0;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t, void **, void *);
@@ -9152,12 +6883,7 @@ void objc2_NSFileCoordinator_coordinateWritingItemAtURL_options_error_byAccessor
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSFileCoordinator_coordinateReadingItemAtURL_options_writingItemAtURL_options_error_byAccessor_(void *obj, void *reading_url, int64_t reading_options, void *writing_url, int64_t writing_options, void *reader_writer) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("coordinateReadingItemAtURL:options:writingItemAtURL:options:error:byAccessor:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("coordinateReadingItemAtURL:options:writingItemAtURL:options:error:byAccessor:", coordinateReadingItemAtURL:options:writingItemAtURL:options:error:byAccessor:);
   void *slot = 0;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t, void *, uint64_t, void **, void *);
@@ -9169,12 +6895,7 @@ void objc2_NSFileCoordinator_coordinateReadingItemAtURL_options_writingItemAtURL
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSFileCoordinator_coordinateWritingItemAtURL_options_writingItemAtURL_options_error_byAccessor_(void *obj, void *url1, int64_t options1, void *url2, int64_t options2, void *writer) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("coordinateWritingItemAtURL:options:writingItemAtURL:options:error:byAccessor:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("coordinateWritingItemAtURL:options:writingItemAtURL:options:error:byAccessor:", coordinateWritingItemAtURL:options:writingItemAtURL:options:error:byAccessor:);
   void *slot = 0;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t, void *, uint64_t, void **, void *);
@@ -9186,12 +6907,7 @@ void objc2_NSFileCoordinator_coordinateWritingItemAtURL_options_writingItemAtURL
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSFileCoordinator_prepareForReadingItemsAtURLs_options_writingItemsAtURLs_options_error_byAccessor_(void *obj, void *reading_urls, int64_t reading_options, void *writing_urls, int64_t writing_options, void *batch_accessor) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("prepareForReadingItemsAtURLs:options:writingItemsAtURLs:options:error:byAccessor:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("prepareForReadingItemsAtURLs:options:writingItemsAtURLs:options:error:byAccessor:", prepareForReadingItemsAtURLs:options:writingItemsAtURLs:options:error:byAccessor:);
   void *slot = 0;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t, void *, uint64_t, void **, void *);
@@ -9203,96 +6919,69 @@ void objc2_NSFileCoordinator_prepareForReadingItemsAtURLs_options_writingItemsAt
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSFileWrapper_writeToFile_atomically_updateFilenames_(void *obj, void *path, int32_t atomic_flag, int32_t update_filenames_flag) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("writeToFile:atomically:updateFilenames:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("writeToFile:atomically:updateFilenames:", writeToFile:atomically:updateFilenames:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, objc2_BOOL, objc2_BOOL);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(path), (objc2_BOOL)atomic_flag, (objc2_BOOL)update_filenames_flag) ? 1 : 0;
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(path), (objc2_BOOL)(atomic_flag != 0), (objc2_BOOL)(update_filenames_flag != 0)) ? 1 : 0;
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSLinguisticTagger_orthographyAtIndex_effectiveRange_(void *obj, int64_t char_index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("orthographyAtIndex:effectiveRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("orthographyAtIndex:effectiveRange:", orthographyAtIndex:effectiveRange:);
   objc2_struct__NSRange effective_range;
   __builtin_memset(&effective_range, 0, sizeof(effective_range));
   objc2_set_lane_i64(0, (int64_t)(effective_range.location));
   objc2_set_lane_i64(1, (int64_t)(effective_range.length));
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, void *);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)char_index, (void *)&effective_range);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)char_index, (void *)&effective_range));
   objc2_set_lane_i64(0, (int64_t)(effective_range.location));
   objc2_set_lane_i64(1, (int64_t)(effective_range.length));
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSLinguisticTagger_stringEditedInRange_changeInLength_(void *obj, int64_t new_range_location, int64_t new_range_length, int64_t delta) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("stringEditedInRange:changeInLength:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("stringEditedInRange:changeInLength:", stringEditedInRange:changeInLength:);
+  objc2_struct__NSRange new_range;
+  new_range.location = new_range_location;
+  new_range.length = new_range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int64_t, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, new_range_location, new_range_length, delta);
+  typedef void (*Send)(void *, void *, objc2_struct__NSRange, int64_t);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, new_range, delta);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSLinguisticTagger_tokenRangeAtIndex_unit__location(void *obj, int64_t char_index, int64_t unit) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tokenRangeAtIndex:unit:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tokenRangeAtIndex:unit:", tokenRangeAtIndex:unit:);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, uint64_t, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)char_index, unit).location;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)char_index, unit).location;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSLinguisticTagger_tokenRangeAtIndex_unit__length(void *obj, int64_t char_index, int64_t unit) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tokenRangeAtIndex:unit:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tokenRangeAtIndex:unit:", tokenRangeAtIndex:unit:);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, uint64_t, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)char_index, unit).length;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)char_index, unit).length;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSLinguisticTagger_tokenRangeAtIndex_unit__pack(void *obj, int64_t char_index, int64_t unit) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tokenRangeAtIndex:unit:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tokenRangeAtIndex:unit:", tokenRangeAtIndex:unit:);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, uint64_t, int64_t);
-  objc2_struct__NSRange s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)char_index, unit);
+  objc2_struct__NSRange s = OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)char_index, unit);
   objc2_set_lane_i64(1, (int64_t)(s.length));
   return (int64_t)(s.location);
   OBJC2_END_CATCH_RET(0)
@@ -9301,44 +6990,38 @@ int64_t objc2_NSLinguisticTagger_tokenRangeAtIndex_unit__pack(void *obj, int64_t
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSLinguisticTagger_sentenceRangeForRange__location(void *obj, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sentenceRangeForRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sentenceRangeForRange:", sentenceRangeForRange:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef objc2_struct__NSRange (*Send)(void *, void *, int64_t, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range_location, range_length).location;
+  typedef objc2_struct__NSRange (*Send)(void *, void *, objc2_struct__NSRange);
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, range).location;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSLinguisticTagger_sentenceRangeForRange__length(void *obj, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sentenceRangeForRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sentenceRangeForRange:", sentenceRangeForRange:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef objc2_struct__NSRange (*Send)(void *, void *, int64_t, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range_location, range_length).length;
+  typedef objc2_struct__NSRange (*Send)(void *, void *, objc2_struct__NSRange);
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, range).length;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSLinguisticTagger_sentenceRangeForRange__pack(void *obj, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sentenceRangeForRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sentenceRangeForRange:", sentenceRangeForRange:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
-  typedef objc2_struct__NSRange (*Send)(void *, void *, int64_t, int64_t);
-  objc2_struct__NSRange s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range_location, range_length);
+  typedef objc2_struct__NSRange (*Send)(void *, void *, objc2_struct__NSRange);
+  objc2_struct__NSRange s = OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, range);
   objc2_set_lane_i64(1, (int64_t)(s.length));
   return (int64_t)(s.location);
   OBJC2_END_CATCH_RET(0)
@@ -9347,82 +7030,66 @@ int64_t objc2_NSLinguisticTagger_sentenceRangeForRange__pack(void *obj, int64_t 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSLinguisticTagger_enumerateTagsInRange_unit_scheme_options_usingBlock_(void *obj, int64_t range_location, int64_t range_length, int64_t unit, void *scheme, int64_t options, void *block) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("enumerateTagsInRange:unit:scheme:options:usingBlock:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("enumerateTagsInRange:unit:scheme:options:usingBlock:", enumerateTagsInRange:unit:scheme:options:usingBlock:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int64_t, int64_t, int64_t, void *, uint64_t, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range_location, range_length, unit, objc2_unwrap(scheme), (uint64_t)options, objc2_unwrap(block));
+  typedef void (*Send)(void *, void *, objc2_struct__NSRange, int64_t, void *, uint64_t, void *);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range, unit, objc2_unwrap(scheme), (uint64_t)options, objc2_unwrap(block));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSLinguisticTagger_tagAtIndex_unit_scheme_tokenRange_(void *obj, int64_t char_index, int64_t unit, void *scheme) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tagAtIndex:unit:scheme:tokenRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tagAtIndex:unit:scheme:tokenRange:", tagAtIndex:unit:scheme:tokenRange:);
   objc2_struct__NSRange token_range;
   __builtin_memset(&token_range, 0, sizeof(token_range));
   objc2_set_lane_i64(0, (int64_t)(token_range.location));
   objc2_set_lane_i64(1, (int64_t)(token_range.length));
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, int64_t, void *, void *);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)char_index, unit, objc2_unwrap(scheme), (void *)&token_range);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)char_index, unit, objc2_unwrap(scheme), (void *)&token_range));
   objc2_set_lane_i64(0, (int64_t)(token_range.location));
   objc2_set_lane_i64(1, (int64_t)(token_range.length));
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSLinguisticTagger_tagsInRange_unit_scheme_options_tokenRanges_(void *obj, int64_t range_location, int64_t range_length, int64_t unit, void *scheme, int64_t options, void *token_ranges) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tagsInRange:unit:scheme:options:tokenRanges:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tagsInRange:unit:scheme:options:tokenRanges:", tagsInRange:unit:scheme:options:tokenRanges:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   void *out_slot_0 = objc2_unwrap(token_ranges);
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, int64_t, int64_t, int64_t, void *, uint64_t, void **);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range_location, range_length, unit, objc2_unwrap(scheme), (uint64_t)options, &out_slot_0);
+  typedef void * (*Send)(void *, void *, objc2_struct__NSRange, int64_t, void *, uint64_t, void **);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range, unit, objc2_unwrap(scheme), (uint64_t)options, &out_slot_0));
   objc2_stash_out_id(0, out_slot_0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSLinguisticTagger_enumerateTagsInRange_scheme_options_usingBlock_(void *obj, int64_t range_location, int64_t range_length, void *tag_scheme, int64_t opts, void *block) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("enumerateTagsInRange:scheme:options:usingBlock:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("enumerateTagsInRange:scheme:options:usingBlock:", enumerateTagsInRange:scheme:options:usingBlock:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int64_t, int64_t, void *, uint64_t, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range_location, range_length, objc2_unwrap(tag_scheme), (uint64_t)opts, objc2_unwrap(block));
+  typedef void (*Send)(void *, void *, objc2_struct__NSRange, void *, uint64_t, void *);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range, objc2_unwrap(tag_scheme), (uint64_t)opts, objc2_unwrap(block));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSLinguisticTagger_tagAtIndex_scheme_tokenRange_sentenceRange_(void *obj, int64_t char_index, void *scheme) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tagAtIndex:scheme:tokenRange:sentenceRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tagAtIndex:scheme:tokenRange:sentenceRange:", tagAtIndex:scheme:tokenRange:sentenceRange:);
   objc2_struct__NSRange token_range;
   __builtin_memset(&token_range, 0, sizeof(token_range));
   objc2_struct__NSRange sentence_range;
@@ -9433,30 +7100,28 @@ void *objc2_NSLinguisticTagger_tagAtIndex_scheme_tokenRange_sentenceRange_(void 
   objc2_set_lane_i64(3, (int64_t)(sentence_range.length));
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, void *, void *, void *);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)char_index, objc2_unwrap(scheme), (void *)&token_range, (void *)&sentence_range);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)char_index, objc2_unwrap(scheme), (void *)&token_range, (void *)&sentence_range));
   objc2_set_lane_i64(0, (int64_t)(token_range.location));
   objc2_set_lane_i64(1, (int64_t)(token_range.length));
   objc2_set_lane_i64(2, (int64_t)(sentence_range.location));
   objc2_set_lane_i64(3, (int64_t)(sentence_range.length));
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSLinguisticTagger_tagsInRange_scheme_options_tokenRanges_(void *obj, int64_t range_location, int64_t range_length, void *tag_scheme, int64_t opts, void *token_ranges) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tagsInRange:scheme:options:tokenRanges:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tagsInRange:scheme:options:tokenRanges:", tagsInRange:scheme:options:tokenRanges:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   void *out_slot_0 = objc2_unwrap(token_ranges);
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, int64_t, int64_t, void *, uint64_t, void **);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range_location, range_length, objc2_unwrap(tag_scheme), (uint64_t)opts, &out_slot_0);
+  typedef void * (*Send)(void *, void *, objc2_struct__NSRange, void *, uint64_t, void **);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range, objc2_unwrap(tag_scheme), (uint64_t)opts, &out_slot_0));
   objc2_stash_out_id(0, out_slot_0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -9469,22 +7134,17 @@ void *objc2_NSLinguisticTagger_tagForString_atIndex_unit_scheme_orthography_toke
     objc2_c_ = (void *)objc_getClass("NSLinguisticTagger");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tagForString:atIndex:unit:scheme:orthography:tokenRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tagForString:atIndex:unit:scheme:orthography:tokenRange:", tagForString:atIndex:unit:scheme:orthography:tokenRange:);
   objc2_struct__NSRange token_range;
   __builtin_memset(&token_range, 0, sizeof(token_range));
   objc2_set_lane_i64(0, (int64_t)(token_range.location));
   objc2_set_lane_i64(1, (int64_t)(token_range.length));
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, int64_t, void *, void *, void *);
-  void *r = ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(string), (uint64_t)char_index, unit, objc2_unwrap(scheme), objc2_unwrap(orthography), (void *)&token_range);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(string), (uint64_t)char_index, unit, objc2_unwrap(scheme), objc2_unwrap(orthography), (void *)&token_range));
   objc2_set_lane_i64(0, (int64_t)(token_range.location));
   objc2_set_lane_i64(1, (int64_t)(token_range.length));
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -9497,18 +7157,16 @@ void *objc2_NSLinguisticTagger_tagsForString_range_unit_scheme_options_orthograp
     objc2_c_ = (void *)objc_getClass("NSLinguisticTagger");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tagsForString:range:unit:scheme:options:orthography:tokenRanges:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tagsForString:range:unit:scheme:options:orthography:tokenRanges:", tagsForString:range:unit:scheme:options:orthography:tokenRanges:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   void *out_slot_0 = objc2_unwrap(token_ranges);
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, int64_t, int64_t, int64_t, void *, uint64_t, void *, void **);
-  void *r = ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(string), range_location, range_length, unit, objc2_unwrap(scheme), (uint64_t)options, objc2_unwrap(orthography), &out_slot_0);
+  typedef void * (*Send)(void *, void *, void *, objc2_struct__NSRange, int64_t, void *, uint64_t, void *, void **);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(string), range, unit, objc2_unwrap(scheme), (uint64_t)options, objc2_unwrap(orthography), &out_slot_0));
   objc2_stash_out_id(0, out_slot_0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -9521,27 +7179,20 @@ void objc2_NSLinguisticTagger_enumerateTagsForString_range_unit_scheme_options_o
     objc2_c_ = (void *)objc_getClass("NSLinguisticTagger");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("enumerateTagsForString:range:unit:scheme:options:orthography:usingBlock:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("enumerateTagsForString:range:unit:scheme:options:orthography:usingBlock:", enumerateTagsForString:range:unit:scheme:options:orthography:usingBlock:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void *, int64_t, int64_t, int64_t, void *, uint64_t, void *, void *);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(string), range_location, range_length, unit, objc2_unwrap(scheme), (uint64_t)options, objc2_unwrap(orthography), objc2_unwrap(block));
+  typedef void (*Send)(void *, void *, void *, objc2_struct__NSRange, int64_t, void *, uint64_t, void *, void *);
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(string), range, unit, objc2_unwrap(scheme), (uint64_t)options, objc2_unwrap(orthography), objc2_unwrap(block));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSLinguisticTagger_possibleTagsAtIndex_scheme_tokenRange_sentenceRange_scores_(void *obj, int64_t char_index, void *tag_scheme, void *scores) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("possibleTagsAtIndex:scheme:tokenRange:sentenceRange:scores:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("possibleTagsAtIndex:scheme:tokenRange:sentenceRange:scores:", possibleTagsAtIndex:scheme:tokenRange:sentenceRange:scores:);
   objc2_struct__NSRange token_range;
   __builtin_memset(&token_range, 0, sizeof(token_range));
   objc2_struct__NSRange sentence_range;
@@ -9553,25 +7204,20 @@ void *objc2_NSLinguisticTagger_possibleTagsAtIndex_scheme_tokenRange_sentenceRan
   objc2_set_lane_i64(3, (int64_t)(sentence_range.length));
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, void *, void *, void *, void **);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)char_index, objc2_unwrap(tag_scheme), (void *)&token_range, (void *)&sentence_range, &out_slot_0);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)char_index, objc2_unwrap(tag_scheme), (void *)&token_range, (void *)&sentence_range, &out_slot_0));
   objc2_set_lane_i64(0, (int64_t)(token_range.location));
   objc2_set_lane_i64(1, (int64_t)(token_range.length));
   objc2_set_lane_i64(2, (int64_t)(sentence_range.location));
   objc2_set_lane_i64(3, (int64_t)(sentence_range.length));
   objc2_stash_out_id(0, out_slot_0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSNetService_initWithDomain_type_name_port_(void *obj, void *domain, void *type_, void *name, int32_t port) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithDomain:type:name:port:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithDomain:type:name:port:", initWithDomain:type:name:port:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, int32_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(domain), objc2_unwrap(type_), objc2_unwrap(name), port), OBJC2_FAMILY_INIT);
@@ -9581,12 +7227,7 @@ void *objc2_NSNetService_initWithDomain_type_name_port_(void *obj, void *domain,
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSNetService_getInputStream_outputStream_(void *obj, void *input_stream, void *output_stream) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getInputStream:outputStream:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getInputStream:outputStream:", getInputStream:outputStream:);
   void *out_slot_0 = objc2_unwrap(input_stream);
   void *out_slot_1 = objc2_unwrap(output_stream);
   OBJC2_TRY
@@ -9601,12 +7242,7 @@ int32_t objc2_NSNetService_getInputStream_outputStream_(void *obj, void *input_s
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSUndoManager_registerUndoWithTarget_selector_object_(void *obj, void *target, void *selector, void *object) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("registerUndoWithTarget:selector:object:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("registerUndoWithTarget:selector:object:", registerUndoWithTarget:selector:object:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(target), selector, objc2_unwrap(object));
@@ -9616,12 +7252,7 @@ void objc2_NSUndoManager_registerUndoWithTarget_selector_object_(void *obj, void
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSURLSessionStreamTask_readDataOfMinLength_maxLength_timeout_completionHandler_(void *obj, int64_t min_bytes, int64_t max_bytes, double timeout, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("readDataOfMinLength:maxLength:timeout:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("readDataOfMinLength:maxLength:timeout:completionHandler:", readDataOfMinLength:maxLength:timeout:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, uint64_t, double, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)min_bytes, (uint64_t)max_bytes, timeout, objc2_unwrap(completion_handler));
@@ -9631,12 +7262,7 @@ void objc2_NSURLSessionStreamTask_readDataOfMinLength_maxLength_timeout_completi
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSURLSessionStreamTask_writeData_timeout_completionHandler_(void *obj, void *data, double timeout, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("writeData:timeout:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("writeData:timeout:completionHandler:", writeData:timeout:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(data), timeout, objc2_unwrap(completion_handler));
@@ -9646,12 +7272,7 @@ void objc2_NSURLSessionStreamTask_writeData_timeout_completionHandler_(void *obj
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSURLSessionTaskDelegate_URLSession_task_needNewBodyStreamFromOffset_completionHandler_(void *obj, void *session, void *task, int64_t offset, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("URLSession:task:needNewBodyStreamFromOffset:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("URLSession:task:needNewBodyStreamFromOffset:completionHandler:", URLSession:task:needNewBodyStreamFromOffset:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, int64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(session), objc2_unwrap(task), offset, objc2_unwrap(completion_handler));
@@ -9661,12 +7282,7 @@ void objc2_NSURLSessionTaskDelegate_URLSession_task_needNewBodyStreamFromOffset_
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSURLSessionTaskDelegate_URLSession_task_didSendBodyData_totalBytesSent_totalBytesExpectedToSend_(void *obj, void *session, void *task, int64_t bytes_sent, int64_t total_bytes_sent, int64_t total_bytes_expected_to_send) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("URLSession:task:didSendBodyData:totalBytesSent:totalBytesExpectedToSend:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("URLSession:task:didSendBodyData:totalBytesSent:totalBytesExpectedToSend:", URLSession:task:didSendBodyData:totalBytesSent:totalBytesExpectedToSend:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, int64_t, int64_t, int64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(session), objc2_unwrap(task), bytes_sent, total_bytes_sent, total_bytes_expected_to_send);
@@ -9676,12 +7292,7 @@ void objc2_NSURLSessionTaskDelegate_URLSession_task_didSendBodyData_totalBytesSe
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSURLSessionDownloadDelegate_URLSession_downloadTask_didWriteData_totalBytesWritten_totalBytesExpectedToWrite_(void *obj, void *session, void *download_task, int64_t bytes_written, int64_t total_bytes_written, int64_t total_bytes_expected_to_write) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("URLSession:downloadTask:didWriteData:totalBytesWritten:totalBytesExpectedToWrite:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("URLSession:downloadTask:didWriteData:totalBytesWritten:totalBytesExpectedToWrite:", URLSession:downloadTask:didWriteData:totalBytesWritten:totalBytesExpectedToWrite:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, int64_t, int64_t, int64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(session), objc2_unwrap(download_task), bytes_written, total_bytes_written, total_bytes_expected_to_write);
@@ -9691,12 +7302,7 @@ void objc2_NSURLSessionDownloadDelegate_URLSession_downloadTask_didWriteData_tot
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSURLSessionDownloadDelegate_URLSession_downloadTask_didResumeAtOffset_expectedTotalBytes_(void *obj, void *session, void *download_task, int64_t file_offset, int64_t expected_total_bytes) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("URLSession:downloadTask:didResumeAtOffset:expectedTotalBytes:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("URLSession:downloadTask:didResumeAtOffset:expectedTotalBytes:", URLSession:downloadTask:didResumeAtOffset:expectedTotalBytes:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, int64_t, int64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(session), objc2_unwrap(download_task), file_offset, expected_total_bytes);
@@ -9706,12 +7312,7 @@ void objc2_NSURLSessionDownloadDelegate_URLSession_downloadTask_didResumeAtOffse
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSURLSessionWebSocketDelegate_URLSession_webSocketTask_didCloseWithCode_reason_(void *obj, void *session, void *web_socket_task, int64_t close_code, void *reason) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("URLSession:webSocketTask:didCloseWithCode:reason:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("URLSession:webSocketTask:didCloseWithCode:reason:", URLSession:webSocketTask:didCloseWithCode:reason:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, int64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(session), objc2_unwrap(web_socket_task), close_code, objc2_unwrap(reason));
@@ -9721,12 +7322,7 @@ void objc2_NSURLSessionWebSocketDelegate_URLSession_webSocketTask_didCloseWithCo
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSUUID_initWithUUIDBytes_(void *obj, void *bytes) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithUUIDBytes:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithUUIDBytes:", initWithUUIDBytes:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes), OBJC2_FAMILY_INIT);
@@ -9736,44 +7332,38 @@ void *objc2_NSUUID_initWithUUIDBytes_(void *obj, void *bytes) {
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_NSAffineTransform_transformPoint__f0(void *obj, double a_point_f0, double a_point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transformPoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transformPoint:", transformPoint:);
+  objc2_struct_CGPoint a_point;
+  a_point.f0 = a_point_f0;
+  a_point.f1 = a_point_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, a_point_f0, a_point_f1).f0;
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_CGPoint);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, a_point).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_NSAffineTransform_transformPoint__f1(void *obj, double a_point_f0, double a_point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transformPoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transformPoint:", transformPoint:);
+  objc2_struct_CGPoint a_point;
+  a_point.f0 = a_point_f0;
+  a_point.f1 = a_point_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, a_point_f0, a_point_f1).f1;
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_CGPoint);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, a_point).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_NSAffineTransform_transformPoint__pack(void *obj, double a_point_f0, double a_point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transformPoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transformPoint:", transformPoint:);
+  objc2_struct_CGPoint a_point;
+  a_point.f0 = a_point_f0;
+  a_point.f1 = a_point_f1;
   objc2_set_lane_f64(1, 0.0);
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double);
-  objc2_struct_CGPoint s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, a_point_f0, a_point_f1);
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_CGPoint);
+  objc2_struct_CGPoint s = OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, a_point);
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
   OBJC2_END_CATCH_RET(0.0)
@@ -9782,44 +7372,38 @@ double objc2_NSAffineTransform_transformPoint__pack(void *obj, double a_point_f0
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_NSAffineTransform_transformSize__f0(void *obj, double a_size_f0, double a_size_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transformSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transformSize:", transformSize:);
+  objc2_struct_CGSize a_size;
+  a_size.f0 = a_size_f0;
+  a_size.f1 = a_size_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGSize (*Send)(void *, void *, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, a_size_f0, a_size_f1).f0;
+  typedef objc2_struct_CGSize (*Send)(void *, void *, objc2_struct_CGSize);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGSize, Send, objc2_unwrap(obj), objc2_s_, a_size).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_NSAffineTransform_transformSize__f1(void *obj, double a_size_f0, double a_size_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transformSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transformSize:", transformSize:);
+  objc2_struct_CGSize a_size;
+  a_size.f0 = a_size_f0;
+  a_size.f1 = a_size_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGSize (*Send)(void *, void *, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, a_size_f0, a_size_f1).f1;
+  typedef objc2_struct_CGSize (*Send)(void *, void *, objc2_struct_CGSize);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGSize, Send, objc2_unwrap(obj), objc2_s_, a_size).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_NSAffineTransform_transformSize__pack(void *obj, double a_size_f0, double a_size_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transformSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transformSize:", transformSize:);
+  objc2_struct_CGSize a_size;
+  a_size.f0 = a_size_f0;
+  a_size.f1 = a_size_f1;
   objc2_set_lane_f64(1, 0.0);
   OBJC2_TRY
-  typedef objc2_struct_CGSize (*Send)(void *, void *, double, double);
-  objc2_struct_CGSize s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, a_size_f0, a_size_f1);
+  typedef objc2_struct_CGSize (*Send)(void *, void *, objc2_struct_CGSize);
+  objc2_struct_CGSize s = OBJC2_SEND_STRUCT(objc2_struct_CGSize, Send, objc2_unwrap(obj), objc2_s_, a_size);
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
   OBJC2_END_CATCH_RET(0.0)
@@ -9828,12 +7412,7 @@ double objc2_NSAffineTransform_transformSize__pack(void *obj, double a_size_f0, 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSAppleScript_initWithContentsOfURL_error_(void *obj, void *url, void *error_info) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithContentsOfURL:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithContentsOfURL:error:", initWithContentsOfURL:error:);
   void *out_slot_0 = objc2_unwrap(error_info);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void **);
@@ -9846,12 +7425,7 @@ void *objc2_NSAppleScript_initWithContentsOfURL_error_(void *obj, void *url, voi
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSAppleScript_compileAndReturnError_(void *obj, void *error_info) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("compileAndReturnError:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("compileAndReturnError:", compileAndReturnError:);
   void *out_slot_0 = objc2_unwrap(error_info);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void **);
@@ -9864,36 +7438,26 @@ int32_t objc2_NSAppleScript_compileAndReturnError_(void *obj, void *error_info) 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSAppleScript_executeAndReturnError_(void *obj, void *error_info) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("executeAndReturnError:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("executeAndReturnError:", executeAndReturnError:);
   void *out_slot_0 = objc2_unwrap(error_info);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void **);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, &out_slot_0);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, &out_slot_0));
   objc2_stash_out_id(0, out_slot_0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSAppleScript_executeAppleEvent_error_(void *obj, void *event, void *error_info) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("executeAppleEvent:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("executeAppleEvent:error:", executeAppleEvent:error:);
   void *out_slot_0 = objc2_unwrap(error_info);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void **);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(event), &out_slot_0);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(event), &out_slot_0));
   objc2_stash_out_id(0, out_slot_0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -9906,12 +7470,7 @@ int32_t objc2_NSArchiver_archiveRootObject_toFile_(void *root_object, void *path
     objc2_c_ = (void *)objc_getClass("NSArchiver");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("archiveRootObject:toFile:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("archiveRootObject:toFile:", archiveRootObject:toFile:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(root_object), objc2_unwrap(path)) ? 1 : 0;
@@ -9927,42 +7486,27 @@ void *objc2_NSCalendarDate_dateWithYear_month_day_hour_minute_second_timeZone_(i
     objc2_c_ = (void *)objc_getClass("NSCalendarDate");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("dateWithYear:month:day:hour:minute:second:timeZone:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("dateWithYear:month:day:hour:minute:second:timeZone:", dateWithYear:month:day:hour:minute:second:timeZone:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, year, (uint64_t)month, (uint64_t)day, (uint64_t)hour, (uint64_t)minute, (uint64_t)second, objc2_unwrap(a_time_zone)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, year, (uint64_t)month, (uint64_t)day, (uint64_t)hour, (uint64_t)minute, (uint64_t)second, objc2_unwrap(a_time_zone))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSCalendarDate_dateByAddingYears_months_days_hours_minutes_seconds_(void *obj, int64_t year, int64_t month, int64_t day, int64_t hour, int64_t minute, int64_t second) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("dateByAddingYears:months:days:hours:minutes:seconds:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("dateByAddingYears:months:days:hours:minutes:seconds:", dateByAddingYears:months:days:hours:minutes:seconds:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, int64_t, int64_t, int64_t, int64_t, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, year, month, day, hour, minute, second), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, year, month, day, hour, minute, second)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSCalendarDate_initWithYear_month_day_hour_minute_second_timeZone_(void *obj, int64_t year, int64_t month, int64_t day, int64_t hour, int64_t minute, int64_t second, void *a_time_zone) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithYear:month:day:hour:minute:second:timeZone:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithYear:month:day:hour:minute:second:timeZone:", initWithYear:month:day:hour:minute:second:timeZone:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, year, (uint64_t)month, (uint64_t)day, (uint64_t)hour, (uint64_t)minute, (uint64_t)second, objc2_unwrap(a_time_zone)), OBJC2_FAMILY_INIT);
@@ -9972,12 +7516,7 @@ void *objc2_NSCalendarDate_initWithYear_month_day_hour_minute_second_timeZone_(v
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSCalendarDate_years_months_days_hours_minutes_seconds_sinceDate_(void *obj, void *yp, void *mop, void *dp, void *hp, void *mip, void *sp, void *date) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("years:months:days:hours:minutes:seconds:sinceDate:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("years:months:days:hours:minutes:seconds:sinceDate:", years:months:days:hours:minutes:seconds:sinceDate:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, yp, mop, dp, hp, mip, sp, objc2_unwrap(date));
@@ -9993,27 +7532,17 @@ void *objc2_NSCalendarDate_dateWithTimeInterval_sinceDate_(double secs_to_be_add
     objc2_c_ = (void *)objc_getClass("NSCalendarDate");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("dateWithTimeInterval:sinceDate:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("dateWithTimeInterval:sinceDate:", dateWithTimeInterval:sinceDate:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, double, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, secs_to_be_added, objc2_unwrap(date)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, secs_to_be_added, objc2_unwrap(date))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSCalendarDate_initWithTimeInterval_sinceDate_(void *obj, double secs_to_be_added, void *date) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithTimeInterval:sinceDate:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithTimeInterval:sinceDate:", initWithTimeInterval:sinceDate:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, double, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, secs_to_be_added, objc2_unwrap(date)), OBJC2_FAMILY_INIT);
@@ -10023,12 +7552,7 @@ void *objc2_NSCalendarDate_initWithTimeInterval_sinceDate_(void *obj, double sec
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSDistributedNotificationCenter_addObserver_selector_name_object_suspensionBehavior_(void *obj, void *observer, void *selector, void *name, void *object, int64_t suspension_behavior) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addObserver:selector:name:object:suspensionBehavior:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addObserver:selector:name:object:suspensionBehavior:", addObserver:selector:name:object:suspensionBehavior:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, void *, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(observer), selector, objc2_unwrap(name), objc2_unwrap(object), (uint64_t)suspension_behavior);
@@ -10038,27 +7562,17 @@ void objc2_NSDistributedNotificationCenter_addObserver_selector_name_object_susp
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSDistributedNotificationCenter_postNotificationName_object_userInfo_deliverImmediately_(void *obj, void *name, void *object, void *user_info, int32_t deliver_immediately) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("postNotificationName:object:userInfo:deliverImmediately:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("postNotificationName:object:userInfo:deliverImmediately:", postNotificationName:object:userInfo:deliverImmediately:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(name), objc2_unwrap(object), objc2_unwrap(user_info), (objc2_BOOL)deliver_immediately);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(name), objc2_unwrap(object), objc2_unwrap(user_info), (objc2_BOOL)(deliver_immediately != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSDistributedNotificationCenter_postNotificationName_object_userInfo_options_(void *obj, void *name, void *object, void *user_info, int64_t options) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("postNotificationName:object:userInfo:options:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("postNotificationName:object:userInfo:options:", postNotificationName:object:userInfo:options:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(name), objc2_unwrap(object), objc2_unwrap(user_info), (uint64_t)options);
@@ -10068,12 +7582,7 @@ void objc2_NSDistributedNotificationCenter_postNotificationName_object_userInfo_
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSDistributedNotificationCenter_addObserver_selector_name_object_(void *obj, void *observer, void *a_selector, void *a_name, void *an_object) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addObserver:selector:name:object:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addObserver:selector:name:object:", addObserver:selector:name:object:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(observer), a_selector, objc2_unwrap(a_name), objc2_unwrap(an_object));
@@ -10083,27 +7592,17 @@ void objc2_NSDistributedNotificationCenter_addObserver_selector_name_object_(voi
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSSocketPortNameServer_portForName_host_nameServerPortNumber_(void *obj, void *name, void *host, int32_t port_number) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("portForName:host:nameServerPortNumber:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("portForName:host:nameServerPortNumber:", portForName:host:nameServerPortNumber:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, int32_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(name), objc2_unwrap(host), port_number), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(name), objc2_unwrap(host), port_number)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSSocketPortNameServer_registerPort_name_nameServerPortNumber_(void *obj, void *port, void *name, int32_t port_number) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("registerPort:name:nameServerPortNumber:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("registerPort:name:nameServerPortNumber:", registerPort:name:nameServerPortNumber:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void *, int32_t);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(port), objc2_unwrap(name), port_number) ? 1 : 0;
@@ -10119,18 +7618,13 @@ void *objc2_NSTask_launchedTaskWithExecutableURL_arguments_error_terminationHand
     objc2_c_ = (void *)objc_getClass("NSTask");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("launchedTaskWithExecutableURL:arguments:error:terminationHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("launchedTaskWithExecutableURL:arguments:error:terminationHandler:", launchedTaskWithExecutableURL:arguments:error:terminationHandler:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void **, void *);
-  void *r = ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(url), objc2_unwrap(arguments), &slot, objc2_unwrap(termination_handler));
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(url), objc2_unwrap(arguments), &slot, objc2_unwrap(termination_handler)));
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_ERR_RET(0)
 }
 
@@ -10143,12 +7637,7 @@ void *objc2_NSXMLDocument_replacementClassForClass_(void *cls) {
     objc2_c_ = (void *)objc_getClass("NSXMLDocument");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("replacementClassForClass:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("replacementClassForClass:", replacementClassForClass:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, cls);
@@ -10164,15 +7653,10 @@ void *objc2_NSAppleEventDescriptor_descriptorWithDescriptorType_bytes_length_(in
     objc2_c_ = (void *)objc_getClass("NSAppleEventDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("descriptorWithDescriptorType:bytes:length:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("descriptorWithDescriptorType:bytes:length:", descriptorWithDescriptorType:bytes:length:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, void *, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, descriptor_type, bytes, (uint64_t)byte_count), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, descriptor_type, bytes, (uint64_t)byte_count)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -10185,27 +7669,17 @@ void *objc2_NSAppleEventDescriptor_appleEventWithEventClass_eventID_targetDescri
     objc2_c_ = (void *)objc_getClass("NSAppleEventDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("appleEventWithEventClass:eventID:targetDescriptor:returnID:transactionID:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("appleEventWithEventClass:eventID:targetDescriptor:returnID:transactionID:", appleEventWithEventClass:eventID:targetDescriptor:returnID:transactionID:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, int32_t, void *, int32_t, int32_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, event_class, event_id, objc2_unwrap(target_descriptor), return_id, transaction_id), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, event_class, event_id, objc2_unwrap(target_descriptor), return_id, transaction_id)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSAppleEventDescriptor_initWithAEDescNoCopy_(void *obj, void *ae_desc) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithAEDescNoCopy:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithAEDescNoCopy:", initWithAEDescNoCopy:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, ae_desc), OBJC2_FAMILY_INIT);
@@ -10215,12 +7689,7 @@ void *objc2_NSAppleEventDescriptor_initWithAEDescNoCopy_(void *obj, void *ae_des
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSAppleEventDescriptor_initWithDescriptorType_bytes_length_(void *obj, int32_t descriptor_type, void *bytes, int64_t byte_count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithDescriptorType:bytes:length:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithDescriptorType:bytes:length:", initWithDescriptorType:bytes:length:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, void *, uint64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, descriptor_type, bytes, (uint64_t)byte_count), OBJC2_FAMILY_INIT);
@@ -10230,12 +7699,7 @@ void *objc2_NSAppleEventDescriptor_initWithDescriptorType_bytes_length_(void *ob
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSAppleEventDescriptor_initWithDescriptorType_data_(void *obj, int32_t descriptor_type, void *data) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithDescriptorType:data:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithDescriptorType:data:", initWithDescriptorType:data:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, descriptor_type, objc2_unwrap(data)), OBJC2_FAMILY_INIT);
@@ -10245,12 +7709,7 @@ void *objc2_NSAppleEventDescriptor_initWithDescriptorType_data_(void *obj, int32
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSAppleEventDescriptor_initWithEventClass_eventID_targetDescriptor_returnID_transactionID_(void *obj, int32_t event_class, int32_t event_id, void *target_descriptor, int32_t return_id, int32_t transaction_id) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithEventClass:eventID:targetDescriptor:returnID:transactionID:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithEventClass:eventID:targetDescriptor:returnID:transactionID:", initWithEventClass:eventID:targetDescriptor:returnID:transactionID:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, int32_t, void *, int32_t, int32_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, event_class, event_id, objc2_unwrap(target_descriptor), return_id, transaction_id), OBJC2_FAMILY_INIT);
@@ -10260,12 +7719,7 @@ void *objc2_NSAppleEventDescriptor_initWithEventClass_eventID_targetDescriptor_r
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSAppleEventDescriptor_aeDesc(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("aeDesc");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("aeDesc", aeDesc);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -10275,12 +7729,7 @@ void *objc2_NSAppleEventDescriptor_aeDesc(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSAppleEventManager_setEventHandler_andSelector_forEventClass_andEventID_(void *obj, void *handler, void *handle_event_selector, int32_t event_class, int32_t event_id) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setEventHandler:andSelector:forEventClass:andEventID:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setEventHandler:andSelector:forEventClass:andEventID:", setEventHandler:andSelector:forEventClass:andEventID:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, int32_t, int32_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(handler), handle_event_selector, event_class, event_id);
@@ -10290,12 +7739,7 @@ void objc2_NSAppleEventManager_setEventHandler_andSelector_forEventClass_andEven
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSAppleEventManager_removeEventHandlerForEventClass_andEventID_(void *obj, int32_t event_class, int32_t event_id) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("removeEventHandlerForEventClass:andEventID:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("removeEventHandlerForEventClass:andEventID:", removeEventHandlerForEventClass:andEventID:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int32_t, int32_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, event_class, event_id);
@@ -10305,12 +7749,7 @@ void objc2_NSAppleEventManager_removeEventHandlerForEventClass_andEventID_(void 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSAppleEventManager_dispatchRawAppleEvent_withRawReply_handlerRefCon_(void *obj, void *the_apple_event, void *the_reply, void *handler_ref_con) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("dispatchRawAppleEvent:withRawReply:handlerRefCon:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("dispatchRawAppleEvent:withRawReply:handlerRefCon:", dispatchRawAppleEvent:withRawReply:handlerRefCon:);
   OBJC2_TRY
   typedef int32_t (*Send)(void *, void *, void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, the_apple_event, the_reply, handler_ref_con);
@@ -10320,12 +7759,7 @@ int32_t objc2_NSAppleEventManager_dispatchRawAppleEvent_withRawReply_handlerRefC
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSAppleEventManager_suspendCurrentAppleEvent(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("suspendCurrentAppleEvent");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("suspendCurrentAppleEvent", suspendCurrentAppleEvent);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -10335,42 +7769,27 @@ void *objc2_NSAppleEventManager_suspendCurrentAppleEvent(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSAppleEventManager_appleEventForSuspensionID_(void *obj, void *suspension_id) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("appleEventForSuspensionID:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("appleEventForSuspensionID:", appleEventForSuspensionID:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, suspension_id), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, suspension_id)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSAppleEventManager_replyAppleEventForSuspensionID_(void *obj, void *suspension_id) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("replyAppleEventForSuspensionID:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("replyAppleEventForSuspensionID:", replyAppleEventForSuspensionID:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, suspension_id), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, suspension_id)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSAppleEventManager_setCurrentAppleEventAndReplyEventWithSuspensionID_(void *obj, void *suspension_id) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setCurrentAppleEventAndReplyEventWithSuspensionID:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setCurrentAppleEventAndReplyEventWithSuspensionID:", setCurrentAppleEventAndReplyEventWithSuspensionID:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, suspension_id);
@@ -10380,12 +7799,7 @@ void objc2_NSAppleEventManager_setCurrentAppleEventAndReplyEventWithSuspensionID
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSAppleEventManager_resumeWithSuspensionID_(void *obj, void *suspension_id) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("resumeWithSuspensionID:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("resumeWithSuspensionID:", resumeWithSuspensionID:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, suspension_id);
@@ -10401,12 +7815,7 @@ void objc2_NSClassDescription_registerClassDescription_forClass_(void *descripti
     objc2_c_ = (void *)objc_getClass("NSClassDescription");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("registerClassDescription:forClass:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("registerClassDescription:forClass:", registerClassDescription:forClass:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(description), a_class);
@@ -10422,15 +7831,10 @@ void *objc2_NSClassDescription_classDescriptionForClass_(void *a_class) {
     objc2_c_ = (void *)objc_getClass("NSClassDescription");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("classDescriptionForClass:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("classDescriptionForClass:", classDescriptionForClass:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, a_class), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, a_class)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -10443,27 +7847,17 @@ void *objc2_NSScriptClassDescription_classDescriptionForClass_(void *a_class) {
     objc2_c_ = (void *)objc_getClass("NSScriptClassDescription");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("classDescriptionForClass:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("classDescriptionForClass:", classDescriptionForClass:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, a_class), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, a_class)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSScriptClassDescription_matchesAppleEventCode_(void *obj, int32_t apple_event_code) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("matchesAppleEventCode:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("matchesAppleEventCode:", matchesAppleEventCode:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, int32_t);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, apple_event_code) ? 1 : 0;
@@ -10473,12 +7867,7 @@ int32_t objc2_NSScriptClassDescription_matchesAppleEventCode_(void *obj, int32_t
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSScriptClassDescription_selectorForCommand_(void *obj, void *command_description) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("selectorForCommand:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("selectorForCommand:", selectorForCommand:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(command_description));
@@ -10494,12 +7883,7 @@ void objc2_NSScriptClassDescription_registerClassDescription_forClass_(void *des
     objc2_c_ = (void *)objc_getClass("NSScriptClassDescription");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("registerClassDescription:forClass:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("registerClassDescription:forClass:", registerClassDescription:forClass:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(description), a_class);
@@ -10509,27 +7893,17 @@ void objc2_NSScriptClassDescription_registerClassDescription_forClass_(void *des
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSScriptCoercionHandler_coerceValue_toClass_(void *obj, void *value, void *to_class) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("coerceValue:toClass:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("coerceValue:toClass:", coerceValue:toClass:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(value), to_class), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(value), to_class)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSScriptCoercionHandler_registerCoercer_selector_toConvertFromClass_toClass_(void *obj, void *coercer, void *selector, void *from_class, void *to_class) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("registerCoercer:selector:toConvertFromClass:toClass:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("registerCoercer:selector:toConvertFromClass:toClass:", registerCoercer:selector:toConvertFromClass:toClass:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(coercer), selector, from_class, to_class);
@@ -10539,12 +7913,7 @@ void objc2_NSScriptCoercionHandler_registerCoercer_selector_toConvertFromClass_t
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSScriptObjectSpecifier_indicesOfObjectsByEvaluatingWithContainer_count_(void *obj, void *container, void *count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("indicesOfObjectsByEvaluatingWithContainer:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("indicesOfObjectsByEvaluatingWithContainer:count:", indicesOfObjectsByEvaluatingWithContainer:count:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(container), count);
@@ -10554,12 +7923,7 @@ void *objc2_NSScriptObjectSpecifier_indicesOfObjectsByEvaluatingWithContainer_co
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSRelativeSpecifier_initWithContainerClassDescription_containerSpecifier_key_relativePosition_baseSpecifier_(void *obj, void *class_desc, void *container, void *property, int64_t rel_pos, void *base_specifier) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithContainerClassDescription:containerSpecifier:key:relativePosition:baseSpecifier:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithContainerClassDescription:containerSpecifier:key:relativePosition:baseSpecifier:", initWithContainerClassDescription:containerSpecifier:key:relativePosition:baseSpecifier:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, uint64_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(class_desc), objc2_unwrap(container), objc2_unwrap(property), (uint64_t)rel_pos, objc2_unwrap(base_specifier)), OBJC2_FAMILY_INIT);
@@ -10569,44 +7933,29 @@ void *objc2_NSRelativeSpecifier_initWithContainerClassDescription_containerSpeci
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSSpellServerDelegate_spellServer_findMisspelledWordInString_language_wordCount_countOnly__location(void *obj, void *sender, void *string_to_check, void *language, void *word_count, int32_t count_only) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("spellServer:findMisspelledWordInString:language:wordCount:countOnly:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("spellServer:findMisspelledWordInString:language:wordCount:countOnly:", spellServer:findMisspelledWordInString:language:wordCount:countOnly:);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, void *, void *, void *, void *, objc2_BOOL);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(sender), objc2_unwrap(string_to_check), objc2_unwrap(language), word_count, (objc2_BOOL)count_only).location;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(sender), objc2_unwrap(string_to_check), objc2_unwrap(language), word_count, (objc2_BOOL)(count_only != 0)).location;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSSpellServerDelegate_spellServer_findMisspelledWordInString_language_wordCount_countOnly__length(void *obj, void *sender, void *string_to_check, void *language, void *word_count, int32_t count_only) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("spellServer:findMisspelledWordInString:language:wordCount:countOnly:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("spellServer:findMisspelledWordInString:language:wordCount:countOnly:", spellServer:findMisspelledWordInString:language:wordCount:countOnly:);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, void *, void *, void *, void *, objc2_BOOL);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(sender), objc2_unwrap(string_to_check), objc2_unwrap(language), word_count, (objc2_BOOL)count_only).length;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(sender), objc2_unwrap(string_to_check), objc2_unwrap(language), word_count, (objc2_BOOL)(count_only != 0)).length;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSSpellServerDelegate_spellServer_findMisspelledWordInString_language_wordCount_countOnly__pack(void *obj, void *sender, void *string_to_check, void *language, void *word_count, int32_t count_only) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("spellServer:findMisspelledWordInString:language:wordCount:countOnly:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("spellServer:findMisspelledWordInString:language:wordCount:countOnly:", spellServer:findMisspelledWordInString:language:wordCount:countOnly:);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, void *, void *, void *, void *, objc2_BOOL);
-  objc2_struct__NSRange s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(sender), objc2_unwrap(string_to_check), objc2_unwrap(language), word_count, (objc2_BOOL)count_only);
+  objc2_struct__NSRange s = OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(sender), objc2_unwrap(string_to_check), objc2_unwrap(language), word_count, (objc2_BOOL)(count_only != 0));
   objc2_set_lane_i64(1, (int64_t)(s.length));
   return (int64_t)(s.location);
   OBJC2_END_CATCH_RET(0)
@@ -10615,62 +7964,45 @@ int64_t objc2_NSSpellServerDelegate_spellServer_findMisspelledWordInString_langu
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSSpellServerDelegate_spellServer_suggestCompletionsForPartialWordRange_inString_language_(void *obj, void *sender, int64_t range_location, int64_t range_length, void *string, void *language) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("spellServer:suggestCompletionsForPartialWordRange:inString:language:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("spellServer:suggestCompletionsForPartialWordRange:inString:language:", spellServer:suggestCompletionsForPartialWordRange:inString:language:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, int64_t, int64_t, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(sender), range_location, range_length, objc2_unwrap(string), objc2_unwrap(language)), OBJC2_FAMILY_OTHER);
+  typedef void * (*Send)(void *, void *, void *, objc2_struct__NSRange, void *, void *);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(sender), range, objc2_unwrap(string), objc2_unwrap(language))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSSpellServerDelegate_spellServer_checkGrammarInString_language_details__location(void *obj, void *sender, void *string_to_check, void *language, void *details) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("spellServer:checkGrammarInString:language:details:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("spellServer:checkGrammarInString:language:details:", spellServer:checkGrammarInString:language:details:);
   void *out_slot_0 = objc2_unwrap(details);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, void *, void *, void *, void **);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(sender), objc2_unwrap(string_to_check), objc2_unwrap(language), &out_slot_0).location;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(sender), objc2_unwrap(string_to_check), objc2_unwrap(language), &out_slot_0).location;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSSpellServerDelegate_spellServer_checkGrammarInString_language_details__length(void *obj, void *sender, void *string_to_check, void *language, void *details) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("spellServer:checkGrammarInString:language:details:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("spellServer:checkGrammarInString:language:details:", spellServer:checkGrammarInString:language:details:);
   void *out_slot_0 = objc2_unwrap(details);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, void *, void *, void *, void **);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(sender), objc2_unwrap(string_to_check), objc2_unwrap(language), &out_slot_0).length;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(sender), objc2_unwrap(string_to_check), objc2_unwrap(language), &out_slot_0).length;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSSpellServerDelegate_spellServer_checkGrammarInString_language_details__pack(void *obj, void *sender, void *string_to_check, void *language, void *details) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("spellServer:checkGrammarInString:language:details:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("spellServer:checkGrammarInString:language:details:", spellServer:checkGrammarInString:language:details:);
   void *out_slot_0 = objc2_unwrap(details);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, void *, void *, void *, void **);
-  objc2_struct__NSRange s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(sender), objc2_unwrap(string_to_check), objc2_unwrap(language), &out_slot_0);
+  objc2_struct__NSRange s = OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(sender), objc2_unwrap(string_to_check), objc2_unwrap(language), &out_slot_0);
   objc2_set_lane_i64(1, (int64_t)(s.length));
   objc2_stash_out_id(0, out_slot_0);
   return (int64_t)(s.location);
@@ -10680,27 +8012,17 @@ int64_t objc2_NSSpellServerDelegate_spellServer_checkGrammarInString_language_de
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSSpellServerDelegate_spellServer_checkString_offset_types_options_orthography_wordCount_(void *obj, void *sender, void *string_to_check, int64_t offset, int64_t checking_types, void *options, void *orthography, void *word_count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("spellServer:checkString:offset:types:options:orthography:wordCount:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("spellServer:checkString:offset:types:options:orthography:wordCount:", spellServer:checkString:offset:types:options:orthography:wordCount:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, uint64_t, uint64_t, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(sender), objc2_unwrap(string_to_check), (uint64_t)offset, (uint64_t)checking_types, objc2_unwrap(options), objc2_unwrap(orthography), word_count), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(sender), objc2_unwrap(string_to_check), (uint64_t)offset, (uint64_t)checking_types, objc2_unwrap(options), objc2_unwrap(orthography), word_count)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSSpellServerDelegate_spellServer_recordResponse_toCorrection_forWord_language_(void *obj, void *sender, int64_t response, void *correction, void *word, void *language) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("spellServer:recordResponse:toCorrection:forWord:language:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("spellServer:recordResponse:toCorrection:forWord:language:", spellServer:recordResponse:toCorrection:forWord:language:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(sender), (uint64_t)response, objc2_unwrap(correction), objc2_unwrap(word), objc2_unwrap(language));
@@ -10794,18 +8116,36 @@ int32_t objc2_NSShouldRetainWithZone(void *an_object, void *requested_zone) {
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSUnionRange_location(int64_t range1_location, int64_t range1_length, int64_t range2_location, int64_t range2_length) {
-  return NSUnionRange(range1_location, range1_length, range2_location, range2_length).location;
+  objc2_struct__NSRange range1;
+  range1.location = range1_location;
+  range1.length = range1_length;
+  objc2_struct__NSRange range2;
+  range2.location = range2_location;
+  range2.length = range2_length;
+  return NSUnionRange(range1, range2).location;
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSUnionRange_length(int64_t range1_location, int64_t range1_length, int64_t range2_location, int64_t range2_length) {
-  return NSUnionRange(range1_location, range1_length, range2_location, range2_length).length;
+  objc2_struct__NSRange range1;
+  range1.location = range1_location;
+  range1.length = range1_length;
+  objc2_struct__NSRange range2;
+  range2.location = range2_location;
+  range2.length = range2_length;
+  return NSUnionRange(range1, range2).length;
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSUnionRange_pack(int64_t range1_location, int64_t range1_length, int64_t range2_location, int64_t range2_length) {
+  objc2_struct__NSRange range1;
+  range1.location = range1_location;
+  range1.length = range1_length;
+  objc2_struct__NSRange range2;
+  range2.location = range2_location;
+  range2.length = range2_length;
   objc2_set_lane_i64(1, 0);
-  objc2_struct__NSRange s = NSUnionRange(range1_location, range1_length, range2_location, range2_length);
+  objc2_struct__NSRange s = NSUnionRange(range1, range2);
   objc2_set_lane_i64(1, (int64_t)(s.length));
   return (int64_t)(s.location);
 }
@@ -10813,18 +8153,36 @@ int64_t objc2_NSUnionRange_pack(int64_t range1_location, int64_t range1_length, 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSIntersectionRange_location(int64_t range1_location, int64_t range1_length, int64_t range2_location, int64_t range2_length) {
-  return NSIntersectionRange(range1_location, range1_length, range2_location, range2_length).location;
+  objc2_struct__NSRange range1;
+  range1.location = range1_location;
+  range1.length = range1_length;
+  objc2_struct__NSRange range2;
+  range2.location = range2_location;
+  range2.length = range2_length;
+  return NSIntersectionRange(range1, range2).location;
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSIntersectionRange_length(int64_t range1_location, int64_t range1_length, int64_t range2_location, int64_t range2_length) {
-  return NSIntersectionRange(range1_location, range1_length, range2_location, range2_length).length;
+  objc2_struct__NSRange range1;
+  range1.location = range1_location;
+  range1.length = range1_length;
+  objc2_struct__NSRange range2;
+  range2.location = range2_location;
+  range2.length = range2_length;
+  return NSIntersectionRange(range1, range2).length;
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSIntersectionRange_pack(int64_t range1_location, int64_t range1_length, int64_t range2_location, int64_t range2_length) {
+  objc2_struct__NSRange range1;
+  range1.location = range1_location;
+  range1.length = range1_length;
+  objc2_struct__NSRange range2;
+  range2.location = range2_location;
+  range2.length = range2_length;
   objc2_set_lane_i64(1, 0);
-  objc2_struct__NSRange s = NSIntersectionRange(range1_location, range1_length, range2_location, range2_length);
+  objc2_struct__NSRange s = NSIntersectionRange(range1, range2);
   objc2_set_lane_i64(1, (int64_t)(s.length));
   return (int64_t)(s.location);
 }
@@ -10832,7 +8190,10 @@ int64_t objc2_NSIntersectionRange_pack(int64_t range1_location, int64_t range1_l
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSStringFromRange(int64_t range_location, int64_t range_length) {
-  return objc2_wrap_returned(NSStringFromRange(range_location, range_length), OBJC2_FAMILY_OTHER);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
+  return objc2_wrap_returned(NSStringFromRange(range), OBJC2_FAMILY_OTHER);
 }
 
 ///|
@@ -11033,13 +8394,25 @@ void *objc2_NSCreateHashTable(int64_t call_backs_f0, int64_t call_backs_f1, int6
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSEqualPoints(double a_point_f0, double a_point_f1, double b_point_f0, double b_point_f1) {
-  return NSEqualPoints(a_point_f0, a_point_f1, b_point_f0, b_point_f1);
+  objc2_struct_CGPoint a_point;
+  a_point.f0 = a_point_f0;
+  a_point.f1 = a_point_f1;
+  objc2_struct_CGPoint b_point;
+  b_point.f0 = b_point_f0;
+  b_point.f1 = b_point_f1;
+  return NSEqualPoints(a_point, b_point);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSEqualSizes(double a_size_f0, double a_size_f1, double b_size_f0, double b_size_f1) {
-  return NSEqualSizes(a_size_f0, a_size_f1, b_size_f0, b_size_f1);
+  objc2_struct_CGSize a_size;
+  a_size.f0 = a_size_f0;
+  a_size.f1 = a_size_f1;
+  objc2_struct_CGSize b_size;
+  b_size.f0 = b_size_f0;
+  b_size.f1 = b_size_f1;
+  return NSEqualSizes(a_size, b_size);
 }
 
 ///|
@@ -11509,23 +8882,29 @@ void objc2_NSDivideRect(double in_rect_f0, double in_rect_f1, double in_rect_f2,
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSPointInRect(double a_point_f0, double a_point_f1, double a_rect_f0, double a_rect_f1, double a_rect_f2, double a_rect_f3) {
+  objc2_struct_CGPoint a_point;
+  a_point.f0 = a_point_f0;
+  a_point.f1 = a_point_f1;
   objc2_struct_CGRect a_rect;
   a_rect.f0 = a_rect_f0;
   a_rect.f1 = a_rect_f1;
   a_rect.f2 = a_rect_f2;
   a_rect.f3 = a_rect_f3;
-  return NSPointInRect(a_point_f0, a_point_f1, a_rect);
+  return NSPointInRect(a_point, a_rect);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSMouseInRect(double a_point_f0, double a_point_f1, double a_rect_f0, double a_rect_f1, double a_rect_f2, double a_rect_f3, int32_t flipped) {
+  objc2_struct_CGPoint a_point;
+  a_point.f0 = a_point_f0;
+  a_point.f1 = a_point_f1;
   objc2_struct_CGRect a_rect;
   a_rect.f0 = a_rect_f0;
   a_rect.f1 = a_rect_f1;
   a_rect.f2 = a_rect_f2;
   a_rect.f3 = a_rect_f3;
-  return NSMouseInRect(a_point_f0, a_point_f1, a_rect, flipped);
+  return NSMouseInRect(a_point, a_rect, flipped);
 }
 
 ///|
@@ -11563,13 +8942,19 @@ int32_t objc2_NSIntersectsRect(double a_rect_f0, double a_rect_f1, double a_rect
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSStringFromPoint(double a_point_f0, double a_point_f1) {
-  return objc2_wrap_returned(NSStringFromPoint(a_point_f0, a_point_f1), OBJC2_FAMILY_OTHER);
+  objc2_struct_CGPoint a_point;
+  a_point.f0 = a_point_f0;
+  a_point.f1 = a_point_f1;
+  return objc2_wrap_returned(NSStringFromPoint(a_point), OBJC2_FAMILY_OTHER);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSStringFromSize(double a_size_f0, double a_size_f1) {
-  return objc2_wrap_returned(NSStringFromSize(a_size_f0, a_size_f1), OBJC2_FAMILY_OTHER);
+  objc2_struct_CGSize a_size;
+  a_size.f0 = a_size_f0;
+  a_size.f1 = a_size_f1;
+  return objc2_wrap_returned(NSStringFromSize(a_size), OBJC2_FAMILY_OTHER);
 }
 
 ///|

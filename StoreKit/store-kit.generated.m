@@ -19,20 +19,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -60,13 +91,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_ERR_VOID }
 #define OBJC2_END_CATCH_ZERO(ty) }
 #define OBJC2_END_CATCH_VOID }
-#endif
-
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
 #endif
 
 /* MoonBit-closure Blocks (Objc2Runtime/runtime.h; Objc2Tools/emit_block_gen.mbt). */
@@ -119,12 +143,7 @@ void *objc2_hop_strdup(const char *s);
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_SKAdImpression_initWithSourceAppStoreItemIdentifier_advertisedAppStoreItemIdentifier_adNetworkIdentifier_adCampaignIdentifier_adImpressionIdentifier_timestamp_signature_version_(void *obj, void *source_app_store_item_identifier, void *advertised_app_store_item_identifier, void *ad_network_identifier, void *ad_campaign_identifier, void *ad_impression_identifier, void *timestamp, void *signature, void *version) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithSourceAppStoreItemIdentifier:advertisedAppStoreItemIdentifier:adNetworkIdentifier:adCampaignIdentifier:adImpressionIdentifier:timestamp:signature:version:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithSourceAppStoreItemIdentifier:advertisedAppStoreItemIdentifier:adNetworkIdentifier:adCampaignIdentifier:adImpressionIdentifier:timestamp:signature:version:", initWithSourceAppStoreItemIdentifier:advertisedAppStoreItemIdentifier:adNetworkIdentifier:adCampaignIdentifier:adImpressionIdentifier:timestamp:signature:version:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(source_app_store_item_identifier), objc2_unwrap(advertised_app_store_item_identifier), objc2_unwrap(ad_network_identifier), objc2_unwrap(ad_campaign_identifier), objc2_unwrap(ad_impression_identifier), objc2_unwrap(timestamp), objc2_unwrap(signature), objc2_unwrap(version)), OBJC2_FAMILY_INIT);
@@ -140,12 +159,7 @@ void objc2_SKAdNetwork_updatePostbackConversionValue_completionHandler_(int64_t 
     objc2_c_ = (void *)objc_getClass("SKAdNetwork");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("updatePostbackConversionValue:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("updatePostbackConversionValue:completionHandler:", updatePostbackConversionValue:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, conversion_value, objc2_unwrap(completion));
@@ -161,12 +175,7 @@ void objc2_SKAdNetwork_updatePostbackConversionValue_coarseValue_completionHandl
     objc2_c_ = (void *)objc_getClass("SKAdNetwork");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("updatePostbackConversionValue:coarseValue:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("updatePostbackConversionValue:coarseValue:completionHandler:", updatePostbackConversionValue:coarseValue:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, fine_value, objc2_unwrap(coarse_value), objc2_unwrap(completion));
@@ -182,15 +191,10 @@ void objc2_SKAdNetwork_updatePostbackConversionValue_coarseValue_lockWindow_comp
     objc2_c_ = (void *)objc_getClass("SKAdNetwork");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("updatePostbackConversionValue:coarseValue:lockWindow:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("updatePostbackConversionValue:coarseValue:lockWindow:completionHandler:", updatePostbackConversionValue:coarseValue:lockWindow:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, void *, objc2_BOOL, void *);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, fine_value, objc2_unwrap(coarse_value), (objc2_BOOL)lock_window, objc2_unwrap(completion));
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, fine_value, objc2_unwrap(coarse_value), (objc2_BOOL)(lock_window != 0), objc2_unwrap(completion));
   OBJC2_END_CATCH_VOID
 }
 
@@ -203,12 +207,7 @@ void objc2_SKArcadeService_registerArcadeAppWithRandomFromLib_randomFromLibLengt
     objc2_c_ = (void *)objc_getClass("SKArcadeService");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("registerArcadeAppWithRandomFromLib:randomFromLibLength:resultHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("registerArcadeAppWithRandomFromLib:randomFromLibLength:resultHandler:", registerArcadeAppWithRandomFromLib:randomFromLibLength:resultHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, int32_t, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(random_from_lib), random_from_lib_length, objc2_unwrap(result_handler));
@@ -224,12 +223,7 @@ void objc2_SKArcadeService_arcadeSubscriptionStatusWithNonce_resultHandler_(int6
     objc2_c_ = (void *)objc_getClass("SKArcadeService");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("arcadeSubscriptionStatusWithNonce:resultHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("arcadeSubscriptionStatusWithNonce:resultHandler:", arcadeSubscriptionStatusWithNonce:resultHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)nonce, objc2_unwrap(result_handler));
@@ -280,20 +274,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -321,13 +346,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_ERR_VOID }
 #define OBJC2_END_CATCH_ZERO(ty) }
 #define OBJC2_END_CATCH_VOID }
-#endif
-
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
 #endif
 
 /* MoonBit-closure Blocks (Objc2Runtime/runtime.h; Objc2Tools/emit_block_gen.mbt). */
@@ -380,12 +398,7 @@ void *objc2_hop_strdup(const char *s);
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_SKAdImpression_initWithSourceAppStoreItemIdentifier_advertisedAppStoreItemIdentifier_adNetworkIdentifier_adCampaignIdentifier_adImpressionIdentifier_timestamp_signature_version_(void *obj, void *source_app_store_item_identifier, void *advertised_app_store_item_identifier, void *ad_network_identifier, void *ad_campaign_identifier, void *ad_impression_identifier, void *timestamp, void *signature, void *version) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithSourceAppStoreItemIdentifier:advertisedAppStoreItemIdentifier:adNetworkIdentifier:adCampaignIdentifier:adImpressionIdentifier:timestamp:signature:version:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithSourceAppStoreItemIdentifier:advertisedAppStoreItemIdentifier:adNetworkIdentifier:adCampaignIdentifier:adImpressionIdentifier:timestamp:signature:version:", initWithSourceAppStoreItemIdentifier:advertisedAppStoreItemIdentifier:adNetworkIdentifier:adCampaignIdentifier:adImpressionIdentifier:timestamp:signature:version:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(source_app_store_item_identifier), objc2_unwrap(advertised_app_store_item_identifier), objc2_unwrap(ad_network_identifier), objc2_unwrap(ad_campaign_identifier), objc2_unwrap(ad_impression_identifier), objc2_unwrap(timestamp), objc2_unwrap(signature), objc2_unwrap(version)), OBJC2_FAMILY_INIT);
@@ -401,12 +414,7 @@ void objc2_SKAdNetwork_updatePostbackConversionValue_completionHandler_(int64_t 
     objc2_c_ = (void *)objc_getClass("SKAdNetwork");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("updatePostbackConversionValue:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("updatePostbackConversionValue:completionHandler:", updatePostbackConversionValue:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, conversion_value, objc2_unwrap(completion));
@@ -422,12 +430,7 @@ void objc2_SKAdNetwork_updatePostbackConversionValue_coarseValue_completionHandl
     objc2_c_ = (void *)objc_getClass("SKAdNetwork");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("updatePostbackConversionValue:coarseValue:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("updatePostbackConversionValue:coarseValue:completionHandler:", updatePostbackConversionValue:coarseValue:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, fine_value, objc2_unwrap(coarse_value), objc2_unwrap(completion));
@@ -443,15 +446,10 @@ void objc2_SKAdNetwork_updatePostbackConversionValue_coarseValue_lockWindow_comp
     objc2_c_ = (void *)objc_getClass("SKAdNetwork");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("updatePostbackConversionValue:coarseValue:lockWindow:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("updatePostbackConversionValue:coarseValue:lockWindow:completionHandler:", updatePostbackConversionValue:coarseValue:lockWindow:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, void *, objc2_BOOL, void *);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, fine_value, objc2_unwrap(coarse_value), (objc2_BOOL)lock_window, objc2_unwrap(completion));
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, fine_value, objc2_unwrap(coarse_value), (objc2_BOOL)(lock_window != 0), objc2_unwrap(completion));
   OBJC2_END_CATCH_VOID
 }
 
@@ -464,12 +462,7 @@ void objc2_SKArcadeService_registerArcadeAppWithRandomFromLib_randomFromLibLengt
     objc2_c_ = (void *)objc_getClass("SKArcadeService");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("registerArcadeAppWithRandomFromLib:randomFromLibLength:resultHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("registerArcadeAppWithRandomFromLib:randomFromLibLength:resultHandler:", registerArcadeAppWithRandomFromLib:randomFromLibLength:resultHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, int32_t, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(random_from_lib), random_from_lib_length, objc2_unwrap(result_handler));
@@ -485,12 +478,7 @@ void objc2_SKArcadeService_arcadeSubscriptionStatusWithNonce_resultHandler_(int6
     objc2_c_ = (void *)objc_getClass("SKArcadeService");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("arcadeSubscriptionStatusWithNonce:resultHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("arcadeSubscriptionStatusWithNonce:resultHandler:", arcadeSubscriptionStatusWithNonce:resultHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)nonce, objc2_unwrap(result_handler));

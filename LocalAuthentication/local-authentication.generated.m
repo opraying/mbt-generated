@@ -15,20 +15,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -58,21 +89,9 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
-
 MOONBIT_FFI_EXPORT
 void objc2_LAContext_evaluateAccessControl_operation_localizedReason_reply_(void *obj, void *access_control, int64_t operation, void *localized_reason, void *reply) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("evaluateAccessControl:operation:localizedReason:reply:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("evaluateAccessControl:operation:localizedReason:reply:", evaluateAccessControl:operation:localizedReason:reply:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, int64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, access_control, operation, objc2_unwrap(localized_reason), objc2_unwrap(reply));
@@ -82,12 +101,7 @@ void objc2_LAContext_evaluateAccessControl_operation_localizedReason_reply_(void
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_LAPrivateKey_signData_secKeyAlgorithm_completion_(void *obj, void *data, void *algorithm, void *handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("signData:secKeyAlgorithm:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("signData:secKeyAlgorithm:completion:", signData:secKeyAlgorithm:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(data), algorithm, objc2_unwrap(handler));
@@ -97,12 +111,7 @@ void objc2_LAPrivateKey_signData_secKeyAlgorithm_completion_(void *obj, void *da
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_LAPrivateKey_canSignUsingSecKeyAlgorithm_(void *obj, void *algorithm) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("canSignUsingSecKeyAlgorithm:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("canSignUsingSecKeyAlgorithm:", canSignUsingSecKeyAlgorithm:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, algorithm) ? 1 : 0;
@@ -112,12 +121,7 @@ int32_t objc2_LAPrivateKey_canSignUsingSecKeyAlgorithm_(void *obj, void *algorit
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_LAPrivateKey_decryptData_secKeyAlgorithm_completion_(void *obj, void *data, void *algorithm, void *handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("decryptData:secKeyAlgorithm:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("decryptData:secKeyAlgorithm:completion:", decryptData:secKeyAlgorithm:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(data), algorithm, objc2_unwrap(handler));
@@ -127,12 +131,7 @@ void objc2_LAPrivateKey_decryptData_secKeyAlgorithm_completion_(void *obj, void 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_LAPrivateKey_canDecryptUsingSecKeyAlgorithm_(void *obj, void *algorithm) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("canDecryptUsingSecKeyAlgorithm:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("canDecryptUsingSecKeyAlgorithm:", canDecryptUsingSecKeyAlgorithm:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, algorithm) ? 1 : 0;
@@ -142,12 +141,7 @@ int32_t objc2_LAPrivateKey_canDecryptUsingSecKeyAlgorithm_(void *obj, void *algo
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_LAPrivateKey_exchangeKeysWithPublicKey_secKeyAlgorithm_secKeyParameters_completion_(void *obj, void *public_key, void *algorithm, void *parameters, void *handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("exchangeKeysWithPublicKey:secKeyAlgorithm:secKeyParameters:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("exchangeKeysWithPublicKey:secKeyAlgorithm:secKeyParameters:completion:", exchangeKeysWithPublicKey:secKeyAlgorithm:secKeyParameters:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(public_key), algorithm, objc2_unwrap(parameters), objc2_unwrap(handler));
@@ -157,12 +151,7 @@ void objc2_LAPrivateKey_exchangeKeysWithPublicKey_secKeyAlgorithm_secKeyParamete
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_LAPrivateKey_canExchangeKeysUsingSecKeyAlgorithm_(void *obj, void *algorithm) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("canExchangeKeysUsingSecKeyAlgorithm:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("canExchangeKeysUsingSecKeyAlgorithm:", canExchangeKeysUsingSecKeyAlgorithm:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, algorithm) ? 1 : 0;
@@ -172,12 +161,7 @@ int32_t objc2_LAPrivateKey_canExchangeKeysUsingSecKeyAlgorithm_(void *obj, void 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_LAPublicKey_encryptData_secKeyAlgorithm_completion_(void *obj, void *data, void *algorithm, void *handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("encryptData:secKeyAlgorithm:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("encryptData:secKeyAlgorithm:completion:", encryptData:secKeyAlgorithm:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(data), algorithm, objc2_unwrap(handler));
@@ -187,12 +171,7 @@ void objc2_LAPublicKey_encryptData_secKeyAlgorithm_completion_(void *obj, void *
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_LAPublicKey_canEncryptUsingSecKeyAlgorithm_(void *obj, void *algorithm) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("canEncryptUsingSecKeyAlgorithm:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("canEncryptUsingSecKeyAlgorithm:", canEncryptUsingSecKeyAlgorithm:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, algorithm) ? 1 : 0;
@@ -202,12 +181,7 @@ int32_t objc2_LAPublicKey_canEncryptUsingSecKeyAlgorithm_(void *obj, void *algor
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_LAPublicKey_verifyData_signature_secKeyAlgorithm_completion_(void *obj, void *signed_data, void *signature, void *algorithm, void *handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("verifyData:signature:secKeyAlgorithm:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("verifyData:signature:secKeyAlgorithm:completion:", verifyData:signature:secKeyAlgorithm:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(signed_data), objc2_unwrap(signature), algorithm, objc2_unwrap(handler));
@@ -217,12 +191,7 @@ void objc2_LAPublicKey_verifyData_signature_secKeyAlgorithm_completion_(void *ob
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_LAPublicKey_canVerifyUsingSecKeyAlgorithm_(void *obj, void *algorithm) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("canVerifyUsingSecKeyAlgorithm:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("canVerifyUsingSecKeyAlgorithm:", canVerifyUsingSecKeyAlgorithm:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, algorithm) ? 1 : 0;

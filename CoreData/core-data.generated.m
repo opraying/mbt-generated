@@ -15,20 +15,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -56,13 +87,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_ERR_VOID }
 #define OBJC2_END_CATCH_ZERO(ty) }
 #define OBJC2_END_CATCH_VOID }
-#endif
-
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
 #endif
 
 /* MoonBit-closure Blocks (Objc2Runtime/runtime.h; Objc2Tools/emit_block_gen.mbt). */
@@ -115,12 +139,7 @@ void *objc2_hop_strdup(const char *s);
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSFetchedResultsControllerDelegate_controller_didChangeObject_atIndexPath_forChangeType_newIndexPath_(void *obj, void *controller, void *an_object, void *index_path, int64_t type_, void *new_index_path) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("controller:didChangeObject:atIndexPath:forChangeType:newIndexPath:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("controller:didChangeObject:atIndexPath:forChangeType:newIndexPath:", controller:didChangeObject:atIndexPath:forChangeType:newIndexPath:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(controller), objc2_unwrap(an_object), objc2_unwrap(index_path), (uint64_t)type_, objc2_unwrap(new_index_path));
@@ -130,12 +149,7 @@ void objc2_NSFetchedResultsControllerDelegate_controller_didChangeObject_atIndex
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSFetchedResultsControllerDelegate_controller_didChangeSection_atIndex_forChangeType_(void *obj, void *controller, void *section_info, int64_t section_index, int64_t type_) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("controller:didChangeSection:atIndex:forChangeType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("controller:didChangeSection:atIndex:forChangeType:", controller:didChangeSection:atIndex:forChangeType:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, uint64_t, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(controller), objc2_unwrap(section_info), (uint64_t)section_index, (uint64_t)type_);
@@ -145,12 +159,7 @@ void objc2_NSFetchedResultsControllerDelegate_controller_didChangeSection_atInde
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSManagedObject_validateValue_forKey_error_(void *obj, void *value, void *key) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("validateValue:forKey:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("validateValue:forKey:error:", validateValue:forKey:error:);
   void *out_slot_0 = objc2_unwrap(value);
   void *slot = 0;
   OBJC2_TRY
@@ -171,15 +180,10 @@ void *objc2_NSFetchRequestExpression_expressionForFetch_context_countOnly_(void 
     objc2_c_ = (void *)objc_getClass("NSFetchRequestExpression");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("expressionForFetch:context:countOnly:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("expressionForFetch:context:countOnly:", expressionForFetch:context:countOnly:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(fetch), objc2_unwrap(context), (objc2_BOOL)count_flag), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(fetch), objc2_unwrap(context), (objc2_BOOL)(count_flag != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -192,27 +196,17 @@ void *objc2_NSFetchRequestExpression_expressionWithFormat_arguments_(void *expre
     objc2_c_ = (void *)objc_getClass("NSFetchRequestExpression");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("expressionWithFormat:arguments:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("expressionWithFormat:arguments:", expressionWithFormat:arguments:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(expression_format), arg_list), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(expression_format), arg_list)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NSManagedObjectContext_observeValueForKeyPath_ofObject_change_context_(void *obj, void *key_path, void *object, void *change, void *context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("observeValueForKeyPath:ofObject:change:context:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("observeValueForKeyPath:ofObject:change:context:", observeValueForKeyPath:ofObject:change:context:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(key_path), objc2_unwrap(object), objc2_unwrap(change), context);
@@ -222,18 +216,13 @@ void objc2_NSManagedObjectContext_observeValueForKeyPath_ofObject_change_context
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSPersistentStoreCoordinator_addPersistentStoreWithType_configuration_URL_options_error_(void *obj, void *store_type, void *configuration, void *store_url, void *options) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addPersistentStoreWithType:configuration:URL:options:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addPersistentStoreWithType:configuration:URL:options:error:", addPersistentStoreWithType:configuration:URL:options:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void **);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(store_type), objc2_unwrap(configuration), objc2_unwrap(store_url), objc2_unwrap(options), &slot);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(store_type), objc2_unwrap(configuration), objc2_unwrap(store_url), objc2_unwrap(options), &slot));
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_ERR_RET(0)
 }
 
@@ -246,12 +235,7 @@ void objc2_NSPersistentStoreCoordinator_registerStoreClass_forStoreType_(void *s
     objc2_c_ = (void *)objc_getClass("NSPersistentStoreCoordinator");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("registerStoreClass:forStoreType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("registerStoreClass:forStoreType:", registerStoreClass:forStoreType:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, store_class, objc2_unwrap(store_type));
@@ -267,12 +251,7 @@ int32_t objc2_NSPersistentStoreCoordinator_setMetadata_forPersistentStoreOfType_
     objc2_c_ = (void *)objc_getClass("NSPersistentStoreCoordinator");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setMetadata:forPersistentStoreOfType:URL:options:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setMetadata:forPersistentStoreOfType:URL:options:error:", setMetadata:forPersistentStoreOfType:URL:options:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void *, void *, void *, void **);
@@ -285,48 +264,33 @@ int32_t objc2_NSPersistentStoreCoordinator_setMetadata_forPersistentStoreOfType_
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSPersistentStoreCoordinator_importStoreWithIdentifier_fromExternalRecordsDirectory_toURL_options_withType_error_(void *obj, void *store_identifier, void *external_records_url, void *destination_url, void *options, void *store_type) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("importStoreWithIdentifier:fromExternalRecordsDirectory:toURL:options:withType:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("importStoreWithIdentifier:fromExternalRecordsDirectory:toURL:options:withType:error:", importStoreWithIdentifier:fromExternalRecordsDirectory:toURL:options:withType:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void **);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(store_identifier), objc2_unwrap(external_records_url), objc2_unwrap(destination_url), objc2_unwrap(options), objc2_unwrap(store_type), &slot);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(store_identifier), objc2_unwrap(external_records_url), objc2_unwrap(destination_url), objc2_unwrap(options), objc2_unwrap(store_type), &slot));
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_ERR_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSPersistentStoreCoordinator_migratePersistentStore_toURL_options_withType_error_(void *obj, void *store, void *url, void *options, void *store_type) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("migratePersistentStore:toURL:options:withType:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("migratePersistentStore:toURL:options:withType:error:", migratePersistentStore:toURL:options:withType:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void **);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(store), objc2_unwrap(url), objc2_unwrap(options), objc2_unwrap(store_type), &slot);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(store), objc2_unwrap(url), objc2_unwrap(options), objc2_unwrap(store_type), &slot));
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_ERR_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSPersistentStoreCoordinator_replacePersistentStoreAtURL_destinationOptions_withPersistentStoreFromURL_sourceOptions_storeType_error_(void *obj, void *destination_url, void *destination_options, void *source_url, void *source_options, void *store_type) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("replacePersistentStoreAtURL:destinationOptions:withPersistentStoreFromURL:sourceOptions:storeType:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("replacePersistentStoreAtURL:destinationOptions:withPersistentStoreFromURL:sourceOptions:storeType:error:", replacePersistentStoreAtURL:destinationOptions:withPersistentStoreFromURL:sourceOptions:storeType:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void *, void *, void *, void *, void **);
@@ -339,15 +303,10 @@ int32_t objc2_NSPersistentStoreCoordinator_replacePersistentStoreAtURL_destinati
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSPersistentStoreCoordinator_managedObjectIDFromUTF8String_length_(void *obj, void *utf8string, int64_t len) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("managedObjectIDFromUTF8String:length:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("managedObjectIDFromUTF8String:length:", managedObjectIDFromUTF8String:length:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, utf8string, (uint64_t)len), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, utf8string, (uint64_t)len)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -360,12 +319,7 @@ int32_t objc2_NSPersistentStoreCoordinator_setMetadata_forPersistentStoreOfType_
     objc2_c_ = (void *)objc_getClass("NSPersistentStoreCoordinator");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setMetadata:forPersistentStoreOfType:URL:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setMetadata:forPersistentStoreOfType:URL:error:", setMetadata:forPersistentStoreOfType:URL:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void *, void *, void **);
@@ -378,12 +332,7 @@ int32_t objc2_NSPersistentStoreCoordinator_setMetadata_forPersistentStoreOfType_
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSMigrationManager_migrateStoreFromURL_type_options_withMappingModel_toDestinationURL_destinationType_destinationOptions_error_(void *obj, void *source_url, void *s_store_type, void *s_options, void *mappings, void *d_url, void *d_store_type, void *d_options) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("migrateStoreFromURL:type:options:withMappingModel:toDestinationURL:destinationType:destinationOptions:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("migrateStoreFromURL:type:options:withMappingModel:toDestinationURL:destinationType:destinationOptions:error:", migrateStoreFromURL:type:options:withMappingModel:toDestinationURL:destinationType:destinationOptions:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, void *, void **);
@@ -396,12 +345,7 @@ int32_t objc2_NSMigrationManager_migrateStoreFromURL_type_options_withMappingMod
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSMergeConflict_initWithSource_newVersion_oldVersion_cachedSnapshot_persistedSnapshot_(void *obj, void *src_object, int64_t newvers, int64_t oldvers, void *cachesnap, void *persnap) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithSource:newVersion:oldVersion:cachedSnapshot:persistedSnapshot:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithSource:newVersion:oldVersion:cachedSnapshot:persistedSnapshot:", initWithSource:newVersion:oldVersion:cachedSnapshot:persistedSnapshot:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, uint64_t, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(src_object), (uint64_t)newvers, (uint64_t)oldvers, objc2_unwrap(cachesnap), objc2_unwrap(persnap)), OBJC2_FAMILY_INIT);
@@ -411,12 +355,7 @@ void *objc2_NSMergeConflict_initWithSource_newVersion_oldVersion_cachedSnapshot_
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSFetchedResultsController_sectionForSectionIndexTitle_atIndex_(void *obj, void *title, int64_t section_index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sectionForSectionIndexTitle:atIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sectionForSectionIndexTitle:atIndex:", sectionForSectionIndexTitle:atIndex:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, void *, int64_t);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(title), section_index);

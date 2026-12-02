@@ -15,20 +15,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -56,13 +87,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_ERR_VOID }
 #define OBJC2_END_CATCH_ZERO(ty) }
 #define OBJC2_END_CATCH_VOID }
-#endif
-
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
 #endif
 
 typedef struct {
@@ -135,74 +159,49 @@ void *objc2_hop_strdup(const char *s);
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_BEAccessibilityTextMarkerSupport_accessibilityBoundsForTextMarkerRange__f0(void *obj, void *range) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("accessibilityBoundsForTextMarkerRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("accessibilityBoundsForTextMarkerRange:", accessibilityBoundsForTextMarkerRange:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(range)).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(range)).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_BEAccessibilityTextMarkerSupport_accessibilityBoundsForTextMarkerRange__f1(void *obj, void *range) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("accessibilityBoundsForTextMarkerRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("accessibilityBoundsForTextMarkerRange:", accessibilityBoundsForTextMarkerRange:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(range)).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(range)).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_BEAccessibilityTextMarkerSupport_accessibilityBoundsForTextMarkerRange__f2(void *obj, void *range) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("accessibilityBoundsForTextMarkerRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("accessibilityBoundsForTextMarkerRange:", accessibilityBoundsForTextMarkerRange:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(range)).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(range)).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_BEAccessibilityTextMarkerSupport_accessibilityBoundsForTextMarkerRange__f3(void *obj, void *range) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("accessibilityBoundsForTextMarkerRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("accessibilityBoundsForTextMarkerRange:", accessibilityBoundsForTextMarkerRange:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(range)).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(range)).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_BEAccessibilityTextMarkerSupport_accessibilityBoundsForTextMarkerRange__pack(void *obj, void *range) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("accessibilityBoundsForTextMarkerRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("accessibilityBoundsForTextMarkerRange:", accessibilityBoundsForTextMarkerRange:);
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, void *);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(range));
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(range));
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -213,44 +212,29 @@ double objc2_BEAccessibilityTextMarkerSupport_accessibilityBoundsForTextMarkerRa
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_BEAccessibilityTextMarkerSupport_accessibilityRangeForTextMarkerRange__location(void *obj, void *range) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("accessibilityRangeForTextMarkerRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("accessibilityRangeForTextMarkerRange:", accessibilityRangeForTextMarkerRange:);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(range)).location;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(range)).location;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_BEAccessibilityTextMarkerSupport_accessibilityRangeForTextMarkerRange__length(void *obj, void *range) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("accessibilityRangeForTextMarkerRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("accessibilityRangeForTextMarkerRange:", accessibilityRangeForTextMarkerRange:);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(range)).length;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(range)).length;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_BEAccessibilityTextMarkerSupport_accessibilityRangeForTextMarkerRange__pack(void *obj, void *range) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("accessibilityRangeForTextMarkerRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("accessibilityRangeForTextMarkerRange:", accessibilityRangeForTextMarkerRange:);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, void *);
-  objc2_struct__NSRange s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(range));
+  objc2_struct__NSRange s = OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(range));
   objc2_set_lane_i64(1, (int64_t)(s.length));
   return (int64_t)(s.location);
   OBJC2_END_CATCH_RET(0)
@@ -259,27 +243,20 @@ int64_t objc2_BEAccessibilityTextMarkerSupport_accessibilityRangeForTextMarkerRa
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_BEDragInteractionDelegate_dragInteraction_itemsForAddingToSession_forTouchAtPoint_completion_(void *obj, void *drag_interaction, void *session, double point_f0, double point_f1, void *completion) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("dragInteraction:itemsForAddingToSession:forTouchAtPoint:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("dragInteraction:itemsForAddingToSession:forTouchAtPoint:completion:", dragInteraction:itemsForAddingToSession:forTouchAtPoint:completion:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void *, void *, double, double, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(drag_interaction), objc2_unwrap(session), point_f0, point_f1, objc2_unwrap(completion));
+  typedef void (*Send)(void *, void *, void *, void *, objc2_struct_CGPoint, void *);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(drag_interaction), objc2_unwrap(session), point, objc2_unwrap(completion));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_BETextInput_canPerformAction_withSender_(void *obj, void *action, void *sender) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("canPerformAction:withSender:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("canPerformAction:withSender:", canPerformAction:withSender:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, action, objc2_unwrap(sender)) ? 1 : 0;
@@ -289,12 +266,7 @@ int32_t objc2_BETextInput_canPerformAction_withSender_(void *obj, void *action, 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_BETextInput_replaceText_withText_options_completionHandler_(void *obj, void *original_text, void *replacement_text, int64_t options, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("replaceText:withText:options:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("replaceText:withText:options:completionHandler:", replaceText:withText:options:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(original_text), objc2_unwrap(replacement_text), (uint64_t)options, objc2_unwrap(completion_handler));
@@ -304,134 +276,104 @@ void objc2_BETextInput_replaceText_withText_options_completionHandler_(void *obj
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_BETextInput_updateCurrentSelectionTo_fromGesture_inState_(void *obj, double point_f0, double point_f1, int64_t gesture_type, int64_t state) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("updateCurrentSelectionTo:fromGesture:inState:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("updateCurrentSelectionTo:fromGesture:inState:", updateCurrentSelectionTo:fromGesture:inState:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, double, double, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1, gesture_type, state);
+  typedef void (*Send)(void *, void *, objc2_struct_CGPoint, int64_t, int64_t);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point, gesture_type, state);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_BETextInput_setSelectionFromPoint_toPoint_gesture_state_(void *obj, double from_f0, double from_f1, double to_f0, double to_f1, int64_t gesture, int64_t state) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setSelectionFromPoint:toPoint:gesture:state:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setSelectionFromPoint:toPoint:gesture:state:", setSelectionFromPoint:toPoint:gesture:state:);
+  objc2_struct_CGPoint from;
+  from.f0 = from_f0;
+  from.f1 = from_f1;
+  objc2_struct_CGPoint to;
+  to.f0 = to_f0;
+  to.f1 = to_f1;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, double, double, double, double, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, from_f0, from_f1, to_f0, to_f1, gesture, state);
+  typedef void (*Send)(void *, void *, objc2_struct_CGPoint, objc2_struct_CGPoint, int64_t, int64_t);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, from, to, gesture, state);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_BETextInput_adjustSelectionBoundaryToPoint_touchPhase_baseIsStart_flags_(void *obj, double point_f0, double point_f1, int64_t touch, int32_t boundary_is_start, int64_t flags) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("adjustSelectionBoundaryToPoint:touchPhase:baseIsStart:flags:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("adjustSelectionBoundaryToPoint:touchPhase:baseIsStart:flags:", adjustSelectionBoundaryToPoint:touchPhase:baseIsStart:flags:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, double, double, int64_t, objc2_BOOL, uint64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1, touch, (objc2_BOOL)boundary_is_start, (uint64_t)flags);
+  typedef void (*Send)(void *, void *, objc2_struct_CGPoint, int64_t, objc2_BOOL, uint64_t);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point, touch, (objc2_BOOL)(boundary_is_start != 0), (uint64_t)flags);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_BETextInput_textInteractionGesture_shouldBeginAtPoint_(void *obj, int64_t gesture_type, double point_f0, double point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("textInteractionGesture:shouldBeginAtPoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("textInteractionGesture:shouldBeginAtPoint:", textInteractionGesture:shouldBeginAtPoint:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef objc2_BOOL (*Send)(void *, void *, int64_t, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, gesture_type, point_f0, point_f1) ? 1 : 0;
+  typedef objc2_BOOL (*Send)(void *, void *, int64_t, objc2_struct_CGPoint);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, gesture_type, point) ? 1 : 0;
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_BETextInput_caretRectForPosition__f0(void *obj, void *position) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("caretRectForPosition:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("caretRectForPosition:", caretRectForPosition:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(position)).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(position)).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_BETextInput_caretRectForPosition__f1(void *obj, void *position) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("caretRectForPosition:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("caretRectForPosition:", caretRectForPosition:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(position)).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(position)).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_BETextInput_caretRectForPosition__f2(void *obj, void *position) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("caretRectForPosition:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("caretRectForPosition:", caretRectForPosition:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(position)).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(position)).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_BETextInput_caretRectForPosition__f3(void *obj, void *position) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("caretRectForPosition:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("caretRectForPosition:", caretRectForPosition:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(position)).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(position)).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_BETextInput_caretRectForPosition__pack(void *obj, void *position) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("caretRectForPosition:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("caretRectForPosition:", caretRectForPosition:);
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, void *);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(position));
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(position));
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -442,57 +384,46 @@ double objc2_BETextInput_caretRectForPosition__pack(void *obj, void *position) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_BETextInput_updateSelectionWithExtentPoint_boundary_completionHandler_(void *obj, double point_f0, double point_f1, int64_t granularity, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("updateSelectionWithExtentPoint:boundary:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("updateSelectionWithExtentPoint:boundary:completionHandler:", updateSelectionWithExtentPoint:boundary:completionHandler:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, double, double, int64_t, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1, granularity, objc2_unwrap(completion_handler));
+  typedef void (*Send)(void *, void *, objc2_struct_CGPoint, int64_t, void *);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point, granularity, objc2_unwrap(completion_handler));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_BETextInput_selectTextInGranularity_atPoint_completionHandler_(void *obj, int64_t granularity, double point_f0, double point_f1, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("selectTextInGranularity:atPoint:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("selectTextInGranularity:atPoint:completionHandler:", selectTextInGranularity:atPoint:completionHandler:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int64_t, double, double, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, granularity, point_f0, point_f1, objc2_unwrap(completion_handler));
+  typedef void (*Send)(void *, void *, int64_t, objc2_struct_CGPoint, void *);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, granularity, point, objc2_unwrap(completion_handler));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_BETextInput_selectPositionAtPoint_withContextRequest_completionHandler_(void *obj, double point_f0, double point_f1, void *request, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("selectPositionAtPoint:withContextRequest:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("selectPositionAtPoint:withContextRequest:completionHandler:", selectPositionAtPoint:withContextRequest:completionHandler:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, double, double, void *, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1, objc2_unwrap(request), objc2_unwrap(completion_handler));
+  typedef void (*Send)(void *, void *, objc2_struct_CGPoint, void *, void *);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point, objc2_unwrap(request), objc2_unwrap(completion_handler));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_BETextInput_moveSelectionAtBoundary_inStorageDirection_completionHandler_(void *obj, int64_t granularity, int64_t direction, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("moveSelectionAtBoundary:inStorageDirection:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("moveSelectionAtBoundary:inStorageDirection:completionHandler:", moveSelectionAtBoundary:inStorageDirection:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, int64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, granularity, direction, objc2_unwrap(completion_handler));
@@ -502,15 +433,10 @@ void objc2_BETextInput_moveSelectionAtBoundary_inStorageDirection_completionHand
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_BETextInput_removeTextPlaceholder_willInsertText_completionHandler_(void *obj, void *placeholder, int32_t will_insert_text, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("removeTextPlaceholder:willInsertText:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("removeTextPlaceholder:willInsertText:completionHandler:", removeTextPlaceholder:willInsertText:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, objc2_BOOL, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(placeholder), (objc2_BOOL)will_insert_text, objc2_unwrap(completion_handler));
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(placeholder), (objc2_BOOL)(will_insert_text != 0), objc2_unwrap(completion_handler));
   OBJC2_END_CATCH_VOID
 }
 
@@ -523,18 +449,13 @@ void *objc2_BELayerHierarchyHandle_handleWithPort_data_error_(int32_t port, void
     objc2_c_ = (void *)objc_getClass("BELayerHierarchyHandle");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("handleWithPort:data:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("handleWithPort:data:error:", handleWithPort:data:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, void *, void **);
-  void *r = ((Send)objc_msgSend)(objc2_c_, objc2_s_, port, objc2_unwrap(data), &slot);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, port, objc2_unwrap(data), &slot));
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_ERR_RET(0)
 }
 
@@ -547,87 +468,62 @@ void *objc2_BELayerHierarchyHostingTransactionCoordinator_coordinatorWithPort_da
     objc2_c_ = (void *)objc_getClass("BELayerHierarchyHostingTransactionCoordinator");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("coordinatorWithPort:data:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("coordinatorWithPort:data:error:", coordinatorWithPort:data:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, void *, void **);
-  void *r = ((Send)objc_msgSend)(objc2_c_, objc2_s_, port, objc2_unwrap(data), &slot);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, port, objc2_unwrap(data), &slot));
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_ERR_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_BEWebContentProcess_grantCapability_error_invalidationHandler_(void *obj, void *capability, void *invalidation_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("grantCapability:error:invalidationHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("grantCapability:error:invalidationHandler:", grantCapability:error:invalidationHandler:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void **, void *);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(capability), &slot, objc2_unwrap(invalidation_handler));
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(capability), &slot, objc2_unwrap(invalidation_handler)));
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_ERR_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_BENetworkingProcess_grantCapability_error_invalidationHandler_(void *obj, void *capability, void *invalidation_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("grantCapability:error:invalidationHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("grantCapability:error:invalidationHandler:", grantCapability:error:invalidationHandler:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void **, void *);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(capability), &slot, objc2_unwrap(invalidation_handler));
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(capability), &slot, objc2_unwrap(invalidation_handler)));
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_ERR_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_BERenderingProcess_grantCapability_error_invalidationHandler_(void *obj, void *capability, void *invalidation_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("grantCapability:error:invalidationHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("grantCapability:error:invalidationHandler:", grantCapability:error:invalidationHandler:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void **, void *);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(capability), &slot, objc2_unwrap(invalidation_handler));
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(capability), &slot, objc2_unwrap(invalidation_handler)));
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_ERR_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_BEWebContentFilter_evaluateURL_mainFrameURL_isMainFrame_completionHandler_(void *obj, void *url, void *main_frame_url, int32_t is_main_frame, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("evaluateURL:mainFrameURL:isMainFrame:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("evaluateURL:mainFrameURL:isMainFrame:completionHandler:", evaluateURL:mainFrameURL:isMainFrame:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, objc2_BOOL, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(url), objc2_unwrap(main_frame_url), (objc2_BOOL)is_main_frame, objc2_unwrap(completion_handler));
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(url), objc2_unwrap(main_frame_url), (objc2_BOOL)(is_main_frame != 0), objc2_unwrap(completion_handler));
   OBJC2_END_CATCH_VOID
 }
 
@@ -640,12 +536,7 @@ int64_t objc2_BELayerHierarchyHostingView_userInterfaceLayoutDirectionForSemanti
     objc2_c_ = (void *)objc_getClass("BELayerHierarchyHostingView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:", userInterfaceLayoutDirectionForSemanticContentAttribute:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, attribute);
@@ -661,12 +552,7 @@ int64_t objc2_BELayerHierarchyHostingView_userInterfaceLayoutDirectionForSemanti
     objc2_c_ = (void *)objc_getClass("BELayerHierarchyHostingView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:", userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, semantic_content_attribute, layout_direction);
@@ -682,12 +568,7 @@ void objc2_BELayerHierarchyHostingView_animateWithDuration_delay_options_animati
     objc2_c_ = (void *)objc_getClass("BELayerHierarchyHostingView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:options:animations:completion:", animateWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -703,12 +584,7 @@ void objc2_BELayerHierarchyHostingView_animateWithDuration_animations_completion
     objc2_c_ = (void *)objc_getClass("BELayerHierarchyHostingView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:completion:", animateWithDuration:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -724,12 +600,7 @@ void objc2_BELayerHierarchyHostingView_animateWithDuration_animations_(double du
     objc2_c_ = (void *)objc_getClass("BELayerHierarchyHostingView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:", animateWithDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations));
@@ -745,12 +616,7 @@ void objc2_BELayerHierarchyHostingView_animateWithSpringDuration_bounce_initialS
     objc2_c_ = (void *)objc_getClass("BELayerHierarchyHostingView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:", animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, bounce, velocity, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -766,12 +632,7 @@ void objc2_BELayerHierarchyHostingView_animateWithDuration_delay_usingSpringWith
     objc2_c_ = (void *)objc_getClass("BELayerHierarchyHostingView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:", animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, damping_ratio, velocity, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -787,12 +648,7 @@ void objc2_BELayerHierarchyHostingView_transitionWithView_duration_options_anima
     objc2_c_ = (void *)objc_getClass("BELayerHierarchyHostingView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionWithView:duration:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionWithView:duration:options:animations:completion:", transitionWithView:duration:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(view), duration, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -808,12 +664,7 @@ void objc2_BELayerHierarchyHostingView_transitionFromView_toView_duration_option
     objc2_c_ = (void *)objc_getClass("BELayerHierarchyHostingView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionFromView:toView:duration:options:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionFromView:toView:duration:options:completion:", transitionFromView:toView:duration:options:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, double, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(from_view), objc2_unwrap(to_view), duration, (uint64_t)options, objc2_unwrap(completion));
@@ -829,12 +680,7 @@ void objc2_BELayerHierarchyHostingView_performSystemAnimation_onViews_options_an
     objc2_c_ = (void *)objc_getClass("BELayerHierarchyHostingView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("performSystemAnimation:onViews:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("performSystemAnimation:onViews:options:animations:completion:", performSystemAnimation:onViews:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, void *, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)animation, objc2_unwrap(views), (uint64_t)options, objc2_unwrap(parallel_animations), objc2_unwrap(completion));
@@ -850,15 +696,10 @@ void objc2_BELayerHierarchyHostingView_modifyAnimationsWithRepeatCount_autorever
     objc2_c_ = (void *)objc_getClass("BELayerHierarchyHostingView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("modifyAnimationsWithRepeatCount:autoreverses:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("modifyAnimationsWithRepeatCount:autoreverses:animations:", modifyAnimationsWithRepeatCount:autoreverses:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, objc2_BOOL, void *);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)autoreverses, objc2_unwrap(animations));
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)(autoreverses != 0), objc2_unwrap(animations));
   OBJC2_END_CATCH_VOID
 }
 
@@ -871,12 +712,7 @@ void objc2_BELayerHierarchyHostingView_animateKeyframesWithDuration_delay_option
     objc2_c_ = (void *)objc_getClass("BELayerHierarchyHostingView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateKeyframesWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateKeyframesWithDuration:delay:options:animations:completion:", animateKeyframesWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -892,12 +728,7 @@ void objc2_BELayerHierarchyHostingView_addKeyframeWithRelativeStartTime_relative
     objc2_c_ = (void *)objc_getClass("BELayerHierarchyHostingView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addKeyframeWithRelativeStartTime:relativeDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addKeyframeWithRelativeStartTime:relativeDuration:animations:", addKeyframeWithRelativeStartTime:relativeDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, frame_start_time, frame_duration, objc2_unwrap(animations));
@@ -913,12 +744,7 @@ void objc2_BELayerHierarchyHostingView_beginAnimations_context_(void *animation_
     objc2_c_ = (void *)objc_getClass("BELayerHierarchyHostingView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("beginAnimations:context:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("beginAnimations:context:", beginAnimations:context:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(animation_id), context);
@@ -934,12 +760,7 @@ void objc2_BELayerHierarchyHostingView_setAnimationWillStartSelector_(void *sele
     objc2_c_ = (void *)objc_getClass("BELayerHierarchyHostingView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationWillStartSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationWillStartSelector:", setAnimationWillStartSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -955,12 +776,7 @@ void objc2_BELayerHierarchyHostingView_setAnimationDidStopSelector_(void *select
     objc2_c_ = (void *)objc_getClass("BELayerHierarchyHostingView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDidStopSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDidStopSelector:", setAnimationDidStopSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -976,12 +792,7 @@ void objc2_BELayerHierarchyHostingView_setAnimationDuration_(double duration) {
     objc2_c_ = (void *)objc_getClass("BELayerHierarchyHostingView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDuration:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDuration:", setAnimationDuration:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration);
@@ -997,12 +808,7 @@ void objc2_BELayerHierarchyHostingView_setAnimationDelay_(double delay) {
     objc2_c_ = (void *)objc_getClass("BELayerHierarchyHostingView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDelay:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDelay:", setAnimationDelay:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, delay);
@@ -1018,12 +824,7 @@ void objc2_BELayerHierarchyHostingView_setAnimationRepeatCount_(double repeat_co
     objc2_c_ = (void *)objc_getClass("BELayerHierarchyHostingView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationRepeatCount:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationRepeatCount:", setAnimationRepeatCount:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, float);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)repeat_count);
@@ -1039,15 +840,10 @@ void objc2_BELayerHierarchyHostingView_setAnimationTransition_forView_cache_(int
     objc2_c_ = (void *)objc_getClass("BELayerHierarchyHostingView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationTransition:forView:cache:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationTransition:forView:cache:", setAnimationTransition:forView:cache:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, void *, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)cache);
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)(cache != 0));
   OBJC2_END_CATCH_VOID
 }
 
@@ -1060,12 +856,7 @@ int64_t objc2_BEScrollView_userInterfaceLayoutDirectionForSemanticContentAttribu
     objc2_c_ = (void *)objc_getClass("BEScrollView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:", userInterfaceLayoutDirectionForSemanticContentAttribute:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, attribute);
@@ -1081,12 +872,7 @@ int64_t objc2_BEScrollView_userInterfaceLayoutDirectionForSemanticContentAttribu
     objc2_c_ = (void *)objc_getClass("BEScrollView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:", userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, semantic_content_attribute, layout_direction);
@@ -1102,12 +888,7 @@ void objc2_BEScrollView_animateWithDuration_delay_options_animations_completion_
     objc2_c_ = (void *)objc_getClass("BEScrollView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:options:animations:completion:", animateWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -1123,12 +904,7 @@ void objc2_BEScrollView_animateWithDuration_animations_completion_(double durati
     objc2_c_ = (void *)objc_getClass("BEScrollView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:completion:", animateWithDuration:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -1144,12 +920,7 @@ void objc2_BEScrollView_animateWithDuration_animations_(double duration, void *a
     objc2_c_ = (void *)objc_getClass("BEScrollView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:", animateWithDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations));
@@ -1165,12 +936,7 @@ void objc2_BEScrollView_animateWithSpringDuration_bounce_initialSpringVelocity_d
     objc2_c_ = (void *)objc_getClass("BEScrollView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:", animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, bounce, velocity, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -1186,12 +952,7 @@ void objc2_BEScrollView_animateWithDuration_delay_usingSpringWithDamping_initial
     objc2_c_ = (void *)objc_getClass("BEScrollView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:", animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, damping_ratio, velocity, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -1207,12 +968,7 @@ void objc2_BEScrollView_transitionWithView_duration_options_animations_completio
     objc2_c_ = (void *)objc_getClass("BEScrollView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionWithView:duration:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionWithView:duration:options:animations:completion:", transitionWithView:duration:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(view), duration, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -1228,12 +984,7 @@ void objc2_BEScrollView_transitionFromView_toView_duration_options_completion_(v
     objc2_c_ = (void *)objc_getClass("BEScrollView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionFromView:toView:duration:options:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionFromView:toView:duration:options:completion:", transitionFromView:toView:duration:options:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, double, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(from_view), objc2_unwrap(to_view), duration, (uint64_t)options, objc2_unwrap(completion));
@@ -1249,12 +1000,7 @@ void objc2_BEScrollView_performSystemAnimation_onViews_options_animations_comple
     objc2_c_ = (void *)objc_getClass("BEScrollView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("performSystemAnimation:onViews:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("performSystemAnimation:onViews:options:animations:completion:", performSystemAnimation:onViews:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, void *, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)animation, objc2_unwrap(views), (uint64_t)options, objc2_unwrap(parallel_animations), objc2_unwrap(completion));
@@ -1270,15 +1016,10 @@ void objc2_BEScrollView_modifyAnimationsWithRepeatCount_autoreverses_animations_
     objc2_c_ = (void *)objc_getClass("BEScrollView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("modifyAnimationsWithRepeatCount:autoreverses:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("modifyAnimationsWithRepeatCount:autoreverses:animations:", modifyAnimationsWithRepeatCount:autoreverses:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, objc2_BOOL, void *);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)autoreverses, objc2_unwrap(animations));
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)(autoreverses != 0), objc2_unwrap(animations));
   OBJC2_END_CATCH_VOID
 }
 
@@ -1291,12 +1032,7 @@ void objc2_BEScrollView_animateKeyframesWithDuration_delay_options_animations_co
     objc2_c_ = (void *)objc_getClass("BEScrollView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateKeyframesWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateKeyframesWithDuration:delay:options:animations:completion:", animateKeyframesWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -1312,12 +1048,7 @@ void objc2_BEScrollView_addKeyframeWithRelativeStartTime_relativeDuration_animat
     objc2_c_ = (void *)objc_getClass("BEScrollView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addKeyframeWithRelativeStartTime:relativeDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addKeyframeWithRelativeStartTime:relativeDuration:animations:", addKeyframeWithRelativeStartTime:relativeDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, frame_start_time, frame_duration, objc2_unwrap(animations));
@@ -1333,12 +1064,7 @@ void objc2_BEScrollView_beginAnimations_context_(void *animation_id, void *conte
     objc2_c_ = (void *)objc_getClass("BEScrollView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("beginAnimations:context:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("beginAnimations:context:", beginAnimations:context:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(animation_id), context);
@@ -1354,12 +1080,7 @@ void objc2_BEScrollView_setAnimationWillStartSelector_(void *selector) {
     objc2_c_ = (void *)objc_getClass("BEScrollView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationWillStartSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationWillStartSelector:", setAnimationWillStartSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -1375,12 +1096,7 @@ void objc2_BEScrollView_setAnimationDidStopSelector_(void *selector) {
     objc2_c_ = (void *)objc_getClass("BEScrollView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDidStopSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDidStopSelector:", setAnimationDidStopSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -1396,12 +1112,7 @@ void objc2_BEScrollView_setAnimationDuration_(double duration) {
     objc2_c_ = (void *)objc_getClass("BEScrollView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDuration:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDuration:", setAnimationDuration:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration);
@@ -1417,12 +1128,7 @@ void objc2_BEScrollView_setAnimationDelay_(double delay) {
     objc2_c_ = (void *)objc_getClass("BEScrollView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDelay:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDelay:", setAnimationDelay:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, delay);
@@ -1438,12 +1144,7 @@ void objc2_BEScrollView_setAnimationRepeatCount_(double repeat_count) {
     objc2_c_ = (void *)objc_getClass("BEScrollView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationRepeatCount:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationRepeatCount:", setAnimationRepeatCount:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, float);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)repeat_count);
@@ -1459,59 +1160,39 @@ void objc2_BEScrollView_setAnimationTransition_forView_cache_(int64_t transition
     objc2_c_ = (void *)objc_getClass("BEScrollView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationTransition:forView:cache:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationTransition:forView:cache:", setAnimationTransition:forView:cache:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, void *, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)cache);
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)(cache != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_BEScrollViewScrollUpdate_locationInView__f0(void *obj, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("locationInView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("locationInView:", locationInView:);
   OBJC2_TRY
   typedef objc2_struct_CGPoint (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(view)).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(view)).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_BEScrollViewScrollUpdate_locationInView__f1(void *obj, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("locationInView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("locationInView:", locationInView:);
   OBJC2_TRY
   typedef objc2_struct_CGPoint (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(view)).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(view)).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_BEScrollViewScrollUpdate_locationInView__pack(void *obj, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("locationInView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("locationInView:", locationInView:);
   objc2_set_lane_f64(1, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGPoint (*Send)(void *, void *, void *);
-  objc2_struct_CGPoint s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(view));
+  objc2_struct_CGPoint s = OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(view));
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
   OBJC2_END_CATCH_RET(0.0)
@@ -1520,44 +1201,29 @@ double objc2_BEScrollViewScrollUpdate_locationInView__pack(void *obj, void *view
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_BEScrollViewScrollUpdate_translationInView__f0(void *obj, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("translationInView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("translationInView:", translationInView:);
   OBJC2_TRY
   typedef objc2_struct_CGPoint (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(view)).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(view)).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_BEScrollViewScrollUpdate_translationInView__f1(void *obj, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("translationInView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("translationInView:", translationInView:);
   OBJC2_TRY
   typedef objc2_struct_CGPoint (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(view)).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(view)).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_BEScrollViewScrollUpdate_translationInView__pack(void *obj, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("translationInView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("translationInView:", translationInView:);
   objc2_set_lane_f64(1, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGPoint (*Send)(void *, void *, void *);
-  objc2_struct_CGPoint s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(view));
+  objc2_struct_CGPoint s = OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(view));
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
   OBJC2_END_CATCH_RET(0.0)
@@ -1566,112 +1232,95 @@ double objc2_BEScrollViewScrollUpdate_translationInView__pack(void *obj, void *v
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_BETextInteraction_showDictionaryForTextInContext_definingTextInRange_fromRect_(void *obj, void *text_with_context, int64_t range_location, int64_t range_length, double presentation_rect_f0, double presentation_rect_f1, double presentation_rect_f2, double presentation_rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("showDictionaryForTextInContext:definingTextInRange:fromRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("showDictionaryForTextInContext:definingTextInRange:fromRect:", showDictionaryForTextInContext:definingTextInRange:fromRect:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   objc2_struct_CGRect presentation_rect;
   presentation_rect.f0 = presentation_rect_f0;
   presentation_rect.f1 = presentation_rect_f1;
   presentation_rect.f2 = presentation_rect_f2;
   presentation_rect.f3 = presentation_rect_f3;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void *, int64_t, int64_t, objc2_struct_CGRect);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(text_with_context), range_location, range_length, presentation_rect);
+  typedef void (*Send)(void *, void *, void *, objc2_struct__NSRange, objc2_struct_CGRect);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(text_with_context), range, presentation_rect);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_BETextInteraction_selectionChangedWithGestureAtPoint_gesture_state_flags_(void *obj, double point_f0, double point_f1, int64_t gesture_type, int64_t gesture_state, int64_t flags) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("selectionChangedWithGestureAtPoint:gesture:state:flags:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("selectionChangedWithGestureAtPoint:gesture:state:flags:", selectionChangedWithGestureAtPoint:gesture:state:flags:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, double, double, int64_t, int64_t, uint64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1, gesture_type, gesture_state, (uint64_t)flags);
+  typedef void (*Send)(void *, void *, objc2_struct_CGPoint, int64_t, int64_t, uint64_t);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point, gesture_type, gesture_state, (uint64_t)flags);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_BETextInteraction_selectionBoundaryAdjustedToPoint_touchPhase_flags_(void *obj, double point_f0, double point_f1, int64_t touch, int64_t flags) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("selectionBoundaryAdjustedToPoint:touchPhase:flags:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("selectionBoundaryAdjustedToPoint:touchPhase:flags:", selectionBoundaryAdjustedToPoint:touchPhase:flags:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, double, double, int64_t, uint64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1, touch, (uint64_t)flags);
+  typedef void (*Send)(void *, void *, objc2_struct_CGPoint, int64_t, uint64_t);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point, touch, (uint64_t)flags);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_BETextDocumentContext_initWithSelectedText_contextBefore_contextAfter_markedText_selectedRangeInMarkedText_(void *obj, void *selected_text, void *context_before, void *context_after, void *marked_text, int64_t selected_range_in_marked_text_location, int64_t selected_range_in_marked_text_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithSelectedText:contextBefore:contextAfter:markedText:selectedRangeInMarkedText:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithSelectedText:contextBefore:contextAfter:markedText:selectedRangeInMarkedText:", initWithSelectedText:contextBefore:contextAfter:markedText:selectedRangeInMarkedText:);
+  objc2_struct__NSRange selected_range_in_marked_text;
+  selected_range_in_marked_text.location = selected_range_in_marked_text_location;
+  selected_range_in_marked_text.length = selected_range_in_marked_text_length;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, void *, void *, void *, int64_t, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(selected_text), objc2_unwrap(context_before), objc2_unwrap(context_after), objc2_unwrap(marked_text), selected_range_in_marked_text_location, selected_range_in_marked_text_length), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, void *, void *, void *, void *, objc2_struct__NSRange);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(selected_text), objc2_unwrap(context_before), objc2_unwrap(context_after), objc2_unwrap(marked_text), selected_range_in_marked_text), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_BETextDocumentContext_initWithAttributedSelectedText_contextBefore_contextAfter_markedText_selectedRangeInMarkedText_(void *obj, void *selected_text, void *context_before, void *context_after, void *marked_text, int64_t selected_range_in_marked_text_location, int64_t selected_range_in_marked_text_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithAttributedSelectedText:contextBefore:contextAfter:markedText:selectedRangeInMarkedText:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithAttributedSelectedText:contextBefore:contextAfter:markedText:selectedRangeInMarkedText:", initWithAttributedSelectedText:contextBefore:contextAfter:markedText:selectedRangeInMarkedText:);
+  objc2_struct__NSRange selected_range_in_marked_text;
+  selected_range_in_marked_text.location = selected_range_in_marked_text_location;
+  selected_range_in_marked_text.length = selected_range_in_marked_text_length;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, void *, void *, void *, int64_t, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(selected_text), objc2_unwrap(context_before), objc2_unwrap(context_after), objc2_unwrap(marked_text), selected_range_in_marked_text_location, selected_range_in_marked_text_length), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, void *, void *, void *, void *, objc2_struct__NSRange);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(selected_text), objc2_unwrap(context_before), objc2_unwrap(context_after), objc2_unwrap(marked_text), selected_range_in_marked_text), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_BETextDocumentContext_addTextRect_forCharacterRange_(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addTextRect:forCharacterRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addTextRect:forCharacterRange:", addTextRect:forCharacterRange:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
   rect.f2 = rect_f2;
   rect.f3 = rect_f3;
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, objc2_struct_CGRect, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect, range_location, range_length);
+  typedef void (*Send)(void *, void *, objc2_struct_CGRect, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_BEAccessibilityRemoteHostElement_initWithIdentifier_remotePid_(void *obj, void *identifier, int32_t remote_pid) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithIdentifier:remotePid:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithIdentifier:remotePid:", initWithIdentifier:remotePid:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, int32_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(identifier), remote_pid), OBJC2_FAMILY_INIT);
@@ -1681,12 +1330,7 @@ void *objc2_BEAccessibilityRemoteHostElement_initWithIdentifier_remotePid_(void 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_BEAccessibilityRemoteElement_initWithIdentifier_hostPid_(void *obj, void *identifier, int32_t host_pid) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithIdentifier:hostPid:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithIdentifier:hostPid:", initWithIdentifier:hostPid:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, int32_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(identifier), host_pid), OBJC2_FAMILY_INIT);
@@ -1696,44 +1340,29 @@ void *objc2_BEAccessibilityRemoteElement_initWithIdentifier_hostPid_(void *obj, 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSObject_BrowserEngineKit_accessibilityLineRangeForPosition__location(void *obj, int64_t position) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("accessibilityLineRangeForPosition:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("accessibilityLineRangeForPosition:", accessibilityLineRangeForPosition:);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, position).location;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, position).location;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSObject_BrowserEngineKit_accessibilityLineRangeForPosition__length(void *obj, int64_t position) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("accessibilityLineRangeForPosition:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("accessibilityLineRangeForPosition:", accessibilityLineRangeForPosition:);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, position).length;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, position).length;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSObject_BrowserEngineKit_accessibilityLineRangeForPosition__pack(void *obj, int64_t position) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("accessibilityLineRangeForPosition:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("accessibilityLineRangeForPosition:", accessibilityLineRangeForPosition:);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, int64_t);
-  objc2_struct__NSRange s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, position);
+  objc2_struct__NSRange s = OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, position);
   objc2_set_lane_i64(1, (int64_t)(s.length));
   return (int64_t)(s.location);
   OBJC2_END_CATCH_RET(0)
@@ -1742,12 +1371,7 @@ int64_t objc2_NSObject_BrowserEngineKit_accessibilityLineRangeForPosition__pack(
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSObject_BrowserEngineKit_browserAccessibilityImageData_(void *obj, void *attributes) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("browserAccessibilityImageData:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("browserAccessibilityImageData:", browserAccessibilityImageData:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(attributes));

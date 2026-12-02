@@ -18,20 +18,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -59,13 +90,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_ERR_VOID }
 #define OBJC2_END_CATCH_ZERO(ty) }
 #define OBJC2_END_CATCH_VOID }
-#endif
-
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
 #endif
 
 typedef struct {
@@ -5078,9 +5102,9 @@ static void *objc2_wk_DCSGetTermRangeInString;
 #define DCSGetTermRangeInString ((objc2_struct_CFRange (*)(void *dictionary, void *text_string, int64_t offset))objc2_weak_symbol(&objc2_wk_DCSGetTermRangeInString, "DCSGetTermRangeInString", (void *)objc2_na_DCSGetTermRangeInString))
 ///|
 /* DCSCopyTextDefinition: not on every platform; resolved at run time. */
-static void *objc2_na_DCSCopyTextDefinition(void *dictionary, void *text_string, int64_t range_location, int64_t range_length) { void * objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static void *objc2_na_DCSCopyTextDefinition(void *dictionary, void *text_string, objc2_struct_CFRange range) { void * objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_DCSCopyTextDefinition;
-#define DCSCopyTextDefinition ((void * (*)(void *dictionary, void *text_string, int64_t range_location, int64_t range_length))objc2_weak_symbol(&objc2_wk_DCSCopyTextDefinition, "DCSCopyTextDefinition", (void *)objc2_na_DCSCopyTextDefinition))
+#define DCSCopyTextDefinition ((void * (*)(void *dictionary, void *text_string, objc2_struct_CFRange range))objc2_weak_symbol(&objc2_wk_DCSCopyTextDefinition, "DCSCopyTextDefinition", (void *)objc2_na_DCSCopyTextDefinition))
 ///|
 /* CSIdentityAuthorityGetTypeID: not on every platform; resolved at run time. */
 static int64_t objc2_na_CSIdentityAuthorityGetTypeID(void) { int64_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -6648,9 +6672,9 @@ static void *objc2_wk_SKSearchResultsGetCount;
 #define SKSearchResultsGetCount ((int64_t (*)(void *in_search_results))objc2_weak_symbol(&objc2_wk_SKSearchResultsGetCount, "SKSearchResultsGetCount", (void *)objc2_na_SKSearchResultsGetCount))
 ///|
 /* SKSearchResultsGetInfoInRange: not on every platform; resolved at run time. */
-static int64_t objc2_na_SKSearchResultsGetInfoInRange(void *in_search_results, int64_t in_range_location, int64_t in_range_length, void **out_documents_array, void **out_indexes_array, void *out_scores_array) { int64_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static int64_t objc2_na_SKSearchResultsGetInfoInRange(void *in_search_results, objc2_struct_CFRange in_range, void **out_documents_array, void **out_indexes_array, void *out_scores_array) { int64_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_SKSearchResultsGetInfoInRange;
-#define SKSearchResultsGetInfoInRange ((int64_t (*)(void *in_search_results, int64_t in_range_location, int64_t in_range_length, void **out_documents_array, void **out_indexes_array, void *out_scores_array))objc2_weak_symbol(&objc2_wk_SKSearchResultsGetInfoInRange, "SKSearchResultsGetInfoInRange", (void *)objc2_na_SKSearchResultsGetInfoInRange))
+#define SKSearchResultsGetInfoInRange ((int64_t (*)(void *in_search_results, objc2_struct_CFRange in_range, void **out_documents_array, void **out_indexes_array, void *out_scores_array))objc2_weak_symbol(&objc2_wk_SKSearchResultsGetInfoInRange, "SKSearchResultsGetInfoInRange", (void *)objc2_na_SKSearchResultsGetInfoInRange))
 ///|
 /* SKSearchResultsCopyMatchingTerms: not on every platform; resolved at run time. */
 static void *objc2_na_SKSearchResultsCopyMatchingTerms(void *in_search_results, int64_t in_item) { void * objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -13854,7 +13878,10 @@ int64_t objc2_DCSGetTermRangeInString_pack(void *dictionary, void *text_string, 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_DCSCopyTextDefinition(void *dictionary, void *text_string, int64_t range_location, int64_t range_length) {
-  return DCSCopyTextDefinition(dictionary, text_string, range_location, range_length);
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  return DCSCopyTextDefinition(dictionary, text_string, range);
 }
 
 ///|
@@ -16119,9 +16146,12 @@ int64_t objc2_SKSearchResultsGetCount(void *in_search_results) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_SKSearchResultsGetInfoInRange(void *in_search_results, int64_t in_range_location, int64_t in_range_length, void *out_scores_array) {
+  objc2_struct_CFRange in_range;
+  in_range.location = in_range_location;
+  in_range.length = in_range_length;
   void *out_documents_array = 0;
   void *out_indexes_array = 0;
-  (void)SKSearchResultsGetInfoInRange(in_search_results, in_range_location, in_range_length, &out_documents_array, &out_indexes_array, objc2_bytes_or_null(out_scores_array));
+  (void)SKSearchResultsGetInfoInRange(in_search_results, in_range, &out_documents_array, &out_indexes_array, objc2_bytes_or_null(out_scores_array));
   objc2_set_lane_i64(1, (int64_t)(intptr_t)out_indexes_array);
   return out_documents_array;
 }

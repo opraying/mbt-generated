@@ -19,20 +19,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -60,13 +91,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_ERR_VOID }
 #define OBJC2_END_CATCH_ZERO(ty) }
 #define OBJC2_END_CATCH_VOID }
-#endif
-
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
 #endif
 
 /* MoonBit-closure Blocks (Objc2Runtime/runtime.h; Objc2Tools/emit_block_gen.mbt). */
@@ -137,12 +161,7 @@ void XCTExpectFailureWithOptionsInBlock(void *failure_reason, void *options, voi
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_XCTestObservation_testSuite_didFailWithDescription_inFile_atLine_(void *obj, void *test_suite, void *description, void *file_path, int64_t line_number) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("testSuite:didFailWithDescription:inFile:atLine:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("testSuite:didFailWithDescription:inFile:atLine:", testSuite:didFailWithDescription:inFile:atLine:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(test_suite), objc2_unwrap(description), objc2_unwrap(file_path), (uint64_t)line_number);
@@ -152,12 +171,7 @@ void objc2_XCTestObservation_testSuite_didFailWithDescription_inFile_atLine_(voi
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_XCTestObservation_testCase_didFailWithDescription_inFile_atLine_(void *obj, void *test_case, void *description, void *file_path, int64_t line_number) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("testCase:didFailWithDescription:inFile:atLine:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("testCase:didFailWithDescription:inFile:atLine:", testCase:didFailWithDescription:inFile:atLine:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(test_case), objc2_unwrap(description), objc2_unwrap(file_path), (uint64_t)line_number);
@@ -167,87 +181,57 @@ void objc2_XCTestObservation_testCase_didFailWithDescription_inFile_atLine_(void
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_XCTestCase_measureMetrics_automaticallyStartMeasuring_forBlock_(void *obj, void *metrics, int32_t automatically_start_measuring, void *block) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("measureMetrics:automaticallyStartMeasuring:forBlock:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("measureMetrics:automaticallyStartMeasuring:forBlock:", measureMetrics:automaticallyStartMeasuring:forBlock:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, objc2_BOOL, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(metrics), (objc2_BOOL)automatically_start_measuring, objc2_unwrap(block));
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(metrics), (objc2_BOOL)(automatically_start_measuring != 0), objc2_unwrap(block));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_XCTestCase_recordFailureWithDescription_inFile_atLine_expected_(void *obj, void *description, void *file_path, int64_t line_number, int32_t expected) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("recordFailureWithDescription:inFile:atLine:expected:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("recordFailureWithDescription:inFile:atLine:expected:", recordFailureWithDescription:inFile:atLine:expected:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, uint64_t, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(description), objc2_unwrap(file_path), (uint64_t)line_number, (objc2_BOOL)expected);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(description), objc2_unwrap(file_path), (uint64_t)line_number, (objc2_BOOL)(expected != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_XCTestCase_waitForExpectations_timeout_enforceOrder_(void *obj, void *expectations, double seconds, int32_t enforce_order_of_fulfillment) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("waitForExpectations:timeout:enforceOrder:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("waitForExpectations:timeout:enforceOrder:", waitForExpectations:timeout:enforceOrder:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(expectations), seconds, (objc2_BOOL)enforce_order_of_fulfillment);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(expectations), seconds, (objc2_BOOL)(enforce_order_of_fulfillment != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_XCTestRun_recordFailureWithDescription_inFile_atLine_expected_(void *obj, void *description, void *file_path, int64_t line_number, int32_t expected) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("recordFailureWithDescription:inFile:atLine:expected:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("recordFailureWithDescription:inFile:atLine:expected:", recordFailureWithDescription:inFile:atLine:expected:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, uint64_t, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(description), objc2_unwrap(file_path), (uint64_t)line_number, (objc2_BOOL)expected);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(description), objc2_unwrap(file_path), (uint64_t)line_number, (objc2_BOOL)(expected != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_XCTestCaseRun_recordFailureInTest_withDescription_inFile_atLine_expected_(void *obj, void *test_case, void *description, void *file_path, int64_t line_number, int32_t expected) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("recordFailureInTest:withDescription:inFile:atLine:expected:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("recordFailureInTest:withDescription:inFile:atLine:expected:", recordFailureInTest:withDescription:inFile:atLine:expected:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, uint64_t, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(test_case), objc2_unwrap(description), objc2_unwrap(file_path), (uint64_t)line_number, (objc2_BOOL)expected);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(test_case), objc2_unwrap(description), objc2_unwrap(file_path), (uint64_t)line_number, (objc2_BOOL)(expected != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_XCTestObserver_testCaseDidFail_withDescription_inFile_atLine_(void *obj, void *test_run, void *description, void *file_path, int64_t line_number) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("testCaseDidFail:withDescription:inFile:atLine:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("testCaseDidFail:withDescription:inFile:atLine:", testCaseDidFail:withDescription:inFile:atLine:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(test_run), objc2_unwrap(description), objc2_unwrap(file_path), (uint64_t)line_number);
@@ -263,27 +247,17 @@ void *objc2_XCTestSuite_testSuiteForTestCaseClass_(void *test_case_class) {
     objc2_c_ = (void *)objc_getClass("XCTestSuite");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("testSuiteForTestCaseClass:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("testSuiteForTestCaseClass:", testSuiteForTestCaseClass:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, test_case_class), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, test_case_class)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_XCTIssue_initWithType_compactDescription_detailedDescription_sourceCodeContext_associatedError_attachments_(void *obj, int64_t type_, void *compact_description, void *detailed_description, void *source_code_context, void *associated_error, void *attachments) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithType:compactDescription:detailedDescription:sourceCodeContext:associatedError:attachments:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithType:compactDescription:detailedDescription:sourceCodeContext:associatedError:attachments:", initWithType:compactDescription:detailedDescription:sourceCodeContext:associatedError:attachments:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, type_, objc2_unwrap(compact_description), objc2_unwrap(detailed_description), objc2_unwrap(source_code_context), objc2_unwrap(associated_error), objc2_unwrap(attachments)), OBJC2_FAMILY_INIT);
@@ -293,12 +267,7 @@ void *objc2_XCTIssue_initWithType_compactDescription_detailedDescription_sourceC
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_XCTIssue_initWithType_compactDescription_detailedDescription_sourceCodeContext_associatedError_attachments_severity_(void *obj, int64_t type_, void *compact_description, void *detailed_description, void *source_code_context, void *associated_error, void *attachments, int64_t severity) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithType:compactDescription:detailedDescription:sourceCodeContext:associatedError:attachments:severity:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithType:compactDescription:detailedDescription:sourceCodeContext:associatedError:attachments:severity:", initWithType:compactDescription:detailedDescription:sourceCodeContext:associatedError:attachments:severity:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, void *, void *, void *, void *, void *, int64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, type_, objc2_unwrap(compact_description), objc2_unwrap(detailed_description), objc2_unwrap(source_code_context), objc2_unwrap(associated_error), objc2_unwrap(attachments), severity), OBJC2_FAMILY_INIT);
@@ -308,12 +277,7 @@ void *objc2_XCTIssue_initWithType_compactDescription_detailedDescription_sourceC
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_XCTIssue_initWithType_compactDescription_severity_(void *obj, int64_t type_, void *compact_description, int64_t severity) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithType:compactDescription:severity:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithType:compactDescription:severity:", initWithType:compactDescription:severity:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, void *, int64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, type_, objc2_unwrap(compact_description), severity), OBJC2_FAMILY_INIT);
@@ -323,12 +287,7 @@ void *objc2_XCTIssue_initWithType_compactDescription_severity_(void *obj, int64_
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_XCTMutableIssue_initWithType_compactDescription_detailedDescription_sourceCodeContext_associatedError_attachments_(void *obj, int64_t type_, void *compact_description, void *detailed_description, void *source_code_context, void *associated_error, void *attachments) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithType:compactDescription:detailedDescription:sourceCodeContext:associatedError:attachments:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithType:compactDescription:detailedDescription:sourceCodeContext:associatedError:attachments:", initWithType:compactDescription:detailedDescription:sourceCodeContext:associatedError:attachments:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, type_, objc2_unwrap(compact_description), objc2_unwrap(detailed_description), objc2_unwrap(source_code_context), objc2_unwrap(associated_error), objc2_unwrap(attachments)), OBJC2_FAMILY_INIT);
@@ -338,12 +297,7 @@ void *objc2_XCTMutableIssue_initWithType_compactDescription_detailedDescription_
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_XCTMutableIssue_initWithType_compactDescription_detailedDescription_sourceCodeContext_associatedError_attachments_severity_(void *obj, int64_t type_, void *compact_description, void *detailed_description, void *source_code_context, void *associated_error, void *attachments, int64_t severity) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithType:compactDescription:detailedDescription:sourceCodeContext:associatedError:attachments:severity:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithType:compactDescription:detailedDescription:sourceCodeContext:associatedError:attachments:severity:", initWithType:compactDescription:detailedDescription:sourceCodeContext:associatedError:attachments:severity:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, void *, void *, void *, void *, void *, int64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, type_, objc2_unwrap(compact_description), objc2_unwrap(detailed_description), objc2_unwrap(source_code_context), objc2_unwrap(associated_error), objc2_unwrap(attachments), severity), OBJC2_FAMILY_INIT);
@@ -353,12 +307,7 @@ void *objc2_XCTMutableIssue_initWithType_compactDescription_detailedDescription_
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_XCTMutableIssue_initWithType_compactDescription_severity_(void *obj, int64_t type_, void *compact_description, int64_t severity) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithType:compactDescription:severity:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithType:compactDescription:severity:", initWithType:compactDescription:severity:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, void *, int64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, type_, objc2_unwrap(compact_description), severity), OBJC2_FAMILY_INIT);
@@ -368,12 +317,7 @@ void *objc2_XCTMutableIssue_initWithType_compactDescription_severity_(void *obj,
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_XCTPerformanceMeasurement_initWithIdentifier_displayName_doubleValue_unitSymbol_(void *obj, void *identifier, void *display_name, double double_value, void *unit_symbol) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithIdentifier:displayName:doubleValue:unitSymbol:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithIdentifier:displayName:doubleValue:unitSymbol:", initWithIdentifier:displayName:doubleValue:unitSymbol:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, double, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(identifier), objc2_unwrap(display_name), double_value, objc2_unwrap(unit_symbol)), OBJC2_FAMILY_INIT);
@@ -383,12 +327,7 @@ void *objc2_XCTPerformanceMeasurement_initWithIdentifier_displayName_doubleValue
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_XCTPerformanceMeasurement_initWithIdentifier_displayName_doubleValue_unitSymbol_polarity_(void *obj, void *identifier, void *display_name, double double_value, void *unit_symbol, int64_t polarity) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithIdentifier:displayName:doubleValue:unitSymbol:polarity:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithIdentifier:displayName:doubleValue:unitSymbol:polarity:", initWithIdentifier:displayName:doubleValue:unitSymbol:polarity:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, double, void *, int64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(identifier), objc2_unwrap(display_name), double_value, objc2_unwrap(unit_symbol), polarity), OBJC2_FAMILY_INIT);
@@ -398,12 +337,7 @@ void *objc2_XCTPerformanceMeasurement_initWithIdentifier_displayName_doubleValue
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_XCTWaiter_waitForExpectations_timeout_(void *obj, void *expectations, double seconds) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("waitForExpectations:timeout:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("waitForExpectations:timeout:", waitForExpectations:timeout:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, void *, double);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(expectations), seconds);
@@ -413,30 +347,20 @@ int64_t objc2_XCTWaiter_waitForExpectations_timeout_(void *obj, void *expectatio
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_XCTWaiter_waitForExpectations_enforceOrder_(void *obj, void *expectations, int32_t enforce_order_of_fulfillment) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("waitForExpectations:enforceOrder:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("waitForExpectations:enforceOrder:", waitForExpectations:enforceOrder:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, void *, objc2_BOOL);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(expectations), (objc2_BOOL)enforce_order_of_fulfillment);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(expectations), (objc2_BOOL)(enforce_order_of_fulfillment != 0));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_XCTWaiter_waitForExpectations_timeout_enforceOrder_(void *obj, void *expectations, double seconds, int32_t enforce_order_of_fulfillment) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("waitForExpectations:timeout:enforceOrder:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("waitForExpectations:timeout:enforceOrder:", waitForExpectations:timeout:enforceOrder:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, void *, double, objc2_BOOL);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(expectations), seconds, (objc2_BOOL)enforce_order_of_fulfillment);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(expectations), seconds, (objc2_BOOL)(enforce_order_of_fulfillment != 0));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -449,12 +373,7 @@ int64_t objc2_XCTWaiter_waitForExpectations_timeout__cls(void *expectations, dou
     objc2_c_ = (void *)objc_getClass("XCTWaiter");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("waitForExpectations:timeout:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("waitForExpectations:timeout:", waitForExpectations:timeout:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, void *, double);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(expectations), seconds);
@@ -470,15 +389,10 @@ int64_t objc2_XCTWaiter_waitForExpectations_enforceOrder__cls(void *expectations
     objc2_c_ = (void *)objc_getClass("XCTWaiter");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("waitForExpectations:enforceOrder:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("waitForExpectations:enforceOrder:", waitForExpectations:enforceOrder:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, void *, objc2_BOOL);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(expectations), (objc2_BOOL)enforce_order_of_fulfillment);
+  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(expectations), (objc2_BOOL)(enforce_order_of_fulfillment != 0));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -491,15 +405,10 @@ int64_t objc2_XCTWaiter_waitForExpectations_timeout_enforceOrder__cls(void *expe
     objc2_c_ = (void *)objc_getClass("XCTWaiter");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("waitForExpectations:timeout:enforceOrder:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("waitForExpectations:timeout:enforceOrder:", waitForExpectations:timeout:enforceOrder:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, void *, double, objc2_BOOL);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(expectations), seconds, (objc2_BOOL)enforce_order_of_fulfillment);
+  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(expectations), seconds, (objc2_BOOL)(enforce_order_of_fulfillment != 0));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -597,20 +506,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -638,13 +578,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_ERR_VOID }
 #define OBJC2_END_CATCH_ZERO(ty) }
 #define OBJC2_END_CATCH_VOID }
-#endif
-
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
 #endif
 
 /* MoonBit-closure Blocks (Objc2Runtime/runtime.h; Objc2Tools/emit_block_gen.mbt). */
@@ -715,12 +648,7 @@ void XCTExpectFailureWithOptionsInBlock(void *failure_reason, void *options, voi
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_XCTestObservation_testSuite_didFailWithDescription_inFile_atLine_(void *obj, void *test_suite, void *description, void *file_path, int64_t line_number) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("testSuite:didFailWithDescription:inFile:atLine:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("testSuite:didFailWithDescription:inFile:atLine:", testSuite:didFailWithDescription:inFile:atLine:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(test_suite), objc2_unwrap(description), objc2_unwrap(file_path), (uint64_t)line_number);
@@ -730,12 +658,7 @@ void objc2_XCTestObservation_testSuite_didFailWithDescription_inFile_atLine_(voi
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_XCTestObservation_testCase_didFailWithDescription_inFile_atLine_(void *obj, void *test_case, void *description, void *file_path, int64_t line_number) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("testCase:didFailWithDescription:inFile:atLine:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("testCase:didFailWithDescription:inFile:atLine:", testCase:didFailWithDescription:inFile:atLine:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(test_case), objc2_unwrap(description), objc2_unwrap(file_path), (uint64_t)line_number);
@@ -745,87 +668,57 @@ void objc2_XCTestObservation_testCase_didFailWithDescription_inFile_atLine_(void
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_XCTestCase_measureMetrics_automaticallyStartMeasuring_forBlock_(void *obj, void *metrics, int32_t automatically_start_measuring, void *block) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("measureMetrics:automaticallyStartMeasuring:forBlock:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("measureMetrics:automaticallyStartMeasuring:forBlock:", measureMetrics:automaticallyStartMeasuring:forBlock:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, objc2_BOOL, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(metrics), (objc2_BOOL)automatically_start_measuring, objc2_unwrap(block));
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(metrics), (objc2_BOOL)(automatically_start_measuring != 0), objc2_unwrap(block));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_XCTestCase_recordFailureWithDescription_inFile_atLine_expected_(void *obj, void *description, void *file_path, int64_t line_number, int32_t expected) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("recordFailureWithDescription:inFile:atLine:expected:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("recordFailureWithDescription:inFile:atLine:expected:", recordFailureWithDescription:inFile:atLine:expected:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, uint64_t, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(description), objc2_unwrap(file_path), (uint64_t)line_number, (objc2_BOOL)expected);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(description), objc2_unwrap(file_path), (uint64_t)line_number, (objc2_BOOL)(expected != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_XCTestCase_waitForExpectations_timeout_enforceOrder_(void *obj, void *expectations, double seconds, int32_t enforce_order_of_fulfillment) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("waitForExpectations:timeout:enforceOrder:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("waitForExpectations:timeout:enforceOrder:", waitForExpectations:timeout:enforceOrder:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(expectations), seconds, (objc2_BOOL)enforce_order_of_fulfillment);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(expectations), seconds, (objc2_BOOL)(enforce_order_of_fulfillment != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_XCTestRun_recordFailureWithDescription_inFile_atLine_expected_(void *obj, void *description, void *file_path, int64_t line_number, int32_t expected) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("recordFailureWithDescription:inFile:atLine:expected:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("recordFailureWithDescription:inFile:atLine:expected:", recordFailureWithDescription:inFile:atLine:expected:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, uint64_t, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(description), objc2_unwrap(file_path), (uint64_t)line_number, (objc2_BOOL)expected);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(description), objc2_unwrap(file_path), (uint64_t)line_number, (objc2_BOOL)(expected != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_XCTestCaseRun_recordFailureInTest_withDescription_inFile_atLine_expected_(void *obj, void *test_case, void *description, void *file_path, int64_t line_number, int32_t expected) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("recordFailureInTest:withDescription:inFile:atLine:expected:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("recordFailureInTest:withDescription:inFile:atLine:expected:", recordFailureInTest:withDescription:inFile:atLine:expected:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, uint64_t, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(test_case), objc2_unwrap(description), objc2_unwrap(file_path), (uint64_t)line_number, (objc2_BOOL)expected);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(test_case), objc2_unwrap(description), objc2_unwrap(file_path), (uint64_t)line_number, (objc2_BOOL)(expected != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_XCTestObserver_testCaseDidFail_withDescription_inFile_atLine_(void *obj, void *test_run, void *description, void *file_path, int64_t line_number) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("testCaseDidFail:withDescription:inFile:atLine:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("testCaseDidFail:withDescription:inFile:atLine:", testCaseDidFail:withDescription:inFile:atLine:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(test_run), objc2_unwrap(description), objc2_unwrap(file_path), (uint64_t)line_number);
@@ -841,27 +734,17 @@ void *objc2_XCTestSuite_testSuiteForTestCaseClass_(void *test_case_class) {
     objc2_c_ = (void *)objc_getClass("XCTestSuite");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("testSuiteForTestCaseClass:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("testSuiteForTestCaseClass:", testSuiteForTestCaseClass:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, test_case_class), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, test_case_class)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_XCTIssue_initWithType_compactDescription_detailedDescription_sourceCodeContext_associatedError_attachments_(void *obj, int64_t type_, void *compact_description, void *detailed_description, void *source_code_context, void *associated_error, void *attachments) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithType:compactDescription:detailedDescription:sourceCodeContext:associatedError:attachments:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithType:compactDescription:detailedDescription:sourceCodeContext:associatedError:attachments:", initWithType:compactDescription:detailedDescription:sourceCodeContext:associatedError:attachments:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, type_, objc2_unwrap(compact_description), objc2_unwrap(detailed_description), objc2_unwrap(source_code_context), objc2_unwrap(associated_error), objc2_unwrap(attachments)), OBJC2_FAMILY_INIT);
@@ -871,12 +754,7 @@ void *objc2_XCTIssue_initWithType_compactDescription_detailedDescription_sourceC
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_XCTIssue_initWithType_compactDescription_detailedDescription_sourceCodeContext_associatedError_attachments_severity_(void *obj, int64_t type_, void *compact_description, void *detailed_description, void *source_code_context, void *associated_error, void *attachments, int64_t severity) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithType:compactDescription:detailedDescription:sourceCodeContext:associatedError:attachments:severity:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithType:compactDescription:detailedDescription:sourceCodeContext:associatedError:attachments:severity:", initWithType:compactDescription:detailedDescription:sourceCodeContext:associatedError:attachments:severity:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, void *, void *, void *, void *, void *, int64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, type_, objc2_unwrap(compact_description), objc2_unwrap(detailed_description), objc2_unwrap(source_code_context), objc2_unwrap(associated_error), objc2_unwrap(attachments), severity), OBJC2_FAMILY_INIT);
@@ -886,12 +764,7 @@ void *objc2_XCTIssue_initWithType_compactDescription_detailedDescription_sourceC
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_XCTIssue_initWithType_compactDescription_severity_(void *obj, int64_t type_, void *compact_description, int64_t severity) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithType:compactDescription:severity:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithType:compactDescription:severity:", initWithType:compactDescription:severity:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, void *, int64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, type_, objc2_unwrap(compact_description), severity), OBJC2_FAMILY_INIT);
@@ -901,12 +774,7 @@ void *objc2_XCTIssue_initWithType_compactDescription_severity_(void *obj, int64_
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_XCTMutableIssue_initWithType_compactDescription_detailedDescription_sourceCodeContext_associatedError_attachments_(void *obj, int64_t type_, void *compact_description, void *detailed_description, void *source_code_context, void *associated_error, void *attachments) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithType:compactDescription:detailedDescription:sourceCodeContext:associatedError:attachments:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithType:compactDescription:detailedDescription:sourceCodeContext:associatedError:attachments:", initWithType:compactDescription:detailedDescription:sourceCodeContext:associatedError:attachments:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, type_, objc2_unwrap(compact_description), objc2_unwrap(detailed_description), objc2_unwrap(source_code_context), objc2_unwrap(associated_error), objc2_unwrap(attachments)), OBJC2_FAMILY_INIT);
@@ -916,12 +784,7 @@ void *objc2_XCTMutableIssue_initWithType_compactDescription_detailedDescription_
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_XCTMutableIssue_initWithType_compactDescription_detailedDescription_sourceCodeContext_associatedError_attachments_severity_(void *obj, int64_t type_, void *compact_description, void *detailed_description, void *source_code_context, void *associated_error, void *attachments, int64_t severity) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithType:compactDescription:detailedDescription:sourceCodeContext:associatedError:attachments:severity:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithType:compactDescription:detailedDescription:sourceCodeContext:associatedError:attachments:severity:", initWithType:compactDescription:detailedDescription:sourceCodeContext:associatedError:attachments:severity:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, void *, void *, void *, void *, void *, int64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, type_, objc2_unwrap(compact_description), objc2_unwrap(detailed_description), objc2_unwrap(source_code_context), objc2_unwrap(associated_error), objc2_unwrap(attachments), severity), OBJC2_FAMILY_INIT);
@@ -931,12 +794,7 @@ void *objc2_XCTMutableIssue_initWithType_compactDescription_detailedDescription_
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_XCTMutableIssue_initWithType_compactDescription_severity_(void *obj, int64_t type_, void *compact_description, int64_t severity) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithType:compactDescription:severity:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithType:compactDescription:severity:", initWithType:compactDescription:severity:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, void *, int64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, type_, objc2_unwrap(compact_description), severity), OBJC2_FAMILY_INIT);
@@ -946,12 +804,7 @@ void *objc2_XCTMutableIssue_initWithType_compactDescription_severity_(void *obj,
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_XCTPerformanceMeasurement_initWithIdentifier_displayName_doubleValue_unitSymbol_(void *obj, void *identifier, void *display_name, double double_value, void *unit_symbol) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithIdentifier:displayName:doubleValue:unitSymbol:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithIdentifier:displayName:doubleValue:unitSymbol:", initWithIdentifier:displayName:doubleValue:unitSymbol:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, double, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(identifier), objc2_unwrap(display_name), double_value, objc2_unwrap(unit_symbol)), OBJC2_FAMILY_INIT);
@@ -961,12 +814,7 @@ void *objc2_XCTPerformanceMeasurement_initWithIdentifier_displayName_doubleValue
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_XCTPerformanceMeasurement_initWithIdentifier_displayName_doubleValue_unitSymbol_polarity_(void *obj, void *identifier, void *display_name, double double_value, void *unit_symbol, int64_t polarity) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithIdentifier:displayName:doubleValue:unitSymbol:polarity:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithIdentifier:displayName:doubleValue:unitSymbol:polarity:", initWithIdentifier:displayName:doubleValue:unitSymbol:polarity:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, double, void *, int64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(identifier), objc2_unwrap(display_name), double_value, objc2_unwrap(unit_symbol), polarity), OBJC2_FAMILY_INIT);
@@ -976,12 +824,7 @@ void *objc2_XCTPerformanceMeasurement_initWithIdentifier_displayName_doubleValue
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_XCTWaiter_waitForExpectations_timeout_(void *obj, void *expectations, double seconds) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("waitForExpectations:timeout:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("waitForExpectations:timeout:", waitForExpectations:timeout:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, void *, double);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(expectations), seconds);
@@ -991,30 +834,20 @@ int64_t objc2_XCTWaiter_waitForExpectations_timeout_(void *obj, void *expectatio
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_XCTWaiter_waitForExpectations_enforceOrder_(void *obj, void *expectations, int32_t enforce_order_of_fulfillment) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("waitForExpectations:enforceOrder:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("waitForExpectations:enforceOrder:", waitForExpectations:enforceOrder:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, void *, objc2_BOOL);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(expectations), (objc2_BOOL)enforce_order_of_fulfillment);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(expectations), (objc2_BOOL)(enforce_order_of_fulfillment != 0));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_XCTWaiter_waitForExpectations_timeout_enforceOrder_(void *obj, void *expectations, double seconds, int32_t enforce_order_of_fulfillment) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("waitForExpectations:timeout:enforceOrder:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("waitForExpectations:timeout:enforceOrder:", waitForExpectations:timeout:enforceOrder:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, void *, double, objc2_BOOL);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(expectations), seconds, (objc2_BOOL)enforce_order_of_fulfillment);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(expectations), seconds, (objc2_BOOL)(enforce_order_of_fulfillment != 0));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1027,12 +860,7 @@ int64_t objc2_XCTWaiter_waitForExpectations_timeout__cls(void *expectations, dou
     objc2_c_ = (void *)objc_getClass("XCTWaiter");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("waitForExpectations:timeout:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("waitForExpectations:timeout:", waitForExpectations:timeout:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, void *, double);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(expectations), seconds);
@@ -1048,15 +876,10 @@ int64_t objc2_XCTWaiter_waitForExpectations_enforceOrder__cls(void *expectations
     objc2_c_ = (void *)objc_getClass("XCTWaiter");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("waitForExpectations:enforceOrder:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("waitForExpectations:enforceOrder:", waitForExpectations:enforceOrder:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, void *, objc2_BOOL);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(expectations), (objc2_BOOL)enforce_order_of_fulfillment);
+  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(expectations), (objc2_BOOL)(enforce_order_of_fulfillment != 0));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1069,15 +892,10 @@ int64_t objc2_XCTWaiter_waitForExpectations_timeout_enforceOrder__cls(void *expe
     objc2_c_ = (void *)objc_getClass("XCTWaiter");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("waitForExpectations:timeout:enforceOrder:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("waitForExpectations:timeout:enforceOrder:", waitForExpectations:timeout:enforceOrder:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, void *, double, objc2_BOOL);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(expectations), seconds, (objc2_BOOL)enforce_order_of_fulfillment);
+  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(expectations), seconds, (objc2_BOOL)(enforce_order_of_fulfillment != 0));
   OBJC2_END_CATCH_RET(0)
 }
 

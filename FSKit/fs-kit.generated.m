@@ -17,20 +17,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -60,13 +91,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
-
 /* fs_errorForPOSIXError: not on every platform; resolved at run time. */
 static void *objc2_na_fs_errorForPOSIXError(int32_t a0) { void * objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_fs_errorForPOSIXError;
@@ -86,12 +110,7 @@ static void *objc2_wk_fs_errorForCocoaError;
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_FSVolumeOperations_createItemNamed_type_inDirectory_attributes_replyHandler_(void *obj, void *name, int64_t type_, void *directory, void *new_attributes, void *reply) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("createItemNamed:type:inDirectory:attributes:replyHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("createItemNamed:type:inDirectory:attributes:replyHandler:", createItemNamed:type:inDirectory:attributes:replyHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, int64_t, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(name), type_, objc2_unwrap(directory), objc2_unwrap(new_attributes), objc2_unwrap(reply));
@@ -101,12 +120,7 @@ void objc2_FSVolumeOperations_createItemNamed_type_inDirectory_attributes_replyH
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_FSVolumeOperations_renameItem_inDirectory_named_toNewName_inDirectory_overItem_replyHandler_(void *obj, void *item, void *source_directory, void *source_name, void *destination_name, void *destination_directory, void *over_item, void *reply) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("renameItem:inDirectory:named:toNewName:inDirectory:overItem:replyHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("renameItem:inDirectory:named:toNewName:inDirectory:overItem:replyHandler:", renameItem:inDirectory:named:toNewName:inDirectory:overItem:replyHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(item), objc2_unwrap(source_directory), objc2_unwrap(source_name), objc2_unwrap(destination_name), objc2_unwrap(destination_directory), objc2_unwrap(over_item), objc2_unwrap(reply));
@@ -116,12 +130,7 @@ void objc2_FSVolumeOperations_renameItem_inDirectory_named_toNewName_inDirectory
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_FSVolumeOperations_enumerateDirectory_startingAtCookie_verifier_providingAttributes_usingPacker_replyHandler_(void *obj, void *directory, int64_t cookie, int64_t verifier, void *attributes, void *packer, void *reply) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("enumerateDirectory:startingAtCookie:verifier:providingAttributes:usingPacker:replyHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("enumerateDirectory:startingAtCookie:verifier:providingAttributes:usingPacker:replyHandler:", enumerateDirectory:startingAtCookie:verifier:providingAttributes:usingPacker:replyHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t, uint64_t, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(directory), (uint64_t)cookie, (uint64_t)verifier, objc2_unwrap(attributes), objc2_unwrap(packer), objc2_unwrap(reply));
@@ -131,12 +140,7 @@ void objc2_FSVolumeOperations_enumerateDirectory_startingAtCookie_verifier_provi
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_FSVolumeHandler_createItemNamed_type_inDirectory_attributes_context_replyHandler_(void *obj, void *name, int64_t type_, void *directory, void *new_attributes, void *context, void *reply) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("createItemNamed:type:inDirectory:attributes:context:replyHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("createItemNamed:type:inDirectory:attributes:context:replyHandler:", createItemNamed:type:inDirectory:attributes:context:replyHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, int64_t, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(name), type_, objc2_unwrap(directory), objc2_unwrap(new_attributes), objc2_unwrap(context), objc2_unwrap(reply));
@@ -146,12 +150,7 @@ void objc2_FSVolumeHandler_createItemNamed_type_inDirectory_attributes_context_r
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_FSVolumeHandler_renameItem_inDirectory_named_toNewName_inDirectory_overItem_context_replyHandler_(void *obj, void *item, void *source_directory, void *source_name, void *destination_name, void *destination_directory, void *over_item, void *context, void *reply) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("renameItem:inDirectory:named:toNewName:inDirectory:overItem:context:replyHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("renameItem:inDirectory:named:toNewName:inDirectory:overItem:context:replyHandler:", renameItem:inDirectory:named:toNewName:inDirectory:overItem:context:replyHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(item), objc2_unwrap(source_directory), objc2_unwrap(source_name), objc2_unwrap(destination_name), objc2_unwrap(destination_directory), objc2_unwrap(over_item), objc2_unwrap(context), objc2_unwrap(reply));
@@ -161,12 +160,7 @@ void objc2_FSVolumeHandler_renameItem_inDirectory_named_toNewName_inDirectory_ov
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_FSVolumeHandler_enumerateDirectory_startingAtCookie_verifier_providingAttributes_usingPacker_context_replyHandler_(void *obj, void *directory, int64_t cookie, int64_t verifier, void *attributes, void *packer, void *context, void *reply) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("enumerateDirectory:startingAtCookie:verifier:providingAttributes:usingPacker:context:replyHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("enumerateDirectory:startingAtCookie:verifier:providingAttributes:usingPacker:context:replyHandler:", enumerateDirectory:startingAtCookie:verifier:providingAttributes:usingPacker:context:replyHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t, uint64_t, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(directory), (uint64_t)cookie, (uint64_t)verifier, objc2_unwrap(attributes), objc2_unwrap(packer), objc2_unwrap(context), objc2_unwrap(reply));
@@ -176,12 +170,7 @@ void objc2_FSVolumeHandler_enumerateDirectory_startingAtCookie_verifier_providin
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_FSVolumeXattrOperations_setXattrNamed_toData_onItem_policy_replyHandler_(void *obj, void *name, void *value, void *item, int64_t policy, void *reply) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setXattrNamed:toData:onItem:policy:replyHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setXattrNamed:toData:onItem:policy:replyHandler:", setXattrNamed:toData:onItem:policy:replyHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(name), objc2_unwrap(value), objc2_unwrap(item), (uint64_t)policy, objc2_unwrap(reply));
@@ -191,12 +180,7 @@ void objc2_FSVolumeXattrOperations_setXattrNamed_toData_onItem_policy_replyHandl
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_FSVolumeXattrHandler_setXattrNamed_toData_onItem_policy_context_replyHandler_(void *obj, void *name, void *value, void *item, int64_t policy, void *context, void *reply) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setXattrNamed:toData:onItem:policy:context:replyHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setXattrNamed:toData:onItem:policy:context:replyHandler:", setXattrNamed:toData:onItem:policy:context:replyHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(name), objc2_unwrap(value), objc2_unwrap(item), (uint64_t)policy, objc2_unwrap(context), objc2_unwrap(reply));
@@ -206,12 +190,7 @@ void objc2_FSVolumeXattrHandler_setXattrNamed_toData_onItem_policy_context_reply
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_FSVolumeOpenCloseHandler_openItem_withModes_context_replyHandler_(void *obj, void *item, int64_t modes, void *context, void *reply) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("openItem:withModes:context:replyHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("openItem:withModes:context:replyHandler:", openItem:withModes:context:replyHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(item), (uint64_t)modes, objc2_unwrap(context), objc2_unwrap(reply));
@@ -221,12 +200,7 @@ void objc2_FSVolumeOpenCloseHandler_openItem_withModes_context_replyHandler_(voi
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_FSVolumeOpenCloseHandler_closeItem_keepingModes_context_replyHandler_(void *obj, void *item, int64_t modes, void *context, void *reply) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("closeItem:keepingModes:context:replyHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("closeItem:keepingModes:context:replyHandler:", closeItem:keepingModes:context:replyHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(item), (uint64_t)modes, objc2_unwrap(context), objc2_unwrap(reply));
@@ -236,12 +210,7 @@ void objc2_FSVolumeOpenCloseHandler_closeItem_keepingModes_context_replyHandler_
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_FSVolumeReadWriteOperations_readFromFile_offset_length_intoBuffer_replyHandler_(void *obj, void *item, int64_t offset, int64_t length, void *buffer, void *reply) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("readFromFile:offset:length:intoBuffer:replyHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("readFromFile:offset:length:intoBuffer:replyHandler:", readFromFile:offset:length:intoBuffer:replyHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, int64_t, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(item), offset, (uint64_t)length, objc2_unwrap(buffer), objc2_unwrap(reply));
@@ -251,12 +220,7 @@ void objc2_FSVolumeReadWriteOperations_readFromFile_offset_length_intoBuffer_rep
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_FSVolumeReadWriteOperations_writeContents_toFile_atOffset_replyHandler_(void *obj, void *contents, void *item, int64_t offset, void *reply) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("writeContents:toFile:atOffset:replyHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("writeContents:toFile:atOffset:replyHandler:", writeContents:toFile:atOffset:replyHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, int64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(contents), objc2_unwrap(item), offset, objc2_unwrap(reply));
@@ -266,12 +230,7 @@ void objc2_FSVolumeReadWriteOperations_writeContents_toFile_atOffset_replyHandle
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_FSVolumeReadWriteHandler_readFromFile_offset_length_intoBuffer_replyHandler_(void *obj, void *item, int64_t offset, int64_t length, void *buffer, void *reply) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("readFromFile:offset:length:intoBuffer:replyHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("readFromFile:offset:length:intoBuffer:replyHandler:", readFromFile:offset:length:intoBuffer:replyHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, int64_t, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(item), offset, (uint64_t)length, objc2_unwrap(buffer), objc2_unwrap(reply));
@@ -281,12 +240,7 @@ void objc2_FSVolumeReadWriteHandler_readFromFile_offset_length_intoBuffer_replyH
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_FSVolumeReadWriteHandler_writeContents_toFile_atOffset_replyHandler_(void *obj, void *contents, void *item, int64_t offset, void *reply) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("writeContents:toFile:atOffset:replyHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("writeContents:toFile:atOffset:replyHandler:", writeContents:toFile:atOffset:replyHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, int64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(contents), objc2_unwrap(item), offset, objc2_unwrap(reply));
@@ -296,12 +250,7 @@ void objc2_FSVolumeReadWriteHandler_writeContents_toFile_atOffset_replyHandler_(
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_FSVolumeAccessCheckHandler_checkAccessToItem_requestedAccess_context_replyHandler_(void *obj, void *the_item, int64_t access, void *context, void *reply) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("checkAccessToItem:requestedAccess:context:replyHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("checkAccessToItem:requestedAccess:context:replyHandler:", checkAccessToItem:requestedAccess:context:replyHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(the_item), (uint64_t)access, objc2_unwrap(context), objc2_unwrap(reply));
@@ -311,12 +260,7 @@ void objc2_FSVolumeAccessCheckHandler_checkAccessToItem_requestedAccess_context_
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_FSVolumePreallocateOperations_preallocateSpaceForItem_atOffset_length_flags_replyHandler_(void *obj, void *item, int64_t offset, int64_t length, int64_t flags, void *reply) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("preallocateSpaceForItem:atOffset:length:flags:replyHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("preallocateSpaceForItem:atOffset:length:flags:replyHandler:", preallocateSpaceForItem:atOffset:length:flags:replyHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, int64_t, uint64_t, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(item), offset, (uint64_t)length, (uint64_t)flags, objc2_unwrap(reply));
@@ -326,12 +270,7 @@ void objc2_FSVolumePreallocateOperations_preallocateSpaceForItem_atOffset_length
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_FSVolumePreallocateHandler_preallocateSpaceForItem_atOffset_length_flags_context_replyHandler_(void *obj, void *item, int64_t offset, int64_t length, int64_t flags, void *context, void *reply) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("preallocateSpaceForItem:atOffset:length:flags:context:replyHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("preallocateSpaceForItem:atOffset:length:flags:context:replyHandler:", preallocateSpaceForItem:atOffset:length:flags:context:replyHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, int64_t, uint64_t, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(item), offset, (uint64_t)length, (uint64_t)flags, objc2_unwrap(context), objc2_unwrap(reply));
@@ -341,12 +280,7 @@ void objc2_FSVolumePreallocateHandler_preallocateSpaceForItem_atOffset_length_fl
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_FSVolumeSeekRegionHandler_seekWithinItem_fromOffset_region_context_replyHandler_(void *obj, void *item, int64_t offset, int64_t region, void *context, void *reply) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("seekWithinItem:fromOffset:region:context:replyHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("seekWithinItem:fromOffset:region:context:replyHandler:", seekWithinItem:fromOffset:region:context:replyHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, int64_t, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(item), offset, (uint64_t)region, objc2_unwrap(context), objc2_unwrap(reply));
@@ -356,12 +290,7 @@ void objc2_FSVolumeSeekRegionHandler_seekWithinItem_fromOffset_region_context_re
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_FSVolumeDataCacheHandler_openItem_modes_cacheMode_context_replyHandler_(void *obj, void *item, int64_t modes, int64_t cache_mode, void *context, void *reply) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("openItem:modes:cacheMode:context:replyHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("openItem:modes:cacheMode:context:replyHandler:", openItem:modes:cacheMode:context:replyHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t, int64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(item), (uint64_t)modes, cache_mode, objc2_unwrap(context), objc2_unwrap(reply));
@@ -371,12 +300,7 @@ void objc2_FSVolumeDataCacheHandler_openItem_modes_cacheMode_context_replyHandle
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_FSVolumeDataCacheHandler_upgradeItem_cacheMode_context_replyHandler_(void *obj, void *item, int64_t cache_mode, void *context, void *reply) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("upgradeItem:cacheMode:context:replyHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("upgradeItem:cacheMode:context:replyHandler:", upgradeItem:cacheMode:context:replyHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, int64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(item), cache_mode, objc2_unwrap(context), objc2_unwrap(reply));
@@ -386,12 +310,7 @@ void objc2_FSVolumeDataCacheHandler_upgradeItem_cacheMode_context_replyHandler_(
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_FSVolumeKernelOffloadedIOOperations_blockmapFile_offset_length_flags_operationID_packer_replyHandler_(void *obj, void *file, int64_t offset, int64_t length, int64_t flags, int64_t operation_id, void *packer, void *reply) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("blockmapFile:offset:length:flags:operationID:packer:replyHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("blockmapFile:offset:length:flags:operationID:packer:replyHandler:", blockmapFile:offset:length:flags:operationID:packer:replyHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, int64_t, uint64_t, uint64_t, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(file), offset, (uint64_t)length, (uint64_t)flags, (uint64_t)operation_id, objc2_unwrap(packer), objc2_unwrap(reply));
@@ -401,12 +320,7 @@ void objc2_FSVolumeKernelOffloadedIOOperations_blockmapFile_offset_length_flags_
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_FSVolumeKernelOffloadedIOOperations_completeIOForFile_offset_length_status_flags_operationID_replyHandler_(void *obj, void *file, int64_t offset, int64_t length, void *status, int64_t flags, int64_t operation_id, void *reply) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("completeIOForFile:offset:length:status:flags:operationID:replyHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("completeIOForFile:offset:length:status:flags:operationID:replyHandler:", completeIOForFile:offset:length:status:flags:operationID:replyHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, int64_t, uint64_t, void *, uint64_t, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(file), offset, (uint64_t)length, objc2_unwrap(status), (uint64_t)flags, (uint64_t)operation_id, objc2_unwrap(reply));
@@ -416,12 +330,7 @@ void objc2_FSVolumeKernelOffloadedIOOperations_completeIOForFile_offset_length_s
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_FSVolumeKernelOffloadedIOOperations_preallocateSpaceForFile_atOffset_length_flags_packer_replyHandler_(void *obj, void *file, int64_t offset, int64_t length, int64_t flags, void *packer, void *reply) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("preallocateSpaceForFile:atOffset:length:flags:packer:replyHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("preallocateSpaceForFile:atOffset:length:flags:packer:replyHandler:", preallocateSpaceForFile:atOffset:length:flags:packer:replyHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, int64_t, uint64_t, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(file), offset, (uint64_t)length, (uint64_t)flags, objc2_unwrap(packer), objc2_unwrap(reply));
@@ -431,12 +340,7 @@ void objc2_FSVolumeKernelOffloadedIOOperations_preallocateSpaceForFile_atOffset_
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_FSVolumeKernelOffloadedIOHandler_blockmapFile_offset_length_flags_operationID_packer_replyHandler_(void *obj, void *file, int64_t offset, int64_t length, int64_t flags, int64_t operation_id, void *packer, void *reply) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("blockmapFile:offset:length:flags:operationID:packer:replyHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("blockmapFile:offset:length:flags:operationID:packer:replyHandler:", blockmapFile:offset:length:flags:operationID:packer:replyHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, int64_t, uint64_t, uint64_t, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(file), offset, (uint64_t)length, (uint64_t)flags, (uint64_t)operation_id, objc2_unwrap(packer), objc2_unwrap(reply));
@@ -446,12 +350,7 @@ void objc2_FSVolumeKernelOffloadedIOHandler_blockmapFile_offset_length_flags_ope
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_FSVolumeKernelOffloadedIOHandler_completeIOForFile_offset_length_status_flags_operationID_replyHandler_(void *obj, void *file, int64_t offset, int64_t length, void *status, int64_t flags, int64_t operation_id, void *reply) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("completeIOForFile:offset:length:status:flags:operationID:replyHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("completeIOForFile:offset:length:status:flags:operationID:replyHandler:", completeIOForFile:offset:length:status:flags:operationID:replyHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, int64_t, uint64_t, void *, uint64_t, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(file), offset, (uint64_t)length, objc2_unwrap(status), (uint64_t)flags, (uint64_t)operation_id, objc2_unwrap(reply));
@@ -461,12 +360,7 @@ void objc2_FSVolumeKernelOffloadedIOHandler_completeIOForFile_offset_length_stat
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_FSVolumeKernelOffloadedIOHandler_preallocateSpaceForFile_atOffset_length_flags_packer_context_replyHandler_(void *obj, void *file, int64_t offset, int64_t length, int64_t flags, void *packer, void *context, void *reply) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("preallocateSpaceForFile:atOffset:length:flags:packer:context:replyHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("preallocateSpaceForFile:atOffset:length:flags:packer:context:replyHandler:", preallocateSpaceForFile:atOffset:length:flags:packer:context:replyHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, int64_t, uint64_t, uint64_t, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(file), offset, (uint64_t)length, (uint64_t)flags, objc2_unwrap(packer), objc2_unwrap(context), objc2_unwrap(reply));
@@ -482,27 +376,17 @@ void *objc2_FSMetadataRange_rangeWithOffset_segmentLength_segmentCount_(int64_t 
     objc2_c_ = (void *)objc_getClass("FSMetadataRange");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeWithOffset:segmentLength:segmentCount:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeWithOffset:segmentLength:segmentCount:", rangeWithOffset:segmentLength:segmentCount:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, uint64_t, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, start_offset, (uint64_t)segment_length, (uint64_t)segment_count), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, start_offset, (uint64_t)segment_length, (uint64_t)segment_count)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_FSBlockDeviceResource_readInto_startingAt_length_completionHandler_(void *obj, void *buffer, int64_t offset, int64_t length, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("readInto:startingAt:length:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("readInto:startingAt:length:completionHandler:", readInto:startingAt:length:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, int64_t, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, buffer, offset, (uint64_t)length, objc2_unwrap(completion_handler));
@@ -512,12 +396,7 @@ void objc2_FSBlockDeviceResource_readInto_startingAt_length_completionHandler_(v
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_FSBlockDeviceResource_readInto_startingAt_length_error_(void *obj, void *buffer, int64_t offset, int64_t length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("readInto:startingAt:length:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("readInto:startingAt:length:error:", readInto:startingAt:length:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef uint64_t (*Send)(void *, void *, void *, int64_t, uint64_t, void **);
@@ -530,12 +409,7 @@ int64_t objc2_FSBlockDeviceResource_readInto_startingAt_length_error_(void *obj,
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_FSBlockDeviceResource_writeFrom_startingAt_length_completionHandler_(void *obj, void *buffer, int64_t offset, int64_t length, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("writeFrom:startingAt:length:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("writeFrom:startingAt:length:completionHandler:", writeFrom:startingAt:length:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, int64_t, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, buffer, offset, (uint64_t)length, objc2_unwrap(completion_handler));
@@ -545,12 +419,7 @@ void objc2_FSBlockDeviceResource_writeFrom_startingAt_length_completionHandler_(
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_FSBlockDeviceResource_writeFrom_startingAt_length_error_(void *obj, void *buffer, int64_t offset, int64_t length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("writeFrom:startingAt:length:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("writeFrom:startingAt:length:error:", writeFrom:startingAt:length:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef uint64_t (*Send)(void *, void *, void *, int64_t, uint64_t, void **);
@@ -563,12 +432,7 @@ int64_t objc2_FSBlockDeviceResource_writeFrom_startingAt_length_error_(void *obj
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_FSBlockDeviceResource_metadataReadInto_startingAt_length_error_(void *obj, void *buffer, int64_t offset, int64_t length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("metadataReadInto:startingAt:length:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("metadataReadInto:startingAt:length:error:", metadataReadInto:startingAt:length:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, int64_t, uint64_t, void **);
@@ -581,12 +445,7 @@ int32_t objc2_FSBlockDeviceResource_metadataReadInto_startingAt_length_error_(vo
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_FSBlockDeviceResource_metadataWriteFrom_startingAt_length_error_(void *obj, void *buffer, int64_t offset, int64_t length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("metadataWriteFrom:startingAt:length:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("metadataWriteFrom:startingAt:length:error:", metadataWriteFrom:startingAt:length:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, int64_t, uint64_t, void **);
@@ -599,12 +458,7 @@ int32_t objc2_FSBlockDeviceResource_metadataWriteFrom_startingAt_length_error_(v
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_FSBlockDeviceResource_delayedMetadataWriteFrom_startingAt_length_error_(void *obj, void *buffer, int64_t offset, int64_t length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("delayedMetadataWriteFrom:startingAt:length:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("delayedMetadataWriteFrom:startingAt:length:error:", delayedMetadataWriteFrom:startingAt:length:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, int64_t, uint64_t, void **);
@@ -617,12 +471,7 @@ int32_t objc2_FSBlockDeviceResource_delayedMetadataWriteFrom_startingAt_length_e
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_FSFileName_initWithCString_(void *obj, void *name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCString:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCString:", initWithCString:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, name), OBJC2_FAMILY_INIT);
@@ -632,12 +481,7 @@ void *objc2_FSFileName_initWithCString_(void *obj, void *name) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_FSFileName_initWithBytes_length_(void *obj, void *bytes, int64_t length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBytes:length:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBytes:length:", initWithBytes:length:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes, (uint64_t)length), OBJC2_FAMILY_INIT);
@@ -647,12 +491,7 @@ void *objc2_FSFileName_initWithBytes_length_(void *obj, void *bytes, int64_t len
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_FSDirectoryEntryPacker_packEntryWithName_itemType_itemID_nextCookie_attributes_(void *obj, void *name, int64_t item_type, int64_t item_id, int64_t next_cookie, void *attributes) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("packEntryWithName:itemType:itemID:nextCookie:attributes:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("packEntryWithName:itemType:itemID:nextCookie:attributes:", packEntryWithName:itemType:itemID:nextCookie:attributes:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, int64_t, uint64_t, uint64_t, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(name), item_type, (uint64_t)item_id, (uint64_t)next_cookie, objc2_unwrap(attributes)) ? 1 : 0;
@@ -662,12 +501,7 @@ int32_t objc2_FSDirectoryEntryPacker_packEntryWithName_itemType_itemID_nextCooki
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_FSExtentPacker_packExtentWithResource_type_logicalOffset_physicalOffset_length_(void *obj, void *resource, int64_t type_, int64_t logical_offset, int64_t physical_offset, int64_t length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("packExtentWithResource:type:logicalOffset:physicalOffset:length:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("packExtentWithResource:type:logicalOffset:physicalOffset:length:", packExtentWithResource:type:logicalOffset:physicalOffset:length:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, int64_t, int64_t, int64_t, uint64_t);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(resource), type_, logical_offset, physical_offset, (uint64_t)length) ? 1 : 0;

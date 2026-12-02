@@ -17,20 +17,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -60,13 +91,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
-
 typedef struct {
   int64_t value;
   int32_t timescale;
@@ -75,14 +99,14 @@ typedef struct {
 } objc2_struct_CMTime;
 
 ///|
-static objc2_struct_CMTime objc2_send_struct_CMTime(void *obj, const char *sel) {
+static objc2_struct_CMTime objc2_send_struct_CMTime(void *obj, void *sel) {
   OBJC2_TRY
   typedef objc2_struct_CMTime (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel));
+  return OBJC2_SEND_STRUCT(objc2_struct_CMTime, Send, objc2_unwrap(obj), sel);
   OBJC2_END_CATCH_ZERO(objc2_struct_CMTime)
 }
 
-static void objc2_send_void_struct_CMTime(void *obj, const char *sel, int64_t value, int32_t timescale, uint32_t flags, int64_t epoch) {
+static void objc2_send_void_struct_CMTime(void *obj, void *sel, int64_t value, int32_t timescale, uint32_t flags, int64_t epoch) {
   objc2_struct_CMTime s;
   s.value = value;
   s.timescale = timescale;
@@ -90,7 +114,7 @@ static void objc2_send_void_struct_CMTime(void *obj, const char *sel, int64_t va
   s.epoch = epoch;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, objc2_struct_CMTime);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel), s);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), sel, s);
   OBJC2_END_CATCH_VOID
 }
 
@@ -283,30 +307,20 @@ void *objc2_CMIOExtensionPropertyAttributes_propertyAttributesWithMinValue_maxVa
     objc2_c_ = (void *)objc_getClass("CMIOExtensionPropertyAttributes");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("propertyAttributesWithMinValue:maxValue:validValues:readOnly:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("propertyAttributesWithMinValue:maxValue:validValues:readOnly:", propertyAttributesWithMinValue:maxValue:validValues:readOnly:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(min_value), objc2_unwrap(max_value), objc2_unwrap(valid_values), (objc2_BOOL)read_only), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(min_value), objc2_unwrap(max_value), objc2_unwrap(valid_values), (objc2_BOOL)(read_only != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CMIOExtensionPropertyAttributes_initWithMinValue_maxValue_validValues_readOnly_(void *obj, void *min_value, void *max_value, void *valid_values, int32_t read_only) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithMinValue:maxValue:validValues:readOnly:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithMinValue:maxValue:validValues:readOnly:", initWithMinValue:maxValue:validValues:readOnly:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(min_value), objc2_unwrap(max_value), objc2_unwrap(valid_values), (objc2_BOOL)read_only), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(min_value), objc2_unwrap(max_value), objc2_unwrap(valid_values), (objc2_BOOL)(read_only != 0)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -319,12 +333,7 @@ void *objc2_CMIOExtensionStreamCustomClockConfiguration_customClockConfiguration
     objc2_c_ = (void *)objc_getClass("CMIOExtensionStreamCustomClockConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("customClockConfigurationWithClockName:sourceIdentifier:getTimeCallMinimumInterval:numberOfEventsForRateSmoothing:numberOfAveragesForRateSmoothing:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("customClockConfigurationWithClockName:sourceIdentifier:getTimeCallMinimumInterval:numberOfEventsForRateSmoothing:numberOfAveragesForRateSmoothing:", customClockConfigurationWithClockName:sourceIdentifier:getTimeCallMinimumInterval:numberOfEventsForRateSmoothing:numberOfAveragesForRateSmoothing:);
   objc2_struct_CMTime get_time_call_minimum_interval;
   get_time_call_minimum_interval.value = get_time_call_minimum_interval_value;
   get_time_call_minimum_interval.timescale = get_time_call_minimum_interval_timescale;
@@ -332,19 +341,14 @@ void *objc2_CMIOExtensionStreamCustomClockConfiguration_customClockConfiguration
   get_time_call_minimum_interval.epoch = get_time_call_minimum_interval_epoch;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, objc2_struct_CMTime, int32_t, int32_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(clock_name), objc2_unwrap(source_identifier), get_time_call_minimum_interval, number_of_events_for_rate_smoothing, number_of_averages_for_rate_smoothing), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(clock_name), objc2_unwrap(source_identifier), get_time_call_minimum_interval, number_of_events_for_rate_smoothing, number_of_averages_for_rate_smoothing)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CMIOExtensionStreamCustomClockConfiguration_initWithClockName_sourceIdentifier_getTimeCallMinimumInterval_numberOfEventsForRateSmoothing_numberOfAveragesForRateSmoothing_(void *obj, void *clock_name, void *source_identifier, int64_t get_time_call_minimum_interval_value, int32_t get_time_call_minimum_interval_timescale, uint32_t get_time_call_minimum_interval_flags, int64_t get_time_call_minimum_interval_epoch, int32_t number_of_events_for_rate_smoothing, int32_t number_of_averages_for_rate_smoothing) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithClockName:sourceIdentifier:getTimeCallMinimumInterval:numberOfEventsForRateSmoothing:numberOfAveragesForRateSmoothing:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithClockName:sourceIdentifier:getTimeCallMinimumInterval:numberOfEventsForRateSmoothing:numberOfAveragesForRateSmoothing:", initWithClockName:sourceIdentifier:getTimeCallMinimumInterval:numberOfEventsForRateSmoothing:numberOfAveragesForRateSmoothing:);
   objc2_struct_CMTime get_time_call_minimum_interval;
   get_time_call_minimum_interval.value = get_time_call_minimum_interval_value;
   get_time_call_minimum_interval.timescale = get_time_call_minimum_interval_timescale;
@@ -359,22 +363,22 @@ void *objc2_CMIOExtensionStreamCustomClockConfiguration_initWithClockName_source
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_CMIOExtensionStreamCustomClockConfiguration_getTimeCallMinimumInterval_value(void *obj) {
-  return objc2_send_struct_CMTime(obj, "getTimeCallMinimumInterval").value;
+  return objc2_send_struct_CMTime(obj, OBJC2_SEL("getTimeCallMinimumInterval", getTimeCallMinimumInterval)).value;
 }
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_CMIOExtensionStreamCustomClockConfiguration_getTimeCallMinimumInterval_timescale(void *obj) {
-  return objc2_send_struct_CMTime(obj, "getTimeCallMinimumInterval").timescale;
+  return objc2_send_struct_CMTime(obj, OBJC2_SEL("getTimeCallMinimumInterval", getTimeCallMinimumInterval)).timescale;
 }
 
 MOONBIT_FFI_EXPORT
 uint32_t objc2_CMIOExtensionStreamCustomClockConfiguration_getTimeCallMinimumInterval_flags(void *obj) {
-  return objc2_send_struct_CMTime(obj, "getTimeCallMinimumInterval").flags;
+  return objc2_send_struct_CMTime(obj, OBJC2_SEL("getTimeCallMinimumInterval", getTimeCallMinimumInterval)).flags;
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_CMIOExtensionStreamCustomClockConfiguration_getTimeCallMinimumInterval_epoch(void *obj) {
-  return objc2_send_struct_CMTime(obj, "getTimeCallMinimumInterval").epoch;
+  return objc2_send_struct_CMTime(obj, OBJC2_SEL("getTimeCallMinimumInterval", getTimeCallMinimumInterval)).epoch;
 }
 
 MOONBIT_FFI_EXPORT
@@ -382,7 +386,7 @@ int64_t objc2_CMIOExtensionStreamCustomClockConfiguration_getTimeCallMinimumInte
   objc2_set_lane_i64(1, 0);
   objc2_set_lane_i64(2, 0);
   objc2_set_lane_i64(3, 0);
-  objc2_struct_CMTime s = objc2_send_struct_CMTime(obj, "getTimeCallMinimumInterval");
+  objc2_struct_CMTime s = objc2_send_struct_CMTime(obj, OBJC2_SEL("getTimeCallMinimumInterval", getTimeCallMinimumInterval));
   objc2_set_lane_i64(1, (int64_t)(int32_t)(s.timescale));
   objc2_set_lane_i64(2, (int64_t)(int32_t)(s.flags));
   objc2_set_lane_i64(3, (int64_t)(s.epoch));
@@ -398,12 +402,7 @@ void *objc2_CMIOExtensionStreamFormat_streamFormatWithFormatDescription_maxFrame
     objc2_c_ = (void *)objc_getClass("CMIOExtensionStreamFormat");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("streamFormatWithFormatDescription:maxFrameDuration:minFrameDuration:validFrameDurations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("streamFormatWithFormatDescription:maxFrameDuration:minFrameDuration:validFrameDurations:", streamFormatWithFormatDescription:maxFrameDuration:minFrameDuration:validFrameDurations:);
   objc2_struct_CMTime max_frame_duration;
   max_frame_duration.value = max_frame_duration_value;
   max_frame_duration.timescale = max_frame_duration_timescale;
@@ -416,19 +415,14 @@ void *objc2_CMIOExtensionStreamFormat_streamFormatWithFormatDescription_maxFrame
   min_frame_duration.epoch = min_frame_duration_epoch;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, objc2_struct_CMTime, objc2_struct_CMTime, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, format_description, max_frame_duration, min_frame_duration, objc2_unwrap(valid_frame_durations)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, format_description, max_frame_duration, min_frame_duration, objc2_unwrap(valid_frame_durations))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CMIOExtensionStreamFormat_initWithFormatDescription_maxFrameDuration_minFrameDuration_validFrameDurations_(void *obj, void *format_description, int64_t max_frame_duration_value, int32_t max_frame_duration_timescale, uint32_t max_frame_duration_flags, int64_t max_frame_duration_epoch, int64_t min_frame_duration_value, int32_t min_frame_duration_timescale, uint32_t min_frame_duration_flags, int64_t min_frame_duration_epoch, void *valid_frame_durations) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithFormatDescription:maxFrameDuration:minFrameDuration:validFrameDurations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithFormatDescription:maxFrameDuration:minFrameDuration:validFrameDurations:", initWithFormatDescription:maxFrameDuration:minFrameDuration:validFrameDurations:);
   objc2_struct_CMTime max_frame_duration;
   max_frame_duration.value = max_frame_duration_value;
   max_frame_duration.timescale = max_frame_duration_timescale;
@@ -448,12 +442,7 @@ void *objc2_CMIOExtensionStreamFormat_initWithFormatDescription_maxFrameDuration
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CMIOExtensionStreamFormat_formatDescription(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("formatDescription");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("formatDescription", formatDescription);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -463,22 +452,22 @@ void *objc2_CMIOExtensionStreamFormat_formatDescription(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_CMIOExtensionStreamFormat_minFrameDuration_value(void *obj) {
-  return objc2_send_struct_CMTime(obj, "minFrameDuration").value;
+  return objc2_send_struct_CMTime(obj, OBJC2_SEL("minFrameDuration", minFrameDuration)).value;
 }
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_CMIOExtensionStreamFormat_minFrameDuration_timescale(void *obj) {
-  return objc2_send_struct_CMTime(obj, "minFrameDuration").timescale;
+  return objc2_send_struct_CMTime(obj, OBJC2_SEL("minFrameDuration", minFrameDuration)).timescale;
 }
 
 MOONBIT_FFI_EXPORT
 uint32_t objc2_CMIOExtensionStreamFormat_minFrameDuration_flags(void *obj) {
-  return objc2_send_struct_CMTime(obj, "minFrameDuration").flags;
+  return objc2_send_struct_CMTime(obj, OBJC2_SEL("minFrameDuration", minFrameDuration)).flags;
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_CMIOExtensionStreamFormat_minFrameDuration_epoch(void *obj) {
-  return objc2_send_struct_CMTime(obj, "minFrameDuration").epoch;
+  return objc2_send_struct_CMTime(obj, OBJC2_SEL("minFrameDuration", minFrameDuration)).epoch;
 }
 
 MOONBIT_FFI_EXPORT
@@ -486,7 +475,7 @@ int64_t objc2_CMIOExtensionStreamFormat_minFrameDuration_pack(void *obj) {
   objc2_set_lane_i64(1, 0);
   objc2_set_lane_i64(2, 0);
   objc2_set_lane_i64(3, 0);
-  objc2_struct_CMTime s = objc2_send_struct_CMTime(obj, "minFrameDuration");
+  objc2_struct_CMTime s = objc2_send_struct_CMTime(obj, OBJC2_SEL("minFrameDuration", minFrameDuration));
   objc2_set_lane_i64(1, (int64_t)(int32_t)(s.timescale));
   objc2_set_lane_i64(2, (int64_t)(int32_t)(s.flags));
   objc2_set_lane_i64(3, (int64_t)(s.epoch));
@@ -496,22 +485,22 @@ int64_t objc2_CMIOExtensionStreamFormat_minFrameDuration_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_CMIOExtensionStreamFormat_maxFrameDuration_value(void *obj) {
-  return objc2_send_struct_CMTime(obj, "maxFrameDuration").value;
+  return objc2_send_struct_CMTime(obj, OBJC2_SEL("maxFrameDuration", maxFrameDuration)).value;
 }
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_CMIOExtensionStreamFormat_maxFrameDuration_timescale(void *obj) {
-  return objc2_send_struct_CMTime(obj, "maxFrameDuration").timescale;
+  return objc2_send_struct_CMTime(obj, OBJC2_SEL("maxFrameDuration", maxFrameDuration)).timescale;
 }
 
 MOONBIT_FFI_EXPORT
 uint32_t objc2_CMIOExtensionStreamFormat_maxFrameDuration_flags(void *obj) {
-  return objc2_send_struct_CMTime(obj, "maxFrameDuration").flags;
+  return objc2_send_struct_CMTime(obj, OBJC2_SEL("maxFrameDuration", maxFrameDuration)).flags;
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_CMIOExtensionStreamFormat_maxFrameDuration_epoch(void *obj) {
-  return objc2_send_struct_CMTime(obj, "maxFrameDuration").epoch;
+  return objc2_send_struct_CMTime(obj, OBJC2_SEL("maxFrameDuration", maxFrameDuration)).epoch;
 }
 
 MOONBIT_FFI_EXPORT
@@ -519,7 +508,7 @@ int64_t objc2_CMIOExtensionStreamFormat_maxFrameDuration_pack(void *obj) {
   objc2_set_lane_i64(1, 0);
   objc2_set_lane_i64(2, 0);
   objc2_set_lane_i64(3, 0);
-  objc2_struct_CMTime s = objc2_send_struct_CMTime(obj, "maxFrameDuration");
+  objc2_struct_CMTime s = objc2_send_struct_CMTime(obj, OBJC2_SEL("maxFrameDuration", maxFrameDuration));
   objc2_set_lane_i64(1, (int64_t)(int32_t)(s.timescale));
   objc2_set_lane_i64(2, (int64_t)(int32_t)(s.flags));
   objc2_set_lane_i64(3, (int64_t)(s.epoch));
@@ -535,15 +524,10 @@ void *objc2_CMIOExtensionStream_streamWithLocalizedName_streamID_direction_clock
     objc2_c_ = (void *)objc_getClass("CMIOExtensionStream");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("streamWithLocalizedName:streamID:direction:clockType:source:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("streamWithLocalizedName:streamID:direction:clockType:source:", streamWithLocalizedName:streamID:direction:clockType:source:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, int64_t, int64_t, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(localized_name), objc2_unwrap(stream_id), direction, clock_type, objc2_unwrap(source)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(localized_name), objc2_unwrap(stream_id), direction, clock_type, objc2_unwrap(source))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -556,27 +540,17 @@ void *objc2_CMIOExtensionStream_streamWithLocalizedName_streamID_direction_custo
     objc2_c_ = (void *)objc_getClass("CMIOExtensionStream");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("streamWithLocalizedName:streamID:direction:customClockConfiguration:source:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("streamWithLocalizedName:streamID:direction:customClockConfiguration:source:", streamWithLocalizedName:streamID:direction:customClockConfiguration:source:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, int64_t, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(localized_name), objc2_unwrap(stream_id), direction, objc2_unwrap(custom_clock_configuration), objc2_unwrap(source)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(localized_name), objc2_unwrap(stream_id), direction, objc2_unwrap(custom_clock_configuration), objc2_unwrap(source))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CMIOExtensionStream_initWithLocalizedName_streamID_direction_customClockConfiguration_source_(void *obj, void *localized_name, void *stream_id, int64_t direction, void *custom_clock_configuration, void *source) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithLocalizedName:streamID:direction:customClockConfiguration:source:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithLocalizedName:streamID:direction:customClockConfiguration:source:", initWithLocalizedName:streamID:direction:customClockConfiguration:source:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, int64_t, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(localized_name), objc2_unwrap(stream_id), direction, objc2_unwrap(custom_clock_configuration), objc2_unwrap(source)), OBJC2_FAMILY_INIT);
@@ -586,12 +560,7 @@ void *objc2_CMIOExtensionStream_initWithLocalizedName_streamID_direction_customC
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CMIOExtensionStream_sendSampleBuffer_discontinuity_hostTimeInNanoseconds_(void *obj, void *sample_buffer, int32_t discontinuity, int64_t host_time_in_nanoseconds) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sendSampleBuffer:discontinuity:hostTimeInNanoseconds:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sendSampleBuffer:discontinuity:hostTimeInNanoseconds:", sendSampleBuffer:discontinuity:hostTimeInNanoseconds:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, int32_t, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, sample_buffer, discontinuity, (uint64_t)host_time_in_nanoseconds);

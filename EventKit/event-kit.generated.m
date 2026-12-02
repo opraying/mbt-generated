@@ -15,20 +15,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -56,13 +87,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_ERR_VOID }
 #define OBJC2_END_CATCH_ZERO(ty) }
 #define OBJC2_END_CATCH_VOID }
-#endif
-
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
 #endif
 
 /* MoonBit-closure Blocks (Objc2Runtime/runtime.h; Objc2Tools/emit_block_gen.mbt). */
@@ -121,12 +145,7 @@ int64_t objc2_EKEventStore_authorizationStatusForEntityType_(int64_t entity_type
     objc2_c_ = (void *)objc_getClass("EKEventStore");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("authorizationStatusForEntityType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("authorizationStatusForEntityType:", authorizationStatusForEntityType:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, uint64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)entity_type);
@@ -136,16 +155,11 @@ int64_t objc2_EKEventStore_authorizationStatusForEntityType_(int64_t entity_type
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_EKEventStore_saveEvent_span_commit_error_(void *obj, void *event, int64_t span, int32_t commit) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("saveEvent:span:commit:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("saveEvent:span:commit:error:", saveEvent:span:commit:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, int64_t, objc2_BOOL, void **);
-  objc2_BOOL r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(event), span, (objc2_BOOL)commit, &slot);
+  objc2_BOOL r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(event), span, (objc2_BOOL)(commit != 0), &slot);
   objc2_stash_nserror_failed(r ? 0 : slot, r ? 0 : 1);
   return r ? 1 : 0;
   OBJC2_END_CATCH_ERR_RET(0)
@@ -154,16 +168,11 @@ int32_t objc2_EKEventStore_saveEvent_span_commit_error_(void *obj, void *event, 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_EKEventStore_removeEvent_span_commit_error_(void *obj, void *event, int64_t span, int32_t commit) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("removeEvent:span:commit:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("removeEvent:span:commit:error:", removeEvent:span:commit:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, int64_t, objc2_BOOL, void **);
-  objc2_BOOL r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(event), span, (objc2_BOOL)commit, &slot);
+  objc2_BOOL r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(event), span, (objc2_BOOL)(commit != 0), &slot);
   objc2_stash_nserror_failed(r ? 0 : slot, r ? 0 : 1);
   return r ? 1 : 0;
   OBJC2_END_CATCH_ERR_RET(0)
@@ -172,12 +181,7 @@ int32_t objc2_EKEventStore_removeEvent_span_commit_error_(void *obj, void *event
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_EKCalendar_CGColor(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("CGColor");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("CGColor", CGColor);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -187,12 +191,7 @@ void *objc2_EKCalendar_CGColor(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_EKCalendar_setCGColor_(void *obj, void *value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setCGColor:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setCGColor:", setCGColor:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value);
@@ -202,12 +201,7 @@ void objc2_EKCalendar_setCGColor_(void *obj, void *value) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_EKParticipant_ABRecordWithAddressBook_(void *obj, void *address_book) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("ABRecordWithAddressBook:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("ABRecordWithAddressBook:", ABRecordWithAddressBook:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, address_book);
@@ -217,12 +211,7 @@ void *objc2_EKParticipant_ABRecordWithAddressBook_(void *obj, void *address_book
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_EKRecurrenceRule_initRecurrenceWithFrequency_interval_end_(void *obj, int64_t type_, int64_t interval, void *end) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initRecurrenceWithFrequency:interval:end:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initRecurrenceWithFrequency:interval:end:", initRecurrenceWithFrequency:interval:end:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, int64_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, type_, interval, objc2_unwrap(end)), OBJC2_FAMILY_INIT);
@@ -232,12 +221,7 @@ void *objc2_EKRecurrenceRule_initRecurrenceWithFrequency_interval_end_(void *obj
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_EKRecurrenceRule_initRecurrenceWithFrequency_interval_daysOfTheWeek_daysOfTheMonth_monthsOfTheYear_weeksOfTheYear_daysOfTheYear_setPositions_end_(void *obj, int64_t type_, int64_t interval, void *days, void *month_days, void *months, void *weeks_of_the_year, void *days_of_the_year, void *set_positions, void *end) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initRecurrenceWithFrequency:interval:daysOfTheWeek:daysOfTheMonth:monthsOfTheYear:weeksOfTheYear:daysOfTheYear:setPositions:end:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initRecurrenceWithFrequency:interval:daysOfTheWeek:daysOfTheMonth:monthsOfTheYear:weeksOfTheYear:daysOfTheYear:setPositions:end:", initRecurrenceWithFrequency:interval:daysOfTheWeek:daysOfTheMonth:monthsOfTheYear:weeksOfTheYear:daysOfTheYear:setPositions:end:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, int64_t, void *, void *, void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, type_, interval, objc2_unwrap(days), objc2_unwrap(month_days), objc2_unwrap(months), objc2_unwrap(weeks_of_the_year), objc2_unwrap(days_of_the_year), objc2_unwrap(set_positions), objc2_unwrap(end)), OBJC2_FAMILY_INIT);

@@ -19,20 +19,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -62,13 +93,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
-
 void *MTKModelIOVertexDescriptorFromMetal(void *metal_descriptor);
 ///|
 void *MTKModelIOVertexDescriptorFromMetalWithError(void *metal_descriptor, void *error);
@@ -81,12 +105,7 @@ void *MTKMetalVertexDescriptorFromModelIOWithError(void *model_io_descriptor, vo
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MTKView_colorspace(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("colorspace");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("colorspace", colorspace);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -96,12 +115,7 @@ void *objc2_MTKView_colorspace(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTKView_setColorspace_(void *obj, void *value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setColorspace:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setColorspace:", setColorspace:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value);
@@ -111,12 +125,7 @@ void objc2_MTKView_setColorspace_(void *obj, void *value) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTKTextureLoader_newTextureWithName_scaleFactor_bundle_options_completionHandler_(void *obj, void *name, double scale_factor, void *bundle, void *options, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("newTextureWithName:scaleFactor:bundle:options:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("newTextureWithName:scaleFactor:bundle:options:completionHandler:", newTextureWithName:scaleFactor:bundle:options:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(name), scale_factor, objc2_unwrap(bundle), objc2_unwrap(options), objc2_unwrap(completion_handler));
@@ -126,12 +135,7 @@ void objc2_MTKTextureLoader_newTextureWithName_scaleFactor_bundle_options_comple
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTKTextureLoader_newTextureWithName_scaleFactor_displayGamut_bundle_options_completionHandler_(void *obj, void *name, double scale_factor, int64_t display_gamut, void *bundle, void *options, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("newTextureWithName:scaleFactor:displayGamut:bundle:options:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("newTextureWithName:scaleFactor:displayGamut:bundle:options:completionHandler:", newTextureWithName:scaleFactor:displayGamut:bundle:options:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double, int64_t, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(name), scale_factor, display_gamut, objc2_unwrap(bundle), objc2_unwrap(options), objc2_unwrap(completion_handler));
@@ -141,12 +145,7 @@ void objc2_MTKTextureLoader_newTextureWithName_scaleFactor_displayGamut_bundle_o
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTKTextureLoader_newTexturesWithNames_scaleFactor_bundle_options_completionHandler_(void *obj, void *names, double scale_factor, void *bundle, void *options, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("newTexturesWithNames:scaleFactor:bundle:options:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("newTexturesWithNames:scaleFactor:bundle:options:completionHandler:", newTexturesWithNames:scaleFactor:bundle:options:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(names), scale_factor, objc2_unwrap(bundle), objc2_unwrap(options), objc2_unwrap(completion_handler));
@@ -156,12 +155,7 @@ void objc2_MTKTextureLoader_newTexturesWithNames_scaleFactor_bundle_options_comp
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTKTextureLoader_newTexturesWithNames_scaleFactor_displayGamut_bundle_options_completionHandler_(void *obj, void *names, double scale_factor, int64_t display_gamut, void *bundle, void *options, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("newTexturesWithNames:scaleFactor:displayGamut:bundle:options:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("newTexturesWithNames:scaleFactor:displayGamut:bundle:options:completionHandler:", newTexturesWithNames:scaleFactor:displayGamut:bundle:options:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double, int64_t, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(names), scale_factor, display_gamut, objc2_unwrap(bundle), objc2_unwrap(options), objc2_unwrap(completion_handler));
@@ -171,12 +165,7 @@ void objc2_MTKTextureLoader_newTexturesWithNames_scaleFactor_displayGamut_bundle
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTKTextureLoader_newTextureWithCGImage_options_completionHandler_(void *obj, void *cg_image, void *options, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("newTextureWithCGImage:options:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("newTextureWithCGImage:options:completionHandler:", newTextureWithCGImage:options:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, cg_image, objc2_unwrap(options), objc2_unwrap(completion_handler));
@@ -186,12 +175,7 @@ void objc2_MTKTextureLoader_newTextureWithCGImage_options_completionHandler_(voi
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MTKTextureLoader_newTextureWithCGImage_options_error_(void *obj, void *cg_image, void *options) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("newTextureWithCGImage:options:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("newTextureWithCGImage:options:error:", newTextureWithCGImage:options:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void **);
@@ -204,12 +188,7 @@ void *objc2_MTKTextureLoader_newTextureWithCGImage_options_error_(void *obj, voi
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MTKTextureLoader_newTextureWithName_scaleFactor_bundle_options_error_(void *obj, void *name, double scale_factor, void *bundle, void *options) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("newTextureWithName:scaleFactor:bundle:options:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("newTextureWithName:scaleFactor:bundle:options:error:", newTextureWithName:scaleFactor:bundle:options:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, double, void *, void *, void **);
@@ -222,12 +201,7 @@ void *objc2_MTKTextureLoader_newTextureWithName_scaleFactor_bundle_options_error
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MTKTextureLoader_newTextureWithName_scaleFactor_displayGamut_bundle_options_error_(void *obj, void *name, double scale_factor, int64_t display_gamut, void *bundle, void *options) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("newTextureWithName:scaleFactor:displayGamut:bundle:options:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("newTextureWithName:scaleFactor:displayGamut:bundle:options:error:", newTextureWithName:scaleFactor:displayGamut:bundle:options:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, double, int64_t, void *, void *, void **);
@@ -246,12 +220,7 @@ void *objc2_MTKMesh_newMeshesFromAsset_device_sourceMeshes_error_(void *asset, v
     objc2_c_ = (void *)objc_getClass("MTKMesh");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("newMeshesFromAsset:device:sourceMeshes:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("newMeshesFromAsset:device:sourceMeshes:error:", newMeshesFromAsset:device:sourceMeshes:error:);
   void *out_slot_0 = objc2_unwrap(source_meshes);
   void *slot = 0;
   OBJC2_TRY
@@ -305,20 +274,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -348,13 +348,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
-
 void *MTKModelIOVertexDescriptorFromMetal(void *metal_descriptor);
 ///|
 void *MTKModelIOVertexDescriptorFromMetalWithError(void *metal_descriptor, void *error);
@@ -367,12 +360,7 @@ void *MTKMetalVertexDescriptorFromModelIOWithError(void *model_io_descriptor, vo
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MTKView_colorspace(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("colorspace");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("colorspace", colorspace);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -382,12 +370,7 @@ void *objc2_MTKView_colorspace(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTKView_setColorspace_(void *obj, void *value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setColorspace:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setColorspace:", setColorspace:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value);
@@ -397,12 +380,7 @@ void objc2_MTKView_setColorspace_(void *obj, void *value) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTKTextureLoader_newTextureWithName_scaleFactor_bundle_options_completionHandler_(void *obj, void *name, double scale_factor, void *bundle, void *options, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("newTextureWithName:scaleFactor:bundle:options:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("newTextureWithName:scaleFactor:bundle:options:completionHandler:", newTextureWithName:scaleFactor:bundle:options:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(name), scale_factor, objc2_unwrap(bundle), objc2_unwrap(options), objc2_unwrap(completion_handler));
@@ -412,12 +390,7 @@ void objc2_MTKTextureLoader_newTextureWithName_scaleFactor_bundle_options_comple
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTKTextureLoader_newTextureWithName_scaleFactor_displayGamut_bundle_options_completionHandler_(void *obj, void *name, double scale_factor, int64_t display_gamut, void *bundle, void *options, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("newTextureWithName:scaleFactor:displayGamut:bundle:options:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("newTextureWithName:scaleFactor:displayGamut:bundle:options:completionHandler:", newTextureWithName:scaleFactor:displayGamut:bundle:options:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double, int64_t, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(name), scale_factor, display_gamut, objc2_unwrap(bundle), objc2_unwrap(options), objc2_unwrap(completion_handler));
@@ -427,12 +400,7 @@ void objc2_MTKTextureLoader_newTextureWithName_scaleFactor_displayGamut_bundle_o
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTKTextureLoader_newTexturesWithNames_scaleFactor_bundle_options_completionHandler_(void *obj, void *names, double scale_factor, void *bundle, void *options, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("newTexturesWithNames:scaleFactor:bundle:options:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("newTexturesWithNames:scaleFactor:bundle:options:completionHandler:", newTexturesWithNames:scaleFactor:bundle:options:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(names), scale_factor, objc2_unwrap(bundle), objc2_unwrap(options), objc2_unwrap(completion_handler));
@@ -442,12 +410,7 @@ void objc2_MTKTextureLoader_newTexturesWithNames_scaleFactor_bundle_options_comp
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTKTextureLoader_newTexturesWithNames_scaleFactor_displayGamut_bundle_options_completionHandler_(void *obj, void *names, double scale_factor, int64_t display_gamut, void *bundle, void *options, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("newTexturesWithNames:scaleFactor:displayGamut:bundle:options:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("newTexturesWithNames:scaleFactor:displayGamut:bundle:options:completionHandler:", newTexturesWithNames:scaleFactor:displayGamut:bundle:options:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double, int64_t, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(names), scale_factor, display_gamut, objc2_unwrap(bundle), objc2_unwrap(options), objc2_unwrap(completion_handler));
@@ -457,12 +420,7 @@ void objc2_MTKTextureLoader_newTexturesWithNames_scaleFactor_displayGamut_bundle
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTKTextureLoader_newTextureWithCGImage_options_completionHandler_(void *obj, void *cg_image, void *options, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("newTextureWithCGImage:options:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("newTextureWithCGImage:options:completionHandler:", newTextureWithCGImage:options:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, cg_image, objc2_unwrap(options), objc2_unwrap(completion_handler));
@@ -472,12 +430,7 @@ void objc2_MTKTextureLoader_newTextureWithCGImage_options_completionHandler_(voi
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MTKTextureLoader_newTextureWithCGImage_options_error_(void *obj, void *cg_image, void *options) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("newTextureWithCGImage:options:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("newTextureWithCGImage:options:error:", newTextureWithCGImage:options:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void **);
@@ -490,12 +443,7 @@ void *objc2_MTKTextureLoader_newTextureWithCGImage_options_error_(void *obj, voi
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MTKTextureLoader_newTextureWithName_scaleFactor_bundle_options_error_(void *obj, void *name, double scale_factor, void *bundle, void *options) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("newTextureWithName:scaleFactor:bundle:options:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("newTextureWithName:scaleFactor:bundle:options:error:", newTextureWithName:scaleFactor:bundle:options:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, double, void *, void *, void **);
@@ -508,12 +456,7 @@ void *objc2_MTKTextureLoader_newTextureWithName_scaleFactor_bundle_options_error
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MTKTextureLoader_newTextureWithName_scaleFactor_displayGamut_bundle_options_error_(void *obj, void *name, double scale_factor, int64_t display_gamut, void *bundle, void *options) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("newTextureWithName:scaleFactor:displayGamut:bundle:options:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("newTextureWithName:scaleFactor:displayGamut:bundle:options:error:", newTextureWithName:scaleFactor:displayGamut:bundle:options:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, double, int64_t, void *, void *, void **);
@@ -532,12 +475,7 @@ void *objc2_MTKMesh_newMeshesFromAsset_device_sourceMeshes_error_(void *asset, v
     objc2_c_ = (void *)objc_getClass("MTKMesh");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("newMeshesFromAsset:device:sourceMeshes:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("newMeshesFromAsset:device:sourceMeshes:error:", newMeshesFromAsset:device:sourceMeshes:error:);
   void *out_slot_0 = objc2_unwrap(source_meshes);
   void *slot = 0;
   OBJC2_TRY

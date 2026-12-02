@@ -17,20 +17,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -60,24 +91,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
-
-typedef struct {
-  double f0;
-  double f1;
-  double f2;
-  double f3;
-} objc2_struct_CGRect;
-
-///|
-void objc2_set_lane_f64(int32_t idx, double v);
-void objc2_set_lane_i64(int32_t idx, int64_t v);
-///|
 typedef struct {
   int64_t location;
   int64_t length;
@@ -89,6 +102,17 @@ typedef struct {
   double f1;
 } objc2_struct_CGPoint;
 
+///|
+typedef struct {
+  double f0;
+  double f1;
+  double f2;
+  double f3;
+} objc2_struct_CGRect;
+
+///|
+void objc2_set_lane_f64(int32_t idx, double v);
+void objc2_set_lane_i64(int32_t idx, int64_t v);
 ///|
 typedef struct {
   double f0;
@@ -348,6 +372,12 @@ typedef struct {
   uint32_t f1;
   uint32_t f2;
 } objc2_struct_HIThemeBackgroundDrawInfo;
+
+///|
+typedef struct {
+  int64_t location;
+  int64_t length;
+} objc2_struct_CFRange;
 
 ///|
 typedef struct {
@@ -2455,9 +2485,9 @@ static void *objc2_wk_HISearchWindowShow;
 #define HISearchWindowShow ((int32_t (*)(void *in_search_string, int32_t in_flags))objc2_weak_symbol(&objc2_wk_HISearchWindowShow, "HISearchWindowShow", (void *)objc2_na_HISearchWindowShow))
 ///|
 /* HIDictionaryWindowShow: not on every platform; resolved at run time. */
-static void objc2_na_HIDictionaryWindowShow(void *dictionary, void *text_string, int64_t selection_range_location, int64_t selection_range_length, void *text_font, double text_origin_f0, double text_origin_f1, int32_t vertical_text, void *view_transform) {}
+static void objc2_na_HIDictionaryWindowShow(void *dictionary, void *text_string, objc2_struct_CFRange selection_range, void *text_font, objc2_struct_CGPoint text_origin, int32_t vertical_text, void *view_transform) {}
 static void *objc2_wk_HIDictionaryWindowShow;
-#define HIDictionaryWindowShow ((void (*)(void *dictionary, void *text_string, int64_t selection_range_location, int64_t selection_range_length, void *text_font, double text_origin_f0, double text_origin_f1, int32_t vertical_text, void *view_transform))objc2_weak_symbol(&objc2_wk_HIDictionaryWindowShow, "HIDictionaryWindowShow", (void *)objc2_na_HIDictionaryWindowShow))
+#define HIDictionaryWindowShow ((void (*)(void *dictionary, void *text_string, objc2_struct_CFRange selection_range, void *text_font, objc2_struct_CGPoint text_origin, int32_t vertical_text, void *view_transform))objc2_weak_symbol(&objc2_wk_HIDictionaryWindowShow, "HIDictionaryWindowShow", (void *)objc2_na_HIDictionaryWindowShow))
 ///|
 /* KBGetLayoutType: not on every platform; resolved at run time. */
 static int32_t objc2_na_KBGetLayoutType(int32_t i_keyboard_type) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -3433,42 +3463,36 @@ static void *objc2_wk_AHRegisterHelpBookWithURL;
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_IMKTextInput_setMarkedText_selectionRange_replacementRange_(void *obj, void *string, int64_t selection_range_location, int64_t selection_range_length, int64_t replacement_range_location, int64_t replacement_range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setMarkedText:selectionRange:replacementRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setMarkedText:selectionRange:replacementRange:", setMarkedText:selectionRange:replacementRange:);
+  objc2_struct__NSRange selection_range;
+  selection_range.location = selection_range_location;
+  selection_range.length = selection_range_length;
+  objc2_struct__NSRange replacement_range;
+  replacement_range.location = replacement_range_location;
+  replacement_range.length = replacement_range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void *, int64_t, int64_t, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(string), selection_range_location, selection_range_length, replacement_range_location, replacement_range_length);
+  typedef void (*Send)(void *, void *, void *, objc2_struct__NSRange, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(string), selection_range, replacement_range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_IMKTextInput_characterIndexForPoint_tracking_inMarkedRange_(void *obj, double point_f0, double point_f1, int64_t mapping_mode, void *in_marked_range) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("characterIndexForPoint:tracking:inMarkedRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("characterIndexForPoint:tracking:inMarkedRange:", characterIndexForPoint:tracking:inMarkedRange:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef int64_t (*Send)(void *, void *, double, double, int64_t, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1, mapping_mode, in_marked_range);
+  typedef int64_t (*Send)(void *, void *, objc2_struct_CGPoint, int64_t, void *);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point, mapping_mode, in_marked_range);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IMKTextInput_attributesForCharacterIndex_lineHeightRectangle_(void *obj, int64_t index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("attributesForCharacterIndex:lineHeightRectangle:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("attributesForCharacterIndex:lineHeightRectangle:", attributesForCharacterIndex:lineHeightRectangle:);
   objc2_struct_CGRect line_rect;
   __builtin_memset(&line_rect, 0, sizeof(line_rect));
   objc2_set_lane_f64(0, line_rect.f0);
@@ -3477,24 +3501,19 @@ void *objc2_IMKTextInput_attributesForCharacterIndex_lineHeightRectangle_(void *
   objc2_set_lane_f64(3, line_rect.f3);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, void *);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)index, (void *)&line_rect);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)index, (void *)&line_rect));
   objc2_set_lane_f64(0, line_rect.f0);
   objc2_set_lane_f64(1, line_rect.f1);
   objc2_set_lane_f64(2, line_rect.f2);
   objc2_set_lane_f64(3, line_rect.f3);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IMKTextInput_supportsProperty_(void *obj, int32_t property) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("supportsProperty:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("supportsProperty:", supportsProperty:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, int32_t);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, property) ? 1 : 0;
@@ -3504,98 +3523,86 @@ int32_t objc2_IMKTextInput_supportsProperty_(void *obj, int32_t property) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IMKTextInput_stringFromRange_actualRange_(void *obj, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("stringFromRange:actualRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("stringFromRange:actualRange:", stringFromRange:actualRange:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   objc2_struct__NSRange actual_range;
   __builtin_memset(&actual_range, 0, sizeof(actual_range));
   objc2_set_lane_i64(0, (int64_t)(actual_range.location));
   objc2_set_lane_i64(1, (int64_t)(actual_range.length));
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, int64_t, int64_t, void *);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range_location, range_length, (void *)&actual_range);
+  typedef void * (*Send)(void *, void *, objc2_struct__NSRange, void *);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range, (void *)&actual_range));
   objc2_set_lane_i64(0, (int64_t)(actual_range.location));
   objc2_set_lane_i64(1, (int64_t)(actual_range.length));
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_IMKTextInput_firstRectForCharacterRange_actualRange__f0(void *obj, int64_t a_range_location, int64_t a_range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("firstRectForCharacterRange:actualRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("firstRectForCharacterRange:actualRange:", firstRectForCharacterRange:actualRange:);
+  objc2_struct__NSRange a_range;
+  a_range.location = a_range_location;
+  a_range.length = a_range_length;
   objc2_struct__NSRange actual_range;
   __builtin_memset(&actual_range, 0, sizeof(actual_range));
   OBJC2_TRY
-  typedef objc2_struct_CGRect (*Send)(void *, void *, int64_t, int64_t, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, a_range_location, a_range_length, (void *)&actual_range).f0;
+  typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct__NSRange, void *);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, a_range, (void *)&actual_range).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_IMKTextInput_firstRectForCharacterRange_actualRange__f1(void *obj, int64_t a_range_location, int64_t a_range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("firstRectForCharacterRange:actualRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("firstRectForCharacterRange:actualRange:", firstRectForCharacterRange:actualRange:);
+  objc2_struct__NSRange a_range;
+  a_range.location = a_range_location;
+  a_range.length = a_range_length;
   objc2_struct__NSRange actual_range;
   __builtin_memset(&actual_range, 0, sizeof(actual_range));
   OBJC2_TRY
-  typedef objc2_struct_CGRect (*Send)(void *, void *, int64_t, int64_t, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, a_range_location, a_range_length, (void *)&actual_range).f1;
+  typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct__NSRange, void *);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, a_range, (void *)&actual_range).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_IMKTextInput_firstRectForCharacterRange_actualRange__f2(void *obj, int64_t a_range_location, int64_t a_range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("firstRectForCharacterRange:actualRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("firstRectForCharacterRange:actualRange:", firstRectForCharacterRange:actualRange:);
+  objc2_struct__NSRange a_range;
+  a_range.location = a_range_location;
+  a_range.length = a_range_length;
   objc2_struct__NSRange actual_range;
   __builtin_memset(&actual_range, 0, sizeof(actual_range));
   OBJC2_TRY
-  typedef objc2_struct_CGRect (*Send)(void *, void *, int64_t, int64_t, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, a_range_location, a_range_length, (void *)&actual_range).f2;
+  typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct__NSRange, void *);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, a_range, (void *)&actual_range).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_IMKTextInput_firstRectForCharacterRange_actualRange__f3(void *obj, int64_t a_range_location, int64_t a_range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("firstRectForCharacterRange:actualRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("firstRectForCharacterRange:actualRange:", firstRectForCharacterRange:actualRange:);
+  objc2_struct__NSRange a_range;
+  a_range.location = a_range_location;
+  a_range.length = a_range_length;
   objc2_struct__NSRange actual_range;
   __builtin_memset(&actual_range, 0, sizeof(actual_range));
   OBJC2_TRY
-  typedef objc2_struct_CGRect (*Send)(void *, void *, int64_t, int64_t, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, a_range_location, a_range_length, (void *)&actual_range).f3;
+  typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct__NSRange, void *);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, a_range, (void *)&actual_range).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_IMKTextInput_firstRectForCharacterRange_actualRange__pack(void *obj, int64_t a_range_location, int64_t a_range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("firstRectForCharacterRange:actualRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("firstRectForCharacterRange:actualRange:", firstRectForCharacterRange:actualRange:);
+  objc2_struct__NSRange a_range;
+  a_range.location = a_range_location;
+  a_range.length = a_range_length;
   objc2_struct__NSRange actual_range;
   __builtin_memset(&actual_range, 0, sizeof(actual_range));
   objc2_set_lane_f64(1, 0.0);
@@ -3604,8 +3611,8 @@ double objc2_IMKTextInput_firstRectForCharacterRange_actualRange__pack(void *obj
   objc2_set_lane_i64(4, (int64_t)(actual_range.location));
   objc2_set_lane_i64(5, (int64_t)(actual_range.length));
   OBJC2_TRY
-  typedef objc2_struct_CGRect (*Send)(void *, void *, int64_t, int64_t, void *);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, a_range_location, a_range_length, (void *)&actual_range);
+  typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct__NSRange, void *);
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, a_range, (void *)&actual_range);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -6899,6 +6906,12 @@ int32_t objc2_HISearchWindowShow(void *in_search_string, int32_t in_flags) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_HIDictionaryWindowShow(void *dictionary, void *text_string, int64_t selection_range_location, int64_t selection_range_length, void *text_font, double text_origin_f0, double text_origin_f1, int32_t vertical_text, double view_transform_f0, double view_transform_f1, double view_transform_f2, double view_transform_f3, double view_transform_f4, double view_transform_f5) {
+  objc2_struct_CFRange selection_range;
+  selection_range.location = selection_range_location;
+  selection_range.length = selection_range_length;
+  objc2_struct_CGPoint text_origin;
+  text_origin.f0 = text_origin_f0;
+  text_origin.f1 = text_origin_f1;
   objc2_struct_CGAffineTransform view_transform;
   view_transform.f0 = view_transform_f0;
   view_transform.f1 = view_transform_f1;
@@ -6906,7 +6919,7 @@ void objc2_HIDictionaryWindowShow(void *dictionary, void *text_string, int64_t s
   view_transform.f3 = view_transform_f3;
   view_transform.f4 = view_transform_f4;
   view_transform.f5 = view_transform_f5;
-  HIDictionaryWindowShow(dictionary, text_string, selection_range_location, selection_range_length, text_font, text_origin_f0, text_origin_f1, vertical_text, (void *)&view_transform);
+  HIDictionaryWindowShow(dictionary, text_string, selection_range, text_font, text_origin, vertical_text, (void *)&view_transform);
 }
 
 ///|

@@ -19,20 +19,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -62,13 +93,12 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
+typedef struct {
+  int64_t location;
+  int64_t length;
+} objc2_struct__NSRange;
 
+///|
 /* MoonBit-closure Blocks (Objc2Runtime/runtime.h; Objc2Tools/emit_block_gen.mbt). */
 struct objc2_gen_block {
   void *isa;
@@ -119,12 +149,7 @@ void *objc2_hop_strdup(const char *s);
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GKSessionDelegate_session_peer_didChangeState_(void *obj, void *session, void *peer_id, int32_t state) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("session:peer:didChangeState:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("session:peer:didChangeState:", session:peer:didChangeState:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, int32_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(session), objc2_unwrap(peer_id), state);
@@ -140,12 +165,7 @@ void objc2_GKLeaderboard_submitScore_context_player_leaderboardIDs_completionHan
     objc2_c_ = (void *)objc_getClass("GKLeaderboard");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("submitScore:context:player:leaderboardIDs:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("submitScore:context:player:leaderboardIDs:completionHandler:", submitScore:context:player:leaderboardIDs:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, uint64_t, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, score, (uint64_t)context, objc2_unwrap(player), objc2_unwrap(leaderboard_ids), objc2_unwrap(completion_handler));
@@ -155,12 +175,7 @@ void objc2_GKLeaderboard_submitScore_context_player_leaderboardIDs_completionHan
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GKLeaderboard_submitScore_context_player_completionHandler_(void *obj, int64_t score, int64_t context, void *player, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("submitScore:context:player:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("submitScore:context:player:completionHandler:", submitScore:context:player:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, score, (uint64_t)context, objc2_unwrap(player), objc2_unwrap(completion_handler));
@@ -170,27 +185,20 @@ void objc2_GKLeaderboard_submitScore_context_player_completionHandler_(void *obj
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GKLeaderboard_loadEntriesForPlayerScope_timeScope_range_completionHandler_(void *obj, int64_t player_scope, int64_t time_scope, int64_t range_location, int64_t range_length, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("loadEntriesForPlayerScope:timeScope:range:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("loadEntriesForPlayerScope:timeScope:range:completionHandler:", loadEntriesForPlayerScope:timeScope:range:completionHandler:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int64_t, int64_t, int64_t, int64_t, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, player_scope, time_scope, range_location, range_length, objc2_unwrap(completion_handler));
+  typedef void (*Send)(void *, void *, int64_t, int64_t, objc2_struct__NSRange, void *);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, player_scope, time_scope, range, objc2_unwrap(completion_handler));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GKAccessPoint_triggerAccessPointWithLeaderboardID_playerScope_timeScope_handler_(void *obj, void *leaderboard_id, int64_t player_scope, int64_t time_scope, void *handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("triggerAccessPointWithLeaderboardID:playerScope:timeScope:handler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("triggerAccessPointWithLeaderboardID:playerScope:timeScope:handler:", triggerAccessPointWithLeaderboardID:playerScope:timeScope:handler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, int64_t, int64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(leaderboard_id), player_scope, time_scope, objc2_unwrap(handler));
@@ -206,12 +214,7 @@ void objc2_GKGameSession_createSessionInContainer_withTitle_maxConnectedPlayers_
     objc2_c_ = (void *)objc_getClass("GKGameSession");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("createSessionInContainer:withTitle:maxConnectedPlayers:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("createSessionInContainer:withTitle:maxConnectedPlayers:completionHandler:", createSessionInContainer:withTitle:maxConnectedPlayers:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, int64_t, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(container_name), objc2_unwrap(title), max_players, objc2_unwrap(completion_handler));
@@ -221,27 +224,17 @@ void objc2_GKGameSession_createSessionInContainer_withTitle_maxConnectedPlayers_
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GKGameSession_sendMessageWithLocalizedFormatKey_arguments_data_toPlayers_badgePlayers_completionHandler_(void *obj, void *key, void *arguments, void *data, void *players, int32_t badge_players, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sendMessageWithLocalizedFormatKey:arguments:data:toPlayers:badgePlayers:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sendMessageWithLocalizedFormatKey:arguments:data:toPlayers:badgePlayers:completionHandler:", sendMessageWithLocalizedFormatKey:arguments:data:toPlayers:badgePlayers:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, void *, objc2_BOOL, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(key), objc2_unwrap(arguments), objc2_unwrap(data), objc2_unwrap(players), (objc2_BOOL)badge_players, objc2_unwrap(completion_handler));
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(key), objc2_unwrap(arguments), objc2_unwrap(data), objc2_unwrap(players), (objc2_BOOL)(badge_players != 0), objc2_unwrap(completion_handler));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GKTurnBasedMatch_endTurnWithNextParticipants_turnTimeout_matchData_completionHandler_(void *obj, void *next_participants, double timeout, void *match_data, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("endTurnWithNextParticipants:turnTimeout:matchData:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("endTurnWithNextParticipants:turnTimeout:matchData:completionHandler:", endTurnWithNextParticipants:turnTimeout:matchData:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(next_participants), timeout, objc2_unwrap(match_data), objc2_unwrap(completion_handler));
@@ -251,12 +244,7 @@ void objc2_GKTurnBasedMatch_endTurnWithNextParticipants_turnTimeout_matchData_co
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GKTurnBasedMatch_participantQuitInTurnWithOutcome_nextParticipants_turnTimeout_matchData_completionHandler_(void *obj, int64_t match_outcome, void *next_participants, double timeout, void *match_data, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("participantQuitInTurnWithOutcome:nextParticipants:turnTimeout:matchData:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("participantQuitInTurnWithOutcome:nextParticipants:turnTimeout:matchData:completionHandler:", participantQuitInTurnWithOutcome:nextParticipants:turnTimeout:matchData:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, void *, double, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, match_outcome, objc2_unwrap(next_participants), timeout, objc2_unwrap(match_data), objc2_unwrap(completion_handler));
@@ -266,12 +254,7 @@ void objc2_GKTurnBasedMatch_participantQuitInTurnWithOutcome_nextParticipants_tu
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GKTurnBasedMatch_sendExchangeToParticipants_data_localizableMessageKey_arguments_timeout_completionHandler_(void *obj, void *participants, void *data, void *key, void *arguments, double timeout, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sendExchangeToParticipants:data:localizableMessageKey:arguments:timeout:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sendExchangeToParticipants:data:localizableMessageKey:arguments:timeout:completionHandler:", sendExchangeToParticipants:data:localizableMessageKey:arguments:timeout:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, void *, double, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(participants), objc2_unwrap(data), objc2_unwrap(key), objc2_unwrap(arguments), timeout, objc2_unwrap(completion_handler));
@@ -281,12 +264,7 @@ void objc2_GKTurnBasedMatch_sendExchangeToParticipants_data_localizableMessageKe
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GKTurnBasedMatch_participantQuitInTurnWithOutcome_nextParticipant_matchData_completionHandler_(void *obj, int64_t match_outcome, void *next_participant, void *match_data, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("participantQuitInTurnWithOutcome:nextParticipant:matchData:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("participantQuitInTurnWithOutcome:nextParticipant:matchData:completionHandler:", participantQuitInTurnWithOutcome:nextParticipant:matchData:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, match_outcome, objc2_unwrap(next_participant), objc2_unwrap(match_data), objc2_unwrap(completion_handler));
@@ -302,12 +280,7 @@ int64_t objc2_GKMatchRequest_maxPlayersAllowedForMatchOfType_(int64_t match_type
     objc2_c_ = (void *)objc_getClass("GKMatchRequest");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("maxPlayersAllowedForMatchOfType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("maxPlayersAllowedForMatchOfType:", maxPlayersAllowedForMatchOfType:);
   OBJC2_TRY
   typedef uint64_t (*Send)(void *, void *, uint64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)match_type);
@@ -323,12 +296,7 @@ void objc2_GKNotificationBanner_showBannerWithTitle_message_duration_completionH
     objc2_c_ = (void *)objc_getClass("GKNotificationBanner");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("showBannerWithTitle:message:duration:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("showBannerWithTitle:message:duration:completionHandler:", showBannerWithTitle:message:duration:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(title), objc2_unwrap(message), duration, objc2_unwrap(completion_handler));
@@ -338,12 +306,7 @@ void objc2_GKNotificationBanner_showBannerWithTitle_message_duration_completionH
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_GKSession_initWithSessionID_displayName_sessionMode_(void *obj, void *session_id, void *name, int32_t mode) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithSessionID:displayName:sessionMode:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithSessionID:displayName:sessionMode:", initWithSessionID:displayName:sessionMode:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, int32_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(session_id), objc2_unwrap(name), mode), OBJC2_FAMILY_INIT);
@@ -353,12 +316,7 @@ void *objc2_GKSession_initWithSessionID_displayName_sessionMode_(void *obj, void
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_GKSession_sendData_toPeers_withDataMode_error_(void *obj, void *data, void *peers, int32_t mode) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sendData:toPeers:withDataMode:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sendData:toPeers:withDataMode:error:", sendData:toPeers:withDataMode:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void *, int32_t, void **);
@@ -371,12 +329,7 @@ int32_t objc2_GKSession_sendData_toPeers_withDataMode_error_(void *obj, void *da
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_GKSession_sendDataToAllPeers_withDataMode_error_(void *obj, void *data, int32_t mode) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sendDataToAllPeers:withDataMode:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sendDataToAllPeers:withDataMode:error:", sendDataToAllPeers:withDataMode:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, int32_t, void **);
@@ -389,12 +342,7 @@ int32_t objc2_GKSession_sendDataToAllPeers_withDataMode_error_(void *obj, void *
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GKSession_setDataReceiveHandler_withContext_(void *obj, void *handler, void *context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setDataReceiveHandler:withContext:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setDataReceiveHandler:withContext:", setDataReceiveHandler:withContext:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(handler), context);
@@ -703,20 +651,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -746,13 +725,12 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
+typedef struct {
+  int64_t location;
+  int64_t length;
+} objc2_struct__NSRange;
 
+///|
 /* MoonBit-closure Blocks (Objc2Runtime/runtime.h; Objc2Tools/emit_block_gen.mbt). */
 struct objc2_gen_block {
   void *isa;
@@ -803,12 +781,7 @@ void *objc2_hop_strdup(const char *s);
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GKSessionDelegate_session_peer_didChangeState_(void *obj, void *session, void *peer_id, int32_t state) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("session:peer:didChangeState:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("session:peer:didChangeState:", session:peer:didChangeState:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, int32_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(session), objc2_unwrap(peer_id), state);
@@ -824,12 +797,7 @@ void objc2_GKLeaderboard_submitScore_context_player_leaderboardIDs_completionHan
     objc2_c_ = (void *)objc_getClass("GKLeaderboard");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("submitScore:context:player:leaderboardIDs:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("submitScore:context:player:leaderboardIDs:completionHandler:", submitScore:context:player:leaderboardIDs:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, uint64_t, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, score, (uint64_t)context, objc2_unwrap(player), objc2_unwrap(leaderboard_ids), objc2_unwrap(completion_handler));
@@ -839,12 +807,7 @@ void objc2_GKLeaderboard_submitScore_context_player_leaderboardIDs_completionHan
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GKLeaderboard_submitScore_context_player_completionHandler_(void *obj, int64_t score, int64_t context, void *player, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("submitScore:context:player:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("submitScore:context:player:completionHandler:", submitScore:context:player:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, score, (uint64_t)context, objc2_unwrap(player), objc2_unwrap(completion_handler));
@@ -854,27 +817,20 @@ void objc2_GKLeaderboard_submitScore_context_player_completionHandler_(void *obj
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GKLeaderboard_loadEntriesForPlayerScope_timeScope_range_completionHandler_(void *obj, int64_t player_scope, int64_t time_scope, int64_t range_location, int64_t range_length, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("loadEntriesForPlayerScope:timeScope:range:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("loadEntriesForPlayerScope:timeScope:range:completionHandler:", loadEntriesForPlayerScope:timeScope:range:completionHandler:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int64_t, int64_t, int64_t, int64_t, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, player_scope, time_scope, range_location, range_length, objc2_unwrap(completion_handler));
+  typedef void (*Send)(void *, void *, int64_t, int64_t, objc2_struct__NSRange, void *);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, player_scope, time_scope, range, objc2_unwrap(completion_handler));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GKAccessPoint_triggerAccessPointWithLeaderboardID_playerScope_timeScope_handler_(void *obj, void *leaderboard_id, int64_t player_scope, int64_t time_scope, void *handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("triggerAccessPointWithLeaderboardID:playerScope:timeScope:handler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("triggerAccessPointWithLeaderboardID:playerScope:timeScope:handler:", triggerAccessPointWithLeaderboardID:playerScope:timeScope:handler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, int64_t, int64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(leaderboard_id), player_scope, time_scope, objc2_unwrap(handler));
@@ -890,12 +846,7 @@ void objc2_GKGameSession_createSessionInContainer_withTitle_maxConnectedPlayers_
     objc2_c_ = (void *)objc_getClass("GKGameSession");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("createSessionInContainer:withTitle:maxConnectedPlayers:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("createSessionInContainer:withTitle:maxConnectedPlayers:completionHandler:", createSessionInContainer:withTitle:maxConnectedPlayers:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, int64_t, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(container_name), objc2_unwrap(title), max_players, objc2_unwrap(completion_handler));
@@ -905,27 +856,17 @@ void objc2_GKGameSession_createSessionInContainer_withTitle_maxConnectedPlayers_
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GKGameSession_sendMessageWithLocalizedFormatKey_arguments_data_toPlayers_badgePlayers_completionHandler_(void *obj, void *key, void *arguments, void *data, void *players, int32_t badge_players, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sendMessageWithLocalizedFormatKey:arguments:data:toPlayers:badgePlayers:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sendMessageWithLocalizedFormatKey:arguments:data:toPlayers:badgePlayers:completionHandler:", sendMessageWithLocalizedFormatKey:arguments:data:toPlayers:badgePlayers:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, void *, objc2_BOOL, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(key), objc2_unwrap(arguments), objc2_unwrap(data), objc2_unwrap(players), (objc2_BOOL)badge_players, objc2_unwrap(completion_handler));
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(key), objc2_unwrap(arguments), objc2_unwrap(data), objc2_unwrap(players), (objc2_BOOL)(badge_players != 0), objc2_unwrap(completion_handler));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GKTurnBasedMatch_endTurnWithNextParticipants_turnTimeout_matchData_completionHandler_(void *obj, void *next_participants, double timeout, void *match_data, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("endTurnWithNextParticipants:turnTimeout:matchData:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("endTurnWithNextParticipants:turnTimeout:matchData:completionHandler:", endTurnWithNextParticipants:turnTimeout:matchData:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(next_participants), timeout, objc2_unwrap(match_data), objc2_unwrap(completion_handler));
@@ -935,12 +876,7 @@ void objc2_GKTurnBasedMatch_endTurnWithNextParticipants_turnTimeout_matchData_co
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GKTurnBasedMatch_participantQuitInTurnWithOutcome_nextParticipants_turnTimeout_matchData_completionHandler_(void *obj, int64_t match_outcome, void *next_participants, double timeout, void *match_data, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("participantQuitInTurnWithOutcome:nextParticipants:turnTimeout:matchData:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("participantQuitInTurnWithOutcome:nextParticipants:turnTimeout:matchData:completionHandler:", participantQuitInTurnWithOutcome:nextParticipants:turnTimeout:matchData:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, void *, double, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, match_outcome, objc2_unwrap(next_participants), timeout, objc2_unwrap(match_data), objc2_unwrap(completion_handler));
@@ -950,12 +886,7 @@ void objc2_GKTurnBasedMatch_participantQuitInTurnWithOutcome_nextParticipants_tu
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GKTurnBasedMatch_sendExchangeToParticipants_data_localizableMessageKey_arguments_timeout_completionHandler_(void *obj, void *participants, void *data, void *key, void *arguments, double timeout, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sendExchangeToParticipants:data:localizableMessageKey:arguments:timeout:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sendExchangeToParticipants:data:localizableMessageKey:arguments:timeout:completionHandler:", sendExchangeToParticipants:data:localizableMessageKey:arguments:timeout:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, void *, double, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(participants), objc2_unwrap(data), objc2_unwrap(key), objc2_unwrap(arguments), timeout, objc2_unwrap(completion_handler));
@@ -965,12 +896,7 @@ void objc2_GKTurnBasedMatch_sendExchangeToParticipants_data_localizableMessageKe
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GKTurnBasedMatch_participantQuitInTurnWithOutcome_nextParticipant_matchData_completionHandler_(void *obj, int64_t match_outcome, void *next_participant, void *match_data, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("participantQuitInTurnWithOutcome:nextParticipant:matchData:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("participantQuitInTurnWithOutcome:nextParticipant:matchData:completionHandler:", participantQuitInTurnWithOutcome:nextParticipant:matchData:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, match_outcome, objc2_unwrap(next_participant), objc2_unwrap(match_data), objc2_unwrap(completion_handler));
@@ -986,12 +912,7 @@ int64_t objc2_GKMatchRequest_maxPlayersAllowedForMatchOfType_(int64_t match_type
     objc2_c_ = (void *)objc_getClass("GKMatchRequest");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("maxPlayersAllowedForMatchOfType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("maxPlayersAllowedForMatchOfType:", maxPlayersAllowedForMatchOfType:);
   OBJC2_TRY
   typedef uint64_t (*Send)(void *, void *, uint64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)match_type);
@@ -1007,12 +928,7 @@ void objc2_GKNotificationBanner_showBannerWithTitle_message_duration_completionH
     objc2_c_ = (void *)objc_getClass("GKNotificationBanner");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("showBannerWithTitle:message:duration:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("showBannerWithTitle:message:duration:completionHandler:", showBannerWithTitle:message:duration:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(title), objc2_unwrap(message), duration, objc2_unwrap(completion_handler));
@@ -1022,12 +938,7 @@ void objc2_GKNotificationBanner_showBannerWithTitle_message_duration_completionH
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_GKSession_initWithSessionID_displayName_sessionMode_(void *obj, void *session_id, void *name, int32_t mode) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithSessionID:displayName:sessionMode:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithSessionID:displayName:sessionMode:", initWithSessionID:displayName:sessionMode:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, int32_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(session_id), objc2_unwrap(name), mode), OBJC2_FAMILY_INIT);
@@ -1037,12 +948,7 @@ void *objc2_GKSession_initWithSessionID_displayName_sessionMode_(void *obj, void
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_GKSession_sendData_toPeers_withDataMode_error_(void *obj, void *data, void *peers, int32_t mode) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sendData:toPeers:withDataMode:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sendData:toPeers:withDataMode:error:", sendData:toPeers:withDataMode:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void *, int32_t, void **);
@@ -1055,12 +961,7 @@ int32_t objc2_GKSession_sendData_toPeers_withDataMode_error_(void *obj, void *da
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_GKSession_sendDataToAllPeers_withDataMode_error_(void *obj, void *data, int32_t mode) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sendDataToAllPeers:withDataMode:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sendDataToAllPeers:withDataMode:error:", sendDataToAllPeers:withDataMode:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, int32_t, void **);
@@ -1073,12 +974,7 @@ int32_t objc2_GKSession_sendDataToAllPeers_withDataMode_error_(void *obj, void *
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GKSession_setDataReceiveHandler_withContext_(void *obj, void *handler, void *context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setDataReceiveHandler:withContext:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setDataReceiveHandler:withContext:", setDataReceiveHandler:withContext:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(handler), context);

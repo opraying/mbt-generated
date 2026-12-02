@@ -17,20 +17,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -60,13 +91,12 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
+typedef struct {
+  double f0;
+  double f1;
+} objc2_struct_CGSize;
 
+///|
 typedef struct {
   int64_t start_value;
   int32_t start_timescale;
@@ -79,14 +109,14 @@ typedef struct {
 } objc2_struct_CMTimeRange;
 
 ///|
-static objc2_struct_CMTimeRange objc2_send_struct_CMTimeRange(void *obj, const char *sel) {
+static objc2_struct_CMTimeRange objc2_send_struct_CMTimeRange(void *obj, void *sel) {
   OBJC2_TRY
   typedef objc2_struct_CMTimeRange (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel));
+  return OBJC2_SEND_STRUCT(objc2_struct_CMTimeRange, Send, objc2_unwrap(obj), sel);
   OBJC2_END_CATCH_ZERO(objc2_struct_CMTimeRange)
 }
 
-static void objc2_send_void_struct_CMTimeRange(void *obj, const char *sel, int64_t start_value, int32_t start_timescale, uint32_t start_flags, int64_t start_epoch, int64_t duration_value, int32_t duration_timescale, uint32_t duration_flags, int64_t duration_epoch) {
+static void objc2_send_void_struct_CMTimeRange(void *obj, void *sel, int64_t start_value, int32_t start_timescale, uint32_t start_flags, int64_t start_epoch, int64_t duration_value, int32_t duration_timescale, uint32_t duration_flags, int64_t duration_epoch) {
   objc2_struct_CMTimeRange s;
   s.start_value = start_value;
   s.start_timescale = start_timescale;
@@ -98,7 +128,7 @@ static void objc2_send_void_struct_CMTimeRange(void *obj, const char *sel, int64
   s.duration_epoch = duration_epoch;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, objc2_struct_CMTimeRange);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel), s);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), sel, s);
   OBJC2_END_CATCH_VOID
 }
 
@@ -157,12 +187,6 @@ void *objc2_hop_strdup(const char *s);
 #define OBJC2_GEN_SIG_B "c"
 #endif
 ///|
-typedef struct {
-  double f0;
-  double f1;
-} objc2_struct_CGSize;
-
-///|
 
 ///|
 /* MPVolumeSettingsAlertShow: not on every platform; resolved at run time. */
@@ -184,27 +208,20 @@ static void *objc2_wk_MPVolumeSettingsAlertIsVisible;
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MPMediaItemArtwork_initWithBoundsSize_requestHandler_(void *obj, double bounds_size_f0, double bounds_size_f1, void *request_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBoundsSize:requestHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBoundsSize:requestHandler:", initWithBoundsSize:requestHandler:);
+  objc2_struct_CGSize bounds_size;
+  bounds_size.f0 = bounds_size_f0;
+  bounds_size.f1 = bounds_size_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, double, double, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bounds_size_f0, bounds_size_f1, objc2_unwrap(request_handler)), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, objc2_struct_CGSize, void *);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bounds_size, objc2_unwrap(request_handler)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MPNowPlayingInfoLanguageOption_initWithType_languageTag_characteristics_displayName_identifier_(void *obj, int64_t language_option_type, void *language_tag, void *language_option_characteristics, void *display_name, void *identifier) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithType:languageTag:characteristics:displayName:identifier:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithType:languageTag:characteristics:displayName:identifier:", initWithType:languageTag:characteristics:displayName:identifier:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, (uint64_t)language_option_type, objc2_unwrap(language_tag), objc2_unwrap(language_option_characteristics), objc2_unwrap(display_name), objc2_unwrap(identifier)), OBJC2_FAMILY_INIT);
@@ -214,42 +231,42 @@ void *objc2_MPNowPlayingInfoLanguageOption_initWithType_languageTag_characterist
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_MPAdTimeRange_timeRange_start_value(void *obj) {
-  return objc2_send_struct_CMTimeRange(obj, "timeRange").start_value;
+  return objc2_send_struct_CMTimeRange(obj, OBJC2_SEL("timeRange", timeRange)).start_value;
 }
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_MPAdTimeRange_timeRange_start_timescale(void *obj) {
-  return objc2_send_struct_CMTimeRange(obj, "timeRange").start_timescale;
+  return objc2_send_struct_CMTimeRange(obj, OBJC2_SEL("timeRange", timeRange)).start_timescale;
 }
 
 MOONBIT_FFI_EXPORT
 uint32_t objc2_MPAdTimeRange_timeRange_start_flags(void *obj) {
-  return objc2_send_struct_CMTimeRange(obj, "timeRange").start_flags;
+  return objc2_send_struct_CMTimeRange(obj, OBJC2_SEL("timeRange", timeRange)).start_flags;
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_MPAdTimeRange_timeRange_start_epoch(void *obj) {
-  return objc2_send_struct_CMTimeRange(obj, "timeRange").start_epoch;
+  return objc2_send_struct_CMTimeRange(obj, OBJC2_SEL("timeRange", timeRange)).start_epoch;
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_MPAdTimeRange_timeRange_duration_value(void *obj) {
-  return objc2_send_struct_CMTimeRange(obj, "timeRange").duration_value;
+  return objc2_send_struct_CMTimeRange(obj, OBJC2_SEL("timeRange", timeRange)).duration_value;
 }
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_MPAdTimeRange_timeRange_duration_timescale(void *obj) {
-  return objc2_send_struct_CMTimeRange(obj, "timeRange").duration_timescale;
+  return objc2_send_struct_CMTimeRange(obj, OBJC2_SEL("timeRange", timeRange)).duration_timescale;
 }
 
 MOONBIT_FFI_EXPORT
 uint32_t objc2_MPAdTimeRange_timeRange_duration_flags(void *obj) {
-  return objc2_send_struct_CMTimeRange(obj, "timeRange").duration_flags;
+  return objc2_send_struct_CMTimeRange(obj, OBJC2_SEL("timeRange", timeRange)).duration_flags;
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_MPAdTimeRange_timeRange_duration_epoch(void *obj) {
-  return objc2_send_struct_CMTimeRange(obj, "timeRange").duration_epoch;
+  return objc2_send_struct_CMTimeRange(obj, OBJC2_SEL("timeRange", timeRange)).duration_epoch;
 }
 
 MOONBIT_FFI_EXPORT
@@ -261,7 +278,7 @@ int64_t objc2_MPAdTimeRange_timeRange_pack(void *obj) {
   objc2_set_lane_i64(5, 0);
   objc2_set_lane_i64(6, 0);
   objc2_set_lane_i64(7, 0);
-  objc2_struct_CMTimeRange s = objc2_send_struct_CMTimeRange(obj, "timeRange");
+  objc2_struct_CMTimeRange s = objc2_send_struct_CMTimeRange(obj, OBJC2_SEL("timeRange", timeRange));
   objc2_set_lane_i64(1, (int64_t)(int32_t)(s.start_timescale));
   objc2_set_lane_i64(2, (int64_t)(int32_t)(s.start_flags));
   objc2_set_lane_i64(3, (int64_t)(s.start_epoch));
@@ -275,18 +292,13 @@ int64_t objc2_MPAdTimeRange_timeRange_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MPAdTimeRange_setTimeRange_(void *obj, int64_t start_value, int32_t start_timescale, uint32_t start_flags, int64_t start_epoch, int64_t duration_value, int32_t duration_timescale, uint32_t duration_flags, int64_t duration_epoch) {
-  objc2_send_void_struct_CMTimeRange(obj, "setTimeRange:", start_value, start_timescale, start_flags, start_epoch, duration_value, duration_timescale, duration_flags, duration_epoch);
+  objc2_send_void_struct_CMTimeRange(obj, OBJC2_SEL("setTimeRange:", setTimeRange:), start_value, start_timescale, start_flags, start_epoch, duration_value, duration_timescale, duration_flags, duration_epoch);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MPAdTimeRange_initWithTimeRange_(void *obj, int64_t time_range_start_value, int32_t time_range_start_timescale, uint32_t time_range_start_flags, int64_t time_range_start_epoch, int64_t time_range_duration_value, int32_t time_range_duration_timescale, uint32_t time_range_duration_flags, int64_t time_range_duration_epoch) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithTimeRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithTimeRange:", initWithTimeRange:);
   objc2_struct_CMTimeRange time_range;
   time_range.start_value = time_range_start_value;
   time_range.start_timescale = time_range_start_timescale;
@@ -305,12 +317,7 @@ void *objc2_MPAdTimeRange_initWithTimeRange_(void *obj, int64_t time_range_start
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MPRemoteCommand_addTarget_action_(void *obj, void *target, void *action) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addTarget:action:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addTarget:action:", addTarget:action:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(target), action);
@@ -320,12 +327,7 @@ void objc2_MPRemoteCommand_addTarget_action_(void *obj, void *target, void *acti
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MPRemoteCommand_removeTarget_action_(void *obj, void *target, void *action) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("removeTarget:action:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("removeTarget:action:", removeTarget:action:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(target), action);
@@ -335,42 +337,27 @@ void objc2_MPRemoteCommand_removeTarget_action_(void *obj, void *target, void *a
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MPMoviePlayerController_setFullscreen_animated_(void *obj, int32_t fullscreen, int32_t animated) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setFullscreen:animated:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setFullscreen:animated:", setFullscreen:animated:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, objc2_BOOL, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (objc2_BOOL)fullscreen, (objc2_BOOL)animated);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (objc2_BOOL)(fullscreen != 0), (objc2_BOOL)(animated != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MPMoviePlayerController_thumbnailImageAtTime_timeOption_(void *obj, double playback_time, int64_t option) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("thumbnailImageAtTime:timeOption:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("thumbnailImageAtTime:timeOption:", thumbnailImageAtTime:timeOption:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, double, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, playback_time, option), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, playback_time, option)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MPVolumeView_volumeSliderRectForBounds__f0(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("volumeSliderRectForBounds:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("volumeSliderRectForBounds:", volumeSliderRectForBounds:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -378,18 +365,13 @@ double objc2_MPVolumeView_volumeSliderRectForBounds__f0(void *obj, double bounds
   bounds.f3 = bounds_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, bounds).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, bounds).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MPVolumeView_volumeSliderRectForBounds__f1(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("volumeSliderRectForBounds:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("volumeSliderRectForBounds:", volumeSliderRectForBounds:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -397,18 +379,13 @@ double objc2_MPVolumeView_volumeSliderRectForBounds__f1(void *obj, double bounds
   bounds.f3 = bounds_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, bounds).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, bounds).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MPVolumeView_volumeSliderRectForBounds__f2(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("volumeSliderRectForBounds:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("volumeSliderRectForBounds:", volumeSliderRectForBounds:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -416,18 +393,13 @@ double objc2_MPVolumeView_volumeSliderRectForBounds__f2(void *obj, double bounds
   bounds.f3 = bounds_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, bounds).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, bounds).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MPVolumeView_volumeSliderRectForBounds__f3(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("volumeSliderRectForBounds:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("volumeSliderRectForBounds:", volumeSliderRectForBounds:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -435,18 +407,13 @@ double objc2_MPVolumeView_volumeSliderRectForBounds__f3(void *obj, double bounds
   bounds.f3 = bounds_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, bounds).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, bounds).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MPVolumeView_volumeSliderRectForBounds__pack(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("volumeSliderRectForBounds:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("volumeSliderRectForBounds:", volumeSliderRectForBounds:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -457,7 +424,7 @@ double objc2_MPVolumeView_volumeSliderRectForBounds__pack(void *obj, double boun
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, bounds);
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, bounds);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -468,12 +435,7 @@ double objc2_MPVolumeView_volumeSliderRectForBounds__pack(void *obj, double boun
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MPVolumeView_volumeThumbRectForBounds_volumeSliderRect_value__f0(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3, double rect_f0, double rect_f1, double rect_f2, double rect_f3, double value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("volumeThumbRectForBounds:volumeSliderRect:value:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("volumeThumbRectForBounds:volumeSliderRect:value:", volumeThumbRectForBounds:volumeSliderRect:value:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -486,18 +448,13 @@ double objc2_MPVolumeView_volumeThumbRectForBounds_volumeSliderRect_value__f0(vo
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, objc2_struct_CGRect, float);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, bounds, rect, (float)value).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, bounds, rect, (float)value).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MPVolumeView_volumeThumbRectForBounds_volumeSliderRect_value__f1(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3, double rect_f0, double rect_f1, double rect_f2, double rect_f3, double value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("volumeThumbRectForBounds:volumeSliderRect:value:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("volumeThumbRectForBounds:volumeSliderRect:value:", volumeThumbRectForBounds:volumeSliderRect:value:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -510,18 +467,13 @@ double objc2_MPVolumeView_volumeThumbRectForBounds_volumeSliderRect_value__f1(vo
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, objc2_struct_CGRect, float);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, bounds, rect, (float)value).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, bounds, rect, (float)value).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MPVolumeView_volumeThumbRectForBounds_volumeSliderRect_value__f2(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3, double rect_f0, double rect_f1, double rect_f2, double rect_f3, double value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("volumeThumbRectForBounds:volumeSliderRect:value:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("volumeThumbRectForBounds:volumeSliderRect:value:", volumeThumbRectForBounds:volumeSliderRect:value:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -534,18 +486,13 @@ double objc2_MPVolumeView_volumeThumbRectForBounds_volumeSliderRect_value__f2(vo
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, objc2_struct_CGRect, float);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, bounds, rect, (float)value).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, bounds, rect, (float)value).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MPVolumeView_volumeThumbRectForBounds_volumeSliderRect_value__f3(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3, double rect_f0, double rect_f1, double rect_f2, double rect_f3, double value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("volumeThumbRectForBounds:volumeSliderRect:value:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("volumeThumbRectForBounds:volumeSliderRect:value:", volumeThumbRectForBounds:volumeSliderRect:value:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -558,18 +505,13 @@ double objc2_MPVolumeView_volumeThumbRectForBounds_volumeSliderRect_value__f3(vo
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, objc2_struct_CGRect, float);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, bounds, rect, (float)value).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, bounds, rect, (float)value).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MPVolumeView_volumeThumbRectForBounds_volumeSliderRect_value__pack(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3, double rect_f0, double rect_f1, double rect_f2, double rect_f3, double value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("volumeThumbRectForBounds:volumeSliderRect:value:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("volumeThumbRectForBounds:volumeSliderRect:value:", volumeThumbRectForBounds:volumeSliderRect:value:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -585,7 +527,7 @@ double objc2_MPVolumeView_volumeThumbRectForBounds_volumeSliderRect_value__pack(
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, objc2_struct_CGRect, float);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, bounds, rect, (float)value);
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, bounds, rect, (float)value);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -596,12 +538,7 @@ double objc2_MPVolumeView_volumeThumbRectForBounds_volumeSliderRect_value__pack(
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MPVolumeView_routeButtonRectForBounds__f0(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("routeButtonRectForBounds:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("routeButtonRectForBounds:", routeButtonRectForBounds:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -609,18 +546,13 @@ double objc2_MPVolumeView_routeButtonRectForBounds__f0(void *obj, double bounds_
   bounds.f3 = bounds_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, bounds).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, bounds).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MPVolumeView_routeButtonRectForBounds__f1(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("routeButtonRectForBounds:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("routeButtonRectForBounds:", routeButtonRectForBounds:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -628,18 +560,13 @@ double objc2_MPVolumeView_routeButtonRectForBounds__f1(void *obj, double bounds_
   bounds.f3 = bounds_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, bounds).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, bounds).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MPVolumeView_routeButtonRectForBounds__f2(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("routeButtonRectForBounds:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("routeButtonRectForBounds:", routeButtonRectForBounds:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -647,18 +574,13 @@ double objc2_MPVolumeView_routeButtonRectForBounds__f2(void *obj, double bounds_
   bounds.f3 = bounds_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, bounds).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, bounds).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MPVolumeView_routeButtonRectForBounds__f3(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("routeButtonRectForBounds:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("routeButtonRectForBounds:", routeButtonRectForBounds:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -666,18 +588,13 @@ double objc2_MPVolumeView_routeButtonRectForBounds__f3(void *obj, double bounds_
   bounds.f3 = bounds_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, bounds).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, bounds).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MPVolumeView_routeButtonRectForBounds__pack(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("routeButtonRectForBounds:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("routeButtonRectForBounds:", routeButtonRectForBounds:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -688,7 +605,7 @@ double objc2_MPVolumeView_routeButtonRectForBounds__pack(void *obj, double bound
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, bounds);
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, bounds);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -705,12 +622,7 @@ int64_t objc2_MPVolumeView_userInterfaceLayoutDirectionForSemanticContentAttribu
     objc2_c_ = (void *)objc_getClass("MPVolumeView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:", userInterfaceLayoutDirectionForSemanticContentAttribute:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, attribute);
@@ -726,12 +638,7 @@ int64_t objc2_MPVolumeView_userInterfaceLayoutDirectionForSemanticContentAttribu
     objc2_c_ = (void *)objc_getClass("MPVolumeView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:", userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, semantic_content_attribute, layout_direction);
@@ -747,12 +654,7 @@ void objc2_MPVolumeView_animateWithDuration_delay_options_animations_completion_
     objc2_c_ = (void *)objc_getClass("MPVolumeView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:options:animations:completion:", animateWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -768,12 +670,7 @@ void objc2_MPVolumeView_animateWithDuration_animations_completion_(double durati
     objc2_c_ = (void *)objc_getClass("MPVolumeView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:completion:", animateWithDuration:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -789,12 +686,7 @@ void objc2_MPVolumeView_animateWithDuration_animations_(double duration, void *a
     objc2_c_ = (void *)objc_getClass("MPVolumeView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:", animateWithDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations));
@@ -810,12 +702,7 @@ void objc2_MPVolumeView_animateWithSpringDuration_bounce_initialSpringVelocity_d
     objc2_c_ = (void *)objc_getClass("MPVolumeView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:", animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, bounce, velocity, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -831,12 +718,7 @@ void objc2_MPVolumeView_animateWithDuration_delay_usingSpringWithDamping_initial
     objc2_c_ = (void *)objc_getClass("MPVolumeView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:", animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, damping_ratio, velocity, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -852,12 +734,7 @@ void objc2_MPVolumeView_transitionWithView_duration_options_animations_completio
     objc2_c_ = (void *)objc_getClass("MPVolumeView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionWithView:duration:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionWithView:duration:options:animations:completion:", transitionWithView:duration:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(view), duration, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -873,12 +750,7 @@ void objc2_MPVolumeView_transitionFromView_toView_duration_options_completion_(v
     objc2_c_ = (void *)objc_getClass("MPVolumeView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionFromView:toView:duration:options:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionFromView:toView:duration:options:completion:", transitionFromView:toView:duration:options:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, double, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(from_view), objc2_unwrap(to_view), duration, (uint64_t)options, objc2_unwrap(completion));
@@ -894,12 +766,7 @@ void objc2_MPVolumeView_performSystemAnimation_onViews_options_animations_comple
     objc2_c_ = (void *)objc_getClass("MPVolumeView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("performSystemAnimation:onViews:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("performSystemAnimation:onViews:options:animations:completion:", performSystemAnimation:onViews:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, void *, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)animation, objc2_unwrap(views), (uint64_t)options, objc2_unwrap(parallel_animations), objc2_unwrap(completion));
@@ -915,15 +782,10 @@ void objc2_MPVolumeView_modifyAnimationsWithRepeatCount_autoreverses_animations_
     objc2_c_ = (void *)objc_getClass("MPVolumeView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("modifyAnimationsWithRepeatCount:autoreverses:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("modifyAnimationsWithRepeatCount:autoreverses:animations:", modifyAnimationsWithRepeatCount:autoreverses:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, objc2_BOOL, void *);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)autoreverses, objc2_unwrap(animations));
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)(autoreverses != 0), objc2_unwrap(animations));
   OBJC2_END_CATCH_VOID
 }
 
@@ -936,12 +798,7 @@ void objc2_MPVolumeView_animateKeyframesWithDuration_delay_options_animations_co
     objc2_c_ = (void *)objc_getClass("MPVolumeView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateKeyframesWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateKeyframesWithDuration:delay:options:animations:completion:", animateKeyframesWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -957,12 +814,7 @@ void objc2_MPVolumeView_addKeyframeWithRelativeStartTime_relativeDuration_animat
     objc2_c_ = (void *)objc_getClass("MPVolumeView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addKeyframeWithRelativeStartTime:relativeDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addKeyframeWithRelativeStartTime:relativeDuration:animations:", addKeyframeWithRelativeStartTime:relativeDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, frame_start_time, frame_duration, objc2_unwrap(animations));
@@ -978,12 +830,7 @@ void objc2_MPVolumeView_beginAnimations_context_(void *animation_id, void *conte
     objc2_c_ = (void *)objc_getClass("MPVolumeView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("beginAnimations:context:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("beginAnimations:context:", beginAnimations:context:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(animation_id), context);
@@ -999,12 +846,7 @@ void objc2_MPVolumeView_setAnimationWillStartSelector_(void *selector) {
     objc2_c_ = (void *)objc_getClass("MPVolumeView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationWillStartSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationWillStartSelector:", setAnimationWillStartSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -1020,12 +862,7 @@ void objc2_MPVolumeView_setAnimationDidStopSelector_(void *selector) {
     objc2_c_ = (void *)objc_getClass("MPVolumeView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDidStopSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDidStopSelector:", setAnimationDidStopSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -1041,12 +878,7 @@ void objc2_MPVolumeView_setAnimationDuration_(double duration) {
     objc2_c_ = (void *)objc_getClass("MPVolumeView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDuration:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDuration:", setAnimationDuration:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration);
@@ -1062,12 +894,7 @@ void objc2_MPVolumeView_setAnimationDelay_(double delay) {
     objc2_c_ = (void *)objc_getClass("MPVolumeView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDelay:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDelay:", setAnimationDelay:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, delay);
@@ -1083,12 +910,7 @@ void objc2_MPVolumeView_setAnimationRepeatCount_(double repeat_count) {
     objc2_c_ = (void *)objc_getClass("MPVolumeView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationRepeatCount:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationRepeatCount:", setAnimationRepeatCount:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, float);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)repeat_count);
@@ -1104,15 +926,10 @@ void objc2_MPVolumeView_setAnimationTransition_forView_cache_(int64_t transition
     objc2_c_ = (void *)objc_getClass("MPVolumeView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationTransition:forView:cache:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationTransition:forView:cache:", setAnimationTransition:forView:cache:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, void *, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)cache);
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)(cache != 0));
   OBJC2_END_CATCH_VOID
 }
 

@@ -15,20 +15,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -58,66 +89,62 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
+typedef struct {
+  double f0;
+  double f1;
+} objc2_struct_CGPoint;
 
+///|
+typedef struct {
+  int64_t location;
+  int64_t length;
+} objc2_struct__NSRange;
+
+///|
+
+///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IMKMouseHandling_mouseDownOnCharacterIndex_coordinate_withModifier_continueTracking_client_(void *obj, int64_t index, double point_f0, double point_f1, int64_t flags, void *keep_tracking, void *sender) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mouseDownOnCharacterIndex:coordinate:withModifier:continueTracking:client:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mouseDownOnCharacterIndex:coordinate:withModifier:continueTracking:client:", mouseDownOnCharacterIndex:coordinate:withModifier:continueTracking:client:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef objc2_BOOL (*Send)(void *, void *, uint64_t, double, double, uint64_t, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)index, point_f0, point_f1, (uint64_t)flags, keep_tracking, objc2_unwrap(sender)) ? 1 : 0;
+  typedef objc2_BOOL (*Send)(void *, void *, uint64_t, objc2_struct_CGPoint, uint64_t, void *, void *);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)index, point, (uint64_t)flags, keep_tracking, objc2_unwrap(sender)) ? 1 : 0;
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IMKMouseHandling_mouseUpOnCharacterIndex_coordinate_withModifier_client_(void *obj, int64_t index, double point_f0, double point_f1, int64_t flags, void *sender) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mouseUpOnCharacterIndex:coordinate:withModifier:client:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mouseUpOnCharacterIndex:coordinate:withModifier:client:", mouseUpOnCharacterIndex:coordinate:withModifier:client:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef objc2_BOOL (*Send)(void *, void *, uint64_t, double, double, uint64_t, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)index, point_f0, point_f1, (uint64_t)flags, objc2_unwrap(sender)) ? 1 : 0;
+  typedef objc2_BOOL (*Send)(void *, void *, uint64_t, objc2_struct_CGPoint, uint64_t, void *);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)index, point, (uint64_t)flags, objc2_unwrap(sender)) ? 1 : 0;
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IMKMouseHandling_mouseMovedOnCharacterIndex_coordinate_withModifier_client_(void *obj, int64_t index, double point_f0, double point_f1, int64_t flags, void *sender) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mouseMovedOnCharacterIndex:coordinate:withModifier:client:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mouseMovedOnCharacterIndex:coordinate:withModifier:client:", mouseMovedOnCharacterIndex:coordinate:withModifier:client:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef objc2_BOOL (*Send)(void *, void *, uint64_t, double, double, uint64_t, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)index, point_f0, point_f1, (uint64_t)flags, objc2_unwrap(sender)) ? 1 : 0;
+  typedef objc2_BOOL (*Send)(void *, void *, uint64_t, objc2_struct_CGPoint, uint64_t, void *);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)index, point, (uint64_t)flags, objc2_unwrap(sender)) ? 1 : 0;
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IMKServer_initWithName_controllerClass_delegateClass_(void *obj, void *name, void *controller_class_id, void *delegate_class_id) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithName:controllerClass:delegateClass:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithName:controllerClass:delegateClass:", initWithName:controllerClass:delegateClass:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(name), controller_class_id, delegate_class_id), OBJC2_FAMILY_INIT);
@@ -127,27 +154,20 @@ void *objc2_IMKServer_initWithName_controllerClass_delegateClass_(void *obj, voi
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IMKInputController_markForStyle_atRange_(void *obj, int64_t style, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("markForStyle:atRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("markForStyle:atRange:", markForStyle:atRange:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, int64_t, int64_t, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, style, range_location, range_length), OBJC2_FAMILY_OTHER);
+  typedef void * (*Send)(void *, void *, int64_t, objc2_struct__NSRange);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, style, range)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_IMKInputController_doCommandBySelector_commandDictionary_(void *obj, void *a_selector, void *info_dictionary) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("doCommandBySelector:commandDictionary:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("doCommandBySelector:commandDictionary:", doCommandBySelector:commandDictionary:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, a_selector, objc2_unwrap(info_dictionary));
@@ -157,12 +177,7 @@ void objc2_IMKInputController_doCommandBySelector_commandDictionary_(void *obj, 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSObject_InputMethodKit_inputText_key_modifiers_client_(void *obj, void *string, int64_t key_code, int64_t flags, void *sender) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("inputText:key:modifiers:client:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("inputText:key:modifiers:client:", inputText:key:modifiers:client:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, int64_t, uint64_t, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(string), key_code, (uint64_t)flags, objc2_unwrap(sender)) ? 1 : 0;
@@ -172,12 +187,7 @@ int32_t objc2_NSObject_InputMethodKit_inputText_key_modifiers_client_(void *obj,
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NSObject_InputMethodKit_didCommandBySelector_client_(void *obj, void *a_selector, void *sender) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("didCommandBySelector:client:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("didCommandBySelector:client:", didCommandBySelector:client:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, a_selector, objc2_unwrap(sender)) ? 1 : 0;

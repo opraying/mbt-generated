@@ -17,20 +17,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -60,13 +91,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
-
 /* IOBluetoothValidateHardwareWithDescription: not on every platform; resolved at run time. */
 static int32_t objc2_na_IOBluetoothValidateHardwareWithDescription(void *cancel_button_title, void *description_text) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_IOBluetoothValidateHardwareWithDescription;
@@ -86,12 +110,7 @@ static void *objc2_wk_IOBluetoothGetDeviceSelectorController;
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOBluetoothDeviceSelectorController_beginSheetModalForWindow_modalDelegate_didEndSelector_contextInfo_(void *obj, void *sheet_window, void *modal_delegate, void *did_end_selector, void *context_info) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("beginSheetModalForWindow:modalDelegate:didEndSelector:contextInfo:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("beginSheetModalForWindow:modalDelegate:didEndSelector:contextInfo:", beginSheetModalForWindow:modalDelegate:didEndSelector:contextInfo:);
   OBJC2_TRY
   typedef int32_t (*Send)(void *, void *, void *, void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(sheet_window), objc2_unwrap(modal_delegate), did_end_selector, context_info);
@@ -101,12 +120,7 @@ int32_t objc2_IOBluetoothDeviceSelectorController_beginSheetModalForWindow_modal
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_IOBluetoothDeviceSelectorController_setSearchAttributes_(void *obj, void *search_attributes) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setSearchAttributes:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setSearchAttributes:", setSearchAttributes:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, search_attributes);
@@ -116,12 +130,7 @@ void objc2_IOBluetoothDeviceSelectorController_setSearchAttributes_(void *obj, v
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IOBluetoothDeviceSelectorController_getSearchAttributes(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getSearchAttributes");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getSearchAttributes", getSearchAttributes);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -131,12 +140,7 @@ void *objc2_IOBluetoothDeviceSelectorController_getSearchAttributes(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_IOBluetoothPairingController_setSearchAttributes_(void *obj, void *search_attributes) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setSearchAttributes:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setSearchAttributes:", setSearchAttributes:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, search_attributes);
@@ -146,12 +150,7 @@ void objc2_IOBluetoothPairingController_setSearchAttributes_(void *obj, void *se
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IOBluetoothPairingController_getSearchAttributes(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getSearchAttributes");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getSearchAttributes", getSearchAttributes);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -167,12 +166,7 @@ int32_t objc2_IOBluetoothServiceBrowserController_browseDevices_options_(void *o
     objc2_c_ = (void *)objc_getClass("IOBluetoothServiceBrowserController");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("browseDevices:options:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("browseDevices:options:", browseDevices:options:);
   void *out_slot_0 = objc2_unwrap(out_record);
   OBJC2_TRY
   typedef int32_t (*Send)(void *, void *, void **, int32_t);
@@ -191,12 +185,7 @@ int32_t objc2_IOBluetoothServiceBrowserController_browseDevicesAsSheetForWindow_
     objc2_c_ = (void *)objc_getClass("IOBluetoothServiceBrowserController");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("browseDevicesAsSheetForWindow:options:window:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("browseDevicesAsSheetForWindow:options:window:", browseDevicesAsSheetForWindow:options:window:);
   void *out_slot_0 = objc2_unwrap(out_record);
   OBJC2_TRY
   typedef int32_t (*Send)(void *, void *, void **, int32_t, void *);
@@ -215,27 +204,17 @@ void *objc2_IOBluetoothServiceBrowserController_withServiceBrowserControllerRef_
     objc2_c_ = (void *)objc_getClass("IOBluetoothServiceBrowserController");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("withServiceBrowserControllerRef:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("withServiceBrowserControllerRef:", withServiceBrowserControllerRef:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, service_browser_controller_ref), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, service_browser_controller_ref)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IOBluetoothServiceBrowserController_getServiceBrowserControllerRef(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getServiceBrowserControllerRef");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getServiceBrowserControllerRef", getServiceBrowserControllerRef);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -245,12 +224,7 @@ void *objc2_IOBluetoothServiceBrowserController_getServiceBrowserControllerRef(v
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOBluetoothServiceBrowserController_discover_(void *obj, void *out_record) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("discover:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("discover:", discover:);
   void *out_slot_0 = objc2_unwrap(out_record);
   OBJC2_TRY
   typedef int32_t (*Send)(void *, void *, void **);
@@ -263,12 +237,7 @@ int32_t objc2_IOBluetoothServiceBrowserController_discover_(void *obj, void *out
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOBluetoothServiceBrowserController_discoverAsSheetForWindow_withRecord_(void *obj, void *sheet_window, void *out_record) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("discoverAsSheetForWindow:withRecord:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("discoverAsSheetForWindow:withRecord:", discoverAsSheetForWindow:withRecord:);
   void *out_slot_0 = objc2_unwrap(out_record);
   OBJC2_TRY
   typedef int32_t (*Send)(void *, void *, void *, void **);
@@ -281,12 +250,7 @@ int32_t objc2_IOBluetoothServiceBrowserController_discoverAsSheetForWindow_withR
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOBluetoothServiceBrowserController_discoverWithDeviceAttributes_serviceList_serviceRecord_(void *obj, void *device_attributes, void *service_array, void *out_record) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("discoverWithDeviceAttributes:serviceList:serviceRecord:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("discoverWithDeviceAttributes:serviceList:serviceRecord:", discoverWithDeviceAttributes:serviceList:serviceRecord:);
   void *out_slot_0 = objc2_unwrap(out_record);
   OBJC2_TRY
   typedef int32_t (*Send)(void *, void *, void *, void *, void **);
@@ -299,12 +263,7 @@ int32_t objc2_IOBluetoothServiceBrowserController_discoverWithDeviceAttributes_s
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOBluetoothServiceBrowserController_beginSheetModalForWindow_modalDelegate_didEndSelector_contextInfo_(void *obj, void *sheet_window, void *modal_delegate, void *did_end_selector, void *context_info) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("beginSheetModalForWindow:modalDelegate:didEndSelector:contextInfo:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("beginSheetModalForWindow:modalDelegate:didEndSelector:contextInfo:", beginSheetModalForWindow:modalDelegate:didEndSelector:contextInfo:);
   OBJC2_TRY
   typedef int32_t (*Send)(void *, void *, void *, void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(sheet_window), objc2_unwrap(modal_delegate), did_end_selector, context_info);
@@ -314,12 +273,7 @@ int32_t objc2_IOBluetoothServiceBrowserController_beginSheetModalForWindow_modal
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_IOBluetoothServiceBrowserController_setSearchAttributes_(void *obj, void *search_attributes) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setSearchAttributes:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setSearchAttributes:", setSearchAttributes:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, search_attributes);
@@ -329,12 +283,7 @@ void objc2_IOBluetoothServiceBrowserController_setSearchAttributes_(void *obj, v
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IOBluetoothServiceBrowserController_getSearchAttributes(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getSearchAttributes");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getSearchAttributes", getSearchAttributes);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -344,12 +293,7 @@ void *objc2_IOBluetoothServiceBrowserController_getSearchAttributes(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOBluetoothObjectPushUIController_beginSheetModalForWindow_modalDelegate_didEndSelector_contextInfo_(void *obj, void *sheet_window, void *modal_delegate, void *did_end_selector, void *context_info) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("beginSheetModalForWindow:modalDelegate:didEndSelector:contextInfo:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("beginSheetModalForWindow:modalDelegate:didEndSelector:contextInfo:", beginSheetModalForWindow:modalDelegate:didEndSelector:contextInfo:);
   OBJC2_TRY
   typedef int32_t (*Send)(void *, void *, void *, void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(sheet_window), objc2_unwrap(modal_delegate), did_end_selector, context_info);

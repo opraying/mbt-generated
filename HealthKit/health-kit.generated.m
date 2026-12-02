@@ -17,20 +17,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -58,13 +89,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_ERR_VOID }
 #define OBJC2_END_CATCH_ZERO(ty) }
 #define OBJC2_END_CATCH_VOID }
-#endif
-
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
 #endif
 
 typedef struct {
@@ -166,12 +190,7 @@ static void *objc2_wk_HKMaximumScoreForPHQ9AssessmentRisk;
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_HKWorkoutSessionDelegate_workoutSession_didChangeToState_fromState_date_(void *obj, void *workout_session, int64_t to_state, int64_t from_state, void *date) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("workoutSession:didChangeToState:fromState:date:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("workoutSession:didChangeToState:fromState:date:", workoutSession:didChangeToState:fromState:date:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, int64_t, int64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(workout_session), to_state, from_state, objc2_unwrap(date));
@@ -187,15 +206,10 @@ void *objc2_HKStateOfMind_stateOfMindWithDate_kind_valence_labels_associations_(
     objc2_c_ = (void *)objc_getClass("HKStateOfMind");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("stateOfMindWithDate:kind:valence:labels:associations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("stateOfMindWithDate:kind:valence:labels:associations:", stateOfMindWithDate:kind:valence:labels:associations:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, int64_t, double, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(date), kind, valence, objc2_unwrap(labels), objc2_unwrap(associations)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(date), kind, valence, objc2_unwrap(labels), objc2_unwrap(associations))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -208,15 +222,10 @@ void *objc2_HKStateOfMind_stateOfMindWithDate_kind_valence_labels_associations_m
     objc2_c_ = (void *)objc_getClass("HKStateOfMind");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("stateOfMindWithDate:kind:valence:labels:associations:metadata:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("stateOfMindWithDate:kind:valence:labels:associations:metadata:", stateOfMindWithDate:kind:valence:labels:associations:metadata:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, int64_t, double, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(date), kind, valence, objc2_unwrap(labels), objc2_unwrap(associations), objc2_unwrap(metadata)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(date), kind, valence, objc2_unwrap(labels), objc2_unwrap(associations), objc2_unwrap(metadata))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -229,15 +238,10 @@ void *objc2_HKWorkout_workoutWithActivityType_startDate_endDate_workoutEvents_to
     objc2_c_ = (void *)objc_getClass("HKWorkout");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("workoutWithActivityType:startDate:endDate:workoutEvents:totalEnergyBurned:totalDistance:metadata:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("workoutWithActivityType:startDate:endDate:workoutEvents:totalEnergyBurned:totalDistance:metadata:", workoutWithActivityType:startDate:endDate:workoutEvents:totalEnergyBurned:totalDistance:metadata:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, void *, void *, void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)workout_activity_type, objc2_unwrap(start_date), objc2_unwrap(end_date), objc2_unwrap(workout_events), objc2_unwrap(total_energy_burned), objc2_unwrap(total_distance), objc2_unwrap(metadata)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)workout_activity_type, objc2_unwrap(start_date), objc2_unwrap(end_date), objc2_unwrap(workout_events), objc2_unwrap(total_energy_burned), objc2_unwrap(total_distance), objc2_unwrap(metadata))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -250,15 +254,10 @@ void *objc2_HKWorkout_workoutWithActivityType_startDate_endDate_workoutEvents_to
     objc2_c_ = (void *)objc_getClass("HKWorkout");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("workoutWithActivityType:startDate:endDate:workoutEvents:totalEnergyBurned:totalDistance:device:metadata:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("workoutWithActivityType:startDate:endDate:workoutEvents:totalEnergyBurned:totalDistance:device:metadata:", workoutWithActivityType:startDate:endDate:workoutEvents:totalEnergyBurned:totalDistance:device:metadata:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, void *, void *, void *, void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)workout_activity_type, objc2_unwrap(start_date), objc2_unwrap(end_date), objc2_unwrap(workout_events), objc2_unwrap(total_energy_burned), objc2_unwrap(total_distance), objc2_unwrap(device), objc2_unwrap(metadata)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)workout_activity_type, objc2_unwrap(start_date), objc2_unwrap(end_date), objc2_unwrap(workout_events), objc2_unwrap(total_energy_burned), objc2_unwrap(total_distance), objc2_unwrap(device), objc2_unwrap(metadata))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -271,15 +270,10 @@ void *objc2_HKWorkout_workoutWithActivityType_startDate_endDate_duration_totalEn
     objc2_c_ = (void *)objc_getClass("HKWorkout");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("workoutWithActivityType:startDate:endDate:duration:totalEnergyBurned:totalDistance:metadata:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("workoutWithActivityType:startDate:endDate:duration:totalEnergyBurned:totalDistance:metadata:", workoutWithActivityType:startDate:endDate:duration:totalEnergyBurned:totalDistance:metadata:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, void *, void *, double, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)workout_activity_type, objc2_unwrap(start_date), objc2_unwrap(end_date), duration, objc2_unwrap(total_energy_burned), objc2_unwrap(total_distance), objc2_unwrap(metadata)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)workout_activity_type, objc2_unwrap(start_date), objc2_unwrap(end_date), duration, objc2_unwrap(total_energy_burned), objc2_unwrap(total_distance), objc2_unwrap(metadata))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -292,15 +286,10 @@ void *objc2_HKWorkout_workoutWithActivityType_startDate_endDate_duration_totalEn
     objc2_c_ = (void *)objc_getClass("HKWorkout");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("workoutWithActivityType:startDate:endDate:duration:totalEnergyBurned:totalDistance:device:metadata:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("workoutWithActivityType:startDate:endDate:duration:totalEnergyBurned:totalDistance:device:metadata:", workoutWithActivityType:startDate:endDate:duration:totalEnergyBurned:totalDistance:device:metadata:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, void *, void *, double, void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)workout_activity_type, objc2_unwrap(start_date), objc2_unwrap(end_date), duration, objc2_unwrap(total_energy_burned), objc2_unwrap(total_distance), objc2_unwrap(device), objc2_unwrap(metadata)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)workout_activity_type, objc2_unwrap(start_date), objc2_unwrap(end_date), duration, objc2_unwrap(total_energy_burned), objc2_unwrap(total_distance), objc2_unwrap(device), objc2_unwrap(metadata))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -313,15 +302,10 @@ void *objc2_HKWorkout_workoutWithActivityType_startDate_endDate_workoutEvents_to
     objc2_c_ = (void *)objc_getClass("HKWorkout");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("workoutWithActivityType:startDate:endDate:workoutEvents:totalEnergyBurned:totalDistance:totalSwimmingStrokeCount:device:metadata:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("workoutWithActivityType:startDate:endDate:workoutEvents:totalEnergyBurned:totalDistance:totalSwimmingStrokeCount:device:metadata:", workoutWithActivityType:startDate:endDate:workoutEvents:totalEnergyBurned:totalDistance:totalSwimmingStrokeCount:device:metadata:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, void *, void *, void *, void *, void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)workout_activity_type, objc2_unwrap(start_date), objc2_unwrap(end_date), objc2_unwrap(workout_events), objc2_unwrap(total_energy_burned), objc2_unwrap(total_distance), objc2_unwrap(total_swimming_stroke_count), objc2_unwrap(device), objc2_unwrap(metadata)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)workout_activity_type, objc2_unwrap(start_date), objc2_unwrap(end_date), objc2_unwrap(workout_events), objc2_unwrap(total_energy_burned), objc2_unwrap(total_distance), objc2_unwrap(total_swimming_stroke_count), objc2_unwrap(device), objc2_unwrap(metadata))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -334,27 +318,17 @@ void *objc2_HKWorkout_workoutWithActivityType_startDate_endDate_workoutEvents_to
     objc2_c_ = (void *)objc_getClass("HKWorkout");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("workoutWithActivityType:startDate:endDate:workoutEvents:totalEnergyBurned:totalDistance:totalFlightsClimbed:device:metadata:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("workoutWithActivityType:startDate:endDate:workoutEvents:totalEnergyBurned:totalDistance:totalFlightsClimbed:device:metadata:", workoutWithActivityType:startDate:endDate:workoutEvents:totalEnergyBurned:totalDistance:totalFlightsClimbed:device:metadata:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, void *, void *, void *, void *, void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)workout_activity_type, objc2_unwrap(start_date), objc2_unwrap(end_date), objc2_unwrap(workout_events), objc2_unwrap(total_energy_burned), objc2_unwrap(total_distance), objc2_unwrap(total_flights_climbed), objc2_unwrap(device), objc2_unwrap(metadata)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)workout_activity_type, objc2_unwrap(start_date), objc2_unwrap(end_date), objc2_unwrap(workout_events), objc2_unwrap(total_energy_burned), objc2_unwrap(total_distance), objc2_unwrap(total_flights_climbed), objc2_unwrap(device), objc2_unwrap(metadata))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_HKAnchoredObjectQuery_initWithType_predicate_anchor_limit_resultsHandler_(void *obj, void *type_, void *predicate, void *anchor, int64_t limit, void *handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithType:predicate:anchor:limit:resultsHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithType:predicate:anchor:limit:resultsHandler:", initWithType:predicate:anchor:limit:resultsHandler:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, uint64_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(type_), objc2_unwrap(predicate), objc2_unwrap(anchor), (uint64_t)limit, objc2_unwrap(handler)), OBJC2_FAMILY_INIT);
@@ -364,16 +338,11 @@ void *objc2_HKAnchoredObjectQuery_initWithType_predicate_anchor_limit_resultsHan
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_HKAudiogramSensitivityTest_initWithSensitivity_type_masked_side_clampingRange_error_(void *obj, void *sensitivity, int64_t type_, int32_t masked, int64_t side, void *clamping_range) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithSensitivity:type:masked:side:clampingRange:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithSensitivity:type:masked:side:clampingRange:error:", initWithSensitivity:type:masked:side:clampingRange:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, int64_t, objc2_BOOL, int64_t, void *, void **);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(sensitivity), type_, (objc2_BOOL)masked, side, objc2_unwrap(clamping_range), &slot);
+  void *r = ((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(sensitivity), type_, (objc2_BOOL)(masked != 0), side, objc2_unwrap(clamping_range), &slot);
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
   return objc2_wrap_returned(r, OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_ERR_RET(0)
@@ -388,15 +357,10 @@ void *objc2_HKCategorySample_categorySampleWithType_value_startDate_endDate_meta
     objc2_c_ = (void *)objc_getClass("HKCategorySample");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("categorySampleWithType:value:startDate:endDate:metadata:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("categorySampleWithType:value:startDate:endDate:metadata:", categorySampleWithType:value:startDate:endDate:metadata:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, int64_t, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(type_), value, objc2_unwrap(start_date), objc2_unwrap(end_date), objc2_unwrap(metadata)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(type_), value, objc2_unwrap(start_date), objc2_unwrap(end_date), objc2_unwrap(metadata))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -409,15 +373,10 @@ void *objc2_HKCategorySample_categorySampleWithType_value_startDate_endDate_(voi
     objc2_c_ = (void *)objc_getClass("HKCategorySample");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("categorySampleWithType:value:startDate:endDate:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("categorySampleWithType:value:startDate:endDate:", categorySampleWithType:value:startDate:endDate:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, int64_t, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(type_), value, objc2_unwrap(start_date), objc2_unwrap(end_date)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(type_), value, objc2_unwrap(start_date), objc2_unwrap(end_date))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -430,15 +389,10 @@ void *objc2_HKCategorySample_categorySampleWithType_value_startDate_endDate_devi
     objc2_c_ = (void *)objc_getClass("HKCategorySample");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("categorySampleWithType:value:startDate:endDate:device:metadata:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("categorySampleWithType:value:startDate:endDate:device:metadata:", categorySampleWithType:value:startDate:endDate:device:metadata:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, int64_t, void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(type_), value, objc2_unwrap(start_date), objc2_unwrap(end_date), objc2_unwrap(device), objc2_unwrap(metadata)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(type_), value, objc2_unwrap(start_date), objc2_unwrap(end_date), objc2_unwrap(device), objc2_unwrap(metadata))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -451,18 +405,13 @@ void *objc2_HKCDADocumentSample_CDADocumentSampleWithData_startDate_endDate_meta
     objc2_c_ = (void *)objc_getClass("HKCDADocumentSample");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("CDADocumentSampleWithData:startDate:endDate:metadata:validationError:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("CDADocumentSampleWithData:startDate:endDate:metadata:validationError:", CDADocumentSampleWithData:startDate:endDate:metadata:validationError:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void **);
-  void *r = ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(document_data), objc2_unwrap(start_date), objc2_unwrap(end_date), objc2_unwrap(metadata), &slot);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(document_data), objc2_unwrap(start_date), objc2_unwrap(end_date), objc2_unwrap(metadata), &slot));
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_ERR_RET(0)
 }
 
@@ -475,15 +424,10 @@ void *objc2_HKVisionPrescription_prescriptionWithType_dateIssued_expirationDate_
     objc2_c_ = (void *)objc_getClass("HKVisionPrescription");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("prescriptionWithType:dateIssued:expirationDate:device:metadata:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("prescriptionWithType:dateIssued:expirationDate:device:metadata:", prescriptionWithType:dateIssued:expirationDate:device:metadata:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)type_, objc2_unwrap(date_issued), objc2_unwrap(expiration_date), objc2_unwrap(device), objc2_unwrap(metadata)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)type_, objc2_unwrap(date_issued), objc2_unwrap(expiration_date), objc2_unwrap(device), objc2_unwrap(metadata))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -496,15 +440,10 @@ void *objc2_HKContactsPrescription_prescriptionWithRightEyeSpecification_leftEye
     objc2_c_ = (void *)objc_getClass("HKContactsPrescription");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("prescriptionWithRightEyeSpecification:leftEyeSpecification:brand:dateIssued:expirationDate:device:metadata:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("prescriptionWithRightEyeSpecification:leftEyeSpecification:brand:dateIssued:expirationDate:device:metadata:", prescriptionWithRightEyeSpecification:leftEyeSpecification:brand:dateIssued:expirationDate:device:metadata:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(right_eye_specification), objc2_unwrap(left_eye_specification), objc2_unwrap(brand), objc2_unwrap(date_issued), objc2_unwrap(expiration_date), objc2_unwrap(device), objc2_unwrap(metadata)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(right_eye_specification), objc2_unwrap(left_eye_specification), objc2_unwrap(brand), objc2_unwrap(date_issued), objc2_unwrap(expiration_date), objc2_unwrap(device), objc2_unwrap(metadata))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -517,15 +456,10 @@ void *objc2_HKCorrelation_correlationWithType_startDate_endDate_objects_device_m
     objc2_c_ = (void *)objc_getClass("HKCorrelation");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("correlationWithType:startDate:endDate:objects:device:metadata:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("correlationWithType:startDate:endDate:objects:device:metadata:", correlationWithType:startDate:endDate:objects:device:metadata:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(correlation_type), objc2_unwrap(start_date), objc2_unwrap(end_date), objc2_unwrap(objects), objc2_unwrap(device), objc2_unwrap(metadata)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(correlation_type), objc2_unwrap(start_date), objc2_unwrap(end_date), objc2_unwrap(objects), objc2_unwrap(device), objc2_unwrap(metadata))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -538,15 +472,10 @@ void *objc2_HKQuantitySample_quantitySampleWithType_quantity_startDate_endDate_d
     objc2_c_ = (void *)objc_getClass("HKQuantitySample");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("quantitySampleWithType:quantity:startDate:endDate:device:metadata:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("quantitySampleWithType:quantity:startDate:endDate:device:metadata:", quantitySampleWithType:quantity:startDate:endDate:device:metadata:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(quantity_type), objc2_unwrap(quantity), objc2_unwrap(start_date), objc2_unwrap(end_date), objc2_unwrap(device), objc2_unwrap(metadata)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(quantity_type), objc2_unwrap(quantity), objc2_unwrap(start_date), objc2_unwrap(end_date), objc2_unwrap(device), objc2_unwrap(metadata))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -559,15 +488,10 @@ void *objc2_HKCumulativeQuantitySample_quantitySampleWithType_quantity_startDate
     objc2_c_ = (void *)objc_getClass("HKCumulativeQuantitySample");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("quantitySampleWithType:quantity:startDate:endDate:device:metadata:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("quantitySampleWithType:quantity:startDate:endDate:device:metadata:", quantitySampleWithType:quantity:startDate:endDate:device:metadata:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(quantity_type), objc2_unwrap(quantity), objc2_unwrap(start_date), objc2_unwrap(end_date), objc2_unwrap(device), objc2_unwrap(metadata)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(quantity_type), objc2_unwrap(quantity), objc2_unwrap(start_date), objc2_unwrap(end_date), objc2_unwrap(device), objc2_unwrap(metadata))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -580,27 +504,17 @@ void *objc2_HKCumulativeQuantitySeriesSample_quantitySampleWithType_quantity_sta
     objc2_c_ = (void *)objc_getClass("HKCumulativeQuantitySeriesSample");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("quantitySampleWithType:quantity:startDate:endDate:device:metadata:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("quantitySampleWithType:quantity:startDate:endDate:device:metadata:", quantitySampleWithType:quantity:startDate:endDate:device:metadata:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(quantity_type), objc2_unwrap(quantity), objc2_unwrap(start_date), objc2_unwrap(end_date), objc2_unwrap(device), objc2_unwrap(metadata)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(quantity_type), objc2_unwrap(quantity), objc2_unwrap(start_date), objc2_unwrap(end_date), objc2_unwrap(device), objc2_unwrap(metadata))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_HKDevice_initWithName_manufacturer_model_hardwareVersion_firmwareVersion_softwareVersion_localIdentifier_UDIDeviceIdentifier_(void *obj, void *name, void *manufacturer, void *model, void *hardware_version, void *firmware_version, void *software_version, void *local_identifier, void *udi_device_identifier) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithName:manufacturer:model:hardwareVersion:firmwareVersion:softwareVersion:localIdentifier:UDIDeviceIdentifier:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithName:manufacturer:model:hardwareVersion:firmwareVersion:softwareVersion:localIdentifier:UDIDeviceIdentifier:", initWithName:manufacturer:model:hardwareVersion:firmwareVersion:softwareVersion:localIdentifier:UDIDeviceIdentifier:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(name), objc2_unwrap(manufacturer), objc2_unwrap(model), objc2_unwrap(hardware_version), objc2_unwrap(firmware_version), objc2_unwrap(software_version), objc2_unwrap(local_identifier), objc2_unwrap(udi_device_identifier)), OBJC2_FAMILY_INIT);
@@ -616,42 +530,27 @@ void *objc2_HKDiscreteQuantitySample_quantitySampleWithType_quantity_startDate_e
     objc2_c_ = (void *)objc_getClass("HKDiscreteQuantitySample");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("quantitySampleWithType:quantity:startDate:endDate:device:metadata:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("quantitySampleWithType:quantity:startDate:endDate:device:metadata:", quantitySampleWithType:quantity:startDate:endDate:device:metadata:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(quantity_type), objc2_unwrap(quantity), objc2_unwrap(start_date), objc2_unwrap(end_date), objc2_unwrap(device), objc2_unwrap(metadata)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(quantity_type), objc2_unwrap(quantity), objc2_unwrap(start_date), objc2_unwrap(end_date), objc2_unwrap(device), objc2_unwrap(metadata))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_HKDocumentQuery_initWithDocumentType_predicate_limit_sortDescriptors_includeDocumentData_resultsHandler_(void *obj, void *document_type, void *predicate, int64_t limit, void *sort_descriptors, int32_t include_document_data, void *results_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithDocumentType:predicate:limit:sortDescriptors:includeDocumentData:resultsHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithDocumentType:predicate:limit:sortDescriptors:includeDocumentData:resultsHandler:", initWithDocumentType:predicate:limit:sortDescriptors:includeDocumentData:resultsHandler:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, uint64_t, void *, objc2_BOOL, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(document_type), objc2_unwrap(predicate), (uint64_t)limit, objc2_unwrap(sort_descriptors), (objc2_BOOL)include_document_data, objc2_unwrap(results_handler)), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(document_type), objc2_unwrap(predicate), (uint64_t)limit, objc2_unwrap(sort_descriptors), (objc2_BOOL)(include_document_data != 0), objc2_unwrap(results_handler)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_HKGlassesLensSpecification_initWithSphere_cylinder_axis_addPower_vertexDistance_prism_farPupillaryDistance_nearPupillaryDistance_(void *obj, void *sphere, void *cylinder, void *axis, void *add_power, void *vertex_distance, void *prism, void *far_pupillary_distance, void *near_pupillary_distance) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithSphere:cylinder:axis:addPower:vertexDistance:prism:farPupillaryDistance:nearPupillaryDistance:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithSphere:cylinder:axis:addPower:vertexDistance:prism:farPupillaryDistance:nearPupillaryDistance:", initWithSphere:cylinder:axis:addPower:vertexDistance:prism:farPupillaryDistance:nearPupillaryDistance:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(sphere), objc2_unwrap(cylinder), objc2_unwrap(axis), objc2_unwrap(add_power), objc2_unwrap(vertex_distance), objc2_unwrap(prism), objc2_unwrap(far_pupillary_distance), objc2_unwrap(near_pupillary_distance)), OBJC2_FAMILY_INIT);
@@ -667,42 +566,27 @@ void *objc2_HKGlassesPrescription_prescriptionWithRightEyeSpecification_leftEyeS
     objc2_c_ = (void *)objc_getClass("HKGlassesPrescription");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("prescriptionWithRightEyeSpecification:leftEyeSpecification:dateIssued:expirationDate:device:metadata:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("prescriptionWithRightEyeSpecification:leftEyeSpecification:dateIssued:expirationDate:device:metadata:", prescriptionWithRightEyeSpecification:leftEyeSpecification:dateIssued:expirationDate:device:metadata:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(right_eye_specification), objc2_unwrap(left_eye_specification), objc2_unwrap(date_issued), objc2_unwrap(expiration_date), objc2_unwrap(device), objc2_unwrap(metadata)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(right_eye_specification), objc2_unwrap(left_eye_specification), objc2_unwrap(date_issued), objc2_unwrap(expiration_date), objc2_unwrap(device), objc2_unwrap(metadata))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_HKHeartbeatSeriesBuilder_addHeartbeatWithTimeIntervalSinceSeriesStartDate_precededByGap_completion_(void *obj, double time_interval_since_start, int32_t preceded_by_gap, void *completion) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addHeartbeatWithTimeIntervalSinceSeriesStartDate:precededByGap:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addHeartbeatWithTimeIntervalSinceSeriesStartDate:precededByGap:completion:", addHeartbeatWithTimeIntervalSinceSeriesStartDate:precededByGap:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, objc2_BOOL, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, time_interval_since_start, (objc2_BOOL)preceded_by_gap, objc2_unwrap(completion));
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, time_interval_since_start, (objc2_BOOL)(preceded_by_gap != 0), objc2_unwrap(completion));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_HKSampleQuery_initWithSampleType_predicate_limit_sortDescriptors_resultsHandler_(void *obj, void *sample_type, void *predicate, int64_t limit, void *sort_descriptors, void *results_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithSampleType:predicate:limit:sortDescriptors:resultsHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithSampleType:predicate:limit:sortDescriptors:resultsHandler:", initWithSampleType:predicate:limit:sortDescriptors:resultsHandler:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, uint64_t, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(sample_type), objc2_unwrap(predicate), (uint64_t)limit, objc2_unwrap(sort_descriptors), objc2_unwrap(results_handler)), OBJC2_FAMILY_INIT);
@@ -712,12 +596,7 @@ void *objc2_HKSampleQuery_initWithSampleType_predicate_limit_sortDescriptors_res
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_HKSampleQuery_initWithQueryDescriptors_limit_sortDescriptors_resultsHandler_(void *obj, void *query_descriptors, int64_t limit, void *sort_descriptors, void *results_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithQueryDescriptors:limit:sortDescriptors:resultsHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithQueryDescriptors:limit:sortDescriptors:resultsHandler:", initWithQueryDescriptors:limit:sortDescriptors:resultsHandler:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, int64_t, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(query_descriptors), limit, objc2_unwrap(sort_descriptors), objc2_unwrap(results_handler)), OBJC2_FAMILY_INIT);
@@ -727,12 +606,7 @@ void *objc2_HKSampleQuery_initWithQueryDescriptors_limit_sortDescriptors_results
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_HKSourceRevision_initWithSource_version_productType_operatingSystemVersion_(void *obj, void *source, void *version, void *product_type, int64_t operating_system_version_f0, int64_t operating_system_version_f1, int64_t operating_system_version_f2) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithSource:version:productType:operatingSystemVersion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithSource:version:productType:operatingSystemVersion:", initWithSource:version:productType:operatingSystemVersion:);
   objc2_struct_NSOperatingSystemVersion operating_system_version;
   operating_system_version.f0 = operating_system_version_f0;
   operating_system_version.f1 = operating_system_version_f1;
@@ -746,12 +620,7 @@ void *objc2_HKSourceRevision_initWithSource_version_productType_operatingSystemV
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_HKStatisticsCollectionQuery_initWithQuantityType_quantitySamplePredicate_options_anchorDate_intervalComponents_(void *obj, void *quantity_type, void *quantity_sample_predicate, int64_t options, void *anchor_date, void *interval_components) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithQuantityType:quantitySamplePredicate:options:anchorDate:intervalComponents:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithQuantityType:quantitySamplePredicate:options:anchorDate:intervalComponents:", initWithQuantityType:quantitySamplePredicate:options:anchorDate:intervalComponents:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, uint64_t, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(quantity_type), objc2_unwrap(quantity_sample_predicate), (uint64_t)options, objc2_unwrap(anchor_date), objc2_unwrap(interval_components)), OBJC2_FAMILY_INIT);
@@ -761,12 +630,7 @@ void *objc2_HKStatisticsCollectionQuery_initWithQuantityType_quantitySamplePredi
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_HKVisionPrism_initWithVerticalAmount_verticalBase_horizontalAmount_horizontalBase_eye_(void *obj, void *vertical_amount, int64_t vertical_base, void *horizontal_amount, int64_t horizontal_base, int64_t eye) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithVerticalAmount:verticalBase:horizontalAmount:horizontalBase:eye:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithVerticalAmount:verticalBase:horizontalAmount:horizontalBase:eye:", initWithVerticalAmount:verticalBase:horizontalAmount:horizontalBase:eye:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, int64_t, void *, int64_t, int64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(vertical_amount), vertical_base, objc2_unwrap(horizontal_amount), horizontal_base, eye), OBJC2_FAMILY_INIT);

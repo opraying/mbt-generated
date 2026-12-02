@@ -17,20 +17,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -59,24 +90,17 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_ZERO(ty) }
 #define OBJC2_END_CATCH_VOID }
 #endif
-
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
 #include <simd/simd.h>
 
 
-static simd_float4x4 objc2_send_struct_simd_float4x4(void *obj, const char *sel) {
+static simd_float4x4 objc2_send_struct_simd_float4x4(void *obj, void *sel) {
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel));
+  return OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), sel);
   OBJC2_END_CATCH_ZERO(simd_float4x4)
 }
 
-static void objc2_send_void_struct_simd_float4x4(void *obj, const char *sel, double c0x, double c0y, double c0z, double c0w, double c1x, double c1y, double c1z, double c1w, double c2x, double c2y, double c2z, double c2w, double c3x, double c3y, double c3z, double c3w) {
+static void objc2_send_void_struct_simd_float4x4(void *obj, void *sel, double c0x, double c0y, double c0z, double c0w, double c1x, double c1y, double c1z, double c1w, double c2x, double c2y, double c2z, double c2w, double c3x, double c3y, double c3z, double c3w) {
   simd_float4x4 s;
   s.columns[0].x = (float)c0x;
   s.columns[0].y = (float)c0y;
@@ -96,38 +120,38 @@ static void objc2_send_void_struct_simd_float4x4(void *obj, const char *sel, dou
   s.columns[3].w = (float)c3w;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, simd_float4x4);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel), s);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), sel, s);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
-static simd_float3 objc2_send_struct_simd_float3(void *obj, const char *sel) {
+static simd_float3 objc2_send_struct_simd_float3(void *obj, void *sel) {
   OBJC2_TRY
   typedef simd_float3 (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel));
+  return OBJC2_SEND_STRUCT(simd_float3, Send, objc2_unwrap(obj), sel);
   OBJC2_END_CATCH_ZERO(simd_float3)
 }
 
-static void objc2_send_void_struct_simd_float3(void *obj, const char *sel, double x, double y, double z) {
+static void objc2_send_void_struct_simd_float3(void *obj, void *sel, double x, double y, double z) {
   simd_float3 s;
   s.x = (float)x;
   s.y = (float)y;
   s.z = (float)z;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, simd_float3);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel), s);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), sel, s);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
-static simd_float3x3 objc2_send_struct_simd_float3x3(void *obj, const char *sel) {
+static simd_float3x3 objc2_send_struct_simd_float3x3(void *obj, void *sel) {
   OBJC2_TRY
   typedef simd_float3x3 (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel));
+  return OBJC2_SEND_STRUCT(simd_float3x3, Send, objc2_unwrap(obj), sel);
   OBJC2_END_CATCH_ZERO(simd_float3x3)
 }
 
-static void objc2_send_void_struct_simd_float3x3(void *obj, const char *sel, double c0x, double c0y, double c0z, double c1x, double c1y, double c1z, double c2x, double c2y, double c2z) {
+static void objc2_send_void_struct_simd_float3x3(void *obj, void *sel, double c0x, double c0y, double c0z, double c1x, double c1y, double c1z, double c2x, double c2y, double c2z) {
   simd_float3x3 s;
   s.columns[0].x = (float)c0x;
   s.columns[0].y = (float)c0y;
@@ -140,7 +164,7 @@ static void objc2_send_void_struct_simd_float3x3(void *obj, const char *sel, dou
   s.columns[2].z = (float)c2z;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, simd_float3x3);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel), s);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), sel, s);
   OBJC2_END_CATCH_VOID
 }
 
@@ -148,7 +172,19 @@ static void objc2_send_void_struct_simd_float3x3(void *obj, const char *sel, dou
 typedef struct {
   double f0;
   double f1;
+} objc2_struct_CGSize;
+
+///|
+typedef struct {
+  double f0;
+  double f1;
 } objc2_struct_CGPoint;
+
+///|
+typedef struct {
+  double f0;
+  double f1;
+} objc2_struct_CLLocationCoordinate2D;
 
 ///|
 typedef struct {
@@ -163,12 +199,6 @@ typedef struct {
 ///|
 void objc2_set_lane_f64(int32_t idx, double v);
 void objc2_set_lane_i64(int32_t idx, int64_t v);
-///|
-typedef struct {
-  double f0;
-  double f1;
-} objc2_struct_CGSize;
-
 ///|
 /* MoonBit-closure Blocks (Objc2Runtime/runtime.h; Objc2Tools/emit_block_gen.mbt). */
 struct objc2_gen_block {
@@ -215,12 +245,6 @@ void *objc2_hop_strdup(const char *s);
 #else
 #define OBJC2_GEN_SIG_B "c"
 #endif
-///|
-typedef struct {
-  double f0;
-  double f1;
-} objc2_struct_CLLocationCoordinate2D;
-
 ///|
 
 ///|
@@ -2703,12 +2727,7 @@ static void *objc2_wk_ar_visual_fidelity_provider_set_anchor_update_handler_f;
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_ARSessionObserver_session_didOutputAudioSampleBuffer_(void *obj, void *session, void *audio_sample_buffer) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("session:didOutputAudioSampleBuffer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("session:didOutputAudioSampleBuffer:", session:didOutputAudioSampleBuffer:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(session), audio_sample_buffer);
@@ -2718,12 +2737,7 @@ void objc2_ARSessionObserver_session_didOutputAudioSampleBuffer_(void *obj, void
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ARDepthData_depthMap(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("depthMap");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("depthMap", depthMap);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -2733,12 +2747,7 @@ void *objc2_ARDepthData_depthMap(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ARDepthData_confidenceMap(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("confidenceMap");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("confidenceMap", confidenceMap);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -2748,82 +2757,82 @@ void *objc2_ARDepthData_confidenceMap(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_ARAnchor_transform_c0x(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "transform").columns[0].x;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("transform", transform)).columns[0].x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARAnchor_transform_c0y(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "transform").columns[0].y;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("transform", transform)).columns[0].y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARAnchor_transform_c0z(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "transform").columns[0].z;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("transform", transform)).columns[0].z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARAnchor_transform_c0w(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "transform").columns[0].w;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("transform", transform)).columns[0].w;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARAnchor_transform_c1x(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "transform").columns[1].x;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("transform", transform)).columns[1].x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARAnchor_transform_c1y(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "transform").columns[1].y;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("transform", transform)).columns[1].y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARAnchor_transform_c1z(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "transform").columns[1].z;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("transform", transform)).columns[1].z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARAnchor_transform_c1w(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "transform").columns[1].w;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("transform", transform)).columns[1].w;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARAnchor_transform_c2x(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "transform").columns[2].x;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("transform", transform)).columns[2].x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARAnchor_transform_c2y(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "transform").columns[2].y;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("transform", transform)).columns[2].y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARAnchor_transform_c2z(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "transform").columns[2].z;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("transform", transform)).columns[2].z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARAnchor_transform_c2w(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "transform").columns[2].w;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("transform", transform)).columns[2].w;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARAnchor_transform_c3x(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "transform").columns[3].x;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("transform", transform)).columns[3].x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARAnchor_transform_c3y(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "transform").columns[3].y;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("transform", transform)).columns[3].y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARAnchor_transform_c3z(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "transform").columns[3].z;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("transform", transform)).columns[3].z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARAnchor_transform_c3w(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "transform").columns[3].w;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("transform", transform)).columns[3].w;
 }
 
 MOONBIT_FFI_EXPORT
@@ -2843,7 +2852,7 @@ double objc2_ARAnchor_transform_pack(void *obj) {
   objc2_set_lane_f64(13, 0.0);
   objc2_set_lane_f64(14, 0.0);
   objc2_set_lane_f64(15, 0.0);
-  simd_float4x4 s = objc2_send_struct_simd_float4x4(obj, "transform");
+  simd_float4x4 s = objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("transform", transform));
   objc2_set_lane_f64(1, (double)s.columns[0].y);
   objc2_set_lane_f64(2, (double)s.columns[0].z);
   objc2_set_lane_f64(3, (double)s.columns[0].w);
@@ -2865,12 +2874,7 @@ double objc2_ARAnchor_transform_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ARAnchor_initWithTransform_(void *obj, double transform_c0x, double transform_c0y, double transform_c0z, double transform_c0w, double transform_c1x, double transform_c1y, double transform_c1z, double transform_c1w, double transform_c2x, double transform_c2y, double transform_c2z, double transform_c2w, double transform_c3x, double transform_c3y, double transform_c3z, double transform_c3w) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithTransform:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithTransform:", initWithTransform:);
   simd_float4x4 transform;
   transform.columns[0].x = (float)transform_c0x;
   transform.columns[0].y = (float)transform_c0y;
@@ -2897,12 +2901,7 @@ void *objc2_ARAnchor_initWithTransform_(void *obj, double transform_c0x, double 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ARAnchor_initWithName_transform_(void *obj, void *name, double transform_c0x, double transform_c0y, double transform_c0z, double transform_c0w, double transform_c1x, double transform_c1y, double transform_c1z, double transform_c1w, double transform_c2x, double transform_c2y, double transform_c2z, double transform_c2w, double transform_c3x, double transform_c3y, double transform_c3z, double transform_c3w) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithName:transform:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithName:transform:", initWithName:transform:);
   simd_float4x4 transform;
   transform.columns[0].x = (float)transform_c0x;
   transform.columns[0].y = (float)transform_c0y;
@@ -2929,12 +2928,7 @@ void *objc2_ARAnchor_initWithName_transform_(void *obj, void *name, double trans
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ARSkeleton3D_jointModelTransforms(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("jointModelTransforms");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("jointModelTransforms", jointModelTransforms);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -2944,12 +2938,7 @@ void *objc2_ARSkeleton3D_jointModelTransforms(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ARSkeleton3D_jointLocalTransforms(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("jointLocalTransforms");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("jointLocalTransforms", jointLocalTransforms);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -2959,236 +2948,151 @@ void *objc2_ARSkeleton3D_jointLocalTransforms(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_ARSkeleton3D_modelTransformForJointName__c0x(void *obj, void *joint_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("modelTransformForJointName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("modelTransformForJointName:", modelTransformForJointName:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, void *);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[0].x;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[0].x;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARSkeleton3D_modelTransformForJointName__c0y(void *obj, void *joint_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("modelTransformForJointName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("modelTransformForJointName:", modelTransformForJointName:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, void *);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[0].y;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[0].y;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARSkeleton3D_modelTransformForJointName__c0z(void *obj, void *joint_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("modelTransformForJointName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("modelTransformForJointName:", modelTransformForJointName:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, void *);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[0].z;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[0].z;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARSkeleton3D_modelTransformForJointName__c0w(void *obj, void *joint_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("modelTransformForJointName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("modelTransformForJointName:", modelTransformForJointName:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, void *);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[0].w;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[0].w;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARSkeleton3D_modelTransformForJointName__c1x(void *obj, void *joint_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("modelTransformForJointName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("modelTransformForJointName:", modelTransformForJointName:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, void *);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[1].x;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[1].x;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARSkeleton3D_modelTransformForJointName__c1y(void *obj, void *joint_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("modelTransformForJointName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("modelTransformForJointName:", modelTransformForJointName:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, void *);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[1].y;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[1].y;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARSkeleton3D_modelTransformForJointName__c1z(void *obj, void *joint_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("modelTransformForJointName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("modelTransformForJointName:", modelTransformForJointName:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, void *);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[1].z;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[1].z;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARSkeleton3D_modelTransformForJointName__c1w(void *obj, void *joint_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("modelTransformForJointName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("modelTransformForJointName:", modelTransformForJointName:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, void *);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[1].w;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[1].w;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARSkeleton3D_modelTransformForJointName__c2x(void *obj, void *joint_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("modelTransformForJointName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("modelTransformForJointName:", modelTransformForJointName:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, void *);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[2].x;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[2].x;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARSkeleton3D_modelTransformForJointName__c2y(void *obj, void *joint_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("modelTransformForJointName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("modelTransformForJointName:", modelTransformForJointName:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, void *);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[2].y;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[2].y;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARSkeleton3D_modelTransformForJointName__c2z(void *obj, void *joint_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("modelTransformForJointName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("modelTransformForJointName:", modelTransformForJointName:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, void *);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[2].z;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[2].z;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARSkeleton3D_modelTransformForJointName__c2w(void *obj, void *joint_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("modelTransformForJointName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("modelTransformForJointName:", modelTransformForJointName:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, void *);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[2].w;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[2].w;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARSkeleton3D_modelTransformForJointName__c3x(void *obj, void *joint_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("modelTransformForJointName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("modelTransformForJointName:", modelTransformForJointName:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, void *);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[3].x;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[3].x;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARSkeleton3D_modelTransformForJointName__c3y(void *obj, void *joint_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("modelTransformForJointName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("modelTransformForJointName:", modelTransformForJointName:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, void *);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[3].y;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[3].y;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARSkeleton3D_modelTransformForJointName__c3z(void *obj, void *joint_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("modelTransformForJointName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("modelTransformForJointName:", modelTransformForJointName:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, void *);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[3].z;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[3].z;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARSkeleton3D_modelTransformForJointName__c3w(void *obj, void *joint_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("modelTransformForJointName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("modelTransformForJointName:", modelTransformForJointName:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, void *);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[3].w;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[3].w;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARSkeleton3D_modelTransformForJointName__pack(void *obj, void *joint_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("modelTransformForJointName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("modelTransformForJointName:", modelTransformForJointName:);
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
@@ -3206,7 +3110,7 @@ double objc2_ARSkeleton3D_modelTransformForJointName__pack(void *obj, void *join
   objc2_set_lane_f64(15, 0.0);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, void *);
-  simd_float4x4 s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name));
+  simd_float4x4 s = OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name));
   objc2_set_lane_f64(1, (double)s.columns[0].y);
   objc2_set_lane_f64(2, (double)s.columns[0].z);
   objc2_set_lane_f64(3, (double)s.columns[0].w);
@@ -3229,236 +3133,151 @@ double objc2_ARSkeleton3D_modelTransformForJointName__pack(void *obj, void *join
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_ARSkeleton3D_localTransformForJointName__c0x(void *obj, void *joint_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("localTransformForJointName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("localTransformForJointName:", localTransformForJointName:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, void *);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[0].x;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[0].x;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARSkeleton3D_localTransformForJointName__c0y(void *obj, void *joint_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("localTransformForJointName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("localTransformForJointName:", localTransformForJointName:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, void *);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[0].y;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[0].y;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARSkeleton3D_localTransformForJointName__c0z(void *obj, void *joint_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("localTransformForJointName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("localTransformForJointName:", localTransformForJointName:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, void *);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[0].z;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[0].z;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARSkeleton3D_localTransformForJointName__c0w(void *obj, void *joint_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("localTransformForJointName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("localTransformForJointName:", localTransformForJointName:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, void *);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[0].w;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[0].w;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARSkeleton3D_localTransformForJointName__c1x(void *obj, void *joint_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("localTransformForJointName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("localTransformForJointName:", localTransformForJointName:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, void *);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[1].x;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[1].x;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARSkeleton3D_localTransformForJointName__c1y(void *obj, void *joint_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("localTransformForJointName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("localTransformForJointName:", localTransformForJointName:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, void *);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[1].y;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[1].y;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARSkeleton3D_localTransformForJointName__c1z(void *obj, void *joint_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("localTransformForJointName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("localTransformForJointName:", localTransformForJointName:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, void *);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[1].z;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[1].z;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARSkeleton3D_localTransformForJointName__c1w(void *obj, void *joint_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("localTransformForJointName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("localTransformForJointName:", localTransformForJointName:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, void *);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[1].w;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[1].w;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARSkeleton3D_localTransformForJointName__c2x(void *obj, void *joint_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("localTransformForJointName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("localTransformForJointName:", localTransformForJointName:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, void *);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[2].x;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[2].x;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARSkeleton3D_localTransformForJointName__c2y(void *obj, void *joint_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("localTransformForJointName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("localTransformForJointName:", localTransformForJointName:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, void *);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[2].y;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[2].y;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARSkeleton3D_localTransformForJointName__c2z(void *obj, void *joint_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("localTransformForJointName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("localTransformForJointName:", localTransformForJointName:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, void *);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[2].z;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[2].z;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARSkeleton3D_localTransformForJointName__c2w(void *obj, void *joint_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("localTransformForJointName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("localTransformForJointName:", localTransformForJointName:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, void *);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[2].w;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[2].w;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARSkeleton3D_localTransformForJointName__c3x(void *obj, void *joint_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("localTransformForJointName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("localTransformForJointName:", localTransformForJointName:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, void *);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[3].x;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[3].x;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARSkeleton3D_localTransformForJointName__c3y(void *obj, void *joint_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("localTransformForJointName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("localTransformForJointName:", localTransformForJointName:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, void *);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[3].y;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[3].y;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARSkeleton3D_localTransformForJointName__c3z(void *obj, void *joint_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("localTransformForJointName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("localTransformForJointName:", localTransformForJointName:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, void *);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[3].z;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[3].z;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARSkeleton3D_localTransformForJointName__c3w(void *obj, void *joint_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("localTransformForJointName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("localTransformForJointName:", localTransformForJointName:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, void *);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[3].w;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).columns[3].w;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARSkeleton3D_localTransformForJointName__pack(void *obj, void *joint_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("localTransformForJointName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("localTransformForJointName:", localTransformForJointName:);
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
@@ -3476,7 +3295,7 @@ double objc2_ARSkeleton3D_localTransformForJointName__pack(void *obj, void *join
   objc2_set_lane_f64(15, 0.0);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, void *);
-  simd_float4x4 s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name));
+  simd_float4x4 s = OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name));
   objc2_set_lane_f64(1, (double)s.columns[0].y);
   objc2_set_lane_f64(2, (double)s.columns[0].z);
   objc2_set_lane_f64(3, (double)s.columns[0].w);
@@ -3499,44 +3318,29 @@ double objc2_ARSkeleton3D_localTransformForJointName__pack(void *obj, void *join
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_ARSkeleton2D_landmarkForJointNamed__x(void *obj, void *joint_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("landmarkForJointNamed:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("landmarkForJointNamed:", landmarkForJointNamed:);
   OBJC2_TRY
   typedef simd_float2 (*Send)(void *, void *, void *);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).x;
+  return (double)OBJC2_SEND_STRUCT(simd_float2, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).x;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARSkeleton2D_landmarkForJointNamed__y(void *obj, void *joint_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("landmarkForJointNamed:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("landmarkForJointNamed:", landmarkForJointNamed:);
   OBJC2_TRY
   typedef simd_float2 (*Send)(void *, void *, void *);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).y;
+  return (double)OBJC2_SEND_STRUCT(simd_float2, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name)).y;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARSkeleton2D_landmarkForJointNamed__pack(void *obj, void *joint_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("landmarkForJointNamed:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("landmarkForJointNamed:", landmarkForJointNamed:);
   objc2_set_lane_f64(1, 0.0);
   OBJC2_TRY
   typedef simd_float2 (*Send)(void *, void *, void *);
-  simd_float2 s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name));
+  simd_float2 s = OBJC2_SEND_STRUCT(simd_float2, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(joint_name));
   objc2_set_lane_f64(1, (double)s.y);
   return (double)s.x;
   OBJC2_END_CATCH_RET(0.0)
@@ -3545,82 +3349,82 @@ double objc2_ARSkeleton2D_landmarkForJointNamed__pack(void *obj, void *joint_nam
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_transform_c0x(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "transform").columns[0].x;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("transform", transform)).columns[0].x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_transform_c0y(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "transform").columns[0].y;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("transform", transform)).columns[0].y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_transform_c0z(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "transform").columns[0].z;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("transform", transform)).columns[0].z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_transform_c0w(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "transform").columns[0].w;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("transform", transform)).columns[0].w;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_transform_c1x(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "transform").columns[1].x;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("transform", transform)).columns[1].x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_transform_c1y(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "transform").columns[1].y;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("transform", transform)).columns[1].y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_transform_c1z(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "transform").columns[1].z;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("transform", transform)).columns[1].z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_transform_c1w(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "transform").columns[1].w;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("transform", transform)).columns[1].w;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_transform_c2x(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "transform").columns[2].x;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("transform", transform)).columns[2].x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_transform_c2y(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "transform").columns[2].y;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("transform", transform)).columns[2].y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_transform_c2z(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "transform").columns[2].z;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("transform", transform)).columns[2].z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_transform_c2w(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "transform").columns[2].w;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("transform", transform)).columns[2].w;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_transform_c3x(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "transform").columns[3].x;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("transform", transform)).columns[3].x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_transform_c3y(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "transform").columns[3].y;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("transform", transform)).columns[3].y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_transform_c3z(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "transform").columns[3].z;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("transform", transform)).columns[3].z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_transform_c3w(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "transform").columns[3].w;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("transform", transform)).columns[3].w;
 }
 
 MOONBIT_FFI_EXPORT
@@ -3640,7 +3444,7 @@ double objc2_ARCamera_transform_pack(void *obj) {
   objc2_set_lane_f64(13, 0.0);
   objc2_set_lane_f64(14, 0.0);
   objc2_set_lane_f64(15, 0.0);
-  simd_float4x4 s = objc2_send_struct_simd_float4x4(obj, "transform");
+  simd_float4x4 s = objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("transform", transform));
   objc2_set_lane_f64(1, (double)s.columns[0].y);
   objc2_set_lane_f64(2, (double)s.columns[0].z);
   objc2_set_lane_f64(3, (double)s.columns[0].w);
@@ -3662,24 +3466,24 @@ double objc2_ARCamera_transform_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_eulerAngles_x(void *obj) {
-  return (double)objc2_send_struct_simd_float3(obj, "eulerAngles").x;
+  return (double)objc2_send_struct_simd_float3(obj, OBJC2_SEL("eulerAngles", eulerAngles)).x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_eulerAngles_y(void *obj) {
-  return (double)objc2_send_struct_simd_float3(obj, "eulerAngles").y;
+  return (double)objc2_send_struct_simd_float3(obj, OBJC2_SEL("eulerAngles", eulerAngles)).y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_eulerAngles_z(void *obj) {
-  return (double)objc2_send_struct_simd_float3(obj, "eulerAngles").z;
+  return (double)objc2_send_struct_simd_float3(obj, OBJC2_SEL("eulerAngles", eulerAngles)).z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_eulerAngles_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
-  simd_float3 s = objc2_send_struct_simd_float3(obj, "eulerAngles");
+  simd_float3 s = objc2_send_struct_simd_float3(obj, OBJC2_SEL("eulerAngles", eulerAngles));
   objc2_set_lane_f64(1, (double)s.y);
   objc2_set_lane_f64(2, (double)s.z);
   return (double)s.x;
@@ -3688,47 +3492,47 @@ double objc2_ARCamera_eulerAngles_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_intrinsics_c0x(void *obj) {
-  return (double)objc2_send_struct_simd_float3x3(obj, "intrinsics").columns[0].x;
+  return (double)objc2_send_struct_simd_float3x3(obj, OBJC2_SEL("intrinsics", intrinsics)).columns[0].x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_intrinsics_c0y(void *obj) {
-  return (double)objc2_send_struct_simd_float3x3(obj, "intrinsics").columns[0].y;
+  return (double)objc2_send_struct_simd_float3x3(obj, OBJC2_SEL("intrinsics", intrinsics)).columns[0].y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_intrinsics_c0z(void *obj) {
-  return (double)objc2_send_struct_simd_float3x3(obj, "intrinsics").columns[0].z;
+  return (double)objc2_send_struct_simd_float3x3(obj, OBJC2_SEL("intrinsics", intrinsics)).columns[0].z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_intrinsics_c1x(void *obj) {
-  return (double)objc2_send_struct_simd_float3x3(obj, "intrinsics").columns[1].x;
+  return (double)objc2_send_struct_simd_float3x3(obj, OBJC2_SEL("intrinsics", intrinsics)).columns[1].x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_intrinsics_c1y(void *obj) {
-  return (double)objc2_send_struct_simd_float3x3(obj, "intrinsics").columns[1].y;
+  return (double)objc2_send_struct_simd_float3x3(obj, OBJC2_SEL("intrinsics", intrinsics)).columns[1].y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_intrinsics_c1z(void *obj) {
-  return (double)objc2_send_struct_simd_float3x3(obj, "intrinsics").columns[1].z;
+  return (double)objc2_send_struct_simd_float3x3(obj, OBJC2_SEL("intrinsics", intrinsics)).columns[1].z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_intrinsics_c2x(void *obj) {
-  return (double)objc2_send_struct_simd_float3x3(obj, "intrinsics").columns[2].x;
+  return (double)objc2_send_struct_simd_float3x3(obj, OBJC2_SEL("intrinsics", intrinsics)).columns[2].x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_intrinsics_c2y(void *obj) {
-  return (double)objc2_send_struct_simd_float3x3(obj, "intrinsics").columns[2].y;
+  return (double)objc2_send_struct_simd_float3x3(obj, OBJC2_SEL("intrinsics", intrinsics)).columns[2].y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_intrinsics_c2z(void *obj) {
-  return (double)objc2_send_struct_simd_float3x3(obj, "intrinsics").columns[2].z;
+  return (double)objc2_send_struct_simd_float3x3(obj, OBJC2_SEL("intrinsics", intrinsics)).columns[2].z;
 }
 
 MOONBIT_FFI_EXPORT
@@ -3741,7 +3545,7 @@ double objc2_ARCamera_intrinsics_pack(void *obj) {
   objc2_set_lane_f64(6, 0.0);
   objc2_set_lane_f64(7, 0.0);
   objc2_set_lane_f64(8, 0.0);
-  simd_float3x3 s = objc2_send_struct_simd_float3x3(obj, "intrinsics");
+  simd_float3x3 s = objc2_send_struct_simd_float3x3(obj, OBJC2_SEL("intrinsics", intrinsics));
   objc2_set_lane_f64(1, (double)s.columns[0].y);
   objc2_set_lane_f64(2, (double)s.columns[0].z);
   objc2_set_lane_f64(3, (double)s.columns[1].x);
@@ -3756,82 +3560,82 @@ double objc2_ARCamera_intrinsics_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrix_c0x(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "projectionMatrix").columns[0].x;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).columns[0].x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrix_c0y(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "projectionMatrix").columns[0].y;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).columns[0].y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrix_c0z(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "projectionMatrix").columns[0].z;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).columns[0].z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrix_c0w(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "projectionMatrix").columns[0].w;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).columns[0].w;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrix_c1x(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "projectionMatrix").columns[1].x;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).columns[1].x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrix_c1y(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "projectionMatrix").columns[1].y;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).columns[1].y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrix_c1z(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "projectionMatrix").columns[1].z;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).columns[1].z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrix_c1w(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "projectionMatrix").columns[1].w;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).columns[1].w;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrix_c2x(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "projectionMatrix").columns[2].x;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).columns[2].x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrix_c2y(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "projectionMatrix").columns[2].y;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).columns[2].y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrix_c2z(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "projectionMatrix").columns[2].z;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).columns[2].z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrix_c2w(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "projectionMatrix").columns[2].w;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).columns[2].w;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrix_c3x(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "projectionMatrix").columns[3].x;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).columns[3].x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrix_c3y(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "projectionMatrix").columns[3].y;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).columns[3].y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrix_c3z(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "projectionMatrix").columns[3].z;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).columns[3].z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrix_c3w(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "projectionMatrix").columns[3].w;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).columns[3].w;
 }
 
 MOONBIT_FFI_EXPORT
@@ -3851,7 +3655,7 @@ double objc2_ARCamera_projectionMatrix_pack(void *obj) {
   objc2_set_lane_f64(13, 0.0);
   objc2_set_lane_f64(14, 0.0);
   objc2_set_lane_f64(15, 0.0);
-  simd_float4x4 s = objc2_send_struct_simd_float4x4(obj, "projectionMatrix");
+  simd_float4x4 s = objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix));
   objc2_set_lane_f64(1, (double)s.columns[0].y);
   objc2_set_lane_f64(2, (double)s.columns[0].z);
   objc2_set_lane_f64(3, (double)s.columns[0].w);
@@ -3873,236 +3677,202 @@ double objc2_ARCamera_projectionMatrix_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrixForOrientation_viewportSize_zNear_zFar__c0x(void *obj, int64_t orientation, double viewport_size_f0, double viewport_size_f1, double z_near, double z_far) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("projectionMatrixForOrientation:viewportSize:zNear:zFar:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("projectionMatrixForOrientation:viewportSize:zNear:zFar:", projectionMatrixForOrientation:viewportSize:zNear:zFar:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef simd_float4x4 (*Send)(void *, void *, int64_t, double, double, double, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orientation, viewport_size_f0, viewport_size_f1, z_near, z_far).columns[0].x;
+  typedef simd_float4x4 (*Send)(void *, void *, int64_t, objc2_struct_CGSize, double, double);
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, orientation, viewport_size, z_near, z_far).columns[0].x;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrixForOrientation_viewportSize_zNear_zFar__c0y(void *obj, int64_t orientation, double viewport_size_f0, double viewport_size_f1, double z_near, double z_far) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("projectionMatrixForOrientation:viewportSize:zNear:zFar:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("projectionMatrixForOrientation:viewportSize:zNear:zFar:", projectionMatrixForOrientation:viewportSize:zNear:zFar:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef simd_float4x4 (*Send)(void *, void *, int64_t, double, double, double, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orientation, viewport_size_f0, viewport_size_f1, z_near, z_far).columns[0].y;
+  typedef simd_float4x4 (*Send)(void *, void *, int64_t, objc2_struct_CGSize, double, double);
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, orientation, viewport_size, z_near, z_far).columns[0].y;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrixForOrientation_viewportSize_zNear_zFar__c0z(void *obj, int64_t orientation, double viewport_size_f0, double viewport_size_f1, double z_near, double z_far) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("projectionMatrixForOrientation:viewportSize:zNear:zFar:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("projectionMatrixForOrientation:viewportSize:zNear:zFar:", projectionMatrixForOrientation:viewportSize:zNear:zFar:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef simd_float4x4 (*Send)(void *, void *, int64_t, double, double, double, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orientation, viewport_size_f0, viewport_size_f1, z_near, z_far).columns[0].z;
+  typedef simd_float4x4 (*Send)(void *, void *, int64_t, objc2_struct_CGSize, double, double);
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, orientation, viewport_size, z_near, z_far).columns[0].z;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrixForOrientation_viewportSize_zNear_zFar__c0w(void *obj, int64_t orientation, double viewport_size_f0, double viewport_size_f1, double z_near, double z_far) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("projectionMatrixForOrientation:viewportSize:zNear:zFar:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("projectionMatrixForOrientation:viewportSize:zNear:zFar:", projectionMatrixForOrientation:viewportSize:zNear:zFar:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef simd_float4x4 (*Send)(void *, void *, int64_t, double, double, double, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orientation, viewport_size_f0, viewport_size_f1, z_near, z_far).columns[0].w;
+  typedef simd_float4x4 (*Send)(void *, void *, int64_t, objc2_struct_CGSize, double, double);
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, orientation, viewport_size, z_near, z_far).columns[0].w;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrixForOrientation_viewportSize_zNear_zFar__c1x(void *obj, int64_t orientation, double viewport_size_f0, double viewport_size_f1, double z_near, double z_far) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("projectionMatrixForOrientation:viewportSize:zNear:zFar:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("projectionMatrixForOrientation:viewportSize:zNear:zFar:", projectionMatrixForOrientation:viewportSize:zNear:zFar:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef simd_float4x4 (*Send)(void *, void *, int64_t, double, double, double, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orientation, viewport_size_f0, viewport_size_f1, z_near, z_far).columns[1].x;
+  typedef simd_float4x4 (*Send)(void *, void *, int64_t, objc2_struct_CGSize, double, double);
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, orientation, viewport_size, z_near, z_far).columns[1].x;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrixForOrientation_viewportSize_zNear_zFar__c1y(void *obj, int64_t orientation, double viewport_size_f0, double viewport_size_f1, double z_near, double z_far) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("projectionMatrixForOrientation:viewportSize:zNear:zFar:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("projectionMatrixForOrientation:viewportSize:zNear:zFar:", projectionMatrixForOrientation:viewportSize:zNear:zFar:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef simd_float4x4 (*Send)(void *, void *, int64_t, double, double, double, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orientation, viewport_size_f0, viewport_size_f1, z_near, z_far).columns[1].y;
+  typedef simd_float4x4 (*Send)(void *, void *, int64_t, objc2_struct_CGSize, double, double);
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, orientation, viewport_size, z_near, z_far).columns[1].y;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrixForOrientation_viewportSize_zNear_zFar__c1z(void *obj, int64_t orientation, double viewport_size_f0, double viewport_size_f1, double z_near, double z_far) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("projectionMatrixForOrientation:viewportSize:zNear:zFar:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("projectionMatrixForOrientation:viewportSize:zNear:zFar:", projectionMatrixForOrientation:viewportSize:zNear:zFar:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef simd_float4x4 (*Send)(void *, void *, int64_t, double, double, double, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orientation, viewport_size_f0, viewport_size_f1, z_near, z_far).columns[1].z;
+  typedef simd_float4x4 (*Send)(void *, void *, int64_t, objc2_struct_CGSize, double, double);
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, orientation, viewport_size, z_near, z_far).columns[1].z;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrixForOrientation_viewportSize_zNear_zFar__c1w(void *obj, int64_t orientation, double viewport_size_f0, double viewport_size_f1, double z_near, double z_far) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("projectionMatrixForOrientation:viewportSize:zNear:zFar:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("projectionMatrixForOrientation:viewportSize:zNear:zFar:", projectionMatrixForOrientation:viewportSize:zNear:zFar:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef simd_float4x4 (*Send)(void *, void *, int64_t, double, double, double, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orientation, viewport_size_f0, viewport_size_f1, z_near, z_far).columns[1].w;
+  typedef simd_float4x4 (*Send)(void *, void *, int64_t, objc2_struct_CGSize, double, double);
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, orientation, viewport_size, z_near, z_far).columns[1].w;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrixForOrientation_viewportSize_zNear_zFar__c2x(void *obj, int64_t orientation, double viewport_size_f0, double viewport_size_f1, double z_near, double z_far) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("projectionMatrixForOrientation:viewportSize:zNear:zFar:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("projectionMatrixForOrientation:viewportSize:zNear:zFar:", projectionMatrixForOrientation:viewportSize:zNear:zFar:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef simd_float4x4 (*Send)(void *, void *, int64_t, double, double, double, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orientation, viewport_size_f0, viewport_size_f1, z_near, z_far).columns[2].x;
+  typedef simd_float4x4 (*Send)(void *, void *, int64_t, objc2_struct_CGSize, double, double);
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, orientation, viewport_size, z_near, z_far).columns[2].x;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrixForOrientation_viewportSize_zNear_zFar__c2y(void *obj, int64_t orientation, double viewport_size_f0, double viewport_size_f1, double z_near, double z_far) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("projectionMatrixForOrientation:viewportSize:zNear:zFar:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("projectionMatrixForOrientation:viewportSize:zNear:zFar:", projectionMatrixForOrientation:viewportSize:zNear:zFar:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef simd_float4x4 (*Send)(void *, void *, int64_t, double, double, double, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orientation, viewport_size_f0, viewport_size_f1, z_near, z_far).columns[2].y;
+  typedef simd_float4x4 (*Send)(void *, void *, int64_t, objc2_struct_CGSize, double, double);
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, orientation, viewport_size, z_near, z_far).columns[2].y;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrixForOrientation_viewportSize_zNear_zFar__c2z(void *obj, int64_t orientation, double viewport_size_f0, double viewport_size_f1, double z_near, double z_far) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("projectionMatrixForOrientation:viewportSize:zNear:zFar:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("projectionMatrixForOrientation:viewportSize:zNear:zFar:", projectionMatrixForOrientation:viewportSize:zNear:zFar:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef simd_float4x4 (*Send)(void *, void *, int64_t, double, double, double, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orientation, viewport_size_f0, viewport_size_f1, z_near, z_far).columns[2].z;
+  typedef simd_float4x4 (*Send)(void *, void *, int64_t, objc2_struct_CGSize, double, double);
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, orientation, viewport_size, z_near, z_far).columns[2].z;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrixForOrientation_viewportSize_zNear_zFar__c2w(void *obj, int64_t orientation, double viewport_size_f0, double viewport_size_f1, double z_near, double z_far) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("projectionMatrixForOrientation:viewportSize:zNear:zFar:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("projectionMatrixForOrientation:viewportSize:zNear:zFar:", projectionMatrixForOrientation:viewportSize:zNear:zFar:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef simd_float4x4 (*Send)(void *, void *, int64_t, double, double, double, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orientation, viewport_size_f0, viewport_size_f1, z_near, z_far).columns[2].w;
+  typedef simd_float4x4 (*Send)(void *, void *, int64_t, objc2_struct_CGSize, double, double);
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, orientation, viewport_size, z_near, z_far).columns[2].w;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrixForOrientation_viewportSize_zNear_zFar__c3x(void *obj, int64_t orientation, double viewport_size_f0, double viewport_size_f1, double z_near, double z_far) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("projectionMatrixForOrientation:viewportSize:zNear:zFar:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("projectionMatrixForOrientation:viewportSize:zNear:zFar:", projectionMatrixForOrientation:viewportSize:zNear:zFar:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef simd_float4x4 (*Send)(void *, void *, int64_t, double, double, double, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orientation, viewport_size_f0, viewport_size_f1, z_near, z_far).columns[3].x;
+  typedef simd_float4x4 (*Send)(void *, void *, int64_t, objc2_struct_CGSize, double, double);
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, orientation, viewport_size, z_near, z_far).columns[3].x;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrixForOrientation_viewportSize_zNear_zFar__c3y(void *obj, int64_t orientation, double viewport_size_f0, double viewport_size_f1, double z_near, double z_far) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("projectionMatrixForOrientation:viewportSize:zNear:zFar:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("projectionMatrixForOrientation:viewportSize:zNear:zFar:", projectionMatrixForOrientation:viewportSize:zNear:zFar:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef simd_float4x4 (*Send)(void *, void *, int64_t, double, double, double, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orientation, viewport_size_f0, viewport_size_f1, z_near, z_far).columns[3].y;
+  typedef simd_float4x4 (*Send)(void *, void *, int64_t, objc2_struct_CGSize, double, double);
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, orientation, viewport_size, z_near, z_far).columns[3].y;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrixForOrientation_viewportSize_zNear_zFar__c3z(void *obj, int64_t orientation, double viewport_size_f0, double viewport_size_f1, double z_near, double z_far) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("projectionMatrixForOrientation:viewportSize:zNear:zFar:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("projectionMatrixForOrientation:viewportSize:zNear:zFar:", projectionMatrixForOrientation:viewportSize:zNear:zFar:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef simd_float4x4 (*Send)(void *, void *, int64_t, double, double, double, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orientation, viewport_size_f0, viewport_size_f1, z_near, z_far).columns[3].z;
+  typedef simd_float4x4 (*Send)(void *, void *, int64_t, objc2_struct_CGSize, double, double);
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, orientation, viewport_size, z_near, z_far).columns[3].z;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrixForOrientation_viewportSize_zNear_zFar__c3w(void *obj, int64_t orientation, double viewport_size_f0, double viewport_size_f1, double z_near, double z_far) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("projectionMatrixForOrientation:viewportSize:zNear:zFar:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("projectionMatrixForOrientation:viewportSize:zNear:zFar:", projectionMatrixForOrientation:viewportSize:zNear:zFar:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef simd_float4x4 (*Send)(void *, void *, int64_t, double, double, double, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orientation, viewport_size_f0, viewport_size_f1, z_near, z_far).columns[3].w;
+  typedef simd_float4x4 (*Send)(void *, void *, int64_t, objc2_struct_CGSize, double, double);
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, orientation, viewport_size, z_near, z_far).columns[3].w;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrixForOrientation_viewportSize_zNear_zFar__pack(void *obj, int64_t orientation, double viewport_size_f0, double viewport_size_f1, double z_near, double z_far) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("projectionMatrixForOrientation:viewportSize:zNear:zFar:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("projectionMatrixForOrientation:viewportSize:zNear:zFar:", projectionMatrixForOrientation:viewportSize:zNear:zFar:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
@@ -4119,8 +3889,8 @@ double objc2_ARCamera_projectionMatrixForOrientation_viewportSize_zNear_zFar__pa
   objc2_set_lane_f64(14, 0.0);
   objc2_set_lane_f64(15, 0.0);
   OBJC2_TRY
-  typedef simd_float4x4 (*Send)(void *, void *, int64_t, double, double, double, double);
-  simd_float4x4 s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orientation, viewport_size_f0, viewport_size_f1, z_near, z_far);
+  typedef simd_float4x4 (*Send)(void *, void *, int64_t, objc2_struct_CGSize, double, double);
+  simd_float4x4 s = OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, orientation, viewport_size, z_near, z_far);
   objc2_set_lane_f64(1, (double)s.columns[0].y);
   objc2_set_lane_f64(2, (double)s.columns[0].z);
   objc2_set_lane_f64(3, (double)s.columns[0].w);
@@ -4143,236 +3913,202 @@ double objc2_ARCamera_projectionMatrixForOrientation_viewportSize_zNear_zFar__pa
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrixForViewRotationAngle_viewportSize_zNear_zFar__c0x(void *obj, double view_rotation_angle, double viewport_size_f0, double viewport_size_f1, double z_near, double z_far) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:", projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef simd_float4x4 (*Send)(void *, void *, double, double, double, double, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size_f0, viewport_size_f1, z_near, z_far).columns[0].x;
+  typedef simd_float4x4 (*Send)(void *, void *, double, objc2_struct_CGSize, double, double);
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size, z_near, z_far).columns[0].x;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrixForViewRotationAngle_viewportSize_zNear_zFar__c0y(void *obj, double view_rotation_angle, double viewport_size_f0, double viewport_size_f1, double z_near, double z_far) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:", projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef simd_float4x4 (*Send)(void *, void *, double, double, double, double, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size_f0, viewport_size_f1, z_near, z_far).columns[0].y;
+  typedef simd_float4x4 (*Send)(void *, void *, double, objc2_struct_CGSize, double, double);
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size, z_near, z_far).columns[0].y;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrixForViewRotationAngle_viewportSize_zNear_zFar__c0z(void *obj, double view_rotation_angle, double viewport_size_f0, double viewport_size_f1, double z_near, double z_far) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:", projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef simd_float4x4 (*Send)(void *, void *, double, double, double, double, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size_f0, viewport_size_f1, z_near, z_far).columns[0].z;
+  typedef simd_float4x4 (*Send)(void *, void *, double, objc2_struct_CGSize, double, double);
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size, z_near, z_far).columns[0].z;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrixForViewRotationAngle_viewportSize_zNear_zFar__c0w(void *obj, double view_rotation_angle, double viewport_size_f0, double viewport_size_f1, double z_near, double z_far) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:", projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef simd_float4x4 (*Send)(void *, void *, double, double, double, double, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size_f0, viewport_size_f1, z_near, z_far).columns[0].w;
+  typedef simd_float4x4 (*Send)(void *, void *, double, objc2_struct_CGSize, double, double);
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size, z_near, z_far).columns[0].w;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrixForViewRotationAngle_viewportSize_zNear_zFar__c1x(void *obj, double view_rotation_angle, double viewport_size_f0, double viewport_size_f1, double z_near, double z_far) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:", projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef simd_float4x4 (*Send)(void *, void *, double, double, double, double, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size_f0, viewport_size_f1, z_near, z_far).columns[1].x;
+  typedef simd_float4x4 (*Send)(void *, void *, double, objc2_struct_CGSize, double, double);
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size, z_near, z_far).columns[1].x;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrixForViewRotationAngle_viewportSize_zNear_zFar__c1y(void *obj, double view_rotation_angle, double viewport_size_f0, double viewport_size_f1, double z_near, double z_far) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:", projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef simd_float4x4 (*Send)(void *, void *, double, double, double, double, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size_f0, viewport_size_f1, z_near, z_far).columns[1].y;
+  typedef simd_float4x4 (*Send)(void *, void *, double, objc2_struct_CGSize, double, double);
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size, z_near, z_far).columns[1].y;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrixForViewRotationAngle_viewportSize_zNear_zFar__c1z(void *obj, double view_rotation_angle, double viewport_size_f0, double viewport_size_f1, double z_near, double z_far) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:", projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef simd_float4x4 (*Send)(void *, void *, double, double, double, double, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size_f0, viewport_size_f1, z_near, z_far).columns[1].z;
+  typedef simd_float4x4 (*Send)(void *, void *, double, objc2_struct_CGSize, double, double);
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size, z_near, z_far).columns[1].z;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrixForViewRotationAngle_viewportSize_zNear_zFar__c1w(void *obj, double view_rotation_angle, double viewport_size_f0, double viewport_size_f1, double z_near, double z_far) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:", projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef simd_float4x4 (*Send)(void *, void *, double, double, double, double, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size_f0, viewport_size_f1, z_near, z_far).columns[1].w;
+  typedef simd_float4x4 (*Send)(void *, void *, double, objc2_struct_CGSize, double, double);
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size, z_near, z_far).columns[1].w;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrixForViewRotationAngle_viewportSize_zNear_zFar__c2x(void *obj, double view_rotation_angle, double viewport_size_f0, double viewport_size_f1, double z_near, double z_far) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:", projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef simd_float4x4 (*Send)(void *, void *, double, double, double, double, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size_f0, viewport_size_f1, z_near, z_far).columns[2].x;
+  typedef simd_float4x4 (*Send)(void *, void *, double, objc2_struct_CGSize, double, double);
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size, z_near, z_far).columns[2].x;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrixForViewRotationAngle_viewportSize_zNear_zFar__c2y(void *obj, double view_rotation_angle, double viewport_size_f0, double viewport_size_f1, double z_near, double z_far) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:", projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef simd_float4x4 (*Send)(void *, void *, double, double, double, double, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size_f0, viewport_size_f1, z_near, z_far).columns[2].y;
+  typedef simd_float4x4 (*Send)(void *, void *, double, objc2_struct_CGSize, double, double);
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size, z_near, z_far).columns[2].y;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrixForViewRotationAngle_viewportSize_zNear_zFar__c2z(void *obj, double view_rotation_angle, double viewport_size_f0, double viewport_size_f1, double z_near, double z_far) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:", projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef simd_float4x4 (*Send)(void *, void *, double, double, double, double, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size_f0, viewport_size_f1, z_near, z_far).columns[2].z;
+  typedef simd_float4x4 (*Send)(void *, void *, double, objc2_struct_CGSize, double, double);
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size, z_near, z_far).columns[2].z;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrixForViewRotationAngle_viewportSize_zNear_zFar__c2w(void *obj, double view_rotation_angle, double viewport_size_f0, double viewport_size_f1, double z_near, double z_far) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:", projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef simd_float4x4 (*Send)(void *, void *, double, double, double, double, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size_f0, viewport_size_f1, z_near, z_far).columns[2].w;
+  typedef simd_float4x4 (*Send)(void *, void *, double, objc2_struct_CGSize, double, double);
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size, z_near, z_far).columns[2].w;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrixForViewRotationAngle_viewportSize_zNear_zFar__c3x(void *obj, double view_rotation_angle, double viewport_size_f0, double viewport_size_f1, double z_near, double z_far) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:", projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef simd_float4x4 (*Send)(void *, void *, double, double, double, double, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size_f0, viewport_size_f1, z_near, z_far).columns[3].x;
+  typedef simd_float4x4 (*Send)(void *, void *, double, objc2_struct_CGSize, double, double);
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size, z_near, z_far).columns[3].x;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrixForViewRotationAngle_viewportSize_zNear_zFar__c3y(void *obj, double view_rotation_angle, double viewport_size_f0, double viewport_size_f1, double z_near, double z_far) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:", projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef simd_float4x4 (*Send)(void *, void *, double, double, double, double, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size_f0, viewport_size_f1, z_near, z_far).columns[3].y;
+  typedef simd_float4x4 (*Send)(void *, void *, double, objc2_struct_CGSize, double, double);
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size, z_near, z_far).columns[3].y;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrixForViewRotationAngle_viewportSize_zNear_zFar__c3z(void *obj, double view_rotation_angle, double viewport_size_f0, double viewport_size_f1, double z_near, double z_far) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:", projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef simd_float4x4 (*Send)(void *, void *, double, double, double, double, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size_f0, viewport_size_f1, z_near, z_far).columns[3].z;
+  typedef simd_float4x4 (*Send)(void *, void *, double, objc2_struct_CGSize, double, double);
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size, z_near, z_far).columns[3].z;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrixForViewRotationAngle_viewportSize_zNear_zFar__c3w(void *obj, double view_rotation_angle, double viewport_size_f0, double viewport_size_f1, double z_near, double z_far) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:", projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef simd_float4x4 (*Send)(void *, void *, double, double, double, double, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size_f0, viewport_size_f1, z_near, z_far).columns[3].w;
+  typedef simd_float4x4 (*Send)(void *, void *, double, objc2_struct_CGSize, double, double);
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size, z_near, z_far).columns[3].w;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectionMatrixForViewRotationAngle_viewportSize_zNear_zFar__pack(void *obj, double view_rotation_angle, double viewport_size_f0, double viewport_size_f1, double z_near, double z_far) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:", projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
@@ -4389,8 +4125,8 @@ double objc2_ARCamera_projectionMatrixForViewRotationAngle_viewportSize_zNear_zF
   objc2_set_lane_f64(14, 0.0);
   objc2_set_lane_f64(15, 0.0);
   OBJC2_TRY
-  typedef simd_float4x4 (*Send)(void *, void *, double, double, double, double, double);
-  simd_float4x4 s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size_f0, viewport_size_f1, z_near, z_far);
+  typedef simd_float4x4 (*Send)(void *, void *, double, objc2_struct_CGSize, double, double);
+  simd_float4x4 s = OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size, z_near, z_far);
   objc2_set_lane_f64(1, (double)s.columns[0].y);
   objc2_set_lane_f64(2, (double)s.columns[0].z);
   objc2_set_lane_f64(3, (double)s.columns[0].w);
@@ -4413,56 +4149,50 @@ double objc2_ARCamera_projectionMatrixForViewRotationAngle_viewportSize_zNear_zF
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectPoint_orientation_viewportSize__f0(void *obj, double point_x, double point_y, double point_z, int64_t orientation, double viewport_size_f0, double viewport_size_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("projectPoint:orientation:viewportSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("projectPoint:orientation:viewportSize:", projectPoint:orientation:viewportSize:);
   simd_float3 point;
   point.x = (float)point_x;
   point.y = (float)point_y;
   point.z = (float)point_z;
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, simd_float3, int64_t, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point, orientation, viewport_size_f0, viewport_size_f1).f0;
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, simd_float3, int64_t, objc2_struct_CGSize);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, point, orientation, viewport_size).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectPoint_orientation_viewportSize__f1(void *obj, double point_x, double point_y, double point_z, int64_t orientation, double viewport_size_f0, double viewport_size_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("projectPoint:orientation:viewportSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("projectPoint:orientation:viewportSize:", projectPoint:orientation:viewportSize:);
   simd_float3 point;
   point.x = (float)point_x;
   point.y = (float)point_y;
   point.z = (float)point_z;
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, simd_float3, int64_t, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point, orientation, viewport_size_f0, viewport_size_f1).f1;
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, simd_float3, int64_t, objc2_struct_CGSize);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, point, orientation, viewport_size).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectPoint_orientation_viewportSize__pack(void *obj, double point_x, double point_y, double point_z, int64_t orientation, double viewport_size_f0, double viewport_size_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("projectPoint:orientation:viewportSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("projectPoint:orientation:viewportSize:", projectPoint:orientation:viewportSize:);
   simd_float3 point;
   point.x = (float)point_x;
   point.y = (float)point_y;
   point.z = (float)point_z;
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   objc2_set_lane_f64(1, 0.0);
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, simd_float3, int64_t, double, double);
-  objc2_struct_CGPoint s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point, orientation, viewport_size_f0, viewport_size_f1);
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, simd_float3, int64_t, objc2_struct_CGSize);
+  objc2_struct_CGPoint s = OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, point, orientation, viewport_size);
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
   OBJC2_END_CATCH_RET(0.0)
@@ -4471,56 +4201,50 @@ double objc2_ARCamera_projectPoint_orientation_viewportSize__pack(void *obj, dou
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectPoint_viewRotationAngle_viewportSize__f0(void *obj, double point_x, double point_y, double point_z, double view_rotation_angle, double viewport_size_f0, double viewport_size_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("projectPoint:viewRotationAngle:viewportSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("projectPoint:viewRotationAngle:viewportSize:", projectPoint:viewRotationAngle:viewportSize:);
   simd_float3 point;
   point.x = (float)point_x;
   point.y = (float)point_y;
   point.z = (float)point_z;
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, simd_float3, double, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point, view_rotation_angle, viewport_size_f0, viewport_size_f1).f0;
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, simd_float3, double, objc2_struct_CGSize);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, point, view_rotation_angle, viewport_size).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectPoint_viewRotationAngle_viewportSize__f1(void *obj, double point_x, double point_y, double point_z, double view_rotation_angle, double viewport_size_f0, double viewport_size_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("projectPoint:viewRotationAngle:viewportSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("projectPoint:viewRotationAngle:viewportSize:", projectPoint:viewRotationAngle:viewportSize:);
   simd_float3 point;
   point.x = (float)point_x;
   point.y = (float)point_y;
   point.z = (float)point_z;
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, simd_float3, double, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point, view_rotation_angle, viewport_size_f0, viewport_size_f1).f1;
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, simd_float3, double, objc2_struct_CGSize);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, point, view_rotation_angle, viewport_size).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_projectPoint_viewRotationAngle_viewportSize__pack(void *obj, double point_x, double point_y, double point_z, double view_rotation_angle, double viewport_size_f0, double viewport_size_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("projectPoint:viewRotationAngle:viewportSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("projectPoint:viewRotationAngle:viewportSize:", projectPoint:viewRotationAngle:viewportSize:);
   simd_float3 point;
   point.x = (float)point_x;
   point.y = (float)point_y;
   point.z = (float)point_z;
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   objc2_set_lane_f64(1, 0.0);
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, simd_float3, double, double, double);
-  objc2_struct_CGPoint s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point, view_rotation_angle, viewport_size_f0, viewport_size_f1);
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, simd_float3, double, objc2_struct_CGSize);
+  objc2_struct_CGPoint s = OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, point, view_rotation_angle, viewport_size);
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
   OBJC2_END_CATCH_RET(0.0)
@@ -4529,12 +4253,10 @@ double objc2_ARCamera_projectPoint_viewRotationAngle_viewportSize__pack(void *ob
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_unprojectPoint_ontoPlaneWithTransform_orientation_viewportSize__x(void *obj, double point_f0, double point_f1, double plane_transform_c0x, double plane_transform_c0y, double plane_transform_c0z, double plane_transform_c0w, double plane_transform_c1x, double plane_transform_c1y, double plane_transform_c1z, double plane_transform_c1w, double plane_transform_c2x, double plane_transform_c2y, double plane_transform_c2z, double plane_transform_c2w, double plane_transform_c3x, double plane_transform_c3y, double plane_transform_c3z, double plane_transform_c3w, int64_t orientation, double viewport_size_f0, double viewport_size_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("unprojectPoint:ontoPlaneWithTransform:orientation:viewportSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("unprojectPoint:ontoPlaneWithTransform:orientation:viewportSize:", unprojectPoint:ontoPlaneWithTransform:orientation:viewportSize:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   simd_float4x4 plane_transform;
   plane_transform.columns[0].x = (float)plane_transform_c0x;
   plane_transform.columns[0].y = (float)plane_transform_c0y;
@@ -4552,20 +4274,21 @@ double objc2_ARCamera_unprojectPoint_ontoPlaneWithTransform_orientation_viewport
   plane_transform.columns[3].y = (float)plane_transform_c3y;
   plane_transform.columns[3].z = (float)plane_transform_c3z;
   plane_transform.columns[3].w = (float)plane_transform_c3w;
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef simd_float3 (*Send)(void *, void *, double, double, simd_float4x4, int64_t, double, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1, plane_transform, orientation, viewport_size_f0, viewport_size_f1).x;
+  typedef simd_float3 (*Send)(void *, void *, objc2_struct_CGPoint, simd_float4x4, int64_t, objc2_struct_CGSize);
+  return (double)OBJC2_SEND_STRUCT(simd_float3, Send, objc2_unwrap(obj), objc2_s_, point, plane_transform, orientation, viewport_size).x;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_unprojectPoint_ontoPlaneWithTransform_orientation_viewportSize__y(void *obj, double point_f0, double point_f1, double plane_transform_c0x, double plane_transform_c0y, double plane_transform_c0z, double plane_transform_c0w, double plane_transform_c1x, double plane_transform_c1y, double plane_transform_c1z, double plane_transform_c1w, double plane_transform_c2x, double plane_transform_c2y, double plane_transform_c2z, double plane_transform_c2w, double plane_transform_c3x, double plane_transform_c3y, double plane_transform_c3z, double plane_transform_c3w, int64_t orientation, double viewport_size_f0, double viewport_size_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("unprojectPoint:ontoPlaneWithTransform:orientation:viewportSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("unprojectPoint:ontoPlaneWithTransform:orientation:viewportSize:", unprojectPoint:ontoPlaneWithTransform:orientation:viewportSize:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   simd_float4x4 plane_transform;
   plane_transform.columns[0].x = (float)plane_transform_c0x;
   plane_transform.columns[0].y = (float)plane_transform_c0y;
@@ -4583,20 +4306,21 @@ double objc2_ARCamera_unprojectPoint_ontoPlaneWithTransform_orientation_viewport
   plane_transform.columns[3].y = (float)plane_transform_c3y;
   plane_transform.columns[3].z = (float)plane_transform_c3z;
   plane_transform.columns[3].w = (float)plane_transform_c3w;
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef simd_float3 (*Send)(void *, void *, double, double, simd_float4x4, int64_t, double, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1, plane_transform, orientation, viewport_size_f0, viewport_size_f1).y;
+  typedef simd_float3 (*Send)(void *, void *, objc2_struct_CGPoint, simd_float4x4, int64_t, objc2_struct_CGSize);
+  return (double)OBJC2_SEND_STRUCT(simd_float3, Send, objc2_unwrap(obj), objc2_s_, point, plane_transform, orientation, viewport_size).y;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_unprojectPoint_ontoPlaneWithTransform_orientation_viewportSize__z(void *obj, double point_f0, double point_f1, double plane_transform_c0x, double plane_transform_c0y, double plane_transform_c0z, double plane_transform_c0w, double plane_transform_c1x, double plane_transform_c1y, double plane_transform_c1z, double plane_transform_c1w, double plane_transform_c2x, double plane_transform_c2y, double plane_transform_c2z, double plane_transform_c2w, double plane_transform_c3x, double plane_transform_c3y, double plane_transform_c3z, double plane_transform_c3w, int64_t orientation, double viewport_size_f0, double viewport_size_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("unprojectPoint:ontoPlaneWithTransform:orientation:viewportSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("unprojectPoint:ontoPlaneWithTransform:orientation:viewportSize:", unprojectPoint:ontoPlaneWithTransform:orientation:viewportSize:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   simd_float4x4 plane_transform;
   plane_transform.columns[0].x = (float)plane_transform_c0x;
   plane_transform.columns[0].y = (float)plane_transform_c0y;
@@ -4614,20 +4338,21 @@ double objc2_ARCamera_unprojectPoint_ontoPlaneWithTransform_orientation_viewport
   plane_transform.columns[3].y = (float)plane_transform_c3y;
   plane_transform.columns[3].z = (float)plane_transform_c3z;
   plane_transform.columns[3].w = (float)plane_transform_c3w;
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef simd_float3 (*Send)(void *, void *, double, double, simd_float4x4, int64_t, double, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1, plane_transform, orientation, viewport_size_f0, viewport_size_f1).z;
+  typedef simd_float3 (*Send)(void *, void *, objc2_struct_CGPoint, simd_float4x4, int64_t, objc2_struct_CGSize);
+  return (double)OBJC2_SEND_STRUCT(simd_float3, Send, objc2_unwrap(obj), objc2_s_, point, plane_transform, orientation, viewport_size).z;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_unprojectPoint_ontoPlaneWithTransform_orientation_viewportSize__pack(void *obj, double point_f0, double point_f1, double plane_transform_c0x, double plane_transform_c0y, double plane_transform_c0z, double plane_transform_c0w, double plane_transform_c1x, double plane_transform_c1y, double plane_transform_c1z, double plane_transform_c1w, double plane_transform_c2x, double plane_transform_c2y, double plane_transform_c2z, double plane_transform_c2w, double plane_transform_c3x, double plane_transform_c3y, double plane_transform_c3z, double plane_transform_c3w, int64_t orientation, double viewport_size_f0, double viewport_size_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("unprojectPoint:ontoPlaneWithTransform:orientation:viewportSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("unprojectPoint:ontoPlaneWithTransform:orientation:viewportSize:", unprojectPoint:ontoPlaneWithTransform:orientation:viewportSize:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   simd_float4x4 plane_transform;
   plane_transform.columns[0].x = (float)plane_transform_c0x;
   plane_transform.columns[0].y = (float)plane_transform_c0y;
@@ -4645,11 +4370,14 @@ double objc2_ARCamera_unprojectPoint_ontoPlaneWithTransform_orientation_viewport
   plane_transform.columns[3].y = (float)plane_transform_c3y;
   plane_transform.columns[3].z = (float)plane_transform_c3z;
   plane_transform.columns[3].w = (float)plane_transform_c3w;
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   OBJC2_TRY
-  typedef simd_float3 (*Send)(void *, void *, double, double, simd_float4x4, int64_t, double, double);
-  simd_float3 s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1, plane_transform, orientation, viewport_size_f0, viewport_size_f1);
+  typedef simd_float3 (*Send)(void *, void *, objc2_struct_CGPoint, simd_float4x4, int64_t, objc2_struct_CGSize);
+  simd_float3 s = OBJC2_SEND_STRUCT(simd_float3, Send, objc2_unwrap(obj), objc2_s_, point, plane_transform, orientation, viewport_size);
   objc2_set_lane_f64(1, (double)s.y);
   objc2_set_lane_f64(2, (double)s.z);
   return (double)s.x;
@@ -4659,12 +4387,10 @@ double objc2_ARCamera_unprojectPoint_ontoPlaneWithTransform_orientation_viewport
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_unprojectPoint_ontoPlaneWithTransform_viewRotationAngle_viewportSize__x(void *obj, double point_f0, double point_f1, double plane_transform_c0x, double plane_transform_c0y, double plane_transform_c0z, double plane_transform_c0w, double plane_transform_c1x, double plane_transform_c1y, double plane_transform_c1z, double plane_transform_c1w, double plane_transform_c2x, double plane_transform_c2y, double plane_transform_c2z, double plane_transform_c2w, double plane_transform_c3x, double plane_transform_c3y, double plane_transform_c3z, double plane_transform_c3w, double view_rotation_angle, double viewport_size_f0, double viewport_size_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("unprojectPoint:ontoPlaneWithTransform:viewRotationAngle:viewportSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("unprojectPoint:ontoPlaneWithTransform:viewRotationAngle:viewportSize:", unprojectPoint:ontoPlaneWithTransform:viewRotationAngle:viewportSize:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   simd_float4x4 plane_transform;
   plane_transform.columns[0].x = (float)plane_transform_c0x;
   plane_transform.columns[0].y = (float)plane_transform_c0y;
@@ -4682,20 +4408,21 @@ double objc2_ARCamera_unprojectPoint_ontoPlaneWithTransform_viewRotationAngle_vi
   plane_transform.columns[3].y = (float)plane_transform_c3y;
   plane_transform.columns[3].z = (float)plane_transform_c3z;
   plane_transform.columns[3].w = (float)plane_transform_c3w;
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef simd_float3 (*Send)(void *, void *, double, double, simd_float4x4, double, double, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1, plane_transform, view_rotation_angle, viewport_size_f0, viewport_size_f1).x;
+  typedef simd_float3 (*Send)(void *, void *, objc2_struct_CGPoint, simd_float4x4, double, objc2_struct_CGSize);
+  return (double)OBJC2_SEND_STRUCT(simd_float3, Send, objc2_unwrap(obj), objc2_s_, point, plane_transform, view_rotation_angle, viewport_size).x;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_unprojectPoint_ontoPlaneWithTransform_viewRotationAngle_viewportSize__y(void *obj, double point_f0, double point_f1, double plane_transform_c0x, double plane_transform_c0y, double plane_transform_c0z, double plane_transform_c0w, double plane_transform_c1x, double plane_transform_c1y, double plane_transform_c1z, double plane_transform_c1w, double plane_transform_c2x, double plane_transform_c2y, double plane_transform_c2z, double plane_transform_c2w, double plane_transform_c3x, double plane_transform_c3y, double plane_transform_c3z, double plane_transform_c3w, double view_rotation_angle, double viewport_size_f0, double viewport_size_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("unprojectPoint:ontoPlaneWithTransform:viewRotationAngle:viewportSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("unprojectPoint:ontoPlaneWithTransform:viewRotationAngle:viewportSize:", unprojectPoint:ontoPlaneWithTransform:viewRotationAngle:viewportSize:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   simd_float4x4 plane_transform;
   plane_transform.columns[0].x = (float)plane_transform_c0x;
   plane_transform.columns[0].y = (float)plane_transform_c0y;
@@ -4713,20 +4440,21 @@ double objc2_ARCamera_unprojectPoint_ontoPlaneWithTransform_viewRotationAngle_vi
   plane_transform.columns[3].y = (float)plane_transform_c3y;
   plane_transform.columns[3].z = (float)plane_transform_c3z;
   plane_transform.columns[3].w = (float)plane_transform_c3w;
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef simd_float3 (*Send)(void *, void *, double, double, simd_float4x4, double, double, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1, plane_transform, view_rotation_angle, viewport_size_f0, viewport_size_f1).y;
+  typedef simd_float3 (*Send)(void *, void *, objc2_struct_CGPoint, simd_float4x4, double, objc2_struct_CGSize);
+  return (double)OBJC2_SEND_STRUCT(simd_float3, Send, objc2_unwrap(obj), objc2_s_, point, plane_transform, view_rotation_angle, viewport_size).y;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_unprojectPoint_ontoPlaneWithTransform_viewRotationAngle_viewportSize__z(void *obj, double point_f0, double point_f1, double plane_transform_c0x, double plane_transform_c0y, double plane_transform_c0z, double plane_transform_c0w, double plane_transform_c1x, double plane_transform_c1y, double plane_transform_c1z, double plane_transform_c1w, double plane_transform_c2x, double plane_transform_c2y, double plane_transform_c2z, double plane_transform_c2w, double plane_transform_c3x, double plane_transform_c3y, double plane_transform_c3z, double plane_transform_c3w, double view_rotation_angle, double viewport_size_f0, double viewport_size_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("unprojectPoint:ontoPlaneWithTransform:viewRotationAngle:viewportSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("unprojectPoint:ontoPlaneWithTransform:viewRotationAngle:viewportSize:", unprojectPoint:ontoPlaneWithTransform:viewRotationAngle:viewportSize:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   simd_float4x4 plane_transform;
   plane_transform.columns[0].x = (float)plane_transform_c0x;
   plane_transform.columns[0].y = (float)plane_transform_c0y;
@@ -4744,20 +4472,21 @@ double objc2_ARCamera_unprojectPoint_ontoPlaneWithTransform_viewRotationAngle_vi
   plane_transform.columns[3].y = (float)plane_transform_c3y;
   plane_transform.columns[3].z = (float)plane_transform_c3z;
   plane_transform.columns[3].w = (float)plane_transform_c3w;
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef simd_float3 (*Send)(void *, void *, double, double, simd_float4x4, double, double, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1, plane_transform, view_rotation_angle, viewport_size_f0, viewport_size_f1).z;
+  typedef simd_float3 (*Send)(void *, void *, objc2_struct_CGPoint, simd_float4x4, double, objc2_struct_CGSize);
+  return (double)OBJC2_SEND_STRUCT(simd_float3, Send, objc2_unwrap(obj), objc2_s_, point, plane_transform, view_rotation_angle, viewport_size).z;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_unprojectPoint_ontoPlaneWithTransform_viewRotationAngle_viewportSize__pack(void *obj, double point_f0, double point_f1, double plane_transform_c0x, double plane_transform_c0y, double plane_transform_c0z, double plane_transform_c0w, double plane_transform_c1x, double plane_transform_c1y, double plane_transform_c1z, double plane_transform_c1w, double plane_transform_c2x, double plane_transform_c2y, double plane_transform_c2z, double plane_transform_c2w, double plane_transform_c3x, double plane_transform_c3y, double plane_transform_c3z, double plane_transform_c3w, double view_rotation_angle, double viewport_size_f0, double viewport_size_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("unprojectPoint:ontoPlaneWithTransform:viewRotationAngle:viewportSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("unprojectPoint:ontoPlaneWithTransform:viewRotationAngle:viewportSize:", unprojectPoint:ontoPlaneWithTransform:viewRotationAngle:viewportSize:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   simd_float4x4 plane_transform;
   plane_transform.columns[0].x = (float)plane_transform_c0x;
   plane_transform.columns[0].y = (float)plane_transform_c0y;
@@ -4775,11 +4504,14 @@ double objc2_ARCamera_unprojectPoint_ontoPlaneWithTransform_viewRotationAngle_vi
   plane_transform.columns[3].y = (float)plane_transform_c3y;
   plane_transform.columns[3].z = (float)plane_transform_c3z;
   plane_transform.columns[3].w = (float)plane_transform_c3w;
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   OBJC2_TRY
-  typedef simd_float3 (*Send)(void *, void *, double, double, simd_float4x4, double, double, double);
-  simd_float3 s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1, plane_transform, view_rotation_angle, viewport_size_f0, viewport_size_f1);
+  typedef simd_float3 (*Send)(void *, void *, objc2_struct_CGPoint, simd_float4x4, double, objc2_struct_CGSize);
+  simd_float3 s = OBJC2_SEND_STRUCT(simd_float3, Send, objc2_unwrap(obj), objc2_s_, point, plane_transform, view_rotation_angle, viewport_size);
   objc2_set_lane_f64(1, (double)s.y);
   objc2_set_lane_f64(2, (double)s.z);
   return (double)s.x;
@@ -4789,236 +4521,151 @@ double objc2_ARCamera_unprojectPoint_ontoPlaneWithTransform_viewRotationAngle_vi
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_viewMatrixForOrientation__c0x(void *obj, int64_t orientation) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("viewMatrixForOrientation:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("viewMatrixForOrientation:", viewMatrixForOrientation:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, int64_t);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orientation).columns[0].x;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, orientation).columns[0].x;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_viewMatrixForOrientation__c0y(void *obj, int64_t orientation) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("viewMatrixForOrientation:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("viewMatrixForOrientation:", viewMatrixForOrientation:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, int64_t);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orientation).columns[0].y;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, orientation).columns[0].y;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_viewMatrixForOrientation__c0z(void *obj, int64_t orientation) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("viewMatrixForOrientation:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("viewMatrixForOrientation:", viewMatrixForOrientation:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, int64_t);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orientation).columns[0].z;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, orientation).columns[0].z;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_viewMatrixForOrientation__c0w(void *obj, int64_t orientation) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("viewMatrixForOrientation:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("viewMatrixForOrientation:", viewMatrixForOrientation:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, int64_t);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orientation).columns[0].w;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, orientation).columns[0].w;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_viewMatrixForOrientation__c1x(void *obj, int64_t orientation) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("viewMatrixForOrientation:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("viewMatrixForOrientation:", viewMatrixForOrientation:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, int64_t);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orientation).columns[1].x;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, orientation).columns[1].x;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_viewMatrixForOrientation__c1y(void *obj, int64_t orientation) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("viewMatrixForOrientation:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("viewMatrixForOrientation:", viewMatrixForOrientation:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, int64_t);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orientation).columns[1].y;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, orientation).columns[1].y;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_viewMatrixForOrientation__c1z(void *obj, int64_t orientation) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("viewMatrixForOrientation:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("viewMatrixForOrientation:", viewMatrixForOrientation:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, int64_t);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orientation).columns[1].z;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, orientation).columns[1].z;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_viewMatrixForOrientation__c1w(void *obj, int64_t orientation) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("viewMatrixForOrientation:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("viewMatrixForOrientation:", viewMatrixForOrientation:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, int64_t);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orientation).columns[1].w;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, orientation).columns[1].w;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_viewMatrixForOrientation__c2x(void *obj, int64_t orientation) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("viewMatrixForOrientation:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("viewMatrixForOrientation:", viewMatrixForOrientation:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, int64_t);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orientation).columns[2].x;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, orientation).columns[2].x;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_viewMatrixForOrientation__c2y(void *obj, int64_t orientation) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("viewMatrixForOrientation:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("viewMatrixForOrientation:", viewMatrixForOrientation:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, int64_t);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orientation).columns[2].y;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, orientation).columns[2].y;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_viewMatrixForOrientation__c2z(void *obj, int64_t orientation) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("viewMatrixForOrientation:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("viewMatrixForOrientation:", viewMatrixForOrientation:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, int64_t);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orientation).columns[2].z;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, orientation).columns[2].z;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_viewMatrixForOrientation__c2w(void *obj, int64_t orientation) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("viewMatrixForOrientation:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("viewMatrixForOrientation:", viewMatrixForOrientation:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, int64_t);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orientation).columns[2].w;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, orientation).columns[2].w;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_viewMatrixForOrientation__c3x(void *obj, int64_t orientation) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("viewMatrixForOrientation:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("viewMatrixForOrientation:", viewMatrixForOrientation:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, int64_t);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orientation).columns[3].x;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, orientation).columns[3].x;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_viewMatrixForOrientation__c3y(void *obj, int64_t orientation) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("viewMatrixForOrientation:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("viewMatrixForOrientation:", viewMatrixForOrientation:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, int64_t);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orientation).columns[3].y;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, orientation).columns[3].y;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_viewMatrixForOrientation__c3z(void *obj, int64_t orientation) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("viewMatrixForOrientation:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("viewMatrixForOrientation:", viewMatrixForOrientation:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, int64_t);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orientation).columns[3].z;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, orientation).columns[3].z;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_viewMatrixForOrientation__c3w(void *obj, int64_t orientation) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("viewMatrixForOrientation:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("viewMatrixForOrientation:", viewMatrixForOrientation:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, int64_t);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orientation).columns[3].w;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, orientation).columns[3].w;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_viewMatrixForOrientation__pack(void *obj, int64_t orientation) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("viewMatrixForOrientation:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("viewMatrixForOrientation:", viewMatrixForOrientation:);
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
@@ -5036,7 +4683,7 @@ double objc2_ARCamera_viewMatrixForOrientation__pack(void *obj, int64_t orientat
   objc2_set_lane_f64(15, 0.0);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, int64_t);
-  simd_float4x4 s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orientation);
+  simd_float4x4 s = OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, orientation);
   objc2_set_lane_f64(1, (double)s.columns[0].y);
   objc2_set_lane_f64(2, (double)s.columns[0].z);
   objc2_set_lane_f64(3, (double)s.columns[0].w);
@@ -5059,236 +4706,151 @@ double objc2_ARCamera_viewMatrixForOrientation__pack(void *obj, int64_t orientat
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_viewMatrixForViewRotationAngle__c0x(void *obj, double view_rotation_angle) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("viewMatrixForViewRotationAngle:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("viewMatrixForViewRotationAngle:", viewMatrixForViewRotationAngle:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rotation_angle).columns[0].x;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, view_rotation_angle).columns[0].x;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_viewMatrixForViewRotationAngle__c0y(void *obj, double view_rotation_angle) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("viewMatrixForViewRotationAngle:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("viewMatrixForViewRotationAngle:", viewMatrixForViewRotationAngle:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rotation_angle).columns[0].y;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, view_rotation_angle).columns[0].y;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_viewMatrixForViewRotationAngle__c0z(void *obj, double view_rotation_angle) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("viewMatrixForViewRotationAngle:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("viewMatrixForViewRotationAngle:", viewMatrixForViewRotationAngle:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rotation_angle).columns[0].z;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, view_rotation_angle).columns[0].z;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_viewMatrixForViewRotationAngle__c0w(void *obj, double view_rotation_angle) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("viewMatrixForViewRotationAngle:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("viewMatrixForViewRotationAngle:", viewMatrixForViewRotationAngle:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rotation_angle).columns[0].w;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, view_rotation_angle).columns[0].w;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_viewMatrixForViewRotationAngle__c1x(void *obj, double view_rotation_angle) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("viewMatrixForViewRotationAngle:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("viewMatrixForViewRotationAngle:", viewMatrixForViewRotationAngle:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rotation_angle).columns[1].x;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, view_rotation_angle).columns[1].x;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_viewMatrixForViewRotationAngle__c1y(void *obj, double view_rotation_angle) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("viewMatrixForViewRotationAngle:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("viewMatrixForViewRotationAngle:", viewMatrixForViewRotationAngle:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rotation_angle).columns[1].y;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, view_rotation_angle).columns[1].y;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_viewMatrixForViewRotationAngle__c1z(void *obj, double view_rotation_angle) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("viewMatrixForViewRotationAngle:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("viewMatrixForViewRotationAngle:", viewMatrixForViewRotationAngle:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rotation_angle).columns[1].z;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, view_rotation_angle).columns[1].z;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_viewMatrixForViewRotationAngle__c1w(void *obj, double view_rotation_angle) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("viewMatrixForViewRotationAngle:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("viewMatrixForViewRotationAngle:", viewMatrixForViewRotationAngle:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rotation_angle).columns[1].w;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, view_rotation_angle).columns[1].w;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_viewMatrixForViewRotationAngle__c2x(void *obj, double view_rotation_angle) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("viewMatrixForViewRotationAngle:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("viewMatrixForViewRotationAngle:", viewMatrixForViewRotationAngle:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rotation_angle).columns[2].x;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, view_rotation_angle).columns[2].x;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_viewMatrixForViewRotationAngle__c2y(void *obj, double view_rotation_angle) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("viewMatrixForViewRotationAngle:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("viewMatrixForViewRotationAngle:", viewMatrixForViewRotationAngle:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rotation_angle).columns[2].y;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, view_rotation_angle).columns[2].y;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_viewMatrixForViewRotationAngle__c2z(void *obj, double view_rotation_angle) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("viewMatrixForViewRotationAngle:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("viewMatrixForViewRotationAngle:", viewMatrixForViewRotationAngle:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rotation_angle).columns[2].z;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, view_rotation_angle).columns[2].z;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_viewMatrixForViewRotationAngle__c2w(void *obj, double view_rotation_angle) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("viewMatrixForViewRotationAngle:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("viewMatrixForViewRotationAngle:", viewMatrixForViewRotationAngle:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rotation_angle).columns[2].w;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, view_rotation_angle).columns[2].w;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_viewMatrixForViewRotationAngle__c3x(void *obj, double view_rotation_angle) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("viewMatrixForViewRotationAngle:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("viewMatrixForViewRotationAngle:", viewMatrixForViewRotationAngle:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rotation_angle).columns[3].x;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, view_rotation_angle).columns[3].x;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_viewMatrixForViewRotationAngle__c3y(void *obj, double view_rotation_angle) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("viewMatrixForViewRotationAngle:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("viewMatrixForViewRotationAngle:", viewMatrixForViewRotationAngle:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rotation_angle).columns[3].y;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, view_rotation_angle).columns[3].y;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_viewMatrixForViewRotationAngle__c3z(void *obj, double view_rotation_angle) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("viewMatrixForViewRotationAngle:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("viewMatrixForViewRotationAngle:", viewMatrixForViewRotationAngle:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rotation_angle).columns[3].z;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, view_rotation_angle).columns[3].z;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_viewMatrixForViewRotationAngle__c3w(void *obj, double view_rotation_angle) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("viewMatrixForViewRotationAngle:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("viewMatrixForViewRotationAngle:", viewMatrixForViewRotationAngle:);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, double);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rotation_angle).columns[3].w;
+  return (double)OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, view_rotation_angle).columns[3].w;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARCamera_viewMatrixForViewRotationAngle__pack(void *obj, double view_rotation_angle) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("viewMatrixForViewRotationAngle:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("viewMatrixForViewRotationAngle:", viewMatrixForViewRotationAngle:);
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
@@ -5306,7 +4868,7 @@ double objc2_ARCamera_viewMatrixForViewRotationAngle__pack(void *obj, double vie
   objc2_set_lane_f64(15, 0.0);
   OBJC2_TRY
   typedef simd_float4x4 (*Send)(void *, void *, double);
-  simd_float4x4 s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rotation_angle);
+  simd_float4x4 s = OBJC2_SEND_STRUCT(simd_float4x4, Send, objc2_unwrap(obj), objc2_s_, view_rotation_angle);
   objc2_set_lane_f64(1, (double)s.columns[0].y);
   objc2_set_lane_f64(2, (double)s.columns[0].z);
   objc2_set_lane_f64(3, (double)s.columns[0].w);
@@ -5335,12 +4897,7 @@ int32_t objc2_ARConfiguration_supportsFrameSemantics_(int64_t frame_semantics) {
     objc2_c_ = (void *)objc_getClass("ARConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("supportsFrameSemantics:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("supportsFrameSemantics:", supportsFrameSemantics:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, uint64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)frame_semantics) ? 1 : 0;
@@ -5356,12 +4913,7 @@ int32_t objc2_ARWorldTrackingConfiguration_supportsSceneReconstruction_(int64_t 
     objc2_c_ = (void *)objc_getClass("ARWorldTrackingConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("supportsSceneReconstruction:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("supportsSceneReconstruction:", supportsSceneReconstruction:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, uint64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)scene_reconstruction) ? 1 : 0;
@@ -5377,12 +4929,7 @@ int32_t objc2_ARWorldTrackingConfiguration_supportsFrameSemantics_(int64_t frame
     objc2_c_ = (void *)objc_getClass("ARWorldTrackingConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("supportsFrameSemantics:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("supportsFrameSemantics:", supportsFrameSemantics:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, uint64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)frame_semantics) ? 1 : 0;
@@ -5398,12 +4945,7 @@ int32_t objc2_AROrientationTrackingConfiguration_supportsFrameSemantics_(int64_t
     objc2_c_ = (void *)objc_getClass("AROrientationTrackingConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("supportsFrameSemantics:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("supportsFrameSemantics:", supportsFrameSemantics:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, uint64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)frame_semantics) ? 1 : 0;
@@ -5419,12 +4961,7 @@ int32_t objc2_ARFaceTrackingConfiguration_supportsFrameSemantics_(int64_t frame_
     objc2_c_ = (void *)objc_getClass("ARFaceTrackingConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("supportsFrameSemantics:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("supportsFrameSemantics:", supportsFrameSemantics:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, uint64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)frame_semantics) ? 1 : 0;
@@ -5440,12 +4977,7 @@ int32_t objc2_ARImageTrackingConfiguration_supportsFrameSemantics_(int64_t frame
     objc2_c_ = (void *)objc_getClass("ARImageTrackingConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("supportsFrameSemantics:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("supportsFrameSemantics:", supportsFrameSemantics:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, uint64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)frame_semantics) ? 1 : 0;
@@ -5461,12 +4993,7 @@ int32_t objc2_ARObjectScanningConfiguration_supportsFrameSemantics_(int64_t fram
     objc2_c_ = (void *)objc_getClass("ARObjectScanningConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("supportsFrameSemantics:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("supportsFrameSemantics:", supportsFrameSemantics:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, uint64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)frame_semantics) ? 1 : 0;
@@ -5482,12 +5009,7 @@ int32_t objc2_ARBodyTrackingConfiguration_supportsFrameSemantics_(int64_t frame_
     objc2_c_ = (void *)objc_getClass("ARBodyTrackingConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("supportsFrameSemantics:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("supportsFrameSemantics:", supportsFrameSemantics:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, uint64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)frame_semantics) ? 1 : 0;
@@ -5503,12 +5025,7 @@ int32_t objc2_ARPositionalTrackingConfiguration_supportsFrameSemantics_(int64_t 
     objc2_c_ = (void *)objc_getClass("ARPositionalTrackingConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("supportsFrameSemantics:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("supportsFrameSemantics:", supportsFrameSemantics:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, uint64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)frame_semantics) ? 1 : 0;
@@ -5524,15 +5041,13 @@ void objc2_ARGeoTrackingConfiguration_checkAvailabilityAtCoordinate_completionHa
     objc2_c_ = (void *)objc_getClass("ARGeoTrackingConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("checkAvailabilityAtCoordinate:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("checkAvailabilityAtCoordinate:completionHandler:", checkAvailabilityAtCoordinate:completionHandler:);
+  objc2_struct_CLLocationCoordinate2D coordinate;
+  coordinate.f0 = coordinate_f0;
+  coordinate.f1 = coordinate_f1;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, double, double, void *);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, coordinate_f0, coordinate_f1, objc2_unwrap(completion_handler));
+  typedef void (*Send)(void *, void *, objc2_struct_CLLocationCoordinate2D, void *);
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, coordinate, objc2_unwrap(completion_handler));
   OBJC2_END_CATCH_VOID
 }
 
@@ -5545,12 +5060,7 @@ int32_t objc2_ARGeoTrackingConfiguration_supportsFrameSemantics_(int64_t frame_s
     objc2_c_ = (void *)objc_getClass("ARGeoTrackingConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("supportsFrameSemantics:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("supportsFrameSemantics:", supportsFrameSemantics:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, uint64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)frame_semantics) ? 1 : 0;
@@ -5560,18 +5070,13 @@ int32_t objc2_ARGeoTrackingConfiguration_supportsFrameSemantics_(int64_t frame_s
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_ARSession_setWorldOrigin_(void *obj, double c0x, double c0y, double c0z, double c0w, double c1x, double c1y, double c1z, double c1w, double c2x, double c2y, double c2z, double c2w, double c3x, double c3y, double c3z, double c3w) {
-  objc2_send_void_struct_simd_float4x4(obj, "setWorldOrigin:", c0x, c0y, c0z, c0w, c1x, c1y, c1z, c1w, c2x, c2y, c2z, c2w, c3x, c3y, c3z, c3w);
+  objc2_send_void_struct_simd_float4x4(obj, OBJC2_SEL("setWorldOrigin:", setWorldOrigin:), c0x, c0y, c0z, c0w, c1x, c1y, c1z, c1w, c2x, c2y, c2z, c2w, c3x, c3y, c3z, c3w);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_ARSession_createReferenceObjectWithTransform_center_extent_completionHandler_(void *obj, double transform_c0x, double transform_c0y, double transform_c0z, double transform_c0w, double transform_c1x, double transform_c1y, double transform_c1z, double transform_c1w, double transform_c2x, double transform_c2y, double transform_c2z, double transform_c2w, double transform_c3x, double transform_c3y, double transform_c3z, double transform_c3w, double center_x, double center_y, double center_z, double extent_x, double extent_y, double extent_z, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("createReferenceObjectWithTransform:center:extent:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("createReferenceObjectWithTransform:center:extent:completionHandler:", createReferenceObjectWithTransform:center:extent:completionHandler:);
   simd_float4x4 transform;
   transform.columns[0].x = (float)transform_c0x;
   transform.columns[0].y = (float)transform_c0y;
@@ -5606,12 +5111,7 @@ void objc2_ARSession_createReferenceObjectWithTransform_center_extent_completion
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_ARSession_getGeoLocationForPoint_completionHandler_(void *obj, double position_x, double position_y, double position_z, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getGeoLocationForPoint:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getGeoLocationForPoint:completionHandler:", getGeoLocationForPoint:completionHandler:);
   simd_float3 position;
   position.x = (float)position_x;
   position.y = (float)position_y;
@@ -5625,24 +5125,24 @@ void objc2_ARSession_getGeoLocationForPoint_completionHandler_(void *obj, double
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_AREnvironmentProbeAnchor_extent_x(void *obj) {
-  return (double)objc2_send_struct_simd_float3(obj, "extent").x;
+  return (double)objc2_send_struct_simd_float3(obj, OBJC2_SEL("extent", extent)).x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_AREnvironmentProbeAnchor_extent_y(void *obj) {
-  return (double)objc2_send_struct_simd_float3(obj, "extent").y;
+  return (double)objc2_send_struct_simd_float3(obj, OBJC2_SEL("extent", extent)).y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_AREnvironmentProbeAnchor_extent_z(void *obj) {
-  return (double)objc2_send_struct_simd_float3(obj, "extent").z;
+  return (double)objc2_send_struct_simd_float3(obj, OBJC2_SEL("extent", extent)).z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_AREnvironmentProbeAnchor_extent_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
-  simd_float3 s = objc2_send_struct_simd_float3(obj, "extent");
+  simd_float3 s = objc2_send_struct_simd_float3(obj, OBJC2_SEL("extent", extent));
   objc2_set_lane_f64(1, (double)s.y);
   objc2_set_lane_f64(2, (double)s.z);
   return (double)s.x;
@@ -5651,12 +5151,7 @@ double objc2_AREnvironmentProbeAnchor_extent_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_AREnvironmentProbeAnchor_initWithTransform_extent_(void *obj, double transform_c0x, double transform_c0y, double transform_c0z, double transform_c0w, double transform_c1x, double transform_c1y, double transform_c1z, double transform_c1w, double transform_c2x, double transform_c2y, double transform_c2z, double transform_c2w, double transform_c3x, double transform_c3y, double transform_c3z, double transform_c3w, double extent_x, double extent_y, double extent_z) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithTransform:extent:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithTransform:extent:", initWithTransform:extent:);
   simd_float4x4 transform;
   transform.columns[0].x = (float)transform_c0x;
   transform.columns[0].y = (float)transform_c0y;
@@ -5687,12 +5182,7 @@ void *objc2_AREnvironmentProbeAnchor_initWithTransform_extent_(void *obj, double
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_AREnvironmentProbeAnchor_initWithName_transform_extent_(void *obj, void *name, double transform_c0x, double transform_c0y, double transform_c0z, double transform_c0w, double transform_c1x, double transform_c1y, double transform_c1z, double transform_c1w, double transform_c2x, double transform_c2y, double transform_c2z, double transform_c2w, double transform_c3x, double transform_c3y, double transform_c3z, double transform_c3w, double extent_x, double extent_y, double extent_z) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithName:transform:extent:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithName:transform:extent:", initWithName:transform:extent:);
   simd_float4x4 transform;
   transform.columns[0].x = (float)transform_c0x;
   transform.columns[0].y = (float)transform_c0y;
@@ -5723,12 +5213,7 @@ void *objc2_AREnvironmentProbeAnchor_initWithName_transform_extent_(void *obj, v
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_AREnvironmentProbeAnchor_initWithTransform_(void *obj, double transform_c0x, double transform_c0y, double transform_c0z, double transform_c0w, double transform_c1x, double transform_c1y, double transform_c1z, double transform_c1w, double transform_c2x, double transform_c2y, double transform_c2z, double transform_c2w, double transform_c3x, double transform_c3y, double transform_c3z, double transform_c3w) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithTransform:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithTransform:", initWithTransform:);
   simd_float4x4 transform;
   transform.columns[0].x = (float)transform_c0x;
   transform.columns[0].y = (float)transform_c0y;
@@ -5755,12 +5240,7 @@ void *objc2_AREnvironmentProbeAnchor_initWithTransform_(void *obj, double transf
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_AREnvironmentProbeAnchor_initWithName_transform_(void *obj, void *name, double transform_c0x, double transform_c0y, double transform_c0z, double transform_c0w, double transform_c1x, double transform_c1y, double transform_c1z, double transform_c1w, double transform_c2x, double transform_c2y, double transform_c2z, double transform_c2w, double transform_c3x, double transform_c3y, double transform_c3z, double transform_c3w) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithName:transform:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithName:transform:", initWithName:transform:);
   simd_float4x4 transform;
   transform.columns[0].x = (float)transform_c0x;
   transform.columns[0].y = (float)transform_c0y;
@@ -5787,82 +5267,82 @@ void *objc2_AREnvironmentProbeAnchor_initWithName_transform_(void *obj, void *na
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_ARFaceAnchor_leftEyeTransform_c0x(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "leftEyeTransform").columns[0].x;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("leftEyeTransform", leftEyeTransform)).columns[0].x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFaceAnchor_leftEyeTransform_c0y(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "leftEyeTransform").columns[0].y;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("leftEyeTransform", leftEyeTransform)).columns[0].y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFaceAnchor_leftEyeTransform_c0z(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "leftEyeTransform").columns[0].z;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("leftEyeTransform", leftEyeTransform)).columns[0].z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFaceAnchor_leftEyeTransform_c0w(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "leftEyeTransform").columns[0].w;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("leftEyeTransform", leftEyeTransform)).columns[0].w;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFaceAnchor_leftEyeTransform_c1x(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "leftEyeTransform").columns[1].x;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("leftEyeTransform", leftEyeTransform)).columns[1].x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFaceAnchor_leftEyeTransform_c1y(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "leftEyeTransform").columns[1].y;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("leftEyeTransform", leftEyeTransform)).columns[1].y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFaceAnchor_leftEyeTransform_c1z(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "leftEyeTransform").columns[1].z;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("leftEyeTransform", leftEyeTransform)).columns[1].z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFaceAnchor_leftEyeTransform_c1w(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "leftEyeTransform").columns[1].w;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("leftEyeTransform", leftEyeTransform)).columns[1].w;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFaceAnchor_leftEyeTransform_c2x(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "leftEyeTransform").columns[2].x;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("leftEyeTransform", leftEyeTransform)).columns[2].x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFaceAnchor_leftEyeTransform_c2y(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "leftEyeTransform").columns[2].y;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("leftEyeTransform", leftEyeTransform)).columns[2].y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFaceAnchor_leftEyeTransform_c2z(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "leftEyeTransform").columns[2].z;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("leftEyeTransform", leftEyeTransform)).columns[2].z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFaceAnchor_leftEyeTransform_c2w(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "leftEyeTransform").columns[2].w;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("leftEyeTransform", leftEyeTransform)).columns[2].w;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFaceAnchor_leftEyeTransform_c3x(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "leftEyeTransform").columns[3].x;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("leftEyeTransform", leftEyeTransform)).columns[3].x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFaceAnchor_leftEyeTransform_c3y(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "leftEyeTransform").columns[3].y;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("leftEyeTransform", leftEyeTransform)).columns[3].y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFaceAnchor_leftEyeTransform_c3z(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "leftEyeTransform").columns[3].z;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("leftEyeTransform", leftEyeTransform)).columns[3].z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFaceAnchor_leftEyeTransform_c3w(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "leftEyeTransform").columns[3].w;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("leftEyeTransform", leftEyeTransform)).columns[3].w;
 }
 
 MOONBIT_FFI_EXPORT
@@ -5882,7 +5362,7 @@ double objc2_ARFaceAnchor_leftEyeTransform_pack(void *obj) {
   objc2_set_lane_f64(13, 0.0);
   objc2_set_lane_f64(14, 0.0);
   objc2_set_lane_f64(15, 0.0);
-  simd_float4x4 s = objc2_send_struct_simd_float4x4(obj, "leftEyeTransform");
+  simd_float4x4 s = objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("leftEyeTransform", leftEyeTransform));
   objc2_set_lane_f64(1, (double)s.columns[0].y);
   objc2_set_lane_f64(2, (double)s.columns[0].z);
   objc2_set_lane_f64(3, (double)s.columns[0].w);
@@ -5904,82 +5384,82 @@ double objc2_ARFaceAnchor_leftEyeTransform_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_ARFaceAnchor_rightEyeTransform_c0x(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "rightEyeTransform").columns[0].x;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("rightEyeTransform", rightEyeTransform)).columns[0].x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFaceAnchor_rightEyeTransform_c0y(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "rightEyeTransform").columns[0].y;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("rightEyeTransform", rightEyeTransform)).columns[0].y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFaceAnchor_rightEyeTransform_c0z(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "rightEyeTransform").columns[0].z;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("rightEyeTransform", rightEyeTransform)).columns[0].z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFaceAnchor_rightEyeTransform_c0w(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "rightEyeTransform").columns[0].w;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("rightEyeTransform", rightEyeTransform)).columns[0].w;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFaceAnchor_rightEyeTransform_c1x(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "rightEyeTransform").columns[1].x;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("rightEyeTransform", rightEyeTransform)).columns[1].x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFaceAnchor_rightEyeTransform_c1y(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "rightEyeTransform").columns[1].y;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("rightEyeTransform", rightEyeTransform)).columns[1].y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFaceAnchor_rightEyeTransform_c1z(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "rightEyeTransform").columns[1].z;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("rightEyeTransform", rightEyeTransform)).columns[1].z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFaceAnchor_rightEyeTransform_c1w(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "rightEyeTransform").columns[1].w;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("rightEyeTransform", rightEyeTransform)).columns[1].w;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFaceAnchor_rightEyeTransform_c2x(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "rightEyeTransform").columns[2].x;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("rightEyeTransform", rightEyeTransform)).columns[2].x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFaceAnchor_rightEyeTransform_c2y(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "rightEyeTransform").columns[2].y;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("rightEyeTransform", rightEyeTransform)).columns[2].y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFaceAnchor_rightEyeTransform_c2z(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "rightEyeTransform").columns[2].z;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("rightEyeTransform", rightEyeTransform)).columns[2].z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFaceAnchor_rightEyeTransform_c2w(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "rightEyeTransform").columns[2].w;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("rightEyeTransform", rightEyeTransform)).columns[2].w;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFaceAnchor_rightEyeTransform_c3x(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "rightEyeTransform").columns[3].x;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("rightEyeTransform", rightEyeTransform)).columns[3].x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFaceAnchor_rightEyeTransform_c3y(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "rightEyeTransform").columns[3].y;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("rightEyeTransform", rightEyeTransform)).columns[3].y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFaceAnchor_rightEyeTransform_c3z(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "rightEyeTransform").columns[3].z;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("rightEyeTransform", rightEyeTransform)).columns[3].z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFaceAnchor_rightEyeTransform_c3w(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "rightEyeTransform").columns[3].w;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("rightEyeTransform", rightEyeTransform)).columns[3].w;
 }
 
 MOONBIT_FFI_EXPORT
@@ -5999,7 +5479,7 @@ double objc2_ARFaceAnchor_rightEyeTransform_pack(void *obj) {
   objc2_set_lane_f64(13, 0.0);
   objc2_set_lane_f64(14, 0.0);
   objc2_set_lane_f64(15, 0.0);
-  simd_float4x4 s = objc2_send_struct_simd_float4x4(obj, "rightEyeTransform");
+  simd_float4x4 s = objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("rightEyeTransform", rightEyeTransform));
   objc2_set_lane_f64(1, (double)s.columns[0].y);
   objc2_set_lane_f64(2, (double)s.columns[0].z);
   objc2_set_lane_f64(3, (double)s.columns[0].w);
@@ -6021,24 +5501,24 @@ double objc2_ARFaceAnchor_rightEyeTransform_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_ARFaceAnchor_lookAtPoint_x(void *obj) {
-  return (double)objc2_send_struct_simd_float3(obj, "lookAtPoint").x;
+  return (double)objc2_send_struct_simd_float3(obj, OBJC2_SEL("lookAtPoint", lookAtPoint)).x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFaceAnchor_lookAtPoint_y(void *obj) {
-  return (double)objc2_send_struct_simd_float3(obj, "lookAtPoint").y;
+  return (double)objc2_send_struct_simd_float3(obj, OBJC2_SEL("lookAtPoint", lookAtPoint)).y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFaceAnchor_lookAtPoint_z(void *obj) {
-  return (double)objc2_send_struct_simd_float3(obj, "lookAtPoint").z;
+  return (double)objc2_send_struct_simd_float3(obj, OBJC2_SEL("lookAtPoint", lookAtPoint)).z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFaceAnchor_lookAtPoint_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
-  simd_float3 s = objc2_send_struct_simd_float3(obj, "lookAtPoint");
+  simd_float3 s = objc2_send_struct_simd_float3(obj, OBJC2_SEL("lookAtPoint", lookAtPoint));
   objc2_set_lane_f64(1, (double)s.y);
   objc2_set_lane_f64(2, (double)s.z);
   return (double)s.x;
@@ -6047,82 +5527,82 @@ double objc2_ARFaceAnchor_lookAtPoint_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_ARHitTestResult_localTransform_c0x(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "localTransform").columns[0].x;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("localTransform", localTransform)).columns[0].x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARHitTestResult_localTransform_c0y(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "localTransform").columns[0].y;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("localTransform", localTransform)).columns[0].y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARHitTestResult_localTransform_c0z(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "localTransform").columns[0].z;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("localTransform", localTransform)).columns[0].z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARHitTestResult_localTransform_c0w(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "localTransform").columns[0].w;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("localTransform", localTransform)).columns[0].w;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARHitTestResult_localTransform_c1x(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "localTransform").columns[1].x;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("localTransform", localTransform)).columns[1].x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARHitTestResult_localTransform_c1y(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "localTransform").columns[1].y;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("localTransform", localTransform)).columns[1].y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARHitTestResult_localTransform_c1z(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "localTransform").columns[1].z;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("localTransform", localTransform)).columns[1].z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARHitTestResult_localTransform_c1w(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "localTransform").columns[1].w;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("localTransform", localTransform)).columns[1].w;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARHitTestResult_localTransform_c2x(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "localTransform").columns[2].x;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("localTransform", localTransform)).columns[2].x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARHitTestResult_localTransform_c2y(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "localTransform").columns[2].y;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("localTransform", localTransform)).columns[2].y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARHitTestResult_localTransform_c2z(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "localTransform").columns[2].z;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("localTransform", localTransform)).columns[2].z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARHitTestResult_localTransform_c2w(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "localTransform").columns[2].w;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("localTransform", localTransform)).columns[2].w;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARHitTestResult_localTransform_c3x(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "localTransform").columns[3].x;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("localTransform", localTransform)).columns[3].x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARHitTestResult_localTransform_c3y(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "localTransform").columns[3].y;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("localTransform", localTransform)).columns[3].y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARHitTestResult_localTransform_c3z(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "localTransform").columns[3].z;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("localTransform", localTransform)).columns[3].z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARHitTestResult_localTransform_c3w(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "localTransform").columns[3].w;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("localTransform", localTransform)).columns[3].w;
 }
 
 MOONBIT_FFI_EXPORT
@@ -6142,7 +5622,7 @@ double objc2_ARHitTestResult_localTransform_pack(void *obj) {
   objc2_set_lane_f64(13, 0.0);
   objc2_set_lane_f64(14, 0.0);
   objc2_set_lane_f64(15, 0.0);
-  simd_float4x4 s = objc2_send_struct_simd_float4x4(obj, "localTransform");
+  simd_float4x4 s = objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("localTransform", localTransform));
   objc2_set_lane_f64(1, (double)s.columns[0].y);
   objc2_set_lane_f64(2, (double)s.columns[0].z);
   objc2_set_lane_f64(3, (double)s.columns[0].w);
@@ -6164,82 +5644,82 @@ double objc2_ARHitTestResult_localTransform_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_ARHitTestResult_worldTransform_c0x(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "worldTransform").columns[0].x;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("worldTransform", worldTransform)).columns[0].x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARHitTestResult_worldTransform_c0y(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "worldTransform").columns[0].y;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("worldTransform", worldTransform)).columns[0].y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARHitTestResult_worldTransform_c0z(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "worldTransform").columns[0].z;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("worldTransform", worldTransform)).columns[0].z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARHitTestResult_worldTransform_c0w(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "worldTransform").columns[0].w;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("worldTransform", worldTransform)).columns[0].w;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARHitTestResult_worldTransform_c1x(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "worldTransform").columns[1].x;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("worldTransform", worldTransform)).columns[1].x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARHitTestResult_worldTransform_c1y(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "worldTransform").columns[1].y;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("worldTransform", worldTransform)).columns[1].y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARHitTestResult_worldTransform_c1z(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "worldTransform").columns[1].z;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("worldTransform", worldTransform)).columns[1].z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARHitTestResult_worldTransform_c1w(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "worldTransform").columns[1].w;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("worldTransform", worldTransform)).columns[1].w;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARHitTestResult_worldTransform_c2x(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "worldTransform").columns[2].x;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("worldTransform", worldTransform)).columns[2].x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARHitTestResult_worldTransform_c2y(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "worldTransform").columns[2].y;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("worldTransform", worldTransform)).columns[2].y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARHitTestResult_worldTransform_c2z(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "worldTransform").columns[2].z;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("worldTransform", worldTransform)).columns[2].z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARHitTestResult_worldTransform_c2w(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "worldTransform").columns[2].w;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("worldTransform", worldTransform)).columns[2].w;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARHitTestResult_worldTransform_c3x(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "worldTransform").columns[3].x;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("worldTransform", worldTransform)).columns[3].x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARHitTestResult_worldTransform_c3y(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "worldTransform").columns[3].y;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("worldTransform", worldTransform)).columns[3].y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARHitTestResult_worldTransform_c3z(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "worldTransform").columns[3].z;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("worldTransform", worldTransform)).columns[3].z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARHitTestResult_worldTransform_c3w(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "worldTransform").columns[3].w;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("worldTransform", worldTransform)).columns[3].w;
 }
 
 MOONBIT_FFI_EXPORT
@@ -6259,7 +5739,7 @@ double objc2_ARHitTestResult_worldTransform_pack(void *obj) {
   objc2_set_lane_f64(13, 0.0);
   objc2_set_lane_f64(14, 0.0);
   objc2_set_lane_f64(15, 0.0);
-  simd_float4x4 s = objc2_send_struct_simd_float4x4(obj, "worldTransform");
+  simd_float4x4 s = objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("worldTransform", worldTransform));
   objc2_set_lane_f64(1, (double)s.columns[0].y);
   objc2_set_lane_f64(2, (double)s.columns[0].z);
   objc2_set_lane_f64(3, (double)s.columns[0].w);
@@ -6281,24 +5761,24 @@ double objc2_ARHitTestResult_worldTransform_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_ARRaycastQuery_origin_x(void *obj) {
-  return (double)objc2_send_struct_simd_float3(obj, "origin").x;
+  return (double)objc2_send_struct_simd_float3(obj, OBJC2_SEL("origin", origin)).x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARRaycastQuery_origin_y(void *obj) {
-  return (double)objc2_send_struct_simd_float3(obj, "origin").y;
+  return (double)objc2_send_struct_simd_float3(obj, OBJC2_SEL("origin", origin)).y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARRaycastQuery_origin_z(void *obj) {
-  return (double)objc2_send_struct_simd_float3(obj, "origin").z;
+  return (double)objc2_send_struct_simd_float3(obj, OBJC2_SEL("origin", origin)).z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARRaycastQuery_origin_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
-  simd_float3 s = objc2_send_struct_simd_float3(obj, "origin");
+  simd_float3 s = objc2_send_struct_simd_float3(obj, OBJC2_SEL("origin", origin));
   objc2_set_lane_f64(1, (double)s.y);
   objc2_set_lane_f64(2, (double)s.z);
   return (double)s.x;
@@ -6307,24 +5787,24 @@ double objc2_ARRaycastQuery_origin_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_ARRaycastQuery_direction_x(void *obj) {
-  return (double)objc2_send_struct_simd_float3(obj, "direction").x;
+  return (double)objc2_send_struct_simd_float3(obj, OBJC2_SEL("direction", direction)).x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARRaycastQuery_direction_y(void *obj) {
-  return (double)objc2_send_struct_simd_float3(obj, "direction").y;
+  return (double)objc2_send_struct_simd_float3(obj, OBJC2_SEL("direction", direction)).y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARRaycastQuery_direction_z(void *obj) {
-  return (double)objc2_send_struct_simd_float3(obj, "direction").z;
+  return (double)objc2_send_struct_simd_float3(obj, OBJC2_SEL("direction", direction)).z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARRaycastQuery_direction_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
-  simd_float3 s = objc2_send_struct_simd_float3(obj, "direction");
+  simd_float3 s = objc2_send_struct_simd_float3(obj, OBJC2_SEL("direction", direction));
   objc2_set_lane_f64(1, (double)s.y);
   objc2_set_lane_f64(2, (double)s.z);
   return (double)s.x;
@@ -6333,12 +5813,7 @@ double objc2_ARRaycastQuery_direction_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ARRaycastQuery_initWithOrigin_direction_allowingTarget_alignment_(void *obj, double origin_x, double origin_y, double origin_z, double direction_x, double direction_y, double direction_z, int64_t target, int64_t alignment) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithOrigin:direction:allowingTarget:alignment:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithOrigin:direction:allowingTarget:alignment:", initWithOrigin:direction:allowingTarget:alignment:);
   simd_float3 origin;
   origin.x = (float)origin_x;
   origin.y = (float)origin_y;
@@ -6356,12 +5831,7 @@ void *objc2_ARRaycastQuery_initWithOrigin_direction_allowingTarget_alignment_(vo
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ARFrame_capturedImage(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("capturedImage");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("capturedImage", capturedImage);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -6371,12 +5841,7 @@ void *objc2_ARFrame_capturedImage(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ARFrame_segmentationBuffer(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("segmentationBuffer");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("segmentationBuffer", segmentationBuffer);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -6386,12 +5851,7 @@ void *objc2_ARFrame_segmentationBuffer(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ARFrame_estimatedDepthData(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("estimatedDepthData");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("estimatedDepthData", estimatedDepthData);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -6401,134 +5861,116 @@ void *objc2_ARFrame_estimatedDepthData(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ARFrame_hitTest_types_(void *obj, double point_f0, double point_f1, int64_t types) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("hitTest:types:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("hitTest:types:", hitTest:types:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, double, double, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1, (uint64_t)types), OBJC2_FAMILY_OTHER);
+  typedef void * (*Send)(void *, void *, objc2_struct_CGPoint, uint64_t);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point, (uint64_t)types)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ARFrame_raycastQueryFromPoint_allowingTarget_alignment_(void *obj, double point_f0, double point_f1, int64_t target, int64_t alignment) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("raycastQueryFromPoint:allowingTarget:alignment:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("raycastQueryFromPoint:allowingTarget:alignment:", raycastQueryFromPoint:allowingTarget:alignment:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, double, double, int64_t, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1, target, alignment), OBJC2_FAMILY_OTHER);
+  typedef void * (*Send)(void *, void *, objc2_struct_CGPoint, int64_t, int64_t);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point, target, alignment)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_ARFrame_displayTransformForOrientation_viewportSize__f0(void *obj, int64_t orientation, double viewport_size_f0, double viewport_size_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("displayTransformForOrientation:viewportSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("displayTransformForOrientation:viewportSize:", displayTransformForOrientation:viewportSize:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, int64_t, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orientation, viewport_size_f0, viewport_size_f1).f0;
+  typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, int64_t, objc2_struct_CGSize);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGAffineTransform, Send, objc2_unwrap(obj), objc2_s_, orientation, viewport_size).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFrame_displayTransformForOrientation_viewportSize__f1(void *obj, int64_t orientation, double viewport_size_f0, double viewport_size_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("displayTransformForOrientation:viewportSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("displayTransformForOrientation:viewportSize:", displayTransformForOrientation:viewportSize:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, int64_t, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orientation, viewport_size_f0, viewport_size_f1).f1;
+  typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, int64_t, objc2_struct_CGSize);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGAffineTransform, Send, objc2_unwrap(obj), objc2_s_, orientation, viewport_size).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFrame_displayTransformForOrientation_viewportSize__f2(void *obj, int64_t orientation, double viewport_size_f0, double viewport_size_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("displayTransformForOrientation:viewportSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("displayTransformForOrientation:viewportSize:", displayTransformForOrientation:viewportSize:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, int64_t, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orientation, viewport_size_f0, viewport_size_f1).f2;
+  typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, int64_t, objc2_struct_CGSize);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGAffineTransform, Send, objc2_unwrap(obj), objc2_s_, orientation, viewport_size).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFrame_displayTransformForOrientation_viewportSize__f3(void *obj, int64_t orientation, double viewport_size_f0, double viewport_size_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("displayTransformForOrientation:viewportSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("displayTransformForOrientation:viewportSize:", displayTransformForOrientation:viewportSize:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, int64_t, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orientation, viewport_size_f0, viewport_size_f1).f3;
+  typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, int64_t, objc2_struct_CGSize);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGAffineTransform, Send, objc2_unwrap(obj), objc2_s_, orientation, viewport_size).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFrame_displayTransformForOrientation_viewportSize__f4(void *obj, int64_t orientation, double viewport_size_f0, double viewport_size_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("displayTransformForOrientation:viewportSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("displayTransformForOrientation:viewportSize:", displayTransformForOrientation:viewportSize:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, int64_t, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orientation, viewport_size_f0, viewport_size_f1).f4;
+  typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, int64_t, objc2_struct_CGSize);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGAffineTransform, Send, objc2_unwrap(obj), objc2_s_, orientation, viewport_size).f4;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFrame_displayTransformForOrientation_viewportSize__f5(void *obj, int64_t orientation, double viewport_size_f0, double viewport_size_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("displayTransformForOrientation:viewportSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("displayTransformForOrientation:viewportSize:", displayTransformForOrientation:viewportSize:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, int64_t, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orientation, viewport_size_f0, viewport_size_f1).f5;
+  typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, int64_t, objc2_struct_CGSize);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGAffineTransform, Send, objc2_unwrap(obj), objc2_s_, orientation, viewport_size).f5;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFrame_displayTransformForOrientation_viewportSize__pack(void *obj, int64_t orientation, double viewport_size_f0, double viewport_size_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("displayTransformForOrientation:viewportSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("displayTransformForOrientation:viewportSize:", displayTransformForOrientation:viewportSize:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
   objc2_set_lane_f64(4, 0.0);
   objc2_set_lane_f64(5, 0.0);
   OBJC2_TRY
-  typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, int64_t, double, double);
-  objc2_struct_CGAffineTransform s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orientation, viewport_size_f0, viewport_size_f1);
+  typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, int64_t, objc2_struct_CGSize);
+  objc2_struct_CGAffineTransform s = OBJC2_SEND_STRUCT(objc2_struct_CGAffineTransform, Send, objc2_unwrap(obj), objc2_s_, orientation, viewport_size);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -6541,104 +5983,90 @@ double objc2_ARFrame_displayTransformForOrientation_viewportSize__pack(void *obj
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_ARFrame_displayTransformForViewRotationAngle_viewportSize__f0(void *obj, double view_rotation_angle, double viewport_size_f0, double viewport_size_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("displayTransformForViewRotationAngle:viewportSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("displayTransformForViewRotationAngle:viewportSize:", displayTransformForViewRotationAngle:viewportSize:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, double, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size_f0, viewport_size_f1).f0;
+  typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, double, objc2_struct_CGSize);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGAffineTransform, Send, objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFrame_displayTransformForViewRotationAngle_viewportSize__f1(void *obj, double view_rotation_angle, double viewport_size_f0, double viewport_size_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("displayTransformForViewRotationAngle:viewportSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("displayTransformForViewRotationAngle:viewportSize:", displayTransformForViewRotationAngle:viewportSize:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, double, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size_f0, viewport_size_f1).f1;
+  typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, double, objc2_struct_CGSize);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGAffineTransform, Send, objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFrame_displayTransformForViewRotationAngle_viewportSize__f2(void *obj, double view_rotation_angle, double viewport_size_f0, double viewport_size_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("displayTransformForViewRotationAngle:viewportSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("displayTransformForViewRotationAngle:viewportSize:", displayTransformForViewRotationAngle:viewportSize:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, double, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size_f0, viewport_size_f1).f2;
+  typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, double, objc2_struct_CGSize);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGAffineTransform, Send, objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFrame_displayTransformForViewRotationAngle_viewportSize__f3(void *obj, double view_rotation_angle, double viewport_size_f0, double viewport_size_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("displayTransformForViewRotationAngle:viewportSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("displayTransformForViewRotationAngle:viewportSize:", displayTransformForViewRotationAngle:viewportSize:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, double, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size_f0, viewport_size_f1).f3;
+  typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, double, objc2_struct_CGSize);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGAffineTransform, Send, objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFrame_displayTransformForViewRotationAngle_viewportSize__f4(void *obj, double view_rotation_angle, double viewport_size_f0, double viewport_size_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("displayTransformForViewRotationAngle:viewportSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("displayTransformForViewRotationAngle:viewportSize:", displayTransformForViewRotationAngle:viewportSize:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, double, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size_f0, viewport_size_f1).f4;
+  typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, double, objc2_struct_CGSize);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGAffineTransform, Send, objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size).f4;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFrame_displayTransformForViewRotationAngle_viewportSize__f5(void *obj, double view_rotation_angle, double viewport_size_f0, double viewport_size_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("displayTransformForViewRotationAngle:viewportSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("displayTransformForViewRotationAngle:viewportSize:", displayTransformForViewRotationAngle:viewportSize:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, double, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size_f0, viewport_size_f1).f5;
+  typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, double, objc2_struct_CGSize);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGAffineTransform, Send, objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size).f5;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARFrame_displayTransformForViewRotationAngle_viewportSize__pack(void *obj, double view_rotation_angle, double viewport_size_f0, double viewport_size_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("displayTransformForViewRotationAngle:viewportSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("displayTransformForViewRotationAngle:viewportSize:", displayTransformForViewRotationAngle:viewportSize:);
+  objc2_struct_CGSize viewport_size;
+  viewport_size.f0 = viewport_size_f0;
+  viewport_size.f1 = viewport_size_f1;
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
   objc2_set_lane_f64(4, 0.0);
   objc2_set_lane_f64(5, 0.0);
   OBJC2_TRY
-  typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, double, double, double);
-  objc2_struct_CGAffineTransform s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size_f0, viewport_size_f1);
+  typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, double, objc2_struct_CGSize);
+  objc2_struct_CGAffineTransform s = OBJC2_SEND_STRUCT(objc2_struct_CGAffineTransform, Send, objc2_unwrap(obj), objc2_s_, view_rotation_angle, viewport_size);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -6651,69 +6079,63 @@ double objc2_ARFrame_displayTransformForViewRotationAngle_viewportSize__pack(voi
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ARGeoAnchor_initWithCoordinate_altitude_(void *obj, double coordinate_f0, double coordinate_f1, double altitude) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCoordinate:altitude:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCoordinate:altitude:", initWithCoordinate:altitude:);
+  objc2_struct_CLLocationCoordinate2D coordinate;
+  coordinate.f0 = coordinate_f0;
+  coordinate.f1 = coordinate_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, double, double, double);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, coordinate_f0, coordinate_f1, altitude), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, objc2_struct_CLLocationCoordinate2D, double);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, coordinate, altitude), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ARGeoAnchor_initWithName_coordinate_(void *obj, void *name, double coordinate_f0, double coordinate_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithName:coordinate:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithName:coordinate:", initWithName:coordinate:);
+  objc2_struct_CLLocationCoordinate2D coordinate;
+  coordinate.f0 = coordinate_f0;
+  coordinate.f1 = coordinate_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, double, double);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(name), coordinate_f0, coordinate_f1), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, void *, objc2_struct_CLLocationCoordinate2D);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(name), coordinate), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ARGeoAnchor_initWithName_coordinate_altitude_(void *obj, void *name, double coordinate_f0, double coordinate_f1, double altitude) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithName:coordinate:altitude:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithName:coordinate:altitude:", initWithName:coordinate:altitude:);
+  objc2_struct_CLLocationCoordinate2D coordinate;
+  coordinate.f0 = coordinate_f0;
+  coordinate.f1 = coordinate_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, double, double, double);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(name), coordinate_f0, coordinate_f1, altitude), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, void *, objc2_struct_CLLocationCoordinate2D, double);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(name), coordinate, altitude), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_ARDirectionalLightEstimate_primaryLightDirection_x(void *obj) {
-  return (double)objc2_send_struct_simd_float3(obj, "primaryLightDirection").x;
+  return (double)objc2_send_struct_simd_float3(obj, OBJC2_SEL("primaryLightDirection", primaryLightDirection)).x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARDirectionalLightEstimate_primaryLightDirection_y(void *obj) {
-  return (double)objc2_send_struct_simd_float3(obj, "primaryLightDirection").y;
+  return (double)objc2_send_struct_simd_float3(obj, OBJC2_SEL("primaryLightDirection", primaryLightDirection)).y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARDirectionalLightEstimate_primaryLightDirection_z(void *obj) {
-  return (double)objc2_send_struct_simd_float3(obj, "primaryLightDirection").z;
+  return (double)objc2_send_struct_simd_float3(obj, OBJC2_SEL("primaryLightDirection", primaryLightDirection)).z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARDirectionalLightEstimate_primaryLightDirection_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
-  simd_float3 s = objc2_send_struct_simd_float3(obj, "primaryLightDirection");
+  simd_float3 s = objc2_send_struct_simd_float3(obj, OBJC2_SEL("primaryLightDirection", primaryLightDirection));
   objc2_set_lane_f64(1, (double)s.y);
   objc2_set_lane_f64(2, (double)s.z);
   return (double)s.x;
@@ -6722,24 +6144,24 @@ double objc2_ARDirectionalLightEstimate_primaryLightDirection_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_ARPlaneAnchor_center_x(void *obj) {
-  return (double)objc2_send_struct_simd_float3(obj, "center").x;
+  return (double)objc2_send_struct_simd_float3(obj, OBJC2_SEL("center", center)).x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARPlaneAnchor_center_y(void *obj) {
-  return (double)objc2_send_struct_simd_float3(obj, "center").y;
+  return (double)objc2_send_struct_simd_float3(obj, OBJC2_SEL("center", center)).y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARPlaneAnchor_center_z(void *obj) {
-  return (double)objc2_send_struct_simd_float3(obj, "center").z;
+  return (double)objc2_send_struct_simd_float3(obj, OBJC2_SEL("center", center)).z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARPlaneAnchor_center_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
-  simd_float3 s = objc2_send_struct_simd_float3(obj, "center");
+  simd_float3 s = objc2_send_struct_simd_float3(obj, OBJC2_SEL("center", center));
   objc2_set_lane_f64(1, (double)s.y);
   objc2_set_lane_f64(2, (double)s.z);
   return (double)s.x;
@@ -6748,24 +6170,24 @@ double objc2_ARPlaneAnchor_center_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_ARPlaneAnchor_extent_x(void *obj) {
-  return (double)objc2_send_struct_simd_float3(obj, "extent").x;
+  return (double)objc2_send_struct_simd_float3(obj, OBJC2_SEL("extent", extent)).x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARPlaneAnchor_extent_y(void *obj) {
-  return (double)objc2_send_struct_simd_float3(obj, "extent").y;
+  return (double)objc2_send_struct_simd_float3(obj, OBJC2_SEL("extent", extent)).y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARPlaneAnchor_extent_z(void *obj) {
-  return (double)objc2_send_struct_simd_float3(obj, "extent").z;
+  return (double)objc2_send_struct_simd_float3(obj, OBJC2_SEL("extent", extent)).z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARPlaneAnchor_extent_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
-  simd_float3 s = objc2_send_struct_simd_float3(obj, "extent");
+  simd_float3 s = objc2_send_struct_simd_float3(obj, OBJC2_SEL("extent", extent));
   objc2_set_lane_f64(1, (double)s.y);
   objc2_set_lane_f64(2, (double)s.z);
   return (double)s.x;
@@ -6774,82 +6196,82 @@ double objc2_ARPlaneAnchor_extent_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_ARRaycastResult_worldTransform_c0x(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "worldTransform").columns[0].x;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("worldTransform", worldTransform)).columns[0].x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARRaycastResult_worldTransform_c0y(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "worldTransform").columns[0].y;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("worldTransform", worldTransform)).columns[0].y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARRaycastResult_worldTransform_c0z(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "worldTransform").columns[0].z;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("worldTransform", worldTransform)).columns[0].z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARRaycastResult_worldTransform_c0w(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "worldTransform").columns[0].w;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("worldTransform", worldTransform)).columns[0].w;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARRaycastResult_worldTransform_c1x(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "worldTransform").columns[1].x;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("worldTransform", worldTransform)).columns[1].x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARRaycastResult_worldTransform_c1y(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "worldTransform").columns[1].y;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("worldTransform", worldTransform)).columns[1].y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARRaycastResult_worldTransform_c1z(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "worldTransform").columns[1].z;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("worldTransform", worldTransform)).columns[1].z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARRaycastResult_worldTransform_c1w(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "worldTransform").columns[1].w;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("worldTransform", worldTransform)).columns[1].w;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARRaycastResult_worldTransform_c2x(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "worldTransform").columns[2].x;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("worldTransform", worldTransform)).columns[2].x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARRaycastResult_worldTransform_c2y(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "worldTransform").columns[2].y;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("worldTransform", worldTransform)).columns[2].y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARRaycastResult_worldTransform_c2z(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "worldTransform").columns[2].z;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("worldTransform", worldTransform)).columns[2].z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARRaycastResult_worldTransform_c2w(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "worldTransform").columns[2].w;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("worldTransform", worldTransform)).columns[2].w;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARRaycastResult_worldTransform_c3x(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "worldTransform").columns[3].x;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("worldTransform", worldTransform)).columns[3].x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARRaycastResult_worldTransform_c3y(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "worldTransform").columns[3].y;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("worldTransform", worldTransform)).columns[3].y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARRaycastResult_worldTransform_c3z(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "worldTransform").columns[3].z;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("worldTransform", worldTransform)).columns[3].z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARRaycastResult_worldTransform_c3w(void *obj) {
-  return (double)objc2_send_struct_simd_float4x4(obj, "worldTransform").columns[3].w;
+  return (double)objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("worldTransform", worldTransform)).columns[3].w;
 }
 
 MOONBIT_FFI_EXPORT
@@ -6869,7 +6291,7 @@ double objc2_ARRaycastResult_worldTransform_pack(void *obj) {
   objc2_set_lane_f64(13, 0.0);
   objc2_set_lane_f64(14, 0.0);
   objc2_set_lane_f64(15, 0.0);
-  simd_float4x4 s = objc2_send_struct_simd_float4x4(obj, "worldTransform");
+  simd_float4x4 s = objc2_send_struct_simd_float4x4(obj, OBJC2_SEL("worldTransform", worldTransform));
   objc2_set_lane_f64(1, (double)s.columns[0].y);
   objc2_set_lane_f64(2, (double)s.columns[0].z);
   objc2_set_lane_f64(3, (double)s.columns[0].w);
@@ -6891,12 +6313,7 @@ double objc2_ARRaycastResult_worldTransform_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ARReferenceImage_initWithCGImage_orientation_physicalWidth_(void *obj, void *image, int32_t orientation, double physical_width) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCGImage:orientation:physicalWidth:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCGImage:orientation:physicalWidth:", initWithCGImage:orientation:physicalWidth:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, int32_t, double);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, image, orientation, physical_width), OBJC2_FAMILY_INIT);
@@ -6906,12 +6323,7 @@ void *objc2_ARReferenceImage_initWithCGImage_orientation_physicalWidth_(void *ob
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ARReferenceImage_initWithPixelBuffer_orientation_physicalWidth_(void *obj, void *pixel_buffer, int32_t orientation, double physical_width) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithPixelBuffer:orientation:physicalWidth:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithPixelBuffer:orientation:physicalWidth:", initWithPixelBuffer:orientation:physicalWidth:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, int32_t, double);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, pixel_buffer, orientation, physical_width), OBJC2_FAMILY_INIT);
@@ -6921,24 +6333,24 @@ void *objc2_ARReferenceImage_initWithPixelBuffer_orientation_physicalWidth_(void
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_ARReferenceObject_center_x(void *obj) {
-  return (double)objc2_send_struct_simd_float3(obj, "center").x;
+  return (double)objc2_send_struct_simd_float3(obj, OBJC2_SEL("center", center)).x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARReferenceObject_center_y(void *obj) {
-  return (double)objc2_send_struct_simd_float3(obj, "center").y;
+  return (double)objc2_send_struct_simd_float3(obj, OBJC2_SEL("center", center)).y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARReferenceObject_center_z(void *obj) {
-  return (double)objc2_send_struct_simd_float3(obj, "center").z;
+  return (double)objc2_send_struct_simd_float3(obj, OBJC2_SEL("center", center)).z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARReferenceObject_center_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
-  simd_float3 s = objc2_send_struct_simd_float3(obj, "center");
+  simd_float3 s = objc2_send_struct_simd_float3(obj, OBJC2_SEL("center", center));
   objc2_set_lane_f64(1, (double)s.y);
   objc2_set_lane_f64(2, (double)s.z);
   return (double)s.x;
@@ -6947,24 +6359,24 @@ double objc2_ARReferenceObject_center_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_ARReferenceObject_extent_x(void *obj) {
-  return (double)objc2_send_struct_simd_float3(obj, "extent").x;
+  return (double)objc2_send_struct_simd_float3(obj, OBJC2_SEL("extent", extent)).x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARReferenceObject_extent_y(void *obj) {
-  return (double)objc2_send_struct_simd_float3(obj, "extent").y;
+  return (double)objc2_send_struct_simd_float3(obj, OBJC2_SEL("extent", extent)).y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARReferenceObject_extent_z(void *obj) {
-  return (double)objc2_send_struct_simd_float3(obj, "extent").z;
+  return (double)objc2_send_struct_simd_float3(obj, OBJC2_SEL("extent", extent)).z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARReferenceObject_extent_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
-  simd_float3 s = objc2_send_struct_simd_float3(obj, "extent");
+  simd_float3 s = objc2_send_struct_simd_float3(obj, OBJC2_SEL("extent", extent));
   objc2_set_lane_f64(1, (double)s.y);
   objc2_set_lane_f64(2, (double)s.z);
   return (double)s.x;
@@ -6973,24 +6385,24 @@ double objc2_ARReferenceObject_extent_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_ARReferenceObject_scale_x(void *obj) {
-  return (double)objc2_send_struct_simd_float3(obj, "scale").x;
+  return (double)objc2_send_struct_simd_float3(obj, OBJC2_SEL("scale", scale)).x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARReferenceObject_scale_y(void *obj) {
-  return (double)objc2_send_struct_simd_float3(obj, "scale").y;
+  return (double)objc2_send_struct_simd_float3(obj, OBJC2_SEL("scale", scale)).y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARReferenceObject_scale_z(void *obj) {
-  return (double)objc2_send_struct_simd_float3(obj, "scale").z;
+  return (double)objc2_send_struct_simd_float3(obj, OBJC2_SEL("scale", scale)).z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARReferenceObject_scale_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
-  simd_float3 s = objc2_send_struct_simd_float3(obj, "scale");
+  simd_float3 s = objc2_send_struct_simd_float3(obj, OBJC2_SEL("scale", scale));
   objc2_set_lane_f64(1, (double)s.y);
   objc2_set_lane_f64(2, (double)s.z);
   return (double)s.x;
@@ -6999,12 +6411,7 @@ double objc2_ARReferenceObject_scale_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ARReferenceObject_referenceObjectByApplyingTransform_(void *obj, double transform_c0x, double transform_c0y, double transform_c0z, double transform_c0w, double transform_c1x, double transform_c1y, double transform_c1z, double transform_c1w, double transform_c2x, double transform_c2y, double transform_c2z, double transform_c2w, double transform_c3x, double transform_c3y, double transform_c3z, double transform_c3w) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("referenceObjectByApplyingTransform:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("referenceObjectByApplyingTransform:", referenceObjectByApplyingTransform:);
   simd_float4x4 transform;
   transform.columns[0].x = (float)transform_c0x;
   transform.columns[0].y = (float)transform_c0y;
@@ -7024,31 +6431,31 @@ void *objc2_ARReferenceObject_referenceObjectByApplyingTransform_(void *obj, dou
   transform.columns[3].w = (float)transform_c3w;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, simd_float4x4);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, transform), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, transform)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_ARWorldMap_center_x(void *obj) {
-  return (double)objc2_send_struct_simd_float3(obj, "center").x;
+  return (double)objc2_send_struct_simd_float3(obj, OBJC2_SEL("center", center)).x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARWorldMap_center_y(void *obj) {
-  return (double)objc2_send_struct_simd_float3(obj, "center").y;
+  return (double)objc2_send_struct_simd_float3(obj, OBJC2_SEL("center", center)).y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARWorldMap_center_z(void *obj) {
-  return (double)objc2_send_struct_simd_float3(obj, "center").z;
+  return (double)objc2_send_struct_simd_float3(obj, OBJC2_SEL("center", center)).z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARWorldMap_center_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
-  simd_float3 s = objc2_send_struct_simd_float3(obj, "center");
+  simd_float3 s = objc2_send_struct_simd_float3(obj, OBJC2_SEL("center", center));
   objc2_set_lane_f64(1, (double)s.y);
   objc2_set_lane_f64(2, (double)s.z);
   return (double)s.x;
@@ -7057,24 +6464,24 @@ double objc2_ARWorldMap_center_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_ARWorldMap_extent_x(void *obj) {
-  return (double)objc2_send_struct_simd_float3(obj, "extent").x;
+  return (double)objc2_send_struct_simd_float3(obj, OBJC2_SEL("extent", extent)).x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARWorldMap_extent_y(void *obj) {
-  return (double)objc2_send_struct_simd_float3(obj, "extent").y;
+  return (double)objc2_send_struct_simd_float3(obj, OBJC2_SEL("extent", extent)).y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARWorldMap_extent_z(void *obj) {
-  return (double)objc2_send_struct_simd_float3(obj, "extent").z;
+  return (double)objc2_send_struct_simd_float3(obj, OBJC2_SEL("extent", extent)).z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_ARWorldMap_extent_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
-  simd_float3 s = objc2_send_struct_simd_float3(obj, "extent");
+  simd_float3 s = objc2_send_struct_simd_float3(obj, OBJC2_SEL("extent", extent));
   objc2_set_lane_f64(1, (double)s.y);
   objc2_set_lane_f64(2, (double)s.z);
   return (double)s.x;
@@ -7083,15 +6490,10 @@ double objc2_ARWorldMap_extent_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_ARCoachingOverlayView_setActive_animated_(void *obj, int32_t active, int32_t animated) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setActive:animated:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setActive:animated:", setActive:animated:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, objc2_BOOL, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (objc2_BOOL)active, (objc2_BOOL)animated);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (objc2_BOOL)(active != 0), (objc2_BOOL)(animated != 0));
   OBJC2_END_CATCH_VOID
 }
 
@@ -7104,12 +6506,7 @@ int64_t objc2_ARCoachingOverlayView_userInterfaceLayoutDirectionForSemanticConte
     objc2_c_ = (void *)objc_getClass("ARCoachingOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:", userInterfaceLayoutDirectionForSemanticContentAttribute:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, attribute);
@@ -7125,12 +6522,7 @@ int64_t objc2_ARCoachingOverlayView_userInterfaceLayoutDirectionForSemanticConte
     objc2_c_ = (void *)objc_getClass("ARCoachingOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:", userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, semantic_content_attribute, layout_direction);
@@ -7146,12 +6538,7 @@ void objc2_ARCoachingOverlayView_animateWithDuration_delay_options_animations_co
     objc2_c_ = (void *)objc_getClass("ARCoachingOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:options:animations:completion:", animateWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -7167,12 +6554,7 @@ void objc2_ARCoachingOverlayView_animateWithDuration_animations_completion_(doub
     objc2_c_ = (void *)objc_getClass("ARCoachingOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:completion:", animateWithDuration:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -7188,12 +6570,7 @@ void objc2_ARCoachingOverlayView_animateWithDuration_animations_(double duration
     objc2_c_ = (void *)objc_getClass("ARCoachingOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:", animateWithDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations));
@@ -7209,12 +6586,7 @@ void objc2_ARCoachingOverlayView_animateWithSpringDuration_bounce_initialSpringV
     objc2_c_ = (void *)objc_getClass("ARCoachingOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:", animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, bounce, velocity, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -7230,12 +6602,7 @@ void objc2_ARCoachingOverlayView_animateWithDuration_delay_usingSpringWithDampin
     objc2_c_ = (void *)objc_getClass("ARCoachingOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:", animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, damping_ratio, velocity, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -7251,12 +6618,7 @@ void objc2_ARCoachingOverlayView_transitionWithView_duration_options_animations_
     objc2_c_ = (void *)objc_getClass("ARCoachingOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionWithView:duration:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionWithView:duration:options:animations:completion:", transitionWithView:duration:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(view), duration, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -7272,12 +6634,7 @@ void objc2_ARCoachingOverlayView_transitionFromView_toView_duration_options_comp
     objc2_c_ = (void *)objc_getClass("ARCoachingOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionFromView:toView:duration:options:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionFromView:toView:duration:options:completion:", transitionFromView:toView:duration:options:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, double, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(from_view), objc2_unwrap(to_view), duration, (uint64_t)options, objc2_unwrap(completion));
@@ -7293,12 +6650,7 @@ void objc2_ARCoachingOverlayView_performSystemAnimation_onViews_options_animatio
     objc2_c_ = (void *)objc_getClass("ARCoachingOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("performSystemAnimation:onViews:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("performSystemAnimation:onViews:options:animations:completion:", performSystemAnimation:onViews:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, void *, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)animation, objc2_unwrap(views), (uint64_t)options, objc2_unwrap(parallel_animations), objc2_unwrap(completion));
@@ -7314,15 +6666,10 @@ void objc2_ARCoachingOverlayView_modifyAnimationsWithRepeatCount_autoreverses_an
     objc2_c_ = (void *)objc_getClass("ARCoachingOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("modifyAnimationsWithRepeatCount:autoreverses:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("modifyAnimationsWithRepeatCount:autoreverses:animations:", modifyAnimationsWithRepeatCount:autoreverses:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, objc2_BOOL, void *);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)autoreverses, objc2_unwrap(animations));
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)(autoreverses != 0), objc2_unwrap(animations));
   OBJC2_END_CATCH_VOID
 }
 
@@ -7335,12 +6682,7 @@ void objc2_ARCoachingOverlayView_animateKeyframesWithDuration_delay_options_anim
     objc2_c_ = (void *)objc_getClass("ARCoachingOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateKeyframesWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateKeyframesWithDuration:delay:options:animations:completion:", animateKeyframesWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -7356,12 +6698,7 @@ void objc2_ARCoachingOverlayView_addKeyframeWithRelativeStartTime_relativeDurati
     objc2_c_ = (void *)objc_getClass("ARCoachingOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addKeyframeWithRelativeStartTime:relativeDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addKeyframeWithRelativeStartTime:relativeDuration:animations:", addKeyframeWithRelativeStartTime:relativeDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, frame_start_time, frame_duration, objc2_unwrap(animations));
@@ -7377,12 +6714,7 @@ void objc2_ARCoachingOverlayView_beginAnimations_context_(void *animation_id, vo
     objc2_c_ = (void *)objc_getClass("ARCoachingOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("beginAnimations:context:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("beginAnimations:context:", beginAnimations:context:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(animation_id), context);
@@ -7398,12 +6730,7 @@ void objc2_ARCoachingOverlayView_setAnimationWillStartSelector_(void *selector) 
     objc2_c_ = (void *)objc_getClass("ARCoachingOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationWillStartSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationWillStartSelector:", setAnimationWillStartSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -7419,12 +6746,7 @@ void objc2_ARCoachingOverlayView_setAnimationDidStopSelector_(void *selector) {
     objc2_c_ = (void *)objc_getClass("ARCoachingOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDidStopSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDidStopSelector:", setAnimationDidStopSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -7440,12 +6762,7 @@ void objc2_ARCoachingOverlayView_setAnimationDuration_(double duration) {
     objc2_c_ = (void *)objc_getClass("ARCoachingOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDuration:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDuration:", setAnimationDuration:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration);
@@ -7461,12 +6778,7 @@ void objc2_ARCoachingOverlayView_setAnimationDelay_(double delay) {
     objc2_c_ = (void *)objc_getClass("ARCoachingOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDelay:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDelay:", setAnimationDelay:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, delay);
@@ -7482,12 +6794,7 @@ void objc2_ARCoachingOverlayView_setAnimationRepeatCount_(double repeat_count) {
     objc2_c_ = (void *)objc_getClass("ARCoachingOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationRepeatCount:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationRepeatCount:", setAnimationRepeatCount:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, float);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)repeat_count);
@@ -7503,15 +6810,10 @@ void objc2_ARCoachingOverlayView_setAnimationTransition_forView_cache_(int64_t t
     objc2_c_ = (void *)objc_getClass("ARCoachingOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationTransition:forView:cache:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationTransition:forView:cache:", setAnimationTransition:forView:cache:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, void *, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)cache);
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)(cache != 0));
   OBJC2_END_CATCH_VOID
 }
 

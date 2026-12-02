@@ -15,20 +15,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -58,33 +89,26 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
-
 typedef struct {
   float x;
   float y;
 } objc2_struct_anon2f;
 
 ///|
-static objc2_struct_anon2f objc2_send_struct_anon2f(void *obj, const char *sel) {
+static objc2_struct_anon2f objc2_send_struct_anon2f(void *obj, void *sel) {
   OBJC2_TRY
   typedef objc2_struct_anon2f (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel));
+  return OBJC2_SEND_STRUCT(objc2_struct_anon2f, Send, objc2_unwrap(obj), sel);
   OBJC2_END_CATCH_ZERO(objc2_struct_anon2f)
 }
 
-static void objc2_send_void_struct_anon2f(void *obj, const char *sel, double x, double y) {
+static void objc2_send_void_struct_anon2f(void *obj, void *sel, double x, double y) {
   objc2_struct_anon2f s;
   s.x = (float)x;
   s.y = (float)y;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, objc2_struct_anon2f);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel), s);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), sel, s);
   OBJC2_END_CATCH_VOID
 }
 
@@ -101,14 +125,14 @@ typedef struct {
 } objc2_struct_CMTimeRange;
 
 ///|
-static objc2_struct_CMTimeRange objc2_send_struct_CMTimeRange(void *obj, const char *sel) {
+static objc2_struct_CMTimeRange objc2_send_struct_CMTimeRange(void *obj, void *sel) {
   OBJC2_TRY
   typedef objc2_struct_CMTimeRange (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel));
+  return OBJC2_SEND_STRUCT(objc2_struct_CMTimeRange, Send, objc2_unwrap(obj), sel);
   OBJC2_END_CATCH_ZERO(objc2_struct_CMTimeRange)
 }
 
-static void objc2_send_void_struct_CMTimeRange(void *obj, const char *sel, int64_t start_value, int32_t start_timescale, uint32_t start_flags, int64_t start_epoch, int64_t duration_value, int32_t duration_timescale, uint32_t duration_flags, int64_t duration_epoch) {
+static void objc2_send_void_struct_CMTimeRange(void *obj, void *sel, int64_t start_value, int32_t start_timescale, uint32_t start_flags, int64_t start_epoch, int64_t duration_value, int32_t duration_timescale, uint32_t duration_flags, int64_t duration_epoch) {
   objc2_struct_CMTimeRange s;
   s.start_value = start_value;
   s.start_timescale = start_timescale;
@@ -120,7 +144,7 @@ static void objc2_send_void_struct_CMTimeRange(void *obj, const char *sel, int64
   s.duration_epoch = duration_epoch;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, objc2_struct_CMTimeRange);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel), s);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), sel, s);
   OBJC2_END_CATCH_VOID
 }
 
@@ -129,18 +153,18 @@ static void objc2_send_void_struct_CMTimeRange(void *obj, const char *sel, int64
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_SRAmbientLightSample_chromaticity_x(void *obj) {
-  return (double)objc2_send_struct_anon2f(obj, "chromaticity").x;
+  return (double)objc2_send_struct_anon2f(obj, OBJC2_SEL("chromaticity", chromaticity)).x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_SRAmbientLightSample_chromaticity_y(void *obj) {
-  return (double)objc2_send_struct_anon2f(obj, "chromaticity").y;
+  return (double)objc2_send_struct_anon2f(obj, OBJC2_SEL("chromaticity", chromaticity)).y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_SRAmbientLightSample_chromaticity_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
-  objc2_struct_anon2f s = objc2_send_struct_anon2f(obj, "chromaticity");
+  objc2_struct_anon2f s = objc2_send_struct_anon2f(obj, OBJC2_SEL("chromaticity", chromaticity));
   objc2_set_lane_f64(1, (double)s.y);
   return (double)s.x;
 }
@@ -148,42 +172,42 @@ double objc2_SRAmbientLightSample_chromaticity_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_SRSpeechExpression_timeRange_start_value(void *obj) {
-  return objc2_send_struct_CMTimeRange(obj, "timeRange").start_value;
+  return objc2_send_struct_CMTimeRange(obj, OBJC2_SEL("timeRange", timeRange)).start_value;
 }
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_SRSpeechExpression_timeRange_start_timescale(void *obj) {
-  return objc2_send_struct_CMTimeRange(obj, "timeRange").start_timescale;
+  return objc2_send_struct_CMTimeRange(obj, OBJC2_SEL("timeRange", timeRange)).start_timescale;
 }
 
 MOONBIT_FFI_EXPORT
 uint32_t objc2_SRSpeechExpression_timeRange_start_flags(void *obj) {
-  return objc2_send_struct_CMTimeRange(obj, "timeRange").start_flags;
+  return objc2_send_struct_CMTimeRange(obj, OBJC2_SEL("timeRange", timeRange)).start_flags;
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_SRSpeechExpression_timeRange_start_epoch(void *obj) {
-  return objc2_send_struct_CMTimeRange(obj, "timeRange").start_epoch;
+  return objc2_send_struct_CMTimeRange(obj, OBJC2_SEL("timeRange", timeRange)).start_epoch;
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_SRSpeechExpression_timeRange_duration_value(void *obj) {
-  return objc2_send_struct_CMTimeRange(obj, "timeRange").duration_value;
+  return objc2_send_struct_CMTimeRange(obj, OBJC2_SEL("timeRange", timeRange)).duration_value;
 }
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_SRSpeechExpression_timeRange_duration_timescale(void *obj) {
-  return objc2_send_struct_CMTimeRange(obj, "timeRange").duration_timescale;
+  return objc2_send_struct_CMTimeRange(obj, OBJC2_SEL("timeRange", timeRange)).duration_timescale;
 }
 
 MOONBIT_FFI_EXPORT
 uint32_t objc2_SRSpeechExpression_timeRange_duration_flags(void *obj) {
-  return objc2_send_struct_CMTimeRange(obj, "timeRange").duration_flags;
+  return objc2_send_struct_CMTimeRange(obj, OBJC2_SEL("timeRange", timeRange)).duration_flags;
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_SRSpeechExpression_timeRange_duration_epoch(void *obj) {
-  return objc2_send_struct_CMTimeRange(obj, "timeRange").duration_epoch;
+  return objc2_send_struct_CMTimeRange(obj, OBJC2_SEL("timeRange", timeRange)).duration_epoch;
 }
 
 MOONBIT_FFI_EXPORT
@@ -195,7 +219,7 @@ int64_t objc2_SRSpeechExpression_timeRange_pack(void *obj) {
   objc2_set_lane_i64(5, 0);
   objc2_set_lane_i64(6, 0);
   objc2_set_lane_i64(7, 0);
-  objc2_struct_CMTimeRange s = objc2_send_struct_CMTimeRange(obj, "timeRange");
+  objc2_struct_CMTimeRange s = objc2_send_struct_CMTimeRange(obj, OBJC2_SEL("timeRange", timeRange));
   objc2_set_lane_i64(1, (int64_t)(int32_t)(s.start_timescale));
   objc2_set_lane_i64(2, (int64_t)(int32_t)(s.start_flags));
   objc2_set_lane_i64(3, (int64_t)(s.start_epoch));
@@ -209,42 +233,42 @@ int64_t objc2_SRSpeechExpression_timeRange_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_SRAudioLevel_timeRange_start_value(void *obj) {
-  return objc2_send_struct_CMTimeRange(obj, "timeRange").start_value;
+  return objc2_send_struct_CMTimeRange(obj, OBJC2_SEL("timeRange", timeRange)).start_value;
 }
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_SRAudioLevel_timeRange_start_timescale(void *obj) {
-  return objc2_send_struct_CMTimeRange(obj, "timeRange").start_timescale;
+  return objc2_send_struct_CMTimeRange(obj, OBJC2_SEL("timeRange", timeRange)).start_timescale;
 }
 
 MOONBIT_FFI_EXPORT
 uint32_t objc2_SRAudioLevel_timeRange_start_flags(void *obj) {
-  return objc2_send_struct_CMTimeRange(obj, "timeRange").start_flags;
+  return objc2_send_struct_CMTimeRange(obj, OBJC2_SEL("timeRange", timeRange)).start_flags;
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_SRAudioLevel_timeRange_start_epoch(void *obj) {
-  return objc2_send_struct_CMTimeRange(obj, "timeRange").start_epoch;
+  return objc2_send_struct_CMTimeRange(obj, OBJC2_SEL("timeRange", timeRange)).start_epoch;
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_SRAudioLevel_timeRange_duration_value(void *obj) {
-  return objc2_send_struct_CMTimeRange(obj, "timeRange").duration_value;
+  return objc2_send_struct_CMTimeRange(obj, OBJC2_SEL("timeRange", timeRange)).duration_value;
 }
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_SRAudioLevel_timeRange_duration_timescale(void *obj) {
-  return objc2_send_struct_CMTimeRange(obj, "timeRange").duration_timescale;
+  return objc2_send_struct_CMTimeRange(obj, OBJC2_SEL("timeRange", timeRange)).duration_timescale;
 }
 
 MOONBIT_FFI_EXPORT
 uint32_t objc2_SRAudioLevel_timeRange_duration_flags(void *obj) {
-  return objc2_send_struct_CMTimeRange(obj, "timeRange").duration_flags;
+  return objc2_send_struct_CMTimeRange(obj, OBJC2_SEL("timeRange", timeRange)).duration_flags;
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_SRAudioLevel_timeRange_duration_epoch(void *obj) {
-  return objc2_send_struct_CMTimeRange(obj, "timeRange").duration_epoch;
+  return objc2_send_struct_CMTimeRange(obj, OBJC2_SEL("timeRange", timeRange)).duration_epoch;
 }
 
 MOONBIT_FFI_EXPORT
@@ -256,7 +280,7 @@ int64_t objc2_SRAudioLevel_timeRange_pack(void *obj) {
   objc2_set_lane_i64(5, 0);
   objc2_set_lane_i64(6, 0);
   objc2_set_lane_i64(7, 0);
-  objc2_struct_CMTimeRange s = objc2_send_struct_CMTimeRange(obj, "timeRange");
+  objc2_struct_CMTimeRange s = objc2_send_struct_CMTimeRange(obj, OBJC2_SEL("timeRange", timeRange));
   objc2_set_lane_i64(1, (int64_t)(int32_t)(s.start_timescale));
   objc2_set_lane_i64(2, (int64_t)(int32_t)(s.start_flags));
   objc2_set_lane_i64(3, (int64_t)(s.start_epoch));

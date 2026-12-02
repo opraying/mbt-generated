@@ -15,20 +15,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -58,21 +89,17 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
+typedef struct {
+  int64_t location;
+  int64_t length;
+} objc2_struct__NSRange;
 
+///|
+
+///|
 MOONBIT_FFI_EXPORT
 void *objc2_INSearchCallHistoryIntent_initWithCallType_dateCreated_recipient_callCapabilities_(void *obj, int64_t call_type, void *date_created, void *recipient, int64_t call_capabilities) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCallType:dateCreated:recipient:callCapabilities:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCallType:dateCreated:recipient:callCapabilities:", initWithCallType:dateCreated:recipient:callCapabilities:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, void *, void *, uint64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, call_type, objc2_unwrap(date_created), objc2_unwrap(recipient), (uint64_t)call_capabilities), OBJC2_FAMILY_INIT);
@@ -82,12 +109,7 @@ void *objc2_INSearchCallHistoryIntent_initWithCallType_dateCreated_recipient_cal
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INStartCallIntent_initWithCallRecordFilter_callRecordToCallBack_audioRoute_destinationType_contacts_callCapability_(void *obj, void *call_record_filter, void *call_record_to_call_back, int64_t audio_route, int64_t destination_type, void *contacts, int64_t call_capability) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCallRecordFilter:callRecordToCallBack:audioRoute:destinationType:contacts:callCapability:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCallRecordFilter:callRecordToCallBack:audioRoute:destinationType:contacts:callCapability:", initWithCallRecordFilter:callRecordToCallBack:audioRoute:destinationType:contacts:callCapability:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, int64_t, int64_t, void *, int64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(call_record_filter), objc2_unwrap(call_record_to_call_back), audio_route, destination_type, objc2_unwrap(contacts), call_capability), OBJC2_FAMILY_INIT);
@@ -97,12 +119,7 @@ void *objc2_INStartCallIntent_initWithCallRecordFilter_callRecordToCallBack_audi
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INStartCallIntent_initWithAudioRoute_destinationType_contacts_recordTypeForRedialing_callCapability_(void *obj, int64_t audio_route, int64_t destination_type, void *contacts, int64_t record_type_for_redialing, int64_t call_capability) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithAudioRoute:destinationType:contacts:recordTypeForRedialing:callCapability:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithAudioRoute:destinationType:contacts:recordTypeForRedialing:callCapability:", initWithAudioRoute:destinationType:contacts:recordTypeForRedialing:callCapability:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, int64_t, void *, int64_t, int64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, audio_route, destination_type, objc2_unwrap(contacts), record_type_for_redialing, call_capability), OBJC2_FAMILY_INIT);
@@ -112,12 +129,7 @@ void *objc2_INStartCallIntent_initWithAudioRoute_destinationType_contacts_record
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INSetClimateSettingsInCarIntent_initWithEnableFan_enableAirConditioner_enableClimateControl_enableAutoMode_airCirculationMode_fanSpeedIndex_fanSpeedPercentage_relativeFanSpeedSetting_temperature_relativeTemperatureSetting_climateZone_carName_(void *obj, void *enable_fan, void *enable_air_conditioner, void *enable_climate_control, void *enable_auto_mode, int64_t air_circulation_mode, void *fan_speed_index, void *fan_speed_percentage, int64_t relative_fan_speed_setting, void *temperature, int64_t relative_temperature_setting, int64_t climate_zone, void *car_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithEnableFan:enableAirConditioner:enableClimateControl:enableAutoMode:airCirculationMode:fanSpeedIndex:fanSpeedPercentage:relativeFanSpeedSetting:temperature:relativeTemperatureSetting:climateZone:carName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithEnableFan:enableAirConditioner:enableClimateControl:enableAutoMode:airCirculationMode:fanSpeedIndex:fanSpeedPercentage:relativeFanSpeedSetting:temperature:relativeTemperatureSetting:climateZone:carName:", initWithEnableFan:enableAirConditioner:enableClimateControl:enableAutoMode:airCirculationMode:fanSpeedIndex:fanSpeedPercentage:relativeFanSpeedSetting:temperature:relativeTemperatureSetting:climateZone:carName:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, int64_t, void *, void *, int64_t, void *, int64_t, int64_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(enable_fan), objc2_unwrap(enable_air_conditioner), objc2_unwrap(enable_climate_control), objc2_unwrap(enable_auto_mode), air_circulation_mode, objc2_unwrap(fan_speed_index), objc2_unwrap(fan_speed_percentage), relative_fan_speed_setting, objc2_unwrap(temperature), relative_temperature_setting, climate_zone, objc2_unwrap(car_name)), OBJC2_FAMILY_INIT);
@@ -127,12 +139,7 @@ void *objc2_INSetClimateSettingsInCarIntent_initWithEnableFan_enableAirCondition
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INSetClimateSettingsInCarIntent_initWithEnableFan_enableAirConditioner_enableClimateControl_enableAutoMode_airCirculationMode_fanSpeedIndex_fanSpeedPercentage_relativeFanSpeedSetting_temperature_relativeTemperatureSetting_climateZone_(void *obj, void *enable_fan, void *enable_air_conditioner, void *enable_climate_control, void *enable_auto_mode, int64_t air_circulation_mode, void *fan_speed_index, void *fan_speed_percentage, int64_t relative_fan_speed_setting, void *temperature, int64_t relative_temperature_setting, int64_t climate_zone) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithEnableFan:enableAirConditioner:enableClimateControl:enableAutoMode:airCirculationMode:fanSpeedIndex:fanSpeedPercentage:relativeFanSpeedSetting:temperature:relativeTemperatureSetting:climateZone:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithEnableFan:enableAirConditioner:enableClimateControl:enableAutoMode:airCirculationMode:fanSpeedIndex:fanSpeedPercentage:relativeFanSpeedSetting:temperature:relativeTemperatureSetting:climateZone:", initWithEnableFan:enableAirConditioner:enableClimateControl:enableAutoMode:airCirculationMode:fanSpeedIndex:fanSpeedPercentage:relativeFanSpeedSetting:temperature:relativeTemperatureSetting:climateZone:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, int64_t, void *, void *, int64_t, void *, int64_t, int64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(enable_fan), objc2_unwrap(enable_air_conditioner), objc2_unwrap(enable_climate_control), objc2_unwrap(enable_auto_mode), air_circulation_mode, objc2_unwrap(fan_speed_index), objc2_unwrap(fan_speed_percentage), relative_fan_speed_setting, objc2_unwrap(temperature), relative_temperature_setting, climate_zone), OBJC2_FAMILY_INIT);
@@ -142,12 +149,7 @@ void *objc2_INSetClimateSettingsInCarIntent_initWithEnableFan_enableAirCondition
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INSetSeatSettingsInCarIntent_initWithEnableHeating_enableCooling_enableMassage_seat_level_relativeLevelSetting_carName_(void *obj, void *enable_heating, void *enable_cooling, void *enable_massage, int64_t seat, void *level, int64_t relative_level_setting, void *car_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithEnableHeating:enableCooling:enableMassage:seat:level:relativeLevelSetting:carName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithEnableHeating:enableCooling:enableMassage:seat:level:relativeLevelSetting:carName:", initWithEnableHeating:enableCooling:enableMassage:seat:level:relativeLevelSetting:carName:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, int64_t, void *, int64_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(enable_heating), objc2_unwrap(enable_cooling), objc2_unwrap(enable_massage), seat, objc2_unwrap(level), relative_level_setting, objc2_unwrap(car_name)), OBJC2_FAMILY_INIT);
@@ -157,12 +159,7 @@ void *objc2_INSetSeatSettingsInCarIntent_initWithEnableHeating_enableCooling_ena
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INSetSeatSettingsInCarIntent_initWithEnableHeating_enableCooling_enableMassage_seat_level_relativeLevelSetting_(void *obj, void *enable_heating, void *enable_cooling, void *enable_massage, int64_t seat, void *level, int64_t relative_level_setting) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithEnableHeating:enableCooling:enableMassage:seat:level:relativeLevelSetting:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithEnableHeating:enableCooling:enableMassage:seat:level:relativeLevelSetting:", initWithEnableHeating:enableCooling:enableMassage:seat:level:relativeLevelSetting:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, int64_t, void *, int64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(enable_heating), objc2_unwrap(enable_cooling), objc2_unwrap(enable_massage), seat, objc2_unwrap(level), relative_level_setting), OBJC2_FAMILY_INIT);
@@ -172,12 +169,7 @@ void *objc2_INSetSeatSettingsInCarIntent_initWithEnableHeating_enableCooling_ena
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INPlayMediaIntent_initWithMediaItems_mediaContainer_playShuffled_playbackRepeatMode_resumePlayback_playbackQueueLocation_playbackSpeed_mediaSearch_(void *obj, void *media_items, void *media_container, void *play_shuffled, int64_t playback_repeat_mode, void *resume_playback, int64_t playback_queue_location, void *playback_speed, void *media_search) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithMediaItems:mediaContainer:playShuffled:playbackRepeatMode:resumePlayback:playbackQueueLocation:playbackSpeed:mediaSearch:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithMediaItems:mediaContainer:playShuffled:playbackRepeatMode:resumePlayback:playbackQueueLocation:playbackSpeed:mediaSearch:", initWithMediaItems:mediaContainer:playShuffled:playbackRepeatMode:resumePlayback:playbackQueueLocation:playbackSpeed:mediaSearch:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, int64_t, void *, int64_t, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(media_items), objc2_unwrap(media_container), objc2_unwrap(play_shuffled), playback_repeat_mode, objc2_unwrap(resume_playback), playback_queue_location, objc2_unwrap(playback_speed), objc2_unwrap(media_search)), OBJC2_FAMILY_INIT);
@@ -187,12 +179,7 @@ void *objc2_INPlayMediaIntent_initWithMediaItems_mediaContainer_playShuffled_pla
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INPlayMediaIntent_initWithMediaItems_mediaContainer_playShuffled_playbackRepeatMode_resumePlayback_(void *obj, void *media_items, void *media_container, void *play_shuffled, int64_t playback_repeat_mode, void *resume_playback) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithMediaItems:mediaContainer:playShuffled:playbackRepeatMode:resumePlayback:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithMediaItems:mediaContainer:playShuffled:playbackRepeatMode:resumePlayback:", initWithMediaItems:mediaContainer:playShuffled:playbackRepeatMode:resumePlayback:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, int64_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(media_items), objc2_unwrap(media_container), objc2_unwrap(play_shuffled), playback_repeat_mode, objc2_unwrap(resume_playback)), OBJC2_FAMILY_INIT);
@@ -202,12 +189,7 @@ void *objc2_INPlayMediaIntent_initWithMediaItems_mediaContainer_playShuffled_pla
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INSetRadioStationIntent_initWithRadioType_frequency_stationName_channel_presetNumber_(void *obj, int64_t radio_type, void *frequency, void *station_name, void *channel, void *preset_number) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithRadioType:frequency:stationName:channel:presetNumber:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithRadioType:frequency:stationName:channel:presetNumber:", initWithRadioType:frequency:stationName:channel:presetNumber:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, radio_type, objc2_unwrap(frequency), objc2_unwrap(station_name), objc2_unwrap(channel), objc2_unwrap(preset_number)), OBJC2_FAMILY_INIT);
@@ -217,12 +199,7 @@ void *objc2_INSetRadioStationIntent_initWithRadioType_frequency_stationName_chan
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INSearchForMessagesIntent_initWithRecipients_senders_searchTerms_attributes_dateTimeRange_identifiers_notificationIdentifiers_speakableGroupNames_conversationIdentifiers_(void *obj, void *recipients, void *senders, void *search_terms, int64_t attributes, void *date_time_range, void *identifiers, void *notification_identifiers, void *speakable_group_names, void *conversation_identifiers) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithRecipients:senders:searchTerms:attributes:dateTimeRange:identifiers:notificationIdentifiers:speakableGroupNames:conversationIdentifiers:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithRecipients:senders:searchTerms:attributes:dateTimeRange:identifiers:notificationIdentifiers:speakableGroupNames:conversationIdentifiers:", initWithRecipients:senders:searchTerms:attributes:dateTimeRange:identifiers:notificationIdentifiers:speakableGroupNames:conversationIdentifiers:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, uint64_t, void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(recipients), objc2_unwrap(senders), objc2_unwrap(search_terms), (uint64_t)attributes, objc2_unwrap(date_time_range), objc2_unwrap(identifiers), objc2_unwrap(notification_identifiers), objc2_unwrap(speakable_group_names), objc2_unwrap(conversation_identifiers)), OBJC2_FAMILY_INIT);
@@ -232,12 +209,7 @@ void *objc2_INSearchForMessagesIntent_initWithRecipients_senders_searchTerms_att
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INSearchForMessagesIntent_initWithRecipients_senders_searchTerms_attributes_dateTimeRange_identifiers_notificationIdentifiers_groupNames_(void *obj, void *recipients, void *senders, void *search_terms, int64_t attributes, void *date_time_range, void *identifiers, void *notification_identifiers, void *group_names) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithRecipients:senders:searchTerms:attributes:dateTimeRange:identifiers:notificationIdentifiers:groupNames:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithRecipients:senders:searchTerms:attributes:dateTimeRange:identifiers:notificationIdentifiers:groupNames:", initWithRecipients:senders:searchTerms:attributes:dateTimeRange:identifiers:notificationIdentifiers:groupNames:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, uint64_t, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(recipients), objc2_unwrap(senders), objc2_unwrap(search_terms), (uint64_t)attributes, objc2_unwrap(date_time_range), objc2_unwrap(identifiers), objc2_unwrap(notification_identifiers), objc2_unwrap(group_names)), OBJC2_FAMILY_INIT);
@@ -247,12 +219,7 @@ void *objc2_INSearchForMessagesIntent_initWithRecipients_senders_searchTerms_att
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INSearchForMessagesIntent_initWithRecipients_senders_searchTerms_attributes_dateTimeRange_identifiers_notificationIdentifiers_speakableGroupNames_(void *obj, void *recipients, void *senders, void *search_terms, int64_t attributes, void *date_time_range, void *identifiers, void *notification_identifiers, void *speakable_group_names) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithRecipients:senders:searchTerms:attributes:dateTimeRange:identifiers:notificationIdentifiers:speakableGroupNames:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithRecipients:senders:searchTerms:attributes:dateTimeRange:identifiers:notificationIdentifiers:speakableGroupNames:", initWithRecipients:senders:searchTerms:attributes:dateTimeRange:identifiers:notificationIdentifiers:speakableGroupNames:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, uint64_t, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(recipients), objc2_unwrap(senders), objc2_unwrap(search_terms), (uint64_t)attributes, objc2_unwrap(date_time_range), objc2_unwrap(identifiers), objc2_unwrap(notification_identifiers), objc2_unwrap(speakable_group_names)), OBJC2_FAMILY_INIT);
@@ -262,12 +229,7 @@ void *objc2_INSearchForMessagesIntent_initWithRecipients_senders_searchTerms_att
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INSendMessageIntent_initWithRecipients_outgoingMessageType_content_speakableGroupName_conversationIdentifier_serviceName_sender_attachments_(void *obj, void *recipients, int64_t outgoing_message_type, void *content, void *speakable_group_name, void *conversation_identifier, void *service_name, void *sender, void *attachments) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithRecipients:outgoingMessageType:content:speakableGroupName:conversationIdentifier:serviceName:sender:attachments:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithRecipients:outgoingMessageType:content:speakableGroupName:conversationIdentifier:serviceName:sender:attachments:", initWithRecipients:outgoingMessageType:content:speakableGroupName:conversationIdentifier:serviceName:sender:attachments:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, int64_t, void *, void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(recipients), outgoing_message_type, objc2_unwrap(content), objc2_unwrap(speakable_group_name), objc2_unwrap(conversation_identifier), objc2_unwrap(service_name), objc2_unwrap(sender), objc2_unwrap(attachments)), OBJC2_FAMILY_INIT);
@@ -277,12 +239,7 @@ void *objc2_INSendMessageIntent_initWithRecipients_outgoingMessageType_content_s
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INSendMessageIntent_initWithRecipients_outgoingMessageType_content_speakableGroupName_conversationIdentifier_serviceName_sender_(void *obj, void *recipients, int64_t outgoing_message_type, void *content, void *speakable_group_name, void *conversation_identifier, void *service_name, void *sender) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithRecipients:outgoingMessageType:content:speakableGroupName:conversationIdentifier:serviceName:sender:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithRecipients:outgoingMessageType:content:speakableGroupName:conversationIdentifier:serviceName:sender:", initWithRecipients:outgoingMessageType:content:speakableGroupName:conversationIdentifier:serviceName:sender:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, int64_t, void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(recipients), outgoing_message_type, objc2_unwrap(content), objc2_unwrap(speakable_group_name), objc2_unwrap(conversation_identifier), objc2_unwrap(service_name), objc2_unwrap(sender)), OBJC2_FAMILY_INIT);
@@ -292,12 +249,7 @@ void *objc2_INSendMessageIntent_initWithRecipients_outgoingMessageType_content_s
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INAddTasksIntent_initWithTargetTaskList_taskTitles_spatialEventTrigger_temporalEventTrigger_priority_(void *obj, void *target_task_list, void *task_titles, void *spatial_event_trigger, void *temporal_event_trigger, int64_t priority) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithTargetTaskList:taskTitles:spatialEventTrigger:temporalEventTrigger:priority:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithTargetTaskList:taskTitles:spatialEventTrigger:temporalEventTrigger:priority:", initWithTargetTaskList:taskTitles:spatialEventTrigger:temporalEventTrigger:priority:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, int64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(target_task_list), objc2_unwrap(task_titles), objc2_unwrap(spatial_event_trigger), objc2_unwrap(temporal_event_trigger), priority), OBJC2_FAMILY_INIT);
@@ -307,12 +259,7 @@ void *objc2_INAddTasksIntent_initWithTargetTaskList_taskTitles_spatialEventTrigg
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INSearchForNotebookItemsIntent_initWithTitle_content_itemType_status_location_locationSearchType_dateTime_dateSearchType_temporalEventTriggerTypes_taskPriority_notebookItemIdentifier_(void *obj, void *title, void *content, int64_t item_type, int64_t status, void *location, int64_t location_search_type, void *date_time, int64_t date_search_type, int64_t temporal_event_trigger_types, int64_t task_priority, void *notebook_item_identifier) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithTitle:content:itemType:status:location:locationSearchType:dateTime:dateSearchType:temporalEventTriggerTypes:taskPriority:notebookItemIdentifier:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithTitle:content:itemType:status:location:locationSearchType:dateTime:dateSearchType:temporalEventTriggerTypes:taskPriority:notebookItemIdentifier:", initWithTitle:content:itemType:status:location:locationSearchType:dateTime:dateSearchType:temporalEventTriggerTypes:taskPriority:notebookItemIdentifier:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, int64_t, int64_t, void *, int64_t, void *, int64_t, uint64_t, int64_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(title), objc2_unwrap(content), item_type, status, objc2_unwrap(location), location_search_type, objc2_unwrap(date_time), date_search_type, (uint64_t)temporal_event_trigger_types, task_priority, objc2_unwrap(notebook_item_identifier)), OBJC2_FAMILY_INIT);
@@ -322,12 +269,7 @@ void *objc2_INSearchForNotebookItemsIntent_initWithTitle_content_itemType_status
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INSearchForNotebookItemsIntent_initWithTitle_content_itemType_status_location_locationSearchType_dateTime_dateSearchType_(void *obj, void *title, void *content, int64_t item_type, int64_t status, void *location, int64_t location_search_type, void *date_time, int64_t date_search_type) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithTitle:content:itemType:status:location:locationSearchType:dateTime:dateSearchType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithTitle:content:itemType:status:location:locationSearchType:dateTime:dateSearchType:", initWithTitle:content:itemType:status:location:locationSearchType:dateTime:dateSearchType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, int64_t, int64_t, void *, int64_t, void *, int64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(title), objc2_unwrap(content), item_type, status, objc2_unwrap(location), location_search_type, objc2_unwrap(date_time), date_search_type), OBJC2_FAMILY_INIT);
@@ -337,12 +279,7 @@ void *objc2_INSearchForNotebookItemsIntent_initWithTitle_content_itemType_status
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INSearchForNotebookItemsIntent_initWithTitle_content_itemType_status_location_locationSearchType_dateTime_dateSearchType_notebookItemIdentifier_(void *obj, void *title, void *content, int64_t item_type, int64_t status, void *location, int64_t location_search_type, void *date_time, int64_t date_search_type, void *notebook_item_identifier) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithTitle:content:itemType:status:location:locationSearchType:dateTime:dateSearchType:notebookItemIdentifier:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithTitle:content:itemType:status:location:locationSearchType:dateTime:dateSearchType:notebookItemIdentifier:", initWithTitle:content:itemType:status:location:locationSearchType:dateTime:dateSearchType:notebookItemIdentifier:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, int64_t, int64_t, void *, int64_t, void *, int64_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(title), objc2_unwrap(content), item_type, status, objc2_unwrap(location), location_search_type, objc2_unwrap(date_time), date_search_type, objc2_unwrap(notebook_item_identifier)), OBJC2_FAMILY_INIT);
@@ -352,12 +289,7 @@ void *objc2_INSearchForNotebookItemsIntent_initWithTitle_content_itemType_status
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INSetTaskAttributeIntent_initWithTargetTask_taskTitle_status_priority_spatialEventTrigger_temporalEventTrigger_(void *obj, void *target_task, void *task_title, int64_t status, int64_t priority, void *spatial_event_trigger, void *temporal_event_trigger) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithTargetTask:taskTitle:status:priority:spatialEventTrigger:temporalEventTrigger:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithTargetTask:taskTitle:status:priority:spatialEventTrigger:temporalEventTrigger:", initWithTargetTask:taskTitle:status:priority:spatialEventTrigger:temporalEventTrigger:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, int64_t, int64_t, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(target_task), objc2_unwrap(task_title), status, priority, objc2_unwrap(spatial_event_trigger), objc2_unwrap(temporal_event_trigger)), OBJC2_FAMILY_INIT);
@@ -367,12 +299,7 @@ void *objc2_INSetTaskAttributeIntent_initWithTargetTask_taskTitle_status_priorit
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INSetTaskAttributeIntent_initWithTargetTask_status_spatialEventTrigger_temporalEventTrigger_(void *obj, void *target_task, int64_t status, void *spatial_event_trigger, void *temporal_event_trigger) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithTargetTask:status:spatialEventTrigger:temporalEventTrigger:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithTargetTask:status:spatialEventTrigger:temporalEventTrigger:", initWithTargetTask:status:spatialEventTrigger:temporalEventTrigger:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, int64_t, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(target_task), status, objc2_unwrap(spatial_event_trigger), objc2_unwrap(temporal_event_trigger)), OBJC2_FAMILY_INIT);
@@ -382,12 +309,7 @@ void *objc2_INSetTaskAttributeIntent_initWithTargetTask_status_spatialEventTrigg
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INPayBillIntent_initWithBillPayee_fromAccount_transactionAmount_transactionScheduledDate_transactionNote_billType_dueDate_(void *obj, void *bill_payee, void *from_account, void *transaction_amount, void *transaction_scheduled_date, void *transaction_note, int64_t bill_type, void *due_date) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBillPayee:fromAccount:transactionAmount:transactionScheduledDate:transactionNote:billType:dueDate:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBillPayee:fromAccount:transactionAmount:transactionScheduledDate:transactionNote:billType:dueDate:", initWithBillPayee:fromAccount:transactionAmount:transactionScheduledDate:transactionNote:billType:dueDate:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, int64_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(bill_payee), objc2_unwrap(from_account), objc2_unwrap(transaction_amount), objc2_unwrap(transaction_scheduled_date), objc2_unwrap(transaction_note), bill_type, objc2_unwrap(due_date)), OBJC2_FAMILY_INIT);
@@ -397,12 +319,7 @@ void *objc2_INPayBillIntent_initWithBillPayee_fromAccount_transactionAmount_tran
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INSearchForAccountsIntent_initWithAccountNickname_accountType_organizationName_requestedBalanceType_(void *obj, void *account_nickname, int64_t account_type, void *organization_name, int64_t requested_balance_type) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithAccountNickname:accountType:organizationName:requestedBalanceType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithAccountNickname:accountType:organizationName:requestedBalanceType:", initWithAccountNickname:accountType:organizationName:requestedBalanceType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, int64_t, void *, int64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(account_nickname), account_type, objc2_unwrap(organization_name), requested_balance_type), OBJC2_FAMILY_INIT);
@@ -412,12 +329,7 @@ void *objc2_INSearchForAccountsIntent_initWithAccountNickname_accountType_organi
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INSearchForPhotosIntent_initWithDateCreated_locationCreated_albumName_searchTerms_includedAttributes_excludedAttributes_peopleInPhoto_(void *obj, void *date_created, void *location_created, void *album_name, void *search_terms, int64_t included_attributes, int64_t excluded_attributes, void *people_in_photo) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithDateCreated:locationCreated:albumName:searchTerms:includedAttributes:excludedAttributes:peopleInPhoto:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithDateCreated:locationCreated:albumName:searchTerms:includedAttributes:excludedAttributes:peopleInPhoto:", initWithDateCreated:locationCreated:albumName:searchTerms:includedAttributes:excludedAttributes:peopleInPhoto:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, uint64_t, uint64_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(date_created), objc2_unwrap(location_created), objc2_unwrap(album_name), objc2_unwrap(search_terms), (uint64_t)included_attributes, (uint64_t)excluded_attributes, objc2_unwrap(people_in_photo)), OBJC2_FAMILY_INIT);
@@ -427,12 +339,7 @@ void *objc2_INSearchForPhotosIntent_initWithDateCreated_locationCreated_albumNam
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INStartPhotoPlaybackIntent_initWithDateCreated_locationCreated_albumName_searchTerms_includedAttributes_excludedAttributes_peopleInPhoto_(void *obj, void *date_created, void *location_created, void *album_name, void *search_terms, int64_t included_attributes, int64_t excluded_attributes, void *people_in_photo) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithDateCreated:locationCreated:albumName:searchTerms:includedAttributes:excludedAttributes:peopleInPhoto:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithDateCreated:locationCreated:albumName:searchTerms:includedAttributes:excludedAttributes:peopleInPhoto:", initWithDateCreated:locationCreated:albumName:searchTerms:includedAttributes:excludedAttributes:peopleInPhoto:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, uint64_t, uint64_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(date_created), objc2_unwrap(location_created), objc2_unwrap(album_name), objc2_unwrap(search_terms), (uint64_t)included_attributes, (uint64_t)excluded_attributes, objc2_unwrap(people_in_photo)), OBJC2_FAMILY_INIT);
@@ -448,27 +355,17 @@ void *objc2_INParameter_parameterForClass_keyPath_(void *a_class, void *key_path
     objc2_c_ = (void *)objc_getClass("INParameter");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("parameterForClass:keyPath:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("parameterForClass:keyPath:", parameterForClass:keyPath:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, a_class, objc2_unwrap(key_path)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, a_class, objc2_unwrap(key_path))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INBillDetails_initWithBillType_paymentStatus_billPayee_amountDue_minimumDue_lateFee_dueDate_paymentDate_(void *obj, int64_t bill_type, int64_t payment_status, void *bill_payee, void *amount_due, void *minimum_due, void *late_fee, void *due_date, void *payment_date) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBillType:paymentStatus:billPayee:amountDue:minimumDue:lateFee:dueDate:paymentDate:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBillType:paymentStatus:billPayee:amountDue:minimumDue:lateFee:dueDate:paymentDate:", initWithBillType:paymentStatus:billPayee:amountDue:minimumDue:lateFee:dueDate:paymentDate:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, int64_t, void *, void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bill_type, payment_status, objc2_unwrap(bill_payee), objc2_unwrap(amount_due), objc2_unwrap(minimum_due), objc2_unwrap(late_fee), objc2_unwrap(due_date), objc2_unwrap(payment_date)), OBJC2_FAMILY_INIT);
@@ -478,12 +375,7 @@ void *objc2_INBillDetails_initWithBillType_paymentStatus_billPayee_amountDue_min
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INBusTrip_initWithProvider_busName_busNumber_tripDuration_departureBusStopLocation_departurePlatform_arrivalBusStopLocation_arrivalPlatform_(void *obj, void *provider, void *bus_name, void *bus_number, void *trip_duration, void *departure_bus_stop_location, void *departure_platform, void *arrival_bus_stop_location, void *arrival_platform) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithProvider:busName:busNumber:tripDuration:departureBusStopLocation:departurePlatform:arrivalBusStopLocation:arrivalPlatform:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithProvider:busName:busNumber:tripDuration:departureBusStopLocation:departurePlatform:arrivalBusStopLocation:arrivalPlatform:", initWithProvider:busName:busNumber:tripDuration:departureBusStopLocation:departurePlatform:arrivalBusStopLocation:arrivalPlatform:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(provider), objc2_unwrap(bus_name), objc2_unwrap(bus_number), objc2_unwrap(trip_duration), objc2_unwrap(departure_bus_stop_location), objc2_unwrap(departure_platform), objc2_unwrap(arrival_bus_stop_location), objc2_unwrap(arrival_platform)), OBJC2_FAMILY_INIT);
@@ -493,12 +385,7 @@ void *objc2_INBusTrip_initWithProvider_busName_busNumber_tripDuration_departureB
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INCallRecord_initWithIdentifier_dateCreated_callRecordType_callCapability_callDuration_unseen_participants_numberOfCalls_isCallerIdBlocked_(void *obj, void *identifier, void *date_created, int64_t call_record_type, int64_t call_capability, void *call_duration, void *unseen, void *participants, void *number_of_calls, void *is_caller_id_blocked) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithIdentifier:dateCreated:callRecordType:callCapability:callDuration:unseen:participants:numberOfCalls:isCallerIdBlocked:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithIdentifier:dateCreated:callRecordType:callCapability:callDuration:unseen:participants:numberOfCalls:isCallerIdBlocked:", initWithIdentifier:dateCreated:callRecordType:callCapability:callDuration:unseen:participants:numberOfCalls:isCallerIdBlocked:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, int64_t, int64_t, void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(identifier), objc2_unwrap(date_created), call_record_type, call_capability, objc2_unwrap(call_duration), objc2_unwrap(unseen), objc2_unwrap(participants), objc2_unwrap(number_of_calls), objc2_unwrap(is_caller_id_blocked)), OBJC2_FAMILY_INIT);
@@ -508,12 +395,7 @@ void *objc2_INCallRecord_initWithIdentifier_dateCreated_callRecordType_callCapab
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INCallRecord_initWithIdentifier_dateCreated_callRecordType_callCapability_callDuration_unseen_(void *obj, void *identifier, void *date_created, int64_t call_record_type, int64_t call_capability, void *call_duration, void *unseen) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithIdentifier:dateCreated:callRecordType:callCapability:callDuration:unseen:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithIdentifier:dateCreated:callRecordType:callCapability:callDuration:unseen:", initWithIdentifier:dateCreated:callRecordType:callCapability:callDuration:unseen:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, int64_t, int64_t, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(identifier), objc2_unwrap(date_created), call_record_type, call_capability, objc2_unwrap(call_duration), objc2_unwrap(unseen)), OBJC2_FAMILY_INIT);
@@ -523,12 +405,7 @@ void *objc2_INCallRecord_initWithIdentifier_dateCreated_callRecordType_callCapab
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INCallRecord_initWithIdentifier_dateCreated_callRecordType_callCapability_callDuration_unseen_numberOfCalls_(void *obj, void *identifier, void *date_created, int64_t call_record_type, int64_t call_capability, void *call_duration, void *unseen, void *number_of_calls) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithIdentifier:dateCreated:callRecordType:callCapability:callDuration:unseen:numberOfCalls:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithIdentifier:dateCreated:callRecordType:callCapability:callDuration:unseen:numberOfCalls:", initWithIdentifier:dateCreated:callRecordType:callCapability:callDuration:unseen:numberOfCalls:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, int64_t, int64_t, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(identifier), objc2_unwrap(date_created), call_record_type, call_capability, objc2_unwrap(call_duration), objc2_unwrap(unseen), objc2_unwrap(number_of_calls)), OBJC2_FAMILY_INIT);
@@ -538,12 +415,7 @@ void *objc2_INCallRecord_initWithIdentifier_dateCreated_callRecordType_callCapab
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INCallRecord_initWithIdentifier_dateCreated_caller_callRecordType_callCapability_callDuration_unseen_(void *obj, void *identifier, void *date_created, void *caller, int64_t call_record_type, int64_t call_capability, void *call_duration, void *unseen) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithIdentifier:dateCreated:caller:callRecordType:callCapability:callDuration:unseen:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithIdentifier:dateCreated:caller:callRecordType:callCapability:callDuration:unseen:", initWithIdentifier:dateCreated:caller:callRecordType:callCapability:callDuration:unseen:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, int64_t, int64_t, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(identifier), objc2_unwrap(date_created), objc2_unwrap(caller), call_record_type, call_capability, objc2_unwrap(call_duration), objc2_unwrap(unseen)), OBJC2_FAMILY_INIT);
@@ -553,12 +425,7 @@ void *objc2_INCallRecord_initWithIdentifier_dateCreated_caller_callRecordType_ca
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INCallRecord_initWithIdentifier_dateCreated_caller_callRecordType_callCapability_callDuration_unseen_numberOfCalls_(void *obj, void *identifier, void *date_created, void *caller, int64_t call_record_type, int64_t call_capability, void *call_duration, void *unseen, void *number_of_calls) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithIdentifier:dateCreated:caller:callRecordType:callCapability:callDuration:unseen:numberOfCalls:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithIdentifier:dateCreated:caller:callRecordType:callCapability:callDuration:unseen:numberOfCalls:", initWithIdentifier:dateCreated:caller:callRecordType:callCapability:callDuration:unseen:numberOfCalls:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, int64_t, int64_t, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(identifier), objc2_unwrap(date_created), objc2_unwrap(caller), call_record_type, call_capability, objc2_unwrap(call_duration), objc2_unwrap(unseen), objc2_unwrap(number_of_calls)), OBJC2_FAMILY_INIT);
@@ -568,12 +435,7 @@ void *objc2_INCallRecord_initWithIdentifier_dateCreated_caller_callRecordType_ca
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INCar_initWithCarIdentifier_displayName_year_make_model_color_headUnit_supportedChargingConnectors_(void *obj, void *car_identifier, void *display_name, void *year, void *make, void *model, void *color, void *head_unit, void *supported_charging_connectors) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCarIdentifier:displayName:year:make:model:color:headUnit:supportedChargingConnectors:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCarIdentifier:displayName:year:make:model:color:headUnit:supportedChargingConnectors:", initWithCarIdentifier:displayName:year:make:model:color:headUnit:supportedChargingConnectors:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(car_identifier), objc2_unwrap(display_name), objc2_unwrap(year), objc2_unwrap(make), objc2_unwrap(model), color, objc2_unwrap(head_unit), objc2_unwrap(supported_charging_connectors)), OBJC2_FAMILY_INIT);
@@ -583,12 +445,7 @@ void *objc2_INCar_initWithCarIdentifier_displayName_year_make_model_color_headUn
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INCar_color(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("color");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("color", color);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -598,12 +455,7 @@ void *objc2_INCar_color(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INMediaSearch_initWithMediaType_sortOrder_mediaName_artistName_albumName_genreNames_moodNames_releaseDate_reference_mediaIdentifier_(void *obj, int64_t media_type, int64_t sort_order, void *media_name, void *artist_name, void *album_name, void *genre_names, void *mood_names, void *release_date, int64_t reference, void *media_identifier) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithMediaType:sortOrder:mediaName:artistName:albumName:genreNames:moodNames:releaseDate:reference:mediaIdentifier:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithMediaType:sortOrder:mediaName:artistName:albumName:genreNames:moodNames:releaseDate:reference:mediaIdentifier:", initWithMediaType:sortOrder:mediaName:artistName:albumName:genreNames:moodNames:releaseDate:reference:mediaIdentifier:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, int64_t, void *, void *, void *, void *, void *, void *, int64_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, media_type, sort_order, objc2_unwrap(media_name), objc2_unwrap(artist_name), objc2_unwrap(album_name), objc2_unwrap(genre_names), objc2_unwrap(mood_names), objc2_unwrap(release_date), reference, objc2_unwrap(media_identifier)), OBJC2_FAMILY_INIT);
@@ -613,12 +465,7 @@ void *objc2_INMediaSearch_initWithMediaType_sortOrder_mediaName_artistName_album
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INPaymentAccount_initWithNickname_number_accountType_organizationName_balance_secondaryBalance_(void *obj, void *nickname, void *number, int64_t account_type, void *organization_name, void *balance, void *secondary_balance) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithNickname:number:accountType:organizationName:balance:secondaryBalance:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithNickname:number:accountType:organizationName:balance:secondaryBalance:", initWithNickname:number:accountType:organizationName:balance:secondaryBalance:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, int64_t, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(nickname), objc2_unwrap(number), account_type, objc2_unwrap(organization_name), objc2_unwrap(balance), objc2_unwrap(secondary_balance)), OBJC2_FAMILY_INIT);
@@ -628,12 +475,7 @@ void *objc2_INPaymentAccount_initWithNickname_number_accountType_organizationNam
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INPaymentMethod_initWithType_name_identificationHint_icon_(void *obj, int64_t type_, void *name, void *identification_hint, void *icon) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithType:name:identificationHint:icon:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithType:name:identificationHint:icon:", initWithType:name:identificationHint:icon:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, type_, objc2_unwrap(name), objc2_unwrap(identification_hint), objc2_unwrap(icon)), OBJC2_FAMILY_INIT);
@@ -643,12 +485,7 @@ void *objc2_INPaymentMethod_initWithType_name_identificationHint_icon_(void *obj
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INPaymentRecord_initWithPayee_payer_currencyAmount_paymentMethod_note_status_feeAmount_(void *obj, void *payee, void *payer, void *currency_amount, void *payment_method, void *note, int64_t status, void *fee_amount) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithPayee:payer:currencyAmount:paymentMethod:note:status:feeAmount:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithPayee:payer:currencyAmount:paymentMethod:note:status:feeAmount:", initWithPayee:payer:currencyAmount:paymentMethod:note:status:feeAmount:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, int64_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(payee), objc2_unwrap(payer), objc2_unwrap(currency_amount), objc2_unwrap(payment_method), objc2_unwrap(note), status, objc2_unwrap(fee_amount)), OBJC2_FAMILY_INIT);
@@ -658,12 +495,7 @@ void *objc2_INPaymentRecord_initWithPayee_payer_currencyAmount_paymentMethod_not
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INPaymentRecord_initWithPayee_payer_currencyAmount_paymentMethod_note_status_(void *obj, void *payee, void *payer, void *currency_amount, void *payment_method, void *note, int64_t status) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithPayee:payer:currencyAmount:paymentMethod:note:status:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithPayee:payer:currencyAmount:paymentMethod:note:status:", initWithPayee:payer:currencyAmount:paymentMethod:note:status:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, int64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(payee), objc2_unwrap(payer), objc2_unwrap(currency_amount), objc2_unwrap(payment_method), objc2_unwrap(note), status), OBJC2_FAMILY_INIT);
@@ -673,12 +505,7 @@ void *objc2_INPaymentRecord_initWithPayee_payer_currencyAmount_paymentMethod_not
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INTask_initWithTitle_status_taskType_spatialEventTrigger_temporalEventTrigger_createdDateComponents_modifiedDateComponents_identifier_priority_(void *obj, void *title, int64_t status, int64_t task_type, void *spatial_event_trigger, void *temporal_event_trigger, void *created_date_components, void *modified_date_components, void *identifier, int64_t priority) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithTitle:status:taskType:spatialEventTrigger:temporalEventTrigger:createdDateComponents:modifiedDateComponents:identifier:priority:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithTitle:status:taskType:spatialEventTrigger:temporalEventTrigger:createdDateComponents:modifiedDateComponents:identifier:priority:", initWithTitle:status:taskType:spatialEventTrigger:temporalEventTrigger:createdDateComponents:modifiedDateComponents:identifier:priority:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, int64_t, int64_t, void *, void *, void *, void *, void *, int64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(title), status, task_type, objc2_unwrap(spatial_event_trigger), objc2_unwrap(temporal_event_trigger), objc2_unwrap(created_date_components), objc2_unwrap(modified_date_components), objc2_unwrap(identifier), priority), OBJC2_FAMILY_INIT);
@@ -688,12 +515,7 @@ void *objc2_INTask_initWithTitle_status_taskType_spatialEventTrigger_temporalEve
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INTask_initWithTitle_status_taskType_spatialEventTrigger_temporalEventTrigger_createdDateComponents_modifiedDateComponents_identifier_(void *obj, void *title, int64_t status, int64_t task_type, void *spatial_event_trigger, void *temporal_event_trigger, void *created_date_components, void *modified_date_components, void *identifier) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithTitle:status:taskType:spatialEventTrigger:temporalEventTrigger:createdDateComponents:modifiedDateComponents:identifier:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithTitle:status:taskType:spatialEventTrigger:temporalEventTrigger:createdDateComponents:modifiedDateComponents:identifier:", initWithTitle:status:taskType:spatialEventTrigger:temporalEventTrigger:createdDateComponents:modifiedDateComponents:identifier:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, int64_t, int64_t, void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(title), status, task_type, objc2_unwrap(spatial_event_trigger), objc2_unwrap(temporal_event_trigger), objc2_unwrap(created_date_components), objc2_unwrap(modified_date_components), objc2_unwrap(identifier)), OBJC2_FAMILY_INIT);
@@ -703,12 +525,7 @@ void *objc2_INTask_initWithTitle_status_taskType_spatialEventTrigger_temporalEve
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INTicketedEvent_initWithCategory_name_eventDuration_location_(void *obj, int64_t category, void *name, void *event_duration, void *location) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCategory:name:eventDuration:location:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCategory:name:eventDuration:location:", initWithCategory:name:eventDuration:location:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, category, objc2_unwrap(name), objc2_unwrap(event_duration), objc2_unwrap(location)), OBJC2_FAMILY_INIT);
@@ -718,12 +535,7 @@ void *objc2_INTicketedEvent_initWithCategory_name_eventDuration_location_(void *
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INTrainTrip_initWithProvider_trainName_trainNumber_tripDuration_departureStationLocation_departurePlatform_arrivalStationLocation_arrivalPlatform_(void *obj, void *provider, void *train_name, void *train_number, void *trip_duration, void *departure_station_location, void *departure_platform, void *arrival_station_location, void *arrival_platform) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithProvider:trainName:trainNumber:tripDuration:departureStationLocation:departurePlatform:arrivalStationLocation:arrivalPlatform:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithProvider:trainName:trainNumber:tripDuration:departureStationLocation:departurePlatform:arrivalStationLocation:arrivalPlatform:", initWithProvider:trainName:trainNumber:tripDuration:departureStationLocation:departurePlatform:arrivalStationLocation:arrivalPlatform:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(provider), objc2_unwrap(train_name), objc2_unwrap(train_number), objc2_unwrap(trip_duration), objc2_unwrap(departure_station_location), objc2_unwrap(departure_platform), objc2_unwrap(arrival_station_location), objc2_unwrap(arrival_platform)), OBJC2_FAMILY_INIT);
@@ -739,27 +551,17 @@ void *objc2_INImage_imageWithURL_width_height_(void *url, double width, double h
     objc2_c_ = (void *)objc_getClass("INImage");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("imageWithURL:width:height:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("imageWithURL:width:height:", imageWithURL:width:height:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, double, double);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(url), width, height), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(url), width, height)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INPerson_initWithPersonHandle_nameComponents_displayName_image_contactIdentifier_customIdentifier_relationship_(void *obj, void *person_handle, void *name_components, void *display_name, void *image, void *contact_identifier, void *custom_identifier, void *relationship) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:relationship:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:relationship:", initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:relationship:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(person_handle), objc2_unwrap(name_components), objc2_unwrap(display_name), objc2_unwrap(image), objc2_unwrap(contact_identifier), objc2_unwrap(custom_identifier), objc2_unwrap(relationship)), OBJC2_FAMILY_INIT);
@@ -769,57 +571,37 @@ void *objc2_INPerson_initWithPersonHandle_nameComponents_displayName_image_conta
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INPerson_initWithPersonHandle_nameComponents_displayName_image_contactIdentifier_customIdentifier_isMe_(void *obj, void *person_handle, void *name_components, void *display_name, void *image, void *contact_identifier, void *custom_identifier, int32_t is_me) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:isMe:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:isMe:", initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:isMe:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(person_handle), objc2_unwrap(name_components), objc2_unwrap(display_name), objc2_unwrap(image), objc2_unwrap(contact_identifier), objc2_unwrap(custom_identifier), (objc2_BOOL)is_me), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(person_handle), objc2_unwrap(name_components), objc2_unwrap(display_name), objc2_unwrap(image), objc2_unwrap(contact_identifier), objc2_unwrap(custom_identifier), (objc2_BOOL)(is_me != 0)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INPerson_initWithPersonHandle_nameComponents_displayName_image_contactIdentifier_customIdentifier_isMe_suggestionType_(void *obj, void *person_handle, void *name_components, void *display_name, void *image, void *contact_identifier, void *custom_identifier, int32_t is_me, int64_t suggestion_type) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:isMe:suggestionType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:isMe:suggestionType:", initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:isMe:suggestionType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, objc2_BOOL, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(person_handle), objc2_unwrap(name_components), objc2_unwrap(display_name), objc2_unwrap(image), objc2_unwrap(contact_identifier), objc2_unwrap(custom_identifier), (objc2_BOOL)is_me, suggestion_type), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(person_handle), objc2_unwrap(name_components), objc2_unwrap(display_name), objc2_unwrap(image), objc2_unwrap(contact_identifier), objc2_unwrap(custom_identifier), (objc2_BOOL)(is_me != 0), suggestion_type), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INPerson_initWithPersonHandle_nameComponents_displayName_image_contactIdentifier_customIdentifier_isContactSuggestion_suggestionType_(void *obj, void *person_handle, void *name_components, void *display_name, void *image, void *contact_identifier, void *custom_identifier, int32_t is_contact_suggestion, int64_t suggestion_type) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:isContactSuggestion:suggestionType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:isContactSuggestion:suggestionType:", initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:isContactSuggestion:suggestionType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, objc2_BOOL, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(person_handle), objc2_unwrap(name_components), objc2_unwrap(display_name), objc2_unwrap(image), objc2_unwrap(contact_identifier), objc2_unwrap(custom_identifier), (objc2_BOOL)is_contact_suggestion, suggestion_type), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(person_handle), objc2_unwrap(name_components), objc2_unwrap(display_name), objc2_unwrap(image), objc2_unwrap(contact_identifier), objc2_unwrap(custom_identifier), (objc2_BOOL)(is_contact_suggestion != 0), suggestion_type), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INPerson_initWithPersonHandle_nameComponents_displayName_image_contactIdentifier_customIdentifier_aliases_suggestionType_(void *obj, void *person_handle, void *name_components, void *display_name, void *image, void *contact_identifier, void *custom_identifier, void *aliases, int64_t suggestion_type) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:aliases:suggestionType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:aliases:suggestionType:", initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:aliases:suggestionType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, void *, int64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(person_handle), objc2_unwrap(name_components), objc2_unwrap(display_name), objc2_unwrap(image), objc2_unwrap(contact_identifier), objc2_unwrap(custom_identifier), objc2_unwrap(aliases), suggestion_type), OBJC2_FAMILY_INIT);
@@ -829,12 +611,7 @@ void *objc2_INPerson_initWithPersonHandle_nameComponents_displayName_image_conta
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INMessage_initWithIdentifier_conversationIdentifier_content_dateSent_sender_recipients_groupName_messageType_serviceName_audioMessageFile_(void *obj, void *identifier, void *conversation_identifier, void *content, void *date_sent, void *sender, void *recipients, void *group_name, int64_t message_type, void *service_name, void *audio_message_file) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithIdentifier:conversationIdentifier:content:dateSent:sender:recipients:groupName:messageType:serviceName:audioMessageFile:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithIdentifier:conversationIdentifier:content:dateSent:sender:recipients:groupName:messageType:serviceName:audioMessageFile:", initWithIdentifier:conversationIdentifier:content:dateSent:sender:recipients:groupName:messageType:serviceName:audioMessageFile:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, void *, int64_t, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(identifier), objc2_unwrap(conversation_identifier), objc2_unwrap(content), objc2_unwrap(date_sent), objc2_unwrap(sender), objc2_unwrap(recipients), objc2_unwrap(group_name), message_type, objc2_unwrap(service_name), objc2_unwrap(audio_message_file)), OBJC2_FAMILY_INIT);
@@ -844,12 +621,7 @@ void *objc2_INMessage_initWithIdentifier_conversationIdentifier_content_dateSent
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INMessage_initWithIdentifier_conversationIdentifier_content_dateSent_sender_recipients_groupName_messageType_(void *obj, void *identifier, void *conversation_identifier, void *content, void *date_sent, void *sender, void *recipients, void *group_name, int64_t message_type) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithIdentifier:conversationIdentifier:content:dateSent:sender:recipients:groupName:messageType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithIdentifier:conversationIdentifier:content:dateSent:sender:recipients:groupName:messageType:", initWithIdentifier:conversationIdentifier:content:dateSent:sender:recipients:groupName:messageType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, void *, int64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(identifier), objc2_unwrap(conversation_identifier), objc2_unwrap(content), objc2_unwrap(date_sent), objc2_unwrap(sender), objc2_unwrap(recipients), objc2_unwrap(group_name), message_type), OBJC2_FAMILY_INIT);
@@ -859,12 +631,7 @@ void *objc2_INMessage_initWithIdentifier_conversationIdentifier_content_dateSent
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INMessage_initWithIdentifier_conversationIdentifier_content_dateSent_sender_recipients_messageType_(void *obj, void *identifier, void *conversation_identifier, void *content, void *date_sent, void *sender, void *recipients, int64_t message_type) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithIdentifier:conversationIdentifier:content:dateSent:sender:recipients:messageType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithIdentifier:conversationIdentifier:content:dateSent:sender:recipients:messageType:", initWithIdentifier:conversationIdentifier:content:dateSent:sender:recipients:messageType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, int64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(identifier), objc2_unwrap(conversation_identifier), objc2_unwrap(content), objc2_unwrap(date_sent), objc2_unwrap(sender), objc2_unwrap(recipients), message_type), OBJC2_FAMILY_INIT);
@@ -874,12 +641,7 @@ void *objc2_INMessage_initWithIdentifier_conversationIdentifier_content_dateSent
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INMessage_initWithIdentifier_conversationIdentifier_content_dateSent_sender_recipients_groupName_messageType_serviceName_attachmentFiles_(void *obj, void *identifier, void *conversation_identifier, void *content, void *date_sent, void *sender, void *recipients, void *group_name, int64_t message_type, void *service_name, void *attachment_files) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithIdentifier:conversationIdentifier:content:dateSent:sender:recipients:groupName:messageType:serviceName:attachmentFiles:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithIdentifier:conversationIdentifier:content:dateSent:sender:recipients:groupName:messageType:serviceName:attachmentFiles:", initWithIdentifier:conversationIdentifier:content:dateSent:sender:recipients:groupName:messageType:serviceName:attachmentFiles:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, void *, int64_t, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(identifier), objc2_unwrap(conversation_identifier), objc2_unwrap(content), objc2_unwrap(date_sent), objc2_unwrap(sender), objc2_unwrap(recipients), objc2_unwrap(group_name), message_type, objc2_unwrap(service_name), objc2_unwrap(attachment_files)), OBJC2_FAMILY_INIT);
@@ -889,12 +651,7 @@ void *objc2_INMessage_initWithIdentifier_conversationIdentifier_content_dateSent
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INMessage_initWithIdentifier_conversationIdentifier_content_dateSent_sender_recipients_groupName_messageType_serviceName_(void *obj, void *identifier, void *conversation_identifier, void *content, void *date_sent, void *sender, void *recipients, void *group_name, int64_t message_type, void *service_name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithIdentifier:conversationIdentifier:content:dateSent:sender:recipients:groupName:messageType:serviceName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithIdentifier:conversationIdentifier:content:dateSent:sender:recipients:groupName:messageType:serviceName:", initWithIdentifier:conversationIdentifier:content:dateSent:sender:recipients:groupName:messageType:serviceName:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, void *, int64_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(identifier), objc2_unwrap(conversation_identifier), objc2_unwrap(content), objc2_unwrap(date_sent), objc2_unwrap(sender), objc2_unwrap(recipients), objc2_unwrap(group_name), message_type, objc2_unwrap(service_name)), OBJC2_FAMILY_INIT);
@@ -904,12 +661,7 @@ void *objc2_INMessage_initWithIdentifier_conversationIdentifier_content_dateSent
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INMessage_initWithIdentifier_conversationIdentifier_content_dateSent_sender_recipients_groupName_serviceName_linkMetadata_(void *obj, void *identifier, void *conversation_identifier, void *content, void *date_sent, void *sender, void *recipients, void *group_name, void *service_name, void *link_metadata) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithIdentifier:conversationIdentifier:content:dateSent:sender:recipients:groupName:serviceName:linkMetadata:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithIdentifier:conversationIdentifier:content:dateSent:sender:recipients:groupName:serviceName:linkMetadata:", initWithIdentifier:conversationIdentifier:content:dateSent:sender:recipients:groupName:serviceName:linkMetadata:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(identifier), objc2_unwrap(conversation_identifier), objc2_unwrap(content), objc2_unwrap(date_sent), objc2_unwrap(sender), objc2_unwrap(recipients), objc2_unwrap(group_name), objc2_unwrap(service_name), objc2_unwrap(link_metadata)), OBJC2_FAMILY_INIT);
@@ -919,12 +671,7 @@ void *objc2_INMessage_initWithIdentifier_conversationIdentifier_content_dateSent
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INMessage_initWithIdentifier_conversationIdentifier_content_dateSent_sender_recipients_groupName_serviceName_messageType_numberOfAttachments_(void *obj, void *identifier, void *conversation_identifier, void *content, void *date_sent, void *sender, void *recipients, void *group_name, void *service_name, int64_t message_type, void *number_of_attachments) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithIdentifier:conversationIdentifier:content:dateSent:sender:recipients:groupName:serviceName:messageType:numberOfAttachments:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithIdentifier:conversationIdentifier:content:dateSent:sender:recipients:groupName:serviceName:messageType:numberOfAttachments:", initWithIdentifier:conversationIdentifier:content:dateSent:sender:recipients:groupName:serviceName:messageType:numberOfAttachments:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, void *, void *, int64_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(identifier), objc2_unwrap(conversation_identifier), objc2_unwrap(content), objc2_unwrap(date_sent), objc2_unwrap(sender), objc2_unwrap(recipients), objc2_unwrap(group_name), objc2_unwrap(service_name), message_type, objc2_unwrap(number_of_attachments)), OBJC2_FAMILY_INIT);
@@ -934,12 +681,7 @@ void *objc2_INMessage_initWithIdentifier_conversationIdentifier_content_dateSent
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INMessage_initWithIdentifier_conversationIdentifier_content_dateSent_sender_recipients_groupName_serviceName_messageType_referencedMessage_reaction_(void *obj, void *identifier, void *conversation_identifier, void *content, void *date_sent, void *sender, void *recipients, void *group_name, void *service_name, int64_t message_type, void *referenced_message, void *reaction) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithIdentifier:conversationIdentifier:content:dateSent:sender:recipients:groupName:serviceName:messageType:referencedMessage:reaction:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithIdentifier:conversationIdentifier:content:dateSent:sender:recipients:groupName:serviceName:messageType:referencedMessage:reaction:", initWithIdentifier:conversationIdentifier:content:dateSent:sender:recipients:groupName:serviceName:messageType:referencedMessage:reaction:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, void *, void *, int64_t, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(identifier), objc2_unwrap(conversation_identifier), objc2_unwrap(content), objc2_unwrap(date_sent), objc2_unwrap(sender), objc2_unwrap(recipients), objc2_unwrap(group_name), objc2_unwrap(service_name), message_type, objc2_unwrap(referenced_message), objc2_unwrap(reaction)), OBJC2_FAMILY_INIT);
@@ -949,12 +691,7 @@ void *objc2_INMessage_initWithIdentifier_conversationIdentifier_content_dateSent
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INMessage_initWithIdentifier_conversationIdentifier_content_dateSent_sender_recipients_groupName_serviceName_messageType_referencedMessage_sticker_reaction_(void *obj, void *identifier, void *conversation_identifier, void *content, void *date_sent, void *sender, void *recipients, void *group_name, void *service_name, int64_t message_type, void *referenced_message, void *sticker, void *reaction) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithIdentifier:conversationIdentifier:content:dateSent:sender:recipients:groupName:serviceName:messageType:referencedMessage:sticker:reaction:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithIdentifier:conversationIdentifier:content:dateSent:sender:recipients:groupName:serviceName:messageType:referencedMessage:sticker:reaction:", initWithIdentifier:conversationIdentifier:content:dateSent:sender:recipients:groupName:serviceName:messageType:referencedMessage:sticker:reaction:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, void *, void *, int64_t, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(identifier), objc2_unwrap(conversation_identifier), objc2_unwrap(content), objc2_unwrap(date_sent), objc2_unwrap(sender), objc2_unwrap(recipients), objc2_unwrap(group_name), objc2_unwrap(service_name), message_type, objc2_unwrap(referenced_message), objc2_unwrap(sticker), objc2_unwrap(reaction)), OBJC2_FAMILY_INIT);
@@ -964,12 +701,7 @@ void *objc2_INMessage_initWithIdentifier_conversationIdentifier_content_dateSent
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INRideDriver_initWithPersonHandle_nameComponents_displayName_image_contactIdentifier_customIdentifier_relationship_(void *obj, void *person_handle, void *name_components, void *display_name, void *image, void *contact_identifier, void *custom_identifier, void *relationship) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:relationship:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:relationship:", initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:relationship:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(person_handle), objc2_unwrap(name_components), objc2_unwrap(display_name), objc2_unwrap(image), objc2_unwrap(contact_identifier), objc2_unwrap(custom_identifier), objc2_unwrap(relationship)), OBJC2_FAMILY_INIT);
@@ -979,57 +711,37 @@ void *objc2_INRideDriver_initWithPersonHandle_nameComponents_displayName_image_c
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INRideDriver_initWithPersonHandle_nameComponents_displayName_image_contactIdentifier_customIdentifier_isMe_(void *obj, void *person_handle, void *name_components, void *display_name, void *image, void *contact_identifier, void *custom_identifier, int32_t is_me) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:isMe:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:isMe:", initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:isMe:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(person_handle), objc2_unwrap(name_components), objc2_unwrap(display_name), objc2_unwrap(image), objc2_unwrap(contact_identifier), objc2_unwrap(custom_identifier), (objc2_BOOL)is_me), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(person_handle), objc2_unwrap(name_components), objc2_unwrap(display_name), objc2_unwrap(image), objc2_unwrap(contact_identifier), objc2_unwrap(custom_identifier), (objc2_BOOL)(is_me != 0)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INRideDriver_initWithPersonHandle_nameComponents_displayName_image_contactIdentifier_customIdentifier_isMe_suggestionType_(void *obj, void *person_handle, void *name_components, void *display_name, void *image, void *contact_identifier, void *custom_identifier, int32_t is_me, int64_t suggestion_type) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:isMe:suggestionType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:isMe:suggestionType:", initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:isMe:suggestionType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, objc2_BOOL, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(person_handle), objc2_unwrap(name_components), objc2_unwrap(display_name), objc2_unwrap(image), objc2_unwrap(contact_identifier), objc2_unwrap(custom_identifier), (objc2_BOOL)is_me, suggestion_type), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(person_handle), objc2_unwrap(name_components), objc2_unwrap(display_name), objc2_unwrap(image), objc2_unwrap(contact_identifier), objc2_unwrap(custom_identifier), (objc2_BOOL)(is_me != 0), suggestion_type), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INRideDriver_initWithPersonHandle_nameComponents_displayName_image_contactIdentifier_customIdentifier_isContactSuggestion_suggestionType_(void *obj, void *person_handle, void *name_components, void *display_name, void *image, void *contact_identifier, void *custom_identifier, int32_t is_contact_suggestion, int64_t suggestion_type) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:isContactSuggestion:suggestionType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:isContactSuggestion:suggestionType:", initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:isContactSuggestion:suggestionType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, objc2_BOOL, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(person_handle), objc2_unwrap(name_components), objc2_unwrap(display_name), objc2_unwrap(image), objc2_unwrap(contact_identifier), objc2_unwrap(custom_identifier), (objc2_BOOL)is_contact_suggestion, suggestion_type), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(person_handle), objc2_unwrap(name_components), objc2_unwrap(display_name), objc2_unwrap(image), objc2_unwrap(contact_identifier), objc2_unwrap(custom_identifier), (objc2_BOOL)(is_contact_suggestion != 0), suggestion_type), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INRideDriver_initWithPersonHandle_nameComponents_displayName_image_contactIdentifier_customIdentifier_aliases_suggestionType_(void *obj, void *person_handle, void *name_components, void *display_name, void *image, void *contact_identifier, void *custom_identifier, void *aliases, int64_t suggestion_type) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:aliases:suggestionType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:aliases:suggestionType:", initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:aliases:suggestionType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, void *, int64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(person_handle), objc2_unwrap(name_components), objc2_unwrap(display_name), objc2_unwrap(image), objc2_unwrap(contact_identifier), objc2_unwrap(custom_identifier), objc2_unwrap(aliases), suggestion_type), OBJC2_FAMILY_INIT);
@@ -1039,27 +751,20 @@ void *objc2_INRideDriver_initWithPersonHandle_nameComponents_displayName_image_c
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INRidePartySizeOption_initWithPartySizeRange_sizeDescription_priceRange_(void *obj, int64_t party_size_range_location, int64_t party_size_range_length, void *size_description, void *price_range) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithPartySizeRange:sizeDescription:priceRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithPartySizeRange:sizeDescription:priceRange:", initWithPartySizeRange:sizeDescription:priceRange:);
+  objc2_struct__NSRange party_size_range;
+  party_size_range.location = party_size_range_location;
+  party_size_range.length = party_size_range_length;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, int64_t, int64_t, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, party_size_range_location, party_size_range_length, objc2_unwrap(size_description), objc2_unwrap(price_range)), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, objc2_struct__NSRange, void *, void *);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, party_size_range, objc2_unwrap(size_description), objc2_unwrap(price_range)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INFlightReservation_initWithItemReference_reservationNumber_bookingTime_reservationStatus_reservationHolderName_actions_URL_reservedSeat_flight_(void *obj, void *item_reference, void *reservation_number, void *booking_time, int64_t reservation_status, void *reservation_holder_name, void *actions, void *url, void *reserved_seat, void *flight) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:URL:reservedSeat:flight:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:URL:reservedSeat:flight:", initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:URL:reservedSeat:flight:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, int64_t, void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(item_reference), objc2_unwrap(reservation_number), objc2_unwrap(booking_time), reservation_status, objc2_unwrap(reservation_holder_name), objc2_unwrap(actions), objc2_unwrap(url), objc2_unwrap(reserved_seat), objc2_unwrap(flight)), OBJC2_FAMILY_INIT);
@@ -1069,12 +774,7 @@ void *objc2_INFlightReservation_initWithItemReference_reservationNumber_bookingT
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INFlightReservation_initWithItemReference_reservationNumber_bookingTime_reservationStatus_reservationHolderName_actions_reservedSeat_flight_(void *obj, void *item_reference, void *reservation_number, void *booking_time, int64_t reservation_status, void *reservation_holder_name, void *actions, void *reserved_seat, void *flight) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:reservedSeat:flight:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:reservedSeat:flight:", initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:reservedSeat:flight:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, int64_t, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(item_reference), objc2_unwrap(reservation_number), objc2_unwrap(booking_time), reservation_status, objc2_unwrap(reservation_holder_name), objc2_unwrap(actions), objc2_unwrap(reserved_seat), objc2_unwrap(flight)), OBJC2_FAMILY_INIT);
@@ -1084,12 +784,7 @@ void *objc2_INFlightReservation_initWithItemReference_reservationNumber_bookingT
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INLodgingReservation_initWithItemReference_reservationNumber_bookingTime_reservationStatus_reservationHolderName_actions_URL_lodgingBusinessLocation_reservationDuration_numberOfAdults_numberOfChildren_(void *obj, void *item_reference, void *reservation_number, void *booking_time, int64_t reservation_status, void *reservation_holder_name, void *actions, void *url, void *lodging_business_location, void *reservation_duration, void *number_of_adults, void *number_of_children) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:URL:lodgingBusinessLocation:reservationDuration:numberOfAdults:numberOfChildren:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:URL:lodgingBusinessLocation:reservationDuration:numberOfAdults:numberOfChildren:", initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:URL:lodgingBusinessLocation:reservationDuration:numberOfAdults:numberOfChildren:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, int64_t, void *, void *, void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(item_reference), objc2_unwrap(reservation_number), objc2_unwrap(booking_time), reservation_status, objc2_unwrap(reservation_holder_name), objc2_unwrap(actions), objc2_unwrap(url), objc2_unwrap(lodging_business_location), objc2_unwrap(reservation_duration), objc2_unwrap(number_of_adults), objc2_unwrap(number_of_children)), OBJC2_FAMILY_INIT);
@@ -1099,12 +794,7 @@ void *objc2_INLodgingReservation_initWithItemReference_reservationNumber_booking
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INLodgingReservation_initWithItemReference_reservationNumber_bookingTime_reservationStatus_reservationHolderName_actions_lodgingBusinessLocation_reservationDuration_numberOfAdults_numberOfChildren_(void *obj, void *item_reference, void *reservation_number, void *booking_time, int64_t reservation_status, void *reservation_holder_name, void *actions, void *lodging_business_location, void *reservation_duration, void *number_of_adults, void *number_of_children) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:lodgingBusinessLocation:reservationDuration:numberOfAdults:numberOfChildren:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:lodgingBusinessLocation:reservationDuration:numberOfAdults:numberOfChildren:", initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:lodgingBusinessLocation:reservationDuration:numberOfAdults:numberOfChildren:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, int64_t, void *, void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(item_reference), objc2_unwrap(reservation_number), objc2_unwrap(booking_time), reservation_status, objc2_unwrap(reservation_holder_name), objc2_unwrap(actions), objc2_unwrap(lodging_business_location), objc2_unwrap(reservation_duration), objc2_unwrap(number_of_adults), objc2_unwrap(number_of_children)), OBJC2_FAMILY_INIT);
@@ -1114,12 +804,7 @@ void *objc2_INLodgingReservation_initWithItemReference_reservationNumber_booking
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INRentalCarReservation_initWithItemReference_reservationNumber_bookingTime_reservationStatus_reservationHolderName_actions_URL_rentalCar_rentalDuration_pickupLocation_dropOffLocation_(void *obj, void *item_reference, void *reservation_number, void *booking_time, int64_t reservation_status, void *reservation_holder_name, void *actions, void *url, void *rental_car, void *rental_duration, void *pickup_location, void *drop_off_location) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:URL:rentalCar:rentalDuration:pickupLocation:dropOffLocation:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:URL:rentalCar:rentalDuration:pickupLocation:dropOffLocation:", initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:URL:rentalCar:rentalDuration:pickupLocation:dropOffLocation:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, int64_t, void *, void *, void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(item_reference), objc2_unwrap(reservation_number), objc2_unwrap(booking_time), reservation_status, objc2_unwrap(reservation_holder_name), objc2_unwrap(actions), objc2_unwrap(url), objc2_unwrap(rental_car), objc2_unwrap(rental_duration), objc2_unwrap(pickup_location), objc2_unwrap(drop_off_location)), OBJC2_FAMILY_INIT);
@@ -1129,12 +814,7 @@ void *objc2_INRentalCarReservation_initWithItemReference_reservationNumber_booki
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INRentalCarReservation_initWithItemReference_reservationNumber_bookingTime_reservationStatus_reservationHolderName_actions_rentalCar_rentalDuration_pickupLocation_dropOffLocation_(void *obj, void *item_reference, void *reservation_number, void *booking_time, int64_t reservation_status, void *reservation_holder_name, void *actions, void *rental_car, void *rental_duration, void *pickup_location, void *drop_off_location) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:rentalCar:rentalDuration:pickupLocation:dropOffLocation:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:rentalCar:rentalDuration:pickupLocation:dropOffLocation:", initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:rentalCar:rentalDuration:pickupLocation:dropOffLocation:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, int64_t, void *, void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(item_reference), objc2_unwrap(reservation_number), objc2_unwrap(booking_time), reservation_status, objc2_unwrap(reservation_holder_name), objc2_unwrap(actions), objc2_unwrap(rental_car), objc2_unwrap(rental_duration), objc2_unwrap(pickup_location), objc2_unwrap(drop_off_location)), OBJC2_FAMILY_INIT);
@@ -1144,12 +824,7 @@ void *objc2_INRentalCarReservation_initWithItemReference_reservationNumber_booki
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INRestaurantReservation_initWithItemReference_reservationNumber_bookingTime_reservationStatus_reservationHolderName_actions_URL_reservationDuration_partySize_restaurantLocation_(void *obj, void *item_reference, void *reservation_number, void *booking_time, int64_t reservation_status, void *reservation_holder_name, void *actions, void *url, void *reservation_duration, void *party_size, void *restaurant_location) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:URL:reservationDuration:partySize:restaurantLocation:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:URL:reservationDuration:partySize:restaurantLocation:", initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:URL:reservationDuration:partySize:restaurantLocation:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, int64_t, void *, void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(item_reference), objc2_unwrap(reservation_number), objc2_unwrap(booking_time), reservation_status, objc2_unwrap(reservation_holder_name), objc2_unwrap(actions), objc2_unwrap(url), objc2_unwrap(reservation_duration), objc2_unwrap(party_size), objc2_unwrap(restaurant_location)), OBJC2_FAMILY_INIT);
@@ -1159,12 +834,7 @@ void *objc2_INRestaurantReservation_initWithItemReference_reservationNumber_book
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INRestaurantReservation_initWithItemReference_reservationNumber_bookingTime_reservationStatus_reservationHolderName_actions_reservationDuration_partySize_restaurantLocation_(void *obj, void *item_reference, void *reservation_number, void *booking_time, int64_t reservation_status, void *reservation_holder_name, void *actions, void *reservation_duration, void *party_size, void *restaurant_location) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:reservationDuration:partySize:restaurantLocation:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:reservationDuration:partySize:restaurantLocation:", initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:reservationDuration:partySize:restaurantLocation:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, int64_t, void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(item_reference), objc2_unwrap(reservation_number), objc2_unwrap(booking_time), reservation_status, objc2_unwrap(reservation_holder_name), objc2_unwrap(actions), objc2_unwrap(reservation_duration), objc2_unwrap(party_size), objc2_unwrap(restaurant_location)), OBJC2_FAMILY_INIT);
@@ -1174,12 +844,7 @@ void *objc2_INRestaurantReservation_initWithItemReference_reservationNumber_book
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INTicketedEventReservation_initWithItemReference_reservationNumber_bookingTime_reservationStatus_reservationHolderName_actions_URL_reservedSeat_event_(void *obj, void *item_reference, void *reservation_number, void *booking_time, int64_t reservation_status, void *reservation_holder_name, void *actions, void *url, void *reserved_seat, void *event) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:URL:reservedSeat:event:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:URL:reservedSeat:event:", initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:URL:reservedSeat:event:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, int64_t, void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(item_reference), objc2_unwrap(reservation_number), objc2_unwrap(booking_time), reservation_status, objc2_unwrap(reservation_holder_name), objc2_unwrap(actions), objc2_unwrap(url), objc2_unwrap(reserved_seat), objc2_unwrap(event)), OBJC2_FAMILY_INIT);
@@ -1189,12 +854,7 @@ void *objc2_INTicketedEventReservation_initWithItemReference_reservationNumber_b
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INTicketedEventReservation_initWithItemReference_reservationNumber_bookingTime_reservationStatus_reservationHolderName_actions_reservedSeat_event_(void *obj, void *item_reference, void *reservation_number, void *booking_time, int64_t reservation_status, void *reservation_holder_name, void *actions, void *reserved_seat, void *event) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:reservedSeat:event:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:reservedSeat:event:", initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:reservedSeat:event:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, int64_t, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(item_reference), objc2_unwrap(reservation_number), objc2_unwrap(booking_time), reservation_status, objc2_unwrap(reservation_holder_name), objc2_unwrap(actions), objc2_unwrap(reserved_seat), objc2_unwrap(event)), OBJC2_FAMILY_INIT);
@@ -1204,12 +864,7 @@ void *objc2_INTicketedEventReservation_initWithItemReference_reservationNumber_b
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INTrainReservation_initWithItemReference_reservationNumber_bookingTime_reservationStatus_reservationHolderName_actions_URL_reservedSeat_trainTrip_(void *obj, void *item_reference, void *reservation_number, void *booking_time, int64_t reservation_status, void *reservation_holder_name, void *actions, void *url, void *reserved_seat, void *train_trip) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:URL:reservedSeat:trainTrip:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:URL:reservedSeat:trainTrip:", initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:URL:reservedSeat:trainTrip:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, int64_t, void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(item_reference), objc2_unwrap(reservation_number), objc2_unwrap(booking_time), reservation_status, objc2_unwrap(reservation_holder_name), objc2_unwrap(actions), objc2_unwrap(url), objc2_unwrap(reserved_seat), objc2_unwrap(train_trip)), OBJC2_FAMILY_INIT);
@@ -1219,12 +874,7 @@ void *objc2_INTrainReservation_initWithItemReference_reservationNumber_bookingTi
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INTrainReservation_initWithItemReference_reservationNumber_bookingTime_reservationStatus_reservationHolderName_actions_reservedSeat_trainTrip_(void *obj, void *item_reference, void *reservation_number, void *booking_time, int64_t reservation_status, void *reservation_holder_name, void *actions, void *reserved_seat, void *train_trip) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:reservedSeat:trainTrip:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:reservedSeat:trainTrip:", initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:reservedSeat:trainTrip:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, int64_t, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(item_reference), objc2_unwrap(reservation_number), objc2_unwrap(booking_time), reservation_status, objc2_unwrap(reservation_holder_name), objc2_unwrap(actions), objc2_unwrap(reserved_seat), objc2_unwrap(train_trip)), OBJC2_FAMILY_INIT);
@@ -1234,12 +884,7 @@ void *objc2_INTrainReservation_initWithItemReference_reservationNumber_bookingTi
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INBusReservation_initWithItemReference_reservationNumber_bookingTime_reservationStatus_reservationHolderName_actions_URL_reservedSeat_busTrip_(void *obj, void *item_reference, void *reservation_number, void *booking_time, int64_t reservation_status, void *reservation_holder_name, void *actions, void *url, void *reserved_seat, void *bus_trip) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:URL:reservedSeat:busTrip:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:URL:reservedSeat:busTrip:", initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:URL:reservedSeat:busTrip:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, int64_t, void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(item_reference), objc2_unwrap(reservation_number), objc2_unwrap(booking_time), reservation_status, objc2_unwrap(reservation_holder_name), objc2_unwrap(actions), objc2_unwrap(url), objc2_unwrap(reserved_seat), objc2_unwrap(bus_trip)), OBJC2_FAMILY_INIT);
@@ -1249,12 +894,7 @@ void *objc2_INBusReservation_initWithItemReference_reservationNumber_bookingTime
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INBoatReservation_initWithItemReference_reservationNumber_bookingTime_reservationStatus_reservationHolderName_actions_URL_reservedSeat_boatTrip_(void *obj, void *item_reference, void *reservation_number, void *booking_time, int64_t reservation_status, void *reservation_holder_name, void *actions, void *url, void *reserved_seat, void *boat_trip) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:URL:reservedSeat:boatTrip:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:URL:reservedSeat:boatTrip:", initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:URL:reservedSeat:boatTrip:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, int64_t, void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(item_reference), objc2_unwrap(reservation_number), objc2_unwrap(booking_time), reservation_status, objc2_unwrap(reservation_holder_name), objc2_unwrap(actions), objc2_unwrap(url), objc2_unwrap(reserved_seat), objc2_unwrap(boat_trip)), OBJC2_FAMILY_INIT);
@@ -1264,12 +904,7 @@ void *objc2_INBoatReservation_initWithItemReference_reservationNumber_bookingTim
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INRestaurantGuest_initWithPersonHandle_nameComponents_displayName_image_contactIdentifier_customIdentifier_relationship_(void *obj, void *person_handle, void *name_components, void *display_name, void *image, void *contact_identifier, void *custom_identifier, void *relationship) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:relationship:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:relationship:", initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:relationship:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(person_handle), objc2_unwrap(name_components), objc2_unwrap(display_name), objc2_unwrap(image), objc2_unwrap(contact_identifier), objc2_unwrap(custom_identifier), objc2_unwrap(relationship)), OBJC2_FAMILY_INIT);
@@ -1279,57 +914,37 @@ void *objc2_INRestaurantGuest_initWithPersonHandle_nameComponents_displayName_im
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INRestaurantGuest_initWithPersonHandle_nameComponents_displayName_image_contactIdentifier_customIdentifier_isMe_(void *obj, void *person_handle, void *name_components, void *display_name, void *image, void *contact_identifier, void *custom_identifier, int32_t is_me) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:isMe:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:isMe:", initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:isMe:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(person_handle), objc2_unwrap(name_components), objc2_unwrap(display_name), objc2_unwrap(image), objc2_unwrap(contact_identifier), objc2_unwrap(custom_identifier), (objc2_BOOL)is_me), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(person_handle), objc2_unwrap(name_components), objc2_unwrap(display_name), objc2_unwrap(image), objc2_unwrap(contact_identifier), objc2_unwrap(custom_identifier), (objc2_BOOL)(is_me != 0)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INRestaurantGuest_initWithPersonHandle_nameComponents_displayName_image_contactIdentifier_customIdentifier_isMe_suggestionType_(void *obj, void *person_handle, void *name_components, void *display_name, void *image, void *contact_identifier, void *custom_identifier, int32_t is_me, int64_t suggestion_type) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:isMe:suggestionType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:isMe:suggestionType:", initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:isMe:suggestionType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, objc2_BOOL, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(person_handle), objc2_unwrap(name_components), objc2_unwrap(display_name), objc2_unwrap(image), objc2_unwrap(contact_identifier), objc2_unwrap(custom_identifier), (objc2_BOOL)is_me, suggestion_type), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(person_handle), objc2_unwrap(name_components), objc2_unwrap(display_name), objc2_unwrap(image), objc2_unwrap(contact_identifier), objc2_unwrap(custom_identifier), (objc2_BOOL)(is_me != 0), suggestion_type), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INRestaurantGuest_initWithPersonHandle_nameComponents_displayName_image_contactIdentifier_customIdentifier_isContactSuggestion_suggestionType_(void *obj, void *person_handle, void *name_components, void *display_name, void *image, void *contact_identifier, void *custom_identifier, int32_t is_contact_suggestion, int64_t suggestion_type) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:isContactSuggestion:suggestionType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:isContactSuggestion:suggestionType:", initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:isContactSuggestion:suggestionType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, objc2_BOOL, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(person_handle), objc2_unwrap(name_components), objc2_unwrap(display_name), objc2_unwrap(image), objc2_unwrap(contact_identifier), objc2_unwrap(custom_identifier), (objc2_BOOL)is_contact_suggestion, suggestion_type), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(person_handle), objc2_unwrap(name_components), objc2_unwrap(display_name), objc2_unwrap(image), objc2_unwrap(contact_identifier), objc2_unwrap(custom_identifier), (objc2_BOOL)(is_contact_suggestion != 0), suggestion_type), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INRestaurantGuest_initWithPersonHandle_nameComponents_displayName_image_contactIdentifier_customIdentifier_aliases_suggestionType_(void *obj, void *person_handle, void *name_components, void *display_name, void *image, void *contact_identifier, void *custom_identifier, void *aliases, int64_t suggestion_type) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:aliases:suggestionType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:aliases:suggestionType:", initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:aliases:suggestionType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, void *, int64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(person_handle), objc2_unwrap(name_components), objc2_unwrap(display_name), objc2_unwrap(image), objc2_unwrap(contact_identifier), objc2_unwrap(custom_identifier), objc2_unwrap(aliases), suggestion_type), OBJC2_FAMILY_INIT);
@@ -1339,12 +954,7 @@ void *objc2_INRestaurantGuest_initWithPersonHandle_nameComponents_displayName_im
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INRestaurantReservationUserBooking_initWithRestaurant_bookingDate_partySize_bookingIdentifier_guest_status_dateStatusModified_(void *obj, void *restaurant, void *booking_date, int64_t party_size, void *booking_identifier, void *guest, int64_t status, void *date_status_modified) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithRestaurant:bookingDate:partySize:bookingIdentifier:guest:status:dateStatusModified:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithRestaurant:bookingDate:partySize:bookingIdentifier:guest:status:dateStatusModified:", initWithRestaurant:bookingDate:partySize:bookingIdentifier:guest:status:dateStatusModified:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, uint64_t, void *, void *, uint64_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(restaurant), objc2_unwrap(booking_date), (uint64_t)party_size, objc2_unwrap(booking_identifier), objc2_unwrap(guest), (uint64_t)status, objc2_unwrap(date_status_modified)), OBJC2_FAMILY_INIT);
@@ -1354,12 +964,7 @@ void *objc2_INRestaurantReservationUserBooking_initWithRestaurant_bookingDate_pa
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INBookRestaurantReservationIntent_initWithRestaurant_bookingDateComponents_partySize_bookingIdentifier_guest_selectedOffer_guestProvidedSpecialRequestText_(void *obj, void *restaurant, void *booking_date_components, int64_t party_size, void *booking_identifier, void *guest, void *selected_offer, void *guest_provided_special_request_text) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithRestaurant:bookingDateComponents:partySize:bookingIdentifier:guest:selectedOffer:guestProvidedSpecialRequestText:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithRestaurant:bookingDateComponents:partySize:bookingIdentifier:guest:selectedOffer:guestProvidedSpecialRequestText:", initWithRestaurant:bookingDateComponents:partySize:bookingIdentifier:guest:selectedOffer:guestProvidedSpecialRequestText:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, uint64_t, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(restaurant), objc2_unwrap(booking_date_components), (uint64_t)party_size, objc2_unwrap(booking_identifier), objc2_unwrap(guest), objc2_unwrap(selected_offer), objc2_unwrap(guest_provided_special_request_text)), OBJC2_FAMILY_INIT);
@@ -1369,12 +974,7 @@ void *objc2_INBookRestaurantReservationIntent_initWithRestaurant_bookingDateComp
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INGetAvailableRestaurantReservationBookingsIntent_initWithRestaurant_partySize_preferredBookingDateComponents_maximumNumberOfResults_earliestBookingDateForResults_latestBookingDateForResults_(void *obj, void *restaurant, int64_t party_size, void *preferred_booking_date_components, void *maximum_number_of_results, void *earliest_booking_date_for_results, void *latest_booking_date_for_results) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithRestaurant:partySize:preferredBookingDateComponents:maximumNumberOfResults:earliestBookingDateForResults:latestBookingDateForResults:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithRestaurant:partySize:preferredBookingDateComponents:maximumNumberOfResults:earliestBookingDateForResults:latestBookingDateForResults:", initWithRestaurant:partySize:preferredBookingDateComponents:maximumNumberOfResults:earliestBookingDateForResults:latestBookingDateForResults:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(restaurant), (uint64_t)party_size, objc2_unwrap(preferred_booking_date_components), objc2_unwrap(maximum_number_of_results), objc2_unwrap(earliest_booking_date_for_results), objc2_unwrap(latest_booking_date_for_results)), OBJC2_FAMILY_INIT);
@@ -1384,12 +984,7 @@ void *objc2_INGetAvailableRestaurantReservationBookingsIntent_initWithRestaurant
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INGetAvailableRestaurantReservationBookingDefaultsIntentResponse_initWithDefaultPartySize_defaultBookingDate_code_userActivity_(void *obj, int64_t default_party_size, void *default_booking_date, int64_t code, void *user_activity) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithDefaultPartySize:defaultBookingDate:code:userActivity:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithDefaultPartySize:defaultBookingDate:code:userActivity:", initWithDefaultPartySize:defaultBookingDate:code:userActivity:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, void *, int64_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, (uint64_t)default_party_size, objc2_unwrap(default_booking_date), code, objc2_unwrap(user_activity)), OBJC2_FAMILY_INIT);
@@ -1399,12 +994,7 @@ void *objc2_INGetAvailableRestaurantReservationBookingDefaultsIntentResponse_ini
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_INMediaItem_initWithIdentifier_title_type_artwork_artist_(void *obj, void *identifier, void *title, int64_t type_, void *artwork, void *artist) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithIdentifier:title:type:artwork:artist:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithIdentifier:title:type:artwork:artist:", initWithIdentifier:title:type:artwork:artist:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, int64_t, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(identifier), objc2_unwrap(title), type_, objc2_unwrap(artwork), objc2_unwrap(artist)), OBJC2_FAMILY_INIT);
@@ -1420,14 +1010,9 @@ void *objc2_NSString_Intents_deferredLocalizedIntentsStringWithFormat_fromTable_
     objc2_c_ = (void *)objc_getClass("NSString");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("deferredLocalizedIntentsStringWithFormat:fromTable:arguments:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("deferredLocalizedIntentsStringWithFormat:fromTable:arguments:", deferredLocalizedIntentsStringWithFormat:fromTable:arguments:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(format), objc2_unwrap(table), arguments), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(format), objc2_unwrap(table), arguments)));
   OBJC2_END_CATCH_RET(0)
 }

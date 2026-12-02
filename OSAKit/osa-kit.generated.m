@@ -15,20 +15,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -58,21 +89,9 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
-
 MOONBIT_FFI_EXPORT
 void *objc2_OSAScript_initWithContentsOfURL_error_(void *obj, void *url, void *error_info) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithContentsOfURL:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithContentsOfURL:error:", initWithContentsOfURL:error:);
   void *out_slot_0 = objc2_unwrap(error_info);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void **);
@@ -85,12 +104,7 @@ void *objc2_OSAScript_initWithContentsOfURL_error_(void *obj, void *url, void *e
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_OSAScript_initWithContentsOfURL_language_error_(void *obj, void *url, void *language, void *error_info) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithContentsOfURL:language:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithContentsOfURL:language:error:", initWithContentsOfURL:language:error:);
   void *out_slot_0 = objc2_unwrap(error_info);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void **);
@@ -103,12 +117,7 @@ void *objc2_OSAScript_initWithContentsOfURL_language_error_(void *obj, void *url
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_OSAScript_initWithCompiledData_error_(void *obj, void *data, void *error_info) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCompiledData:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCompiledData:error:", initWithCompiledData:error:);
   void *out_slot_0 = objc2_unwrap(error_info);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void **);
@@ -121,12 +130,7 @@ void *objc2_OSAScript_initWithCompiledData_error_(void *obj, void *data, void *e
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_OSAScript_initWithScriptDataDescriptor_fromURL_languageInstance_usingStorageOptions_error_(void *obj, void *data, void *url, void *instance, int64_t storage_options) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithScriptDataDescriptor:fromURL:languageInstance:usingStorageOptions:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithScriptDataDescriptor:fromURL:languageInstance:usingStorageOptions:error:", initWithScriptDataDescriptor:fromURL:languageInstance:usingStorageOptions:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, uint64_t, void **);
@@ -139,12 +143,7 @@ void *objc2_OSAScript_initWithScriptDataDescriptor_fromURL_languageInstance_usin
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_OSAScript_compileAndReturnError_(void *obj, void *error_info) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("compileAndReturnError:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("compileAndReturnError:", compileAndReturnError:);
   void *out_slot_0 = objc2_unwrap(error_info);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void **);
@@ -157,86 +156,61 @@ int32_t objc2_OSAScript_compileAndReturnError_(void *obj, void *error_info) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_OSAScript_executeAndReturnError_(void *obj, void *error_info) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("executeAndReturnError:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("executeAndReturnError:", executeAndReturnError:);
   void *out_slot_0 = objc2_unwrap(error_info);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void **);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, &out_slot_0);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, &out_slot_0));
   objc2_stash_out_id(0, out_slot_0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_OSAScript_executeAppleEvent_error_(void *obj, void *event, void *error_info) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("executeAppleEvent:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("executeAppleEvent:error:", executeAppleEvent:error:);
   void *out_slot_0 = objc2_unwrap(error_info);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void **);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(event), &out_slot_0);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(event), &out_slot_0));
   objc2_stash_out_id(0, out_slot_0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_OSAScript_executeAndReturnDisplayValue_error_(void *obj, void *display_value, void *error_info) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("executeAndReturnDisplayValue:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("executeAndReturnDisplayValue:error:", executeAndReturnDisplayValue:error:);
   void *out_slot_0 = objc2_unwrap(display_value);
   void *out_slot_1 = objc2_unwrap(error_info);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void **, void **);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, &out_slot_0, &out_slot_1);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, &out_slot_0, &out_slot_1));
   objc2_stash_out_id(0, out_slot_0);
   objc2_stash_out_id(1, out_slot_1);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_OSAScript_executeHandlerWithName_arguments_error_(void *obj, void *name, void *arguments, void *error_info) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("executeHandlerWithName:arguments:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("executeHandlerWithName:arguments:error:", executeHandlerWithName:arguments:error:);
   void *out_slot_0 = objc2_unwrap(error_info);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void **);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(name), objc2_unwrap(arguments), &out_slot_0);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(name), objc2_unwrap(arguments), &out_slot_0));
   objc2_stash_out_id(0, out_slot_0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_OSAScript_writeToURL_ofType_error_(void *obj, void *url, void *type_, void *error_info) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("writeToURL:ofType:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("writeToURL:ofType:error:", writeToURL:ofType:error:);
   void *out_slot_0 = objc2_unwrap(error_info);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void *, void **);
@@ -249,12 +223,7 @@ int32_t objc2_OSAScript_writeToURL_ofType_error_(void *obj, void *url, void *typ
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_OSAScript_writeToURL_ofType_usingStorageOptions_error_(void *obj, void *url, void *type_, int64_t storage_options, void *error_info) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("writeToURL:ofType:usingStorageOptions:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("writeToURL:ofType:usingStorageOptions:error:", writeToURL:ofType:usingStorageOptions:error:);
   void *out_slot_0 = objc2_unwrap(error_info);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void *, uint64_t, void **);
@@ -267,17 +236,12 @@ int32_t objc2_OSAScript_writeToURL_ofType_usingStorageOptions_error_(void *obj, 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_OSAScript_compiledDataForType_usingStorageOptions_error_(void *obj, void *type_, int64_t storage_options, void *error_info) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("compiledDataForType:usingStorageOptions:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("compiledDataForType:usingStorageOptions:error:", compiledDataForType:usingStorageOptions:error:);
   void *out_slot_0 = objc2_unwrap(error_info);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, void **);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(type_), (uint64_t)storage_options, &out_slot_0);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(type_), (uint64_t)storage_options, &out_slot_0));
   objc2_stash_out_id(0, out_slot_0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_RET(0)
 }

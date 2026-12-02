@@ -18,20 +18,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -61,13 +92,12 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
+typedef struct {
+  double f0;
+  double f1;
+} objc2_struct_CGSize;
 
+///|
 typedef struct {
   double f0;
   double f1;
@@ -80,17 +110,17 @@ void objc2_set_lane_i64(int32_t idx, int64_t v);
 typedef struct {
   double f0;
   double f1;
-} objc2_struct_CGSize;
-
-///|
-typedef struct {
-  double f0;
-  double f1;
   double f2;
   double f3;
   double f4;
   double f5;
 } objc2_struct_CGAffineTransform;
+
+///|
+typedef struct {
+  int64_t location;
+  int64_t length;
+} objc2_struct_CFRange;
 
 ///|
 typedef struct {
@@ -103,12 +133,6 @@ typedef struct {
 ///|
 #include <stdlib.h>
 static inline void objc2_free_cleanup(void *p) { free(*(void **)p); }
-///|
-typedef struct {
-  int64_t location;
-  int64_t length;
-} objc2_struct_CFRange;
-
 ///|
 typedef struct {
   double value;
@@ -181,9 +205,9 @@ void *CTFontCreateCopyWithSymbolicTraits(void *font, double size, void *matrix, 
 ///|
 void *CTFontCreateCopyWithFamily(void *font, double size, void *matrix, void *family);
 ///|
-void *CTFontCreateForString(void *current_font, void *string, int64_t range_location, int64_t range_length);
+void *CTFontCreateForString(void *current_font, void *string, objc2_struct_CFRange range);
 ///|
-void *CTFontCreateForStringWithLanguage(void *current_font, void *string, int64_t range_location, int64_t range_length, void *language);
+void *CTFontCreateForStringWithLanguage(void *current_font, void *string, objc2_struct_CFRange range, void *language);
 ///|
 objc2_struct_CGAffineTransform CTFontGetMatrix(void *font);
 ///|
@@ -232,9 +256,9 @@ static void *objc2_wk_CTFontGetTypographicBoundsForAdaptiveImageProvider;
 #define CTFontGetTypographicBoundsForAdaptiveImageProvider ((objc2_struct_CGRect (*)(void *font, void *provider))objc2_weak_symbol(&objc2_wk_CTFontGetTypographicBoundsForAdaptiveImageProvider, "CTFontGetTypographicBoundsForAdaptiveImageProvider", (void *)objc2_na_CTFontGetTypographicBoundsForAdaptiveImageProvider))
 ///|
 /* CTFontDrawImageFromAdaptiveImageProviderAtPoint: not on every platform; resolved at run time. */
-static void objc2_na_CTFontDrawImageFromAdaptiveImageProviderAtPoint(void *font, void *provider, double point_f0, double point_f1, void *context) {}
+static void objc2_na_CTFontDrawImageFromAdaptiveImageProviderAtPoint(void *font, void *provider, objc2_struct_CGPoint point, void *context) {}
 static void *objc2_wk_CTFontDrawImageFromAdaptiveImageProviderAtPoint;
-#define CTFontDrawImageFromAdaptiveImageProviderAtPoint ((void (*)(void *font, void *provider, double point_f0, double point_f1, void *context))objc2_weak_symbol(&objc2_wk_CTFontDrawImageFromAdaptiveImageProviderAtPoint, "CTFontDrawImageFromAdaptiveImageProviderAtPoint", (void *)objc2_na_CTFontDrawImageFromAdaptiveImageProviderAtPoint))
+#define CTFontDrawImageFromAdaptiveImageProviderAtPoint ((void (*)(void *font, void *provider, objc2_struct_CGPoint point, void *context))objc2_weak_symbol(&objc2_wk_CTFontDrawImageFromAdaptiveImageProviderAtPoint, "CTFontDrawImageFromAdaptiveImageProviderAtPoint", (void *)objc2_na_CTFontDrawImageFromAdaptiveImageProviderAtPoint))
 ///|
 /* CTFontCollectionCreateMutableCopy: not on every platform; resolved at run time. */
 static void *objc2_na_CTFontCollectionCreateMutableCopy(void *original) { void * objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -345,7 +369,7 @@ objc2_struct_CFRange CTFrameGetStringRange(void *frame);
 ///|
 objc2_struct_CFRange CTFrameGetVisibleStringRange(void *frame);
 ///|
-void CTFrameGetLineOrigins(void *frame, int64_t range_location, int64_t range_length, void *origins);
+void CTFrameGetLineOrigins(void *frame, objc2_struct_CFRange range, void *origins);
 ///|
 objc2_struct_CFRange CTLineGetStringRange(void *line);
 ///|
@@ -355,52 +379,50 @@ objc2_struct_CGRect CTLineGetBoundsWithOptions(void *line, int64_t options);
 ///|
 objc2_struct_CGRect CTLineGetImageBounds(void *line, void *context);
 ///|
-int64_t CTLineGetStringIndexForPosition(void *line, double position_f0, double position_f1);
+int64_t CTLineGetStringIndexForPosition(void *line, objc2_struct_CGPoint position);
 ///|
 double CTLineGetOffsetForStringIndex(void *line, int64_t char_index, void *secondary_offset);
 ///|
 void CTLineEnumerateCaretOffsets(void *line, void *block);
 ///|
-void *CTTypesetterCreateLineWithOffset(void *typesetter, int64_t string_range_location, int64_t string_range_length, double offset);
+void *CTTypesetterCreateLineWithOffset(void *typesetter, objc2_struct_CFRange string_range, double offset);
 ///|
-void *CTTypesetterCreateLine(void *typesetter, int64_t string_range_location, int64_t string_range_length);
+void *CTTypesetterCreateLine(void *typesetter, objc2_struct_CFRange string_range);
 ///|
-void *CTFramesetterCreateFrame(void *framesetter, int64_t string_range_location, int64_t string_range_length, void *path, void *frame_attributes);
+void *CTFramesetterCreateFrame(void *framesetter, objc2_struct_CFRange string_range, void *path, void *frame_attributes);
 ///|
-objc2_struct_CGSize CTFramesetterSuggestFrameSizeWithConstraints(void *framesetter, int64_t string_range_location, int64_t string_range_length, void *frame_attributes, double constraints_f0, double constraints_f1, void *fit_range);
+objc2_struct_CGSize CTFramesetterSuggestFrameSizeWithConstraints(void *framesetter, objc2_struct_CFRange string_range, void *frame_attributes, objc2_struct_CGSize constraints, void *fit_range);
 ///|
 int32_t CTParagraphStyleGetValueForSpecifier(void *paragraph_style, int32_t spec, int64_t value_buffer_size, void *value_buffer);
 ///|
-void CTRunGetGlyphs(void *run, int64_t range_location, int64_t range_length, void *buffer);
+void CTRunGetGlyphs(void *run, objc2_struct_CFRange range, void *buffer);
 ///|
-void CTRunGetPositions(void *run, int64_t range_location, int64_t range_length, void *buffer);
+void CTRunGetPositions(void *run, objc2_struct_CFRange range, void *buffer);
 ///|
-void CTRunGetAdvances(void *run, int64_t range_location, int64_t range_length, void *buffer);
+void CTRunGetAdvances(void *run, objc2_struct_CFRange range, void *buffer);
 ///|
-void CTRunGetStringIndices(void *run, int64_t range_location, int64_t range_length, void *buffer);
+void CTRunGetStringIndices(void *run, objc2_struct_CFRange range, void *buffer);
 ///|
 objc2_struct_CFRange CTRunGetStringRange(void *run);
 ///|
-double CTRunGetTypographicBounds(void *run, int64_t range_location, int64_t range_length, void *ascent, void *descent, void *leading);
+double CTRunGetTypographicBounds(void *run, objc2_struct_CFRange range, void *ascent, void *descent, void *leading);
 ///|
-objc2_struct_CGRect CTRunGetImageBounds(void *run, void *context, int64_t range_location, int64_t range_length);
+objc2_struct_CGRect CTRunGetImageBounds(void *run, void *context, objc2_struct_CFRange range);
 ///|
 objc2_struct_CGAffineTransform CTRunGetTextMatrix(void *run);
 ///|
-void CTRunGetBaseAdvancesAndOrigins(void *run_ref, int64_t range_location, int64_t range_length, void *advances_buffer, void *origins_buffer);
+void CTRunGetBaseAdvancesAndOrigins(void *run_ref, objc2_struct_CFRange range, void *advances_buffer, void *origins_buffer);
 ///|
-void CTRunDraw(void *run, void *context, int64_t range_location, int64_t range_length);
+void CTRunDraw(void *run, void *context, objc2_struct_CFRange range);
 ///|
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CTAdaptiveImageProviding_imageForProposedSize_scaleFactor_imageOffset_imageSize_(void *obj, double proposed_size_f0, double proposed_size_f1, double scale_factor) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("imageForProposedSize:scaleFactor:imageOffset:imageSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("imageForProposedSize:scaleFactor:imageOffset:imageSize:", imageForProposedSize:scaleFactor:imageOffset:imageSize:);
+  objc2_struct_CGSize proposed_size;
+  proposed_size.f0 = proposed_size_f0;
+  proposed_size.f1 = proposed_size_f1;
   objc2_struct_CGPoint out_image_offset;
   __builtin_memset(&out_image_offset, 0, sizeof(out_image_offset));
   objc2_struct_CGSize out_image_size;
@@ -410,8 +432,8 @@ void *objc2_CTAdaptiveImageProviding_imageForProposedSize_scaleFactor_imageOffse
   objc2_set_lane_f64(2, out_image_size.f0);
   objc2_set_lane_f64(3, out_image_size.f1);
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, double, double, double, void *, void *);
-  void * r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, proposed_size_f0, proposed_size_f1, scale_factor, (void *)&out_image_offset, (void *)&out_image_size);
+  typedef void * (*Send)(void *, void *, objc2_struct_CGSize, double, void *, void *);
+  void * r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, proposed_size, scale_factor, (void *)&out_image_offset, (void *)&out_image_size);
   objc2_set_lane_f64(0, out_image_offset.f0);
   objc2_set_lane_f64(1, out_image_offset.f1);
   objc2_set_lane_f64(2, out_image_size.f0);
@@ -526,13 +548,19 @@ void *objc2_CTFontCreateCopyWithFamily(void *font, double size, int32_t matrix_s
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CTFontCreateForString(void *current_font, void *string, int64_t range_location, int64_t range_length) {
-  return CTFontCreateForString(current_font, string, range_location, range_length);
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  return CTFontCreateForString(current_font, string, range);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CTFontCreateForStringWithLanguage(void *current_font, void *string, int64_t range_location, int64_t range_length, void *language) {
-  return CTFontCreateForStringWithLanguage(current_font, string, range_location, range_length, language);
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  return CTFontCreateForStringWithLanguage(current_font, string, range, language);
 }
 
 ///|
@@ -825,7 +853,10 @@ double objc2_CTFontGetTypographicBoundsForAdaptiveImageProvider_pack(void *font,
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CTFontDrawImageFromAdaptiveImageProviderAtPoint(void *font, void *provider, double point_f0, double point_f1, void *context) {
-  CTFontDrawImageFromAdaptiveImageProviderAtPoint(font, objc2_unwrap(provider), point_f0, point_f1, context);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
+  CTFontDrawImageFromAdaptiveImageProviderAtPoint(font, objc2_unwrap(provider), point, context);
 }
 
 ///|
@@ -1031,7 +1062,10 @@ int64_t objc2_CTFrameGetVisibleStringRange_pack(void *frame) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CTFrameGetLineOrigins(void *frame, int64_t range_location, int64_t range_length, void *origins) {
-  CTFrameGetLineOrigins(frame, range_location, range_length, origins);
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  CTFrameGetLineOrigins(frame, range, origins);
 }
 
 ///|
@@ -1138,7 +1172,10 @@ double objc2_CTLineGetImageBounds_pack(void *line, void *context) {
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_CTLineGetStringIndexForPosition(void *line, double position_f0, double position_f1) {
-  return CTLineGetStringIndexForPosition(line, position_f0, position_f1);
+  objc2_struct_CGPoint position;
+  position.f0 = position_f0;
+  position.f1 = position_f1;
+  return CTLineGetStringIndexForPosition(line, position);
 }
 
 ///|
@@ -1156,42 +1193,69 @@ void objc2_CTLineEnumerateCaretOffsets(void *line, void *block) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CTTypesetterCreateLineWithOffset(void *typesetter, int64_t string_range_location, int64_t string_range_length, double offset) {
-  return CTTypesetterCreateLineWithOffset(typesetter, string_range_location, string_range_length, offset);
+  objc2_struct_CFRange string_range;
+  string_range.location = string_range_location;
+  string_range.length = string_range_length;
+  return CTTypesetterCreateLineWithOffset(typesetter, string_range, offset);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CTTypesetterCreateLine(void *typesetter, int64_t string_range_location, int64_t string_range_length) {
-  return CTTypesetterCreateLine(typesetter, string_range_location, string_range_length);
+  objc2_struct_CFRange string_range;
+  string_range.location = string_range_location;
+  string_range.length = string_range_length;
+  return CTTypesetterCreateLine(typesetter, string_range);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CTFramesetterCreateFrame(void *framesetter, int64_t string_range_location, int64_t string_range_length, void *path, void *frame_attributes) {
-  return CTFramesetterCreateFrame(framesetter, string_range_location, string_range_length, path, frame_attributes);
+  objc2_struct_CFRange string_range;
+  string_range.location = string_range_location;
+  string_range.length = string_range_length;
+  return CTFramesetterCreateFrame(framesetter, string_range, path, frame_attributes);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_CTFramesetterSuggestFrameSizeWithConstraints_f0(void *framesetter, int64_t string_range_location, int64_t string_range_length, void *frame_attributes, double constraints_f0, double constraints_f1) {
+  objc2_struct_CFRange string_range;
+  string_range.location = string_range_location;
+  string_range.length = string_range_length;
+  objc2_struct_CGSize constraints;
+  constraints.f0 = constraints_f0;
+  constraints.f1 = constraints_f1;
   objc2_struct_CFRange fit_range;
   __builtin_memset(&fit_range, 0, sizeof(fit_range));
-  return CTFramesetterSuggestFrameSizeWithConstraints(framesetter, string_range_location, string_range_length, frame_attributes, constraints_f0, constraints_f1, (void *)&fit_range).f0;
+  return CTFramesetterSuggestFrameSizeWithConstraints(framesetter, string_range, frame_attributes, constraints, (void *)&fit_range).f0;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CTFramesetterSuggestFrameSizeWithConstraints_f1(void *framesetter, int64_t string_range_location, int64_t string_range_length, void *frame_attributes, double constraints_f0, double constraints_f1) {
+  objc2_struct_CFRange string_range;
+  string_range.location = string_range_location;
+  string_range.length = string_range_length;
+  objc2_struct_CGSize constraints;
+  constraints.f0 = constraints_f0;
+  constraints.f1 = constraints_f1;
   objc2_struct_CFRange fit_range;
   __builtin_memset(&fit_range, 0, sizeof(fit_range));
-  return CTFramesetterSuggestFrameSizeWithConstraints(framesetter, string_range_location, string_range_length, frame_attributes, constraints_f0, constraints_f1, (void *)&fit_range).f1;
+  return CTFramesetterSuggestFrameSizeWithConstraints(framesetter, string_range, frame_attributes, constraints, (void *)&fit_range).f1;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CTFramesetterSuggestFrameSizeWithConstraints_pack(void *framesetter, int64_t string_range_location, int64_t string_range_length, void *frame_attributes, double constraints_f0, double constraints_f1) {
+  objc2_struct_CFRange string_range;
+  string_range.location = string_range_location;
+  string_range.length = string_range_length;
+  objc2_struct_CGSize constraints;
+  constraints.f0 = constraints_f0;
+  constraints.f1 = constraints_f1;
   objc2_struct_CFRange fit_range;
   __builtin_memset(&fit_range, 0, sizeof(fit_range));
   objc2_set_lane_f64(1, 0.0);
-  objc2_struct_CGSize s = CTFramesetterSuggestFrameSizeWithConstraints(framesetter, string_range_location, string_range_length, frame_attributes, constraints_f0, constraints_f1, (void *)&fit_range);
+  objc2_struct_CGSize s = CTFramesetterSuggestFrameSizeWithConstraints(framesetter, string_range, frame_attributes, constraints, (void *)&fit_range);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_i64(2, (int64_t)(fit_range.location));
   objc2_set_lane_i64(3, (int64_t)(fit_range.length));
@@ -1207,25 +1271,37 @@ int32_t objc2_CTParagraphStyleGetValueForSpecifier(void *paragraph_style, int32_
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CTRunGetGlyphs(void *run, int64_t range_location, int64_t range_length, void *buffer) {
-  CTRunGetGlyphs(run, range_location, range_length, objc2_bytes_or_null(buffer));
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  CTRunGetGlyphs(run, range, objc2_bytes_or_null(buffer));
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CTRunGetPositions(void *run, int64_t range_location, int64_t range_length, void *buffer) {
-  CTRunGetPositions(run, range_location, range_length, buffer);
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  CTRunGetPositions(run, range, buffer);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CTRunGetAdvances(void *run, int64_t range_location, int64_t range_length, void *buffer) {
-  CTRunGetAdvances(run, range_location, range_length, buffer);
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  CTRunGetAdvances(run, range, buffer);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CTRunGetStringIndices(void *run, int64_t range_location, int64_t range_length, void *buffer) {
-  CTRunGetStringIndices(run, range_location, range_length, objc2_bytes_or_null(buffer));
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  CTRunGetStringIndices(run, range, objc2_bytes_or_null(buffer));
 }
 
 ///|
@@ -1250,13 +1326,16 @@ int64_t objc2_CTRunGetStringRange_pack(void *run) {
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_CTRunGetTypographicBounds(void *run, int64_t range_location, int64_t range_length) {
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
   objc2_struct_scalar_f64 ascent;
   __builtin_memset(&ascent, 0, sizeof(ascent));
   objc2_struct_scalar_f64 descent;
   __builtin_memset(&descent, 0, sizeof(descent));
   objc2_struct_scalar_f64 leading;
   __builtin_memset(&leading, 0, sizeof(leading));
-  double objc2_r = (double)CTRunGetTypographicBounds(run, range_location, range_length, (void *)&ascent, (void *)&descent, (void *)&leading);
+  double objc2_r = (double)CTRunGetTypographicBounds(run, range, (void *)&ascent, (void *)&descent, (void *)&leading);
   objc2_set_lane_f64(0, ascent.value);
   objc2_set_lane_f64(1, descent.value);
   objc2_set_lane_f64(2, leading.value);
@@ -1266,30 +1345,45 @@ double objc2_CTRunGetTypographicBounds(void *run, int64_t range_location, int64_
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_CTRunGetImageBounds_f0(void *run, void *context, int64_t range_location, int64_t range_length) {
-  return CTRunGetImageBounds(run, context, range_location, range_length).f0;
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  return CTRunGetImageBounds(run, context, range).f0;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CTRunGetImageBounds_f1(void *run, void *context, int64_t range_location, int64_t range_length) {
-  return CTRunGetImageBounds(run, context, range_location, range_length).f1;
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  return CTRunGetImageBounds(run, context, range).f1;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CTRunGetImageBounds_f2(void *run, void *context, int64_t range_location, int64_t range_length) {
-  return CTRunGetImageBounds(run, context, range_location, range_length).f2;
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  return CTRunGetImageBounds(run, context, range).f2;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CTRunGetImageBounds_f3(void *run, void *context, int64_t range_location, int64_t range_length) {
-  return CTRunGetImageBounds(run, context, range_location, range_length).f3;
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  return CTRunGetImageBounds(run, context, range).f3;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CTRunGetImageBounds_pack(void *run, void *context, int64_t range_location, int64_t range_length) {
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
-  objc2_struct_CGRect s = CTRunGetImageBounds(run, context, range_location, range_length);
+  objc2_struct_CGRect s = CTRunGetImageBounds(run, context, range);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -1346,13 +1440,19 @@ double objc2_CTRunGetTextMatrix_pack(void *run) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CTRunGetBaseAdvancesAndOrigins(void *run_ref, int64_t range_location, int64_t range_length, void *advances_buffer, void *origins_buffer) {
-  CTRunGetBaseAdvancesAndOrigins(run_ref, range_location, range_length, advances_buffer, origins_buffer);
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  CTRunGetBaseAdvancesAndOrigins(run_ref, range, advances_buffer, origins_buffer);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CTRunDraw(void *run, void *context, int64_t range_location, int64_t range_length) {
-  CTRunDraw(run, context, range_location, range_length);
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  CTRunDraw(run, context, range);
 }
 
 ///|

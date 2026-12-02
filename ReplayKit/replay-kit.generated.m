@@ -19,20 +19,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -62,13 +93,12 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
+typedef struct {
+  double f0;
+  double f1;
+} objc2_struct_CGPoint;
 
+///|
 /* MoonBit-closure Blocks (Objc2Runtime/runtime.h; Objc2Tools/emit_block_gen.mbt). */
 struct objc2_gen_block {
   void *isa;
@@ -119,12 +149,7 @@ void *objc2_hop_strdup(const char *s);
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_RPBroadcastSampleHandler_processSampleBuffer_withType_(void *obj, void *sample_buffer, int64_t sample_buffer_type) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("processSampleBuffer:withType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("processSampleBuffer:withType:", processSampleBuffer:withType:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, int64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, sample_buffer, sample_buffer_type);
@@ -134,12 +159,7 @@ void objc2_RPBroadcastSampleHandler_processSampleBuffer_withType_(void *obj, voi
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_RPScreenRecorder_exportClipToURL_duration_completionHandler_(void *obj, void *url, double duration, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("exportClipToURL:duration:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("exportClipToURL:duration:completionHandler:", exportClipToURL:duration:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(url), duration, objc2_unwrap(completion_handler));
@@ -155,15 +175,13 @@ void objc2_RPBroadcastActivityController_showBroadcastPickerAtPoint_fromWindow_p
     objc2_c_ = (void *)objc_getClass("RPBroadcastActivityController");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("showBroadcastPickerAtPoint:fromWindow:preferredExtensionIdentifier:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("showBroadcastPickerAtPoint:fromWindow:preferredExtensionIdentifier:completionHandler:", showBroadcastPickerAtPoint:fromWindow:preferredExtensionIdentifier:completionHandler:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, double, double, void *, void *, void *);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, point_f0, point_f1, objc2_unwrap(window), objc2_unwrap(preferred_extension), objc2_unwrap(handler));
+  typedef void (*Send)(void *, void *, objc2_struct_CGPoint, void *, void *, void *);
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, point, objc2_unwrap(window), objc2_unwrap(preferred_extension), objc2_unwrap(handler));
   OBJC2_END_CATCH_VOID
 }
 
@@ -176,12 +194,7 @@ int64_t objc2_RPSystemBroadcastPickerView_userInterfaceLayoutDirectionForSemanti
     objc2_c_ = (void *)objc_getClass("RPSystemBroadcastPickerView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:", userInterfaceLayoutDirectionForSemanticContentAttribute:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, attribute);
@@ -197,12 +210,7 @@ int64_t objc2_RPSystemBroadcastPickerView_userInterfaceLayoutDirectionForSemanti
     objc2_c_ = (void *)objc_getClass("RPSystemBroadcastPickerView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:", userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, semantic_content_attribute, layout_direction);
@@ -218,12 +226,7 @@ void objc2_RPSystemBroadcastPickerView_animateWithDuration_delay_options_animati
     objc2_c_ = (void *)objc_getClass("RPSystemBroadcastPickerView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:options:animations:completion:", animateWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -239,12 +242,7 @@ void objc2_RPSystemBroadcastPickerView_animateWithDuration_animations_completion
     objc2_c_ = (void *)objc_getClass("RPSystemBroadcastPickerView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:completion:", animateWithDuration:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -260,12 +258,7 @@ void objc2_RPSystemBroadcastPickerView_animateWithDuration_animations_(double du
     objc2_c_ = (void *)objc_getClass("RPSystemBroadcastPickerView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:", animateWithDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations));
@@ -281,12 +274,7 @@ void objc2_RPSystemBroadcastPickerView_animateWithSpringDuration_bounce_initialS
     objc2_c_ = (void *)objc_getClass("RPSystemBroadcastPickerView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:", animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, bounce, velocity, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -302,12 +290,7 @@ void objc2_RPSystemBroadcastPickerView_animateWithDuration_delay_usingSpringWith
     objc2_c_ = (void *)objc_getClass("RPSystemBroadcastPickerView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:", animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, damping_ratio, velocity, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -323,12 +306,7 @@ void objc2_RPSystemBroadcastPickerView_transitionWithView_duration_options_anima
     objc2_c_ = (void *)objc_getClass("RPSystemBroadcastPickerView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionWithView:duration:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionWithView:duration:options:animations:completion:", transitionWithView:duration:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(view), duration, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -344,12 +322,7 @@ void objc2_RPSystemBroadcastPickerView_transitionFromView_toView_duration_option
     objc2_c_ = (void *)objc_getClass("RPSystemBroadcastPickerView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionFromView:toView:duration:options:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionFromView:toView:duration:options:completion:", transitionFromView:toView:duration:options:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, double, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(from_view), objc2_unwrap(to_view), duration, (uint64_t)options, objc2_unwrap(completion));
@@ -365,12 +338,7 @@ void objc2_RPSystemBroadcastPickerView_performSystemAnimation_onViews_options_an
     objc2_c_ = (void *)objc_getClass("RPSystemBroadcastPickerView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("performSystemAnimation:onViews:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("performSystemAnimation:onViews:options:animations:completion:", performSystemAnimation:onViews:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, void *, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)animation, objc2_unwrap(views), (uint64_t)options, objc2_unwrap(parallel_animations), objc2_unwrap(completion));
@@ -386,15 +354,10 @@ void objc2_RPSystemBroadcastPickerView_modifyAnimationsWithRepeatCount_autorever
     objc2_c_ = (void *)objc_getClass("RPSystemBroadcastPickerView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("modifyAnimationsWithRepeatCount:autoreverses:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("modifyAnimationsWithRepeatCount:autoreverses:animations:", modifyAnimationsWithRepeatCount:autoreverses:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, objc2_BOOL, void *);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)autoreverses, objc2_unwrap(animations));
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)(autoreverses != 0), objc2_unwrap(animations));
   OBJC2_END_CATCH_VOID
 }
 
@@ -407,12 +370,7 @@ void objc2_RPSystemBroadcastPickerView_animateKeyframesWithDuration_delay_option
     objc2_c_ = (void *)objc_getClass("RPSystemBroadcastPickerView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateKeyframesWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateKeyframesWithDuration:delay:options:animations:completion:", animateKeyframesWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -428,12 +386,7 @@ void objc2_RPSystemBroadcastPickerView_addKeyframeWithRelativeStartTime_relative
     objc2_c_ = (void *)objc_getClass("RPSystemBroadcastPickerView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addKeyframeWithRelativeStartTime:relativeDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addKeyframeWithRelativeStartTime:relativeDuration:animations:", addKeyframeWithRelativeStartTime:relativeDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, frame_start_time, frame_duration, objc2_unwrap(animations));
@@ -449,12 +402,7 @@ void objc2_RPSystemBroadcastPickerView_beginAnimations_context_(void *animation_
     objc2_c_ = (void *)objc_getClass("RPSystemBroadcastPickerView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("beginAnimations:context:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("beginAnimations:context:", beginAnimations:context:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(animation_id), context);
@@ -470,12 +418,7 @@ void objc2_RPSystemBroadcastPickerView_setAnimationWillStartSelector_(void *sele
     objc2_c_ = (void *)objc_getClass("RPSystemBroadcastPickerView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationWillStartSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationWillStartSelector:", setAnimationWillStartSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -491,12 +434,7 @@ void objc2_RPSystemBroadcastPickerView_setAnimationDidStopSelector_(void *select
     objc2_c_ = (void *)objc_getClass("RPSystemBroadcastPickerView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDidStopSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDidStopSelector:", setAnimationDidStopSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -512,12 +450,7 @@ void objc2_RPSystemBroadcastPickerView_setAnimationDuration_(double duration) {
     objc2_c_ = (void *)objc_getClass("RPSystemBroadcastPickerView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDuration:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDuration:", setAnimationDuration:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration);
@@ -533,12 +466,7 @@ void objc2_RPSystemBroadcastPickerView_setAnimationDelay_(double delay) {
     objc2_c_ = (void *)objc_getClass("RPSystemBroadcastPickerView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDelay:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDelay:", setAnimationDelay:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, delay);
@@ -554,12 +482,7 @@ void objc2_RPSystemBroadcastPickerView_setAnimationRepeatCount_(double repeat_co
     objc2_c_ = (void *)objc_getClass("RPSystemBroadcastPickerView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationRepeatCount:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationRepeatCount:", setAnimationRepeatCount:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, float);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)repeat_count);
@@ -575,15 +498,10 @@ void objc2_RPSystemBroadcastPickerView_setAnimationTransition_forView_cache_(int
     objc2_c_ = (void *)objc_getClass("RPSystemBroadcastPickerView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationTransition:forView:cache:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationTransition:forView:cache:", setAnimationTransition:forView:cache:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, void *, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)cache);
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)(cache != 0));
   OBJC2_END_CATCH_VOID
 }
 
@@ -631,20 +549,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -674,13 +623,12 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
+typedef struct {
+  double f0;
+  double f1;
+} objc2_struct_CGPoint;
 
+///|
 /* MoonBit-closure Blocks (Objc2Runtime/runtime.h; Objc2Tools/emit_block_gen.mbt). */
 struct objc2_gen_block {
   void *isa;
@@ -731,12 +679,7 @@ void *objc2_hop_strdup(const char *s);
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_RPBroadcastSampleHandler_processSampleBuffer_withType_(void *obj, void *sample_buffer, int64_t sample_buffer_type) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("processSampleBuffer:withType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("processSampleBuffer:withType:", processSampleBuffer:withType:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, int64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, sample_buffer, sample_buffer_type);
@@ -746,12 +689,7 @@ void objc2_RPBroadcastSampleHandler_processSampleBuffer_withType_(void *obj, voi
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_RPScreenRecorder_exportClipToURL_duration_completionHandler_(void *obj, void *url, double duration, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("exportClipToURL:duration:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("exportClipToURL:duration:completionHandler:", exportClipToURL:duration:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(url), duration, objc2_unwrap(completion_handler));
@@ -767,15 +705,13 @@ void objc2_RPBroadcastActivityController_showBroadcastPickerAtPoint_fromWindow_p
     objc2_c_ = (void *)objc_getClass("RPBroadcastActivityController");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("showBroadcastPickerAtPoint:fromWindow:preferredExtensionIdentifier:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("showBroadcastPickerAtPoint:fromWindow:preferredExtensionIdentifier:completionHandler:", showBroadcastPickerAtPoint:fromWindow:preferredExtensionIdentifier:completionHandler:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, double, double, void *, void *, void *);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, point_f0, point_f1, objc2_unwrap(window), objc2_unwrap(preferred_extension), objc2_unwrap(handler));
+  typedef void (*Send)(void *, void *, objc2_struct_CGPoint, void *, void *, void *);
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, point, objc2_unwrap(window), objc2_unwrap(preferred_extension), objc2_unwrap(handler));
   OBJC2_END_CATCH_VOID
 }
 
@@ -788,12 +724,7 @@ int64_t objc2_RPSystemBroadcastPickerView_userInterfaceLayoutDirectionForSemanti
     objc2_c_ = (void *)objc_getClass("RPSystemBroadcastPickerView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:", userInterfaceLayoutDirectionForSemanticContentAttribute:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, attribute);
@@ -809,12 +740,7 @@ int64_t objc2_RPSystemBroadcastPickerView_userInterfaceLayoutDirectionForSemanti
     objc2_c_ = (void *)objc_getClass("RPSystemBroadcastPickerView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:", userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, semantic_content_attribute, layout_direction);
@@ -830,12 +756,7 @@ void objc2_RPSystemBroadcastPickerView_animateWithDuration_delay_options_animati
     objc2_c_ = (void *)objc_getClass("RPSystemBroadcastPickerView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:options:animations:completion:", animateWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -851,12 +772,7 @@ void objc2_RPSystemBroadcastPickerView_animateWithDuration_animations_completion
     objc2_c_ = (void *)objc_getClass("RPSystemBroadcastPickerView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:completion:", animateWithDuration:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -872,12 +788,7 @@ void objc2_RPSystemBroadcastPickerView_animateWithDuration_animations_(double du
     objc2_c_ = (void *)objc_getClass("RPSystemBroadcastPickerView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:", animateWithDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations));
@@ -893,12 +804,7 @@ void objc2_RPSystemBroadcastPickerView_animateWithSpringDuration_bounce_initialS
     objc2_c_ = (void *)objc_getClass("RPSystemBroadcastPickerView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:", animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, bounce, velocity, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -914,12 +820,7 @@ void objc2_RPSystemBroadcastPickerView_animateWithDuration_delay_usingSpringWith
     objc2_c_ = (void *)objc_getClass("RPSystemBroadcastPickerView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:", animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, damping_ratio, velocity, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -935,12 +836,7 @@ void objc2_RPSystemBroadcastPickerView_transitionWithView_duration_options_anima
     objc2_c_ = (void *)objc_getClass("RPSystemBroadcastPickerView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionWithView:duration:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionWithView:duration:options:animations:completion:", transitionWithView:duration:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(view), duration, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -956,12 +852,7 @@ void objc2_RPSystemBroadcastPickerView_transitionFromView_toView_duration_option
     objc2_c_ = (void *)objc_getClass("RPSystemBroadcastPickerView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionFromView:toView:duration:options:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionFromView:toView:duration:options:completion:", transitionFromView:toView:duration:options:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, double, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(from_view), objc2_unwrap(to_view), duration, (uint64_t)options, objc2_unwrap(completion));
@@ -977,12 +868,7 @@ void objc2_RPSystemBroadcastPickerView_performSystemAnimation_onViews_options_an
     objc2_c_ = (void *)objc_getClass("RPSystemBroadcastPickerView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("performSystemAnimation:onViews:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("performSystemAnimation:onViews:options:animations:completion:", performSystemAnimation:onViews:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, void *, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)animation, objc2_unwrap(views), (uint64_t)options, objc2_unwrap(parallel_animations), objc2_unwrap(completion));
@@ -998,15 +884,10 @@ void objc2_RPSystemBroadcastPickerView_modifyAnimationsWithRepeatCount_autorever
     objc2_c_ = (void *)objc_getClass("RPSystemBroadcastPickerView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("modifyAnimationsWithRepeatCount:autoreverses:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("modifyAnimationsWithRepeatCount:autoreverses:animations:", modifyAnimationsWithRepeatCount:autoreverses:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, objc2_BOOL, void *);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)autoreverses, objc2_unwrap(animations));
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)(autoreverses != 0), objc2_unwrap(animations));
   OBJC2_END_CATCH_VOID
 }
 
@@ -1019,12 +900,7 @@ void objc2_RPSystemBroadcastPickerView_animateKeyframesWithDuration_delay_option
     objc2_c_ = (void *)objc_getClass("RPSystemBroadcastPickerView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateKeyframesWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateKeyframesWithDuration:delay:options:animations:completion:", animateKeyframesWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -1040,12 +916,7 @@ void objc2_RPSystemBroadcastPickerView_addKeyframeWithRelativeStartTime_relative
     objc2_c_ = (void *)objc_getClass("RPSystemBroadcastPickerView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addKeyframeWithRelativeStartTime:relativeDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addKeyframeWithRelativeStartTime:relativeDuration:animations:", addKeyframeWithRelativeStartTime:relativeDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, frame_start_time, frame_duration, objc2_unwrap(animations));
@@ -1061,12 +932,7 @@ void objc2_RPSystemBroadcastPickerView_beginAnimations_context_(void *animation_
     objc2_c_ = (void *)objc_getClass("RPSystemBroadcastPickerView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("beginAnimations:context:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("beginAnimations:context:", beginAnimations:context:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(animation_id), context);
@@ -1082,12 +948,7 @@ void objc2_RPSystemBroadcastPickerView_setAnimationWillStartSelector_(void *sele
     objc2_c_ = (void *)objc_getClass("RPSystemBroadcastPickerView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationWillStartSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationWillStartSelector:", setAnimationWillStartSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -1103,12 +964,7 @@ void objc2_RPSystemBroadcastPickerView_setAnimationDidStopSelector_(void *select
     objc2_c_ = (void *)objc_getClass("RPSystemBroadcastPickerView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDidStopSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDidStopSelector:", setAnimationDidStopSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -1124,12 +980,7 @@ void objc2_RPSystemBroadcastPickerView_setAnimationDuration_(double duration) {
     objc2_c_ = (void *)objc_getClass("RPSystemBroadcastPickerView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDuration:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDuration:", setAnimationDuration:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration);
@@ -1145,12 +996,7 @@ void objc2_RPSystemBroadcastPickerView_setAnimationDelay_(double delay) {
     objc2_c_ = (void *)objc_getClass("RPSystemBroadcastPickerView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDelay:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDelay:", setAnimationDelay:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, delay);
@@ -1166,12 +1012,7 @@ void objc2_RPSystemBroadcastPickerView_setAnimationRepeatCount_(double repeat_co
     objc2_c_ = (void *)objc_getClass("RPSystemBroadcastPickerView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationRepeatCount:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationRepeatCount:", setAnimationRepeatCount:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, float);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)repeat_count);
@@ -1187,15 +1028,10 @@ void objc2_RPSystemBroadcastPickerView_setAnimationTransition_forView_cache_(int
     objc2_c_ = (void *)objc_getClass("RPSystemBroadcastPickerView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationTransition:forView:cache:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationTransition:forView:cache:", setAnimationTransition:forView:cache:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, void *, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)cache);
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)(cache != 0));
   OBJC2_END_CATCH_VOID
 }
 

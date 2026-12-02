@@ -17,20 +17,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -60,13 +91,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
-
 typedef struct {
   double width;
   double height;
@@ -93,14 +117,14 @@ typedef struct {
 } objc2_struct_CATransform3D;
 
 ///|
-static objc2_struct_CATransform3D objc2_send_struct_CATransform3D(void *obj, const char *sel) {
+static objc2_struct_CATransform3D objc2_send_struct_CATransform3D(void *obj, void *sel) {
   OBJC2_TRY
   typedef objc2_struct_CATransform3D (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel));
+  return OBJC2_SEND_STRUCT(objc2_struct_CATransform3D, Send, objc2_unwrap(obj), sel);
   OBJC2_END_CATCH_ZERO(objc2_struct_CATransform3D)
 }
 
-static void objc2_send_void_struct_CATransform3D(void *obj, const char *sel, double f0, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12, double f13, double f14, double f15) {
+static void objc2_send_void_struct_CATransform3D(void *obj, void *sel, double f0, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12, double f13, double f14, double f15) {
   objc2_struct_CATransform3D s;
   s.f0 = f0;
   s.f1 = f1;
@@ -120,7 +144,7 @@ static void objc2_send_void_struct_CATransform3D(void *obj, const char *sel, dou
   s.f15 = f15;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, objc2_struct_CATransform3D);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel), s);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), sel, s);
   OBJC2_END_CATCH_VOID
 }
 
@@ -146,21 +170,21 @@ typedef struct {
 } objc2_struct_CAFrameRateRange;
 
 ///|
-static objc2_struct_CAFrameRateRange objc2_send_struct_CAFrameRateRange(void *obj, const char *sel) {
+static objc2_struct_CAFrameRateRange objc2_send_struct_CAFrameRateRange(void *obj, void *sel) {
   OBJC2_TRY
   typedef objc2_struct_CAFrameRateRange (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel));
+  return OBJC2_SEND_STRUCT(objc2_struct_CAFrameRateRange, Send, objc2_unwrap(obj), sel);
   OBJC2_END_CATCH_ZERO(objc2_struct_CAFrameRateRange)
 }
 
-static void objc2_send_void_struct_CAFrameRateRange(void *obj, const char *sel, double minimum, double maximum, double preferred) {
+static void objc2_send_void_struct_CAFrameRateRange(void *obj, void *sel, double minimum, double maximum, double preferred) {
   objc2_struct_CAFrameRateRange s;
   s.minimum = (float)minimum;
   s.maximum = (float)maximum;
   s.preferred = (float)preferred;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, objc2_struct_CAFrameRateRange);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel), s);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), sel, s);
   OBJC2_END_CATCH_VOID
 }
 
@@ -264,44 +288,29 @@ static void *objc2_wk_CAFrameRateRangeIsEqualToRange;
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_CALayoutManager_preferredSizeOfLayer__width(void *obj, void *layer) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("preferredSizeOfLayer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("preferredSizeOfLayer:", preferredSizeOfLayer:);
   OBJC2_TRY
   typedef objc2_struct_CGSize (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(layer)).width;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGSize, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(layer)).width;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayoutManager_preferredSizeOfLayer__height(void *obj, void *layer) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("preferredSizeOfLayer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("preferredSizeOfLayer:", preferredSizeOfLayer:);
   OBJC2_TRY
   typedef objc2_struct_CGSize (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(layer)).height;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGSize, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(layer)).height;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayoutManager_preferredSizeOfLayer__pack(void *obj, void *layer) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("preferredSizeOfLayer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("preferredSizeOfLayer:", preferredSizeOfLayer:);
   objc2_set_lane_f64(1, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGSize (*Send)(void *, void *, void *);
-  objc2_struct_CGSize s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(layer));
+  objc2_struct_CGSize s = OBJC2_SEND_STRUCT(objc2_struct_CGSize, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(layer));
   objc2_set_lane_f64(1, s.height);
   return s.width;
   OBJC2_END_CATCH_RET(0.0)
@@ -310,12 +319,7 @@ double objc2_CALayoutManager_preferredSizeOfLayer__pack(void *obj, void *layer) 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CALayerDelegate_drawLayer_inContext_(void *obj, void *layer, void *ctx) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawLayer:inContext:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawLayer:inContext:", drawLayer:inContext:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(layer), ctx);
@@ -325,82 +329,82 @@ void objc2_CALayerDelegate_drawLayer_inContext_(void *obj, void *layer, void *ct
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_transform_f0(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "transform").f0;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("transform", transform)).f0;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_transform_f1(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "transform").f1;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("transform", transform)).f1;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_transform_f2(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "transform").f2;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("transform", transform)).f2;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_transform_f3(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "transform").f3;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("transform", transform)).f3;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_transform_f4(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "transform").f4;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("transform", transform)).f4;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_transform_f5(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "transform").f5;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("transform", transform)).f5;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_transform_f6(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "transform").f6;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("transform", transform)).f6;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_transform_f7(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "transform").f7;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("transform", transform)).f7;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_transform_f8(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "transform").f8;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("transform", transform)).f8;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_transform_f9(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "transform").f9;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("transform", transform)).f9;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_transform_f10(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "transform").f10;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("transform", transform)).f10;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_transform_f11(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "transform").f11;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("transform", transform)).f11;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_transform_f12(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "transform").f12;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("transform", transform)).f12;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_transform_f13(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "transform").f13;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("transform", transform)).f13;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_transform_f14(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "transform").f14;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("transform", transform)).f14;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_transform_f15(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "transform").f15;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("transform", transform)).f15;
 }
 
 MOONBIT_FFI_EXPORT
@@ -420,7 +424,7 @@ double objc2_CALayer_transform_pack(void *obj) {
   objc2_set_lane_f64(13, 0.0);
   objc2_set_lane_f64(14, 0.0);
   objc2_set_lane_f64(15, 0.0);
-  objc2_struct_CATransform3D s = objc2_send_struct_CATransform3D(obj, "transform");
+  objc2_struct_CATransform3D s = objc2_send_struct_CATransform3D(obj, OBJC2_SEL("transform", transform));
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -442,88 +446,88 @@ double objc2_CALayer_transform_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CALayer_setTransform_(void *obj, double f0, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12, double f13, double f14, double f15) {
-  objc2_send_void_struct_CATransform3D(obj, "setTransform:", f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14, f15);
+  objc2_send_void_struct_CATransform3D(obj, OBJC2_SEL("setTransform:", setTransform:), f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14, f15);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_sublayerTransform_f0(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "sublayerTransform").f0;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("sublayerTransform", sublayerTransform)).f0;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_sublayerTransform_f1(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "sublayerTransform").f1;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("sublayerTransform", sublayerTransform)).f1;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_sublayerTransform_f2(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "sublayerTransform").f2;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("sublayerTransform", sublayerTransform)).f2;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_sublayerTransform_f3(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "sublayerTransform").f3;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("sublayerTransform", sublayerTransform)).f3;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_sublayerTransform_f4(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "sublayerTransform").f4;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("sublayerTransform", sublayerTransform)).f4;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_sublayerTransform_f5(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "sublayerTransform").f5;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("sublayerTransform", sublayerTransform)).f5;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_sublayerTransform_f6(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "sublayerTransform").f6;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("sublayerTransform", sublayerTransform)).f6;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_sublayerTransform_f7(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "sublayerTransform").f7;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("sublayerTransform", sublayerTransform)).f7;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_sublayerTransform_f8(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "sublayerTransform").f8;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("sublayerTransform", sublayerTransform)).f8;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_sublayerTransform_f9(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "sublayerTransform").f9;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("sublayerTransform", sublayerTransform)).f9;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_sublayerTransform_f10(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "sublayerTransform").f10;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("sublayerTransform", sublayerTransform)).f10;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_sublayerTransform_f11(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "sublayerTransform").f11;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("sublayerTransform", sublayerTransform)).f11;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_sublayerTransform_f12(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "sublayerTransform").f12;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("sublayerTransform", sublayerTransform)).f12;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_sublayerTransform_f13(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "sublayerTransform").f13;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("sublayerTransform", sublayerTransform)).f13;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_sublayerTransform_f14(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "sublayerTransform").f14;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("sublayerTransform", sublayerTransform)).f14;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_sublayerTransform_f15(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "sublayerTransform").f15;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("sublayerTransform", sublayerTransform)).f15;
 }
 
 MOONBIT_FFI_EXPORT
@@ -543,7 +547,7 @@ double objc2_CALayer_sublayerTransform_pack(void *obj) {
   objc2_set_lane_f64(13, 0.0);
   objc2_set_lane_f64(14, 0.0);
   objc2_set_lane_f64(15, 0.0);
-  objc2_struct_CATransform3D s = objc2_send_struct_CATransform3D(obj, "sublayerTransform");
+  objc2_struct_CATransform3D s = objc2_send_struct_CATransform3D(obj, OBJC2_SEL("sublayerTransform", sublayerTransform));
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -565,50 +569,44 @@ double objc2_CALayer_sublayerTransform_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CALayer_setSublayerTransform_(void *obj, double f0, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12, double f13, double f14, double f15) {
-  objc2_send_void_struct_CATransform3D(obj, "setSublayerTransform:", f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14, f15);
+  objc2_send_void_struct_CATransform3D(obj, OBJC2_SEL("setSublayerTransform:", setSublayerTransform:), f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14, f15);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_convertPoint_fromLayer__f0(void *obj, double p_f0, double p_f1, void *l) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertPoint:fromLayer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertPoint:fromLayer:", convertPoint:fromLayer:);
+  objc2_struct_CGPoint p;
+  p.f0 = p_f0;
+  p.f1 = p_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, p_f0, p_f1, objc2_unwrap(l)).f0;
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_CGPoint, void *);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, p, objc2_unwrap(l)).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_convertPoint_fromLayer__f1(void *obj, double p_f0, double p_f1, void *l) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertPoint:fromLayer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertPoint:fromLayer:", convertPoint:fromLayer:);
+  objc2_struct_CGPoint p;
+  p.f0 = p_f0;
+  p.f1 = p_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, p_f0, p_f1, objc2_unwrap(l)).f1;
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_CGPoint, void *);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, p, objc2_unwrap(l)).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_convertPoint_fromLayer__pack(void *obj, double p_f0, double p_f1, void *l) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertPoint:fromLayer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertPoint:fromLayer:", convertPoint:fromLayer:);
+  objc2_struct_CGPoint p;
+  p.f0 = p_f0;
+  p.f1 = p_f1;
   objc2_set_lane_f64(1, 0.0);
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double, void *);
-  objc2_struct_CGPoint s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, p_f0, p_f1, objc2_unwrap(l));
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_CGPoint, void *);
+  objc2_struct_CGPoint s = OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, p, objc2_unwrap(l));
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
   OBJC2_END_CATCH_RET(0.0)
@@ -617,44 +615,38 @@ double objc2_CALayer_convertPoint_fromLayer__pack(void *obj, double p_f0, double
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_convertPoint_toLayer__f0(void *obj, double p_f0, double p_f1, void *l) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertPoint:toLayer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertPoint:toLayer:", convertPoint:toLayer:);
+  objc2_struct_CGPoint p;
+  p.f0 = p_f0;
+  p.f1 = p_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, p_f0, p_f1, objc2_unwrap(l)).f0;
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_CGPoint, void *);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, p, objc2_unwrap(l)).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_convertPoint_toLayer__f1(void *obj, double p_f0, double p_f1, void *l) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertPoint:toLayer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertPoint:toLayer:", convertPoint:toLayer:);
+  objc2_struct_CGPoint p;
+  p.f0 = p_f0;
+  p.f1 = p_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, p_f0, p_f1, objc2_unwrap(l)).f1;
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_CGPoint, void *);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, p, objc2_unwrap(l)).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_convertPoint_toLayer__pack(void *obj, double p_f0, double p_f1, void *l) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertPoint:toLayer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertPoint:toLayer:", convertPoint:toLayer:);
+  objc2_struct_CGPoint p;
+  p.f0 = p_f0;
+  p.f1 = p_f1;
   objc2_set_lane_f64(1, 0.0);
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double, void *);
-  objc2_struct_CGPoint s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, p_f0, p_f1, objc2_unwrap(l));
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_CGPoint, void *);
+  objc2_struct_CGPoint s = OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, p, objc2_unwrap(l));
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
   OBJC2_END_CATCH_RET(0.0)
@@ -663,12 +655,7 @@ double objc2_CALayer_convertPoint_toLayer__pack(void *obj, double p_f0, double p
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_convertRect_fromLayer__f0(void *obj, double r_f0, double r_f1, double r_f2, double r_f3, void *l) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRect:fromLayer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRect:fromLayer:", convertRect:fromLayer:);
   objc2_struct_CGRect r;
   r.f0 = r_f0;
   r.f1 = r_f1;
@@ -676,18 +663,13 @@ double objc2_CALayer_convertRect_fromLayer__f0(void *obj, double r_f0, double r_
   r.f3 = r_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, r, objc2_unwrap(l)).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, r, objc2_unwrap(l)).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_convertRect_fromLayer__f1(void *obj, double r_f0, double r_f1, double r_f2, double r_f3, void *l) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRect:fromLayer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRect:fromLayer:", convertRect:fromLayer:);
   objc2_struct_CGRect r;
   r.f0 = r_f0;
   r.f1 = r_f1;
@@ -695,18 +677,13 @@ double objc2_CALayer_convertRect_fromLayer__f1(void *obj, double r_f0, double r_
   r.f3 = r_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, r, objc2_unwrap(l)).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, r, objc2_unwrap(l)).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_convertRect_fromLayer__f2(void *obj, double r_f0, double r_f1, double r_f2, double r_f3, void *l) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRect:fromLayer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRect:fromLayer:", convertRect:fromLayer:);
   objc2_struct_CGRect r;
   r.f0 = r_f0;
   r.f1 = r_f1;
@@ -714,18 +691,13 @@ double objc2_CALayer_convertRect_fromLayer__f2(void *obj, double r_f0, double r_
   r.f3 = r_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, r, objc2_unwrap(l)).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, r, objc2_unwrap(l)).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_convertRect_fromLayer__f3(void *obj, double r_f0, double r_f1, double r_f2, double r_f3, void *l) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRect:fromLayer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRect:fromLayer:", convertRect:fromLayer:);
   objc2_struct_CGRect r;
   r.f0 = r_f0;
   r.f1 = r_f1;
@@ -733,18 +705,13 @@ double objc2_CALayer_convertRect_fromLayer__f3(void *obj, double r_f0, double r_
   r.f3 = r_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, r, objc2_unwrap(l)).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, r, objc2_unwrap(l)).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_convertRect_fromLayer__pack(void *obj, double r_f0, double r_f1, double r_f2, double r_f3, void *l) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRect:fromLayer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRect:fromLayer:", convertRect:fromLayer:);
   objc2_struct_CGRect r;
   r.f0 = r_f0;
   r.f1 = r_f1;
@@ -755,7 +722,7 @@ double objc2_CALayer_convertRect_fromLayer__pack(void *obj, double r_f0, double 
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, void *);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, r, objc2_unwrap(l));
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, r, objc2_unwrap(l));
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -766,12 +733,7 @@ double objc2_CALayer_convertRect_fromLayer__pack(void *obj, double r_f0, double 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_convertRect_toLayer__f0(void *obj, double r_f0, double r_f1, double r_f2, double r_f3, void *l) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRect:toLayer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRect:toLayer:", convertRect:toLayer:);
   objc2_struct_CGRect r;
   r.f0 = r_f0;
   r.f1 = r_f1;
@@ -779,18 +741,13 @@ double objc2_CALayer_convertRect_toLayer__f0(void *obj, double r_f0, double r_f1
   r.f3 = r_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, r, objc2_unwrap(l)).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, r, objc2_unwrap(l)).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_convertRect_toLayer__f1(void *obj, double r_f0, double r_f1, double r_f2, double r_f3, void *l) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRect:toLayer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRect:toLayer:", convertRect:toLayer:);
   objc2_struct_CGRect r;
   r.f0 = r_f0;
   r.f1 = r_f1;
@@ -798,18 +755,13 @@ double objc2_CALayer_convertRect_toLayer__f1(void *obj, double r_f0, double r_f1
   r.f3 = r_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, r, objc2_unwrap(l)).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, r, objc2_unwrap(l)).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_convertRect_toLayer__f2(void *obj, double r_f0, double r_f1, double r_f2, double r_f3, void *l) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRect:toLayer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRect:toLayer:", convertRect:toLayer:);
   objc2_struct_CGRect r;
   r.f0 = r_f0;
   r.f1 = r_f1;
@@ -817,18 +769,13 @@ double objc2_CALayer_convertRect_toLayer__f2(void *obj, double r_f0, double r_f1
   r.f3 = r_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, r, objc2_unwrap(l)).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, r, objc2_unwrap(l)).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_convertRect_toLayer__f3(void *obj, double r_f0, double r_f1, double r_f2, double r_f3, void *l) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRect:toLayer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRect:toLayer:", convertRect:toLayer:);
   objc2_struct_CGRect r;
   r.f0 = r_f0;
   r.f1 = r_f1;
@@ -836,18 +783,13 @@ double objc2_CALayer_convertRect_toLayer__f3(void *obj, double r_f0, double r_f1
   r.f3 = r_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, r, objc2_unwrap(l)).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, r, objc2_unwrap(l)).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_convertRect_toLayer__pack(void *obj, double r_f0, double r_f1, double r_f2, double r_f3, void *l) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRect:toLayer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRect:toLayer:", convertRect:toLayer:);
   objc2_struct_CGRect r;
   r.f0 = r_f0;
   r.f1 = r_f1;
@@ -858,7 +800,7 @@ double objc2_CALayer_convertRect_toLayer__pack(void *obj, double r_f0, double r_
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, void *);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, r, objc2_unwrap(l));
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, r, objc2_unwrap(l));
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -869,42 +811,27 @@ double objc2_CALayer_convertRect_toLayer__pack(void *obj, double r_f0, double r_
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_convertTime_fromLayer_(void *obj, double t, void *l) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertTime:fromLayer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertTime:fromLayer:", convertTime:fromLayer:);
   OBJC2_TRY
   typedef double (*Send)(void *, void *, double, void *);
-  return ((Send)OBJC2_MSGSEND_FPRET)(objc2_unwrap(obj), objc2_s_, t, objc2_unwrap(l));
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, t, objc2_unwrap(l));
   OBJC2_END_CATCH_RET(0.0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_CALayer_convertTime_toLayer_(void *obj, double t, void *l) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertTime:toLayer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertTime:toLayer:", convertTime:toLayer:);
   OBJC2_TRY
   typedef double (*Send)(void *, void *, double, void *);
-  return ((Send)OBJC2_MSGSEND_FPRET)(objc2_unwrap(obj), objc2_s_, t, objc2_unwrap(l));
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, t, objc2_unwrap(l));
   OBJC2_END_CATCH_RET(0.0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CALayer_drawInContext_(void *obj, void *ctx) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawInContext:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawInContext:", drawInContext:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, ctx);
@@ -914,12 +841,7 @@ void objc2_CALayer_drawInContext_(void *obj, void *ctx) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CALayer_renderInContext_(void *obj, void *ctx) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("renderInContext:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("renderInContext:", renderInContext:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, ctx);
@@ -929,12 +851,7 @@ void objc2_CALayer_renderInContext_(void *obj, void *ctx) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CALayer_backgroundColor(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("backgroundColor");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("backgroundColor", backgroundColor);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -944,12 +861,7 @@ void *objc2_CALayer_backgroundColor(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CALayer_setBackgroundColor_(void *obj, void *value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setBackgroundColor:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setBackgroundColor:", setBackgroundColor:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value);
@@ -959,12 +871,7 @@ void objc2_CALayer_setBackgroundColor_(void *obj, void *value) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CALayer_borderColor(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("borderColor");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("borderColor", borderColor);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -974,12 +881,7 @@ void *objc2_CALayer_borderColor(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CALayer_setBorderColor_(void *obj, void *value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setBorderColor:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setBorderColor:", setBorderColor:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value);
@@ -989,12 +891,7 @@ void objc2_CALayer_setBorderColor_(void *obj, void *value) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CALayer_shadowColor(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("shadowColor");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("shadowColor", shadowColor);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -1004,12 +901,7 @@ void *objc2_CALayer_shadowColor(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CALayer_setShadowColor_(void *obj, void *value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setShadowColor:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setShadowColor:", setShadowColor:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value);
@@ -1019,12 +911,7 @@ void objc2_CALayer_setShadowColor_(void *obj, void *value) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CALayer_shadowPath(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("shadowPath");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("shadowPath", shadowPath);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -1034,12 +921,7 @@ void *objc2_CALayer_shadowPath(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CALayer_setShadowPath_(void *obj, void *value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setShadowPath:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setShadowPath:", setShadowPath:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value);
@@ -1049,24 +931,24 @@ void objc2_CALayer_setShadowPath_(void *obj, void *value) {
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_CAAnimation_preferredFrameRateRange_minimum(void *obj) {
-  return (double)objc2_send_struct_CAFrameRateRange(obj, "preferredFrameRateRange").minimum;
+  return (double)objc2_send_struct_CAFrameRateRange(obj, OBJC2_SEL("preferredFrameRateRange", preferredFrameRateRange)).minimum;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CAAnimation_preferredFrameRateRange_maximum(void *obj) {
-  return (double)objc2_send_struct_CAFrameRateRange(obj, "preferredFrameRateRange").maximum;
+  return (double)objc2_send_struct_CAFrameRateRange(obj, OBJC2_SEL("preferredFrameRateRange", preferredFrameRateRange)).maximum;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CAAnimation_preferredFrameRateRange_preferred(void *obj) {
-  return (double)objc2_send_struct_CAFrameRateRange(obj, "preferredFrameRateRange").preferred;
+  return (double)objc2_send_struct_CAFrameRateRange(obj, OBJC2_SEL("preferredFrameRateRange", preferredFrameRateRange)).preferred;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CAAnimation_preferredFrameRateRange_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
-  objc2_struct_CAFrameRateRange s = objc2_send_struct_CAFrameRateRange(obj, "preferredFrameRateRange");
+  objc2_struct_CAFrameRateRange s = objc2_send_struct_CAFrameRateRange(obj, OBJC2_SEL("preferredFrameRateRange", preferredFrameRateRange));
   objc2_set_lane_f64(1, (double)s.maximum);
   objc2_set_lane_f64(2, (double)s.preferred);
   return (double)s.minimum;
@@ -1075,18 +957,13 @@ double objc2_CAAnimation_preferredFrameRateRange_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CAAnimation_setPreferredFrameRateRange_(void *obj, double minimum, double maximum, double preferred) {
-  objc2_send_void_struct_CAFrameRateRange(obj, "setPreferredFrameRateRange:", minimum, maximum, preferred);
+  objc2_send_void_struct_CAFrameRateRange(obj, OBJC2_SEL("setPreferredFrameRateRange:", setPreferredFrameRateRange:), minimum, maximum, preferred);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CAKeyframeAnimation_path(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("path");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("path", path);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -1096,12 +973,7 @@ void *objc2_CAKeyframeAnimation_path(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CAKeyframeAnimation_setPath_(void *obj, void *value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setPath:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setPath:", setPath:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value);
@@ -1117,15 +989,10 @@ void *objc2_CAConstraint_constraintWithAttribute_relativeTo_attribute_scale_offs
     objc2_c_ = (void *)objc_getClass("CAConstraint");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("constraintWithAttribute:relativeTo:attribute:scale:offset:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("constraintWithAttribute:relativeTo:attribute:scale:offset:", constraintWithAttribute:relativeTo:attribute:scale:offset:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, void *, int32_t, double, double);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, attr, objc2_unwrap(src_id), src_attr, m, c), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, attr, objc2_unwrap(src_id), src_attr, m, c)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1138,15 +1005,10 @@ void *objc2_CAConstraint_constraintWithAttribute_relativeTo_attribute_offset_(in
     objc2_c_ = (void *)objc_getClass("CAConstraint");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("constraintWithAttribute:relativeTo:attribute:offset:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("constraintWithAttribute:relativeTo:attribute:offset:", constraintWithAttribute:relativeTo:attribute:offset:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, void *, int32_t, double);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, attr, objc2_unwrap(src_id), src_attr, c), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, attr, objc2_unwrap(src_id), src_attr, c)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1159,27 +1021,17 @@ void *objc2_CAConstraint_constraintWithAttribute_relativeTo_attribute_(int32_t a
     objc2_c_ = (void *)objc_getClass("CAConstraint");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("constraintWithAttribute:relativeTo:attribute:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("constraintWithAttribute:relativeTo:attribute:", constraintWithAttribute:relativeTo:attribute:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, void *, int32_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, attr, objc2_unwrap(src_id), src_attr), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, attr, objc2_unwrap(src_id), src_attr)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CAConstraint_initWithAttribute_relativeTo_attribute_scale_offset_(void *obj, int32_t attr, void *src_id, int32_t src_attr, double m, double c) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithAttribute:relativeTo:attribute:scale:offset:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithAttribute:relativeTo:attribute:scale:offset:", initWithAttribute:relativeTo:attribute:scale:offset:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, void *, int32_t, double, double);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, attr, objc2_unwrap(src_id), src_attr, m, c), OBJC2_FAMILY_INIT);
@@ -1189,24 +1041,24 @@ void *objc2_CAConstraint_initWithAttribute_relativeTo_attribute_scale_offset_(vo
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_CADisplayLink_preferredFrameRateRange_minimum(void *obj) {
-  return (double)objc2_send_struct_CAFrameRateRange(obj, "preferredFrameRateRange").minimum;
+  return (double)objc2_send_struct_CAFrameRateRange(obj, OBJC2_SEL("preferredFrameRateRange", preferredFrameRateRange)).minimum;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CADisplayLink_preferredFrameRateRange_maximum(void *obj) {
-  return (double)objc2_send_struct_CAFrameRateRange(obj, "preferredFrameRateRange").maximum;
+  return (double)objc2_send_struct_CAFrameRateRange(obj, OBJC2_SEL("preferredFrameRateRange", preferredFrameRateRange)).maximum;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CADisplayLink_preferredFrameRateRange_preferred(void *obj) {
-  return (double)objc2_send_struct_CAFrameRateRange(obj, "preferredFrameRateRange").preferred;
+  return (double)objc2_send_struct_CAFrameRateRange(obj, OBJC2_SEL("preferredFrameRateRange", preferredFrameRateRange)).preferred;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CADisplayLink_preferredFrameRateRange_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
-  objc2_struct_CAFrameRateRange s = objc2_send_struct_CAFrameRateRange(obj, "preferredFrameRateRange");
+  objc2_struct_CAFrameRateRange s = objc2_send_struct_CAFrameRateRange(obj, OBJC2_SEL("preferredFrameRateRange", preferredFrameRateRange));
   objc2_set_lane_f64(1, (double)s.maximum);
   objc2_set_lane_f64(2, (double)s.preferred);
   return (double)s.minimum;
@@ -1215,7 +1067,7 @@ double objc2_CADisplayLink_preferredFrameRateRange_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CADisplayLink_setPreferredFrameRateRange_(void *obj, double minimum, double maximum, double preferred) {
-  objc2_send_void_struct_CAFrameRateRange(obj, "setPreferredFrameRateRange:", minimum, maximum, preferred);
+  objc2_send_void_struct_CAFrameRateRange(obj, OBJC2_SEL("setPreferredFrameRateRange:", setPreferredFrameRateRange:), minimum, maximum, preferred);
 }
 
 ///|
@@ -1227,15 +1079,10 @@ void *objc2_CADisplayLink_displayLinkWithTarget_selector_(void *target, void *se
     objc2_c_ = (void *)objc_getClass("CADisplayLink");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("displayLinkWithTarget:selector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("displayLinkWithTarget:selector:", displayLinkWithTarget:selector:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(target), sel), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(target), sel)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1248,15 +1095,10 @@ void *objc2_CAEDRMetadata_HDR10MetadataWithDisplayInfo_contentInfo_opticalOutput
     objc2_c_ = (void *)objc_getClass("CAEDRMetadata");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("HDR10MetadataWithDisplayInfo:contentInfo:opticalOutputScale:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("HDR10MetadataWithDisplayInfo:contentInfo:opticalOutputScale:", HDR10MetadataWithDisplayInfo:contentInfo:opticalOutputScale:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(display_data), objc2_unwrap(content_data), (float)scale), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(display_data), objc2_unwrap(content_data), (float)scale)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1269,27 +1111,17 @@ void *objc2_CAEDRMetadata_HDR10MetadataWithMinLuminance_maxLuminance_opticalOutp
     objc2_c_ = (void *)objc_getClass("CAEDRMetadata");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("HDR10MetadataWithMinLuminance:maxLuminance:opticalOutputScale:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("HDR10MetadataWithMinLuminance:maxLuminance:opticalOutputScale:", HDR10MetadataWithMinLuminance:maxLuminance:opticalOutputScale:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, float, float, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)min_nits, (float)max_nits, (float)scale), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)min_nits, (float)max_nits, (float)scale)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CAMetalLayer_colorspace(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("colorspace");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("colorspace", colorspace);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -1299,12 +1131,7 @@ void *objc2_CAMetalLayer_colorspace(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CAMetalLayer_setColorspace_(void *obj, void *value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setColorspace:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setColorspace:", setColorspace:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value);
@@ -1314,24 +1141,24 @@ void objc2_CAMetalLayer_setColorspace_(void *obj, void *value) {
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_CAMetalDisplayLink_preferredFrameRateRange_minimum(void *obj) {
-  return (double)objc2_send_struct_CAFrameRateRange(obj, "preferredFrameRateRange").minimum;
+  return (double)objc2_send_struct_CAFrameRateRange(obj, OBJC2_SEL("preferredFrameRateRange", preferredFrameRateRange)).minimum;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CAMetalDisplayLink_preferredFrameRateRange_maximum(void *obj) {
-  return (double)objc2_send_struct_CAFrameRateRange(obj, "preferredFrameRateRange").maximum;
+  return (double)objc2_send_struct_CAFrameRateRange(obj, OBJC2_SEL("preferredFrameRateRange", preferredFrameRateRange)).maximum;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CAMetalDisplayLink_preferredFrameRateRange_preferred(void *obj) {
-  return (double)objc2_send_struct_CAFrameRateRange(obj, "preferredFrameRateRange").preferred;
+  return (double)objc2_send_struct_CAFrameRateRange(obj, OBJC2_SEL("preferredFrameRateRange", preferredFrameRateRange)).preferred;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CAMetalDisplayLink_preferredFrameRateRange_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
-  objc2_struct_CAFrameRateRange s = objc2_send_struct_CAFrameRateRange(obj, "preferredFrameRateRange");
+  objc2_struct_CAFrameRateRange s = objc2_send_struct_CAFrameRateRange(obj, OBJC2_SEL("preferredFrameRateRange", preferredFrameRateRange));
   objc2_set_lane_f64(1, (double)s.maximum);
   objc2_set_lane_f64(2, (double)s.preferred);
   return (double)s.minimum;
@@ -1340,18 +1167,13 @@ double objc2_CAMetalDisplayLink_preferredFrameRateRange_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CAMetalDisplayLink_setPreferredFrameRateRange_(void *obj, double minimum, double maximum, double preferred) {
-  objc2_send_void_struct_CAFrameRateRange(obj, "setPreferredFrameRateRange:", minimum, maximum, preferred);
+  objc2_send_void_struct_CAFrameRateRange(obj, OBJC2_SEL("setPreferredFrameRateRange:", setPreferredFrameRateRange:), minimum, maximum, preferred);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CAEmitterCell_color(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("color");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("color", color);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -1361,12 +1183,7 @@ void *objc2_CAEmitterCell_color(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CAEmitterCell_setColor_(void *obj, void *value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setColor:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setColor:", setColor:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value);
@@ -1390,7 +1207,7 @@ void *objc2_CAMediaTimingFunction_functionWithControlPoints____(double c1x, doub
   }
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, float, float, float, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)c1x, (float)c1y, (float)c2x, (float)c2y), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)c1x, (float)c1y, (float)c2x, (float)c2y)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1412,12 +1229,7 @@ void *objc2_CAMediaTimingFunction_initWithControlPoints____(void *obj, double c1
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CAMediaTimingFunction_getControlPointAtIndex_values_(void *obj, int64_t idx, void *ptr) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getControlPointAtIndex:values:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getControlPointAtIndex:values:", getControlPointAtIndex:values:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)idx, ptr);
@@ -1427,12 +1239,7 @@ void objc2_CAMediaTimingFunction_getControlPointAtIndex_values_(void *obj, int64
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_CAOpenGLLayer_canDrawInCGLContext_pixelFormat_forLayerTime_displayTime_(void *obj, void *ctx, void *pf, double t, void *ts) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("canDrawInCGLContext:pixelFormat:forLayerTime:displayTime:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("canDrawInCGLContext:pixelFormat:forLayerTime:displayTime:", canDrawInCGLContext:pixelFormat:forLayerTime:displayTime:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void *, double, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, ctx, pf, t, ts) ? 1 : 0;
@@ -1442,12 +1249,7 @@ int32_t objc2_CAOpenGLLayer_canDrawInCGLContext_pixelFormat_forLayerTime_display
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CAOpenGLLayer_drawInCGLContext_pixelFormat_forLayerTime_displayTime_(void *obj, void *ctx, void *pf, double t, void *ts) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawInCGLContext:pixelFormat:forLayerTime:displayTime:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawInCGLContext:pixelFormat:forLayerTime:displayTime:", drawInCGLContext:pixelFormat:forLayerTime:displayTime:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, double, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, ctx, pf, t, ts);
@@ -1457,12 +1259,7 @@ void objc2_CAOpenGLLayer_drawInCGLContext_pixelFormat_forLayerTime_displayTime_(
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CAOpenGLLayer_copyCGLPixelFormatForDisplayMask_(void *obj, int32_t mask) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("copyCGLPixelFormatForDisplayMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("copyCGLPixelFormatForDisplayMask:", copyCGLPixelFormatForDisplayMask:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, mask);
@@ -1472,12 +1269,7 @@ void *objc2_CAOpenGLLayer_copyCGLPixelFormatForDisplayMask_(void *obj, int32_t m
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CAOpenGLLayer_releaseCGLPixelFormat_(void *obj, void *pf) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("releaseCGLPixelFormat:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("releaseCGLPixelFormat:", releaseCGLPixelFormat:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, pf);
@@ -1487,12 +1279,7 @@ void objc2_CAOpenGLLayer_releaseCGLPixelFormat_(void *obj, void *pf) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CAOpenGLLayer_copyCGLContextForPixelFormat_(void *obj, void *pf) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("copyCGLContextForPixelFormat:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("copyCGLContextForPixelFormat:", copyCGLContextForPixelFormat:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, pf);
@@ -1502,12 +1289,7 @@ void *objc2_CAOpenGLLayer_copyCGLContextForPixelFormat_(void *obj, void *pf) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CAOpenGLLayer_releaseCGLContext_(void *obj, void *ctx) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("releaseCGLContext:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("releaseCGLContext:", releaseCGLContext:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, ctx);
@@ -1517,12 +1299,7 @@ void objc2_CAOpenGLLayer_releaseCGLContext_(void *obj, void *ctx) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CAOpenGLLayer_colorspace(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("colorspace");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("colorspace", colorspace);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -1532,12 +1309,7 @@ void *objc2_CAOpenGLLayer_colorspace(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CAOpenGLLayer_setColorspace_(void *obj, void *value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setColorspace:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setColorspace:", setColorspace:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value);
@@ -1553,27 +1325,17 @@ void *objc2_CARenderer_rendererWithCGLContext_options_(void *ctx, void *dict) {
     objc2_c_ = (void *)objc_getClass("CARenderer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rendererWithCGLContext:options:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rendererWithCGLContext:options:", rendererWithCGLContext:options:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, ctx, objc2_unwrap(dict)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, ctx, objc2_unwrap(dict))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CARenderer_beginFrameAtTime_timeStamp_(void *obj, double t, void *ts) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("beginFrameAtTime:timeStamp:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("beginFrameAtTime:timeStamp:", beginFrameAtTime:timeStamp:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, t, ts);
@@ -1583,82 +1345,82 @@ void objc2_CARenderer_beginFrameAtTime_timeStamp_(void *obj, double t, void *ts)
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_CAReplicatorLayer_instanceTransform_f0(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "instanceTransform").f0;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("instanceTransform", instanceTransform)).f0;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CAReplicatorLayer_instanceTransform_f1(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "instanceTransform").f1;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("instanceTransform", instanceTransform)).f1;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CAReplicatorLayer_instanceTransform_f2(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "instanceTransform").f2;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("instanceTransform", instanceTransform)).f2;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CAReplicatorLayer_instanceTransform_f3(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "instanceTransform").f3;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("instanceTransform", instanceTransform)).f3;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CAReplicatorLayer_instanceTransform_f4(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "instanceTransform").f4;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("instanceTransform", instanceTransform)).f4;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CAReplicatorLayer_instanceTransform_f5(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "instanceTransform").f5;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("instanceTransform", instanceTransform)).f5;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CAReplicatorLayer_instanceTransform_f6(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "instanceTransform").f6;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("instanceTransform", instanceTransform)).f6;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CAReplicatorLayer_instanceTransform_f7(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "instanceTransform").f7;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("instanceTransform", instanceTransform)).f7;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CAReplicatorLayer_instanceTransform_f8(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "instanceTransform").f8;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("instanceTransform", instanceTransform)).f8;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CAReplicatorLayer_instanceTransform_f9(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "instanceTransform").f9;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("instanceTransform", instanceTransform)).f9;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CAReplicatorLayer_instanceTransform_f10(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "instanceTransform").f10;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("instanceTransform", instanceTransform)).f10;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CAReplicatorLayer_instanceTransform_f11(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "instanceTransform").f11;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("instanceTransform", instanceTransform)).f11;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CAReplicatorLayer_instanceTransform_f12(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "instanceTransform").f12;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("instanceTransform", instanceTransform)).f12;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CAReplicatorLayer_instanceTransform_f13(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "instanceTransform").f13;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("instanceTransform", instanceTransform)).f13;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CAReplicatorLayer_instanceTransform_f14(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "instanceTransform").f14;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("instanceTransform", instanceTransform)).f14;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CAReplicatorLayer_instanceTransform_f15(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "instanceTransform").f15;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("instanceTransform", instanceTransform)).f15;
 }
 
 MOONBIT_FFI_EXPORT
@@ -1678,7 +1440,7 @@ double objc2_CAReplicatorLayer_instanceTransform_pack(void *obj) {
   objc2_set_lane_f64(13, 0.0);
   objc2_set_lane_f64(14, 0.0);
   objc2_set_lane_f64(15, 0.0);
-  objc2_struct_CATransform3D s = objc2_send_struct_CATransform3D(obj, "instanceTransform");
+  objc2_struct_CATransform3D s = objc2_send_struct_CATransform3D(obj, OBJC2_SEL("instanceTransform", instanceTransform));
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -1700,18 +1462,13 @@ double objc2_CAReplicatorLayer_instanceTransform_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CAReplicatorLayer_setInstanceTransform_(void *obj, double f0, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12, double f13, double f14, double f15) {
-  objc2_send_void_struct_CATransform3D(obj, "setInstanceTransform:", f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14, f15);
+  objc2_send_void_struct_CATransform3D(obj, OBJC2_SEL("setInstanceTransform:", setInstanceTransform:), f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14, f15);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CAReplicatorLayer_instanceColor(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("instanceColor");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("instanceColor", instanceColor);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -1721,12 +1478,7 @@ void *objc2_CAReplicatorLayer_instanceColor(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CAReplicatorLayer_setInstanceColor_(void *obj, void *value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setInstanceColor:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setInstanceColor:", setInstanceColor:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value);
@@ -1736,12 +1488,7 @@ void objc2_CAReplicatorLayer_setInstanceColor_(void *obj, void *value) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CAShapeLayer_path(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("path");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("path", path);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -1751,12 +1498,7 @@ void *objc2_CAShapeLayer_path(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CAShapeLayer_setPath_(void *obj, void *value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setPath:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setPath:", setPath:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value);
@@ -1766,12 +1508,7 @@ void objc2_CAShapeLayer_setPath_(void *obj, void *value) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CAShapeLayer_fillColor(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("fillColor");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("fillColor", fillColor);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -1781,12 +1518,7 @@ void *objc2_CAShapeLayer_fillColor(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CAShapeLayer_setFillColor_(void *obj, void *value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setFillColor:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setFillColor:", setFillColor:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value);
@@ -1796,12 +1528,7 @@ void objc2_CAShapeLayer_setFillColor_(void *obj, void *value) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CAShapeLayer_strokeColor(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("strokeColor");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("strokeColor", strokeColor);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -1811,12 +1538,7 @@ void *objc2_CAShapeLayer_strokeColor(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CAShapeLayer_setStrokeColor_(void *obj, void *value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setStrokeColor:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setStrokeColor:", setStrokeColor:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value);
@@ -1826,12 +1548,7 @@ void objc2_CAShapeLayer_setStrokeColor_(void *obj, void *value) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CATextLayer_foregroundColor(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("foregroundColor");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("foregroundColor", foregroundColor);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -1841,12 +1558,7 @@ void *objc2_CATextLayer_foregroundColor(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CATextLayer_setForegroundColor_(void *obj, void *value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setForegroundColor:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setForegroundColor:", setForegroundColor:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value);
@@ -1862,12 +1574,7 @@ void objc2_CATransaction_setAnimationDuration_(double dur) {
     objc2_c_ = (void *)objc_getClass("CATransaction");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDuration:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDuration:", setAnimationDuration:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, dur);
@@ -1883,12 +1590,7 @@ void *objc2_NSValue_QuartzCore_valueWithCATransform3D_(double t_f0, double t_f1,
     objc2_c_ = (void *)objc_getClass("NSValue");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("valueWithCATransform3D:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("valueWithCATransform3D:", valueWithCATransform3D:);
   objc2_struct_CATransform3D t;
   t.f0 = t_f0;
   t.f1 = t_f1;
@@ -1908,89 +1610,89 @@ void *objc2_NSValue_QuartzCore_valueWithCATransform3D_(double t_f0, double t_f1,
   t.f15 = t_f15;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, objc2_struct_CATransform3D);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, t), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, t)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_NSValue_QuartzCore_CATransform3DValue_f0(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "CATransform3DValue").f0;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("CATransform3DValue", CATransform3DValue)).f0;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_NSValue_QuartzCore_CATransform3DValue_f1(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "CATransform3DValue").f1;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("CATransform3DValue", CATransform3DValue)).f1;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_NSValue_QuartzCore_CATransform3DValue_f2(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "CATransform3DValue").f2;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("CATransform3DValue", CATransform3DValue)).f2;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_NSValue_QuartzCore_CATransform3DValue_f3(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "CATransform3DValue").f3;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("CATransform3DValue", CATransform3DValue)).f3;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_NSValue_QuartzCore_CATransform3DValue_f4(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "CATransform3DValue").f4;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("CATransform3DValue", CATransform3DValue)).f4;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_NSValue_QuartzCore_CATransform3DValue_f5(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "CATransform3DValue").f5;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("CATransform3DValue", CATransform3DValue)).f5;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_NSValue_QuartzCore_CATransform3DValue_f6(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "CATransform3DValue").f6;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("CATransform3DValue", CATransform3DValue)).f6;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_NSValue_QuartzCore_CATransform3DValue_f7(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "CATransform3DValue").f7;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("CATransform3DValue", CATransform3DValue)).f7;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_NSValue_QuartzCore_CATransform3DValue_f8(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "CATransform3DValue").f8;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("CATransform3DValue", CATransform3DValue)).f8;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_NSValue_QuartzCore_CATransform3DValue_f9(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "CATransform3DValue").f9;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("CATransform3DValue", CATransform3DValue)).f9;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_NSValue_QuartzCore_CATransform3DValue_f10(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "CATransform3DValue").f10;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("CATransform3DValue", CATransform3DValue)).f10;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_NSValue_QuartzCore_CATransform3DValue_f11(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "CATransform3DValue").f11;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("CATransform3DValue", CATransform3DValue)).f11;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_NSValue_QuartzCore_CATransform3DValue_f12(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "CATransform3DValue").f12;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("CATransform3DValue", CATransform3DValue)).f12;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_NSValue_QuartzCore_CATransform3DValue_f13(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "CATransform3DValue").f13;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("CATransform3DValue", CATransform3DValue)).f13;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_NSValue_QuartzCore_CATransform3DValue_f14(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "CATransform3DValue").f14;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("CATransform3DValue", CATransform3DValue)).f14;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_NSValue_QuartzCore_CATransform3DValue_f15(void *obj) {
-  return objc2_send_struct_CATransform3D(obj, "CATransform3DValue").f15;
+  return objc2_send_struct_CATransform3D(obj, OBJC2_SEL("CATransform3DValue", CATransform3DValue)).f15;
 }
 
 MOONBIT_FFI_EXPORT
@@ -2010,7 +1712,7 @@ double objc2_NSValue_QuartzCore_CATransform3DValue_pack(void *obj) {
   objc2_set_lane_f64(13, 0.0);
   objc2_set_lane_f64(14, 0.0);
   objc2_set_lane_f64(15, 0.0);
-  objc2_struct_CATransform3D s = objc2_send_struct_CATransform3D(obj, "CATransform3DValue");
+  objc2_struct_CATransform3D s = objc2_send_struct_CATransform3D(obj, OBJC2_SEL("CATransform3DValue", CATransform3DValue));
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);

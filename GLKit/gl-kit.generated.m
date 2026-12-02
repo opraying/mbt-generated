@@ -19,20 +19,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -62,13 +93,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
-
 typedef struct {
   float f0;
   float f1;
@@ -89,14 +113,14 @@ typedef struct {
 } objc2_struct_GLKMatrix4;
 
 ///|
-static objc2_struct_GLKMatrix4 objc2_send_struct_GLKMatrix4(void *obj, const char *sel) {
+static objc2_struct_GLKMatrix4 objc2_send_struct_GLKMatrix4(void *obj, void *sel) {
   OBJC2_TRY
   typedef objc2_struct_GLKMatrix4 (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel));
+  return OBJC2_SEND_STRUCT(objc2_struct_GLKMatrix4, Send, objc2_unwrap(obj), sel);
   OBJC2_END_CATCH_ZERO(objc2_struct_GLKMatrix4)
 }
 
-static void objc2_send_void_struct_GLKMatrix4(void *obj, const char *sel, double f0, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12, double f13, double f14, double f15) {
+static void objc2_send_void_struct_GLKMatrix4(void *obj, void *sel, double f0, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12, double f13, double f14, double f15) {
   objc2_struct_GLKMatrix4 s;
   s.f0 = (float)f0;
   s.f1 = (float)f1;
@@ -116,7 +140,7 @@ static void objc2_send_void_struct_GLKMatrix4(void *obj, const char *sel, double
   s.f15 = (float)f15;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, objc2_struct_GLKMatrix4);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel), s);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), sel, s);
   OBJC2_END_CATCH_VOID
 }
 
@@ -134,14 +158,14 @@ typedef struct {
 } objc2_struct_GLKMatrix3;
 
 ///|
-static objc2_struct_GLKMatrix3 objc2_send_struct_GLKMatrix3(void *obj, const char *sel) {
+static objc2_struct_GLKMatrix3 objc2_send_struct_GLKMatrix3(void *obj, void *sel) {
   OBJC2_TRY
   typedef objc2_struct_GLKMatrix3 (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel));
+  return OBJC2_SEND_STRUCT(objc2_struct_GLKMatrix3, Send, objc2_unwrap(obj), sel);
   OBJC2_END_CATCH_ZERO(objc2_struct_GLKMatrix3)
 }
 
-static void objc2_send_void_struct_GLKMatrix3(void *obj, const char *sel, double f0, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8) {
+static void objc2_send_void_struct_GLKMatrix3(void *obj, void *sel, double f0, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8) {
   objc2_struct_GLKMatrix3 s;
   s.f0 = (float)f0;
   s.f1 = (float)f1;
@@ -154,7 +178,7 @@ static void objc2_send_void_struct_GLKMatrix3(void *obj, const char *sel, double
   s.f8 = (float)f8;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, objc2_struct_GLKMatrix3);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel), s);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), sel, s);
   OBJC2_END_CATCH_VOID
 }
 
@@ -167,14 +191,14 @@ typedef struct {
 } objc2_struct_GLKVector4;
 
 ///|
-static objc2_struct_GLKVector4 objc2_send_struct_GLKVector4(void *obj, const char *sel) {
+static objc2_struct_GLKVector4 objc2_send_struct_GLKVector4(void *obj, void *sel) {
   OBJC2_TRY
   typedef objc2_struct_GLKVector4 (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel));
+  return OBJC2_SEND_STRUCT(objc2_struct_GLKVector4, Send, objc2_unwrap(obj), sel);
   OBJC2_END_CATCH_ZERO(objc2_struct_GLKVector4)
 }
 
-static void objc2_send_void_struct_GLKVector4(void *obj, const char *sel, double x, double y, double z, double w) {
+static void objc2_send_void_struct_GLKVector4(void *obj, void *sel, double x, double y, double z, double w) {
   objc2_struct_GLKVector4 s;
   s.x = (float)x;
   s.y = (float)y;
@@ -182,7 +206,7 @@ static void objc2_send_void_struct_GLKVector4(void *obj, const char *sel, double
   s.w = (float)w;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, objc2_struct_GLKVector4);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel), s);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), sel, s);
   OBJC2_END_CATCH_VOID
 }
 
@@ -194,21 +218,21 @@ typedef struct {
 } objc2_struct_GLKVector3;
 
 ///|
-static objc2_struct_GLKVector3 objc2_send_struct_GLKVector3(void *obj, const char *sel) {
+static objc2_struct_GLKVector3 objc2_send_struct_GLKVector3(void *obj, void *sel) {
   OBJC2_TRY
   typedef objc2_struct_GLKVector3 (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel));
+  return OBJC2_SEND_STRUCT(objc2_struct_GLKVector3, Send, objc2_unwrap(obj), sel);
   OBJC2_END_CATCH_ZERO(objc2_struct_GLKVector3)
 }
 
-static void objc2_send_void_struct_GLKVector3(void *obj, const char *sel, double x, double y, double z) {
+static void objc2_send_void_struct_GLKVector3(void *obj, void *sel, double x, double y, double z) {
   objc2_struct_GLKVector3 s;
   s.x = (float)x;
   s.y = (float)y;
   s.z = (float)z;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, objc2_struct_GLKVector3);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel), s);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), sel, s);
   OBJC2_END_CATCH_VOID
 }
 
@@ -341,12 +365,7 @@ void *objc2_GLKMesh_newMeshesFromAsset_sourceMeshes_error_(void *asset, void *so
     objc2_c_ = (void *)objc_getClass("GLKMesh");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("newMeshesFromAsset:sourceMeshes:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("newMeshesFromAsset:sourceMeshes:error:", newMeshesFromAsset:sourceMeshes:error:);
   void *out_slot_0 = objc2_unwrap(source_meshes);
   void *slot = 0;
   OBJC2_TRY
@@ -361,82 +380,82 @@ void *objc2_GLKMesh_newMeshesFromAsset_sourceMeshes_error_(void *asset, void *so
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_modelviewMatrix_f0(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "modelviewMatrix").f0;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("modelviewMatrix", modelviewMatrix)).f0;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_modelviewMatrix_f1(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "modelviewMatrix").f1;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("modelviewMatrix", modelviewMatrix)).f1;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_modelviewMatrix_f2(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "modelviewMatrix").f2;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("modelviewMatrix", modelviewMatrix)).f2;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_modelviewMatrix_f3(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "modelviewMatrix").f3;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("modelviewMatrix", modelviewMatrix)).f3;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_modelviewMatrix_f4(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "modelviewMatrix").f4;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("modelviewMatrix", modelviewMatrix)).f4;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_modelviewMatrix_f5(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "modelviewMatrix").f5;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("modelviewMatrix", modelviewMatrix)).f5;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_modelviewMatrix_f6(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "modelviewMatrix").f6;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("modelviewMatrix", modelviewMatrix)).f6;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_modelviewMatrix_f7(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "modelviewMatrix").f7;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("modelviewMatrix", modelviewMatrix)).f7;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_modelviewMatrix_f8(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "modelviewMatrix").f8;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("modelviewMatrix", modelviewMatrix)).f8;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_modelviewMatrix_f9(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "modelviewMatrix").f9;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("modelviewMatrix", modelviewMatrix)).f9;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_modelviewMatrix_f10(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "modelviewMatrix").f10;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("modelviewMatrix", modelviewMatrix)).f10;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_modelviewMatrix_f11(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "modelviewMatrix").f11;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("modelviewMatrix", modelviewMatrix)).f11;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_modelviewMatrix_f12(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "modelviewMatrix").f12;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("modelviewMatrix", modelviewMatrix)).f12;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_modelviewMatrix_f13(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "modelviewMatrix").f13;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("modelviewMatrix", modelviewMatrix)).f13;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_modelviewMatrix_f14(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "modelviewMatrix").f14;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("modelviewMatrix", modelviewMatrix)).f14;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_modelviewMatrix_f15(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "modelviewMatrix").f15;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("modelviewMatrix", modelviewMatrix)).f15;
 }
 
 MOONBIT_FFI_EXPORT
@@ -456,7 +475,7 @@ double objc2_GLKEffectPropertyTransform_modelviewMatrix_pack(void *obj) {
   objc2_set_lane_f64(13, 0.0);
   objc2_set_lane_f64(14, 0.0);
   objc2_set_lane_f64(15, 0.0);
-  objc2_struct_GLKMatrix4 s = objc2_send_struct_GLKMatrix4(obj, "modelviewMatrix");
+  objc2_struct_GLKMatrix4 s = objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("modelviewMatrix", modelviewMatrix));
   objc2_set_lane_f64(1, (double)s.f1);
   objc2_set_lane_f64(2, (double)s.f2);
   objc2_set_lane_f64(3, (double)s.f3);
@@ -478,88 +497,88 @@ double objc2_GLKEffectPropertyTransform_modelviewMatrix_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GLKEffectPropertyTransform_setModelviewMatrix_(void *obj, double f0, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12, double f13, double f14, double f15) {
-  objc2_send_void_struct_GLKMatrix4(obj, "setModelviewMatrix:", f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14, f15);
+  objc2_send_void_struct_GLKMatrix4(obj, OBJC2_SEL("setModelviewMatrix:", setModelviewMatrix:), f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14, f15);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_projectionMatrix_f0(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "projectionMatrix").f0;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).f0;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_projectionMatrix_f1(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "projectionMatrix").f1;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).f1;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_projectionMatrix_f2(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "projectionMatrix").f2;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).f2;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_projectionMatrix_f3(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "projectionMatrix").f3;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).f3;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_projectionMatrix_f4(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "projectionMatrix").f4;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).f4;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_projectionMatrix_f5(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "projectionMatrix").f5;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).f5;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_projectionMatrix_f6(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "projectionMatrix").f6;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).f6;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_projectionMatrix_f7(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "projectionMatrix").f7;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).f7;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_projectionMatrix_f8(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "projectionMatrix").f8;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).f8;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_projectionMatrix_f9(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "projectionMatrix").f9;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).f9;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_projectionMatrix_f10(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "projectionMatrix").f10;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).f10;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_projectionMatrix_f11(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "projectionMatrix").f11;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).f11;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_projectionMatrix_f12(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "projectionMatrix").f12;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).f12;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_projectionMatrix_f13(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "projectionMatrix").f13;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).f13;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_projectionMatrix_f14(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "projectionMatrix").f14;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).f14;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_projectionMatrix_f15(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "projectionMatrix").f15;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).f15;
 }
 
 MOONBIT_FFI_EXPORT
@@ -579,7 +598,7 @@ double objc2_GLKEffectPropertyTransform_projectionMatrix_pack(void *obj) {
   objc2_set_lane_f64(13, 0.0);
   objc2_set_lane_f64(14, 0.0);
   objc2_set_lane_f64(15, 0.0);
-  objc2_struct_GLKMatrix4 s = objc2_send_struct_GLKMatrix4(obj, "projectionMatrix");
+  objc2_struct_GLKMatrix4 s = objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix));
   objc2_set_lane_f64(1, (double)s.f1);
   objc2_set_lane_f64(2, (double)s.f2);
   objc2_set_lane_f64(3, (double)s.f3);
@@ -601,53 +620,53 @@ double objc2_GLKEffectPropertyTransform_projectionMatrix_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GLKEffectPropertyTransform_setProjectionMatrix_(void *obj, double f0, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12, double f13, double f14, double f15) {
-  objc2_send_void_struct_GLKMatrix4(obj, "setProjectionMatrix:", f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14, f15);
+  objc2_send_void_struct_GLKMatrix4(obj, OBJC2_SEL("setProjectionMatrix:", setProjectionMatrix:), f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14, f15);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_normalMatrix_f0(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix3(obj, "normalMatrix").f0;
+  return (double)objc2_send_struct_GLKMatrix3(obj, OBJC2_SEL("normalMatrix", normalMatrix)).f0;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_normalMatrix_f1(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix3(obj, "normalMatrix").f1;
+  return (double)objc2_send_struct_GLKMatrix3(obj, OBJC2_SEL("normalMatrix", normalMatrix)).f1;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_normalMatrix_f2(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix3(obj, "normalMatrix").f2;
+  return (double)objc2_send_struct_GLKMatrix3(obj, OBJC2_SEL("normalMatrix", normalMatrix)).f2;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_normalMatrix_f3(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix3(obj, "normalMatrix").f3;
+  return (double)objc2_send_struct_GLKMatrix3(obj, OBJC2_SEL("normalMatrix", normalMatrix)).f3;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_normalMatrix_f4(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix3(obj, "normalMatrix").f4;
+  return (double)objc2_send_struct_GLKMatrix3(obj, OBJC2_SEL("normalMatrix", normalMatrix)).f4;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_normalMatrix_f5(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix3(obj, "normalMatrix").f5;
+  return (double)objc2_send_struct_GLKMatrix3(obj, OBJC2_SEL("normalMatrix", normalMatrix)).f5;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_normalMatrix_f6(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix3(obj, "normalMatrix").f6;
+  return (double)objc2_send_struct_GLKMatrix3(obj, OBJC2_SEL("normalMatrix", normalMatrix)).f6;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_normalMatrix_f7(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix3(obj, "normalMatrix").f7;
+  return (double)objc2_send_struct_GLKMatrix3(obj, OBJC2_SEL("normalMatrix", normalMatrix)).f7;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_normalMatrix_f8(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix3(obj, "normalMatrix").f8;
+  return (double)objc2_send_struct_GLKMatrix3(obj, OBJC2_SEL("normalMatrix", normalMatrix)).f8;
 }
 
 MOONBIT_FFI_EXPORT
@@ -660,7 +679,7 @@ double objc2_GLKEffectPropertyTransform_normalMatrix_pack(void *obj) {
   objc2_set_lane_f64(6, 0.0);
   objc2_set_lane_f64(7, 0.0);
   objc2_set_lane_f64(8, 0.0);
-  objc2_struct_GLKMatrix3 s = objc2_send_struct_GLKMatrix3(obj, "normalMatrix");
+  objc2_struct_GLKMatrix3 s = objc2_send_struct_GLKMatrix3(obj, OBJC2_SEL("normalMatrix", normalMatrix));
   objc2_set_lane_f64(1, (double)s.f1);
   objc2_set_lane_f64(2, (double)s.f2);
   objc2_set_lane_f64(3, (double)s.f3);
@@ -675,22 +694,22 @@ double objc2_GLKEffectPropertyTransform_normalMatrix_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyLight_position_x(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "position").x;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("position", position)).x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyLight_position_y(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "position").y;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("position", position)).y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyLight_position_z(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "position").z;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("position", position)).z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyLight_position_w(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "position").w;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("position", position)).w;
 }
 
 MOONBIT_FFI_EXPORT
@@ -698,7 +717,7 @@ double objc2_GLKEffectPropertyLight_position_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
-  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, "position");
+  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, OBJC2_SEL("position", position));
   objc2_set_lane_f64(1, (double)s.y);
   objc2_set_lane_f64(2, (double)s.z);
   objc2_set_lane_f64(3, (double)s.w);
@@ -708,28 +727,28 @@ double objc2_GLKEffectPropertyLight_position_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GLKEffectPropertyLight_setPosition_(void *obj, double x, double y, double z, double w) {
-  objc2_send_void_struct_GLKVector4(obj, "setPosition:", x, y, z, w);
+  objc2_send_void_struct_GLKVector4(obj, OBJC2_SEL("setPosition:", setPosition:), x, y, z, w);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyLight_ambientColor_x(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "ambientColor").x;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("ambientColor", ambientColor)).x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyLight_ambientColor_y(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "ambientColor").y;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("ambientColor", ambientColor)).y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyLight_ambientColor_z(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "ambientColor").z;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("ambientColor", ambientColor)).z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyLight_ambientColor_w(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "ambientColor").w;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("ambientColor", ambientColor)).w;
 }
 
 MOONBIT_FFI_EXPORT
@@ -737,7 +756,7 @@ double objc2_GLKEffectPropertyLight_ambientColor_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
-  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, "ambientColor");
+  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, OBJC2_SEL("ambientColor", ambientColor));
   objc2_set_lane_f64(1, (double)s.y);
   objc2_set_lane_f64(2, (double)s.z);
   objc2_set_lane_f64(3, (double)s.w);
@@ -747,28 +766,28 @@ double objc2_GLKEffectPropertyLight_ambientColor_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GLKEffectPropertyLight_setAmbientColor_(void *obj, double x, double y, double z, double w) {
-  objc2_send_void_struct_GLKVector4(obj, "setAmbientColor:", x, y, z, w);
+  objc2_send_void_struct_GLKVector4(obj, OBJC2_SEL("setAmbientColor:", setAmbientColor:), x, y, z, w);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyLight_diffuseColor_x(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "diffuseColor").x;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("diffuseColor", diffuseColor)).x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyLight_diffuseColor_y(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "diffuseColor").y;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("diffuseColor", diffuseColor)).y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyLight_diffuseColor_z(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "diffuseColor").z;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("diffuseColor", diffuseColor)).z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyLight_diffuseColor_w(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "diffuseColor").w;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("diffuseColor", diffuseColor)).w;
 }
 
 MOONBIT_FFI_EXPORT
@@ -776,7 +795,7 @@ double objc2_GLKEffectPropertyLight_diffuseColor_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
-  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, "diffuseColor");
+  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, OBJC2_SEL("diffuseColor", diffuseColor));
   objc2_set_lane_f64(1, (double)s.y);
   objc2_set_lane_f64(2, (double)s.z);
   objc2_set_lane_f64(3, (double)s.w);
@@ -786,28 +805,28 @@ double objc2_GLKEffectPropertyLight_diffuseColor_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GLKEffectPropertyLight_setDiffuseColor_(void *obj, double x, double y, double z, double w) {
-  objc2_send_void_struct_GLKVector4(obj, "setDiffuseColor:", x, y, z, w);
+  objc2_send_void_struct_GLKVector4(obj, OBJC2_SEL("setDiffuseColor:", setDiffuseColor:), x, y, z, w);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyLight_specularColor_x(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "specularColor").x;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("specularColor", specularColor)).x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyLight_specularColor_y(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "specularColor").y;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("specularColor", specularColor)).y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyLight_specularColor_z(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "specularColor").z;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("specularColor", specularColor)).z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyLight_specularColor_w(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "specularColor").w;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("specularColor", specularColor)).w;
 }
 
 MOONBIT_FFI_EXPORT
@@ -815,7 +834,7 @@ double objc2_GLKEffectPropertyLight_specularColor_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
-  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, "specularColor");
+  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, OBJC2_SEL("specularColor", specularColor));
   objc2_set_lane_f64(1, (double)s.y);
   objc2_set_lane_f64(2, (double)s.z);
   objc2_set_lane_f64(3, (double)s.w);
@@ -825,30 +844,30 @@ double objc2_GLKEffectPropertyLight_specularColor_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GLKEffectPropertyLight_setSpecularColor_(void *obj, double x, double y, double z, double w) {
-  objc2_send_void_struct_GLKVector4(obj, "setSpecularColor:", x, y, z, w);
+  objc2_send_void_struct_GLKVector4(obj, OBJC2_SEL("setSpecularColor:", setSpecularColor:), x, y, z, w);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyLight_spotDirection_x(void *obj) {
-  return (double)objc2_send_struct_GLKVector3(obj, "spotDirection").x;
+  return (double)objc2_send_struct_GLKVector3(obj, OBJC2_SEL("spotDirection", spotDirection)).x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyLight_spotDirection_y(void *obj) {
-  return (double)objc2_send_struct_GLKVector3(obj, "spotDirection").y;
+  return (double)objc2_send_struct_GLKVector3(obj, OBJC2_SEL("spotDirection", spotDirection)).y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyLight_spotDirection_z(void *obj) {
-  return (double)objc2_send_struct_GLKVector3(obj, "spotDirection").z;
+  return (double)objc2_send_struct_GLKVector3(obj, OBJC2_SEL("spotDirection", spotDirection)).z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyLight_spotDirection_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
-  objc2_struct_GLKVector3 s = objc2_send_struct_GLKVector3(obj, "spotDirection");
+  objc2_struct_GLKVector3 s = objc2_send_struct_GLKVector3(obj, OBJC2_SEL("spotDirection", spotDirection));
   objc2_set_lane_f64(1, (double)s.y);
   objc2_set_lane_f64(2, (double)s.z);
   return (double)s.x;
@@ -857,28 +876,28 @@ double objc2_GLKEffectPropertyLight_spotDirection_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GLKEffectPropertyLight_setSpotDirection_(void *obj, double x, double y, double z) {
-  objc2_send_void_struct_GLKVector3(obj, "setSpotDirection:", x, y, z);
+  objc2_send_void_struct_GLKVector3(obj, OBJC2_SEL("setSpotDirection:", setSpotDirection:), x, y, z);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyMaterial_ambientColor_x(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "ambientColor").x;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("ambientColor", ambientColor)).x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyMaterial_ambientColor_y(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "ambientColor").y;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("ambientColor", ambientColor)).y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyMaterial_ambientColor_z(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "ambientColor").z;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("ambientColor", ambientColor)).z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyMaterial_ambientColor_w(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "ambientColor").w;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("ambientColor", ambientColor)).w;
 }
 
 MOONBIT_FFI_EXPORT
@@ -886,7 +905,7 @@ double objc2_GLKEffectPropertyMaterial_ambientColor_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
-  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, "ambientColor");
+  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, OBJC2_SEL("ambientColor", ambientColor));
   objc2_set_lane_f64(1, (double)s.y);
   objc2_set_lane_f64(2, (double)s.z);
   objc2_set_lane_f64(3, (double)s.w);
@@ -896,28 +915,28 @@ double objc2_GLKEffectPropertyMaterial_ambientColor_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GLKEffectPropertyMaterial_setAmbientColor_(void *obj, double x, double y, double z, double w) {
-  objc2_send_void_struct_GLKVector4(obj, "setAmbientColor:", x, y, z, w);
+  objc2_send_void_struct_GLKVector4(obj, OBJC2_SEL("setAmbientColor:", setAmbientColor:), x, y, z, w);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyMaterial_diffuseColor_x(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "diffuseColor").x;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("diffuseColor", diffuseColor)).x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyMaterial_diffuseColor_y(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "diffuseColor").y;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("diffuseColor", diffuseColor)).y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyMaterial_diffuseColor_z(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "diffuseColor").z;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("diffuseColor", diffuseColor)).z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyMaterial_diffuseColor_w(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "diffuseColor").w;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("diffuseColor", diffuseColor)).w;
 }
 
 MOONBIT_FFI_EXPORT
@@ -925,7 +944,7 @@ double objc2_GLKEffectPropertyMaterial_diffuseColor_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
-  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, "diffuseColor");
+  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, OBJC2_SEL("diffuseColor", diffuseColor));
   objc2_set_lane_f64(1, (double)s.y);
   objc2_set_lane_f64(2, (double)s.z);
   objc2_set_lane_f64(3, (double)s.w);
@@ -935,28 +954,28 @@ double objc2_GLKEffectPropertyMaterial_diffuseColor_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GLKEffectPropertyMaterial_setDiffuseColor_(void *obj, double x, double y, double z, double w) {
-  objc2_send_void_struct_GLKVector4(obj, "setDiffuseColor:", x, y, z, w);
+  objc2_send_void_struct_GLKVector4(obj, OBJC2_SEL("setDiffuseColor:", setDiffuseColor:), x, y, z, w);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyMaterial_specularColor_x(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "specularColor").x;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("specularColor", specularColor)).x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyMaterial_specularColor_y(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "specularColor").y;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("specularColor", specularColor)).y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyMaterial_specularColor_z(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "specularColor").z;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("specularColor", specularColor)).z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyMaterial_specularColor_w(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "specularColor").w;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("specularColor", specularColor)).w;
 }
 
 MOONBIT_FFI_EXPORT
@@ -964,7 +983,7 @@ double objc2_GLKEffectPropertyMaterial_specularColor_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
-  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, "specularColor");
+  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, OBJC2_SEL("specularColor", specularColor));
   objc2_set_lane_f64(1, (double)s.y);
   objc2_set_lane_f64(2, (double)s.z);
   objc2_set_lane_f64(3, (double)s.w);
@@ -974,28 +993,28 @@ double objc2_GLKEffectPropertyMaterial_specularColor_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GLKEffectPropertyMaterial_setSpecularColor_(void *obj, double x, double y, double z, double w) {
-  objc2_send_void_struct_GLKVector4(obj, "setSpecularColor:", x, y, z, w);
+  objc2_send_void_struct_GLKVector4(obj, OBJC2_SEL("setSpecularColor:", setSpecularColor:), x, y, z, w);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyMaterial_emissiveColor_x(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "emissiveColor").x;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("emissiveColor", emissiveColor)).x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyMaterial_emissiveColor_y(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "emissiveColor").y;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("emissiveColor", emissiveColor)).y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyMaterial_emissiveColor_z(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "emissiveColor").z;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("emissiveColor", emissiveColor)).z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyMaterial_emissiveColor_w(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "emissiveColor").w;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("emissiveColor", emissiveColor)).w;
 }
 
 MOONBIT_FFI_EXPORT
@@ -1003,7 +1022,7 @@ double objc2_GLKEffectPropertyMaterial_emissiveColor_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
-  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, "emissiveColor");
+  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, OBJC2_SEL("emissiveColor", emissiveColor));
   objc2_set_lane_f64(1, (double)s.y);
   objc2_set_lane_f64(2, (double)s.z);
   objc2_set_lane_f64(3, (double)s.w);
@@ -1013,28 +1032,28 @@ double objc2_GLKEffectPropertyMaterial_emissiveColor_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GLKEffectPropertyMaterial_setEmissiveColor_(void *obj, double x, double y, double z, double w) {
-  objc2_send_void_struct_GLKVector4(obj, "setEmissiveColor:", x, y, z, w);
+  objc2_send_void_struct_GLKVector4(obj, OBJC2_SEL("setEmissiveColor:", setEmissiveColor:), x, y, z, w);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyFog_color_x(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "color").x;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("color", color)).x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyFog_color_y(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "color").y;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("color", color)).y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyFog_color_z(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "color").z;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("color", color)).z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyFog_color_w(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "color").w;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("color", color)).w;
 }
 
 MOONBIT_FFI_EXPORT
@@ -1042,7 +1061,7 @@ double objc2_GLKEffectPropertyFog_color_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
-  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, "color");
+  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, OBJC2_SEL("color", color));
   objc2_set_lane_f64(1, (double)s.y);
   objc2_set_lane_f64(2, (double)s.z);
   objc2_set_lane_f64(3, (double)s.w);
@@ -1052,28 +1071,28 @@ double objc2_GLKEffectPropertyFog_color_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GLKEffectPropertyFog_setColor_(void *obj, double x, double y, double z, double w) {
-  objc2_send_void_struct_GLKVector4(obj, "setColor:", x, y, z, w);
+  objc2_send_void_struct_GLKVector4(obj, OBJC2_SEL("setColor:", setColor:), x, y, z, w);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_GLKBaseEffect_lightModelAmbientColor_x(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "lightModelAmbientColor").x;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("lightModelAmbientColor", lightModelAmbientColor)).x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKBaseEffect_lightModelAmbientColor_y(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "lightModelAmbientColor").y;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("lightModelAmbientColor", lightModelAmbientColor)).y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKBaseEffect_lightModelAmbientColor_z(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "lightModelAmbientColor").z;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("lightModelAmbientColor", lightModelAmbientColor)).z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKBaseEffect_lightModelAmbientColor_w(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "lightModelAmbientColor").w;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("lightModelAmbientColor", lightModelAmbientColor)).w;
 }
 
 MOONBIT_FFI_EXPORT
@@ -1081,7 +1100,7 @@ double objc2_GLKBaseEffect_lightModelAmbientColor_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
-  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, "lightModelAmbientColor");
+  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, OBJC2_SEL("lightModelAmbientColor", lightModelAmbientColor));
   objc2_set_lane_f64(1, (double)s.y);
   objc2_set_lane_f64(2, (double)s.z);
   objc2_set_lane_f64(3, (double)s.w);
@@ -1091,28 +1110,28 @@ double objc2_GLKBaseEffect_lightModelAmbientColor_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GLKBaseEffect_setLightModelAmbientColor_(void *obj, double x, double y, double z, double w) {
-  objc2_send_void_struct_GLKVector4(obj, "setLightModelAmbientColor:", x, y, z, w);
+  objc2_send_void_struct_GLKVector4(obj, OBJC2_SEL("setLightModelAmbientColor:", setLightModelAmbientColor:), x, y, z, w);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_GLKBaseEffect_constantColor_x(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "constantColor").x;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("constantColor", constantColor)).x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKBaseEffect_constantColor_y(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "constantColor").y;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("constantColor", constantColor)).y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKBaseEffect_constantColor_z(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "constantColor").z;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("constantColor", constantColor)).z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKBaseEffect_constantColor_w(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "constantColor").w;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("constantColor", constantColor)).w;
 }
 
 MOONBIT_FFI_EXPORT
@@ -1120,7 +1139,7 @@ double objc2_GLKBaseEffect_constantColor_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
-  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, "constantColor");
+  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, OBJC2_SEL("constantColor", constantColor));
   objc2_set_lane_f64(1, (double)s.y);
   objc2_set_lane_f64(2, (double)s.z);
   objc2_set_lane_f64(3, (double)s.w);
@@ -1130,53 +1149,53 @@ double objc2_GLKBaseEffect_constantColor_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GLKBaseEffect_setConstantColor_(void *obj, double x, double y, double z, double w) {
-  objc2_send_void_struct_GLKVector4(obj, "setConstantColor:", x, y, z, w);
+  objc2_send_void_struct_GLKVector4(obj, OBJC2_SEL("setConstantColor:", setConstantColor:), x, y, z, w);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_GLKReflectionMapEffect_matrix_f0(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix3(obj, "matrix").f0;
+  return (double)objc2_send_struct_GLKMatrix3(obj, OBJC2_SEL("matrix", matrix)).f0;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKReflectionMapEffect_matrix_f1(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix3(obj, "matrix").f1;
+  return (double)objc2_send_struct_GLKMatrix3(obj, OBJC2_SEL("matrix", matrix)).f1;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKReflectionMapEffect_matrix_f2(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix3(obj, "matrix").f2;
+  return (double)objc2_send_struct_GLKMatrix3(obj, OBJC2_SEL("matrix", matrix)).f2;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKReflectionMapEffect_matrix_f3(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix3(obj, "matrix").f3;
+  return (double)objc2_send_struct_GLKMatrix3(obj, OBJC2_SEL("matrix", matrix)).f3;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKReflectionMapEffect_matrix_f4(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix3(obj, "matrix").f4;
+  return (double)objc2_send_struct_GLKMatrix3(obj, OBJC2_SEL("matrix", matrix)).f4;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKReflectionMapEffect_matrix_f5(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix3(obj, "matrix").f5;
+  return (double)objc2_send_struct_GLKMatrix3(obj, OBJC2_SEL("matrix", matrix)).f5;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKReflectionMapEffect_matrix_f6(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix3(obj, "matrix").f6;
+  return (double)objc2_send_struct_GLKMatrix3(obj, OBJC2_SEL("matrix", matrix)).f6;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKReflectionMapEffect_matrix_f7(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix3(obj, "matrix").f7;
+  return (double)objc2_send_struct_GLKMatrix3(obj, OBJC2_SEL("matrix", matrix)).f7;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKReflectionMapEffect_matrix_f8(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix3(obj, "matrix").f8;
+  return (double)objc2_send_struct_GLKMatrix3(obj, OBJC2_SEL("matrix", matrix)).f8;
 }
 
 MOONBIT_FFI_EXPORT
@@ -1189,7 +1208,7 @@ double objc2_GLKReflectionMapEffect_matrix_pack(void *obj) {
   objc2_set_lane_f64(6, 0.0);
   objc2_set_lane_f64(7, 0.0);
   objc2_set_lane_f64(8, 0.0);
-  objc2_struct_GLKMatrix3 s = objc2_send_struct_GLKMatrix3(obj, "matrix");
+  objc2_struct_GLKMatrix3 s = objc2_send_struct_GLKMatrix3(obj, OBJC2_SEL("matrix", matrix));
   objc2_set_lane_f64(1, (double)s.f1);
   objc2_set_lane_f64(2, (double)s.f2);
   objc2_set_lane_f64(3, (double)s.f3);
@@ -1204,30 +1223,30 @@ double objc2_GLKReflectionMapEffect_matrix_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GLKReflectionMapEffect_setMatrix_(void *obj, double f0, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8) {
-  objc2_send_void_struct_GLKMatrix3(obj, "setMatrix:", f0, f1, f2, f3, f4, f5, f6, f7, f8);
+  objc2_send_void_struct_GLKMatrix3(obj, OBJC2_SEL("setMatrix:", setMatrix:), f0, f1, f2, f3, f4, f5, f6, f7, f8);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_GLKSkyboxEffect_center_x(void *obj) {
-  return (double)objc2_send_struct_GLKVector3(obj, "center").x;
+  return (double)objc2_send_struct_GLKVector3(obj, OBJC2_SEL("center", center)).x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKSkyboxEffect_center_y(void *obj) {
-  return (double)objc2_send_struct_GLKVector3(obj, "center").y;
+  return (double)objc2_send_struct_GLKVector3(obj, OBJC2_SEL("center", center)).y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKSkyboxEffect_center_z(void *obj) {
-  return (double)objc2_send_struct_GLKVector3(obj, "center").z;
+  return (double)objc2_send_struct_GLKVector3(obj, OBJC2_SEL("center", center)).z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKSkyboxEffect_center_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
-  objc2_struct_GLKVector3 s = objc2_send_struct_GLKVector3(obj, "center");
+  objc2_struct_GLKVector3 s = objc2_send_struct_GLKVector3(obj, OBJC2_SEL("center", center));
   objc2_set_lane_f64(1, (double)s.y);
   objc2_set_lane_f64(2, (double)s.z);
   return (double)s.x;
@@ -1236,7 +1255,7 @@ double objc2_GLKSkyboxEffect_center_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GLKSkyboxEffect_setCenter_(void *obj, double x, double y, double z) {
-  objc2_send_void_struct_GLKVector3(obj, "setCenter:", x, y, z);
+  objc2_send_void_struct_GLKVector3(obj, OBJC2_SEL("setCenter:", setCenter:), x, y, z);
 }
 
 ///|
@@ -1248,18 +1267,13 @@ void *objc2_GLKTextureLoader_textureWithName_scaleFactor_bundle_options_error_(v
     objc2_c_ = (void *)objc_getClass("GLKTextureLoader");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("textureWithName:scaleFactor:bundle:options:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("textureWithName:scaleFactor:bundle:options:error:", textureWithName:scaleFactor:bundle:options:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, double, void *, void *, void **);
-  void *r = ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(name), scale_factor, objc2_unwrap(bundle), objc2_unwrap(options), &slot);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(name), scale_factor, objc2_unwrap(bundle), objc2_unwrap(options), &slot));
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_ERR_RET(0)
 }
 
@@ -1272,30 +1286,20 @@ void *objc2_GLKTextureLoader_textureWithCGImage_options_error_(void *cg_image, v
     objc2_c_ = (void *)objc_getClass("GLKTextureLoader");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("textureWithCGImage:options:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("textureWithCGImage:options:error:", textureWithCGImage:options:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void **);
-  void *r = ((Send)objc_msgSend)(objc2_c_, objc2_s_, cg_image, objc2_unwrap(options), &slot);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, cg_image, objc2_unwrap(options), &slot));
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_ERR_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GLKTextureLoader_textureWithName_scaleFactor_bundle_options_queue_completionHandler_(void *obj, void *name, double scale_factor, void *bundle, void *options, void *queue, void *block) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("textureWithName:scaleFactor:bundle:options:queue:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("textureWithName:scaleFactor:bundle:options:queue:completionHandler:", textureWithName:scaleFactor:bundle:options:queue:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(name), scale_factor, objc2_unwrap(bundle), objc2_unwrap(options), objc2_unwrap(queue), objc2_unwrap(block));
@@ -1305,12 +1309,7 @@ void objc2_GLKTextureLoader_textureWithName_scaleFactor_bundle_options_queue_com
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GLKTextureLoader_textureWithCGImage_options_queue_completionHandler_(void *obj, void *cg_image, void *options, void *queue, void *block) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("textureWithCGImage:options:queue:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("textureWithCGImage:options:queue:completionHandler:", textureWithCGImage:options:queue:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, cg_image, objc2_unwrap(options), objc2_unwrap(queue), objc2_unwrap(block));
@@ -1326,12 +1325,7 @@ int64_t objc2_GLKView_userInterfaceLayoutDirectionForSemanticContentAttribute_(i
     objc2_c_ = (void *)objc_getClass("GLKView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:", userInterfaceLayoutDirectionForSemanticContentAttribute:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, attribute);
@@ -1347,12 +1341,7 @@ int64_t objc2_GLKView_userInterfaceLayoutDirectionForSemanticContentAttribute_re
     objc2_c_ = (void *)objc_getClass("GLKView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:", userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, semantic_content_attribute, layout_direction);
@@ -1368,12 +1357,7 @@ void objc2_GLKView_animateWithDuration_delay_options_animations_completion_(doub
     objc2_c_ = (void *)objc_getClass("GLKView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:options:animations:completion:", animateWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -1389,12 +1373,7 @@ void objc2_GLKView_animateWithDuration_animations_completion_(double duration, v
     objc2_c_ = (void *)objc_getClass("GLKView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:completion:", animateWithDuration:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -1410,12 +1389,7 @@ void objc2_GLKView_animateWithDuration_animations_(double duration, void *animat
     objc2_c_ = (void *)objc_getClass("GLKView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:", animateWithDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations));
@@ -1431,12 +1405,7 @@ void objc2_GLKView_animateWithSpringDuration_bounce_initialSpringVelocity_delay_
     objc2_c_ = (void *)objc_getClass("GLKView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:", animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, bounce, velocity, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -1452,12 +1421,7 @@ void objc2_GLKView_animateWithDuration_delay_usingSpringWithDamping_initialSprin
     objc2_c_ = (void *)objc_getClass("GLKView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:", animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, damping_ratio, velocity, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -1473,12 +1437,7 @@ void objc2_GLKView_transitionWithView_duration_options_animations_completion_(vo
     objc2_c_ = (void *)objc_getClass("GLKView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionWithView:duration:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionWithView:duration:options:animations:completion:", transitionWithView:duration:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(view), duration, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -1494,12 +1453,7 @@ void objc2_GLKView_transitionFromView_toView_duration_options_completion_(void *
     objc2_c_ = (void *)objc_getClass("GLKView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionFromView:toView:duration:options:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionFromView:toView:duration:options:completion:", transitionFromView:toView:duration:options:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, double, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(from_view), objc2_unwrap(to_view), duration, (uint64_t)options, objc2_unwrap(completion));
@@ -1515,12 +1469,7 @@ void objc2_GLKView_performSystemAnimation_onViews_options_animations_completion_
     objc2_c_ = (void *)objc_getClass("GLKView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("performSystemAnimation:onViews:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("performSystemAnimation:onViews:options:animations:completion:", performSystemAnimation:onViews:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, void *, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)animation, objc2_unwrap(views), (uint64_t)options, objc2_unwrap(parallel_animations), objc2_unwrap(completion));
@@ -1536,15 +1485,10 @@ void objc2_GLKView_modifyAnimationsWithRepeatCount_autoreverses_animations_(doub
     objc2_c_ = (void *)objc_getClass("GLKView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("modifyAnimationsWithRepeatCount:autoreverses:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("modifyAnimationsWithRepeatCount:autoreverses:animations:", modifyAnimationsWithRepeatCount:autoreverses:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, objc2_BOOL, void *);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)autoreverses, objc2_unwrap(animations));
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)(autoreverses != 0), objc2_unwrap(animations));
   OBJC2_END_CATCH_VOID
 }
 
@@ -1557,12 +1501,7 @@ void objc2_GLKView_animateKeyframesWithDuration_delay_options_animations_complet
     objc2_c_ = (void *)objc_getClass("GLKView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateKeyframesWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateKeyframesWithDuration:delay:options:animations:completion:", animateKeyframesWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -1578,12 +1517,7 @@ void objc2_GLKView_addKeyframeWithRelativeStartTime_relativeDuration_animations_
     objc2_c_ = (void *)objc_getClass("GLKView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addKeyframeWithRelativeStartTime:relativeDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addKeyframeWithRelativeStartTime:relativeDuration:animations:", addKeyframeWithRelativeStartTime:relativeDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, frame_start_time, frame_duration, objc2_unwrap(animations));
@@ -1599,12 +1533,7 @@ void objc2_GLKView_beginAnimations_context_(void *animation_id, void *context) {
     objc2_c_ = (void *)objc_getClass("GLKView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("beginAnimations:context:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("beginAnimations:context:", beginAnimations:context:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(animation_id), context);
@@ -1620,12 +1549,7 @@ void objc2_GLKView_setAnimationWillStartSelector_(void *selector) {
     objc2_c_ = (void *)objc_getClass("GLKView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationWillStartSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationWillStartSelector:", setAnimationWillStartSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -1641,12 +1565,7 @@ void objc2_GLKView_setAnimationDidStopSelector_(void *selector) {
     objc2_c_ = (void *)objc_getClass("GLKView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDidStopSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDidStopSelector:", setAnimationDidStopSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -1662,12 +1581,7 @@ void objc2_GLKView_setAnimationDuration_(double duration) {
     objc2_c_ = (void *)objc_getClass("GLKView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDuration:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDuration:", setAnimationDuration:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration);
@@ -1683,12 +1597,7 @@ void objc2_GLKView_setAnimationDelay_(double delay) {
     objc2_c_ = (void *)objc_getClass("GLKView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDelay:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDelay:", setAnimationDelay:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, delay);
@@ -1704,12 +1613,7 @@ void objc2_GLKView_setAnimationRepeatCount_(double repeat_count) {
     objc2_c_ = (void *)objc_getClass("GLKView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationRepeatCount:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationRepeatCount:", setAnimationRepeatCount:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, float);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)repeat_count);
@@ -1725,15 +1629,10 @@ void objc2_GLKView_setAnimationTransition_forView_cache_(int64_t transition, voi
     objc2_c_ = (void *)objc_getClass("GLKView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationTransition:forView:cache:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationTransition:forView:cache:", setAnimationTransition:forView:cache:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, void *, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)cache);
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)(cache != 0));
   OBJC2_END_CATCH_VOID
 }
 
@@ -4472,20 +4371,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -4515,13 +4445,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
-
 typedef struct {
   float f0;
   float f1;
@@ -4542,14 +4465,14 @@ typedef struct {
 } objc2_struct_GLKMatrix4;
 
 ///|
-static objc2_struct_GLKMatrix4 objc2_send_struct_GLKMatrix4(void *obj, const char *sel) {
+static objc2_struct_GLKMatrix4 objc2_send_struct_GLKMatrix4(void *obj, void *sel) {
   OBJC2_TRY
   typedef objc2_struct_GLKMatrix4 (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel));
+  return OBJC2_SEND_STRUCT(objc2_struct_GLKMatrix4, Send, objc2_unwrap(obj), sel);
   OBJC2_END_CATCH_ZERO(objc2_struct_GLKMatrix4)
 }
 
-static void objc2_send_void_struct_GLKMatrix4(void *obj, const char *sel, double f0, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12, double f13, double f14, double f15) {
+static void objc2_send_void_struct_GLKMatrix4(void *obj, void *sel, double f0, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12, double f13, double f14, double f15) {
   objc2_struct_GLKMatrix4 s;
   s.f0 = (float)f0;
   s.f1 = (float)f1;
@@ -4569,7 +4492,7 @@ static void objc2_send_void_struct_GLKMatrix4(void *obj, const char *sel, double
   s.f15 = (float)f15;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, objc2_struct_GLKMatrix4);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel), s);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), sel, s);
   OBJC2_END_CATCH_VOID
 }
 
@@ -4587,14 +4510,14 @@ typedef struct {
 } objc2_struct_GLKMatrix3;
 
 ///|
-static objc2_struct_GLKMatrix3 objc2_send_struct_GLKMatrix3(void *obj, const char *sel) {
+static objc2_struct_GLKMatrix3 objc2_send_struct_GLKMatrix3(void *obj, void *sel) {
   OBJC2_TRY
   typedef objc2_struct_GLKMatrix3 (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel));
+  return OBJC2_SEND_STRUCT(objc2_struct_GLKMatrix3, Send, objc2_unwrap(obj), sel);
   OBJC2_END_CATCH_ZERO(objc2_struct_GLKMatrix3)
 }
 
-static void objc2_send_void_struct_GLKMatrix3(void *obj, const char *sel, double f0, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8) {
+static void objc2_send_void_struct_GLKMatrix3(void *obj, void *sel, double f0, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8) {
   objc2_struct_GLKMatrix3 s;
   s.f0 = (float)f0;
   s.f1 = (float)f1;
@@ -4607,7 +4530,7 @@ static void objc2_send_void_struct_GLKMatrix3(void *obj, const char *sel, double
   s.f8 = (float)f8;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, objc2_struct_GLKMatrix3);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel), s);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), sel, s);
   OBJC2_END_CATCH_VOID
 }
 
@@ -4620,14 +4543,14 @@ typedef struct {
 } objc2_struct_GLKVector4;
 
 ///|
-static objc2_struct_GLKVector4 objc2_send_struct_GLKVector4(void *obj, const char *sel) {
+static objc2_struct_GLKVector4 objc2_send_struct_GLKVector4(void *obj, void *sel) {
   OBJC2_TRY
   typedef objc2_struct_GLKVector4 (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel));
+  return OBJC2_SEND_STRUCT(objc2_struct_GLKVector4, Send, objc2_unwrap(obj), sel);
   OBJC2_END_CATCH_ZERO(objc2_struct_GLKVector4)
 }
 
-static void objc2_send_void_struct_GLKVector4(void *obj, const char *sel, double x, double y, double z, double w) {
+static void objc2_send_void_struct_GLKVector4(void *obj, void *sel, double x, double y, double z, double w) {
   objc2_struct_GLKVector4 s;
   s.x = (float)x;
   s.y = (float)y;
@@ -4635,7 +4558,7 @@ static void objc2_send_void_struct_GLKVector4(void *obj, const char *sel, double
   s.w = (float)w;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, objc2_struct_GLKVector4);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel), s);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), sel, s);
   OBJC2_END_CATCH_VOID
 }
 
@@ -4647,21 +4570,21 @@ typedef struct {
 } objc2_struct_GLKVector3;
 
 ///|
-static objc2_struct_GLKVector3 objc2_send_struct_GLKVector3(void *obj, const char *sel) {
+static objc2_struct_GLKVector3 objc2_send_struct_GLKVector3(void *obj, void *sel) {
   OBJC2_TRY
   typedef objc2_struct_GLKVector3 (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel));
+  return OBJC2_SEND_STRUCT(objc2_struct_GLKVector3, Send, objc2_unwrap(obj), sel);
   OBJC2_END_CATCH_ZERO(objc2_struct_GLKVector3)
 }
 
-static void objc2_send_void_struct_GLKVector3(void *obj, const char *sel, double x, double y, double z) {
+static void objc2_send_void_struct_GLKVector3(void *obj, void *sel, double x, double y, double z) {
   objc2_struct_GLKVector3 s;
   s.x = (float)x;
   s.y = (float)y;
   s.z = (float)z;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, objc2_struct_GLKVector3);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel), s);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), sel, s);
   OBJC2_END_CATCH_VOID
 }
 
@@ -4794,12 +4717,7 @@ void *objc2_GLKMesh_newMeshesFromAsset_sourceMeshes_error_(void *asset, void *so
     objc2_c_ = (void *)objc_getClass("GLKMesh");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("newMeshesFromAsset:sourceMeshes:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("newMeshesFromAsset:sourceMeshes:error:", newMeshesFromAsset:sourceMeshes:error:);
   void *out_slot_0 = objc2_unwrap(source_meshes);
   void *slot = 0;
   OBJC2_TRY
@@ -4814,82 +4732,82 @@ void *objc2_GLKMesh_newMeshesFromAsset_sourceMeshes_error_(void *asset, void *so
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_modelviewMatrix_f0(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "modelviewMatrix").f0;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("modelviewMatrix", modelviewMatrix)).f0;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_modelviewMatrix_f1(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "modelviewMatrix").f1;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("modelviewMatrix", modelviewMatrix)).f1;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_modelviewMatrix_f2(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "modelviewMatrix").f2;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("modelviewMatrix", modelviewMatrix)).f2;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_modelviewMatrix_f3(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "modelviewMatrix").f3;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("modelviewMatrix", modelviewMatrix)).f3;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_modelviewMatrix_f4(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "modelviewMatrix").f4;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("modelviewMatrix", modelviewMatrix)).f4;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_modelviewMatrix_f5(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "modelviewMatrix").f5;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("modelviewMatrix", modelviewMatrix)).f5;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_modelviewMatrix_f6(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "modelviewMatrix").f6;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("modelviewMatrix", modelviewMatrix)).f6;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_modelviewMatrix_f7(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "modelviewMatrix").f7;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("modelviewMatrix", modelviewMatrix)).f7;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_modelviewMatrix_f8(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "modelviewMatrix").f8;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("modelviewMatrix", modelviewMatrix)).f8;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_modelviewMatrix_f9(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "modelviewMatrix").f9;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("modelviewMatrix", modelviewMatrix)).f9;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_modelviewMatrix_f10(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "modelviewMatrix").f10;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("modelviewMatrix", modelviewMatrix)).f10;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_modelviewMatrix_f11(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "modelviewMatrix").f11;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("modelviewMatrix", modelviewMatrix)).f11;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_modelviewMatrix_f12(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "modelviewMatrix").f12;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("modelviewMatrix", modelviewMatrix)).f12;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_modelviewMatrix_f13(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "modelviewMatrix").f13;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("modelviewMatrix", modelviewMatrix)).f13;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_modelviewMatrix_f14(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "modelviewMatrix").f14;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("modelviewMatrix", modelviewMatrix)).f14;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_modelviewMatrix_f15(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "modelviewMatrix").f15;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("modelviewMatrix", modelviewMatrix)).f15;
 }
 
 MOONBIT_FFI_EXPORT
@@ -4909,7 +4827,7 @@ double objc2_GLKEffectPropertyTransform_modelviewMatrix_pack(void *obj) {
   objc2_set_lane_f64(13, 0.0);
   objc2_set_lane_f64(14, 0.0);
   objc2_set_lane_f64(15, 0.0);
-  objc2_struct_GLKMatrix4 s = objc2_send_struct_GLKMatrix4(obj, "modelviewMatrix");
+  objc2_struct_GLKMatrix4 s = objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("modelviewMatrix", modelviewMatrix));
   objc2_set_lane_f64(1, (double)s.f1);
   objc2_set_lane_f64(2, (double)s.f2);
   objc2_set_lane_f64(3, (double)s.f3);
@@ -4931,88 +4849,88 @@ double objc2_GLKEffectPropertyTransform_modelviewMatrix_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GLKEffectPropertyTransform_setModelviewMatrix_(void *obj, double f0, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12, double f13, double f14, double f15) {
-  objc2_send_void_struct_GLKMatrix4(obj, "setModelviewMatrix:", f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14, f15);
+  objc2_send_void_struct_GLKMatrix4(obj, OBJC2_SEL("setModelviewMatrix:", setModelviewMatrix:), f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14, f15);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_projectionMatrix_f0(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "projectionMatrix").f0;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).f0;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_projectionMatrix_f1(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "projectionMatrix").f1;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).f1;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_projectionMatrix_f2(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "projectionMatrix").f2;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).f2;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_projectionMatrix_f3(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "projectionMatrix").f3;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).f3;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_projectionMatrix_f4(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "projectionMatrix").f4;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).f4;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_projectionMatrix_f5(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "projectionMatrix").f5;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).f5;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_projectionMatrix_f6(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "projectionMatrix").f6;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).f6;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_projectionMatrix_f7(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "projectionMatrix").f7;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).f7;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_projectionMatrix_f8(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "projectionMatrix").f8;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).f8;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_projectionMatrix_f9(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "projectionMatrix").f9;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).f9;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_projectionMatrix_f10(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "projectionMatrix").f10;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).f10;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_projectionMatrix_f11(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "projectionMatrix").f11;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).f11;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_projectionMatrix_f12(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "projectionMatrix").f12;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).f12;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_projectionMatrix_f13(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "projectionMatrix").f13;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).f13;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_projectionMatrix_f14(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "projectionMatrix").f14;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).f14;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_projectionMatrix_f15(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix4(obj, "projectionMatrix").f15;
+  return (double)objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix)).f15;
 }
 
 MOONBIT_FFI_EXPORT
@@ -5032,7 +4950,7 @@ double objc2_GLKEffectPropertyTransform_projectionMatrix_pack(void *obj) {
   objc2_set_lane_f64(13, 0.0);
   objc2_set_lane_f64(14, 0.0);
   objc2_set_lane_f64(15, 0.0);
-  objc2_struct_GLKMatrix4 s = objc2_send_struct_GLKMatrix4(obj, "projectionMatrix");
+  objc2_struct_GLKMatrix4 s = objc2_send_struct_GLKMatrix4(obj, OBJC2_SEL("projectionMatrix", projectionMatrix));
   objc2_set_lane_f64(1, (double)s.f1);
   objc2_set_lane_f64(2, (double)s.f2);
   objc2_set_lane_f64(3, (double)s.f3);
@@ -5054,53 +4972,53 @@ double objc2_GLKEffectPropertyTransform_projectionMatrix_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GLKEffectPropertyTransform_setProjectionMatrix_(void *obj, double f0, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12, double f13, double f14, double f15) {
-  objc2_send_void_struct_GLKMatrix4(obj, "setProjectionMatrix:", f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14, f15);
+  objc2_send_void_struct_GLKMatrix4(obj, OBJC2_SEL("setProjectionMatrix:", setProjectionMatrix:), f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14, f15);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_normalMatrix_f0(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix3(obj, "normalMatrix").f0;
+  return (double)objc2_send_struct_GLKMatrix3(obj, OBJC2_SEL("normalMatrix", normalMatrix)).f0;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_normalMatrix_f1(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix3(obj, "normalMatrix").f1;
+  return (double)objc2_send_struct_GLKMatrix3(obj, OBJC2_SEL("normalMatrix", normalMatrix)).f1;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_normalMatrix_f2(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix3(obj, "normalMatrix").f2;
+  return (double)objc2_send_struct_GLKMatrix3(obj, OBJC2_SEL("normalMatrix", normalMatrix)).f2;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_normalMatrix_f3(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix3(obj, "normalMatrix").f3;
+  return (double)objc2_send_struct_GLKMatrix3(obj, OBJC2_SEL("normalMatrix", normalMatrix)).f3;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_normalMatrix_f4(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix3(obj, "normalMatrix").f4;
+  return (double)objc2_send_struct_GLKMatrix3(obj, OBJC2_SEL("normalMatrix", normalMatrix)).f4;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_normalMatrix_f5(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix3(obj, "normalMatrix").f5;
+  return (double)objc2_send_struct_GLKMatrix3(obj, OBJC2_SEL("normalMatrix", normalMatrix)).f5;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_normalMatrix_f6(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix3(obj, "normalMatrix").f6;
+  return (double)objc2_send_struct_GLKMatrix3(obj, OBJC2_SEL("normalMatrix", normalMatrix)).f6;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_normalMatrix_f7(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix3(obj, "normalMatrix").f7;
+  return (double)objc2_send_struct_GLKMatrix3(obj, OBJC2_SEL("normalMatrix", normalMatrix)).f7;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyTransform_normalMatrix_f8(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix3(obj, "normalMatrix").f8;
+  return (double)objc2_send_struct_GLKMatrix3(obj, OBJC2_SEL("normalMatrix", normalMatrix)).f8;
 }
 
 MOONBIT_FFI_EXPORT
@@ -5113,7 +5031,7 @@ double objc2_GLKEffectPropertyTransform_normalMatrix_pack(void *obj) {
   objc2_set_lane_f64(6, 0.0);
   objc2_set_lane_f64(7, 0.0);
   objc2_set_lane_f64(8, 0.0);
-  objc2_struct_GLKMatrix3 s = objc2_send_struct_GLKMatrix3(obj, "normalMatrix");
+  objc2_struct_GLKMatrix3 s = objc2_send_struct_GLKMatrix3(obj, OBJC2_SEL("normalMatrix", normalMatrix));
   objc2_set_lane_f64(1, (double)s.f1);
   objc2_set_lane_f64(2, (double)s.f2);
   objc2_set_lane_f64(3, (double)s.f3);
@@ -5128,22 +5046,22 @@ double objc2_GLKEffectPropertyTransform_normalMatrix_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyLight_position_x(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "position").x;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("position", position)).x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyLight_position_y(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "position").y;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("position", position)).y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyLight_position_z(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "position").z;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("position", position)).z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyLight_position_w(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "position").w;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("position", position)).w;
 }
 
 MOONBIT_FFI_EXPORT
@@ -5151,7 +5069,7 @@ double objc2_GLKEffectPropertyLight_position_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
-  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, "position");
+  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, OBJC2_SEL("position", position));
   objc2_set_lane_f64(1, (double)s.y);
   objc2_set_lane_f64(2, (double)s.z);
   objc2_set_lane_f64(3, (double)s.w);
@@ -5161,28 +5079,28 @@ double objc2_GLKEffectPropertyLight_position_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GLKEffectPropertyLight_setPosition_(void *obj, double x, double y, double z, double w) {
-  objc2_send_void_struct_GLKVector4(obj, "setPosition:", x, y, z, w);
+  objc2_send_void_struct_GLKVector4(obj, OBJC2_SEL("setPosition:", setPosition:), x, y, z, w);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyLight_ambientColor_x(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "ambientColor").x;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("ambientColor", ambientColor)).x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyLight_ambientColor_y(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "ambientColor").y;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("ambientColor", ambientColor)).y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyLight_ambientColor_z(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "ambientColor").z;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("ambientColor", ambientColor)).z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyLight_ambientColor_w(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "ambientColor").w;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("ambientColor", ambientColor)).w;
 }
 
 MOONBIT_FFI_EXPORT
@@ -5190,7 +5108,7 @@ double objc2_GLKEffectPropertyLight_ambientColor_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
-  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, "ambientColor");
+  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, OBJC2_SEL("ambientColor", ambientColor));
   objc2_set_lane_f64(1, (double)s.y);
   objc2_set_lane_f64(2, (double)s.z);
   objc2_set_lane_f64(3, (double)s.w);
@@ -5200,28 +5118,28 @@ double objc2_GLKEffectPropertyLight_ambientColor_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GLKEffectPropertyLight_setAmbientColor_(void *obj, double x, double y, double z, double w) {
-  objc2_send_void_struct_GLKVector4(obj, "setAmbientColor:", x, y, z, w);
+  objc2_send_void_struct_GLKVector4(obj, OBJC2_SEL("setAmbientColor:", setAmbientColor:), x, y, z, w);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyLight_diffuseColor_x(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "diffuseColor").x;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("diffuseColor", diffuseColor)).x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyLight_diffuseColor_y(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "diffuseColor").y;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("diffuseColor", diffuseColor)).y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyLight_diffuseColor_z(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "diffuseColor").z;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("diffuseColor", diffuseColor)).z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyLight_diffuseColor_w(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "diffuseColor").w;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("diffuseColor", diffuseColor)).w;
 }
 
 MOONBIT_FFI_EXPORT
@@ -5229,7 +5147,7 @@ double objc2_GLKEffectPropertyLight_diffuseColor_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
-  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, "diffuseColor");
+  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, OBJC2_SEL("diffuseColor", diffuseColor));
   objc2_set_lane_f64(1, (double)s.y);
   objc2_set_lane_f64(2, (double)s.z);
   objc2_set_lane_f64(3, (double)s.w);
@@ -5239,28 +5157,28 @@ double objc2_GLKEffectPropertyLight_diffuseColor_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GLKEffectPropertyLight_setDiffuseColor_(void *obj, double x, double y, double z, double w) {
-  objc2_send_void_struct_GLKVector4(obj, "setDiffuseColor:", x, y, z, w);
+  objc2_send_void_struct_GLKVector4(obj, OBJC2_SEL("setDiffuseColor:", setDiffuseColor:), x, y, z, w);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyLight_specularColor_x(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "specularColor").x;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("specularColor", specularColor)).x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyLight_specularColor_y(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "specularColor").y;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("specularColor", specularColor)).y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyLight_specularColor_z(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "specularColor").z;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("specularColor", specularColor)).z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyLight_specularColor_w(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "specularColor").w;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("specularColor", specularColor)).w;
 }
 
 MOONBIT_FFI_EXPORT
@@ -5268,7 +5186,7 @@ double objc2_GLKEffectPropertyLight_specularColor_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
-  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, "specularColor");
+  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, OBJC2_SEL("specularColor", specularColor));
   objc2_set_lane_f64(1, (double)s.y);
   objc2_set_lane_f64(2, (double)s.z);
   objc2_set_lane_f64(3, (double)s.w);
@@ -5278,30 +5196,30 @@ double objc2_GLKEffectPropertyLight_specularColor_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GLKEffectPropertyLight_setSpecularColor_(void *obj, double x, double y, double z, double w) {
-  objc2_send_void_struct_GLKVector4(obj, "setSpecularColor:", x, y, z, w);
+  objc2_send_void_struct_GLKVector4(obj, OBJC2_SEL("setSpecularColor:", setSpecularColor:), x, y, z, w);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyLight_spotDirection_x(void *obj) {
-  return (double)objc2_send_struct_GLKVector3(obj, "spotDirection").x;
+  return (double)objc2_send_struct_GLKVector3(obj, OBJC2_SEL("spotDirection", spotDirection)).x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyLight_spotDirection_y(void *obj) {
-  return (double)objc2_send_struct_GLKVector3(obj, "spotDirection").y;
+  return (double)objc2_send_struct_GLKVector3(obj, OBJC2_SEL("spotDirection", spotDirection)).y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyLight_spotDirection_z(void *obj) {
-  return (double)objc2_send_struct_GLKVector3(obj, "spotDirection").z;
+  return (double)objc2_send_struct_GLKVector3(obj, OBJC2_SEL("spotDirection", spotDirection)).z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyLight_spotDirection_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
-  objc2_struct_GLKVector3 s = objc2_send_struct_GLKVector3(obj, "spotDirection");
+  objc2_struct_GLKVector3 s = objc2_send_struct_GLKVector3(obj, OBJC2_SEL("spotDirection", spotDirection));
   objc2_set_lane_f64(1, (double)s.y);
   objc2_set_lane_f64(2, (double)s.z);
   return (double)s.x;
@@ -5310,28 +5228,28 @@ double objc2_GLKEffectPropertyLight_spotDirection_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GLKEffectPropertyLight_setSpotDirection_(void *obj, double x, double y, double z) {
-  objc2_send_void_struct_GLKVector3(obj, "setSpotDirection:", x, y, z);
+  objc2_send_void_struct_GLKVector3(obj, OBJC2_SEL("setSpotDirection:", setSpotDirection:), x, y, z);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyMaterial_ambientColor_x(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "ambientColor").x;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("ambientColor", ambientColor)).x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyMaterial_ambientColor_y(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "ambientColor").y;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("ambientColor", ambientColor)).y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyMaterial_ambientColor_z(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "ambientColor").z;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("ambientColor", ambientColor)).z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyMaterial_ambientColor_w(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "ambientColor").w;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("ambientColor", ambientColor)).w;
 }
 
 MOONBIT_FFI_EXPORT
@@ -5339,7 +5257,7 @@ double objc2_GLKEffectPropertyMaterial_ambientColor_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
-  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, "ambientColor");
+  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, OBJC2_SEL("ambientColor", ambientColor));
   objc2_set_lane_f64(1, (double)s.y);
   objc2_set_lane_f64(2, (double)s.z);
   objc2_set_lane_f64(3, (double)s.w);
@@ -5349,28 +5267,28 @@ double objc2_GLKEffectPropertyMaterial_ambientColor_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GLKEffectPropertyMaterial_setAmbientColor_(void *obj, double x, double y, double z, double w) {
-  objc2_send_void_struct_GLKVector4(obj, "setAmbientColor:", x, y, z, w);
+  objc2_send_void_struct_GLKVector4(obj, OBJC2_SEL("setAmbientColor:", setAmbientColor:), x, y, z, w);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyMaterial_diffuseColor_x(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "diffuseColor").x;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("diffuseColor", diffuseColor)).x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyMaterial_diffuseColor_y(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "diffuseColor").y;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("diffuseColor", diffuseColor)).y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyMaterial_diffuseColor_z(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "diffuseColor").z;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("diffuseColor", diffuseColor)).z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyMaterial_diffuseColor_w(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "diffuseColor").w;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("diffuseColor", diffuseColor)).w;
 }
 
 MOONBIT_FFI_EXPORT
@@ -5378,7 +5296,7 @@ double objc2_GLKEffectPropertyMaterial_diffuseColor_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
-  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, "diffuseColor");
+  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, OBJC2_SEL("diffuseColor", diffuseColor));
   objc2_set_lane_f64(1, (double)s.y);
   objc2_set_lane_f64(2, (double)s.z);
   objc2_set_lane_f64(3, (double)s.w);
@@ -5388,28 +5306,28 @@ double objc2_GLKEffectPropertyMaterial_diffuseColor_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GLKEffectPropertyMaterial_setDiffuseColor_(void *obj, double x, double y, double z, double w) {
-  objc2_send_void_struct_GLKVector4(obj, "setDiffuseColor:", x, y, z, w);
+  objc2_send_void_struct_GLKVector4(obj, OBJC2_SEL("setDiffuseColor:", setDiffuseColor:), x, y, z, w);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyMaterial_specularColor_x(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "specularColor").x;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("specularColor", specularColor)).x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyMaterial_specularColor_y(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "specularColor").y;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("specularColor", specularColor)).y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyMaterial_specularColor_z(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "specularColor").z;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("specularColor", specularColor)).z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyMaterial_specularColor_w(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "specularColor").w;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("specularColor", specularColor)).w;
 }
 
 MOONBIT_FFI_EXPORT
@@ -5417,7 +5335,7 @@ double objc2_GLKEffectPropertyMaterial_specularColor_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
-  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, "specularColor");
+  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, OBJC2_SEL("specularColor", specularColor));
   objc2_set_lane_f64(1, (double)s.y);
   objc2_set_lane_f64(2, (double)s.z);
   objc2_set_lane_f64(3, (double)s.w);
@@ -5427,28 +5345,28 @@ double objc2_GLKEffectPropertyMaterial_specularColor_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GLKEffectPropertyMaterial_setSpecularColor_(void *obj, double x, double y, double z, double w) {
-  objc2_send_void_struct_GLKVector4(obj, "setSpecularColor:", x, y, z, w);
+  objc2_send_void_struct_GLKVector4(obj, OBJC2_SEL("setSpecularColor:", setSpecularColor:), x, y, z, w);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyMaterial_emissiveColor_x(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "emissiveColor").x;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("emissiveColor", emissiveColor)).x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyMaterial_emissiveColor_y(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "emissiveColor").y;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("emissiveColor", emissiveColor)).y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyMaterial_emissiveColor_z(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "emissiveColor").z;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("emissiveColor", emissiveColor)).z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyMaterial_emissiveColor_w(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "emissiveColor").w;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("emissiveColor", emissiveColor)).w;
 }
 
 MOONBIT_FFI_EXPORT
@@ -5456,7 +5374,7 @@ double objc2_GLKEffectPropertyMaterial_emissiveColor_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
-  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, "emissiveColor");
+  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, OBJC2_SEL("emissiveColor", emissiveColor));
   objc2_set_lane_f64(1, (double)s.y);
   objc2_set_lane_f64(2, (double)s.z);
   objc2_set_lane_f64(3, (double)s.w);
@@ -5466,28 +5384,28 @@ double objc2_GLKEffectPropertyMaterial_emissiveColor_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GLKEffectPropertyMaterial_setEmissiveColor_(void *obj, double x, double y, double z, double w) {
-  objc2_send_void_struct_GLKVector4(obj, "setEmissiveColor:", x, y, z, w);
+  objc2_send_void_struct_GLKVector4(obj, OBJC2_SEL("setEmissiveColor:", setEmissiveColor:), x, y, z, w);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyFog_color_x(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "color").x;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("color", color)).x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyFog_color_y(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "color").y;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("color", color)).y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyFog_color_z(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "color").z;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("color", color)).z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKEffectPropertyFog_color_w(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "color").w;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("color", color)).w;
 }
 
 MOONBIT_FFI_EXPORT
@@ -5495,7 +5413,7 @@ double objc2_GLKEffectPropertyFog_color_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
-  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, "color");
+  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, OBJC2_SEL("color", color));
   objc2_set_lane_f64(1, (double)s.y);
   objc2_set_lane_f64(2, (double)s.z);
   objc2_set_lane_f64(3, (double)s.w);
@@ -5505,28 +5423,28 @@ double objc2_GLKEffectPropertyFog_color_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GLKEffectPropertyFog_setColor_(void *obj, double x, double y, double z, double w) {
-  objc2_send_void_struct_GLKVector4(obj, "setColor:", x, y, z, w);
+  objc2_send_void_struct_GLKVector4(obj, OBJC2_SEL("setColor:", setColor:), x, y, z, w);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_GLKBaseEffect_lightModelAmbientColor_x(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "lightModelAmbientColor").x;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("lightModelAmbientColor", lightModelAmbientColor)).x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKBaseEffect_lightModelAmbientColor_y(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "lightModelAmbientColor").y;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("lightModelAmbientColor", lightModelAmbientColor)).y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKBaseEffect_lightModelAmbientColor_z(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "lightModelAmbientColor").z;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("lightModelAmbientColor", lightModelAmbientColor)).z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKBaseEffect_lightModelAmbientColor_w(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "lightModelAmbientColor").w;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("lightModelAmbientColor", lightModelAmbientColor)).w;
 }
 
 MOONBIT_FFI_EXPORT
@@ -5534,7 +5452,7 @@ double objc2_GLKBaseEffect_lightModelAmbientColor_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
-  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, "lightModelAmbientColor");
+  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, OBJC2_SEL("lightModelAmbientColor", lightModelAmbientColor));
   objc2_set_lane_f64(1, (double)s.y);
   objc2_set_lane_f64(2, (double)s.z);
   objc2_set_lane_f64(3, (double)s.w);
@@ -5544,28 +5462,28 @@ double objc2_GLKBaseEffect_lightModelAmbientColor_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GLKBaseEffect_setLightModelAmbientColor_(void *obj, double x, double y, double z, double w) {
-  objc2_send_void_struct_GLKVector4(obj, "setLightModelAmbientColor:", x, y, z, w);
+  objc2_send_void_struct_GLKVector4(obj, OBJC2_SEL("setLightModelAmbientColor:", setLightModelAmbientColor:), x, y, z, w);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_GLKBaseEffect_constantColor_x(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "constantColor").x;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("constantColor", constantColor)).x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKBaseEffect_constantColor_y(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "constantColor").y;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("constantColor", constantColor)).y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKBaseEffect_constantColor_z(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "constantColor").z;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("constantColor", constantColor)).z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKBaseEffect_constantColor_w(void *obj) {
-  return (double)objc2_send_struct_GLKVector4(obj, "constantColor").w;
+  return (double)objc2_send_struct_GLKVector4(obj, OBJC2_SEL("constantColor", constantColor)).w;
 }
 
 MOONBIT_FFI_EXPORT
@@ -5573,7 +5491,7 @@ double objc2_GLKBaseEffect_constantColor_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
-  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, "constantColor");
+  objc2_struct_GLKVector4 s = objc2_send_struct_GLKVector4(obj, OBJC2_SEL("constantColor", constantColor));
   objc2_set_lane_f64(1, (double)s.y);
   objc2_set_lane_f64(2, (double)s.z);
   objc2_set_lane_f64(3, (double)s.w);
@@ -5583,53 +5501,53 @@ double objc2_GLKBaseEffect_constantColor_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GLKBaseEffect_setConstantColor_(void *obj, double x, double y, double z, double w) {
-  objc2_send_void_struct_GLKVector4(obj, "setConstantColor:", x, y, z, w);
+  objc2_send_void_struct_GLKVector4(obj, OBJC2_SEL("setConstantColor:", setConstantColor:), x, y, z, w);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_GLKReflectionMapEffect_matrix_f0(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix3(obj, "matrix").f0;
+  return (double)objc2_send_struct_GLKMatrix3(obj, OBJC2_SEL("matrix", matrix)).f0;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKReflectionMapEffect_matrix_f1(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix3(obj, "matrix").f1;
+  return (double)objc2_send_struct_GLKMatrix3(obj, OBJC2_SEL("matrix", matrix)).f1;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKReflectionMapEffect_matrix_f2(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix3(obj, "matrix").f2;
+  return (double)objc2_send_struct_GLKMatrix3(obj, OBJC2_SEL("matrix", matrix)).f2;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKReflectionMapEffect_matrix_f3(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix3(obj, "matrix").f3;
+  return (double)objc2_send_struct_GLKMatrix3(obj, OBJC2_SEL("matrix", matrix)).f3;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKReflectionMapEffect_matrix_f4(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix3(obj, "matrix").f4;
+  return (double)objc2_send_struct_GLKMatrix3(obj, OBJC2_SEL("matrix", matrix)).f4;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKReflectionMapEffect_matrix_f5(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix3(obj, "matrix").f5;
+  return (double)objc2_send_struct_GLKMatrix3(obj, OBJC2_SEL("matrix", matrix)).f5;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKReflectionMapEffect_matrix_f6(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix3(obj, "matrix").f6;
+  return (double)objc2_send_struct_GLKMatrix3(obj, OBJC2_SEL("matrix", matrix)).f6;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKReflectionMapEffect_matrix_f7(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix3(obj, "matrix").f7;
+  return (double)objc2_send_struct_GLKMatrix3(obj, OBJC2_SEL("matrix", matrix)).f7;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKReflectionMapEffect_matrix_f8(void *obj) {
-  return (double)objc2_send_struct_GLKMatrix3(obj, "matrix").f8;
+  return (double)objc2_send_struct_GLKMatrix3(obj, OBJC2_SEL("matrix", matrix)).f8;
 }
 
 MOONBIT_FFI_EXPORT
@@ -5642,7 +5560,7 @@ double objc2_GLKReflectionMapEffect_matrix_pack(void *obj) {
   objc2_set_lane_f64(6, 0.0);
   objc2_set_lane_f64(7, 0.0);
   objc2_set_lane_f64(8, 0.0);
-  objc2_struct_GLKMatrix3 s = objc2_send_struct_GLKMatrix3(obj, "matrix");
+  objc2_struct_GLKMatrix3 s = objc2_send_struct_GLKMatrix3(obj, OBJC2_SEL("matrix", matrix));
   objc2_set_lane_f64(1, (double)s.f1);
   objc2_set_lane_f64(2, (double)s.f2);
   objc2_set_lane_f64(3, (double)s.f3);
@@ -5657,30 +5575,30 @@ double objc2_GLKReflectionMapEffect_matrix_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GLKReflectionMapEffect_setMatrix_(void *obj, double f0, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8) {
-  objc2_send_void_struct_GLKMatrix3(obj, "setMatrix:", f0, f1, f2, f3, f4, f5, f6, f7, f8);
+  objc2_send_void_struct_GLKMatrix3(obj, OBJC2_SEL("setMatrix:", setMatrix:), f0, f1, f2, f3, f4, f5, f6, f7, f8);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_GLKSkyboxEffect_center_x(void *obj) {
-  return (double)objc2_send_struct_GLKVector3(obj, "center").x;
+  return (double)objc2_send_struct_GLKVector3(obj, OBJC2_SEL("center", center)).x;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKSkyboxEffect_center_y(void *obj) {
-  return (double)objc2_send_struct_GLKVector3(obj, "center").y;
+  return (double)objc2_send_struct_GLKVector3(obj, OBJC2_SEL("center", center)).y;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKSkyboxEffect_center_z(void *obj) {
-  return (double)objc2_send_struct_GLKVector3(obj, "center").z;
+  return (double)objc2_send_struct_GLKVector3(obj, OBJC2_SEL("center", center)).z;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_GLKSkyboxEffect_center_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
-  objc2_struct_GLKVector3 s = objc2_send_struct_GLKVector3(obj, "center");
+  objc2_struct_GLKVector3 s = objc2_send_struct_GLKVector3(obj, OBJC2_SEL("center", center));
   objc2_set_lane_f64(1, (double)s.y);
   objc2_set_lane_f64(2, (double)s.z);
   return (double)s.x;
@@ -5689,7 +5607,7 @@ double objc2_GLKSkyboxEffect_center_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GLKSkyboxEffect_setCenter_(void *obj, double x, double y, double z) {
-  objc2_send_void_struct_GLKVector3(obj, "setCenter:", x, y, z);
+  objc2_send_void_struct_GLKVector3(obj, OBJC2_SEL("setCenter:", setCenter:), x, y, z);
 }
 
 ///|
@@ -5701,18 +5619,13 @@ void *objc2_GLKTextureLoader_textureWithName_scaleFactor_bundle_options_error_(v
     objc2_c_ = (void *)objc_getClass("GLKTextureLoader");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("textureWithName:scaleFactor:bundle:options:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("textureWithName:scaleFactor:bundle:options:error:", textureWithName:scaleFactor:bundle:options:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, double, void *, void *, void **);
-  void *r = ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(name), scale_factor, objc2_unwrap(bundle), objc2_unwrap(options), &slot);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(name), scale_factor, objc2_unwrap(bundle), objc2_unwrap(options), &slot));
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_ERR_RET(0)
 }
 
@@ -5725,30 +5638,20 @@ void *objc2_GLKTextureLoader_textureWithCGImage_options_error_(void *cg_image, v
     objc2_c_ = (void *)objc_getClass("GLKTextureLoader");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("textureWithCGImage:options:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("textureWithCGImage:options:error:", textureWithCGImage:options:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void **);
-  void *r = ((Send)objc_msgSend)(objc2_c_, objc2_s_, cg_image, objc2_unwrap(options), &slot);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, cg_image, objc2_unwrap(options), &slot));
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_ERR_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GLKTextureLoader_textureWithName_scaleFactor_bundle_options_queue_completionHandler_(void *obj, void *name, double scale_factor, void *bundle, void *options, void *queue, void *block) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("textureWithName:scaleFactor:bundle:options:queue:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("textureWithName:scaleFactor:bundle:options:queue:completionHandler:", textureWithName:scaleFactor:bundle:options:queue:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(name), scale_factor, objc2_unwrap(bundle), objc2_unwrap(options), objc2_unwrap(queue), objc2_unwrap(block));
@@ -5758,12 +5661,7 @@ void objc2_GLKTextureLoader_textureWithName_scaleFactor_bundle_options_queue_com
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_GLKTextureLoader_textureWithCGImage_options_queue_completionHandler_(void *obj, void *cg_image, void *options, void *queue, void *block) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("textureWithCGImage:options:queue:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("textureWithCGImage:options:queue:completionHandler:", textureWithCGImage:options:queue:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, cg_image, objc2_unwrap(options), objc2_unwrap(queue), objc2_unwrap(block));
@@ -5779,12 +5677,7 @@ int64_t objc2_GLKView_userInterfaceLayoutDirectionForSemanticContentAttribute_(i
     objc2_c_ = (void *)objc_getClass("GLKView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:", userInterfaceLayoutDirectionForSemanticContentAttribute:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, attribute);
@@ -5800,12 +5693,7 @@ int64_t objc2_GLKView_userInterfaceLayoutDirectionForSemanticContentAttribute_re
     objc2_c_ = (void *)objc_getClass("GLKView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:", userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, semantic_content_attribute, layout_direction);
@@ -5821,12 +5709,7 @@ void objc2_GLKView_animateWithDuration_delay_options_animations_completion_(doub
     objc2_c_ = (void *)objc_getClass("GLKView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:options:animations:completion:", animateWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -5842,12 +5725,7 @@ void objc2_GLKView_animateWithDuration_animations_completion_(double duration, v
     objc2_c_ = (void *)objc_getClass("GLKView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:completion:", animateWithDuration:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -5863,12 +5741,7 @@ void objc2_GLKView_animateWithDuration_animations_(double duration, void *animat
     objc2_c_ = (void *)objc_getClass("GLKView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:", animateWithDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations));
@@ -5884,12 +5757,7 @@ void objc2_GLKView_animateWithSpringDuration_bounce_initialSpringVelocity_delay_
     objc2_c_ = (void *)objc_getClass("GLKView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:", animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, bounce, velocity, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -5905,12 +5773,7 @@ void objc2_GLKView_animateWithDuration_delay_usingSpringWithDamping_initialSprin
     objc2_c_ = (void *)objc_getClass("GLKView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:", animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, damping_ratio, velocity, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -5926,12 +5789,7 @@ void objc2_GLKView_transitionWithView_duration_options_animations_completion_(vo
     objc2_c_ = (void *)objc_getClass("GLKView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionWithView:duration:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionWithView:duration:options:animations:completion:", transitionWithView:duration:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(view), duration, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -5947,12 +5805,7 @@ void objc2_GLKView_transitionFromView_toView_duration_options_completion_(void *
     objc2_c_ = (void *)objc_getClass("GLKView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionFromView:toView:duration:options:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionFromView:toView:duration:options:completion:", transitionFromView:toView:duration:options:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, double, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(from_view), objc2_unwrap(to_view), duration, (uint64_t)options, objc2_unwrap(completion));
@@ -5968,12 +5821,7 @@ void objc2_GLKView_performSystemAnimation_onViews_options_animations_completion_
     objc2_c_ = (void *)objc_getClass("GLKView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("performSystemAnimation:onViews:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("performSystemAnimation:onViews:options:animations:completion:", performSystemAnimation:onViews:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, void *, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)animation, objc2_unwrap(views), (uint64_t)options, objc2_unwrap(parallel_animations), objc2_unwrap(completion));
@@ -5989,15 +5837,10 @@ void objc2_GLKView_modifyAnimationsWithRepeatCount_autoreverses_animations_(doub
     objc2_c_ = (void *)objc_getClass("GLKView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("modifyAnimationsWithRepeatCount:autoreverses:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("modifyAnimationsWithRepeatCount:autoreverses:animations:", modifyAnimationsWithRepeatCount:autoreverses:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, objc2_BOOL, void *);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)autoreverses, objc2_unwrap(animations));
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)(autoreverses != 0), objc2_unwrap(animations));
   OBJC2_END_CATCH_VOID
 }
 
@@ -6010,12 +5853,7 @@ void objc2_GLKView_animateKeyframesWithDuration_delay_options_animations_complet
     objc2_c_ = (void *)objc_getClass("GLKView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateKeyframesWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateKeyframesWithDuration:delay:options:animations:completion:", animateKeyframesWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -6031,12 +5869,7 @@ void objc2_GLKView_addKeyframeWithRelativeStartTime_relativeDuration_animations_
     objc2_c_ = (void *)objc_getClass("GLKView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addKeyframeWithRelativeStartTime:relativeDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addKeyframeWithRelativeStartTime:relativeDuration:animations:", addKeyframeWithRelativeStartTime:relativeDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, frame_start_time, frame_duration, objc2_unwrap(animations));
@@ -6052,12 +5885,7 @@ void objc2_GLKView_beginAnimations_context_(void *animation_id, void *context) {
     objc2_c_ = (void *)objc_getClass("GLKView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("beginAnimations:context:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("beginAnimations:context:", beginAnimations:context:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(animation_id), context);
@@ -6073,12 +5901,7 @@ void objc2_GLKView_setAnimationWillStartSelector_(void *selector) {
     objc2_c_ = (void *)objc_getClass("GLKView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationWillStartSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationWillStartSelector:", setAnimationWillStartSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -6094,12 +5917,7 @@ void objc2_GLKView_setAnimationDidStopSelector_(void *selector) {
     objc2_c_ = (void *)objc_getClass("GLKView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDidStopSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDidStopSelector:", setAnimationDidStopSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -6115,12 +5933,7 @@ void objc2_GLKView_setAnimationDuration_(double duration) {
     objc2_c_ = (void *)objc_getClass("GLKView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDuration:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDuration:", setAnimationDuration:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration);
@@ -6136,12 +5949,7 @@ void objc2_GLKView_setAnimationDelay_(double delay) {
     objc2_c_ = (void *)objc_getClass("GLKView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDelay:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDelay:", setAnimationDelay:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, delay);
@@ -6157,12 +5965,7 @@ void objc2_GLKView_setAnimationRepeatCount_(double repeat_count) {
     objc2_c_ = (void *)objc_getClass("GLKView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationRepeatCount:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationRepeatCount:", setAnimationRepeatCount:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, float);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)repeat_count);
@@ -6178,15 +5981,10 @@ void objc2_GLKView_setAnimationTransition_forView_cache_(int64_t transition, voi
     objc2_c_ = (void *)objc_getClass("GLKView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationTransition:forView:cache:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationTransition:forView:cache:", setAnimationTransition:forView:cache:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, void *, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)cache);
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)(cache != 0));
   OBJC2_END_CATCH_VOID
 }
 

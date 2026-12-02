@@ -18,20 +18,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -59,13 +90,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_ERR_VOID }
 #define OBJC2_END_CATCH_ZERO(ty) }
 #define OBJC2_END_CATCH_VOID }
-#endif
-
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
 #endif
 
 typedef struct {
@@ -1741,9 +1765,9 @@ static void *objc2_wk_CSSM_DL_DbOpen;
 #define CSSM_DL_DbOpen ((int32_t (*)(int64_t dl_handle, void *db_name, void *db_location, int32_t access_request, void *access_cred, void *open_parameters, void *db_handle))objc2_weak_symbol(&objc2_wk_CSSM_DL_DbOpen, "CSSM_DL_DbOpen", (void *)objc2_na_CSSM_DL_DbOpen))
 ///|
 /* CSSM_DL_DbClose: not on every platform; resolved at run time. */
-static int32_t objc2_na_CSSM_DL_DbClose(int64_t dldb_handle_location, int64_t dldb_handle_length) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static int32_t objc2_na_CSSM_DL_DbClose(objc2_struct_cssm_dl_db_handle dldb_handle) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_CSSM_DL_DbClose;
-#define CSSM_DL_DbClose ((int32_t (*)(int64_t dldb_handle_location, int64_t dldb_handle_length))objc2_weak_symbol(&objc2_wk_CSSM_DL_DbClose, "CSSM_DL_DbClose", (void *)objc2_na_CSSM_DL_DbClose))
+#define CSSM_DL_DbClose ((int32_t (*)(objc2_struct_cssm_dl_db_handle dldb_handle))objc2_weak_symbol(&objc2_wk_CSSM_DL_DbClose, "CSSM_DL_DbClose", (void *)objc2_na_CSSM_DL_DbClose))
 ///|
 /* CSSM_DL_DbCreate: not on every platform; resolved at run time. */
 static int32_t objc2_na_CSSM_DL_DbCreate(int64_t dl_handle, void *db_name, void *db_location, void *db_info, int32_t access_request, void *cred_and_acl_entry, void *open_parameters, void *db_handle) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -1756,39 +1780,39 @@ static void *objc2_wk_CSSM_DL_DbDelete;
 #define CSSM_DL_DbDelete ((int32_t (*)(int64_t dl_handle, void *db_name, void *db_location, void *access_cred))objc2_weak_symbol(&objc2_wk_CSSM_DL_DbDelete, "CSSM_DL_DbDelete", (void *)objc2_na_CSSM_DL_DbDelete))
 ///|
 /* CSSM_DL_CreateRelation: not on every platform; resolved at run time. */
-static int32_t objc2_na_CSSM_DL_CreateRelation(int64_t dldb_handle_location, int64_t dldb_handle_length, int32_t relation_id, void *relation_name, int32_t number_of_attributes, void *p_attribute_info, int32_t number_of_indexes, void *p_index_info) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static int32_t objc2_na_CSSM_DL_CreateRelation(objc2_struct_cssm_dl_db_handle dldb_handle, int32_t relation_id, void *relation_name, int32_t number_of_attributes, void *p_attribute_info, int32_t number_of_indexes, void *p_index_info) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_CSSM_DL_CreateRelation;
-#define CSSM_DL_CreateRelation ((int32_t (*)(int64_t dldb_handle_location, int64_t dldb_handle_length, int32_t relation_id, void *relation_name, int32_t number_of_attributes, void *p_attribute_info, int32_t number_of_indexes, void *p_index_info))objc2_weak_symbol(&objc2_wk_CSSM_DL_CreateRelation, "CSSM_DL_CreateRelation", (void *)objc2_na_CSSM_DL_CreateRelation))
+#define CSSM_DL_CreateRelation ((int32_t (*)(objc2_struct_cssm_dl_db_handle dldb_handle, int32_t relation_id, void *relation_name, int32_t number_of_attributes, void *p_attribute_info, int32_t number_of_indexes, void *p_index_info))objc2_weak_symbol(&objc2_wk_CSSM_DL_CreateRelation, "CSSM_DL_CreateRelation", (void *)objc2_na_CSSM_DL_CreateRelation))
 ///|
 /* CSSM_DL_DestroyRelation: not on every platform; resolved at run time. */
-static int32_t objc2_na_CSSM_DL_DestroyRelation(int64_t dldb_handle_location, int64_t dldb_handle_length, int32_t relation_id) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static int32_t objc2_na_CSSM_DL_DestroyRelation(objc2_struct_cssm_dl_db_handle dldb_handle, int32_t relation_id) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_CSSM_DL_DestroyRelation;
-#define CSSM_DL_DestroyRelation ((int32_t (*)(int64_t dldb_handle_location, int64_t dldb_handle_length, int32_t relation_id))objc2_weak_symbol(&objc2_wk_CSSM_DL_DestroyRelation, "CSSM_DL_DestroyRelation", (void *)objc2_na_CSSM_DL_DestroyRelation))
+#define CSSM_DL_DestroyRelation ((int32_t (*)(objc2_struct_cssm_dl_db_handle dldb_handle, int32_t relation_id))objc2_weak_symbol(&objc2_wk_CSSM_DL_DestroyRelation, "CSSM_DL_DestroyRelation", (void *)objc2_na_CSSM_DL_DestroyRelation))
 ///|
 /* CSSM_DL_Authenticate: not on every platform; resolved at run time. */
-static int32_t objc2_na_CSSM_DL_Authenticate(int64_t dldb_handle_location, int64_t dldb_handle_length, int32_t access_request, void *access_cred) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static int32_t objc2_na_CSSM_DL_Authenticate(objc2_struct_cssm_dl_db_handle dldb_handle, int32_t access_request, void *access_cred) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_CSSM_DL_Authenticate;
-#define CSSM_DL_Authenticate ((int32_t (*)(int64_t dldb_handle_location, int64_t dldb_handle_length, int32_t access_request, void *access_cred))objc2_weak_symbol(&objc2_wk_CSSM_DL_Authenticate, "CSSM_DL_Authenticate", (void *)objc2_na_CSSM_DL_Authenticate))
+#define CSSM_DL_Authenticate ((int32_t (*)(objc2_struct_cssm_dl_db_handle dldb_handle, int32_t access_request, void *access_cred))objc2_weak_symbol(&objc2_wk_CSSM_DL_Authenticate, "CSSM_DL_Authenticate", (void *)objc2_na_CSSM_DL_Authenticate))
 ///|
 /* CSSM_DL_GetDbAcl: not on every platform; resolved at run time. */
-static int32_t objc2_na_CSSM_DL_GetDbAcl(int64_t dldb_handle_location, int64_t dldb_handle_length, void *selection_tag, void *number_of_acl_infos, void **acl_infos) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static int32_t objc2_na_CSSM_DL_GetDbAcl(objc2_struct_cssm_dl_db_handle dldb_handle, void *selection_tag, void *number_of_acl_infos, void **acl_infos) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_CSSM_DL_GetDbAcl;
-#define CSSM_DL_GetDbAcl ((int32_t (*)(int64_t dldb_handle_location, int64_t dldb_handle_length, void *selection_tag, void *number_of_acl_infos, void **acl_infos))objc2_weak_symbol(&objc2_wk_CSSM_DL_GetDbAcl, "CSSM_DL_GetDbAcl", (void *)objc2_na_CSSM_DL_GetDbAcl))
+#define CSSM_DL_GetDbAcl ((int32_t (*)(objc2_struct_cssm_dl_db_handle dldb_handle, void *selection_tag, void *number_of_acl_infos, void **acl_infos))objc2_weak_symbol(&objc2_wk_CSSM_DL_GetDbAcl, "CSSM_DL_GetDbAcl", (void *)objc2_na_CSSM_DL_GetDbAcl))
 ///|
 /* CSSM_DL_ChangeDbAcl: not on every platform; resolved at run time. */
-static int32_t objc2_na_CSSM_DL_ChangeDbAcl(int64_t dldb_handle_location, int64_t dldb_handle_length, void *access_cred, void *acl_edit) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static int32_t objc2_na_CSSM_DL_ChangeDbAcl(objc2_struct_cssm_dl_db_handle dldb_handle, void *access_cred, void *acl_edit) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_CSSM_DL_ChangeDbAcl;
-#define CSSM_DL_ChangeDbAcl ((int32_t (*)(int64_t dldb_handle_location, int64_t dldb_handle_length, void *access_cred, void *acl_edit))objc2_weak_symbol(&objc2_wk_CSSM_DL_ChangeDbAcl, "CSSM_DL_ChangeDbAcl", (void *)objc2_na_CSSM_DL_ChangeDbAcl))
+#define CSSM_DL_ChangeDbAcl ((int32_t (*)(objc2_struct_cssm_dl_db_handle dldb_handle, void *access_cred, void *acl_edit))objc2_weak_symbol(&objc2_wk_CSSM_DL_ChangeDbAcl, "CSSM_DL_ChangeDbAcl", (void *)objc2_na_CSSM_DL_ChangeDbAcl))
 ///|
 /* CSSM_DL_GetDbOwner: not on every platform; resolved at run time. */
-static int32_t objc2_na_CSSM_DL_GetDbOwner(int64_t dldb_handle_location, int64_t dldb_handle_length, void *owner) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static int32_t objc2_na_CSSM_DL_GetDbOwner(objc2_struct_cssm_dl_db_handle dldb_handle, void *owner) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_CSSM_DL_GetDbOwner;
-#define CSSM_DL_GetDbOwner ((int32_t (*)(int64_t dldb_handle_location, int64_t dldb_handle_length, void *owner))objc2_weak_symbol(&objc2_wk_CSSM_DL_GetDbOwner, "CSSM_DL_GetDbOwner", (void *)objc2_na_CSSM_DL_GetDbOwner))
+#define CSSM_DL_GetDbOwner ((int32_t (*)(objc2_struct_cssm_dl_db_handle dldb_handle, void *owner))objc2_weak_symbol(&objc2_wk_CSSM_DL_GetDbOwner, "CSSM_DL_GetDbOwner", (void *)objc2_na_CSSM_DL_GetDbOwner))
 ///|
 /* CSSM_DL_ChangeDbOwner: not on every platform; resolved at run time. */
-static int32_t objc2_na_CSSM_DL_ChangeDbOwner(int64_t dldb_handle_location, int64_t dldb_handle_length, void *access_cred, void *new_owner) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static int32_t objc2_na_CSSM_DL_ChangeDbOwner(objc2_struct_cssm_dl_db_handle dldb_handle, void *access_cred, void *new_owner) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_CSSM_DL_ChangeDbOwner;
-#define CSSM_DL_ChangeDbOwner ((int32_t (*)(int64_t dldb_handle_location, int64_t dldb_handle_length, void *access_cred, void *new_owner))objc2_weak_symbol(&objc2_wk_CSSM_DL_ChangeDbOwner, "CSSM_DL_ChangeDbOwner", (void *)objc2_na_CSSM_DL_ChangeDbOwner))
+#define CSSM_DL_ChangeDbOwner ((int32_t (*)(objc2_struct_cssm_dl_db_handle dldb_handle, void *access_cred, void *new_owner))objc2_weak_symbol(&objc2_wk_CSSM_DL_ChangeDbOwner, "CSSM_DL_ChangeDbOwner", (void *)objc2_na_CSSM_DL_ChangeDbOwner))
 ///|
 /* CSSM_DL_GetDbNames: not on every platform; resolved at run time. */
 static int32_t objc2_na_CSSM_DL_GetDbNames(int64_t dl_handle, void **name_list) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -1796,9 +1820,9 @@ static void *objc2_wk_CSSM_DL_GetDbNames;
 #define CSSM_DL_GetDbNames ((int32_t (*)(int64_t dl_handle, void **name_list))objc2_weak_symbol(&objc2_wk_CSSM_DL_GetDbNames, "CSSM_DL_GetDbNames", (void *)objc2_na_CSSM_DL_GetDbNames))
 ///|
 /* CSSM_DL_GetDbNameFromHandle: not on every platform; resolved at run time. */
-static int32_t objc2_na_CSSM_DL_GetDbNameFromHandle(int64_t dldb_handle_location, int64_t dldb_handle_length, void *db_name) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static int32_t objc2_na_CSSM_DL_GetDbNameFromHandle(objc2_struct_cssm_dl_db_handle dldb_handle, void *db_name) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_CSSM_DL_GetDbNameFromHandle;
-#define CSSM_DL_GetDbNameFromHandle ((int32_t (*)(int64_t dldb_handle_location, int64_t dldb_handle_length, void *db_name))objc2_weak_symbol(&objc2_wk_CSSM_DL_GetDbNameFromHandle, "CSSM_DL_GetDbNameFromHandle", (void *)objc2_na_CSSM_DL_GetDbNameFromHandle))
+#define CSSM_DL_GetDbNameFromHandle ((int32_t (*)(objc2_struct_cssm_dl_db_handle dldb_handle, void *db_name))objc2_weak_symbol(&objc2_wk_CSSM_DL_GetDbNameFromHandle, "CSSM_DL_GetDbNameFromHandle", (void *)objc2_na_CSSM_DL_GetDbNameFromHandle))
 ///|
 /* CSSM_DL_FreeNameList: not on every platform; resolved at run time. */
 static int32_t objc2_na_CSSM_DL_FreeNameList(int64_t dl_handle, void *name_list) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -1806,49 +1830,49 @@ static void *objc2_wk_CSSM_DL_FreeNameList;
 #define CSSM_DL_FreeNameList ((int32_t (*)(int64_t dl_handle, void *name_list))objc2_weak_symbol(&objc2_wk_CSSM_DL_FreeNameList, "CSSM_DL_FreeNameList", (void *)objc2_na_CSSM_DL_FreeNameList))
 ///|
 /* CSSM_DL_DataInsert: not on every platform; resolved at run time. */
-static int32_t objc2_na_CSSM_DL_DataInsert(int64_t dldb_handle_location, int64_t dldb_handle_length, int32_t record_type, void *attributes, void *data, void **unique_id) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static int32_t objc2_na_CSSM_DL_DataInsert(objc2_struct_cssm_dl_db_handle dldb_handle, int32_t record_type, void *attributes, void *data, void **unique_id) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_CSSM_DL_DataInsert;
-#define CSSM_DL_DataInsert ((int32_t (*)(int64_t dldb_handle_location, int64_t dldb_handle_length, int32_t record_type, void *attributes, void *data, void **unique_id))objc2_weak_symbol(&objc2_wk_CSSM_DL_DataInsert, "CSSM_DL_DataInsert", (void *)objc2_na_CSSM_DL_DataInsert))
+#define CSSM_DL_DataInsert ((int32_t (*)(objc2_struct_cssm_dl_db_handle dldb_handle, int32_t record_type, void *attributes, void *data, void **unique_id))objc2_weak_symbol(&objc2_wk_CSSM_DL_DataInsert, "CSSM_DL_DataInsert", (void *)objc2_na_CSSM_DL_DataInsert))
 ///|
 /* CSSM_DL_DataDelete: not on every platform; resolved at run time. */
-static int32_t objc2_na_CSSM_DL_DataDelete(int64_t dldb_handle_location, int64_t dldb_handle_length, void *unique_record_identifier) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static int32_t objc2_na_CSSM_DL_DataDelete(objc2_struct_cssm_dl_db_handle dldb_handle, void *unique_record_identifier) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_CSSM_DL_DataDelete;
-#define CSSM_DL_DataDelete ((int32_t (*)(int64_t dldb_handle_location, int64_t dldb_handle_length, void *unique_record_identifier))objc2_weak_symbol(&objc2_wk_CSSM_DL_DataDelete, "CSSM_DL_DataDelete", (void *)objc2_na_CSSM_DL_DataDelete))
+#define CSSM_DL_DataDelete ((int32_t (*)(objc2_struct_cssm_dl_db_handle dldb_handle, void *unique_record_identifier))objc2_weak_symbol(&objc2_wk_CSSM_DL_DataDelete, "CSSM_DL_DataDelete", (void *)objc2_na_CSSM_DL_DataDelete))
 ///|
 /* CSSM_DL_DataModify: not on every platform; resolved at run time. */
-static int32_t objc2_na_CSSM_DL_DataModify(int64_t dldb_handle_location, int64_t dldb_handle_length, int32_t record_type, void *unique_record_identifier, void *attributes_to_be_modified, void *data_to_be_modified, int32_t modify_mode) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static int32_t objc2_na_CSSM_DL_DataModify(objc2_struct_cssm_dl_db_handle dldb_handle, int32_t record_type, void *unique_record_identifier, void *attributes_to_be_modified, void *data_to_be_modified, int32_t modify_mode) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_CSSM_DL_DataModify;
-#define CSSM_DL_DataModify ((int32_t (*)(int64_t dldb_handle_location, int64_t dldb_handle_length, int32_t record_type, void *unique_record_identifier, void *attributes_to_be_modified, void *data_to_be_modified, int32_t modify_mode))objc2_weak_symbol(&objc2_wk_CSSM_DL_DataModify, "CSSM_DL_DataModify", (void *)objc2_na_CSSM_DL_DataModify))
+#define CSSM_DL_DataModify ((int32_t (*)(objc2_struct_cssm_dl_db_handle dldb_handle, int32_t record_type, void *unique_record_identifier, void *attributes_to_be_modified, void *data_to_be_modified, int32_t modify_mode))objc2_weak_symbol(&objc2_wk_CSSM_DL_DataModify, "CSSM_DL_DataModify", (void *)objc2_na_CSSM_DL_DataModify))
 ///|
 /* CSSM_DL_DataGetFirst: not on every platform; resolved at run time. */
-static int32_t objc2_na_CSSM_DL_DataGetFirst(int64_t dldb_handle_location, int64_t dldb_handle_length, void *query, void *results_handle, void *attributes, void *data, void **unique_id) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static int32_t objc2_na_CSSM_DL_DataGetFirst(objc2_struct_cssm_dl_db_handle dldb_handle, void *query, void *results_handle, void *attributes, void *data, void **unique_id) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_CSSM_DL_DataGetFirst;
-#define CSSM_DL_DataGetFirst ((int32_t (*)(int64_t dldb_handle_location, int64_t dldb_handle_length, void *query, void *results_handle, void *attributes, void *data, void **unique_id))objc2_weak_symbol(&objc2_wk_CSSM_DL_DataGetFirst, "CSSM_DL_DataGetFirst", (void *)objc2_na_CSSM_DL_DataGetFirst))
+#define CSSM_DL_DataGetFirst ((int32_t (*)(objc2_struct_cssm_dl_db_handle dldb_handle, void *query, void *results_handle, void *attributes, void *data, void **unique_id))objc2_weak_symbol(&objc2_wk_CSSM_DL_DataGetFirst, "CSSM_DL_DataGetFirst", (void *)objc2_na_CSSM_DL_DataGetFirst))
 ///|
 /* CSSM_DL_DataGetNext: not on every platform; resolved at run time. */
-static int32_t objc2_na_CSSM_DL_DataGetNext(int64_t dldb_handle_location, int64_t dldb_handle_length, int64_t results_handle, void *attributes, void *data, void **unique_id) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static int32_t objc2_na_CSSM_DL_DataGetNext(objc2_struct_cssm_dl_db_handle dldb_handle, int64_t results_handle, void *attributes, void *data, void **unique_id) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_CSSM_DL_DataGetNext;
-#define CSSM_DL_DataGetNext ((int32_t (*)(int64_t dldb_handle_location, int64_t dldb_handle_length, int64_t results_handle, void *attributes, void *data, void **unique_id))objc2_weak_symbol(&objc2_wk_CSSM_DL_DataGetNext, "CSSM_DL_DataGetNext", (void *)objc2_na_CSSM_DL_DataGetNext))
+#define CSSM_DL_DataGetNext ((int32_t (*)(objc2_struct_cssm_dl_db_handle dldb_handle, int64_t results_handle, void *attributes, void *data, void **unique_id))objc2_weak_symbol(&objc2_wk_CSSM_DL_DataGetNext, "CSSM_DL_DataGetNext", (void *)objc2_na_CSSM_DL_DataGetNext))
 ///|
 /* CSSM_DL_DataAbortQuery: not on every platform; resolved at run time. */
-static int32_t objc2_na_CSSM_DL_DataAbortQuery(int64_t dldb_handle_location, int64_t dldb_handle_length, int64_t results_handle) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static int32_t objc2_na_CSSM_DL_DataAbortQuery(objc2_struct_cssm_dl_db_handle dldb_handle, int64_t results_handle) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_CSSM_DL_DataAbortQuery;
-#define CSSM_DL_DataAbortQuery ((int32_t (*)(int64_t dldb_handle_location, int64_t dldb_handle_length, int64_t results_handle))objc2_weak_symbol(&objc2_wk_CSSM_DL_DataAbortQuery, "CSSM_DL_DataAbortQuery", (void *)objc2_na_CSSM_DL_DataAbortQuery))
+#define CSSM_DL_DataAbortQuery ((int32_t (*)(objc2_struct_cssm_dl_db_handle dldb_handle, int64_t results_handle))objc2_weak_symbol(&objc2_wk_CSSM_DL_DataAbortQuery, "CSSM_DL_DataAbortQuery", (void *)objc2_na_CSSM_DL_DataAbortQuery))
 ///|
 /* CSSM_DL_DataGetFromUniqueRecordId: not on every platform; resolved at run time. */
-static int32_t objc2_na_CSSM_DL_DataGetFromUniqueRecordId(int64_t dldb_handle_location, int64_t dldb_handle_length, void *unique_record, void *attributes, void *data) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static int32_t objc2_na_CSSM_DL_DataGetFromUniqueRecordId(objc2_struct_cssm_dl_db_handle dldb_handle, void *unique_record, void *attributes, void *data) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_CSSM_DL_DataGetFromUniqueRecordId;
-#define CSSM_DL_DataGetFromUniqueRecordId ((int32_t (*)(int64_t dldb_handle_location, int64_t dldb_handle_length, void *unique_record, void *attributes, void *data))objc2_weak_symbol(&objc2_wk_CSSM_DL_DataGetFromUniqueRecordId, "CSSM_DL_DataGetFromUniqueRecordId", (void *)objc2_na_CSSM_DL_DataGetFromUniqueRecordId))
+#define CSSM_DL_DataGetFromUniqueRecordId ((int32_t (*)(objc2_struct_cssm_dl_db_handle dldb_handle, void *unique_record, void *attributes, void *data))objc2_weak_symbol(&objc2_wk_CSSM_DL_DataGetFromUniqueRecordId, "CSSM_DL_DataGetFromUniqueRecordId", (void *)objc2_na_CSSM_DL_DataGetFromUniqueRecordId))
 ///|
 /* CSSM_DL_FreeUniqueRecord: not on every platform; resolved at run time. */
-static int32_t objc2_na_CSSM_DL_FreeUniqueRecord(int64_t dldb_handle_location, int64_t dldb_handle_length, void *unique_record) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static int32_t objc2_na_CSSM_DL_FreeUniqueRecord(objc2_struct_cssm_dl_db_handle dldb_handle, void *unique_record) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_CSSM_DL_FreeUniqueRecord;
-#define CSSM_DL_FreeUniqueRecord ((int32_t (*)(int64_t dldb_handle_location, int64_t dldb_handle_length, void *unique_record))objc2_weak_symbol(&objc2_wk_CSSM_DL_FreeUniqueRecord, "CSSM_DL_FreeUniqueRecord", (void *)objc2_na_CSSM_DL_FreeUniqueRecord))
+#define CSSM_DL_FreeUniqueRecord ((int32_t (*)(objc2_struct_cssm_dl_db_handle dldb_handle, void *unique_record))objc2_weak_symbol(&objc2_wk_CSSM_DL_FreeUniqueRecord, "CSSM_DL_FreeUniqueRecord", (void *)objc2_na_CSSM_DL_FreeUniqueRecord))
 ///|
 /* CSSM_DL_PassThrough: not on every platform; resolved at run time. */
-static int32_t objc2_na_CSSM_DL_PassThrough(int64_t dldb_handle_location, int64_t dldb_handle_length, int32_t pass_through_id, void *input_params, void **output_params) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static int32_t objc2_na_CSSM_DL_PassThrough(objc2_struct_cssm_dl_db_handle dldb_handle, int32_t pass_through_id, void *input_params, void **output_params) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_CSSM_DL_PassThrough;
-#define CSSM_DL_PassThrough ((int32_t (*)(int64_t dldb_handle_location, int64_t dldb_handle_length, int32_t pass_through_id, void *input_params, void **output_params))objc2_weak_symbol(&objc2_wk_CSSM_DL_PassThrough, "CSSM_DL_PassThrough", (void *)objc2_na_CSSM_DL_PassThrough))
+#define CSSM_DL_PassThrough ((int32_t (*)(objc2_struct_cssm_dl_db_handle dldb_handle, int32_t pass_through_id, void *input_params, void **output_params))objc2_weak_symbol(&objc2_wk_CSSM_DL_PassThrough, "CSSM_DL_PassThrough", (void *)objc2_na_CSSM_DL_PassThrough))
 ///|
 /* MDS_Initialize: not on every platform; resolved at run time. */
 static int32_t objc2_na_MDS_Initialize(void *p_caller_guid, void *p_memory_functions, void *p_dl_functions, void *h_mds) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -5765,7 +5789,10 @@ int32_t objc2_CSSM_DL_DbOpen(int64_t dl_handle, void *db_name, void *db_location
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_CSSM_DL_DbClose(int64_t dldb_handle_location, int64_t dldb_handle_length) {
-  return CSSM_DL_DbClose(dldb_handle_location, dldb_handle_length);
+  objc2_struct_cssm_dl_db_handle dldb_handle;
+  dldb_handle.location = dldb_handle_location;
+  dldb_handle.length = dldb_handle_length;
+  return CSSM_DL_DbClose(dldb_handle);
 }
 
 ///|
@@ -5783,31 +5810,43 @@ int32_t objc2_CSSM_DL_DbDelete(int64_t dl_handle, void *db_name, void *db_locati
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_CSSM_DL_CreateRelation(int64_t dldb_handle_location, int64_t dldb_handle_length, int32_t relation_id, void *relation_name, int32_t number_of_attributes, void *p_attribute_info, int32_t number_of_indexes, uint32_t p_index_info_f0, uint32_t p_index_info_f1, uint32_t p_index_info_f2, uint32_t p_index_info_f3) {
+  objc2_struct_cssm_dl_db_handle dldb_handle;
+  dldb_handle.location = dldb_handle_location;
+  dldb_handle.length = dldb_handle_length;
   objc2_struct_cssm_db_schema_index_info p_index_info;
   p_index_info.f0 = p_index_info_f0;
   p_index_info.f1 = p_index_info_f1;
   p_index_info.f2 = p_index_info_f2;
   p_index_info.f3 = p_index_info_f3;
-  return CSSM_DL_CreateRelation(dldb_handle_location, dldb_handle_length, relation_id, relation_name, number_of_attributes, p_attribute_info, number_of_indexes, (void *)&p_index_info);
+  return CSSM_DL_CreateRelation(dldb_handle, relation_id, relation_name, number_of_attributes, p_attribute_info, number_of_indexes, (void *)&p_index_info);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_CSSM_DL_DestroyRelation(int64_t dldb_handle_location, int64_t dldb_handle_length, int32_t relation_id) {
-  return CSSM_DL_DestroyRelation(dldb_handle_location, dldb_handle_length, relation_id);
+  objc2_struct_cssm_dl_db_handle dldb_handle;
+  dldb_handle.location = dldb_handle_location;
+  dldb_handle.length = dldb_handle_length;
+  return CSSM_DL_DestroyRelation(dldb_handle, relation_id);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_CSSM_DL_Authenticate(int64_t dldb_handle_location, int64_t dldb_handle_length, int32_t access_request, void *access_cred) {
-  return CSSM_DL_Authenticate(dldb_handle_location, dldb_handle_length, access_request, access_cred);
+  objc2_struct_cssm_dl_db_handle dldb_handle;
+  dldb_handle.location = dldb_handle_location;
+  dldb_handle.length = dldb_handle_length;
+  return CSSM_DL_Authenticate(dldb_handle, access_request, access_cred);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CSSM_DL_GetDbAcl(int64_t dldb_handle_location, int64_t dldb_handle_length, void *selection_tag, void *number_of_acl_infos) {
+  objc2_struct_cssm_dl_db_handle dldb_handle;
+  dldb_handle.location = dldb_handle_location;
+  dldb_handle.length = dldb_handle_length;
   void *acl_infos = 0;
-  int32_t os_status = CSSM_DL_GetDbAcl(dldb_handle_location, dldb_handle_length, selection_tag, objc2_bytes_or_null(number_of_acl_infos), &acl_infos);
+  int32_t os_status = CSSM_DL_GetDbAcl(dldb_handle, selection_tag, objc2_bytes_or_null(number_of_acl_infos), &acl_infos);
   objc2_set_last_status(os_status);
   if (os_status != 0) {
     return 0;
@@ -5818,19 +5857,28 @@ void *objc2_CSSM_DL_GetDbAcl(int64_t dldb_handle_location, int64_t dldb_handle_l
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_CSSM_DL_ChangeDbAcl(int64_t dldb_handle_location, int64_t dldb_handle_length, void *access_cred, void *acl_edit) {
-  return CSSM_DL_ChangeDbAcl(dldb_handle_location, dldb_handle_length, access_cred, acl_edit);
+  objc2_struct_cssm_dl_db_handle dldb_handle;
+  dldb_handle.location = dldb_handle_location;
+  dldb_handle.length = dldb_handle_length;
+  return CSSM_DL_ChangeDbAcl(dldb_handle, access_cred, acl_edit);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_CSSM_DL_GetDbOwner(int64_t dldb_handle_location, int64_t dldb_handle_length, void *owner) {
-  return CSSM_DL_GetDbOwner(dldb_handle_location, dldb_handle_length, owner);
+  objc2_struct_cssm_dl_db_handle dldb_handle;
+  dldb_handle.location = dldb_handle_location;
+  dldb_handle.length = dldb_handle_length;
+  return CSSM_DL_GetDbOwner(dldb_handle, owner);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_CSSM_DL_ChangeDbOwner(int64_t dldb_handle_location, int64_t dldb_handle_length, void *access_cred, void *new_owner) {
-  return CSSM_DL_ChangeDbOwner(dldb_handle_location, dldb_handle_length, access_cred, new_owner);
+  objc2_struct_cssm_dl_db_handle dldb_handle;
+  dldb_handle.location = dldb_handle_location;
+  dldb_handle.length = dldb_handle_length;
+  return CSSM_DL_ChangeDbOwner(dldb_handle, access_cred, new_owner);
 }
 
 ///|
@@ -5848,7 +5896,10 @@ void *objc2_CSSM_DL_GetDbNames(int64_t dl_handle) {
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_CSSM_DL_GetDbNameFromHandle(int64_t dldb_handle_location, int64_t dldb_handle_length, void *db_name) {
-  return CSSM_DL_GetDbNameFromHandle(dldb_handle_location, dldb_handle_length, db_name);
+  objc2_struct_cssm_dl_db_handle dldb_handle;
+  dldb_handle.location = dldb_handle_location;
+  dldb_handle.length = dldb_handle_length;
+  return CSSM_DL_GetDbNameFromHandle(dldb_handle, db_name);
 }
 
 ///|
@@ -5860,8 +5911,11 @@ int32_t objc2_CSSM_DL_FreeNameList(int64_t dl_handle, void *name_list) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CSSM_DL_DataInsert(int64_t dldb_handle_location, int64_t dldb_handle_length, int32_t record_type, void *attributes, void *data) {
+  objc2_struct_cssm_dl_db_handle dldb_handle;
+  dldb_handle.location = dldb_handle_location;
+  dldb_handle.length = dldb_handle_length;
   void *unique_id = 0;
-  int32_t os_status = CSSM_DL_DataInsert(dldb_handle_location, dldb_handle_length, record_type, attributes, data, &unique_id);
+  int32_t os_status = CSSM_DL_DataInsert(dldb_handle, record_type, attributes, data, &unique_id);
   objc2_set_last_status(os_status);
   if (os_status != 0) {
     return 0;
@@ -5872,20 +5926,29 @@ void *objc2_CSSM_DL_DataInsert(int64_t dldb_handle_location, int64_t dldb_handle
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_CSSM_DL_DataDelete(int64_t dldb_handle_location, int64_t dldb_handle_length, void *unique_record_identifier) {
-  return CSSM_DL_DataDelete(dldb_handle_location, dldb_handle_length, unique_record_identifier);
+  objc2_struct_cssm_dl_db_handle dldb_handle;
+  dldb_handle.location = dldb_handle_location;
+  dldb_handle.length = dldb_handle_length;
+  return CSSM_DL_DataDelete(dldb_handle, unique_record_identifier);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_CSSM_DL_DataModify(int64_t dldb_handle_location, int64_t dldb_handle_length, int32_t record_type, void *unique_record_identifier, void *attributes_to_be_modified, void *data_to_be_modified, int32_t modify_mode) {
-  return CSSM_DL_DataModify(dldb_handle_location, dldb_handle_length, record_type, unique_record_identifier, attributes_to_be_modified, data_to_be_modified, modify_mode);
+  objc2_struct_cssm_dl_db_handle dldb_handle;
+  dldb_handle.location = dldb_handle_location;
+  dldb_handle.length = dldb_handle_length;
+  return CSSM_DL_DataModify(dldb_handle, record_type, unique_record_identifier, attributes_to_be_modified, data_to_be_modified, modify_mode);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CSSM_DL_DataGetFirst(int64_t dldb_handle_location, int64_t dldb_handle_length, void *query, void *results_handle, void *attributes, void *data) {
+  objc2_struct_cssm_dl_db_handle dldb_handle;
+  dldb_handle.location = dldb_handle_location;
+  dldb_handle.length = dldb_handle_length;
   void *unique_id = 0;
-  int32_t os_status = CSSM_DL_DataGetFirst(dldb_handle_location, dldb_handle_length, query, objc2_bytes_or_null(results_handle), attributes, data, &unique_id);
+  int32_t os_status = CSSM_DL_DataGetFirst(dldb_handle, query, objc2_bytes_or_null(results_handle), attributes, data, &unique_id);
   objc2_set_last_status(os_status);
   if (os_status != 0) {
     return 0;
@@ -5896,8 +5959,11 @@ void *objc2_CSSM_DL_DataGetFirst(int64_t dldb_handle_location, int64_t dldb_hand
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CSSM_DL_DataGetNext(int64_t dldb_handle_location, int64_t dldb_handle_length, int64_t results_handle, void *attributes, void *data) {
+  objc2_struct_cssm_dl_db_handle dldb_handle;
+  dldb_handle.location = dldb_handle_location;
+  dldb_handle.length = dldb_handle_length;
   void *unique_id = 0;
-  int32_t os_status = CSSM_DL_DataGetNext(dldb_handle_location, dldb_handle_length, results_handle, attributes, data, &unique_id);
+  int32_t os_status = CSSM_DL_DataGetNext(dldb_handle, results_handle, attributes, data, &unique_id);
   objc2_set_last_status(os_status);
   if (os_status != 0) {
     return 0;
@@ -5908,26 +5974,38 @@ void *objc2_CSSM_DL_DataGetNext(int64_t dldb_handle_location, int64_t dldb_handl
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_CSSM_DL_DataAbortQuery(int64_t dldb_handle_location, int64_t dldb_handle_length, int64_t results_handle) {
-  return CSSM_DL_DataAbortQuery(dldb_handle_location, dldb_handle_length, results_handle);
+  objc2_struct_cssm_dl_db_handle dldb_handle;
+  dldb_handle.location = dldb_handle_location;
+  dldb_handle.length = dldb_handle_length;
+  return CSSM_DL_DataAbortQuery(dldb_handle, results_handle);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_CSSM_DL_DataGetFromUniqueRecordId(int64_t dldb_handle_location, int64_t dldb_handle_length, void *unique_record, void *attributes, void *data) {
-  return CSSM_DL_DataGetFromUniqueRecordId(dldb_handle_location, dldb_handle_length, unique_record, attributes, data);
+  objc2_struct_cssm_dl_db_handle dldb_handle;
+  dldb_handle.location = dldb_handle_location;
+  dldb_handle.length = dldb_handle_length;
+  return CSSM_DL_DataGetFromUniqueRecordId(dldb_handle, unique_record, attributes, data);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_CSSM_DL_FreeUniqueRecord(int64_t dldb_handle_location, int64_t dldb_handle_length, void *unique_record) {
-  return CSSM_DL_FreeUniqueRecord(dldb_handle_location, dldb_handle_length, unique_record);
+  objc2_struct_cssm_dl_db_handle dldb_handle;
+  dldb_handle.location = dldb_handle_location;
+  dldb_handle.length = dldb_handle_length;
+  return CSSM_DL_FreeUniqueRecord(dldb_handle, unique_record);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CSSM_DL_PassThrough(int64_t dldb_handle_location, int64_t dldb_handle_length, int32_t pass_through_id, void *input_params) {
+  objc2_struct_cssm_dl_db_handle dldb_handle;
+  dldb_handle.location = dldb_handle_location;
+  dldb_handle.length = dldb_handle_length;
   void *output_params = 0;
-  int32_t os_status = CSSM_DL_PassThrough(dldb_handle_location, dldb_handle_length, pass_through_id, input_params, &output_params);
+  int32_t os_status = CSSM_DL_PassThrough(dldb_handle, pass_through_id, input_params, &output_params);
   objc2_set_last_status(os_status);
   if (os_status != 0) {
     return 0;

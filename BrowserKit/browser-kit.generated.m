@@ -15,20 +15,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -56,13 +87,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_ERR_VOID }
 #define OBJC2_END_CATCH_ZERO(ty) }
 #define OBJC2_END_CATCH_VOID }
-#endif
-
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
 #endif
 
 /* MoonBit-closure Blocks (Objc2Runtime/runtime.h; Objc2Tools/emit_block_gen.mbt). */
@@ -121,12 +145,7 @@ void objc2_BEAvailability_isEligibleForContext_completionHandler_(int64_t contex
     objc2_c_ = (void *)objc_getClass("BEAvailability");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("isEligibleForContext:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("isEligibleForContext:completionHandler:", isEligibleForContext:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, context, objc2_unwrap(completion_handler));
@@ -136,60 +155,40 @@ void objc2_BEAvailability_isEligibleForContext_completionHandler_(int64_t contex
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_BEBrowserDataBookmark_initAsFolder_title_identifier_url_parentIdentifier_(void *obj, int32_t is_folder, void *title, void *identifier, void *url, void *parent_identifier) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initAsFolder:title:identifier:url:parentIdentifier:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initAsFolder:title:identifier:url:parentIdentifier:", initAsFolder:title:identifier:url:parentIdentifier:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, objc2_BOOL, void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, (objc2_BOOL)is_folder, objc2_unwrap(title), objc2_unwrap(identifier), objc2_unwrap(url), objc2_unwrap(parent_identifier)), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, (objc2_BOOL)(is_folder != 0), objc2_unwrap(title), objc2_unwrap(identifier), objc2_unwrap(url), objc2_unwrap(parent_identifier)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_BEBrowserDataHistoryVisit_initWithURL_dateOfLastVisit_title_loadedSuccessfully_httpGet_redirectSourceURL_redirectSourceDateOfVisit_redirectDestinationURL_redirectDestinationDateOfVisit_visitCount_(void *obj, void *url, void *date_of_last_visit, void *title, int32_t loaded_successfully, int32_t http_get, void *redirect_source_url, void *redirect_source_date_of_visit, void *redirect_destination_url, void *redirect_destination_date_of_visit, int64_t visit_count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithURL:dateOfLastVisit:title:loadedSuccessfully:httpGet:redirectSourceURL:redirectSourceDateOfVisit:redirectDestinationURL:redirectDestinationDateOfVisit:visitCount:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithURL:dateOfLastVisit:title:loadedSuccessfully:httpGet:redirectSourceURL:redirectSourceDateOfVisit:redirectDestinationURL:redirectDestinationDateOfVisit:visitCount:", initWithURL:dateOfLastVisit:title:loadedSuccessfully:httpGet:redirectSourceURL:redirectSourceDateOfVisit:redirectDestinationURL:redirectDestinationDateOfVisit:visitCount:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, objc2_BOOL, objc2_BOOL, void *, void *, void *, void *, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(url), objc2_unwrap(date_of_last_visit), objc2_unwrap(title), (objc2_BOOL)loaded_successfully, (objc2_BOOL)http_get, objc2_unwrap(redirect_source_url), objc2_unwrap(redirect_source_date_of_visit), objc2_unwrap(redirect_destination_url), objc2_unwrap(redirect_destination_date_of_visit), (uint64_t)visit_count), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(url), objc2_unwrap(date_of_last_visit), objc2_unwrap(title), (objc2_BOOL)(loaded_successfully != 0), (objc2_BOOL)(http_get != 0), objc2_unwrap(redirect_source_url), objc2_unwrap(redirect_source_date_of_visit), objc2_unwrap(redirect_destination_url), objc2_unwrap(redirect_destination_date_of_visit), (uint64_t)visit_count), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_BEExportOptions_initWithExportToFiles_dataTypes_(void *obj, int32_t export_to_files, int64_t data_types) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithExportToFiles:dataTypes:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithExportToFiles:dataTypes:", initWithExportToFiles:dataTypes:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, objc2_BOOL, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, (objc2_BOOL)export_to_files, (uint64_t)data_types), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, (objc2_BOOL)(export_to_files != 0), (uint64_t)data_types), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_BEExportMetadata_initWithSupportForExportToFiles_bookmarksCount_readingListCount_historyCount_extensionsCount_(void *obj, int32_t support_export_to_files, int64_t bookmarks_count, int64_t reading_list_count, int64_t history_count, int64_t extensions_count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithSupportForExportToFiles:bookmarksCount:readingListCount:historyCount:extensionsCount:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithSupportForExportToFiles:bookmarksCount:readingListCount:historyCount:extensionsCount:", initWithSupportForExportToFiles:bookmarksCount:readingListCount:historyCount:extensionsCount:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, objc2_BOOL, int64_t, int64_t, int64_t, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, (objc2_BOOL)support_export_to_files, bookmarks_count, reading_list_count, history_count, extensions_count), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, (objc2_BOOL)(support_export_to_files != 0), bookmarks_count, reading_list_count, history_count, extensions_count), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 

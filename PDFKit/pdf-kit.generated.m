@@ -19,20 +19,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -62,13 +93,12 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
+typedef struct {
+  double f0;
+  double f1;
+} objc2_struct_CGPoint;
 
+///|
 typedef struct {
   double f0;
   double f1;
@@ -88,6 +118,12 @@ typedef struct {
 
 ///|
 typedef struct {
+  double f0;
+  double f1;
+} objc2_struct_CGSize;
+
+///|
+typedef struct {
   int64_t location;
   int64_t length;
 } objc2_struct__NSRange;
@@ -101,14 +137,14 @@ typedef struct {
 } objc2_struct_NSEdgeInsets;
 
 ///|
-static objc2_struct_NSEdgeInsets objc2_send_struct_NSEdgeInsets(void *obj, const char *sel) {
+static objc2_struct_NSEdgeInsets objc2_send_struct_NSEdgeInsets(void *obj, void *sel) {
   OBJC2_TRY
   typedef objc2_struct_NSEdgeInsets (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel));
+  return OBJC2_SEND_STRUCT(objc2_struct_NSEdgeInsets, Send, objc2_unwrap(obj), sel);
   OBJC2_END_CATCH_ZERO(objc2_struct_NSEdgeInsets)
 }
 
-static void objc2_send_void_struct_NSEdgeInsets(void *obj, const char *sel, double f0, double f1, double f2, double f3) {
+static void objc2_send_void_struct_NSEdgeInsets(void *obj, void *sel, double f0, double f1, double f2, double f3) {
   objc2_struct_NSEdgeInsets s;
   s.f0 = f0;
   s.f1 = f1;
@@ -116,33 +152,16 @@ static void objc2_send_void_struct_NSEdgeInsets(void *obj, const char *sel, doub
   s.f3 = f3;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, objc2_struct_NSEdgeInsets);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel), s);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), sel, s);
   OBJC2_END_CATCH_VOID
 }
-
-///|
-typedef struct {
-  double f0;
-  double f1;
-} objc2_struct_CGPoint;
-
-///|
-typedef struct {
-  double f0;
-  double f1;
-} objc2_struct_CGSize;
 
 ///|
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFDocumentDelegate_classForAnnotationType_(void *obj, void *annotation_type) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("classForAnnotationType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("classForAnnotationType:", classForAnnotationType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(annotation_type));
@@ -152,12 +171,7 @@ void *objc2_PDFDocumentDelegate_classForAnnotationType_(void *obj, void *annotat
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFDocumentDelegate_classForAnnotationClass_(void *obj, void *annotation_class) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("classForAnnotationClass:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("classForAnnotationClass:", classForAnnotationClass:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, annotation_class);
@@ -167,42 +181,30 @@ void *objc2_PDFDocumentDelegate_classForAnnotationClass_(void *obj, void *annota
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_PDFViewDelegate_PDFViewWillChangeScaleFactor_toScale_(void *obj, void *sender, double scaler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("PDFViewWillChangeScaleFactor:toScale:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("PDFViewWillChangeScaleFactor:toScale:", PDFViewWillChangeScaleFactor:toScale:);
   OBJC2_TRY
   typedef double (*Send)(void *, void *, void *, double);
-  return ((Send)OBJC2_MSGSEND_FPRET)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(sender), scaler);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(sender), scaler);
   OBJC2_END_CATCH_RET(0.0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFActionRemoteGoTo_initWithPageIndex_atPoint_fileURL_(void *obj, int64_t page_index, double point_f0, double point_f1, void *url) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithPageIndex:atPoint:fileURL:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithPageIndex:atPoint:fileURL:", initWithPageIndex:atPoint:fileURL:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, uint64_t, double, double, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, (uint64_t)page_index, point_f0, point_f1, objc2_unwrap(url)), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, uint64_t, objc2_struct_CGPoint, void *);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, (uint64_t)page_index, point, objc2_unwrap(url)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFPage_pageRef(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("pageRef");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("pageRef", pageRef);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -212,74 +214,49 @@ void *objc2_PDFPage_pageRef(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_PDFPage_boundsForBox__f0(void *obj, int64_t box) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("boundsForBox:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("boundsForBox:", boundsForBox:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, box).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, box).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFPage_boundsForBox__f1(void *obj, int64_t box) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("boundsForBox:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("boundsForBox:", boundsForBox:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, box).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, box).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFPage_boundsForBox__f2(void *obj, int64_t box) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("boundsForBox:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("boundsForBox:", boundsForBox:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, box).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, box).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFPage_boundsForBox__f3(void *obj, int64_t box) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("boundsForBox:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("boundsForBox:", boundsForBox:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, box).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, box).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFPage_boundsForBox__pack(void *obj, int64_t box) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("boundsForBox:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("boundsForBox:", boundsForBox:);
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, int64_t);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, box);
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, box);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -290,12 +267,7 @@ double objc2_PDFPage_boundsForBox__pack(void *obj, int64_t box) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_PDFPage_setBounds_forBox_(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3, int64_t box) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setBounds:forBox:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setBounds:forBox:", setBounds:forBox:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -310,96 +282,61 @@ void objc2_PDFPage_setBounds_forBox_(void *obj, double bounds_f0, double bounds_
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_PDFPage_transformForBox__f0(void *obj, int64_t box) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transformForBox:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transformForBox:", transformForBox:);
   OBJC2_TRY
   typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, box).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGAffineTransform, Send, objc2_unwrap(obj), objc2_s_, box).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFPage_transformForBox__f1(void *obj, int64_t box) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transformForBox:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transformForBox:", transformForBox:);
   OBJC2_TRY
   typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, box).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGAffineTransform, Send, objc2_unwrap(obj), objc2_s_, box).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFPage_transformForBox__f2(void *obj, int64_t box) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transformForBox:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transformForBox:", transformForBox:);
   OBJC2_TRY
   typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, box).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGAffineTransform, Send, objc2_unwrap(obj), objc2_s_, box).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFPage_transformForBox__f3(void *obj, int64_t box) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transformForBox:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transformForBox:", transformForBox:);
   OBJC2_TRY
   typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, box).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGAffineTransform, Send, objc2_unwrap(obj), objc2_s_, box).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFPage_transformForBox__f4(void *obj, int64_t box) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transformForBox:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transformForBox:", transformForBox:);
   OBJC2_TRY
   typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, box).f4;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGAffineTransform, Send, objc2_unwrap(obj), objc2_s_, box).f4;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFPage_transformForBox__f5(void *obj, int64_t box) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transformForBox:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transformForBox:", transformForBox:);
   OBJC2_TRY
   typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, box).f5;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGAffineTransform, Send, objc2_unwrap(obj), objc2_s_, box).f5;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFPage_transformForBox__pack(void *obj, int64_t box) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transformForBox:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transformForBox:", transformForBox:);
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
@@ -407,7 +344,7 @@ double objc2_PDFPage_transformForBox__pack(void *obj, int64_t box) {
   objc2_set_lane_f64(5, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, int64_t);
-  objc2_struct_CGAffineTransform s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, box);
+  objc2_struct_CGAffineTransform s = OBJC2_SEND_STRUCT(objc2_struct_CGAffineTransform, Send, objc2_unwrap(obj), objc2_s_, box);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -420,12 +357,7 @@ double objc2_PDFPage_transformForBox__pack(void *obj, int64_t box) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_PDFPage_drawWithBox_toContext_(void *obj, int64_t box, void *context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawWithBox:toContext:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawWithBox:toContext:", drawWithBox:toContext:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, box, context);
@@ -435,12 +367,7 @@ void objc2_PDFPage_drawWithBox_toContext_(void *obj, int64_t box, void *context)
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_PDFPage_transformContext_forBox_(void *obj, void *context, int64_t box) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transformContext:forBox:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transformContext:forBox:", transformContext:forBox:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, int64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, context, box);
@@ -450,89 +377,62 @@ void objc2_PDFPage_transformContext_forBox_(void *obj, void *context, int64_t bo
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFPage_thumbnailOfSize_forBox_(void *obj, double size_f0, double size_f1, int64_t box) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("thumbnailOfSize:forBox:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("thumbnailOfSize:forBox:", thumbnailOfSize:forBox:);
+  objc2_struct_CGSize size;
+  size.f0 = size_f0;
+  size.f1 = size_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, double, double, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, size_f0, size_f1, box), OBJC2_FAMILY_OTHER);
+  typedef void * (*Send)(void *, void *, objc2_struct_CGSize, int64_t);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, size, box)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_PDFPage_characterBoundsAtIndex__f0(void *obj, int64_t index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("characterBoundsAtIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("characterBoundsAtIndex:", characterBoundsAtIndex:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, index).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, index).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFPage_characterBoundsAtIndex__f1(void *obj, int64_t index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("characterBoundsAtIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("characterBoundsAtIndex:", characterBoundsAtIndex:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, index).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, index).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFPage_characterBoundsAtIndex__f2(void *obj, int64_t index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("characterBoundsAtIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("characterBoundsAtIndex:", characterBoundsAtIndex:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, index).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, index).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFPage_characterBoundsAtIndex__f3(void *obj, int64_t index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("characterBoundsAtIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("characterBoundsAtIndex:", characterBoundsAtIndex:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, index).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, index).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFPage_characterBoundsAtIndex__pack(void *obj, int64_t index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("characterBoundsAtIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("characterBoundsAtIndex:", characterBoundsAtIndex:);
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, int64_t);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, index);
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, index);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -543,27 +443,23 @@ double objc2_PDFPage_characterBoundsAtIndex__pack(void *obj, int64_t index) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFPage_selectionFromPoint_toPoint_(void *obj, double start_point_f0, double start_point_f1, double end_point_f0, double end_point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("selectionFromPoint:toPoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("selectionFromPoint:toPoint:", selectionFromPoint:toPoint:);
+  objc2_struct_CGPoint start_point;
+  start_point.f0 = start_point_f0;
+  start_point.f1 = start_point_f1;
+  objc2_struct_CGPoint end_point;
+  end_point.f0 = end_point_f0;
+  end_point.f1 = end_point_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, double, double, double, double);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, start_point_f0, start_point_f1, end_point_f0, end_point_f1), OBJC2_FAMILY_OTHER);
+  typedef void * (*Send)(void *, void *, objc2_struct_CGPoint, objc2_struct_CGPoint);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, start_point, end_point)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFAnnotation_initWithBounds_forType_withProperties_(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3, void *annotation_type, void *properties) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBounds:forType:withProperties:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBounds:forType:withProperties:", initWithBounds:forType:withProperties:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -578,12 +474,7 @@ void *objc2_PDFAnnotation_initWithBounds_forType_withProperties_(void *obj, doub
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_PDFAnnotation_drawWithBox_inContext_(void *obj, int64_t box, void *context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawWithBox:inContext:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawWithBox:inContext:", drawWithBox:inContext:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, box, context);
@@ -593,27 +484,17 @@ void objc2_PDFAnnotation_drawWithBox_inContext_(void *obj, int64_t box, void *co
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_PDFAnnotation_setBoolean_forAnnotationKey_(void *obj, int32_t value, void *key) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setBoolean:forAnnotationKey:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setBoolean:forAnnotationKey:", setBoolean:forAnnotationKey:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, objc2_BOOL, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (objc2_BOOL)value, objc2_unwrap(key)) ? 1 : 0;
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (objc2_BOOL)(value != 0), objc2_unwrap(key)) ? 1 : 0;
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_PDFAnnotation_setRect_forAnnotationKey_(void *obj, double value_f0, double value_f1, double value_f2, double value_f3, void *key) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setRect:forAnnotationKey:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setRect:forAnnotationKey:", setRect:forAnnotationKey:);
   objc2_struct_CGRect value;
   value.f0 = value_f0;
   value.f1 = value_f1;
@@ -628,27 +509,20 @@ int32_t objc2_PDFAnnotation_setRect_forAnnotationKey_(void *obj, double value_f0
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFDestination_initWithPage_atPoint_(void *obj, void *page, double point_f0, double point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithPage:atPoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithPage:atPoint:", initWithPage:atPoint:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, double, double);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(page), point_f0, point_f1), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, void *, objc2_struct_CGPoint);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(page), point), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFDocument_documentRef(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("documentRef");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("documentRef", documentRef);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -658,134 +532,101 @@ void *objc2_PDFDocument_documentRef(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFDocument_printOperationForPrintInfo_scalingMode_autoRotate_(void *obj, void *print_info, int64_t scale_mode, int32_t do_rotate) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("printOperationForPrintInfo:scalingMode:autoRotate:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("printOperationForPrintInfo:scalingMode:autoRotate:", printOperationForPrintInfo:scalingMode:autoRotate:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, int64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(print_info), scale_mode, (objc2_BOOL)do_rotate), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(print_info), scale_mode, (objc2_BOOL)(do_rotate != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFDocument_selectionFromPage_atPoint_toPage_atPoint_(void *obj, void *start_page, double start_point_f0, double start_point_f1, void *end_page, double end_point_f0, double end_point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("selectionFromPage:atPoint:toPage:atPoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("selectionFromPage:atPoint:toPage:atPoint:", selectionFromPage:atPoint:toPage:atPoint:);
+  objc2_struct_CGPoint start_point;
+  start_point.f0 = start_point_f0;
+  start_point.f1 = start_point_f1;
+  objc2_struct_CGPoint end_point;
+  end_point.f0 = end_point_f0;
+  end_point.f1 = end_point_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, double, double, void *, double, double);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(start_page), start_point_f0, start_point_f1, objc2_unwrap(end_page), end_point_f0, end_point_f1), OBJC2_FAMILY_OTHER);
+  typedef void * (*Send)(void *, void *, void *, objc2_struct_CGPoint, void *, objc2_struct_CGPoint);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(start_page), start_point, objc2_unwrap(end_page), end_point)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFDocument_selectionFromPage_atPoint_toPage_atPoint_withGranularity_(void *obj, void *start_page, double start_point_f0, double start_point_f1, void *end_page, double end_point_f0, double end_point_f1, int64_t granularity) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("selectionFromPage:atPoint:toPage:atPoint:withGranularity:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("selectionFromPage:atPoint:toPage:atPoint:withGranularity:", selectionFromPage:atPoint:toPage:atPoint:withGranularity:);
+  objc2_struct_CGPoint start_point;
+  start_point.f0 = start_point_f0;
+  start_point.f1 = start_point_f1;
+  objc2_struct_CGPoint end_point;
+  end_point.f0 = end_point_f0;
+  end_point.f1 = end_point_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, double, double, void *, double, double, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(start_page), start_point_f0, start_point_f1, objc2_unwrap(end_page), end_point_f0, end_point_f1, (uint64_t)granularity), OBJC2_FAMILY_OTHER);
+  typedef void * (*Send)(void *, void *, void *, objc2_struct_CGPoint, void *, objc2_struct_CGPoint, uint64_t);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(start_page), start_point, objc2_unwrap(end_page), end_point, (uint64_t)granularity)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFDocument_selectionFromPage_atCharacterIndex_toPage_atCharacterIndex_(void *obj, void *start_page, int64_t start_character, void *end_page, int64_t end_character) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("selectionFromPage:atCharacterIndex:toPage:atCharacterIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("selectionFromPage:atCharacterIndex:toPage:atCharacterIndex:", selectionFromPage:atCharacterIndex:toPage:atCharacterIndex:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, void *, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(start_page), (uint64_t)start_character, objc2_unwrap(end_page), (uint64_t)end_character), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(start_page), (uint64_t)start_character, objc2_unwrap(end_page), (uint64_t)end_character)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_PDFSelection_boundsForPage__f0(void *obj, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("boundsForPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("boundsForPage:", boundsForPage:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(page)).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(page)).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFSelection_boundsForPage__f1(void *obj, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("boundsForPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("boundsForPage:", boundsForPage:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(page)).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(page)).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFSelection_boundsForPage__f2(void *obj, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("boundsForPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("boundsForPage:", boundsForPage:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(page)).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(page)).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFSelection_boundsForPage__f3(void *obj, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("boundsForPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("boundsForPage:", boundsForPage:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(page)).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(page)).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFSelection_boundsForPage__pack(void *obj, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("boundsForPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("boundsForPage:", boundsForPage:);
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, void *);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(page));
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(page));
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -796,44 +637,29 @@ double objc2_PDFSelection_boundsForPage__pack(void *obj, void *page) {
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_PDFSelection_rangeAtIndex_onPage__location(void *obj, int64_t index, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeAtIndex:onPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeAtIndex:onPage:", rangeAtIndex:onPage:);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, uint64_t, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)index, objc2_unwrap(page)).location;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)index, objc2_unwrap(page)).location;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_PDFSelection_rangeAtIndex_onPage__length(void *obj, int64_t index, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeAtIndex:onPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeAtIndex:onPage:", rangeAtIndex:onPage:);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, uint64_t, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)index, objc2_unwrap(page)).length;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)index, objc2_unwrap(page)).length;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_PDFSelection_rangeAtIndex_onPage__pack(void *obj, int64_t index, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeAtIndex:onPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeAtIndex:onPage:", rangeAtIndex:onPage:);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, uint64_t, void *);
-  objc2_struct__NSRange s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)index, objc2_unwrap(page));
+  objc2_struct__NSRange s = OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)index, objc2_unwrap(page));
   objc2_set_lane_i64(1, (int64_t)(s.length));
   return (int64_t)(s.location);
   OBJC2_END_CATCH_RET(0)
@@ -842,27 +668,17 @@ int64_t objc2_PDFSelection_rangeAtIndex_onPage__pack(void *obj, int64_t index, v
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_PDFSelection_drawForPage_withBox_active_(void *obj, void *page, int64_t box, int32_t active) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawForPage:withBox:active:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawForPage:withBox:active:", drawForPage:withBox:active:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, int64_t, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(page), box, (objc2_BOOL)active);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(page), box, (objc2_BOOL)(active != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_PDFView_goToRect_onPage_(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("goToRect:onPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("goToRect:onPage:", goToRect:onPage:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -877,22 +693,22 @@ void objc2_PDFView_goToRect_onPage_(void *obj, double rect_f0, double rect_f1, d
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_pageBreakMargins_f0(void *obj) {
-  return objc2_send_struct_NSEdgeInsets(obj, "pageBreakMargins").f0;
+  return objc2_send_struct_NSEdgeInsets(obj, OBJC2_SEL("pageBreakMargins", pageBreakMargins)).f0;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_pageBreakMargins_f1(void *obj) {
-  return objc2_send_struct_NSEdgeInsets(obj, "pageBreakMargins").f1;
+  return objc2_send_struct_NSEdgeInsets(obj, OBJC2_SEL("pageBreakMargins", pageBreakMargins)).f1;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_pageBreakMargins_f2(void *obj) {
-  return objc2_send_struct_NSEdgeInsets(obj, "pageBreakMargins").f2;
+  return objc2_send_struct_NSEdgeInsets(obj, OBJC2_SEL("pageBreakMargins", pageBreakMargins)).f2;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_pageBreakMargins_f3(void *obj) {
-  return objc2_send_struct_NSEdgeInsets(obj, "pageBreakMargins").f3;
+  return objc2_send_struct_NSEdgeInsets(obj, OBJC2_SEL("pageBreakMargins", pageBreakMargins)).f3;
 }
 
 MOONBIT_FFI_EXPORT
@@ -900,7 +716,7 @@ double objc2_PDFView_pageBreakMargins_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
-  objc2_struct_NSEdgeInsets s = objc2_send_struct_NSEdgeInsets(obj, "pageBreakMargins");
+  objc2_struct_NSEdgeInsets s = objc2_send_struct_NSEdgeInsets(obj, OBJC2_SEL("pageBreakMargins", pageBreakMargins));
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -910,18 +726,13 @@ double objc2_PDFView_pageBreakMargins_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_PDFView_setPageBreakMargins_(void *obj, double f0, double f1, double f2, double f3) {
-  objc2_send_void_struct_NSEdgeInsets(obj, "setPageBreakMargins:", f0, f1, f2, f3);
+  objc2_send_void_struct_NSEdgeInsets(obj, OBJC2_SEL("setPageBreakMargins:", setPageBreakMargins:), f0, f1, f2, f3);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_PDFView_drawPage_toContext_(void *obj, void *page, void *context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawPage:toContext:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawPage:toContext:", drawPage:toContext:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(page), context);
@@ -931,12 +742,7 @@ void objc2_PDFView_drawPage_toContext_(void *obj, void *page, void *context) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_PDFView_drawPagePost_toContext_(void *obj, void *page, void *context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawPagePost:toContext:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawPagePost:toContext:", drawPagePost:toContext:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(page), context);
@@ -946,74 +752,61 @@ void objc2_PDFView_drawPagePost_toContext_(void *obj, void *page, void *context)
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_PDFView_printWithInfo_autoRotate_pageScaling_(void *obj, void *print_info, int32_t do_rotate, int64_t scale) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("printWithInfo:autoRotate:pageScaling:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("printWithInfo:autoRotate:pageScaling:", printWithInfo:autoRotate:pageScaling:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, objc2_BOOL, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(print_info), (objc2_BOOL)do_rotate, scale);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(print_info), (objc2_BOOL)(do_rotate != 0), scale);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFView_pageForPoint_nearest_(void *obj, double point_f0, double point_f1, int32_t nearest) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("pageForPoint:nearest:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("pageForPoint:nearest:", pageForPoint:nearest:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, double, double, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1, (objc2_BOOL)nearest), OBJC2_FAMILY_OTHER);
+  typedef void * (*Send)(void *, void *, objc2_struct_CGPoint, objc2_BOOL);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point, (objc2_BOOL)(nearest != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_convertPoint_toPage__f0(void *obj, double point_f0, double point_f1, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertPoint:toPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertPoint:toPage:", convertPoint:toPage:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1, objc2_unwrap(page)).f0;
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_CGPoint, void *);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, point, objc2_unwrap(page)).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_convertPoint_toPage__f1(void *obj, double point_f0, double point_f1, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertPoint:toPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertPoint:toPage:", convertPoint:toPage:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1, objc2_unwrap(page)).f1;
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_CGPoint, void *);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, point, objc2_unwrap(page)).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_convertPoint_toPage__pack(void *obj, double point_f0, double point_f1, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertPoint:toPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertPoint:toPage:", convertPoint:toPage:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   objc2_set_lane_f64(1, 0.0);
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double, void *);
-  objc2_struct_CGPoint s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1, objc2_unwrap(page));
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_CGPoint, void *);
+  objc2_struct_CGPoint s = OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, point, objc2_unwrap(page));
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
   OBJC2_END_CATCH_RET(0.0)
@@ -1022,12 +815,7 @@ double objc2_PDFView_convertPoint_toPage__pack(void *obj, double point_f0, doubl
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_convertRect_toPage__f0(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRect:toPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRect:toPage:", convertRect:toPage:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -1035,18 +823,13 @@ double objc2_PDFView_convertRect_toPage__f0(void *obj, double rect_f0, double re
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(page)).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(page)).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_convertRect_toPage__f1(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRect:toPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRect:toPage:", convertRect:toPage:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -1054,18 +837,13 @@ double objc2_PDFView_convertRect_toPage__f1(void *obj, double rect_f0, double re
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(page)).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(page)).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_convertRect_toPage__f2(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRect:toPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRect:toPage:", convertRect:toPage:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -1073,18 +851,13 @@ double objc2_PDFView_convertRect_toPage__f2(void *obj, double rect_f0, double re
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(page)).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(page)).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_convertRect_toPage__f3(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRect:toPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRect:toPage:", convertRect:toPage:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -1092,18 +865,13 @@ double objc2_PDFView_convertRect_toPage__f3(void *obj, double rect_f0, double re
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(page)).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(page)).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_convertRect_toPage__pack(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRect:toPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRect:toPage:", convertRect:toPage:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -1114,7 +882,7 @@ double objc2_PDFView_convertRect_toPage__pack(void *obj, double rect_f0, double 
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, void *);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(page));
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(page));
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -1125,44 +893,38 @@ double objc2_PDFView_convertRect_toPage__pack(void *obj, double rect_f0, double 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_convertPoint_fromPage__f0(void *obj, double point_f0, double point_f1, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertPoint:fromPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertPoint:fromPage:", convertPoint:fromPage:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1, objc2_unwrap(page)).f0;
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_CGPoint, void *);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, point, objc2_unwrap(page)).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_convertPoint_fromPage__f1(void *obj, double point_f0, double point_f1, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertPoint:fromPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertPoint:fromPage:", convertPoint:fromPage:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1, objc2_unwrap(page)).f1;
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_CGPoint, void *);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, point, objc2_unwrap(page)).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_convertPoint_fromPage__pack(void *obj, double point_f0, double point_f1, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertPoint:fromPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertPoint:fromPage:", convertPoint:fromPage:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   objc2_set_lane_f64(1, 0.0);
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double, void *);
-  objc2_struct_CGPoint s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1, objc2_unwrap(page));
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_CGPoint, void *);
+  objc2_struct_CGPoint s = OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, point, objc2_unwrap(page));
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
   OBJC2_END_CATCH_RET(0.0)
@@ -1171,12 +933,7 @@ double objc2_PDFView_convertPoint_fromPage__pack(void *obj, double point_f0, dou
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_convertRect_fromPage__f0(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRect:fromPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRect:fromPage:", convertRect:fromPage:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -1184,18 +941,13 @@ double objc2_PDFView_convertRect_fromPage__f0(void *obj, double rect_f0, double 
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(page)).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(page)).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_convertRect_fromPage__f1(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRect:fromPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRect:fromPage:", convertRect:fromPage:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -1203,18 +955,13 @@ double objc2_PDFView_convertRect_fromPage__f1(void *obj, double rect_f0, double 
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(page)).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(page)).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_convertRect_fromPage__f2(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRect:fromPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRect:fromPage:", convertRect:fromPage:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -1222,18 +969,13 @@ double objc2_PDFView_convertRect_fromPage__f2(void *obj, double rect_f0, double 
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(page)).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(page)).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_convertRect_fromPage__f3(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRect:fromPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRect:fromPage:", convertRect:fromPage:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -1241,18 +983,13 @@ double objc2_PDFView_convertRect_fromPage__f3(void *obj, double rect_f0, double 
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(page)).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(page)).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_convertRect_fromPage__pack(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRect:fromPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRect:fromPage:", convertRect:fromPage:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -1263,7 +1000,7 @@ double objc2_PDFView_convertRect_fromPage__pack(void *obj, double rect_f0, doubl
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, void *);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(page));
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(page));
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -1274,44 +1011,29 @@ double objc2_PDFView_convertRect_fromPage__pack(void *obj, double rect_f0, doubl
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_rowSizeForPage__f0(void *obj, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rowSizeForPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rowSizeForPage:", rowSizeForPage:);
   OBJC2_TRY
   typedef objc2_struct_CGSize (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(page)).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGSize, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(page)).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_rowSizeForPage__f1(void *obj, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rowSizeForPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rowSizeForPage:", rowSizeForPage:);
   OBJC2_TRY
   typedef objc2_struct_CGSize (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(page)).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGSize, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(page)).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_rowSizeForPage__pack(void *obj, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rowSizeForPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rowSizeForPage:", rowSizeForPage:);
   objc2_set_lane_f64(1, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGSize (*Send)(void *, void *, void *);
-  objc2_struct_CGSize s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(page));
+  objc2_struct_CGSize s = OBJC2_SEND_STRUCT(objc2_struct_CGSize, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(page));
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
   OBJC2_END_CATCH_RET(0.0)
@@ -1320,12 +1042,7 @@ double objc2_PDFView_rowSizeForPage__pack(void *obj, void *page) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFAnnotationButtonWidget_initWithBounds_forType_withProperties_(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3, void *annotation_type, void *properties) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBounds:forType:withProperties:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBounds:forType:withProperties:", initWithBounds:forType:withProperties:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -1340,12 +1057,7 @@ void *objc2_PDFAnnotationButtonWidget_initWithBounds_forType_withProperties_(voi
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFAnnotationChoiceWidget_initWithBounds_forType_withProperties_(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3, void *annotation_type, void *properties) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBounds:forType:withProperties:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBounds:forType:withProperties:", initWithBounds:forType:withProperties:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -1360,12 +1072,7 @@ void *objc2_PDFAnnotationChoiceWidget_initWithBounds_forType_withProperties_(voi
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFAnnotationCircle_initWithBounds_forType_withProperties_(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3, void *annotation_type, void *properties) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBounds:forType:withProperties:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBounds:forType:withProperties:", initWithBounds:forType:withProperties:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -1380,12 +1087,7 @@ void *objc2_PDFAnnotationCircle_initWithBounds_forType_withProperties_(void *obj
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFAnnotationFreeText_initWithBounds_forType_withProperties_(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3, void *annotation_type, void *properties) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBounds:forType:withProperties:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBounds:forType:withProperties:", initWithBounds:forType:withProperties:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -1400,12 +1102,7 @@ void *objc2_PDFAnnotationFreeText_initWithBounds_forType_withProperties_(void *o
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFAnnotationInk_initWithBounds_forType_withProperties_(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3, void *annotation_type, void *properties) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBounds:forType:withProperties:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBounds:forType:withProperties:", initWithBounds:forType:withProperties:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -1420,12 +1117,7 @@ void *objc2_PDFAnnotationInk_initWithBounds_forType_withProperties_(void *obj, d
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFAnnotationLine_initWithBounds_forType_withProperties_(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3, void *annotation_type, void *properties) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBounds:forType:withProperties:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBounds:forType:withProperties:", initWithBounds:forType:withProperties:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -1440,12 +1132,7 @@ void *objc2_PDFAnnotationLine_initWithBounds_forType_withProperties_(void *obj, 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFAnnotationLink_initWithBounds_forType_withProperties_(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3, void *annotation_type, void *properties) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBounds:forType:withProperties:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBounds:forType:withProperties:", initWithBounds:forType:withProperties:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -1460,12 +1147,7 @@ void *objc2_PDFAnnotationLink_initWithBounds_forType_withProperties_(void *obj, 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFAnnotationMarkup_initWithBounds_forType_withProperties_(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3, void *annotation_type, void *properties) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBounds:forType:withProperties:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBounds:forType:withProperties:", initWithBounds:forType:withProperties:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -1480,12 +1162,7 @@ void *objc2_PDFAnnotationMarkup_initWithBounds_forType_withProperties_(void *obj
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFAnnotationPopup_initWithBounds_forType_withProperties_(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3, void *annotation_type, void *properties) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBounds:forType:withProperties:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBounds:forType:withProperties:", initWithBounds:forType:withProperties:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -1500,12 +1177,7 @@ void *objc2_PDFAnnotationPopup_initWithBounds_forType_withProperties_(void *obj,
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFAnnotationSquare_initWithBounds_forType_withProperties_(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3, void *annotation_type, void *properties) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBounds:forType:withProperties:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBounds:forType:withProperties:", initWithBounds:forType:withProperties:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -1520,12 +1192,7 @@ void *objc2_PDFAnnotationSquare_initWithBounds_forType_withProperties_(void *obj
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFAnnotationStamp_initWithBounds_forType_withProperties_(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3, void *annotation_type, void *properties) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBounds:forType:withProperties:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBounds:forType:withProperties:", initWithBounds:forType:withProperties:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -1540,12 +1207,7 @@ void *objc2_PDFAnnotationStamp_initWithBounds_forType_withProperties_(void *obj,
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFAnnotationText_initWithBounds_forType_withProperties_(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3, void *annotation_type, void *properties) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBounds:forType:withProperties:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBounds:forType:withProperties:", initWithBounds:forType:withProperties:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -1560,12 +1222,7 @@ void *objc2_PDFAnnotationText_initWithBounds_forType_withProperties_(void *obj, 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFAnnotationTextWidget_initWithBounds_forType_withProperties_(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3, void *annotation_type, void *properties) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBounds:forType:withProperties:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBounds:forType:withProperties:", initWithBounds:forType:withProperties:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -1595,20 +1252,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -1638,13 +1326,12 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
+typedef struct {
+  double f0;
+  double f1;
+} objc2_struct_CGPoint;
 
+///|
 typedef struct {
   double f0;
   double f1;
@@ -1664,6 +1351,12 @@ typedef struct {
 
 ///|
 typedef struct {
+  double f0;
+  double f1;
+} objc2_struct_CGSize;
+
+///|
+typedef struct {
   int64_t location;
   int64_t length;
 } objc2_struct__NSRange;
@@ -1677,14 +1370,14 @@ typedef struct {
 } objc2_struct_UIEdgeInsets;
 
 ///|
-static objc2_struct_UIEdgeInsets objc2_send_struct_UIEdgeInsets(void *obj, const char *sel) {
+static objc2_struct_UIEdgeInsets objc2_send_struct_UIEdgeInsets(void *obj, void *sel) {
   OBJC2_TRY
   typedef objc2_struct_UIEdgeInsets (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel));
+  return OBJC2_SEND_STRUCT(objc2_struct_UIEdgeInsets, Send, objc2_unwrap(obj), sel);
   OBJC2_END_CATCH_ZERO(objc2_struct_UIEdgeInsets)
 }
 
-static void objc2_send_void_struct_UIEdgeInsets(void *obj, const char *sel, double f0, double f1, double f2, double f3) {
+static void objc2_send_void_struct_UIEdgeInsets(void *obj, void *sel, double f0, double f1, double f2, double f3) {
   objc2_struct_UIEdgeInsets s;
   s.f0 = f0;
   s.f1 = f1;
@@ -1692,33 +1385,16 @@ static void objc2_send_void_struct_UIEdgeInsets(void *obj, const char *sel, doub
   s.f3 = f3;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, objc2_struct_UIEdgeInsets);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel), s);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), sel, s);
   OBJC2_END_CATCH_VOID
 }
-
-///|
-typedef struct {
-  double f0;
-  double f1;
-} objc2_struct_CGPoint;
-
-///|
-typedef struct {
-  double f0;
-  double f1;
-} objc2_struct_CGSize;
 
 ///|
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFDocumentDelegate_classForAnnotationType_(void *obj, void *annotation_type) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("classForAnnotationType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("classForAnnotationType:", classForAnnotationType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(annotation_type));
@@ -1728,12 +1404,7 @@ void *objc2_PDFDocumentDelegate_classForAnnotationType_(void *obj, void *annotat
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFDocumentDelegate_classForAnnotationClass_(void *obj, void *annotation_class) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("classForAnnotationClass:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("classForAnnotationClass:", classForAnnotationClass:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, annotation_class);
@@ -1743,42 +1414,30 @@ void *objc2_PDFDocumentDelegate_classForAnnotationClass_(void *obj, void *annota
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_PDFViewDelegate_PDFViewWillChangeScaleFactor_toScale_(void *obj, void *sender, double scaler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("PDFViewWillChangeScaleFactor:toScale:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("PDFViewWillChangeScaleFactor:toScale:", PDFViewWillChangeScaleFactor:toScale:);
   OBJC2_TRY
   typedef double (*Send)(void *, void *, void *, double);
-  return ((Send)OBJC2_MSGSEND_FPRET)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(sender), scaler);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(sender), scaler);
   OBJC2_END_CATCH_RET(0.0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFActionRemoteGoTo_initWithPageIndex_atPoint_fileURL_(void *obj, int64_t page_index, double point_f0, double point_f1, void *url) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithPageIndex:atPoint:fileURL:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithPageIndex:atPoint:fileURL:", initWithPageIndex:atPoint:fileURL:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, uint64_t, double, double, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, (uint64_t)page_index, point_f0, point_f1, objc2_unwrap(url)), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, uint64_t, objc2_struct_CGPoint, void *);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, (uint64_t)page_index, point, objc2_unwrap(url)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFPage_pageRef(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("pageRef");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("pageRef", pageRef);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -1788,74 +1447,49 @@ void *objc2_PDFPage_pageRef(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_PDFPage_boundsForBox__f0(void *obj, int64_t box) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("boundsForBox:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("boundsForBox:", boundsForBox:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, box).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, box).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFPage_boundsForBox__f1(void *obj, int64_t box) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("boundsForBox:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("boundsForBox:", boundsForBox:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, box).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, box).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFPage_boundsForBox__f2(void *obj, int64_t box) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("boundsForBox:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("boundsForBox:", boundsForBox:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, box).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, box).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFPage_boundsForBox__f3(void *obj, int64_t box) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("boundsForBox:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("boundsForBox:", boundsForBox:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, box).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, box).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFPage_boundsForBox__pack(void *obj, int64_t box) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("boundsForBox:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("boundsForBox:", boundsForBox:);
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, int64_t);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, box);
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, box);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -1866,12 +1500,7 @@ double objc2_PDFPage_boundsForBox__pack(void *obj, int64_t box) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_PDFPage_setBounds_forBox_(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3, int64_t box) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setBounds:forBox:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setBounds:forBox:", setBounds:forBox:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -1886,96 +1515,61 @@ void objc2_PDFPage_setBounds_forBox_(void *obj, double bounds_f0, double bounds_
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_PDFPage_transformForBox__f0(void *obj, int64_t box) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transformForBox:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transformForBox:", transformForBox:);
   OBJC2_TRY
   typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, box).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGAffineTransform, Send, objc2_unwrap(obj), objc2_s_, box).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFPage_transformForBox__f1(void *obj, int64_t box) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transformForBox:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transformForBox:", transformForBox:);
   OBJC2_TRY
   typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, box).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGAffineTransform, Send, objc2_unwrap(obj), objc2_s_, box).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFPage_transformForBox__f2(void *obj, int64_t box) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transformForBox:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transformForBox:", transformForBox:);
   OBJC2_TRY
   typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, box).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGAffineTransform, Send, objc2_unwrap(obj), objc2_s_, box).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFPage_transformForBox__f3(void *obj, int64_t box) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transformForBox:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transformForBox:", transformForBox:);
   OBJC2_TRY
   typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, box).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGAffineTransform, Send, objc2_unwrap(obj), objc2_s_, box).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFPage_transformForBox__f4(void *obj, int64_t box) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transformForBox:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transformForBox:", transformForBox:);
   OBJC2_TRY
   typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, box).f4;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGAffineTransform, Send, objc2_unwrap(obj), objc2_s_, box).f4;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFPage_transformForBox__f5(void *obj, int64_t box) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transformForBox:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transformForBox:", transformForBox:);
   OBJC2_TRY
   typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, box).f5;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGAffineTransform, Send, objc2_unwrap(obj), objc2_s_, box).f5;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFPage_transformForBox__pack(void *obj, int64_t box) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transformForBox:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transformForBox:", transformForBox:);
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
@@ -1983,7 +1577,7 @@ double objc2_PDFPage_transformForBox__pack(void *obj, int64_t box) {
   objc2_set_lane_f64(5, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGAffineTransform (*Send)(void *, void *, int64_t);
-  objc2_struct_CGAffineTransform s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, box);
+  objc2_struct_CGAffineTransform s = OBJC2_SEND_STRUCT(objc2_struct_CGAffineTransform, Send, objc2_unwrap(obj), objc2_s_, box);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -1996,12 +1590,7 @@ double objc2_PDFPage_transformForBox__pack(void *obj, int64_t box) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_PDFPage_drawWithBox_toContext_(void *obj, int64_t box, void *context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawWithBox:toContext:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawWithBox:toContext:", drawWithBox:toContext:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, box, context);
@@ -2011,12 +1600,7 @@ void objc2_PDFPage_drawWithBox_toContext_(void *obj, int64_t box, void *context)
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_PDFPage_transformContext_forBox_(void *obj, void *context, int64_t box) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transformContext:forBox:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transformContext:forBox:", transformContext:forBox:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, int64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, context, box);
@@ -2026,89 +1610,62 @@ void objc2_PDFPage_transformContext_forBox_(void *obj, void *context, int64_t bo
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFPage_thumbnailOfSize_forBox_(void *obj, double size_f0, double size_f1, int64_t box) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("thumbnailOfSize:forBox:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("thumbnailOfSize:forBox:", thumbnailOfSize:forBox:);
+  objc2_struct_CGSize size;
+  size.f0 = size_f0;
+  size.f1 = size_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, double, double, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, size_f0, size_f1, box), OBJC2_FAMILY_OTHER);
+  typedef void * (*Send)(void *, void *, objc2_struct_CGSize, int64_t);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, size, box)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_PDFPage_characterBoundsAtIndex__f0(void *obj, int64_t index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("characterBoundsAtIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("characterBoundsAtIndex:", characterBoundsAtIndex:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, index).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, index).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFPage_characterBoundsAtIndex__f1(void *obj, int64_t index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("characterBoundsAtIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("characterBoundsAtIndex:", characterBoundsAtIndex:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, index).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, index).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFPage_characterBoundsAtIndex__f2(void *obj, int64_t index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("characterBoundsAtIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("characterBoundsAtIndex:", characterBoundsAtIndex:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, index).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, index).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFPage_characterBoundsAtIndex__f3(void *obj, int64_t index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("characterBoundsAtIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("characterBoundsAtIndex:", characterBoundsAtIndex:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, index).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, index).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFPage_characterBoundsAtIndex__pack(void *obj, int64_t index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("characterBoundsAtIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("characterBoundsAtIndex:", characterBoundsAtIndex:);
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, int64_t);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, index);
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, index);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -2119,27 +1676,23 @@ double objc2_PDFPage_characterBoundsAtIndex__pack(void *obj, int64_t index) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFPage_selectionFromPoint_toPoint_(void *obj, double start_point_f0, double start_point_f1, double end_point_f0, double end_point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("selectionFromPoint:toPoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("selectionFromPoint:toPoint:", selectionFromPoint:toPoint:);
+  objc2_struct_CGPoint start_point;
+  start_point.f0 = start_point_f0;
+  start_point.f1 = start_point_f1;
+  objc2_struct_CGPoint end_point;
+  end_point.f0 = end_point_f0;
+  end_point.f1 = end_point_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, double, double, double, double);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, start_point_f0, start_point_f1, end_point_f0, end_point_f1), OBJC2_FAMILY_OTHER);
+  typedef void * (*Send)(void *, void *, objc2_struct_CGPoint, objc2_struct_CGPoint);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, start_point, end_point)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFAnnotation_initWithBounds_forType_withProperties_(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3, void *annotation_type, void *properties) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBounds:forType:withProperties:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBounds:forType:withProperties:", initWithBounds:forType:withProperties:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -2154,12 +1707,7 @@ void *objc2_PDFAnnotation_initWithBounds_forType_withProperties_(void *obj, doub
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_PDFAnnotation_drawWithBox_inContext_(void *obj, int64_t box, void *context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawWithBox:inContext:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawWithBox:inContext:", drawWithBox:inContext:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, box, context);
@@ -2169,27 +1717,17 @@ void objc2_PDFAnnotation_drawWithBox_inContext_(void *obj, int64_t box, void *co
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_PDFAnnotation_setBoolean_forAnnotationKey_(void *obj, int32_t value, void *key) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setBoolean:forAnnotationKey:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setBoolean:forAnnotationKey:", setBoolean:forAnnotationKey:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, objc2_BOOL, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (objc2_BOOL)value, objc2_unwrap(key)) ? 1 : 0;
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (objc2_BOOL)(value != 0), objc2_unwrap(key)) ? 1 : 0;
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_PDFAnnotation_setRect_forAnnotationKey_(void *obj, double value_f0, double value_f1, double value_f2, double value_f3, void *key) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setRect:forAnnotationKey:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setRect:forAnnotationKey:", setRect:forAnnotationKey:);
   objc2_struct_CGRect value;
   value.f0 = value_f0;
   value.f1 = value_f1;
@@ -2204,27 +1742,20 @@ int32_t objc2_PDFAnnotation_setRect_forAnnotationKey_(void *obj, double value_f0
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFDestination_initWithPage_atPoint_(void *obj, void *page, double point_f0, double point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithPage:atPoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithPage:atPoint:", initWithPage:atPoint:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, double, double);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(page), point_f0, point_f1), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, void *, objc2_struct_CGPoint);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(page), point), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFDocument_documentRef(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("documentRef");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("documentRef", documentRef);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -2234,134 +1765,101 @@ void *objc2_PDFDocument_documentRef(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFDocument_printOperationForPrintInfo_scalingMode_autoRotate_(void *obj, void *print_info, int64_t scale_mode, int32_t do_rotate) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("printOperationForPrintInfo:scalingMode:autoRotate:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("printOperationForPrintInfo:scalingMode:autoRotate:", printOperationForPrintInfo:scalingMode:autoRotate:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, int64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(print_info), scale_mode, (objc2_BOOL)do_rotate), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(print_info), scale_mode, (objc2_BOOL)(do_rotate != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFDocument_selectionFromPage_atPoint_toPage_atPoint_(void *obj, void *start_page, double start_point_f0, double start_point_f1, void *end_page, double end_point_f0, double end_point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("selectionFromPage:atPoint:toPage:atPoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("selectionFromPage:atPoint:toPage:atPoint:", selectionFromPage:atPoint:toPage:atPoint:);
+  objc2_struct_CGPoint start_point;
+  start_point.f0 = start_point_f0;
+  start_point.f1 = start_point_f1;
+  objc2_struct_CGPoint end_point;
+  end_point.f0 = end_point_f0;
+  end_point.f1 = end_point_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, double, double, void *, double, double);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(start_page), start_point_f0, start_point_f1, objc2_unwrap(end_page), end_point_f0, end_point_f1), OBJC2_FAMILY_OTHER);
+  typedef void * (*Send)(void *, void *, void *, objc2_struct_CGPoint, void *, objc2_struct_CGPoint);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(start_page), start_point, objc2_unwrap(end_page), end_point)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFDocument_selectionFromPage_atPoint_toPage_atPoint_withGranularity_(void *obj, void *start_page, double start_point_f0, double start_point_f1, void *end_page, double end_point_f0, double end_point_f1, int64_t granularity) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("selectionFromPage:atPoint:toPage:atPoint:withGranularity:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("selectionFromPage:atPoint:toPage:atPoint:withGranularity:", selectionFromPage:atPoint:toPage:atPoint:withGranularity:);
+  objc2_struct_CGPoint start_point;
+  start_point.f0 = start_point_f0;
+  start_point.f1 = start_point_f1;
+  objc2_struct_CGPoint end_point;
+  end_point.f0 = end_point_f0;
+  end_point.f1 = end_point_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, double, double, void *, double, double, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(start_page), start_point_f0, start_point_f1, objc2_unwrap(end_page), end_point_f0, end_point_f1, (uint64_t)granularity), OBJC2_FAMILY_OTHER);
+  typedef void * (*Send)(void *, void *, void *, objc2_struct_CGPoint, void *, objc2_struct_CGPoint, uint64_t);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(start_page), start_point, objc2_unwrap(end_page), end_point, (uint64_t)granularity)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFDocument_selectionFromPage_atCharacterIndex_toPage_atCharacterIndex_(void *obj, void *start_page, int64_t start_character, void *end_page, int64_t end_character) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("selectionFromPage:atCharacterIndex:toPage:atCharacterIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("selectionFromPage:atCharacterIndex:toPage:atCharacterIndex:", selectionFromPage:atCharacterIndex:toPage:atCharacterIndex:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, void *, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(start_page), (uint64_t)start_character, objc2_unwrap(end_page), (uint64_t)end_character), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(start_page), (uint64_t)start_character, objc2_unwrap(end_page), (uint64_t)end_character)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_PDFSelection_boundsForPage__f0(void *obj, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("boundsForPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("boundsForPage:", boundsForPage:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(page)).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(page)).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFSelection_boundsForPage__f1(void *obj, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("boundsForPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("boundsForPage:", boundsForPage:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(page)).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(page)).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFSelection_boundsForPage__f2(void *obj, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("boundsForPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("boundsForPage:", boundsForPage:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(page)).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(page)).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFSelection_boundsForPage__f3(void *obj, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("boundsForPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("boundsForPage:", boundsForPage:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(page)).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(page)).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFSelection_boundsForPage__pack(void *obj, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("boundsForPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("boundsForPage:", boundsForPage:);
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, void *);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(page));
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(page));
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -2372,44 +1870,29 @@ double objc2_PDFSelection_boundsForPage__pack(void *obj, void *page) {
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_PDFSelection_rangeAtIndex_onPage__location(void *obj, int64_t index, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeAtIndex:onPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeAtIndex:onPage:", rangeAtIndex:onPage:);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, uint64_t, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)index, objc2_unwrap(page)).location;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)index, objc2_unwrap(page)).location;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_PDFSelection_rangeAtIndex_onPage__length(void *obj, int64_t index, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeAtIndex:onPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeAtIndex:onPage:", rangeAtIndex:onPage:);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, uint64_t, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)index, objc2_unwrap(page)).length;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)index, objc2_unwrap(page)).length;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_PDFSelection_rangeAtIndex_onPage__pack(void *obj, int64_t index, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rangeAtIndex:onPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rangeAtIndex:onPage:", rangeAtIndex:onPage:);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, uint64_t, void *);
-  objc2_struct__NSRange s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)index, objc2_unwrap(page));
+  objc2_struct__NSRange s = OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)index, objc2_unwrap(page));
   objc2_set_lane_i64(1, (int64_t)(s.length));
   return (int64_t)(s.location);
   OBJC2_END_CATCH_RET(0)
@@ -2418,27 +1901,17 @@ int64_t objc2_PDFSelection_rangeAtIndex_onPage__pack(void *obj, int64_t index, v
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_PDFSelection_drawForPage_withBox_active_(void *obj, void *page, int64_t box, int32_t active) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawForPage:withBox:active:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawForPage:withBox:active:", drawForPage:withBox:active:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, int64_t, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(page), box, (objc2_BOOL)active);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(page), box, (objc2_BOOL)(active != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_PDFView_goToRect_onPage_(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("goToRect:onPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("goToRect:onPage:", goToRect:onPage:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -2453,22 +1926,22 @@ void objc2_PDFView_goToRect_onPage_(void *obj, double rect_f0, double rect_f1, d
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_pageBreakMargins_f0(void *obj) {
-  return objc2_send_struct_UIEdgeInsets(obj, "pageBreakMargins").f0;
+  return objc2_send_struct_UIEdgeInsets(obj, OBJC2_SEL("pageBreakMargins", pageBreakMargins)).f0;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_pageBreakMargins_f1(void *obj) {
-  return objc2_send_struct_UIEdgeInsets(obj, "pageBreakMargins").f1;
+  return objc2_send_struct_UIEdgeInsets(obj, OBJC2_SEL("pageBreakMargins", pageBreakMargins)).f1;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_pageBreakMargins_f2(void *obj) {
-  return objc2_send_struct_UIEdgeInsets(obj, "pageBreakMargins").f2;
+  return objc2_send_struct_UIEdgeInsets(obj, OBJC2_SEL("pageBreakMargins", pageBreakMargins)).f2;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_pageBreakMargins_f3(void *obj) {
-  return objc2_send_struct_UIEdgeInsets(obj, "pageBreakMargins").f3;
+  return objc2_send_struct_UIEdgeInsets(obj, OBJC2_SEL("pageBreakMargins", pageBreakMargins)).f3;
 }
 
 MOONBIT_FFI_EXPORT
@@ -2476,7 +1949,7 @@ double objc2_PDFView_pageBreakMargins_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
-  objc2_struct_UIEdgeInsets s = objc2_send_struct_UIEdgeInsets(obj, "pageBreakMargins");
+  objc2_struct_UIEdgeInsets s = objc2_send_struct_UIEdgeInsets(obj, OBJC2_SEL("pageBreakMargins", pageBreakMargins));
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -2486,18 +1959,13 @@ double objc2_PDFView_pageBreakMargins_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_PDFView_setPageBreakMargins_(void *obj, double f0, double f1, double f2, double f3) {
-  objc2_send_void_struct_UIEdgeInsets(obj, "setPageBreakMargins:", f0, f1, f2, f3);
+  objc2_send_void_struct_UIEdgeInsets(obj, OBJC2_SEL("setPageBreakMargins:", setPageBreakMargins:), f0, f1, f2, f3);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_PDFView_drawPage_toContext_(void *obj, void *page, void *context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawPage:toContext:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawPage:toContext:", drawPage:toContext:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(page), context);
@@ -2507,12 +1975,7 @@ void objc2_PDFView_drawPage_toContext_(void *obj, void *page, void *context) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_PDFView_drawPagePost_toContext_(void *obj, void *page, void *context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawPagePost:toContext:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawPagePost:toContext:", drawPagePost:toContext:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(page), context);
@@ -2522,74 +1985,61 @@ void objc2_PDFView_drawPagePost_toContext_(void *obj, void *page, void *context)
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_PDFView_printWithInfo_autoRotate_pageScaling_(void *obj, void *print_info, int32_t do_rotate, int64_t scale) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("printWithInfo:autoRotate:pageScaling:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("printWithInfo:autoRotate:pageScaling:", printWithInfo:autoRotate:pageScaling:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, objc2_BOOL, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(print_info), (objc2_BOOL)do_rotate, scale);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(print_info), (objc2_BOOL)(do_rotate != 0), scale);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFView_pageForPoint_nearest_(void *obj, double point_f0, double point_f1, int32_t nearest) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("pageForPoint:nearest:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("pageForPoint:nearest:", pageForPoint:nearest:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, double, double, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1, (objc2_BOOL)nearest), OBJC2_FAMILY_OTHER);
+  typedef void * (*Send)(void *, void *, objc2_struct_CGPoint, objc2_BOOL);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point, (objc2_BOOL)(nearest != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_convertPoint_toPage__f0(void *obj, double point_f0, double point_f1, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertPoint:toPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertPoint:toPage:", convertPoint:toPage:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1, objc2_unwrap(page)).f0;
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_CGPoint, void *);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, point, objc2_unwrap(page)).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_convertPoint_toPage__f1(void *obj, double point_f0, double point_f1, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertPoint:toPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertPoint:toPage:", convertPoint:toPage:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1, objc2_unwrap(page)).f1;
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_CGPoint, void *);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, point, objc2_unwrap(page)).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_convertPoint_toPage__pack(void *obj, double point_f0, double point_f1, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertPoint:toPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertPoint:toPage:", convertPoint:toPage:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   objc2_set_lane_f64(1, 0.0);
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double, void *);
-  objc2_struct_CGPoint s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1, objc2_unwrap(page));
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_CGPoint, void *);
+  objc2_struct_CGPoint s = OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, point, objc2_unwrap(page));
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
   OBJC2_END_CATCH_RET(0.0)
@@ -2598,12 +2048,7 @@ double objc2_PDFView_convertPoint_toPage__pack(void *obj, double point_f0, doubl
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_convertRect_toPage__f0(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRect:toPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRect:toPage:", convertRect:toPage:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -2611,18 +2056,13 @@ double objc2_PDFView_convertRect_toPage__f0(void *obj, double rect_f0, double re
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(page)).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(page)).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_convertRect_toPage__f1(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRect:toPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRect:toPage:", convertRect:toPage:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -2630,18 +2070,13 @@ double objc2_PDFView_convertRect_toPage__f1(void *obj, double rect_f0, double re
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(page)).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(page)).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_convertRect_toPage__f2(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRect:toPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRect:toPage:", convertRect:toPage:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -2649,18 +2084,13 @@ double objc2_PDFView_convertRect_toPage__f2(void *obj, double rect_f0, double re
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(page)).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(page)).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_convertRect_toPage__f3(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRect:toPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRect:toPage:", convertRect:toPage:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -2668,18 +2098,13 @@ double objc2_PDFView_convertRect_toPage__f3(void *obj, double rect_f0, double re
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(page)).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(page)).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_convertRect_toPage__pack(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRect:toPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRect:toPage:", convertRect:toPage:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -2690,7 +2115,7 @@ double objc2_PDFView_convertRect_toPage__pack(void *obj, double rect_f0, double 
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, void *);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(page));
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(page));
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -2701,44 +2126,38 @@ double objc2_PDFView_convertRect_toPage__pack(void *obj, double rect_f0, double 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_convertPoint_fromPage__f0(void *obj, double point_f0, double point_f1, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertPoint:fromPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertPoint:fromPage:", convertPoint:fromPage:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1, objc2_unwrap(page)).f0;
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_CGPoint, void *);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, point, objc2_unwrap(page)).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_convertPoint_fromPage__f1(void *obj, double point_f0, double point_f1, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertPoint:fromPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertPoint:fromPage:", convertPoint:fromPage:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1, objc2_unwrap(page)).f1;
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_CGPoint, void *);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, point, objc2_unwrap(page)).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_convertPoint_fromPage__pack(void *obj, double point_f0, double point_f1, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertPoint:fromPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertPoint:fromPage:", convertPoint:fromPage:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   objc2_set_lane_f64(1, 0.0);
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double, void *);
-  objc2_struct_CGPoint s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1, objc2_unwrap(page));
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_CGPoint, void *);
+  objc2_struct_CGPoint s = OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, point, objc2_unwrap(page));
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
   OBJC2_END_CATCH_RET(0.0)
@@ -2747,12 +2166,7 @@ double objc2_PDFView_convertPoint_fromPage__pack(void *obj, double point_f0, dou
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_convertRect_fromPage__f0(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRect:fromPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRect:fromPage:", convertRect:fromPage:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -2760,18 +2174,13 @@ double objc2_PDFView_convertRect_fromPage__f0(void *obj, double rect_f0, double 
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(page)).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(page)).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_convertRect_fromPage__f1(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRect:fromPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRect:fromPage:", convertRect:fromPage:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -2779,18 +2188,13 @@ double objc2_PDFView_convertRect_fromPage__f1(void *obj, double rect_f0, double 
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(page)).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(page)).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_convertRect_fromPage__f2(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRect:fromPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRect:fromPage:", convertRect:fromPage:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -2798,18 +2202,13 @@ double objc2_PDFView_convertRect_fromPage__f2(void *obj, double rect_f0, double 
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(page)).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(page)).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_convertRect_fromPage__f3(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRect:fromPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRect:fromPage:", convertRect:fromPage:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -2817,18 +2216,13 @@ double objc2_PDFView_convertRect_fromPage__f3(void *obj, double rect_f0, double 
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(page)).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(page)).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_convertRect_fromPage__pack(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRect:fromPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRect:fromPage:", convertRect:fromPage:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -2839,7 +2233,7 @@ double objc2_PDFView_convertRect_fromPage__pack(void *obj, double rect_f0, doubl
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, void *);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(page));
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(page));
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -2850,44 +2244,29 @@ double objc2_PDFView_convertRect_fromPage__pack(void *obj, double rect_f0, doubl
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_rowSizeForPage__f0(void *obj, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rowSizeForPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rowSizeForPage:", rowSizeForPage:);
   OBJC2_TRY
   typedef objc2_struct_CGSize (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(page)).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGSize, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(page)).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_rowSizeForPage__f1(void *obj, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rowSizeForPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rowSizeForPage:", rowSizeForPage:);
   OBJC2_TRY
   typedef objc2_struct_CGSize (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(page)).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGSize, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(page)).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_PDFView_rowSizeForPage__pack(void *obj, void *page) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rowSizeForPage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rowSizeForPage:", rowSizeForPage:);
   objc2_set_lane_f64(1, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGSize (*Send)(void *, void *, void *);
-  objc2_struct_CGSize s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(page));
+  objc2_struct_CGSize s = OBJC2_SEND_STRUCT(objc2_struct_CGSize, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(page));
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
   OBJC2_END_CATCH_RET(0.0)
@@ -2896,12 +2275,7 @@ double objc2_PDFView_rowSizeForPage__pack(void *obj, void *page) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFAnnotationButtonWidget_initWithBounds_forType_withProperties_(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3, void *annotation_type, void *properties) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBounds:forType:withProperties:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBounds:forType:withProperties:", initWithBounds:forType:withProperties:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -2916,12 +2290,7 @@ void *objc2_PDFAnnotationButtonWidget_initWithBounds_forType_withProperties_(voi
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFAnnotationChoiceWidget_initWithBounds_forType_withProperties_(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3, void *annotation_type, void *properties) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBounds:forType:withProperties:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBounds:forType:withProperties:", initWithBounds:forType:withProperties:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -2936,12 +2305,7 @@ void *objc2_PDFAnnotationChoiceWidget_initWithBounds_forType_withProperties_(voi
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFAnnotationCircle_initWithBounds_forType_withProperties_(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3, void *annotation_type, void *properties) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBounds:forType:withProperties:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBounds:forType:withProperties:", initWithBounds:forType:withProperties:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -2956,12 +2320,7 @@ void *objc2_PDFAnnotationCircle_initWithBounds_forType_withProperties_(void *obj
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFAnnotationFreeText_initWithBounds_forType_withProperties_(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3, void *annotation_type, void *properties) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBounds:forType:withProperties:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBounds:forType:withProperties:", initWithBounds:forType:withProperties:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -2976,12 +2335,7 @@ void *objc2_PDFAnnotationFreeText_initWithBounds_forType_withProperties_(void *o
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFAnnotationInk_initWithBounds_forType_withProperties_(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3, void *annotation_type, void *properties) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBounds:forType:withProperties:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBounds:forType:withProperties:", initWithBounds:forType:withProperties:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -2996,12 +2350,7 @@ void *objc2_PDFAnnotationInk_initWithBounds_forType_withProperties_(void *obj, d
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFAnnotationLine_initWithBounds_forType_withProperties_(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3, void *annotation_type, void *properties) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBounds:forType:withProperties:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBounds:forType:withProperties:", initWithBounds:forType:withProperties:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -3016,12 +2365,7 @@ void *objc2_PDFAnnotationLine_initWithBounds_forType_withProperties_(void *obj, 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFAnnotationLink_initWithBounds_forType_withProperties_(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3, void *annotation_type, void *properties) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBounds:forType:withProperties:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBounds:forType:withProperties:", initWithBounds:forType:withProperties:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -3036,12 +2380,7 @@ void *objc2_PDFAnnotationLink_initWithBounds_forType_withProperties_(void *obj, 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFAnnotationMarkup_initWithBounds_forType_withProperties_(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3, void *annotation_type, void *properties) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBounds:forType:withProperties:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBounds:forType:withProperties:", initWithBounds:forType:withProperties:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -3056,12 +2395,7 @@ void *objc2_PDFAnnotationMarkup_initWithBounds_forType_withProperties_(void *obj
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFAnnotationPopup_initWithBounds_forType_withProperties_(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3, void *annotation_type, void *properties) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBounds:forType:withProperties:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBounds:forType:withProperties:", initWithBounds:forType:withProperties:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -3076,12 +2410,7 @@ void *objc2_PDFAnnotationPopup_initWithBounds_forType_withProperties_(void *obj,
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFAnnotationSquare_initWithBounds_forType_withProperties_(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3, void *annotation_type, void *properties) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBounds:forType:withProperties:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBounds:forType:withProperties:", initWithBounds:forType:withProperties:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -3096,12 +2425,7 @@ void *objc2_PDFAnnotationSquare_initWithBounds_forType_withProperties_(void *obj
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFAnnotationStamp_initWithBounds_forType_withProperties_(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3, void *annotation_type, void *properties) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBounds:forType:withProperties:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBounds:forType:withProperties:", initWithBounds:forType:withProperties:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -3116,12 +2440,7 @@ void *objc2_PDFAnnotationStamp_initWithBounds_forType_withProperties_(void *obj,
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFAnnotationText_initWithBounds_forType_withProperties_(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3, void *annotation_type, void *properties) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBounds:forType:withProperties:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBounds:forType:withProperties:", initWithBounds:forType:withProperties:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -3136,12 +2455,7 @@ void *objc2_PDFAnnotationText_initWithBounds_forType_withProperties_(void *obj, 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PDFAnnotationTextWidget_initWithBounds_forType_withProperties_(void *obj, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3, void *annotation_type, void *properties) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBounds:forType:withProperties:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBounds:forType:withProperties:", initWithBounds:forType:withProperties:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;

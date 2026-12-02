@@ -21,20 +21,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -64,13 +95,18 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
+typedef struct {
+  double f0;
+  double f1;
+} objc2_struct_CLLocationCoordinate2D;
 
+///|
+typedef struct {
+  int64_t location;
+  int64_t length;
+} objc2_struct__NSRange;
+
+///|
 typedef struct {
   double f0;
   double f1;
@@ -83,15 +119,15 @@ static inline void objc2_free_cleanup(void *p) { free(*(void **)p); }
 typedef struct {
   double f0;
   double f1;
-} objc2_struct_CLLocationCoordinate2D;
+  double f2;
+  double f3;
+} objc2_struct_anon4d;
 
 ///|
 typedef struct {
   double f0;
   double f1;
-  double f2;
-  double f3;
-} objc2_struct_anon4d;
+} objc2_struct_CGSize;
 
 ///|
 typedef struct {
@@ -129,13 +165,13 @@ void objc2_set_lane_i64(int32_t idx, int64_t v);
 ///|
 
 ///|
-objc2_struct_anon4d MKCoordinateRegionMakeWithDistance(double center_coordinate_f0, double center_coordinate_f1, double latitudinal_meters, double longitudinal_meters);
+objc2_struct_anon4d MKCoordinateRegionMakeWithDistance(objc2_struct_CLLocationCoordinate2D center_coordinate, double latitudinal_meters, double longitudinal_meters);
 ///|
-objc2_struct_anon2d MKMapPointForCoordinate(double coordinate_f0, double coordinate_f1);
+objc2_struct_anon2d MKMapPointForCoordinate(objc2_struct_CLLocationCoordinate2D coordinate);
 ///|
-objc2_struct_CLLocationCoordinate2D MKCoordinateForMapPoint(double map_point_f0, double map_point_f1);
+objc2_struct_CLLocationCoordinate2D MKCoordinateForMapPoint(objc2_struct_anon2d map_point);
 ///|
-double MKMetersBetweenMapPoints(double a_f0, double a_f1, double b_f0, double b_f1);
+double MKMetersBetweenMapPoints(objc2_struct_anon2d a, objc2_struct_anon2d b);
 ///|
 objc2_struct_anon4d MKMapRectUnion(objc2_struct_anon4d rect1, objc2_struct_anon4d rect2);
 ///|
@@ -147,7 +183,7 @@ objc2_struct_anon4d MKMapRectOffset(objc2_struct_anon4d rect, double dx, double 
 ///|
 void MKMapRectDivide(objc2_struct_anon4d rect, void *slice, void *remainder, double amount, int32_t edge);
 ///|
-int32_t MKMapRectContainsPoint(objc2_struct_anon4d rect, double point_f0, double point_f1);
+int32_t MKMapRectContainsPoint(objc2_struct_anon4d rect, objc2_struct_anon2d point);
 ///|
 int32_t MKMapRectContainsRect(objc2_struct_anon4d rect1, objc2_struct_anon4d rect2);
 ///|
@@ -168,12 +204,7 @@ static void *objc2_wk_MKRoadWidthAtZoomScale;
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKMapViewDelegate_mapView_annotationView_didChangeDragState_fromOldState_(void *obj, void *map_view, void *view, int64_t new_state, int64_t old_state) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapView:annotationView:didChangeDragState:fromOldState:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapView:annotationView:didChangeDragState:fromOldState:", mapView:annotationView:didChangeDragState:fromOldState:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, uint64_t, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(map_view), objc2_unwrap(view), (uint64_t)new_state, (uint64_t)old_state);
@@ -183,30 +214,20 @@ void objc2_MKMapViewDelegate_mapView_annotationView_didChangeDragState_fromOldSt
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKMapViewDelegate_mapView_didChangeUserTrackingMode_animated_(void *obj, void *map_view, int64_t mode, int32_t animated) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapView:didChangeUserTrackingMode:animated:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapView:didChangeUserTrackingMode:animated:", mapView:didChangeUserTrackingMode:animated:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, int64_t, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(map_view), mode, (objc2_BOOL)animated);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(map_view), mode, (objc2_BOOL)(animated != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MKAddressRepresentations_fullAddressIncludingRegion_singleLine_(void *obj, int32_t including_region, int32_t single_line) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("fullAddressIncludingRegion:singleLine:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("fullAddressIncludingRegion:singleLine:", fullAddressIncludingRegion:singleLine:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, objc2_BOOL, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (objc2_BOOL)including_region, (objc2_BOOL)single_line), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (objc2_BOOL)(including_region != 0), (objc2_BOOL)(single_line != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -219,45 +240,39 @@ void *objc2_MKCircle_circleWithCenterCoordinate_radius_(double coord_f0, double 
     objc2_c_ = (void *)objc_getClass("MKCircle");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("circleWithCenterCoordinate:radius:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("circleWithCenterCoordinate:radius:", circleWithCenterCoordinate:radius:);
+  objc2_struct_CLLocationCoordinate2D coord;
+  coord.f0 = coord_f0;
+  coord.f1 = coord_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, double, double, double);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, coord_f0, coord_f1, radius), OBJC2_FAMILY_OTHER);
+  typedef void * (*Send)(void *, void *, objc2_struct_CLLocationCoordinate2D, double);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, coord, radius)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MKPlacemark_initWithCoordinate_addressDictionary_(void *obj, double coordinate_f0, double coordinate_f1, void *address_dictionary) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCoordinate:addressDictionary:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCoordinate:addressDictionary:", initWithCoordinate:addressDictionary:);
+  objc2_struct_CLLocationCoordinate2D coordinate;
+  coordinate.f0 = coordinate_f0;
+  coordinate.f1 = coordinate_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, double, double, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, coordinate_f0, coordinate_f1, objc2_unwrap(address_dictionary)), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, objc2_struct_CLLocationCoordinate2D, void *);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, coordinate, objc2_unwrap(address_dictionary)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MKPlacemark_initWithCoordinate_postalAddress_(void *obj, double coordinate_f0, double coordinate_f1, void *postal_address) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCoordinate:postalAddress:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCoordinate:postalAddress:", initWithCoordinate:postalAddress:);
+  objc2_struct_CLLocationCoordinate2D coordinate;
+  coordinate.f0 = coordinate_f0;
+  coordinate.f1 = coordinate_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, double, double, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, coordinate_f0, coordinate_f1, objc2_unwrap(postal_address)), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, objc2_struct_CLLocationCoordinate2D, void *);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, coordinate, objc2_unwrap(postal_address)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -270,12 +285,7 @@ int32_t objc2_MKMapItem_openMapsWithItems_launchOptions_(void *map_items, void *
     objc2_c_ = (void *)objc_getClass("MKMapItem");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("openMapsWithItems:launchOptions:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("openMapsWithItems:launchOptions:", openMapsWithItems:launchOptions:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(map_items), objc2_unwrap(launch_options)) ? 1 : 0;
@@ -291,12 +301,7 @@ void objc2_MKMapItem_openMapsWithItems_launchOptions_fromScene_completionHandler
     objc2_c_ = (void *)objc_getClass("MKMapItem");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("openMapsWithItems:launchOptions:fromScene:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("openMapsWithItems:launchOptions:fromScene:completionHandler:", openMapsWithItems:launchOptions:fromScene:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(map_items), objc2_unwrap(launch_options), objc2_unwrap(scene), objc2_unwrap(completion));
@@ -306,27 +311,20 @@ void objc2_MKMapItem_openMapsWithItems_launchOptions_fromScene_completionHandler
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MKPointAnnotation_initWithCoordinate_title_subtitle_(void *obj, double coordinate_f0, double coordinate_f1, void *title, void *subtitle) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCoordinate:title:subtitle:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCoordinate:title:subtitle:", initWithCoordinate:title:subtitle:);
+  objc2_struct_CLLocationCoordinate2D coordinate;
+  coordinate.f0 = coordinate_f0;
+  coordinate.f1 = coordinate_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, double, double, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, coordinate_f0, coordinate_f1, objc2_unwrap(title), objc2_unwrap(subtitle)), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, objc2_struct_CLLocationCoordinate2D, void *, void *);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, coordinate, objc2_unwrap(title), objc2_unwrap(subtitle)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MKMultiPoint_points(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("points");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("points", points);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -336,15 +334,13 @@ void *objc2_MKMultiPoint_points(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKMultiPoint_getCoordinates_range_(void *obj, void *coords, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getCoordinates:range:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getCoordinates:range:", getCoordinates:range:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void *, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, coords, range_location, range_length);
+  typedef void (*Send)(void *, void *, void *, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, coords, range);
   OBJC2_END_CATCH_VOID
 }
 
@@ -357,12 +353,7 @@ void *objc2_MKPolyline_polylineWithPoints_count_(double *points_d, int64_t *poin
     objc2_c_ = (void *)objc_getClass("MKPolyline");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("polylineWithPoints:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("polylineWithPoints:count:", polylineWithPoints:count:);
   objc2_struct_anon2d *points __attribute__((cleanup(objc2_free_cleanup))) = points_n < 0 ? NULL : (objc2_struct_anon2d *)calloc((size_t)(points_n > 0 ? points_n : 1), sizeof(objc2_struct_anon2d));
   for (int64_t points_k = 0; points_k < points_n; points_k++) {
     points[points_k].f0 = (double)points_d[points_k * 2 + 0];
@@ -370,7 +361,7 @@ void *objc2_MKPolyline_polylineWithPoints_count_(double *points_d, int64_t *poin
   }
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, points, (uint64_t)count), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, points, (uint64_t)count)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -383,12 +374,7 @@ void *objc2_MKPolyline_polylineWithCoordinates_count_(double *coords_d, int64_t 
     objc2_c_ = (void *)objc_getClass("MKPolyline");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("polylineWithCoordinates:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("polylineWithCoordinates:count:", polylineWithCoordinates:count:);
   objc2_struct_CLLocationCoordinate2D *coords __attribute__((cleanup(objc2_free_cleanup))) = coords_n < 0 ? NULL : (objc2_struct_CLLocationCoordinate2D *)calloc((size_t)(coords_n > 0 ? coords_n : 1), sizeof(objc2_struct_CLLocationCoordinate2D));
   for (int64_t coords_k = 0; coords_k < coords_n; coords_k++) {
     coords[coords_k].f0 = (double)coords_d[coords_k * 2 + 0];
@@ -396,7 +382,7 @@ void *objc2_MKPolyline_polylineWithCoordinates_count_(double *coords_d, int64_t 
   }
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, coords, (uint64_t)count), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, coords, (uint64_t)count)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -409,12 +395,7 @@ void *objc2_MKPolygon_polygonWithPoints_count_(double *points_d, int64_t *points
     objc2_c_ = (void *)objc_getClass("MKPolygon");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("polygonWithPoints:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("polygonWithPoints:count:", polygonWithPoints:count:);
   objc2_struct_anon2d *points __attribute__((cleanup(objc2_free_cleanup))) = points_n < 0 ? NULL : (objc2_struct_anon2d *)calloc((size_t)(points_n > 0 ? points_n : 1), sizeof(objc2_struct_anon2d));
   for (int64_t points_k = 0; points_k < points_n; points_k++) {
     points[points_k].f0 = (double)points_d[points_k * 2 + 0];
@@ -422,7 +403,7 @@ void *objc2_MKPolygon_polygonWithPoints_count_(double *points_d, int64_t *points
   }
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, points, (uint64_t)count), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, points, (uint64_t)count)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -435,12 +416,7 @@ void *objc2_MKPolygon_polygonWithPoints_count_interiorPolygons_(double *points_d
     objc2_c_ = (void *)objc_getClass("MKPolygon");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("polygonWithPoints:count:interiorPolygons:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("polygonWithPoints:count:interiorPolygons:", polygonWithPoints:count:interiorPolygons:);
   objc2_struct_anon2d *points __attribute__((cleanup(objc2_free_cleanup))) = points_n < 0 ? NULL : (objc2_struct_anon2d *)calloc((size_t)(points_n > 0 ? points_n : 1), sizeof(objc2_struct_anon2d));
   for (int64_t points_k = 0; points_k < points_n; points_k++) {
     points[points_k].f0 = (double)points_d[points_k * 2 + 0];
@@ -448,7 +424,7 @@ void *objc2_MKPolygon_polygonWithPoints_count_interiorPolygons_(double *points_d
   }
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, points, (uint64_t)count, objc2_unwrap(interior_polygons)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, points, (uint64_t)count, objc2_unwrap(interior_polygons))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -461,12 +437,7 @@ void *objc2_MKPolygon_polygonWithCoordinates_count_(double *coords_d, int64_t *c
     objc2_c_ = (void *)objc_getClass("MKPolygon");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("polygonWithCoordinates:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("polygonWithCoordinates:count:", polygonWithCoordinates:count:);
   objc2_struct_CLLocationCoordinate2D *coords __attribute__((cleanup(objc2_free_cleanup))) = coords_n < 0 ? NULL : (objc2_struct_CLLocationCoordinate2D *)calloc((size_t)(coords_n > 0 ? coords_n : 1), sizeof(objc2_struct_CLLocationCoordinate2D));
   for (int64_t coords_k = 0; coords_k < coords_n; coords_k++) {
     coords[coords_k].f0 = (double)coords_d[coords_k * 2 + 0];
@@ -474,7 +445,7 @@ void *objc2_MKPolygon_polygonWithCoordinates_count_(double *coords_d, int64_t *c
   }
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, coords, (uint64_t)count), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, coords, (uint64_t)count)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -487,12 +458,7 @@ void *objc2_MKPolygon_polygonWithCoordinates_count_interiorPolygons_(double *coo
     objc2_c_ = (void *)objc_getClass("MKPolygon");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("polygonWithCoordinates:count:interiorPolygons:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("polygonWithCoordinates:count:interiorPolygons:", polygonWithCoordinates:count:interiorPolygons:);
   objc2_struct_CLLocationCoordinate2D *coords __attribute__((cleanup(objc2_free_cleanup))) = coords_n < 0 ? NULL : (objc2_struct_CLLocationCoordinate2D *)calloc((size_t)(coords_n > 0 ? coords_n : 1), sizeof(objc2_struct_CLLocationCoordinate2D));
   for (int64_t coords_k = 0; coords_k < coords_n; coords_k++) {
     coords[coords_k].f0 = (double)coords_d[coords_k * 2 + 0];
@@ -500,7 +466,7 @@ void *objc2_MKPolygon_polygonWithCoordinates_count_interiorPolygons_(double *coo
   }
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, coords, (uint64_t)count, objc2_unwrap(interior_polygons)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, coords, (uint64_t)count, objc2_unwrap(interior_polygons))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -513,12 +479,7 @@ void *objc2_MKGeodesicPolyline_polylineWithPoints_count_(double *points_d, int64
     objc2_c_ = (void *)objc_getClass("MKGeodesicPolyline");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("polylineWithPoints:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("polylineWithPoints:count:", polylineWithPoints:count:);
   objc2_struct_anon2d *points __attribute__((cleanup(objc2_free_cleanup))) = points_n < 0 ? NULL : (objc2_struct_anon2d *)calloc((size_t)(points_n > 0 ? points_n : 1), sizeof(objc2_struct_anon2d));
   for (int64_t points_k = 0; points_k < points_n; points_k++) {
     points[points_k].f0 = (double)points_d[points_k * 2 + 0];
@@ -526,7 +487,7 @@ void *objc2_MKGeodesicPolyline_polylineWithPoints_count_(double *points_d, int64
   }
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, points, (uint64_t)count), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, points, (uint64_t)count)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -539,12 +500,7 @@ void *objc2_MKGeodesicPolyline_polylineWithCoordinates_count_(double *coords_d, 
     objc2_c_ = (void *)objc_getClass("MKGeodesicPolyline");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("polylineWithCoordinates:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("polylineWithCoordinates:count:", polylineWithCoordinates:count:);
   objc2_struct_CLLocationCoordinate2D *coords __attribute__((cleanup(objc2_free_cleanup))) = coords_n < 0 ? NULL : (objc2_struct_CLLocationCoordinate2D *)calloc((size_t)(coords_n > 0 ? coords_n : 1), sizeof(objc2_struct_CLLocationCoordinate2D));
   for (int64_t coords_k = 0; coords_k < coords_n; coords_k++) {
     coords[coords_k].f0 = (double)coords_d[coords_k * 2 + 0];
@@ -552,34 +508,27 @@ void *objc2_MKGeodesicPolyline_polylineWithCoordinates_count_(double *coords_d, 
   }
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, coords, (uint64_t)count), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, coords, (uint64_t)count)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MKLocalPointsOfInterestRequest_initWithCenterCoordinate_radius_(void *obj, double coordinate_f0, double coordinate_f1, double radius) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCenterCoordinate:radius:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCenterCoordinate:radius:", initWithCenterCoordinate:radius:);
+  objc2_struct_CLLocationCoordinate2D coordinate;
+  coordinate.f0 = coordinate_f0;
+  coordinate.f1 = coordinate_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, double, double, double);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, coordinate_f0, coordinate_f1, radius), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, objc2_struct_CLLocationCoordinate2D, double);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, coordinate, radius), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MKLocalSearchRequest_initWithNaturalLanguageQuery_region_(void *obj, void *natural_language_query, double region_f0, double region_f1, double region_f2, double region_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithNaturalLanguageQuery:region:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithNaturalLanguageQuery:region:", initWithNaturalLanguageQuery:region:);
   objc2_struct_anon4d region;
   region.f0 = region_f0;
   region.f1 = region_f1;
@@ -600,15 +549,16 @@ void *objc2_MKMapCamera_cameraLookingAtCenterCoordinate_fromEyeCoordinate_eyeAlt
     objc2_c_ = (void *)objc_getClass("MKMapCamera");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("cameraLookingAtCenterCoordinate:fromEyeCoordinate:eyeAltitude:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("cameraLookingAtCenterCoordinate:fromEyeCoordinate:eyeAltitude:", cameraLookingAtCenterCoordinate:fromEyeCoordinate:eyeAltitude:);
+  objc2_struct_CLLocationCoordinate2D center_coordinate;
+  center_coordinate.f0 = center_coordinate_f0;
+  center_coordinate.f1 = center_coordinate_f1;
+  objc2_struct_CLLocationCoordinate2D eye_coordinate;
+  eye_coordinate.f0 = eye_coordinate_f0;
+  eye_coordinate.f1 = eye_coordinate_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, double, double, double, double, double);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, center_coordinate_f0, center_coordinate_f1, eye_coordinate_f0, eye_coordinate_f1, eye_altitude), OBJC2_FAMILY_OTHER);
+  typedef void * (*Send)(void *, void *, objc2_struct_CLLocationCoordinate2D, objc2_struct_CLLocationCoordinate2D, double);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, center_coordinate, eye_coordinate, eye_altitude)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -621,15 +571,13 @@ void *objc2_MKMapCamera_cameraLookingAtCenterCoordinate_fromDistance_pitch_headi
     objc2_c_ = (void *)objc_getClass("MKMapCamera");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("cameraLookingAtCenterCoordinate:fromDistance:pitch:heading:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("cameraLookingAtCenterCoordinate:fromDistance:pitch:heading:", cameraLookingAtCenterCoordinate:fromDistance:pitch:heading:);
+  objc2_struct_CLLocationCoordinate2D center_coordinate;
+  center_coordinate.f0 = center_coordinate_f0;
+  center_coordinate.f1 = center_coordinate_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, double, double, double, double, double);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, center_coordinate_f0, center_coordinate_f1, distance, pitch, heading), OBJC2_FAMILY_OTHER);
+  typedef void * (*Send)(void *, void *, objc2_struct_CLLocationCoordinate2D, double, double, double);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, center_coordinate, distance, pitch, heading)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -642,59 +590,51 @@ void *objc2_MKMapCamera_cameraLookingAtMapItem_forViewSize_allowPitch_(void *map
     objc2_c_ = (void *)objc_getClass("MKMapCamera");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("cameraLookingAtMapItem:forViewSize:allowPitch:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("cameraLookingAtMapItem:forViewSize:allowPitch:", cameraLookingAtMapItem:forViewSize:allowPitch:);
+  objc2_struct_CGSize view_size;
+  view_size.f0 = view_size_f0;
+  view_size.f1 = view_size_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, double, double, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(map_item), view_size_f0, view_size_f1, (objc2_BOOL)allow_pitch), OBJC2_FAMILY_OTHER);
+  typedef void * (*Send)(void *, void *, void *, objc2_struct_CGSize, objc2_BOOL);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(map_item), view_size, (objc2_BOOL)(allow_pitch != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MKMapSnapshot_pointForCoordinate__f0(void *obj, double coordinate_f0, double coordinate_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("pointForCoordinate:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("pointForCoordinate:", pointForCoordinate:);
+  objc2_struct_CLLocationCoordinate2D coordinate;
+  coordinate.f0 = coordinate_f0;
+  coordinate.f1 = coordinate_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, coordinate_f0, coordinate_f1).f0;
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_CLLocationCoordinate2D);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, coordinate).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapSnapshot_pointForCoordinate__f1(void *obj, double coordinate_f0, double coordinate_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("pointForCoordinate:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("pointForCoordinate:", pointForCoordinate:);
+  objc2_struct_CLLocationCoordinate2D coordinate;
+  coordinate.f0 = coordinate_f0;
+  coordinate.f1 = coordinate_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, coordinate_f0, coordinate_f1).f1;
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_CLLocationCoordinate2D);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, coordinate).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapSnapshot_pointForCoordinate__pack(void *obj, double coordinate_f0, double coordinate_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("pointForCoordinate:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("pointForCoordinate:", pointForCoordinate:);
+  objc2_struct_CLLocationCoordinate2D coordinate;
+  coordinate.f0 = coordinate_f0;
+  coordinate.f1 = coordinate_f1;
   objc2_set_lane_f64(1, 0.0);
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double);
-  objc2_struct_CGPoint s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, coordinate_f0, coordinate_f1);
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_CLLocationCoordinate2D);
+  objc2_struct_CGPoint s = OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, coordinate);
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
   OBJC2_END_CATCH_RET(0.0)
@@ -703,59 +643,48 @@ double objc2_MKMapSnapshot_pointForCoordinate__pack(void *obj, double coordinate
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKAnnotationView_setSelected_animated_(void *obj, int32_t selected, int32_t animated) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setSelected:animated:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setSelected:animated:", setSelected:animated:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, objc2_BOOL, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (objc2_BOOL)selected, (objc2_BOOL)animated);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (objc2_BOOL)(selected != 0), (objc2_BOOL)(animated != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayRenderer_pointForMapPoint__f0(void *obj, double map_point_f0, double map_point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("pointForMapPoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("pointForMapPoint:", pointForMapPoint:);
+  objc2_struct_anon2d map_point;
+  map_point.f0 = map_point_f0;
+  map_point.f1 = map_point_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_point_f0, map_point_f1).f0;
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_anon2d);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, map_point).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayRenderer_pointForMapPoint__f1(void *obj, double map_point_f0, double map_point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("pointForMapPoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("pointForMapPoint:", pointForMapPoint:);
+  objc2_struct_anon2d map_point;
+  map_point.f0 = map_point_f0;
+  map_point.f1 = map_point_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_point_f0, map_point_f1).f1;
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_anon2d);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, map_point).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayRenderer_pointForMapPoint__pack(void *obj, double map_point_f0, double map_point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("pointForMapPoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("pointForMapPoint:", pointForMapPoint:);
+  objc2_struct_anon2d map_point;
+  map_point.f0 = map_point_f0;
+  map_point.f1 = map_point_f1;
   objc2_set_lane_f64(1, 0.0);
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double);
-  objc2_struct_CGPoint s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_point_f0, map_point_f1);
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_anon2d);
+  objc2_struct_CGPoint s = OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, map_point);
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
   OBJC2_END_CATCH_RET(0.0)
@@ -764,44 +693,38 @@ double objc2_MKOverlayRenderer_pointForMapPoint__pack(void *obj, double map_poin
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayRenderer_mapPointForPoint__f0(void *obj, double point_f0, double point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapPointForPoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapPointForPoint:", mapPointForPoint:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef objc2_struct_anon2d (*Send)(void *, void *, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1).f0;
+  typedef objc2_struct_anon2d (*Send)(void *, void *, objc2_struct_CGPoint);
+  return OBJC2_SEND_STRUCT(objc2_struct_anon2d, Send, objc2_unwrap(obj), objc2_s_, point).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayRenderer_mapPointForPoint__f1(void *obj, double point_f0, double point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapPointForPoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapPointForPoint:", mapPointForPoint:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef objc2_struct_anon2d (*Send)(void *, void *, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1).f1;
+  typedef objc2_struct_anon2d (*Send)(void *, void *, objc2_struct_CGPoint);
+  return OBJC2_SEND_STRUCT(objc2_struct_anon2d, Send, objc2_unwrap(obj), objc2_s_, point).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayRenderer_mapPointForPoint__pack(void *obj, double point_f0, double point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapPointForPoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapPointForPoint:", mapPointForPoint:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   objc2_set_lane_f64(1, 0.0);
   OBJC2_TRY
-  typedef objc2_struct_anon2d (*Send)(void *, void *, double, double);
-  objc2_struct_anon2d s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1);
+  typedef objc2_struct_anon2d (*Send)(void *, void *, objc2_struct_CGPoint);
+  objc2_struct_anon2d s = OBJC2_SEND_STRUCT(objc2_struct_anon2d, Send, objc2_unwrap(obj), objc2_s_, point);
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
   OBJC2_END_CATCH_RET(0.0)
@@ -810,12 +733,7 @@ double objc2_MKOverlayRenderer_mapPointForPoint__pack(void *obj, double point_f0
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayRenderer_rectForMapRect__f0(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rectForMapRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rectForMapRect:", rectForMapRect:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -823,18 +741,13 @@ double objc2_MKOverlayRenderer_rectForMapRect__f0(void *obj, double map_rect_f0,
   map_rect.f3 = map_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_anon4d);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, map_rect).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayRenderer_rectForMapRect__f1(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rectForMapRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rectForMapRect:", rectForMapRect:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -842,18 +755,13 @@ double objc2_MKOverlayRenderer_rectForMapRect__f1(void *obj, double map_rect_f0,
   map_rect.f3 = map_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_anon4d);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, map_rect).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayRenderer_rectForMapRect__f2(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rectForMapRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rectForMapRect:", rectForMapRect:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -861,18 +769,13 @@ double objc2_MKOverlayRenderer_rectForMapRect__f2(void *obj, double map_rect_f0,
   map_rect.f3 = map_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_anon4d);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, map_rect).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayRenderer_rectForMapRect__f3(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rectForMapRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rectForMapRect:", rectForMapRect:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -880,18 +783,13 @@ double objc2_MKOverlayRenderer_rectForMapRect__f3(void *obj, double map_rect_f0,
   map_rect.f3 = map_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_anon4d);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, map_rect).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayRenderer_rectForMapRect__pack(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rectForMapRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rectForMapRect:", rectForMapRect:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -902,7 +800,7 @@ double objc2_MKOverlayRenderer_rectForMapRect__pack(void *obj, double map_rect_f
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_anon4d);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect);
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, map_rect);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -913,12 +811,7 @@ double objc2_MKOverlayRenderer_rectForMapRect__pack(void *obj, double map_rect_f
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayRenderer_mapRectForRect__f0(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapRectForRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapRectForRect:", mapRectForRect:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -926,18 +819,13 @@ double objc2_MKOverlayRenderer_mapRectForRect__f0(void *obj, double rect_f0, dou
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_CGRect);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, rect).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayRenderer_mapRectForRect__f1(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapRectForRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapRectForRect:", mapRectForRect:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -945,18 +833,13 @@ double objc2_MKOverlayRenderer_mapRectForRect__f1(void *obj, double rect_f0, dou
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_CGRect);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, rect).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayRenderer_mapRectForRect__f2(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapRectForRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapRectForRect:", mapRectForRect:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -964,18 +847,13 @@ double objc2_MKOverlayRenderer_mapRectForRect__f2(void *obj, double rect_f0, dou
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_CGRect);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, rect).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayRenderer_mapRectForRect__f3(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapRectForRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapRectForRect:", mapRectForRect:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -983,18 +861,13 @@ double objc2_MKOverlayRenderer_mapRectForRect__f3(void *obj, double rect_f0, dou
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_CGRect);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, rect).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayRenderer_mapRectForRect__pack(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapRectForRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapRectForRect:", mapRectForRect:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -1005,7 +878,7 @@ double objc2_MKOverlayRenderer_mapRectForRect__pack(void *obj, double rect_f0, d
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_CGRect);
-  objc2_struct_anon4d s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect);
+  objc2_struct_anon4d s = OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, rect);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -1016,12 +889,7 @@ double objc2_MKOverlayRenderer_mapRectForRect__pack(void *obj, double rect_f0, d
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_MKOverlayRenderer_canDrawMapRect_zoomScale_(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3, double zoom_scale) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("canDrawMapRect:zoomScale:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("canDrawMapRect:zoomScale:", canDrawMapRect:zoomScale:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -1036,12 +904,7 @@ int32_t objc2_MKOverlayRenderer_canDrawMapRect_zoomScale_(void *obj, double map_
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKOverlayRenderer_drawMapRect_zoomScale_inContext_(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3, double zoom_scale, void *context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawMapRect:zoomScale:inContext:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawMapRect:zoomScale:inContext:", drawMapRect:zoomScale:inContext:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -1056,12 +919,7 @@ void objc2_MKOverlayRenderer_drawMapRect_zoomScale_inContext_(void *obj, double 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKOverlayRenderer_setNeedsDisplayInMapRect_zoomScale_(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3, double zoom_scale) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setNeedsDisplayInMapRect:zoomScale:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setNeedsDisplayInMapRect:zoomScale:", setNeedsDisplayInMapRect:zoomScale:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -1076,12 +934,7 @@ void objc2_MKOverlayRenderer_setNeedsDisplayInMapRect_zoomScale_(void *obj, doub
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKMapView_setRegion_animated_(void *obj, double region_f0, double region_f1, double region_f2, double region_f3, int32_t animated) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setRegion:animated:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setRegion:animated:", setRegion:animated:);
   objc2_struct_anon4d region;
   region.f0 = region_f0;
   region.f1 = region_f1;
@@ -1089,34 +942,27 @@ void objc2_MKMapView_setRegion_animated_(void *obj, double region_f0, double reg
   region.f3 = region_f3;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, objc2_struct_anon4d, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, region, (objc2_BOOL)animated);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, region, (objc2_BOOL)(animated != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKMapView_setCenterCoordinate_animated_(void *obj, double coordinate_f0, double coordinate_f1, int32_t animated) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setCenterCoordinate:animated:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setCenterCoordinate:animated:", setCenterCoordinate:animated:);
+  objc2_struct_CLLocationCoordinate2D coordinate;
+  coordinate.f0 = coordinate_f0;
+  coordinate.f1 = coordinate_f1;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, double, double, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, coordinate_f0, coordinate_f1, (objc2_BOOL)animated);
+  typedef void (*Send)(void *, void *, objc2_struct_CLLocationCoordinate2D, objc2_BOOL);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, coordinate, (objc2_BOOL)(animated != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_regionThatFits__f0(void *obj, double region_f0, double region_f1, double region_f2, double region_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("regionThatFits:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("regionThatFits:", regionThatFits:);
   objc2_struct_anon4d region;
   region.f0 = region_f0;
   region.f1 = region_f1;
@@ -1124,18 +970,13 @@ double objc2_MKMapView_regionThatFits__f0(void *obj, double region_f0, double re
   region.f3 = region_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_anon4d);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, region).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, region).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_regionThatFits__f1(void *obj, double region_f0, double region_f1, double region_f2, double region_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("regionThatFits:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("regionThatFits:", regionThatFits:);
   objc2_struct_anon4d region;
   region.f0 = region_f0;
   region.f1 = region_f1;
@@ -1143,18 +984,13 @@ double objc2_MKMapView_regionThatFits__f1(void *obj, double region_f0, double re
   region.f3 = region_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_anon4d);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, region).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, region).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_regionThatFits__f2(void *obj, double region_f0, double region_f1, double region_f2, double region_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("regionThatFits:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("regionThatFits:", regionThatFits:);
   objc2_struct_anon4d region;
   region.f0 = region_f0;
   region.f1 = region_f1;
@@ -1162,18 +998,13 @@ double objc2_MKMapView_regionThatFits__f2(void *obj, double region_f0, double re
   region.f3 = region_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_anon4d);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, region).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, region).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_regionThatFits__f3(void *obj, double region_f0, double region_f1, double region_f2, double region_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("regionThatFits:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("regionThatFits:", regionThatFits:);
   objc2_struct_anon4d region;
   region.f0 = region_f0;
   region.f1 = region_f1;
@@ -1181,18 +1012,13 @@ double objc2_MKMapView_regionThatFits__f3(void *obj, double region_f0, double re
   region.f3 = region_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_anon4d);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, region).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, region).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_regionThatFits__pack(void *obj, double region_f0, double region_f1, double region_f2, double region_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("regionThatFits:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("regionThatFits:", regionThatFits:);
   objc2_struct_anon4d region;
   region.f0 = region_f0;
   region.f1 = region_f1;
@@ -1203,7 +1029,7 @@ double objc2_MKMapView_regionThatFits__pack(void *obj, double region_f0, double 
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_anon4d);
-  objc2_struct_anon4d s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, region);
+  objc2_struct_anon4d s = OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, region);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -1214,12 +1040,7 @@ double objc2_MKMapView_regionThatFits__pack(void *obj, double region_f0, double 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKMapView_setVisibleMapRect_animated_(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3, int32_t animate) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setVisibleMapRect:animated:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setVisibleMapRect:animated:", setVisibleMapRect:animated:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -1227,19 +1048,14 @@ void objc2_MKMapView_setVisibleMapRect_animated_(void *obj, double map_rect_f0, 
   map_rect.f3 = map_rect_f3;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, objc2_struct_anon4d, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect, (objc2_BOOL)animate);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect, (objc2_BOOL)(animate != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_mapRectThatFits__f0(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapRectThatFits:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapRectThatFits:", mapRectThatFits:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -1247,18 +1063,13 @@ double objc2_MKMapView_mapRectThatFits__f0(void *obj, double map_rect_f0, double
   map_rect.f3 = map_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_anon4d);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, map_rect).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_mapRectThatFits__f1(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapRectThatFits:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapRectThatFits:", mapRectThatFits:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -1266,18 +1077,13 @@ double objc2_MKMapView_mapRectThatFits__f1(void *obj, double map_rect_f0, double
   map_rect.f3 = map_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_anon4d);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, map_rect).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_mapRectThatFits__f2(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapRectThatFits:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapRectThatFits:", mapRectThatFits:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -1285,18 +1091,13 @@ double objc2_MKMapView_mapRectThatFits__f2(void *obj, double map_rect_f0, double
   map_rect.f3 = map_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_anon4d);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, map_rect).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_mapRectThatFits__f3(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapRectThatFits:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapRectThatFits:", mapRectThatFits:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -1304,18 +1105,13 @@ double objc2_MKMapView_mapRectThatFits__f3(void *obj, double map_rect_f0, double
   map_rect.f3 = map_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_anon4d);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, map_rect).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_mapRectThatFits__pack(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapRectThatFits:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapRectThatFits:", mapRectThatFits:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -1326,7 +1122,7 @@ double objc2_MKMapView_mapRectThatFits__pack(void *obj, double map_rect_f0, doub
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_anon4d);
-  objc2_struct_anon4d s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect);
+  objc2_struct_anon4d s = OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, map_rect);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -1337,12 +1133,7 @@ double objc2_MKMapView_mapRectThatFits__pack(void *obj, double map_rect_f0, doub
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKMapView_setVisibleMapRect_edgePadding_animated_(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3, double insets_f0, double insets_f1, double insets_f2, double insets_f3, int32_t animate) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setVisibleMapRect:edgePadding:animated:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setVisibleMapRect:edgePadding:animated:", setVisibleMapRect:edgePadding:animated:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -1355,19 +1146,14 @@ void objc2_MKMapView_setVisibleMapRect_edgePadding_animated_(void *obj, double m
   insets.f3 = insets_f3;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, objc2_struct_anon4d, objc2_struct_NSEdgeInsets, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect, insets, (objc2_BOOL)animate);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect, insets, (objc2_BOOL)(animate != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_mapRectThatFits_edgePadding__f0(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3, double insets_f0, double insets_f1, double insets_f2, double insets_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapRectThatFits:edgePadding:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapRectThatFits:edgePadding:", mapRectThatFits:edgePadding:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -1380,18 +1166,13 @@ double objc2_MKMapView_mapRectThatFits_edgePadding__f0(void *obj, double map_rec
   insets.f3 = insets_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_anon4d, objc2_struct_NSEdgeInsets);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect, insets).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, map_rect, insets).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_mapRectThatFits_edgePadding__f1(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3, double insets_f0, double insets_f1, double insets_f2, double insets_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapRectThatFits:edgePadding:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapRectThatFits:edgePadding:", mapRectThatFits:edgePadding:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -1404,18 +1185,13 @@ double objc2_MKMapView_mapRectThatFits_edgePadding__f1(void *obj, double map_rec
   insets.f3 = insets_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_anon4d, objc2_struct_NSEdgeInsets);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect, insets).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, map_rect, insets).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_mapRectThatFits_edgePadding__f2(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3, double insets_f0, double insets_f1, double insets_f2, double insets_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapRectThatFits:edgePadding:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapRectThatFits:edgePadding:", mapRectThatFits:edgePadding:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -1428,18 +1204,13 @@ double objc2_MKMapView_mapRectThatFits_edgePadding__f2(void *obj, double map_rec
   insets.f3 = insets_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_anon4d, objc2_struct_NSEdgeInsets);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect, insets).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, map_rect, insets).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_mapRectThatFits_edgePadding__f3(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3, double insets_f0, double insets_f1, double insets_f2, double insets_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapRectThatFits:edgePadding:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapRectThatFits:edgePadding:", mapRectThatFits:edgePadding:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -1452,18 +1223,13 @@ double objc2_MKMapView_mapRectThatFits_edgePadding__f3(void *obj, double map_rec
   insets.f3 = insets_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_anon4d, objc2_struct_NSEdgeInsets);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect, insets).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, map_rect, insets).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_mapRectThatFits_edgePadding__pack(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3, double insets_f0, double insets_f1, double insets_f2, double insets_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapRectThatFits:edgePadding:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapRectThatFits:edgePadding:", mapRectThatFits:edgePadding:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -1479,7 +1245,7 @@ double objc2_MKMapView_mapRectThatFits_edgePadding__pack(void *obj, double map_r
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_anon4d, objc2_struct_NSEdgeInsets);
-  objc2_struct_anon4d s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect, insets);
+  objc2_struct_anon4d s = OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, map_rect, insets);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -1490,44 +1256,38 @@ double objc2_MKMapView_mapRectThatFits_edgePadding__pack(void *obj, double map_r
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_convertCoordinate_toPointToView__f0(void *obj, double coordinate_f0, double coordinate_f1, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertCoordinate:toPointToView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertCoordinate:toPointToView:", convertCoordinate:toPointToView:);
+  objc2_struct_CLLocationCoordinate2D coordinate;
+  coordinate.f0 = coordinate_f0;
+  coordinate.f1 = coordinate_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, coordinate_f0, coordinate_f1, objc2_unwrap(view)).f0;
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_CLLocationCoordinate2D, void *);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, coordinate, objc2_unwrap(view)).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_convertCoordinate_toPointToView__f1(void *obj, double coordinate_f0, double coordinate_f1, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertCoordinate:toPointToView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertCoordinate:toPointToView:", convertCoordinate:toPointToView:);
+  objc2_struct_CLLocationCoordinate2D coordinate;
+  coordinate.f0 = coordinate_f0;
+  coordinate.f1 = coordinate_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, coordinate_f0, coordinate_f1, objc2_unwrap(view)).f1;
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_CLLocationCoordinate2D, void *);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, coordinate, objc2_unwrap(view)).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_convertCoordinate_toPointToView__pack(void *obj, double coordinate_f0, double coordinate_f1, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertCoordinate:toPointToView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertCoordinate:toPointToView:", convertCoordinate:toPointToView:);
+  objc2_struct_CLLocationCoordinate2D coordinate;
+  coordinate.f0 = coordinate_f0;
+  coordinate.f1 = coordinate_f1;
   objc2_set_lane_f64(1, 0.0);
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double, void *);
-  objc2_struct_CGPoint s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, coordinate_f0, coordinate_f1, objc2_unwrap(view));
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_CLLocationCoordinate2D, void *);
+  objc2_struct_CGPoint s = OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, coordinate, objc2_unwrap(view));
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
   OBJC2_END_CATCH_RET(0.0)
@@ -1536,44 +1296,38 @@ double objc2_MKMapView_convertCoordinate_toPointToView__pack(void *obj, double c
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_convertPoint_toCoordinateFromView__f0(void *obj, double point_f0, double point_f1, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertPoint:toCoordinateFromView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertPoint:toCoordinateFromView:", convertPoint:toCoordinateFromView:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef objc2_struct_CLLocationCoordinate2D (*Send)(void *, void *, double, double, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1, objc2_unwrap(view)).f0;
+  typedef objc2_struct_CLLocationCoordinate2D (*Send)(void *, void *, objc2_struct_CGPoint, void *);
+  return OBJC2_SEND_STRUCT(objc2_struct_CLLocationCoordinate2D, Send, objc2_unwrap(obj), objc2_s_, point, objc2_unwrap(view)).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_convertPoint_toCoordinateFromView__f1(void *obj, double point_f0, double point_f1, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertPoint:toCoordinateFromView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertPoint:toCoordinateFromView:", convertPoint:toCoordinateFromView:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef objc2_struct_CLLocationCoordinate2D (*Send)(void *, void *, double, double, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1, objc2_unwrap(view)).f1;
+  typedef objc2_struct_CLLocationCoordinate2D (*Send)(void *, void *, objc2_struct_CGPoint, void *);
+  return OBJC2_SEND_STRUCT(objc2_struct_CLLocationCoordinate2D, Send, objc2_unwrap(obj), objc2_s_, point, objc2_unwrap(view)).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_convertPoint_toCoordinateFromView__pack(void *obj, double point_f0, double point_f1, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertPoint:toCoordinateFromView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertPoint:toCoordinateFromView:", convertPoint:toCoordinateFromView:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   objc2_set_lane_f64(1, 0.0);
   OBJC2_TRY
-  typedef objc2_struct_CLLocationCoordinate2D (*Send)(void *, void *, double, double, void *);
-  objc2_struct_CLLocationCoordinate2D s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1, objc2_unwrap(view));
+  typedef objc2_struct_CLLocationCoordinate2D (*Send)(void *, void *, objc2_struct_CGPoint, void *);
+  objc2_struct_CLLocationCoordinate2D s = OBJC2_SEND_STRUCT(objc2_struct_CLLocationCoordinate2D, Send, objc2_unwrap(obj), objc2_s_, point, objc2_unwrap(view));
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
   OBJC2_END_CATCH_RET(0.0)
@@ -1582,12 +1336,7 @@ double objc2_MKMapView_convertPoint_toCoordinateFromView__pack(void *obj, double
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_convertRegion_toRectToView__f0(void *obj, double region_f0, double region_f1, double region_f2, double region_f3, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRegion:toRectToView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRegion:toRectToView:", convertRegion:toRectToView:);
   objc2_struct_anon4d region;
   region.f0 = region_f0;
   region.f1 = region_f1;
@@ -1595,18 +1344,13 @@ double objc2_MKMapView_convertRegion_toRectToView__f0(void *obj, double region_f
   region.f3 = region_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_anon4d, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, region, objc2_unwrap(view)).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, region, objc2_unwrap(view)).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_convertRegion_toRectToView__f1(void *obj, double region_f0, double region_f1, double region_f2, double region_f3, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRegion:toRectToView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRegion:toRectToView:", convertRegion:toRectToView:);
   objc2_struct_anon4d region;
   region.f0 = region_f0;
   region.f1 = region_f1;
@@ -1614,18 +1358,13 @@ double objc2_MKMapView_convertRegion_toRectToView__f1(void *obj, double region_f
   region.f3 = region_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_anon4d, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, region, objc2_unwrap(view)).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, region, objc2_unwrap(view)).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_convertRegion_toRectToView__f2(void *obj, double region_f0, double region_f1, double region_f2, double region_f3, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRegion:toRectToView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRegion:toRectToView:", convertRegion:toRectToView:);
   objc2_struct_anon4d region;
   region.f0 = region_f0;
   region.f1 = region_f1;
@@ -1633,18 +1372,13 @@ double objc2_MKMapView_convertRegion_toRectToView__f2(void *obj, double region_f
   region.f3 = region_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_anon4d, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, region, objc2_unwrap(view)).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, region, objc2_unwrap(view)).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_convertRegion_toRectToView__f3(void *obj, double region_f0, double region_f1, double region_f2, double region_f3, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRegion:toRectToView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRegion:toRectToView:", convertRegion:toRectToView:);
   objc2_struct_anon4d region;
   region.f0 = region_f0;
   region.f1 = region_f1;
@@ -1652,18 +1386,13 @@ double objc2_MKMapView_convertRegion_toRectToView__f3(void *obj, double region_f
   region.f3 = region_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_anon4d, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, region, objc2_unwrap(view)).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, region, objc2_unwrap(view)).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_convertRegion_toRectToView__pack(void *obj, double region_f0, double region_f1, double region_f2, double region_f3, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRegion:toRectToView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRegion:toRectToView:", convertRegion:toRectToView:);
   objc2_struct_anon4d region;
   region.f0 = region_f0;
   region.f1 = region_f1;
@@ -1674,7 +1403,7 @@ double objc2_MKMapView_convertRegion_toRectToView__pack(void *obj, double region
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_anon4d, void *);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, region, objc2_unwrap(view));
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, region, objc2_unwrap(view));
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -1685,12 +1414,7 @@ double objc2_MKMapView_convertRegion_toRectToView__pack(void *obj, double region
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_convertRect_toRegionFromView__f0(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRect:toRegionFromView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRect:toRegionFromView:", convertRect:toRegionFromView:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -1698,18 +1422,13 @@ double objc2_MKMapView_convertRect_toRegionFromView__f0(void *obj, double rect_f
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_CGRect, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(view)).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(view)).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_convertRect_toRegionFromView__f1(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRect:toRegionFromView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRect:toRegionFromView:", convertRect:toRegionFromView:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -1717,18 +1436,13 @@ double objc2_MKMapView_convertRect_toRegionFromView__f1(void *obj, double rect_f
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_CGRect, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(view)).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(view)).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_convertRect_toRegionFromView__f2(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRect:toRegionFromView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRect:toRegionFromView:", convertRect:toRegionFromView:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -1736,18 +1450,13 @@ double objc2_MKMapView_convertRect_toRegionFromView__f2(void *obj, double rect_f
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_CGRect, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(view)).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(view)).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_convertRect_toRegionFromView__f3(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRect:toRegionFromView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRect:toRegionFromView:", convertRect:toRegionFromView:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -1755,18 +1464,13 @@ double objc2_MKMapView_convertRect_toRegionFromView__f3(void *obj, double rect_f
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_CGRect, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(view)).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(view)).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_convertRect_toRegionFromView__pack(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRect:toRegionFromView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRect:toRegionFromView:", convertRect:toRegionFromView:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -1777,7 +1481,7 @@ double objc2_MKMapView_convertRect_toRegionFromView__pack(void *obj, double rect
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_CGRect, void *);
-  objc2_struct_anon4d s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(view));
+  objc2_struct_anon4d s = OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(view));
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -1788,12 +1492,7 @@ double objc2_MKMapView_convertRect_toRegionFromView__pack(void *obj, double rect
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKMapView_registerClass_forAnnotationViewWithReuseIdentifier_(void *obj, void *view_class, void *identifier) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("registerClass:forAnnotationViewWithReuseIdentifier:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("registerClass:forAnnotationViewWithReuseIdentifier:", registerClass:forAnnotationViewWithReuseIdentifier:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_class, objc2_unwrap(identifier));
@@ -1803,12 +1502,7 @@ void objc2_MKMapView_registerClass_forAnnotationViewWithReuseIdentifier_(void *o
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MKOverlayPathRenderer_path(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("path");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("path", path);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -1818,12 +1512,7 @@ void *objc2_MKOverlayPathRenderer_path(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKOverlayPathRenderer_setPath_(void *obj, void *value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setPath:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setPath:", setPath:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value);
@@ -1833,12 +1522,7 @@ void objc2_MKOverlayPathRenderer_setPath_(void *obj, void *value) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKOverlayPathRenderer_applyStrokePropertiesToContext_atZoomScale_(void *obj, void *context, double zoom_scale) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("applyStrokePropertiesToContext:atZoomScale:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("applyStrokePropertiesToContext:atZoomScale:", applyStrokePropertiesToContext:atZoomScale:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, context, zoom_scale);
@@ -1848,12 +1532,7 @@ void objc2_MKOverlayPathRenderer_applyStrokePropertiesToContext_atZoomScale_(voi
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKOverlayPathRenderer_applyFillPropertiesToContext_atZoomScale_(void *obj, void *context, double zoom_scale) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("applyFillPropertiesToContext:atZoomScale:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("applyFillPropertiesToContext:atZoomScale:", applyFillPropertiesToContext:atZoomScale:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, context, zoom_scale);
@@ -1863,12 +1542,7 @@ void objc2_MKOverlayPathRenderer_applyFillPropertiesToContext_atZoomScale_(void 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKOverlayPathRenderer_strokePath_inContext_(void *obj, void *path, void *context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("strokePath:inContext:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("strokePath:inContext:", strokePath:inContext:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, path, context);
@@ -1878,12 +1552,7 @@ void objc2_MKOverlayPathRenderer_strokePath_inContext_(void *obj, void *path, vo
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKOverlayPathRenderer_fillPath_inContext_(void *obj, void *path, void *context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("fillPath:inContext:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("fillPath:inContext:", fillPath:inContext:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, path, context);
@@ -1893,12 +1562,7 @@ void objc2_MKOverlayPathRenderer_fillPath_inContext_(void *obj, void *path, void
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MKTileOverlay_URLForTilePath_(void *obj, int64_t path_f0, int64_t path_f1, int64_t path_f2, double path_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("URLForTilePath:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("URLForTilePath:", URLForTilePath:);
   objc2_struct_anon_qqqd path;
   path.f0 = path_f0;
   path.f1 = path_f1;
@@ -1906,19 +1570,14 @@ void *objc2_MKTileOverlay_URLForTilePath_(void *obj, int64_t path_f0, int64_t pa
   path.f3 = path_f3;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, objc2_struct_anon_qqqd);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, path), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, path)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKTileOverlay_loadTileAtPath_result_(void *obj, int64_t path_f0, int64_t path_f1, int64_t path_f2, double path_f3, void *result) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("loadTileAtPath:result:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("loadTileAtPath:result:", loadTileAtPath:result:);
   objc2_struct_anon_qqqd path;
   path.f0 = path_f0;
   path.f1 = path_f1;
@@ -1933,44 +1592,38 @@ void objc2_MKTileOverlay_loadTileAtPath_result_(void *obj, int64_t path_f0, int6
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayView_pointForMapPoint__f0(void *obj, double map_point_f0, double map_point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("pointForMapPoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("pointForMapPoint:", pointForMapPoint:);
+  objc2_struct_anon2d map_point;
+  map_point.f0 = map_point_f0;
+  map_point.f1 = map_point_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_point_f0, map_point_f1).f0;
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_anon2d);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, map_point).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayView_pointForMapPoint__f1(void *obj, double map_point_f0, double map_point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("pointForMapPoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("pointForMapPoint:", pointForMapPoint:);
+  objc2_struct_anon2d map_point;
+  map_point.f0 = map_point_f0;
+  map_point.f1 = map_point_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_point_f0, map_point_f1).f1;
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_anon2d);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, map_point).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayView_pointForMapPoint__pack(void *obj, double map_point_f0, double map_point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("pointForMapPoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("pointForMapPoint:", pointForMapPoint:);
+  objc2_struct_anon2d map_point;
+  map_point.f0 = map_point_f0;
+  map_point.f1 = map_point_f1;
   objc2_set_lane_f64(1, 0.0);
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double);
-  objc2_struct_CGPoint s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_point_f0, map_point_f1);
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_anon2d);
+  objc2_struct_CGPoint s = OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, map_point);
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
   OBJC2_END_CATCH_RET(0.0)
@@ -1979,44 +1632,38 @@ double objc2_MKOverlayView_pointForMapPoint__pack(void *obj, double map_point_f0
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayView_mapPointForPoint__f0(void *obj, double point_f0, double point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapPointForPoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapPointForPoint:", mapPointForPoint:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef objc2_struct_anon2d (*Send)(void *, void *, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1).f0;
+  typedef objc2_struct_anon2d (*Send)(void *, void *, objc2_struct_CGPoint);
+  return OBJC2_SEND_STRUCT(objc2_struct_anon2d, Send, objc2_unwrap(obj), objc2_s_, point).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayView_mapPointForPoint__f1(void *obj, double point_f0, double point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapPointForPoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapPointForPoint:", mapPointForPoint:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef objc2_struct_anon2d (*Send)(void *, void *, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1).f1;
+  typedef objc2_struct_anon2d (*Send)(void *, void *, objc2_struct_CGPoint);
+  return OBJC2_SEND_STRUCT(objc2_struct_anon2d, Send, objc2_unwrap(obj), objc2_s_, point).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayView_mapPointForPoint__pack(void *obj, double point_f0, double point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapPointForPoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapPointForPoint:", mapPointForPoint:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   objc2_set_lane_f64(1, 0.0);
   OBJC2_TRY
-  typedef objc2_struct_anon2d (*Send)(void *, void *, double, double);
-  objc2_struct_anon2d s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1);
+  typedef objc2_struct_anon2d (*Send)(void *, void *, objc2_struct_CGPoint);
+  objc2_struct_anon2d s = OBJC2_SEND_STRUCT(objc2_struct_anon2d, Send, objc2_unwrap(obj), objc2_s_, point);
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
   OBJC2_END_CATCH_RET(0.0)
@@ -2025,12 +1672,7 @@ double objc2_MKOverlayView_mapPointForPoint__pack(void *obj, double point_f0, do
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayView_rectForMapRect__f0(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rectForMapRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rectForMapRect:", rectForMapRect:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -2038,18 +1680,13 @@ double objc2_MKOverlayView_rectForMapRect__f0(void *obj, double map_rect_f0, dou
   map_rect.f3 = map_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_anon4d);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, map_rect).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayView_rectForMapRect__f1(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rectForMapRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rectForMapRect:", rectForMapRect:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -2057,18 +1694,13 @@ double objc2_MKOverlayView_rectForMapRect__f1(void *obj, double map_rect_f0, dou
   map_rect.f3 = map_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_anon4d);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, map_rect).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayView_rectForMapRect__f2(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rectForMapRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rectForMapRect:", rectForMapRect:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -2076,18 +1708,13 @@ double objc2_MKOverlayView_rectForMapRect__f2(void *obj, double map_rect_f0, dou
   map_rect.f3 = map_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_anon4d);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, map_rect).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayView_rectForMapRect__f3(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rectForMapRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rectForMapRect:", rectForMapRect:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -2095,18 +1722,13 @@ double objc2_MKOverlayView_rectForMapRect__f3(void *obj, double map_rect_f0, dou
   map_rect.f3 = map_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_anon4d);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, map_rect).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayView_rectForMapRect__pack(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rectForMapRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rectForMapRect:", rectForMapRect:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -2117,7 +1739,7 @@ double objc2_MKOverlayView_rectForMapRect__pack(void *obj, double map_rect_f0, d
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_anon4d);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect);
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, map_rect);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -2128,12 +1750,7 @@ double objc2_MKOverlayView_rectForMapRect__pack(void *obj, double map_rect_f0, d
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayView_mapRectForRect__f0(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapRectForRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapRectForRect:", mapRectForRect:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -2141,18 +1758,13 @@ double objc2_MKOverlayView_mapRectForRect__f0(void *obj, double rect_f0, double 
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_CGRect);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, rect).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayView_mapRectForRect__f1(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapRectForRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapRectForRect:", mapRectForRect:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -2160,18 +1772,13 @@ double objc2_MKOverlayView_mapRectForRect__f1(void *obj, double rect_f0, double 
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_CGRect);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, rect).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayView_mapRectForRect__f2(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapRectForRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapRectForRect:", mapRectForRect:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -2179,18 +1786,13 @@ double objc2_MKOverlayView_mapRectForRect__f2(void *obj, double rect_f0, double 
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_CGRect);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, rect).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayView_mapRectForRect__f3(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapRectForRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapRectForRect:", mapRectForRect:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -2198,18 +1800,13 @@ double objc2_MKOverlayView_mapRectForRect__f3(void *obj, double rect_f0, double 
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_CGRect);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, rect).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayView_mapRectForRect__pack(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapRectForRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapRectForRect:", mapRectForRect:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -2220,7 +1817,7 @@ double objc2_MKOverlayView_mapRectForRect__pack(void *obj, double rect_f0, doubl
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_CGRect);
-  objc2_struct_anon4d s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect);
+  objc2_struct_anon4d s = OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, rect);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -2231,12 +1828,7 @@ double objc2_MKOverlayView_mapRectForRect__pack(void *obj, double rect_f0, doubl
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_MKOverlayView_canDrawMapRect_zoomScale_(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3, double zoom_scale) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("canDrawMapRect:zoomScale:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("canDrawMapRect:zoomScale:", canDrawMapRect:zoomScale:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -2251,12 +1843,7 @@ int32_t objc2_MKOverlayView_canDrawMapRect_zoomScale_(void *obj, double map_rect
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKOverlayView_drawMapRect_zoomScale_inContext_(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3, double zoom_scale, void *context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawMapRect:zoomScale:inContext:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawMapRect:zoomScale:inContext:", drawMapRect:zoomScale:inContext:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -2271,12 +1858,7 @@ void objc2_MKOverlayView_drawMapRect_zoomScale_inContext_(void *obj, double map_
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKOverlayView_setNeedsDisplayInMapRect_zoomScale_(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3, double zoom_scale) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setNeedsDisplayInMapRect:zoomScale:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setNeedsDisplayInMapRect:zoomScale:", setNeedsDisplayInMapRect:zoomScale:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -2297,12 +1879,7 @@ int64_t objc2_MKOverlayView_userInterfaceLayoutDirectionForSemanticContentAttrib
     objc2_c_ = (void *)objc_getClass("MKOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:", userInterfaceLayoutDirectionForSemanticContentAttribute:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, attribute);
@@ -2318,12 +1895,7 @@ int64_t objc2_MKOverlayView_userInterfaceLayoutDirectionForSemanticContentAttrib
     objc2_c_ = (void *)objc_getClass("MKOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:", userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, semantic_content_attribute, layout_direction);
@@ -2339,12 +1911,7 @@ void objc2_MKOverlayView_animateWithDuration_delay_options_animations_completion
     objc2_c_ = (void *)objc_getClass("MKOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:options:animations:completion:", animateWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -2360,12 +1927,7 @@ void objc2_MKOverlayView_animateWithDuration_animations_completion_(double durat
     objc2_c_ = (void *)objc_getClass("MKOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:completion:", animateWithDuration:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -2381,12 +1943,7 @@ void objc2_MKOverlayView_animateWithDuration_animations_(double duration, void *
     objc2_c_ = (void *)objc_getClass("MKOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:", animateWithDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations));
@@ -2402,12 +1959,7 @@ void objc2_MKOverlayView_animateWithSpringDuration_bounce_initialSpringVelocity_
     objc2_c_ = (void *)objc_getClass("MKOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:", animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, bounce, velocity, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -2423,12 +1975,7 @@ void objc2_MKOverlayView_animateWithDuration_delay_usingSpringWithDamping_initia
     objc2_c_ = (void *)objc_getClass("MKOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:", animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, damping_ratio, velocity, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -2444,12 +1991,7 @@ void objc2_MKOverlayView_transitionWithView_duration_options_animations_completi
     objc2_c_ = (void *)objc_getClass("MKOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionWithView:duration:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionWithView:duration:options:animations:completion:", transitionWithView:duration:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(view), duration, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -2465,12 +2007,7 @@ void objc2_MKOverlayView_transitionFromView_toView_duration_options_completion_(
     objc2_c_ = (void *)objc_getClass("MKOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionFromView:toView:duration:options:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionFromView:toView:duration:options:completion:", transitionFromView:toView:duration:options:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, double, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(from_view), objc2_unwrap(to_view), duration, (uint64_t)options, objc2_unwrap(completion));
@@ -2486,12 +2023,7 @@ void objc2_MKOverlayView_performSystemAnimation_onViews_options_animations_compl
     objc2_c_ = (void *)objc_getClass("MKOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("performSystemAnimation:onViews:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("performSystemAnimation:onViews:options:animations:completion:", performSystemAnimation:onViews:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, void *, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)animation, objc2_unwrap(views), (uint64_t)options, objc2_unwrap(parallel_animations), objc2_unwrap(completion));
@@ -2507,15 +2039,10 @@ void objc2_MKOverlayView_modifyAnimationsWithRepeatCount_autoreverses_animations
     objc2_c_ = (void *)objc_getClass("MKOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("modifyAnimationsWithRepeatCount:autoreverses:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("modifyAnimationsWithRepeatCount:autoreverses:animations:", modifyAnimationsWithRepeatCount:autoreverses:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, objc2_BOOL, void *);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)autoreverses, objc2_unwrap(animations));
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)(autoreverses != 0), objc2_unwrap(animations));
   OBJC2_END_CATCH_VOID
 }
 
@@ -2528,12 +2055,7 @@ void objc2_MKOverlayView_animateKeyframesWithDuration_delay_options_animations_c
     objc2_c_ = (void *)objc_getClass("MKOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateKeyframesWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateKeyframesWithDuration:delay:options:animations:completion:", animateKeyframesWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -2549,12 +2071,7 @@ void objc2_MKOverlayView_addKeyframeWithRelativeStartTime_relativeDuration_anima
     objc2_c_ = (void *)objc_getClass("MKOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addKeyframeWithRelativeStartTime:relativeDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addKeyframeWithRelativeStartTime:relativeDuration:animations:", addKeyframeWithRelativeStartTime:relativeDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, frame_start_time, frame_duration, objc2_unwrap(animations));
@@ -2570,12 +2087,7 @@ void objc2_MKOverlayView_beginAnimations_context_(void *animation_id, void *cont
     objc2_c_ = (void *)objc_getClass("MKOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("beginAnimations:context:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("beginAnimations:context:", beginAnimations:context:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(animation_id), context);
@@ -2591,12 +2103,7 @@ void objc2_MKOverlayView_setAnimationWillStartSelector_(void *selector) {
     objc2_c_ = (void *)objc_getClass("MKOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationWillStartSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationWillStartSelector:", setAnimationWillStartSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -2612,12 +2119,7 @@ void objc2_MKOverlayView_setAnimationDidStopSelector_(void *selector) {
     objc2_c_ = (void *)objc_getClass("MKOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDidStopSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDidStopSelector:", setAnimationDidStopSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -2633,12 +2135,7 @@ void objc2_MKOverlayView_setAnimationDuration_(double duration) {
     objc2_c_ = (void *)objc_getClass("MKOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDuration:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDuration:", setAnimationDuration:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration);
@@ -2654,12 +2151,7 @@ void objc2_MKOverlayView_setAnimationDelay_(double delay) {
     objc2_c_ = (void *)objc_getClass("MKOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDelay:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDelay:", setAnimationDelay:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, delay);
@@ -2675,12 +2167,7 @@ void objc2_MKOverlayView_setAnimationRepeatCount_(double repeat_count) {
     objc2_c_ = (void *)objc_getClass("MKOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationRepeatCount:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationRepeatCount:", setAnimationRepeatCount:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, float);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)repeat_count);
@@ -2696,27 +2183,17 @@ void objc2_MKOverlayView_setAnimationTransition_forView_cache_(int64_t transitio
     objc2_c_ = (void *)objc_getClass("MKOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationTransition:forView:cache:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationTransition:forView:cache:", setAnimationTransition:forView:cache:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, void *, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)cache);
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)(cache != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MKOverlayPathView_path(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("path");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("path", path);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -2726,12 +2203,7 @@ void *objc2_MKOverlayPathView_path(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKOverlayPathView_setPath_(void *obj, void *value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setPath:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setPath:", setPath:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value);
@@ -2741,12 +2213,7 @@ void objc2_MKOverlayPathView_setPath_(void *obj, void *value) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKOverlayPathView_applyStrokePropertiesToContext_atZoomScale_(void *obj, void *context, double zoom_scale) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("applyStrokePropertiesToContext:atZoomScale:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("applyStrokePropertiesToContext:atZoomScale:", applyStrokePropertiesToContext:atZoomScale:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, context, zoom_scale);
@@ -2756,12 +2223,7 @@ void objc2_MKOverlayPathView_applyStrokePropertiesToContext_atZoomScale_(void *o
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKOverlayPathView_applyFillPropertiesToContext_atZoomScale_(void *obj, void *context, double zoom_scale) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("applyFillPropertiesToContext:atZoomScale:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("applyFillPropertiesToContext:atZoomScale:", applyFillPropertiesToContext:atZoomScale:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, context, zoom_scale);
@@ -2771,12 +2233,7 @@ void objc2_MKOverlayPathView_applyFillPropertiesToContext_atZoomScale_(void *obj
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKOverlayPathView_strokePath_inContext_(void *obj, void *path, void *context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("strokePath:inContext:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("strokePath:inContext:", strokePath:inContext:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, path, context);
@@ -2786,12 +2243,7 @@ void objc2_MKOverlayPathView_strokePath_inContext_(void *obj, void *path, void *
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKOverlayPathView_fillPath_inContext_(void *obj, void *path, void *context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("fillPath:inContext:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("fillPath:inContext:", fillPath:inContext:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, path, context);
@@ -2807,12 +2259,7 @@ int64_t objc2_MKOverlayPathView_userInterfaceLayoutDirectionForSemanticContentAt
     objc2_c_ = (void *)objc_getClass("MKOverlayPathView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:", userInterfaceLayoutDirectionForSemanticContentAttribute:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, attribute);
@@ -2828,12 +2275,7 @@ int64_t objc2_MKOverlayPathView_userInterfaceLayoutDirectionForSemanticContentAt
     objc2_c_ = (void *)objc_getClass("MKOverlayPathView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:", userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, semantic_content_attribute, layout_direction);
@@ -2849,12 +2291,7 @@ void objc2_MKOverlayPathView_animateWithDuration_delay_options_animations_comple
     objc2_c_ = (void *)objc_getClass("MKOverlayPathView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:options:animations:completion:", animateWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -2870,12 +2307,7 @@ void objc2_MKOverlayPathView_animateWithDuration_animations_completion_(double d
     objc2_c_ = (void *)objc_getClass("MKOverlayPathView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:completion:", animateWithDuration:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -2891,12 +2323,7 @@ void objc2_MKOverlayPathView_animateWithDuration_animations_(double duration, vo
     objc2_c_ = (void *)objc_getClass("MKOverlayPathView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:", animateWithDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations));
@@ -2912,12 +2339,7 @@ void objc2_MKOverlayPathView_animateWithSpringDuration_bounce_initialSpringVeloc
     objc2_c_ = (void *)objc_getClass("MKOverlayPathView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:", animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, bounce, velocity, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -2933,12 +2355,7 @@ void objc2_MKOverlayPathView_animateWithDuration_delay_usingSpringWithDamping_in
     objc2_c_ = (void *)objc_getClass("MKOverlayPathView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:", animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, damping_ratio, velocity, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -2954,12 +2371,7 @@ void objc2_MKOverlayPathView_transitionWithView_duration_options_animations_comp
     objc2_c_ = (void *)objc_getClass("MKOverlayPathView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionWithView:duration:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionWithView:duration:options:animations:completion:", transitionWithView:duration:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(view), duration, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -2975,12 +2387,7 @@ void objc2_MKOverlayPathView_transitionFromView_toView_duration_options_completi
     objc2_c_ = (void *)objc_getClass("MKOverlayPathView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionFromView:toView:duration:options:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionFromView:toView:duration:options:completion:", transitionFromView:toView:duration:options:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, double, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(from_view), objc2_unwrap(to_view), duration, (uint64_t)options, objc2_unwrap(completion));
@@ -2996,12 +2403,7 @@ void objc2_MKOverlayPathView_performSystemAnimation_onViews_options_animations_c
     objc2_c_ = (void *)objc_getClass("MKOverlayPathView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("performSystemAnimation:onViews:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("performSystemAnimation:onViews:options:animations:completion:", performSystemAnimation:onViews:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, void *, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)animation, objc2_unwrap(views), (uint64_t)options, objc2_unwrap(parallel_animations), objc2_unwrap(completion));
@@ -3017,15 +2419,10 @@ void objc2_MKOverlayPathView_modifyAnimationsWithRepeatCount_autoreverses_animat
     objc2_c_ = (void *)objc_getClass("MKOverlayPathView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("modifyAnimationsWithRepeatCount:autoreverses:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("modifyAnimationsWithRepeatCount:autoreverses:animations:", modifyAnimationsWithRepeatCount:autoreverses:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, objc2_BOOL, void *);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)autoreverses, objc2_unwrap(animations));
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)(autoreverses != 0), objc2_unwrap(animations));
   OBJC2_END_CATCH_VOID
 }
 
@@ -3038,12 +2435,7 @@ void objc2_MKOverlayPathView_animateKeyframesWithDuration_delay_options_animatio
     objc2_c_ = (void *)objc_getClass("MKOverlayPathView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateKeyframesWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateKeyframesWithDuration:delay:options:animations:completion:", animateKeyframesWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -3059,12 +2451,7 @@ void objc2_MKOverlayPathView_addKeyframeWithRelativeStartTime_relativeDuration_a
     objc2_c_ = (void *)objc_getClass("MKOverlayPathView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addKeyframeWithRelativeStartTime:relativeDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addKeyframeWithRelativeStartTime:relativeDuration:animations:", addKeyframeWithRelativeStartTime:relativeDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, frame_start_time, frame_duration, objc2_unwrap(animations));
@@ -3080,12 +2467,7 @@ void objc2_MKOverlayPathView_beginAnimations_context_(void *animation_id, void *
     objc2_c_ = (void *)objc_getClass("MKOverlayPathView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("beginAnimations:context:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("beginAnimations:context:", beginAnimations:context:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(animation_id), context);
@@ -3101,12 +2483,7 @@ void objc2_MKOverlayPathView_setAnimationWillStartSelector_(void *selector) {
     objc2_c_ = (void *)objc_getClass("MKOverlayPathView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationWillStartSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationWillStartSelector:", setAnimationWillStartSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -3122,12 +2499,7 @@ void objc2_MKOverlayPathView_setAnimationDidStopSelector_(void *selector) {
     objc2_c_ = (void *)objc_getClass("MKOverlayPathView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDidStopSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDidStopSelector:", setAnimationDidStopSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -3143,12 +2515,7 @@ void objc2_MKOverlayPathView_setAnimationDuration_(double duration) {
     objc2_c_ = (void *)objc_getClass("MKOverlayPathView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDuration:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDuration:", setAnimationDuration:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration);
@@ -3164,12 +2531,7 @@ void objc2_MKOverlayPathView_setAnimationDelay_(double delay) {
     objc2_c_ = (void *)objc_getClass("MKOverlayPathView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDelay:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDelay:", setAnimationDelay:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, delay);
@@ -3185,12 +2547,7 @@ void objc2_MKOverlayPathView_setAnimationRepeatCount_(double repeat_count) {
     objc2_c_ = (void *)objc_getClass("MKOverlayPathView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationRepeatCount:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationRepeatCount:", setAnimationRepeatCount:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, float);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)repeat_count);
@@ -3206,15 +2563,10 @@ void objc2_MKOverlayPathView_setAnimationTransition_forView_cache_(int64_t trans
     objc2_c_ = (void *)objc_getClass("MKOverlayPathView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationTransition:forView:cache:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationTransition:forView:cache:", setAnimationTransition:forView:cache:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, void *, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)cache);
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)(cache != 0));
   OBJC2_END_CATCH_VOID
 }
 
@@ -3227,12 +2579,7 @@ int64_t objc2_MKPolygonView_userInterfaceLayoutDirectionForSemanticContentAttrib
     objc2_c_ = (void *)objc_getClass("MKPolygonView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:", userInterfaceLayoutDirectionForSemanticContentAttribute:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, attribute);
@@ -3248,12 +2595,7 @@ int64_t objc2_MKPolygonView_userInterfaceLayoutDirectionForSemanticContentAttrib
     objc2_c_ = (void *)objc_getClass("MKPolygonView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:", userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, semantic_content_attribute, layout_direction);
@@ -3269,12 +2611,7 @@ void objc2_MKPolygonView_animateWithDuration_delay_options_animations_completion
     objc2_c_ = (void *)objc_getClass("MKPolygonView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:options:animations:completion:", animateWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -3290,12 +2627,7 @@ void objc2_MKPolygonView_animateWithDuration_animations_completion_(double durat
     objc2_c_ = (void *)objc_getClass("MKPolygonView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:completion:", animateWithDuration:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -3311,12 +2643,7 @@ void objc2_MKPolygonView_animateWithDuration_animations_(double duration, void *
     objc2_c_ = (void *)objc_getClass("MKPolygonView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:", animateWithDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations));
@@ -3332,12 +2659,7 @@ void objc2_MKPolygonView_animateWithSpringDuration_bounce_initialSpringVelocity_
     objc2_c_ = (void *)objc_getClass("MKPolygonView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:", animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, bounce, velocity, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -3353,12 +2675,7 @@ void objc2_MKPolygonView_animateWithDuration_delay_usingSpringWithDamping_initia
     objc2_c_ = (void *)objc_getClass("MKPolygonView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:", animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, damping_ratio, velocity, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -3374,12 +2691,7 @@ void objc2_MKPolygonView_transitionWithView_duration_options_animations_completi
     objc2_c_ = (void *)objc_getClass("MKPolygonView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionWithView:duration:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionWithView:duration:options:animations:completion:", transitionWithView:duration:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(view), duration, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -3395,12 +2707,7 @@ void objc2_MKPolygonView_transitionFromView_toView_duration_options_completion_(
     objc2_c_ = (void *)objc_getClass("MKPolygonView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionFromView:toView:duration:options:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionFromView:toView:duration:options:completion:", transitionFromView:toView:duration:options:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, double, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(from_view), objc2_unwrap(to_view), duration, (uint64_t)options, objc2_unwrap(completion));
@@ -3416,12 +2723,7 @@ void objc2_MKPolygonView_performSystemAnimation_onViews_options_animations_compl
     objc2_c_ = (void *)objc_getClass("MKPolygonView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("performSystemAnimation:onViews:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("performSystemAnimation:onViews:options:animations:completion:", performSystemAnimation:onViews:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, void *, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)animation, objc2_unwrap(views), (uint64_t)options, objc2_unwrap(parallel_animations), objc2_unwrap(completion));
@@ -3437,15 +2739,10 @@ void objc2_MKPolygonView_modifyAnimationsWithRepeatCount_autoreverses_animations
     objc2_c_ = (void *)objc_getClass("MKPolygonView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("modifyAnimationsWithRepeatCount:autoreverses:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("modifyAnimationsWithRepeatCount:autoreverses:animations:", modifyAnimationsWithRepeatCount:autoreverses:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, objc2_BOOL, void *);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)autoreverses, objc2_unwrap(animations));
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)(autoreverses != 0), objc2_unwrap(animations));
   OBJC2_END_CATCH_VOID
 }
 
@@ -3458,12 +2755,7 @@ void objc2_MKPolygonView_animateKeyframesWithDuration_delay_options_animations_c
     objc2_c_ = (void *)objc_getClass("MKPolygonView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateKeyframesWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateKeyframesWithDuration:delay:options:animations:completion:", animateKeyframesWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -3479,12 +2771,7 @@ void objc2_MKPolygonView_addKeyframeWithRelativeStartTime_relativeDuration_anima
     objc2_c_ = (void *)objc_getClass("MKPolygonView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addKeyframeWithRelativeStartTime:relativeDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addKeyframeWithRelativeStartTime:relativeDuration:animations:", addKeyframeWithRelativeStartTime:relativeDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, frame_start_time, frame_duration, objc2_unwrap(animations));
@@ -3500,12 +2787,7 @@ void objc2_MKPolygonView_beginAnimations_context_(void *animation_id, void *cont
     objc2_c_ = (void *)objc_getClass("MKPolygonView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("beginAnimations:context:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("beginAnimations:context:", beginAnimations:context:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(animation_id), context);
@@ -3521,12 +2803,7 @@ void objc2_MKPolygonView_setAnimationWillStartSelector_(void *selector) {
     objc2_c_ = (void *)objc_getClass("MKPolygonView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationWillStartSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationWillStartSelector:", setAnimationWillStartSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -3542,12 +2819,7 @@ void objc2_MKPolygonView_setAnimationDidStopSelector_(void *selector) {
     objc2_c_ = (void *)objc_getClass("MKPolygonView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDidStopSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDidStopSelector:", setAnimationDidStopSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -3563,12 +2835,7 @@ void objc2_MKPolygonView_setAnimationDuration_(double duration) {
     objc2_c_ = (void *)objc_getClass("MKPolygonView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDuration:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDuration:", setAnimationDuration:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration);
@@ -3584,12 +2851,7 @@ void objc2_MKPolygonView_setAnimationDelay_(double delay) {
     objc2_c_ = (void *)objc_getClass("MKPolygonView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDelay:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDelay:", setAnimationDelay:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, delay);
@@ -3605,12 +2867,7 @@ void objc2_MKPolygonView_setAnimationRepeatCount_(double repeat_count) {
     objc2_c_ = (void *)objc_getClass("MKPolygonView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationRepeatCount:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationRepeatCount:", setAnimationRepeatCount:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, float);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)repeat_count);
@@ -3626,15 +2883,10 @@ void objc2_MKPolygonView_setAnimationTransition_forView_cache_(int64_t transitio
     objc2_c_ = (void *)objc_getClass("MKPolygonView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationTransition:forView:cache:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationTransition:forView:cache:", setAnimationTransition:forView:cache:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, void *, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)cache);
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)(cache != 0));
   OBJC2_END_CATCH_VOID
 }
 
@@ -3647,12 +2899,7 @@ int64_t objc2_MKPolylineView_userInterfaceLayoutDirectionForSemanticContentAttri
     objc2_c_ = (void *)objc_getClass("MKPolylineView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:", userInterfaceLayoutDirectionForSemanticContentAttribute:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, attribute);
@@ -3668,12 +2915,7 @@ int64_t objc2_MKPolylineView_userInterfaceLayoutDirectionForSemanticContentAttri
     objc2_c_ = (void *)objc_getClass("MKPolylineView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:", userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, semantic_content_attribute, layout_direction);
@@ -3689,12 +2931,7 @@ void objc2_MKPolylineView_animateWithDuration_delay_options_animations_completio
     objc2_c_ = (void *)objc_getClass("MKPolylineView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:options:animations:completion:", animateWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -3710,12 +2947,7 @@ void objc2_MKPolylineView_animateWithDuration_animations_completion_(double dura
     objc2_c_ = (void *)objc_getClass("MKPolylineView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:completion:", animateWithDuration:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -3731,12 +2963,7 @@ void objc2_MKPolylineView_animateWithDuration_animations_(double duration, void 
     objc2_c_ = (void *)objc_getClass("MKPolylineView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:", animateWithDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations));
@@ -3752,12 +2979,7 @@ void objc2_MKPolylineView_animateWithSpringDuration_bounce_initialSpringVelocity
     objc2_c_ = (void *)objc_getClass("MKPolylineView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:", animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, bounce, velocity, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -3773,12 +2995,7 @@ void objc2_MKPolylineView_animateWithDuration_delay_usingSpringWithDamping_initi
     objc2_c_ = (void *)objc_getClass("MKPolylineView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:", animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, damping_ratio, velocity, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -3794,12 +3011,7 @@ void objc2_MKPolylineView_transitionWithView_duration_options_animations_complet
     objc2_c_ = (void *)objc_getClass("MKPolylineView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionWithView:duration:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionWithView:duration:options:animations:completion:", transitionWithView:duration:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(view), duration, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -3815,12 +3027,7 @@ void objc2_MKPolylineView_transitionFromView_toView_duration_options_completion_
     objc2_c_ = (void *)objc_getClass("MKPolylineView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionFromView:toView:duration:options:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionFromView:toView:duration:options:completion:", transitionFromView:toView:duration:options:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, double, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(from_view), objc2_unwrap(to_view), duration, (uint64_t)options, objc2_unwrap(completion));
@@ -3836,12 +3043,7 @@ void objc2_MKPolylineView_performSystemAnimation_onViews_options_animations_comp
     objc2_c_ = (void *)objc_getClass("MKPolylineView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("performSystemAnimation:onViews:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("performSystemAnimation:onViews:options:animations:completion:", performSystemAnimation:onViews:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, void *, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)animation, objc2_unwrap(views), (uint64_t)options, objc2_unwrap(parallel_animations), objc2_unwrap(completion));
@@ -3857,15 +3059,10 @@ void objc2_MKPolylineView_modifyAnimationsWithRepeatCount_autoreverses_animation
     objc2_c_ = (void *)objc_getClass("MKPolylineView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("modifyAnimationsWithRepeatCount:autoreverses:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("modifyAnimationsWithRepeatCount:autoreverses:animations:", modifyAnimationsWithRepeatCount:autoreverses:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, objc2_BOOL, void *);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)autoreverses, objc2_unwrap(animations));
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)(autoreverses != 0), objc2_unwrap(animations));
   OBJC2_END_CATCH_VOID
 }
 
@@ -3878,12 +3075,7 @@ void objc2_MKPolylineView_animateKeyframesWithDuration_delay_options_animations_
     objc2_c_ = (void *)objc_getClass("MKPolylineView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateKeyframesWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateKeyframesWithDuration:delay:options:animations:completion:", animateKeyframesWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -3899,12 +3091,7 @@ void objc2_MKPolylineView_addKeyframeWithRelativeStartTime_relativeDuration_anim
     objc2_c_ = (void *)objc_getClass("MKPolylineView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addKeyframeWithRelativeStartTime:relativeDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addKeyframeWithRelativeStartTime:relativeDuration:animations:", addKeyframeWithRelativeStartTime:relativeDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, frame_start_time, frame_duration, objc2_unwrap(animations));
@@ -3920,12 +3107,7 @@ void objc2_MKPolylineView_beginAnimations_context_(void *animation_id, void *con
     objc2_c_ = (void *)objc_getClass("MKPolylineView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("beginAnimations:context:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("beginAnimations:context:", beginAnimations:context:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(animation_id), context);
@@ -3941,12 +3123,7 @@ void objc2_MKPolylineView_setAnimationWillStartSelector_(void *selector) {
     objc2_c_ = (void *)objc_getClass("MKPolylineView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationWillStartSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationWillStartSelector:", setAnimationWillStartSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -3962,12 +3139,7 @@ void objc2_MKPolylineView_setAnimationDidStopSelector_(void *selector) {
     objc2_c_ = (void *)objc_getClass("MKPolylineView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDidStopSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDidStopSelector:", setAnimationDidStopSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -3983,12 +3155,7 @@ void objc2_MKPolylineView_setAnimationDuration_(double duration) {
     objc2_c_ = (void *)objc_getClass("MKPolylineView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDuration:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDuration:", setAnimationDuration:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration);
@@ -4004,12 +3171,7 @@ void objc2_MKPolylineView_setAnimationDelay_(double delay) {
     objc2_c_ = (void *)objc_getClass("MKPolylineView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDelay:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDelay:", setAnimationDelay:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, delay);
@@ -4025,12 +3187,7 @@ void objc2_MKPolylineView_setAnimationRepeatCount_(double repeat_count) {
     objc2_c_ = (void *)objc_getClass("MKPolylineView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationRepeatCount:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationRepeatCount:", setAnimationRepeatCount:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, float);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)repeat_count);
@@ -4046,15 +3203,10 @@ void objc2_MKPolylineView_setAnimationTransition_forView_cache_(int64_t transiti
     objc2_c_ = (void *)objc_getClass("MKPolylineView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationTransition:forView:cache:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationTransition:forView:cache:", setAnimationTransition:forView:cache:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, void *, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)cache);
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)(cache != 0));
   OBJC2_END_CATCH_VOID
 }
 
@@ -4067,12 +3219,7 @@ int64_t objc2_MKCircleView_userInterfaceLayoutDirectionForSemanticContentAttribu
     objc2_c_ = (void *)objc_getClass("MKCircleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:", userInterfaceLayoutDirectionForSemanticContentAttribute:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, attribute);
@@ -4088,12 +3235,7 @@ int64_t objc2_MKCircleView_userInterfaceLayoutDirectionForSemanticContentAttribu
     objc2_c_ = (void *)objc_getClass("MKCircleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:", userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, semantic_content_attribute, layout_direction);
@@ -4109,12 +3251,7 @@ void objc2_MKCircleView_animateWithDuration_delay_options_animations_completion_
     objc2_c_ = (void *)objc_getClass("MKCircleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:options:animations:completion:", animateWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -4130,12 +3267,7 @@ void objc2_MKCircleView_animateWithDuration_animations_completion_(double durati
     objc2_c_ = (void *)objc_getClass("MKCircleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:completion:", animateWithDuration:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -4151,12 +3283,7 @@ void objc2_MKCircleView_animateWithDuration_animations_(double duration, void *a
     objc2_c_ = (void *)objc_getClass("MKCircleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:", animateWithDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations));
@@ -4172,12 +3299,7 @@ void objc2_MKCircleView_animateWithSpringDuration_bounce_initialSpringVelocity_d
     objc2_c_ = (void *)objc_getClass("MKCircleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:", animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, bounce, velocity, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -4193,12 +3315,7 @@ void objc2_MKCircleView_animateWithDuration_delay_usingSpringWithDamping_initial
     objc2_c_ = (void *)objc_getClass("MKCircleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:", animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, damping_ratio, velocity, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -4214,12 +3331,7 @@ void objc2_MKCircleView_transitionWithView_duration_options_animations_completio
     objc2_c_ = (void *)objc_getClass("MKCircleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionWithView:duration:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionWithView:duration:options:animations:completion:", transitionWithView:duration:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(view), duration, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -4235,12 +3347,7 @@ void objc2_MKCircleView_transitionFromView_toView_duration_options_completion_(v
     objc2_c_ = (void *)objc_getClass("MKCircleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionFromView:toView:duration:options:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionFromView:toView:duration:options:completion:", transitionFromView:toView:duration:options:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, double, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(from_view), objc2_unwrap(to_view), duration, (uint64_t)options, objc2_unwrap(completion));
@@ -4256,12 +3363,7 @@ void objc2_MKCircleView_performSystemAnimation_onViews_options_animations_comple
     objc2_c_ = (void *)objc_getClass("MKCircleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("performSystemAnimation:onViews:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("performSystemAnimation:onViews:options:animations:completion:", performSystemAnimation:onViews:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, void *, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)animation, objc2_unwrap(views), (uint64_t)options, objc2_unwrap(parallel_animations), objc2_unwrap(completion));
@@ -4277,15 +3379,10 @@ void objc2_MKCircleView_modifyAnimationsWithRepeatCount_autoreverses_animations_
     objc2_c_ = (void *)objc_getClass("MKCircleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("modifyAnimationsWithRepeatCount:autoreverses:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("modifyAnimationsWithRepeatCount:autoreverses:animations:", modifyAnimationsWithRepeatCount:autoreverses:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, objc2_BOOL, void *);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)autoreverses, objc2_unwrap(animations));
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)(autoreverses != 0), objc2_unwrap(animations));
   OBJC2_END_CATCH_VOID
 }
 
@@ -4298,12 +3395,7 @@ void objc2_MKCircleView_animateKeyframesWithDuration_delay_options_animations_co
     objc2_c_ = (void *)objc_getClass("MKCircleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateKeyframesWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateKeyframesWithDuration:delay:options:animations:completion:", animateKeyframesWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -4319,12 +3411,7 @@ void objc2_MKCircleView_addKeyframeWithRelativeStartTime_relativeDuration_animat
     objc2_c_ = (void *)objc_getClass("MKCircleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addKeyframeWithRelativeStartTime:relativeDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addKeyframeWithRelativeStartTime:relativeDuration:animations:", addKeyframeWithRelativeStartTime:relativeDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, frame_start_time, frame_duration, objc2_unwrap(animations));
@@ -4340,12 +3427,7 @@ void objc2_MKCircleView_beginAnimations_context_(void *animation_id, void *conte
     objc2_c_ = (void *)objc_getClass("MKCircleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("beginAnimations:context:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("beginAnimations:context:", beginAnimations:context:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(animation_id), context);
@@ -4361,12 +3443,7 @@ void objc2_MKCircleView_setAnimationWillStartSelector_(void *selector) {
     objc2_c_ = (void *)objc_getClass("MKCircleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationWillStartSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationWillStartSelector:", setAnimationWillStartSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -4382,12 +3459,7 @@ void objc2_MKCircleView_setAnimationDidStopSelector_(void *selector) {
     objc2_c_ = (void *)objc_getClass("MKCircleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDidStopSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDidStopSelector:", setAnimationDidStopSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -4403,12 +3475,7 @@ void objc2_MKCircleView_setAnimationDuration_(double duration) {
     objc2_c_ = (void *)objc_getClass("MKCircleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDuration:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDuration:", setAnimationDuration:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration);
@@ -4424,12 +3491,7 @@ void objc2_MKCircleView_setAnimationDelay_(double delay) {
     objc2_c_ = (void *)objc_getClass("MKCircleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDelay:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDelay:", setAnimationDelay:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, delay);
@@ -4445,12 +3507,7 @@ void objc2_MKCircleView_setAnimationRepeatCount_(double repeat_count) {
     objc2_c_ = (void *)objc_getClass("MKCircleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationRepeatCount:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationRepeatCount:", setAnimationRepeatCount:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, float);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)repeat_count);
@@ -4466,15 +3523,10 @@ void objc2_MKCircleView_setAnimationTransition_forView_cache_(int64_t transition
     objc2_c_ = (void *)objc_getClass("MKCircleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationTransition:forView:cache:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationTransition:forView:cache:", setAnimationTransition:forView:cache:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, void *, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)cache);
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)(cache != 0));
   OBJC2_END_CATCH_VOID
 }
 
@@ -4487,12 +3539,7 @@ int64_t objc2_MKScaleView_userInterfaceLayoutDirectionForSemanticContentAttribut
     objc2_c_ = (void *)objc_getClass("MKScaleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:", userInterfaceLayoutDirectionForSemanticContentAttribute:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, attribute);
@@ -4508,12 +3555,7 @@ int64_t objc2_MKScaleView_userInterfaceLayoutDirectionForSemanticContentAttribut
     objc2_c_ = (void *)objc_getClass("MKScaleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:", userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, semantic_content_attribute, layout_direction);
@@ -4529,12 +3571,7 @@ void objc2_MKScaleView_animateWithDuration_delay_options_animations_completion_(
     objc2_c_ = (void *)objc_getClass("MKScaleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:options:animations:completion:", animateWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -4550,12 +3587,7 @@ void objc2_MKScaleView_animateWithDuration_animations_completion_(double duratio
     objc2_c_ = (void *)objc_getClass("MKScaleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:completion:", animateWithDuration:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -4571,12 +3603,7 @@ void objc2_MKScaleView_animateWithDuration_animations_(double duration, void *an
     objc2_c_ = (void *)objc_getClass("MKScaleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:", animateWithDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations));
@@ -4592,12 +3619,7 @@ void objc2_MKScaleView_animateWithSpringDuration_bounce_initialSpringVelocity_de
     objc2_c_ = (void *)objc_getClass("MKScaleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:", animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, bounce, velocity, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -4613,12 +3635,7 @@ void objc2_MKScaleView_animateWithDuration_delay_usingSpringWithDamping_initialS
     objc2_c_ = (void *)objc_getClass("MKScaleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:", animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, damping_ratio, velocity, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -4634,12 +3651,7 @@ void objc2_MKScaleView_transitionWithView_duration_options_animations_completion
     objc2_c_ = (void *)objc_getClass("MKScaleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionWithView:duration:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionWithView:duration:options:animations:completion:", transitionWithView:duration:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(view), duration, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -4655,12 +3667,7 @@ void objc2_MKScaleView_transitionFromView_toView_duration_options_completion_(vo
     objc2_c_ = (void *)objc_getClass("MKScaleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionFromView:toView:duration:options:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionFromView:toView:duration:options:completion:", transitionFromView:toView:duration:options:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, double, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(from_view), objc2_unwrap(to_view), duration, (uint64_t)options, objc2_unwrap(completion));
@@ -4676,12 +3683,7 @@ void objc2_MKScaleView_performSystemAnimation_onViews_options_animations_complet
     objc2_c_ = (void *)objc_getClass("MKScaleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("performSystemAnimation:onViews:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("performSystemAnimation:onViews:options:animations:completion:", performSystemAnimation:onViews:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, void *, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)animation, objc2_unwrap(views), (uint64_t)options, objc2_unwrap(parallel_animations), objc2_unwrap(completion));
@@ -4697,15 +3699,10 @@ void objc2_MKScaleView_modifyAnimationsWithRepeatCount_autoreverses_animations_(
     objc2_c_ = (void *)objc_getClass("MKScaleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("modifyAnimationsWithRepeatCount:autoreverses:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("modifyAnimationsWithRepeatCount:autoreverses:animations:", modifyAnimationsWithRepeatCount:autoreverses:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, objc2_BOOL, void *);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)autoreverses, objc2_unwrap(animations));
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)(autoreverses != 0), objc2_unwrap(animations));
   OBJC2_END_CATCH_VOID
 }
 
@@ -4718,12 +3715,7 @@ void objc2_MKScaleView_animateKeyframesWithDuration_delay_options_animations_com
     objc2_c_ = (void *)objc_getClass("MKScaleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateKeyframesWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateKeyframesWithDuration:delay:options:animations:completion:", animateKeyframesWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -4739,12 +3731,7 @@ void objc2_MKScaleView_addKeyframeWithRelativeStartTime_relativeDuration_animati
     objc2_c_ = (void *)objc_getClass("MKScaleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addKeyframeWithRelativeStartTime:relativeDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addKeyframeWithRelativeStartTime:relativeDuration:animations:", addKeyframeWithRelativeStartTime:relativeDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, frame_start_time, frame_duration, objc2_unwrap(animations));
@@ -4760,12 +3747,7 @@ void objc2_MKScaleView_beginAnimations_context_(void *animation_id, void *contex
     objc2_c_ = (void *)objc_getClass("MKScaleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("beginAnimations:context:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("beginAnimations:context:", beginAnimations:context:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(animation_id), context);
@@ -4781,12 +3763,7 @@ void objc2_MKScaleView_setAnimationWillStartSelector_(void *selector) {
     objc2_c_ = (void *)objc_getClass("MKScaleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationWillStartSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationWillStartSelector:", setAnimationWillStartSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -4802,12 +3779,7 @@ void objc2_MKScaleView_setAnimationDidStopSelector_(void *selector) {
     objc2_c_ = (void *)objc_getClass("MKScaleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDidStopSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDidStopSelector:", setAnimationDidStopSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -4823,12 +3795,7 @@ void objc2_MKScaleView_setAnimationDuration_(double duration) {
     objc2_c_ = (void *)objc_getClass("MKScaleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDuration:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDuration:", setAnimationDuration:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration);
@@ -4844,12 +3811,7 @@ void objc2_MKScaleView_setAnimationDelay_(double delay) {
     objc2_c_ = (void *)objc_getClass("MKScaleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDelay:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDelay:", setAnimationDelay:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, delay);
@@ -4865,12 +3827,7 @@ void objc2_MKScaleView_setAnimationRepeatCount_(double repeat_count) {
     objc2_c_ = (void *)objc_getClass("MKScaleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationRepeatCount:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationRepeatCount:", setAnimationRepeatCount:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, float);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)repeat_count);
@@ -4886,27 +3843,17 @@ void objc2_MKScaleView_setAnimationTransition_forView_cache_(int64_t transition,
     objc2_c_ = (void *)objc_getClass("MKScaleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationTransition:forView:cache:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationTransition:forView:cache:", setAnimationTransition:forView:cache:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, void *, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)cache);
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)(cache != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MKUserTrackingBarButtonItem_initWithImage_style_target_action_(void *obj, void *image, int64_t style, void *target, void *action) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithImage:style:target:action:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithImage:style:target:action:", initWithImage:style:target:action:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, int64_t, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(image), style, objc2_unwrap(target), action), OBJC2_FAMILY_INIT);
@@ -4916,12 +3863,7 @@ void *objc2_MKUserTrackingBarButtonItem_initWithImage_style_target_action_(void 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MKUserTrackingBarButtonItem_initWithImage_landscapeImagePhone_style_target_action_(void *obj, void *image, void *landscape_image_phone, int64_t style, void *target, void *action) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithImage:landscapeImagePhone:style:target:action:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithImage:landscapeImagePhone:style:target:action:", initWithImage:landscapeImagePhone:style:target:action:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, int64_t, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(image), objc2_unwrap(landscape_image_phone), style, objc2_unwrap(target), action), OBJC2_FAMILY_INIT);
@@ -4931,12 +3873,7 @@ void *objc2_MKUserTrackingBarButtonItem_initWithImage_landscapeImagePhone_style_
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MKUserTrackingBarButtonItem_initWithTitle_style_target_action_(void *obj, void *title, int64_t style, void *target, void *action) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithTitle:style:target:action:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithTitle:style:target:action:", initWithTitle:style:target:action:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, int64_t, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(title), style, objc2_unwrap(target), action), OBJC2_FAMILY_INIT);
@@ -4946,12 +3883,7 @@ void *objc2_MKUserTrackingBarButtonItem_initWithTitle_style_target_action_(void 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MKUserTrackingBarButtonItem_initWithBarButtonSystemItem_target_action_(void *obj, int64_t system_item, void *target, void *action) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBarButtonSystemItem:target:action:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBarButtonSystemItem:target:action:", initWithBarButtonSystemItem:target:action:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, system_item, objc2_unwrap(target), action), OBJC2_FAMILY_INIT);
@@ -4961,12 +3893,7 @@ void *objc2_MKUserTrackingBarButtonItem_initWithBarButtonSystemItem_target_actio
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MKUserTrackingBarButtonItem_initWithTitle_image_target_action_menu_(void *obj, void *title, void *image, void *target, void *action, void *menu) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithTitle:image:target:action:menu:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithTitle:image:target:action:menu:", initWithTitle:image:target:action:menu:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(title), objc2_unwrap(image), objc2_unwrap(target), action, objc2_unwrap(menu)), OBJC2_FAMILY_INIT);
@@ -4982,12 +3909,7 @@ int64_t objc2_MKUserTrackingButton_userInterfaceLayoutDirectionForSemanticConten
     objc2_c_ = (void *)objc_getClass("MKUserTrackingButton");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:", userInterfaceLayoutDirectionForSemanticContentAttribute:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, attribute);
@@ -5003,12 +3925,7 @@ int64_t objc2_MKUserTrackingButton_userInterfaceLayoutDirectionForSemanticConten
     objc2_c_ = (void *)objc_getClass("MKUserTrackingButton");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:", userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, semantic_content_attribute, layout_direction);
@@ -5024,12 +3941,7 @@ void objc2_MKUserTrackingButton_animateWithDuration_delay_options_animations_com
     objc2_c_ = (void *)objc_getClass("MKUserTrackingButton");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:options:animations:completion:", animateWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -5045,12 +3957,7 @@ void objc2_MKUserTrackingButton_animateWithDuration_animations_completion_(doubl
     objc2_c_ = (void *)objc_getClass("MKUserTrackingButton");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:completion:", animateWithDuration:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -5066,12 +3973,7 @@ void objc2_MKUserTrackingButton_animateWithDuration_animations_(double duration,
     objc2_c_ = (void *)objc_getClass("MKUserTrackingButton");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:", animateWithDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations));
@@ -5087,12 +3989,7 @@ void objc2_MKUserTrackingButton_animateWithSpringDuration_bounce_initialSpringVe
     objc2_c_ = (void *)objc_getClass("MKUserTrackingButton");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:", animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, bounce, velocity, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -5108,12 +4005,7 @@ void objc2_MKUserTrackingButton_animateWithDuration_delay_usingSpringWithDamping
     objc2_c_ = (void *)objc_getClass("MKUserTrackingButton");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:", animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, damping_ratio, velocity, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -5129,12 +4021,7 @@ void objc2_MKUserTrackingButton_transitionWithView_duration_options_animations_c
     objc2_c_ = (void *)objc_getClass("MKUserTrackingButton");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionWithView:duration:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionWithView:duration:options:animations:completion:", transitionWithView:duration:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(view), duration, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -5150,12 +4037,7 @@ void objc2_MKUserTrackingButton_transitionFromView_toView_duration_options_compl
     objc2_c_ = (void *)objc_getClass("MKUserTrackingButton");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionFromView:toView:duration:options:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionFromView:toView:duration:options:completion:", transitionFromView:toView:duration:options:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, double, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(from_view), objc2_unwrap(to_view), duration, (uint64_t)options, objc2_unwrap(completion));
@@ -5171,12 +4053,7 @@ void objc2_MKUserTrackingButton_performSystemAnimation_onViews_options_animation
     objc2_c_ = (void *)objc_getClass("MKUserTrackingButton");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("performSystemAnimation:onViews:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("performSystemAnimation:onViews:options:animations:completion:", performSystemAnimation:onViews:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, void *, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)animation, objc2_unwrap(views), (uint64_t)options, objc2_unwrap(parallel_animations), objc2_unwrap(completion));
@@ -5192,15 +4069,10 @@ void objc2_MKUserTrackingButton_modifyAnimationsWithRepeatCount_autoreverses_ani
     objc2_c_ = (void *)objc_getClass("MKUserTrackingButton");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("modifyAnimationsWithRepeatCount:autoreverses:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("modifyAnimationsWithRepeatCount:autoreverses:animations:", modifyAnimationsWithRepeatCount:autoreverses:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, objc2_BOOL, void *);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)autoreverses, objc2_unwrap(animations));
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)(autoreverses != 0), objc2_unwrap(animations));
   OBJC2_END_CATCH_VOID
 }
 
@@ -5213,12 +4085,7 @@ void objc2_MKUserTrackingButton_animateKeyframesWithDuration_delay_options_anima
     objc2_c_ = (void *)objc_getClass("MKUserTrackingButton");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateKeyframesWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateKeyframesWithDuration:delay:options:animations:completion:", animateKeyframesWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -5234,12 +4101,7 @@ void objc2_MKUserTrackingButton_addKeyframeWithRelativeStartTime_relativeDuratio
     objc2_c_ = (void *)objc_getClass("MKUserTrackingButton");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addKeyframeWithRelativeStartTime:relativeDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addKeyframeWithRelativeStartTime:relativeDuration:animations:", addKeyframeWithRelativeStartTime:relativeDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, frame_start_time, frame_duration, objc2_unwrap(animations));
@@ -5255,12 +4117,7 @@ void objc2_MKUserTrackingButton_beginAnimations_context_(void *animation_id, voi
     objc2_c_ = (void *)objc_getClass("MKUserTrackingButton");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("beginAnimations:context:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("beginAnimations:context:", beginAnimations:context:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(animation_id), context);
@@ -5276,12 +4133,7 @@ void objc2_MKUserTrackingButton_setAnimationWillStartSelector_(void *selector) {
     objc2_c_ = (void *)objc_getClass("MKUserTrackingButton");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationWillStartSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationWillStartSelector:", setAnimationWillStartSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -5297,12 +4149,7 @@ void objc2_MKUserTrackingButton_setAnimationDidStopSelector_(void *selector) {
     objc2_c_ = (void *)objc_getClass("MKUserTrackingButton");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDidStopSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDidStopSelector:", setAnimationDidStopSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -5318,12 +4165,7 @@ void objc2_MKUserTrackingButton_setAnimationDuration_(double duration) {
     objc2_c_ = (void *)objc_getClass("MKUserTrackingButton");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDuration:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDuration:", setAnimationDuration:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration);
@@ -5339,12 +4181,7 @@ void objc2_MKUserTrackingButton_setAnimationDelay_(double delay) {
     objc2_c_ = (void *)objc_getClass("MKUserTrackingButton");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDelay:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDelay:", setAnimationDelay:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, delay);
@@ -5360,12 +4197,7 @@ void objc2_MKUserTrackingButton_setAnimationRepeatCount_(double repeat_count) {
     objc2_c_ = (void *)objc_getClass("MKUserTrackingButton");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationRepeatCount:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationRepeatCount:", setAnimationRepeatCount:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, float);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)repeat_count);
@@ -5381,45 +4213,55 @@ void objc2_MKUserTrackingButton_setAnimationTransition_forView_cache_(int64_t tr
     objc2_c_ = (void *)objc_getClass("MKUserTrackingButton");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationTransition:forView:cache:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationTransition:forView:cache:", setAnimationTransition:forView:cache:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, void *, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)cache);
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)(cache != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MKCoordinateRegionMakeWithDistance_f0(double center_coordinate_f0, double center_coordinate_f1, double latitudinal_meters, double longitudinal_meters) {
-  return MKCoordinateRegionMakeWithDistance(center_coordinate_f0, center_coordinate_f1, latitudinal_meters, longitudinal_meters).f0;
+  objc2_struct_CLLocationCoordinate2D center_coordinate;
+  center_coordinate.f0 = center_coordinate_f0;
+  center_coordinate.f1 = center_coordinate_f1;
+  return MKCoordinateRegionMakeWithDistance(center_coordinate, latitudinal_meters, longitudinal_meters).f0;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKCoordinateRegionMakeWithDistance_f1(double center_coordinate_f0, double center_coordinate_f1, double latitudinal_meters, double longitudinal_meters) {
-  return MKCoordinateRegionMakeWithDistance(center_coordinate_f0, center_coordinate_f1, latitudinal_meters, longitudinal_meters).f1;
+  objc2_struct_CLLocationCoordinate2D center_coordinate;
+  center_coordinate.f0 = center_coordinate_f0;
+  center_coordinate.f1 = center_coordinate_f1;
+  return MKCoordinateRegionMakeWithDistance(center_coordinate, latitudinal_meters, longitudinal_meters).f1;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKCoordinateRegionMakeWithDistance_f2(double center_coordinate_f0, double center_coordinate_f1, double latitudinal_meters, double longitudinal_meters) {
-  return MKCoordinateRegionMakeWithDistance(center_coordinate_f0, center_coordinate_f1, latitudinal_meters, longitudinal_meters).f2;
+  objc2_struct_CLLocationCoordinate2D center_coordinate;
+  center_coordinate.f0 = center_coordinate_f0;
+  center_coordinate.f1 = center_coordinate_f1;
+  return MKCoordinateRegionMakeWithDistance(center_coordinate, latitudinal_meters, longitudinal_meters).f2;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKCoordinateRegionMakeWithDistance_f3(double center_coordinate_f0, double center_coordinate_f1, double latitudinal_meters, double longitudinal_meters) {
-  return MKCoordinateRegionMakeWithDistance(center_coordinate_f0, center_coordinate_f1, latitudinal_meters, longitudinal_meters).f3;
+  objc2_struct_CLLocationCoordinate2D center_coordinate;
+  center_coordinate.f0 = center_coordinate_f0;
+  center_coordinate.f1 = center_coordinate_f1;
+  return MKCoordinateRegionMakeWithDistance(center_coordinate, latitudinal_meters, longitudinal_meters).f3;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKCoordinateRegionMakeWithDistance_pack(double center_coordinate_f0, double center_coordinate_f1, double latitudinal_meters, double longitudinal_meters) {
+  objc2_struct_CLLocationCoordinate2D center_coordinate;
+  center_coordinate.f0 = center_coordinate_f0;
+  center_coordinate.f1 = center_coordinate_f1;
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
-  objc2_struct_anon4d s = MKCoordinateRegionMakeWithDistance(center_coordinate_f0, center_coordinate_f1, latitudinal_meters, longitudinal_meters);
+  objc2_struct_anon4d s = MKCoordinateRegionMakeWithDistance(center_coordinate, latitudinal_meters, longitudinal_meters);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -5429,18 +4271,27 @@ double objc2_MKCoordinateRegionMakeWithDistance_pack(double center_coordinate_f0
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MKMapPointForCoordinate_f0(double coordinate_f0, double coordinate_f1) {
-  return MKMapPointForCoordinate(coordinate_f0, coordinate_f1).f0;
+  objc2_struct_CLLocationCoordinate2D coordinate;
+  coordinate.f0 = coordinate_f0;
+  coordinate.f1 = coordinate_f1;
+  return MKMapPointForCoordinate(coordinate).f0;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapPointForCoordinate_f1(double coordinate_f0, double coordinate_f1) {
-  return MKMapPointForCoordinate(coordinate_f0, coordinate_f1).f1;
+  objc2_struct_CLLocationCoordinate2D coordinate;
+  coordinate.f0 = coordinate_f0;
+  coordinate.f1 = coordinate_f1;
+  return MKMapPointForCoordinate(coordinate).f1;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapPointForCoordinate_pack(double coordinate_f0, double coordinate_f1) {
+  objc2_struct_CLLocationCoordinate2D coordinate;
+  coordinate.f0 = coordinate_f0;
+  coordinate.f1 = coordinate_f1;
   objc2_set_lane_f64(1, 0.0);
-  objc2_struct_anon2d s = MKMapPointForCoordinate(coordinate_f0, coordinate_f1);
+  objc2_struct_anon2d s = MKMapPointForCoordinate(coordinate);
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
 }
@@ -5448,18 +4299,27 @@ double objc2_MKMapPointForCoordinate_pack(double coordinate_f0, double coordinat
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MKCoordinateForMapPoint_f0(double map_point_f0, double map_point_f1) {
-  return MKCoordinateForMapPoint(map_point_f0, map_point_f1).f0;
+  objc2_struct_anon2d map_point;
+  map_point.f0 = map_point_f0;
+  map_point.f1 = map_point_f1;
+  return MKCoordinateForMapPoint(map_point).f0;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKCoordinateForMapPoint_f1(double map_point_f0, double map_point_f1) {
-  return MKCoordinateForMapPoint(map_point_f0, map_point_f1).f1;
+  objc2_struct_anon2d map_point;
+  map_point.f0 = map_point_f0;
+  map_point.f1 = map_point_f1;
+  return MKCoordinateForMapPoint(map_point).f1;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKCoordinateForMapPoint_pack(double map_point_f0, double map_point_f1) {
+  objc2_struct_anon2d map_point;
+  map_point.f0 = map_point_f0;
+  map_point.f1 = map_point_f1;
   objc2_set_lane_f64(1, 0.0);
-  objc2_struct_CLLocationCoordinate2D s = MKCoordinateForMapPoint(map_point_f0, map_point_f1);
+  objc2_struct_CLLocationCoordinate2D s = MKCoordinateForMapPoint(map_point);
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
 }
@@ -5467,7 +4327,13 @@ double objc2_MKCoordinateForMapPoint_pack(double map_point_f0, double map_point_
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MKMetersBetweenMapPoints(double a_f0, double a_f1, double b_f0, double b_f1) {
-  return MKMetersBetweenMapPoints(a_f0, a_f1, b_f0, b_f1);
+  objc2_struct_anon2d a;
+  a.f0 = a_f0;
+  a.f1 = a_f1;
+  objc2_struct_anon2d b;
+  b.f0 = b_f0;
+  b.f1 = b_f1;
+  return MKMetersBetweenMapPoints(a, b);
 }
 
 ///|
@@ -5783,7 +4649,10 @@ int32_t objc2_MKMapRectContainsPoint(double rect_f0, double rect_f1, double rect
   rect.f1 = rect_f1;
   rect.f2 = rect_f2;
   rect.f3 = rect_f3;
-  return MKMapRectContainsPoint(rect, point_f0, point_f1);
+  objc2_struct_anon2d point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
+  return MKMapRectContainsPoint(rect, point);
 }
 
 ///|
@@ -5971,20 +4840,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -6014,13 +4914,18 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
+typedef struct {
+  double f0;
+  double f1;
+} objc2_struct_CLLocationCoordinate2D;
 
+///|
+typedef struct {
+  int64_t location;
+  int64_t length;
+} objc2_struct__NSRange;
+
+///|
 typedef struct {
   double f0;
   double f1;
@@ -6033,15 +4938,15 @@ static inline void objc2_free_cleanup(void *p) { free(*(void **)p); }
 typedef struct {
   double f0;
   double f1;
-} objc2_struct_CLLocationCoordinate2D;
+  double f2;
+  double f3;
+} objc2_struct_anon4d;
 
 ///|
 typedef struct {
   double f0;
   double f1;
-  double f2;
-  double f3;
-} objc2_struct_anon4d;
+} objc2_struct_CGSize;
 
 ///|
 typedef struct {
@@ -6079,13 +4984,13 @@ void objc2_set_lane_i64(int32_t idx, int64_t v);
 ///|
 
 ///|
-objc2_struct_anon4d MKCoordinateRegionMakeWithDistance(double center_coordinate_f0, double center_coordinate_f1, double latitudinal_meters, double longitudinal_meters);
+objc2_struct_anon4d MKCoordinateRegionMakeWithDistance(objc2_struct_CLLocationCoordinate2D center_coordinate, double latitudinal_meters, double longitudinal_meters);
 ///|
-objc2_struct_anon2d MKMapPointForCoordinate(double coordinate_f0, double coordinate_f1);
+objc2_struct_anon2d MKMapPointForCoordinate(objc2_struct_CLLocationCoordinate2D coordinate);
 ///|
-objc2_struct_CLLocationCoordinate2D MKCoordinateForMapPoint(double map_point_f0, double map_point_f1);
+objc2_struct_CLLocationCoordinate2D MKCoordinateForMapPoint(objc2_struct_anon2d map_point);
 ///|
-double MKMetersBetweenMapPoints(double a_f0, double a_f1, double b_f0, double b_f1);
+double MKMetersBetweenMapPoints(objc2_struct_anon2d a, objc2_struct_anon2d b);
 ///|
 objc2_struct_anon4d MKMapRectUnion(objc2_struct_anon4d rect1, objc2_struct_anon4d rect2);
 ///|
@@ -6097,7 +5002,7 @@ objc2_struct_anon4d MKMapRectOffset(objc2_struct_anon4d rect, double dx, double 
 ///|
 void MKMapRectDivide(objc2_struct_anon4d rect, void *slice, void *remainder, double amount, int32_t edge);
 ///|
-int32_t MKMapRectContainsPoint(objc2_struct_anon4d rect, double point_f0, double point_f1);
+int32_t MKMapRectContainsPoint(objc2_struct_anon4d rect, objc2_struct_anon2d point);
 ///|
 int32_t MKMapRectContainsRect(objc2_struct_anon4d rect1, objc2_struct_anon4d rect2);
 ///|
@@ -6118,12 +5023,7 @@ static void *objc2_wk_MKRoadWidthAtZoomScale;
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKMapViewDelegate_mapView_annotationView_didChangeDragState_fromOldState_(void *obj, void *map_view, void *view, int64_t new_state, int64_t old_state) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapView:annotationView:didChangeDragState:fromOldState:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapView:annotationView:didChangeDragState:fromOldState:", mapView:annotationView:didChangeDragState:fromOldState:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, uint64_t, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(map_view), objc2_unwrap(view), (uint64_t)new_state, (uint64_t)old_state);
@@ -6133,30 +5033,20 @@ void objc2_MKMapViewDelegate_mapView_annotationView_didChangeDragState_fromOldSt
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKMapViewDelegate_mapView_didChangeUserTrackingMode_animated_(void *obj, void *map_view, int64_t mode, int32_t animated) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapView:didChangeUserTrackingMode:animated:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapView:didChangeUserTrackingMode:animated:", mapView:didChangeUserTrackingMode:animated:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, int64_t, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(map_view), mode, (objc2_BOOL)animated);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(map_view), mode, (objc2_BOOL)(animated != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MKAddressRepresentations_fullAddressIncludingRegion_singleLine_(void *obj, int32_t including_region, int32_t single_line) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("fullAddressIncludingRegion:singleLine:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("fullAddressIncludingRegion:singleLine:", fullAddressIncludingRegion:singleLine:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, objc2_BOOL, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (objc2_BOOL)including_region, (objc2_BOOL)single_line), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (objc2_BOOL)(including_region != 0), (objc2_BOOL)(single_line != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -6169,45 +5059,39 @@ void *objc2_MKCircle_circleWithCenterCoordinate_radius_(double coord_f0, double 
     objc2_c_ = (void *)objc_getClass("MKCircle");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("circleWithCenterCoordinate:radius:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("circleWithCenterCoordinate:radius:", circleWithCenterCoordinate:radius:);
+  objc2_struct_CLLocationCoordinate2D coord;
+  coord.f0 = coord_f0;
+  coord.f1 = coord_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, double, double, double);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, coord_f0, coord_f1, radius), OBJC2_FAMILY_OTHER);
+  typedef void * (*Send)(void *, void *, objc2_struct_CLLocationCoordinate2D, double);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, coord, radius)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MKPlacemark_initWithCoordinate_addressDictionary_(void *obj, double coordinate_f0, double coordinate_f1, void *address_dictionary) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCoordinate:addressDictionary:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCoordinate:addressDictionary:", initWithCoordinate:addressDictionary:);
+  objc2_struct_CLLocationCoordinate2D coordinate;
+  coordinate.f0 = coordinate_f0;
+  coordinate.f1 = coordinate_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, double, double, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, coordinate_f0, coordinate_f1, objc2_unwrap(address_dictionary)), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, objc2_struct_CLLocationCoordinate2D, void *);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, coordinate, objc2_unwrap(address_dictionary)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MKPlacemark_initWithCoordinate_postalAddress_(void *obj, double coordinate_f0, double coordinate_f1, void *postal_address) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCoordinate:postalAddress:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCoordinate:postalAddress:", initWithCoordinate:postalAddress:);
+  objc2_struct_CLLocationCoordinate2D coordinate;
+  coordinate.f0 = coordinate_f0;
+  coordinate.f1 = coordinate_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, double, double, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, coordinate_f0, coordinate_f1, objc2_unwrap(postal_address)), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, objc2_struct_CLLocationCoordinate2D, void *);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, coordinate, objc2_unwrap(postal_address)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -6220,12 +5104,7 @@ int32_t objc2_MKMapItem_openMapsWithItems_launchOptions_(void *map_items, void *
     objc2_c_ = (void *)objc_getClass("MKMapItem");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("openMapsWithItems:launchOptions:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("openMapsWithItems:launchOptions:", openMapsWithItems:launchOptions:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(map_items), objc2_unwrap(launch_options)) ? 1 : 0;
@@ -6241,12 +5120,7 @@ void objc2_MKMapItem_openMapsWithItems_launchOptions_fromScene_completionHandler
     objc2_c_ = (void *)objc_getClass("MKMapItem");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("openMapsWithItems:launchOptions:fromScene:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("openMapsWithItems:launchOptions:fromScene:completionHandler:", openMapsWithItems:launchOptions:fromScene:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(map_items), objc2_unwrap(launch_options), objc2_unwrap(scene), objc2_unwrap(completion));
@@ -6256,27 +5130,20 @@ void objc2_MKMapItem_openMapsWithItems_launchOptions_fromScene_completionHandler
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MKPointAnnotation_initWithCoordinate_title_subtitle_(void *obj, double coordinate_f0, double coordinate_f1, void *title, void *subtitle) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCoordinate:title:subtitle:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCoordinate:title:subtitle:", initWithCoordinate:title:subtitle:);
+  objc2_struct_CLLocationCoordinate2D coordinate;
+  coordinate.f0 = coordinate_f0;
+  coordinate.f1 = coordinate_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, double, double, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, coordinate_f0, coordinate_f1, objc2_unwrap(title), objc2_unwrap(subtitle)), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, objc2_struct_CLLocationCoordinate2D, void *, void *);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, coordinate, objc2_unwrap(title), objc2_unwrap(subtitle)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MKMultiPoint_points(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("points");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("points", points);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -6286,15 +5153,13 @@ void *objc2_MKMultiPoint_points(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKMultiPoint_getCoordinates_range_(void *obj, void *coords, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getCoordinates:range:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getCoordinates:range:", getCoordinates:range:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void *, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, coords, range_location, range_length);
+  typedef void (*Send)(void *, void *, void *, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, coords, range);
   OBJC2_END_CATCH_VOID
 }
 
@@ -6307,12 +5172,7 @@ void *objc2_MKPolyline_polylineWithPoints_count_(double *points_d, int64_t *poin
     objc2_c_ = (void *)objc_getClass("MKPolyline");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("polylineWithPoints:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("polylineWithPoints:count:", polylineWithPoints:count:);
   objc2_struct_anon2d *points __attribute__((cleanup(objc2_free_cleanup))) = points_n < 0 ? NULL : (objc2_struct_anon2d *)calloc((size_t)(points_n > 0 ? points_n : 1), sizeof(objc2_struct_anon2d));
   for (int64_t points_k = 0; points_k < points_n; points_k++) {
     points[points_k].f0 = (double)points_d[points_k * 2 + 0];
@@ -6320,7 +5180,7 @@ void *objc2_MKPolyline_polylineWithPoints_count_(double *points_d, int64_t *poin
   }
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, points, (uint64_t)count), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, points, (uint64_t)count)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -6333,12 +5193,7 @@ void *objc2_MKPolyline_polylineWithCoordinates_count_(double *coords_d, int64_t 
     objc2_c_ = (void *)objc_getClass("MKPolyline");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("polylineWithCoordinates:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("polylineWithCoordinates:count:", polylineWithCoordinates:count:);
   objc2_struct_CLLocationCoordinate2D *coords __attribute__((cleanup(objc2_free_cleanup))) = coords_n < 0 ? NULL : (objc2_struct_CLLocationCoordinate2D *)calloc((size_t)(coords_n > 0 ? coords_n : 1), sizeof(objc2_struct_CLLocationCoordinate2D));
   for (int64_t coords_k = 0; coords_k < coords_n; coords_k++) {
     coords[coords_k].f0 = (double)coords_d[coords_k * 2 + 0];
@@ -6346,7 +5201,7 @@ void *objc2_MKPolyline_polylineWithCoordinates_count_(double *coords_d, int64_t 
   }
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, coords, (uint64_t)count), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, coords, (uint64_t)count)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -6359,12 +5214,7 @@ void *objc2_MKPolygon_polygonWithPoints_count_(double *points_d, int64_t *points
     objc2_c_ = (void *)objc_getClass("MKPolygon");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("polygonWithPoints:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("polygonWithPoints:count:", polygonWithPoints:count:);
   objc2_struct_anon2d *points __attribute__((cleanup(objc2_free_cleanup))) = points_n < 0 ? NULL : (objc2_struct_anon2d *)calloc((size_t)(points_n > 0 ? points_n : 1), sizeof(objc2_struct_anon2d));
   for (int64_t points_k = 0; points_k < points_n; points_k++) {
     points[points_k].f0 = (double)points_d[points_k * 2 + 0];
@@ -6372,7 +5222,7 @@ void *objc2_MKPolygon_polygonWithPoints_count_(double *points_d, int64_t *points
   }
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, points, (uint64_t)count), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, points, (uint64_t)count)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -6385,12 +5235,7 @@ void *objc2_MKPolygon_polygonWithPoints_count_interiorPolygons_(double *points_d
     objc2_c_ = (void *)objc_getClass("MKPolygon");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("polygonWithPoints:count:interiorPolygons:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("polygonWithPoints:count:interiorPolygons:", polygonWithPoints:count:interiorPolygons:);
   objc2_struct_anon2d *points __attribute__((cleanup(objc2_free_cleanup))) = points_n < 0 ? NULL : (objc2_struct_anon2d *)calloc((size_t)(points_n > 0 ? points_n : 1), sizeof(objc2_struct_anon2d));
   for (int64_t points_k = 0; points_k < points_n; points_k++) {
     points[points_k].f0 = (double)points_d[points_k * 2 + 0];
@@ -6398,7 +5243,7 @@ void *objc2_MKPolygon_polygonWithPoints_count_interiorPolygons_(double *points_d
   }
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, points, (uint64_t)count, objc2_unwrap(interior_polygons)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, points, (uint64_t)count, objc2_unwrap(interior_polygons))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -6411,12 +5256,7 @@ void *objc2_MKPolygon_polygonWithCoordinates_count_(double *coords_d, int64_t *c
     objc2_c_ = (void *)objc_getClass("MKPolygon");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("polygonWithCoordinates:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("polygonWithCoordinates:count:", polygonWithCoordinates:count:);
   objc2_struct_CLLocationCoordinate2D *coords __attribute__((cleanup(objc2_free_cleanup))) = coords_n < 0 ? NULL : (objc2_struct_CLLocationCoordinate2D *)calloc((size_t)(coords_n > 0 ? coords_n : 1), sizeof(objc2_struct_CLLocationCoordinate2D));
   for (int64_t coords_k = 0; coords_k < coords_n; coords_k++) {
     coords[coords_k].f0 = (double)coords_d[coords_k * 2 + 0];
@@ -6424,7 +5264,7 @@ void *objc2_MKPolygon_polygonWithCoordinates_count_(double *coords_d, int64_t *c
   }
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, coords, (uint64_t)count), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, coords, (uint64_t)count)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -6437,12 +5277,7 @@ void *objc2_MKPolygon_polygonWithCoordinates_count_interiorPolygons_(double *coo
     objc2_c_ = (void *)objc_getClass("MKPolygon");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("polygonWithCoordinates:count:interiorPolygons:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("polygonWithCoordinates:count:interiorPolygons:", polygonWithCoordinates:count:interiorPolygons:);
   objc2_struct_CLLocationCoordinate2D *coords __attribute__((cleanup(objc2_free_cleanup))) = coords_n < 0 ? NULL : (objc2_struct_CLLocationCoordinate2D *)calloc((size_t)(coords_n > 0 ? coords_n : 1), sizeof(objc2_struct_CLLocationCoordinate2D));
   for (int64_t coords_k = 0; coords_k < coords_n; coords_k++) {
     coords[coords_k].f0 = (double)coords_d[coords_k * 2 + 0];
@@ -6450,7 +5285,7 @@ void *objc2_MKPolygon_polygonWithCoordinates_count_interiorPolygons_(double *coo
   }
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, coords, (uint64_t)count, objc2_unwrap(interior_polygons)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, coords, (uint64_t)count, objc2_unwrap(interior_polygons))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -6463,12 +5298,7 @@ void *objc2_MKGeodesicPolyline_polylineWithPoints_count_(double *points_d, int64
     objc2_c_ = (void *)objc_getClass("MKGeodesicPolyline");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("polylineWithPoints:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("polylineWithPoints:count:", polylineWithPoints:count:);
   objc2_struct_anon2d *points __attribute__((cleanup(objc2_free_cleanup))) = points_n < 0 ? NULL : (objc2_struct_anon2d *)calloc((size_t)(points_n > 0 ? points_n : 1), sizeof(objc2_struct_anon2d));
   for (int64_t points_k = 0; points_k < points_n; points_k++) {
     points[points_k].f0 = (double)points_d[points_k * 2 + 0];
@@ -6476,7 +5306,7 @@ void *objc2_MKGeodesicPolyline_polylineWithPoints_count_(double *points_d, int64
   }
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, points, (uint64_t)count), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, points, (uint64_t)count)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -6489,12 +5319,7 @@ void *objc2_MKGeodesicPolyline_polylineWithCoordinates_count_(double *coords_d, 
     objc2_c_ = (void *)objc_getClass("MKGeodesicPolyline");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("polylineWithCoordinates:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("polylineWithCoordinates:count:", polylineWithCoordinates:count:);
   objc2_struct_CLLocationCoordinate2D *coords __attribute__((cleanup(objc2_free_cleanup))) = coords_n < 0 ? NULL : (objc2_struct_CLLocationCoordinate2D *)calloc((size_t)(coords_n > 0 ? coords_n : 1), sizeof(objc2_struct_CLLocationCoordinate2D));
   for (int64_t coords_k = 0; coords_k < coords_n; coords_k++) {
     coords[coords_k].f0 = (double)coords_d[coords_k * 2 + 0];
@@ -6502,34 +5327,27 @@ void *objc2_MKGeodesicPolyline_polylineWithCoordinates_count_(double *coords_d, 
   }
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, coords, (uint64_t)count), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, coords, (uint64_t)count)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MKLocalPointsOfInterestRequest_initWithCenterCoordinate_radius_(void *obj, double coordinate_f0, double coordinate_f1, double radius) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCenterCoordinate:radius:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCenterCoordinate:radius:", initWithCenterCoordinate:radius:);
+  objc2_struct_CLLocationCoordinate2D coordinate;
+  coordinate.f0 = coordinate_f0;
+  coordinate.f1 = coordinate_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, double, double, double);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, coordinate_f0, coordinate_f1, radius), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, objc2_struct_CLLocationCoordinate2D, double);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, coordinate, radius), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MKLocalSearchRequest_initWithNaturalLanguageQuery_region_(void *obj, void *natural_language_query, double region_f0, double region_f1, double region_f2, double region_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithNaturalLanguageQuery:region:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithNaturalLanguageQuery:region:", initWithNaturalLanguageQuery:region:);
   objc2_struct_anon4d region;
   region.f0 = region_f0;
   region.f1 = region_f1;
@@ -6550,15 +5368,16 @@ void *objc2_MKMapCamera_cameraLookingAtCenterCoordinate_fromEyeCoordinate_eyeAlt
     objc2_c_ = (void *)objc_getClass("MKMapCamera");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("cameraLookingAtCenterCoordinate:fromEyeCoordinate:eyeAltitude:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("cameraLookingAtCenterCoordinate:fromEyeCoordinate:eyeAltitude:", cameraLookingAtCenterCoordinate:fromEyeCoordinate:eyeAltitude:);
+  objc2_struct_CLLocationCoordinate2D center_coordinate;
+  center_coordinate.f0 = center_coordinate_f0;
+  center_coordinate.f1 = center_coordinate_f1;
+  objc2_struct_CLLocationCoordinate2D eye_coordinate;
+  eye_coordinate.f0 = eye_coordinate_f0;
+  eye_coordinate.f1 = eye_coordinate_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, double, double, double, double, double);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, center_coordinate_f0, center_coordinate_f1, eye_coordinate_f0, eye_coordinate_f1, eye_altitude), OBJC2_FAMILY_OTHER);
+  typedef void * (*Send)(void *, void *, objc2_struct_CLLocationCoordinate2D, objc2_struct_CLLocationCoordinate2D, double);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, center_coordinate, eye_coordinate, eye_altitude)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -6571,15 +5390,13 @@ void *objc2_MKMapCamera_cameraLookingAtCenterCoordinate_fromDistance_pitch_headi
     objc2_c_ = (void *)objc_getClass("MKMapCamera");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("cameraLookingAtCenterCoordinate:fromDistance:pitch:heading:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("cameraLookingAtCenterCoordinate:fromDistance:pitch:heading:", cameraLookingAtCenterCoordinate:fromDistance:pitch:heading:);
+  objc2_struct_CLLocationCoordinate2D center_coordinate;
+  center_coordinate.f0 = center_coordinate_f0;
+  center_coordinate.f1 = center_coordinate_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, double, double, double, double, double);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, center_coordinate_f0, center_coordinate_f1, distance, pitch, heading), OBJC2_FAMILY_OTHER);
+  typedef void * (*Send)(void *, void *, objc2_struct_CLLocationCoordinate2D, double, double, double);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, center_coordinate, distance, pitch, heading)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -6592,59 +5409,51 @@ void *objc2_MKMapCamera_cameraLookingAtMapItem_forViewSize_allowPitch_(void *map
     objc2_c_ = (void *)objc_getClass("MKMapCamera");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("cameraLookingAtMapItem:forViewSize:allowPitch:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("cameraLookingAtMapItem:forViewSize:allowPitch:", cameraLookingAtMapItem:forViewSize:allowPitch:);
+  objc2_struct_CGSize view_size;
+  view_size.f0 = view_size_f0;
+  view_size.f1 = view_size_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, double, double, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(map_item), view_size_f0, view_size_f1, (objc2_BOOL)allow_pitch), OBJC2_FAMILY_OTHER);
+  typedef void * (*Send)(void *, void *, void *, objc2_struct_CGSize, objc2_BOOL);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(map_item), view_size, (objc2_BOOL)(allow_pitch != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MKMapSnapshot_pointForCoordinate__f0(void *obj, double coordinate_f0, double coordinate_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("pointForCoordinate:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("pointForCoordinate:", pointForCoordinate:);
+  objc2_struct_CLLocationCoordinate2D coordinate;
+  coordinate.f0 = coordinate_f0;
+  coordinate.f1 = coordinate_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, coordinate_f0, coordinate_f1).f0;
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_CLLocationCoordinate2D);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, coordinate).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapSnapshot_pointForCoordinate__f1(void *obj, double coordinate_f0, double coordinate_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("pointForCoordinate:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("pointForCoordinate:", pointForCoordinate:);
+  objc2_struct_CLLocationCoordinate2D coordinate;
+  coordinate.f0 = coordinate_f0;
+  coordinate.f1 = coordinate_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, coordinate_f0, coordinate_f1).f1;
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_CLLocationCoordinate2D);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, coordinate).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapSnapshot_pointForCoordinate__pack(void *obj, double coordinate_f0, double coordinate_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("pointForCoordinate:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("pointForCoordinate:", pointForCoordinate:);
+  objc2_struct_CLLocationCoordinate2D coordinate;
+  coordinate.f0 = coordinate_f0;
+  coordinate.f1 = coordinate_f1;
   objc2_set_lane_f64(1, 0.0);
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double);
-  objc2_struct_CGPoint s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, coordinate_f0, coordinate_f1);
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_CLLocationCoordinate2D);
+  objc2_struct_CGPoint s = OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, coordinate);
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
   OBJC2_END_CATCH_RET(0.0)
@@ -6653,59 +5462,48 @@ double objc2_MKMapSnapshot_pointForCoordinate__pack(void *obj, double coordinate
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKAnnotationView_setSelected_animated_(void *obj, int32_t selected, int32_t animated) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setSelected:animated:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setSelected:animated:", setSelected:animated:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, objc2_BOOL, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (objc2_BOOL)selected, (objc2_BOOL)animated);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (objc2_BOOL)(selected != 0), (objc2_BOOL)(animated != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayRenderer_pointForMapPoint__f0(void *obj, double map_point_f0, double map_point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("pointForMapPoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("pointForMapPoint:", pointForMapPoint:);
+  objc2_struct_anon2d map_point;
+  map_point.f0 = map_point_f0;
+  map_point.f1 = map_point_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_point_f0, map_point_f1).f0;
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_anon2d);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, map_point).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayRenderer_pointForMapPoint__f1(void *obj, double map_point_f0, double map_point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("pointForMapPoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("pointForMapPoint:", pointForMapPoint:);
+  objc2_struct_anon2d map_point;
+  map_point.f0 = map_point_f0;
+  map_point.f1 = map_point_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_point_f0, map_point_f1).f1;
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_anon2d);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, map_point).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayRenderer_pointForMapPoint__pack(void *obj, double map_point_f0, double map_point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("pointForMapPoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("pointForMapPoint:", pointForMapPoint:);
+  objc2_struct_anon2d map_point;
+  map_point.f0 = map_point_f0;
+  map_point.f1 = map_point_f1;
   objc2_set_lane_f64(1, 0.0);
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double);
-  objc2_struct_CGPoint s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_point_f0, map_point_f1);
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_anon2d);
+  objc2_struct_CGPoint s = OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, map_point);
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
   OBJC2_END_CATCH_RET(0.0)
@@ -6714,44 +5512,38 @@ double objc2_MKOverlayRenderer_pointForMapPoint__pack(void *obj, double map_poin
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayRenderer_mapPointForPoint__f0(void *obj, double point_f0, double point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapPointForPoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapPointForPoint:", mapPointForPoint:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef objc2_struct_anon2d (*Send)(void *, void *, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1).f0;
+  typedef objc2_struct_anon2d (*Send)(void *, void *, objc2_struct_CGPoint);
+  return OBJC2_SEND_STRUCT(objc2_struct_anon2d, Send, objc2_unwrap(obj), objc2_s_, point).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayRenderer_mapPointForPoint__f1(void *obj, double point_f0, double point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapPointForPoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapPointForPoint:", mapPointForPoint:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef objc2_struct_anon2d (*Send)(void *, void *, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1).f1;
+  typedef objc2_struct_anon2d (*Send)(void *, void *, objc2_struct_CGPoint);
+  return OBJC2_SEND_STRUCT(objc2_struct_anon2d, Send, objc2_unwrap(obj), objc2_s_, point).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayRenderer_mapPointForPoint__pack(void *obj, double point_f0, double point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapPointForPoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapPointForPoint:", mapPointForPoint:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   objc2_set_lane_f64(1, 0.0);
   OBJC2_TRY
-  typedef objc2_struct_anon2d (*Send)(void *, void *, double, double);
-  objc2_struct_anon2d s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1);
+  typedef objc2_struct_anon2d (*Send)(void *, void *, objc2_struct_CGPoint);
+  objc2_struct_anon2d s = OBJC2_SEND_STRUCT(objc2_struct_anon2d, Send, objc2_unwrap(obj), objc2_s_, point);
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
   OBJC2_END_CATCH_RET(0.0)
@@ -6760,12 +5552,7 @@ double objc2_MKOverlayRenderer_mapPointForPoint__pack(void *obj, double point_f0
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayRenderer_rectForMapRect__f0(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rectForMapRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rectForMapRect:", rectForMapRect:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -6773,18 +5560,13 @@ double objc2_MKOverlayRenderer_rectForMapRect__f0(void *obj, double map_rect_f0,
   map_rect.f3 = map_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_anon4d);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, map_rect).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayRenderer_rectForMapRect__f1(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rectForMapRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rectForMapRect:", rectForMapRect:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -6792,18 +5574,13 @@ double objc2_MKOverlayRenderer_rectForMapRect__f1(void *obj, double map_rect_f0,
   map_rect.f3 = map_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_anon4d);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, map_rect).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayRenderer_rectForMapRect__f2(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rectForMapRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rectForMapRect:", rectForMapRect:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -6811,18 +5588,13 @@ double objc2_MKOverlayRenderer_rectForMapRect__f2(void *obj, double map_rect_f0,
   map_rect.f3 = map_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_anon4d);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, map_rect).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayRenderer_rectForMapRect__f3(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rectForMapRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rectForMapRect:", rectForMapRect:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -6830,18 +5602,13 @@ double objc2_MKOverlayRenderer_rectForMapRect__f3(void *obj, double map_rect_f0,
   map_rect.f3 = map_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_anon4d);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, map_rect).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayRenderer_rectForMapRect__pack(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rectForMapRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rectForMapRect:", rectForMapRect:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -6852,7 +5619,7 @@ double objc2_MKOverlayRenderer_rectForMapRect__pack(void *obj, double map_rect_f
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_anon4d);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect);
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, map_rect);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -6863,12 +5630,7 @@ double objc2_MKOverlayRenderer_rectForMapRect__pack(void *obj, double map_rect_f
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayRenderer_mapRectForRect__f0(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapRectForRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapRectForRect:", mapRectForRect:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -6876,18 +5638,13 @@ double objc2_MKOverlayRenderer_mapRectForRect__f0(void *obj, double rect_f0, dou
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_CGRect);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, rect).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayRenderer_mapRectForRect__f1(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapRectForRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapRectForRect:", mapRectForRect:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -6895,18 +5652,13 @@ double objc2_MKOverlayRenderer_mapRectForRect__f1(void *obj, double rect_f0, dou
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_CGRect);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, rect).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayRenderer_mapRectForRect__f2(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapRectForRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapRectForRect:", mapRectForRect:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -6914,18 +5666,13 @@ double objc2_MKOverlayRenderer_mapRectForRect__f2(void *obj, double rect_f0, dou
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_CGRect);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, rect).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayRenderer_mapRectForRect__f3(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapRectForRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapRectForRect:", mapRectForRect:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -6933,18 +5680,13 @@ double objc2_MKOverlayRenderer_mapRectForRect__f3(void *obj, double rect_f0, dou
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_CGRect);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, rect).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayRenderer_mapRectForRect__pack(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapRectForRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapRectForRect:", mapRectForRect:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -6955,7 +5697,7 @@ double objc2_MKOverlayRenderer_mapRectForRect__pack(void *obj, double rect_f0, d
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_CGRect);
-  objc2_struct_anon4d s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect);
+  objc2_struct_anon4d s = OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, rect);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -6966,12 +5708,7 @@ double objc2_MKOverlayRenderer_mapRectForRect__pack(void *obj, double rect_f0, d
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_MKOverlayRenderer_canDrawMapRect_zoomScale_(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3, double zoom_scale) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("canDrawMapRect:zoomScale:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("canDrawMapRect:zoomScale:", canDrawMapRect:zoomScale:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -6986,12 +5723,7 @@ int32_t objc2_MKOverlayRenderer_canDrawMapRect_zoomScale_(void *obj, double map_
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKOverlayRenderer_drawMapRect_zoomScale_inContext_(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3, double zoom_scale, void *context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawMapRect:zoomScale:inContext:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawMapRect:zoomScale:inContext:", drawMapRect:zoomScale:inContext:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -7006,12 +5738,7 @@ void objc2_MKOverlayRenderer_drawMapRect_zoomScale_inContext_(void *obj, double 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKOverlayRenderer_setNeedsDisplayInMapRect_zoomScale_(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3, double zoom_scale) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setNeedsDisplayInMapRect:zoomScale:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setNeedsDisplayInMapRect:zoomScale:", setNeedsDisplayInMapRect:zoomScale:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -7026,12 +5753,7 @@ void objc2_MKOverlayRenderer_setNeedsDisplayInMapRect_zoomScale_(void *obj, doub
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKMapView_setRegion_animated_(void *obj, double region_f0, double region_f1, double region_f2, double region_f3, int32_t animated) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setRegion:animated:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setRegion:animated:", setRegion:animated:);
   objc2_struct_anon4d region;
   region.f0 = region_f0;
   region.f1 = region_f1;
@@ -7039,34 +5761,27 @@ void objc2_MKMapView_setRegion_animated_(void *obj, double region_f0, double reg
   region.f3 = region_f3;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, objc2_struct_anon4d, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, region, (objc2_BOOL)animated);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, region, (objc2_BOOL)(animated != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKMapView_setCenterCoordinate_animated_(void *obj, double coordinate_f0, double coordinate_f1, int32_t animated) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setCenterCoordinate:animated:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setCenterCoordinate:animated:", setCenterCoordinate:animated:);
+  objc2_struct_CLLocationCoordinate2D coordinate;
+  coordinate.f0 = coordinate_f0;
+  coordinate.f1 = coordinate_f1;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, double, double, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, coordinate_f0, coordinate_f1, (objc2_BOOL)animated);
+  typedef void (*Send)(void *, void *, objc2_struct_CLLocationCoordinate2D, objc2_BOOL);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, coordinate, (objc2_BOOL)(animated != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_regionThatFits__f0(void *obj, double region_f0, double region_f1, double region_f2, double region_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("regionThatFits:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("regionThatFits:", regionThatFits:);
   objc2_struct_anon4d region;
   region.f0 = region_f0;
   region.f1 = region_f1;
@@ -7074,18 +5789,13 @@ double objc2_MKMapView_regionThatFits__f0(void *obj, double region_f0, double re
   region.f3 = region_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_anon4d);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, region).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, region).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_regionThatFits__f1(void *obj, double region_f0, double region_f1, double region_f2, double region_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("regionThatFits:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("regionThatFits:", regionThatFits:);
   objc2_struct_anon4d region;
   region.f0 = region_f0;
   region.f1 = region_f1;
@@ -7093,18 +5803,13 @@ double objc2_MKMapView_regionThatFits__f1(void *obj, double region_f0, double re
   region.f3 = region_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_anon4d);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, region).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, region).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_regionThatFits__f2(void *obj, double region_f0, double region_f1, double region_f2, double region_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("regionThatFits:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("regionThatFits:", regionThatFits:);
   objc2_struct_anon4d region;
   region.f0 = region_f0;
   region.f1 = region_f1;
@@ -7112,18 +5817,13 @@ double objc2_MKMapView_regionThatFits__f2(void *obj, double region_f0, double re
   region.f3 = region_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_anon4d);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, region).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, region).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_regionThatFits__f3(void *obj, double region_f0, double region_f1, double region_f2, double region_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("regionThatFits:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("regionThatFits:", regionThatFits:);
   objc2_struct_anon4d region;
   region.f0 = region_f0;
   region.f1 = region_f1;
@@ -7131,18 +5831,13 @@ double objc2_MKMapView_regionThatFits__f3(void *obj, double region_f0, double re
   region.f3 = region_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_anon4d);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, region).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, region).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_regionThatFits__pack(void *obj, double region_f0, double region_f1, double region_f2, double region_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("regionThatFits:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("regionThatFits:", regionThatFits:);
   objc2_struct_anon4d region;
   region.f0 = region_f0;
   region.f1 = region_f1;
@@ -7153,7 +5848,7 @@ double objc2_MKMapView_regionThatFits__pack(void *obj, double region_f0, double 
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_anon4d);
-  objc2_struct_anon4d s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, region);
+  objc2_struct_anon4d s = OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, region);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -7164,12 +5859,7 @@ double objc2_MKMapView_regionThatFits__pack(void *obj, double region_f0, double 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKMapView_setVisibleMapRect_animated_(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3, int32_t animate) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setVisibleMapRect:animated:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setVisibleMapRect:animated:", setVisibleMapRect:animated:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -7177,19 +5867,14 @@ void objc2_MKMapView_setVisibleMapRect_animated_(void *obj, double map_rect_f0, 
   map_rect.f3 = map_rect_f3;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, objc2_struct_anon4d, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect, (objc2_BOOL)animate);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect, (objc2_BOOL)(animate != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_mapRectThatFits__f0(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapRectThatFits:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapRectThatFits:", mapRectThatFits:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -7197,18 +5882,13 @@ double objc2_MKMapView_mapRectThatFits__f0(void *obj, double map_rect_f0, double
   map_rect.f3 = map_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_anon4d);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, map_rect).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_mapRectThatFits__f1(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapRectThatFits:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapRectThatFits:", mapRectThatFits:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -7216,18 +5896,13 @@ double objc2_MKMapView_mapRectThatFits__f1(void *obj, double map_rect_f0, double
   map_rect.f3 = map_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_anon4d);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, map_rect).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_mapRectThatFits__f2(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapRectThatFits:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapRectThatFits:", mapRectThatFits:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -7235,18 +5910,13 @@ double objc2_MKMapView_mapRectThatFits__f2(void *obj, double map_rect_f0, double
   map_rect.f3 = map_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_anon4d);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, map_rect).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_mapRectThatFits__f3(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapRectThatFits:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapRectThatFits:", mapRectThatFits:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -7254,18 +5924,13 @@ double objc2_MKMapView_mapRectThatFits__f3(void *obj, double map_rect_f0, double
   map_rect.f3 = map_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_anon4d);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, map_rect).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_mapRectThatFits__pack(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapRectThatFits:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapRectThatFits:", mapRectThatFits:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -7276,7 +5941,7 @@ double objc2_MKMapView_mapRectThatFits__pack(void *obj, double map_rect_f0, doub
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_anon4d);
-  objc2_struct_anon4d s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect);
+  objc2_struct_anon4d s = OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, map_rect);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -7287,12 +5952,7 @@ double objc2_MKMapView_mapRectThatFits__pack(void *obj, double map_rect_f0, doub
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKMapView_setVisibleMapRect_edgePadding_animated_(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3, double insets_f0, double insets_f1, double insets_f2, double insets_f3, int32_t animate) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setVisibleMapRect:edgePadding:animated:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setVisibleMapRect:edgePadding:animated:", setVisibleMapRect:edgePadding:animated:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -7305,19 +5965,14 @@ void objc2_MKMapView_setVisibleMapRect_edgePadding_animated_(void *obj, double m
   insets.f3 = insets_f3;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, objc2_struct_anon4d, objc2_struct_UIEdgeInsets, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect, insets, (objc2_BOOL)animate);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect, insets, (objc2_BOOL)(animate != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_mapRectThatFits_edgePadding__f0(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3, double insets_f0, double insets_f1, double insets_f2, double insets_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapRectThatFits:edgePadding:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapRectThatFits:edgePadding:", mapRectThatFits:edgePadding:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -7330,18 +5985,13 @@ double objc2_MKMapView_mapRectThatFits_edgePadding__f0(void *obj, double map_rec
   insets.f3 = insets_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_anon4d, objc2_struct_UIEdgeInsets);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect, insets).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, map_rect, insets).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_mapRectThatFits_edgePadding__f1(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3, double insets_f0, double insets_f1, double insets_f2, double insets_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapRectThatFits:edgePadding:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapRectThatFits:edgePadding:", mapRectThatFits:edgePadding:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -7354,18 +6004,13 @@ double objc2_MKMapView_mapRectThatFits_edgePadding__f1(void *obj, double map_rec
   insets.f3 = insets_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_anon4d, objc2_struct_UIEdgeInsets);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect, insets).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, map_rect, insets).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_mapRectThatFits_edgePadding__f2(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3, double insets_f0, double insets_f1, double insets_f2, double insets_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapRectThatFits:edgePadding:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapRectThatFits:edgePadding:", mapRectThatFits:edgePadding:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -7378,18 +6023,13 @@ double objc2_MKMapView_mapRectThatFits_edgePadding__f2(void *obj, double map_rec
   insets.f3 = insets_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_anon4d, objc2_struct_UIEdgeInsets);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect, insets).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, map_rect, insets).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_mapRectThatFits_edgePadding__f3(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3, double insets_f0, double insets_f1, double insets_f2, double insets_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapRectThatFits:edgePadding:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapRectThatFits:edgePadding:", mapRectThatFits:edgePadding:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -7402,18 +6042,13 @@ double objc2_MKMapView_mapRectThatFits_edgePadding__f3(void *obj, double map_rec
   insets.f3 = insets_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_anon4d, objc2_struct_UIEdgeInsets);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect, insets).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, map_rect, insets).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_mapRectThatFits_edgePadding__pack(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3, double insets_f0, double insets_f1, double insets_f2, double insets_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapRectThatFits:edgePadding:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapRectThatFits:edgePadding:", mapRectThatFits:edgePadding:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -7429,7 +6064,7 @@ double objc2_MKMapView_mapRectThatFits_edgePadding__pack(void *obj, double map_r
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_anon4d, objc2_struct_UIEdgeInsets);
-  objc2_struct_anon4d s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect, insets);
+  objc2_struct_anon4d s = OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, map_rect, insets);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -7440,44 +6075,38 @@ double objc2_MKMapView_mapRectThatFits_edgePadding__pack(void *obj, double map_r
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_convertCoordinate_toPointToView__f0(void *obj, double coordinate_f0, double coordinate_f1, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertCoordinate:toPointToView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertCoordinate:toPointToView:", convertCoordinate:toPointToView:);
+  objc2_struct_CLLocationCoordinate2D coordinate;
+  coordinate.f0 = coordinate_f0;
+  coordinate.f1 = coordinate_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, coordinate_f0, coordinate_f1, objc2_unwrap(view)).f0;
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_CLLocationCoordinate2D, void *);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, coordinate, objc2_unwrap(view)).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_convertCoordinate_toPointToView__f1(void *obj, double coordinate_f0, double coordinate_f1, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertCoordinate:toPointToView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertCoordinate:toPointToView:", convertCoordinate:toPointToView:);
+  objc2_struct_CLLocationCoordinate2D coordinate;
+  coordinate.f0 = coordinate_f0;
+  coordinate.f1 = coordinate_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, coordinate_f0, coordinate_f1, objc2_unwrap(view)).f1;
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_CLLocationCoordinate2D, void *);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, coordinate, objc2_unwrap(view)).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_convertCoordinate_toPointToView__pack(void *obj, double coordinate_f0, double coordinate_f1, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertCoordinate:toPointToView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertCoordinate:toPointToView:", convertCoordinate:toPointToView:);
+  objc2_struct_CLLocationCoordinate2D coordinate;
+  coordinate.f0 = coordinate_f0;
+  coordinate.f1 = coordinate_f1;
   objc2_set_lane_f64(1, 0.0);
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double, void *);
-  objc2_struct_CGPoint s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, coordinate_f0, coordinate_f1, objc2_unwrap(view));
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_CLLocationCoordinate2D, void *);
+  objc2_struct_CGPoint s = OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, coordinate, objc2_unwrap(view));
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
   OBJC2_END_CATCH_RET(0.0)
@@ -7486,44 +6115,38 @@ double objc2_MKMapView_convertCoordinate_toPointToView__pack(void *obj, double c
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_convertPoint_toCoordinateFromView__f0(void *obj, double point_f0, double point_f1, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertPoint:toCoordinateFromView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertPoint:toCoordinateFromView:", convertPoint:toCoordinateFromView:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef objc2_struct_CLLocationCoordinate2D (*Send)(void *, void *, double, double, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1, objc2_unwrap(view)).f0;
+  typedef objc2_struct_CLLocationCoordinate2D (*Send)(void *, void *, objc2_struct_CGPoint, void *);
+  return OBJC2_SEND_STRUCT(objc2_struct_CLLocationCoordinate2D, Send, objc2_unwrap(obj), objc2_s_, point, objc2_unwrap(view)).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_convertPoint_toCoordinateFromView__f1(void *obj, double point_f0, double point_f1, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertPoint:toCoordinateFromView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertPoint:toCoordinateFromView:", convertPoint:toCoordinateFromView:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef objc2_struct_CLLocationCoordinate2D (*Send)(void *, void *, double, double, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1, objc2_unwrap(view)).f1;
+  typedef objc2_struct_CLLocationCoordinate2D (*Send)(void *, void *, objc2_struct_CGPoint, void *);
+  return OBJC2_SEND_STRUCT(objc2_struct_CLLocationCoordinate2D, Send, objc2_unwrap(obj), objc2_s_, point, objc2_unwrap(view)).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_convertPoint_toCoordinateFromView__pack(void *obj, double point_f0, double point_f1, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertPoint:toCoordinateFromView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertPoint:toCoordinateFromView:", convertPoint:toCoordinateFromView:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   objc2_set_lane_f64(1, 0.0);
   OBJC2_TRY
-  typedef objc2_struct_CLLocationCoordinate2D (*Send)(void *, void *, double, double, void *);
-  objc2_struct_CLLocationCoordinate2D s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1, objc2_unwrap(view));
+  typedef objc2_struct_CLLocationCoordinate2D (*Send)(void *, void *, objc2_struct_CGPoint, void *);
+  objc2_struct_CLLocationCoordinate2D s = OBJC2_SEND_STRUCT(objc2_struct_CLLocationCoordinate2D, Send, objc2_unwrap(obj), objc2_s_, point, objc2_unwrap(view));
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
   OBJC2_END_CATCH_RET(0.0)
@@ -7532,12 +6155,7 @@ double objc2_MKMapView_convertPoint_toCoordinateFromView__pack(void *obj, double
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_convertRegion_toRectToView__f0(void *obj, double region_f0, double region_f1, double region_f2, double region_f3, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRegion:toRectToView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRegion:toRectToView:", convertRegion:toRectToView:);
   objc2_struct_anon4d region;
   region.f0 = region_f0;
   region.f1 = region_f1;
@@ -7545,18 +6163,13 @@ double objc2_MKMapView_convertRegion_toRectToView__f0(void *obj, double region_f
   region.f3 = region_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_anon4d, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, region, objc2_unwrap(view)).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, region, objc2_unwrap(view)).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_convertRegion_toRectToView__f1(void *obj, double region_f0, double region_f1, double region_f2, double region_f3, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRegion:toRectToView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRegion:toRectToView:", convertRegion:toRectToView:);
   objc2_struct_anon4d region;
   region.f0 = region_f0;
   region.f1 = region_f1;
@@ -7564,18 +6177,13 @@ double objc2_MKMapView_convertRegion_toRectToView__f1(void *obj, double region_f
   region.f3 = region_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_anon4d, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, region, objc2_unwrap(view)).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, region, objc2_unwrap(view)).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_convertRegion_toRectToView__f2(void *obj, double region_f0, double region_f1, double region_f2, double region_f3, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRegion:toRectToView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRegion:toRectToView:", convertRegion:toRectToView:);
   objc2_struct_anon4d region;
   region.f0 = region_f0;
   region.f1 = region_f1;
@@ -7583,18 +6191,13 @@ double objc2_MKMapView_convertRegion_toRectToView__f2(void *obj, double region_f
   region.f3 = region_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_anon4d, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, region, objc2_unwrap(view)).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, region, objc2_unwrap(view)).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_convertRegion_toRectToView__f3(void *obj, double region_f0, double region_f1, double region_f2, double region_f3, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRegion:toRectToView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRegion:toRectToView:", convertRegion:toRectToView:);
   objc2_struct_anon4d region;
   region.f0 = region_f0;
   region.f1 = region_f1;
@@ -7602,18 +6205,13 @@ double objc2_MKMapView_convertRegion_toRectToView__f3(void *obj, double region_f
   region.f3 = region_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_anon4d, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, region, objc2_unwrap(view)).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, region, objc2_unwrap(view)).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_convertRegion_toRectToView__pack(void *obj, double region_f0, double region_f1, double region_f2, double region_f3, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRegion:toRectToView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRegion:toRectToView:", convertRegion:toRectToView:);
   objc2_struct_anon4d region;
   region.f0 = region_f0;
   region.f1 = region_f1;
@@ -7624,7 +6222,7 @@ double objc2_MKMapView_convertRegion_toRectToView__pack(void *obj, double region
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_anon4d, void *);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, region, objc2_unwrap(view));
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, region, objc2_unwrap(view));
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -7635,12 +6233,7 @@ double objc2_MKMapView_convertRegion_toRectToView__pack(void *obj, double region
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_convertRect_toRegionFromView__f0(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRect:toRegionFromView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRect:toRegionFromView:", convertRect:toRegionFromView:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -7648,18 +6241,13 @@ double objc2_MKMapView_convertRect_toRegionFromView__f0(void *obj, double rect_f
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_CGRect, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(view)).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(view)).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_convertRect_toRegionFromView__f1(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRect:toRegionFromView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRect:toRegionFromView:", convertRect:toRegionFromView:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -7667,18 +6255,13 @@ double objc2_MKMapView_convertRect_toRegionFromView__f1(void *obj, double rect_f
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_CGRect, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(view)).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(view)).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_convertRect_toRegionFromView__f2(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRect:toRegionFromView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRect:toRegionFromView:", convertRect:toRegionFromView:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -7686,18 +6269,13 @@ double objc2_MKMapView_convertRect_toRegionFromView__f2(void *obj, double rect_f
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_CGRect, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(view)).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(view)).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_convertRect_toRegionFromView__f3(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRect:toRegionFromView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRect:toRegionFromView:", convertRect:toRegionFromView:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -7705,18 +6283,13 @@ double objc2_MKMapView_convertRect_toRegionFromView__f3(void *obj, double rect_f
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_CGRect, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(view)).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(view)).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapView_convertRect_toRegionFromView__pack(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertRect:toRegionFromView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertRect:toRegionFromView:", convertRect:toRegionFromView:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -7727,7 +6300,7 @@ double objc2_MKMapView_convertRect_toRegionFromView__pack(void *obj, double rect
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_CGRect, void *);
-  objc2_struct_anon4d s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(view));
+  objc2_struct_anon4d s = OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, rect, objc2_unwrap(view));
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -7738,12 +6311,7 @@ double objc2_MKMapView_convertRect_toRegionFromView__pack(void *obj, double rect
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKMapView_registerClass_forAnnotationViewWithReuseIdentifier_(void *obj, void *view_class, void *identifier) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("registerClass:forAnnotationViewWithReuseIdentifier:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("registerClass:forAnnotationViewWithReuseIdentifier:", registerClass:forAnnotationViewWithReuseIdentifier:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_class, objc2_unwrap(identifier));
@@ -7753,12 +6321,7 @@ void objc2_MKMapView_registerClass_forAnnotationViewWithReuseIdentifier_(void *o
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MKOverlayPathRenderer_path(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("path");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("path", path);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -7768,12 +6331,7 @@ void *objc2_MKOverlayPathRenderer_path(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKOverlayPathRenderer_setPath_(void *obj, void *value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setPath:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setPath:", setPath:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value);
@@ -7783,12 +6341,7 @@ void objc2_MKOverlayPathRenderer_setPath_(void *obj, void *value) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKOverlayPathRenderer_applyStrokePropertiesToContext_atZoomScale_(void *obj, void *context, double zoom_scale) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("applyStrokePropertiesToContext:atZoomScale:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("applyStrokePropertiesToContext:atZoomScale:", applyStrokePropertiesToContext:atZoomScale:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, context, zoom_scale);
@@ -7798,12 +6351,7 @@ void objc2_MKOverlayPathRenderer_applyStrokePropertiesToContext_atZoomScale_(voi
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKOverlayPathRenderer_applyFillPropertiesToContext_atZoomScale_(void *obj, void *context, double zoom_scale) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("applyFillPropertiesToContext:atZoomScale:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("applyFillPropertiesToContext:atZoomScale:", applyFillPropertiesToContext:atZoomScale:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, context, zoom_scale);
@@ -7813,12 +6361,7 @@ void objc2_MKOverlayPathRenderer_applyFillPropertiesToContext_atZoomScale_(void 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKOverlayPathRenderer_strokePath_inContext_(void *obj, void *path, void *context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("strokePath:inContext:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("strokePath:inContext:", strokePath:inContext:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, path, context);
@@ -7828,12 +6371,7 @@ void objc2_MKOverlayPathRenderer_strokePath_inContext_(void *obj, void *path, vo
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKOverlayPathRenderer_fillPath_inContext_(void *obj, void *path, void *context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("fillPath:inContext:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("fillPath:inContext:", fillPath:inContext:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, path, context);
@@ -7843,12 +6381,7 @@ void objc2_MKOverlayPathRenderer_fillPath_inContext_(void *obj, void *path, void
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MKTileOverlay_URLForTilePath_(void *obj, int64_t path_f0, int64_t path_f1, int64_t path_f2, double path_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("URLForTilePath:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("URLForTilePath:", URLForTilePath:);
   objc2_struct_anon_qqqd path;
   path.f0 = path_f0;
   path.f1 = path_f1;
@@ -7856,19 +6389,14 @@ void *objc2_MKTileOverlay_URLForTilePath_(void *obj, int64_t path_f0, int64_t pa
   path.f3 = path_f3;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, objc2_struct_anon_qqqd);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, path), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, path)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKTileOverlay_loadTileAtPath_result_(void *obj, int64_t path_f0, int64_t path_f1, int64_t path_f2, double path_f3, void *result) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("loadTileAtPath:result:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("loadTileAtPath:result:", loadTileAtPath:result:);
   objc2_struct_anon_qqqd path;
   path.f0 = path_f0;
   path.f1 = path_f1;
@@ -7883,44 +6411,38 @@ void objc2_MKTileOverlay_loadTileAtPath_result_(void *obj, int64_t path_f0, int6
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayView_pointForMapPoint__f0(void *obj, double map_point_f0, double map_point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("pointForMapPoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("pointForMapPoint:", pointForMapPoint:);
+  objc2_struct_anon2d map_point;
+  map_point.f0 = map_point_f0;
+  map_point.f1 = map_point_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_point_f0, map_point_f1).f0;
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_anon2d);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, map_point).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayView_pointForMapPoint__f1(void *obj, double map_point_f0, double map_point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("pointForMapPoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("pointForMapPoint:", pointForMapPoint:);
+  objc2_struct_anon2d map_point;
+  map_point.f0 = map_point_f0;
+  map_point.f1 = map_point_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_point_f0, map_point_f1).f1;
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_anon2d);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, map_point).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayView_pointForMapPoint__pack(void *obj, double map_point_f0, double map_point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("pointForMapPoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("pointForMapPoint:", pointForMapPoint:);
+  objc2_struct_anon2d map_point;
+  map_point.f0 = map_point_f0;
+  map_point.f1 = map_point_f1;
   objc2_set_lane_f64(1, 0.0);
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double);
-  objc2_struct_CGPoint s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_point_f0, map_point_f1);
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_anon2d);
+  objc2_struct_CGPoint s = OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, map_point);
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
   OBJC2_END_CATCH_RET(0.0)
@@ -7929,44 +6451,38 @@ double objc2_MKOverlayView_pointForMapPoint__pack(void *obj, double map_point_f0
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayView_mapPointForPoint__f0(void *obj, double point_f0, double point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapPointForPoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapPointForPoint:", mapPointForPoint:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef objc2_struct_anon2d (*Send)(void *, void *, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1).f0;
+  typedef objc2_struct_anon2d (*Send)(void *, void *, objc2_struct_CGPoint);
+  return OBJC2_SEND_STRUCT(objc2_struct_anon2d, Send, objc2_unwrap(obj), objc2_s_, point).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayView_mapPointForPoint__f1(void *obj, double point_f0, double point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapPointForPoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapPointForPoint:", mapPointForPoint:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef objc2_struct_anon2d (*Send)(void *, void *, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1).f1;
+  typedef objc2_struct_anon2d (*Send)(void *, void *, objc2_struct_CGPoint);
+  return OBJC2_SEND_STRUCT(objc2_struct_anon2d, Send, objc2_unwrap(obj), objc2_s_, point).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayView_mapPointForPoint__pack(void *obj, double point_f0, double point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapPointForPoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapPointForPoint:", mapPointForPoint:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   objc2_set_lane_f64(1, 0.0);
   OBJC2_TRY
-  typedef objc2_struct_anon2d (*Send)(void *, void *, double, double);
-  objc2_struct_anon2d s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1);
+  typedef objc2_struct_anon2d (*Send)(void *, void *, objc2_struct_CGPoint);
+  objc2_struct_anon2d s = OBJC2_SEND_STRUCT(objc2_struct_anon2d, Send, objc2_unwrap(obj), objc2_s_, point);
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
   OBJC2_END_CATCH_RET(0.0)
@@ -7975,12 +6491,7 @@ double objc2_MKOverlayView_mapPointForPoint__pack(void *obj, double point_f0, do
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayView_rectForMapRect__f0(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rectForMapRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rectForMapRect:", rectForMapRect:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -7988,18 +6499,13 @@ double objc2_MKOverlayView_rectForMapRect__f0(void *obj, double map_rect_f0, dou
   map_rect.f3 = map_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_anon4d);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, map_rect).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayView_rectForMapRect__f1(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rectForMapRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rectForMapRect:", rectForMapRect:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -8007,18 +6513,13 @@ double objc2_MKOverlayView_rectForMapRect__f1(void *obj, double map_rect_f0, dou
   map_rect.f3 = map_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_anon4d);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, map_rect).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayView_rectForMapRect__f2(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rectForMapRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rectForMapRect:", rectForMapRect:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -8026,18 +6527,13 @@ double objc2_MKOverlayView_rectForMapRect__f2(void *obj, double map_rect_f0, dou
   map_rect.f3 = map_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_anon4d);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, map_rect).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayView_rectForMapRect__f3(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rectForMapRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rectForMapRect:", rectForMapRect:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -8045,18 +6541,13 @@ double objc2_MKOverlayView_rectForMapRect__f3(void *obj, double map_rect_f0, dou
   map_rect.f3 = map_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_anon4d);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, map_rect).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayView_rectForMapRect__pack(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rectForMapRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rectForMapRect:", rectForMapRect:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -8067,7 +6558,7 @@ double objc2_MKOverlayView_rectForMapRect__pack(void *obj, double map_rect_f0, d
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_anon4d);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, map_rect);
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, map_rect);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -8078,12 +6569,7 @@ double objc2_MKOverlayView_rectForMapRect__pack(void *obj, double map_rect_f0, d
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayView_mapRectForRect__f0(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapRectForRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapRectForRect:", mapRectForRect:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -8091,18 +6577,13 @@ double objc2_MKOverlayView_mapRectForRect__f0(void *obj, double rect_f0, double 
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_CGRect);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, rect).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayView_mapRectForRect__f1(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapRectForRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapRectForRect:", mapRectForRect:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -8110,18 +6591,13 @@ double objc2_MKOverlayView_mapRectForRect__f1(void *obj, double rect_f0, double 
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_CGRect);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, rect).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayView_mapRectForRect__f2(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapRectForRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapRectForRect:", mapRectForRect:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -8129,18 +6605,13 @@ double objc2_MKOverlayView_mapRectForRect__f2(void *obj, double rect_f0, double 
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_CGRect);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, rect).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayView_mapRectForRect__f3(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapRectForRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapRectForRect:", mapRectForRect:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -8148,18 +6619,13 @@ double objc2_MKOverlayView_mapRectForRect__f3(void *obj, double rect_f0, double 
   rect.f3 = rect_f3;
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_CGRect);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, rect).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKOverlayView_mapRectForRect__pack(void *obj, double rect_f0, double rect_f1, double rect_f2, double rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapRectForRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapRectForRect:", mapRectForRect:);
   objc2_struct_CGRect rect;
   rect.f0 = rect_f0;
   rect.f1 = rect_f1;
@@ -8170,7 +6636,7 @@ double objc2_MKOverlayView_mapRectForRect__pack(void *obj, double rect_f0, doubl
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_anon4d (*Send)(void *, void *, objc2_struct_CGRect);
-  objc2_struct_anon4d s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, rect);
+  objc2_struct_anon4d s = OBJC2_SEND_STRUCT(objc2_struct_anon4d, Send, objc2_unwrap(obj), objc2_s_, rect);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -8181,12 +6647,7 @@ double objc2_MKOverlayView_mapRectForRect__pack(void *obj, double rect_f0, doubl
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_MKOverlayView_canDrawMapRect_zoomScale_(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3, double zoom_scale) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("canDrawMapRect:zoomScale:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("canDrawMapRect:zoomScale:", canDrawMapRect:zoomScale:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -8201,12 +6662,7 @@ int32_t objc2_MKOverlayView_canDrawMapRect_zoomScale_(void *obj, double map_rect
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKOverlayView_drawMapRect_zoomScale_inContext_(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3, double zoom_scale, void *context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawMapRect:zoomScale:inContext:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawMapRect:zoomScale:inContext:", drawMapRect:zoomScale:inContext:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -8221,12 +6677,7 @@ void objc2_MKOverlayView_drawMapRect_zoomScale_inContext_(void *obj, double map_
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKOverlayView_setNeedsDisplayInMapRect_zoomScale_(void *obj, double map_rect_f0, double map_rect_f1, double map_rect_f2, double map_rect_f3, double zoom_scale) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setNeedsDisplayInMapRect:zoomScale:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setNeedsDisplayInMapRect:zoomScale:", setNeedsDisplayInMapRect:zoomScale:);
   objc2_struct_anon4d map_rect;
   map_rect.f0 = map_rect_f0;
   map_rect.f1 = map_rect_f1;
@@ -8247,12 +6698,7 @@ int64_t objc2_MKOverlayView_userInterfaceLayoutDirectionForSemanticContentAttrib
     objc2_c_ = (void *)objc_getClass("MKOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:", userInterfaceLayoutDirectionForSemanticContentAttribute:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, attribute);
@@ -8268,12 +6714,7 @@ int64_t objc2_MKOverlayView_userInterfaceLayoutDirectionForSemanticContentAttrib
     objc2_c_ = (void *)objc_getClass("MKOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:", userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, semantic_content_attribute, layout_direction);
@@ -8289,12 +6730,7 @@ void objc2_MKOverlayView_animateWithDuration_delay_options_animations_completion
     objc2_c_ = (void *)objc_getClass("MKOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:options:animations:completion:", animateWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -8310,12 +6746,7 @@ void objc2_MKOverlayView_animateWithDuration_animations_completion_(double durat
     objc2_c_ = (void *)objc_getClass("MKOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:completion:", animateWithDuration:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -8331,12 +6762,7 @@ void objc2_MKOverlayView_animateWithDuration_animations_(double duration, void *
     objc2_c_ = (void *)objc_getClass("MKOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:", animateWithDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations));
@@ -8352,12 +6778,7 @@ void objc2_MKOverlayView_animateWithSpringDuration_bounce_initialSpringVelocity_
     objc2_c_ = (void *)objc_getClass("MKOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:", animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, bounce, velocity, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -8373,12 +6794,7 @@ void objc2_MKOverlayView_animateWithDuration_delay_usingSpringWithDamping_initia
     objc2_c_ = (void *)objc_getClass("MKOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:", animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, damping_ratio, velocity, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -8394,12 +6810,7 @@ void objc2_MKOverlayView_transitionWithView_duration_options_animations_completi
     objc2_c_ = (void *)objc_getClass("MKOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionWithView:duration:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionWithView:duration:options:animations:completion:", transitionWithView:duration:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(view), duration, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -8415,12 +6826,7 @@ void objc2_MKOverlayView_transitionFromView_toView_duration_options_completion_(
     objc2_c_ = (void *)objc_getClass("MKOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionFromView:toView:duration:options:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionFromView:toView:duration:options:completion:", transitionFromView:toView:duration:options:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, double, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(from_view), objc2_unwrap(to_view), duration, (uint64_t)options, objc2_unwrap(completion));
@@ -8436,12 +6842,7 @@ void objc2_MKOverlayView_performSystemAnimation_onViews_options_animations_compl
     objc2_c_ = (void *)objc_getClass("MKOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("performSystemAnimation:onViews:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("performSystemAnimation:onViews:options:animations:completion:", performSystemAnimation:onViews:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, void *, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)animation, objc2_unwrap(views), (uint64_t)options, objc2_unwrap(parallel_animations), objc2_unwrap(completion));
@@ -8457,15 +6858,10 @@ void objc2_MKOverlayView_modifyAnimationsWithRepeatCount_autoreverses_animations
     objc2_c_ = (void *)objc_getClass("MKOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("modifyAnimationsWithRepeatCount:autoreverses:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("modifyAnimationsWithRepeatCount:autoreverses:animations:", modifyAnimationsWithRepeatCount:autoreverses:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, objc2_BOOL, void *);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)autoreverses, objc2_unwrap(animations));
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)(autoreverses != 0), objc2_unwrap(animations));
   OBJC2_END_CATCH_VOID
 }
 
@@ -8478,12 +6874,7 @@ void objc2_MKOverlayView_animateKeyframesWithDuration_delay_options_animations_c
     objc2_c_ = (void *)objc_getClass("MKOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateKeyframesWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateKeyframesWithDuration:delay:options:animations:completion:", animateKeyframesWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -8499,12 +6890,7 @@ void objc2_MKOverlayView_addKeyframeWithRelativeStartTime_relativeDuration_anima
     objc2_c_ = (void *)objc_getClass("MKOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addKeyframeWithRelativeStartTime:relativeDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addKeyframeWithRelativeStartTime:relativeDuration:animations:", addKeyframeWithRelativeStartTime:relativeDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, frame_start_time, frame_duration, objc2_unwrap(animations));
@@ -8520,12 +6906,7 @@ void objc2_MKOverlayView_beginAnimations_context_(void *animation_id, void *cont
     objc2_c_ = (void *)objc_getClass("MKOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("beginAnimations:context:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("beginAnimations:context:", beginAnimations:context:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(animation_id), context);
@@ -8541,12 +6922,7 @@ void objc2_MKOverlayView_setAnimationWillStartSelector_(void *selector) {
     objc2_c_ = (void *)objc_getClass("MKOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationWillStartSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationWillStartSelector:", setAnimationWillStartSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -8562,12 +6938,7 @@ void objc2_MKOverlayView_setAnimationDidStopSelector_(void *selector) {
     objc2_c_ = (void *)objc_getClass("MKOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDidStopSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDidStopSelector:", setAnimationDidStopSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -8583,12 +6954,7 @@ void objc2_MKOverlayView_setAnimationDuration_(double duration) {
     objc2_c_ = (void *)objc_getClass("MKOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDuration:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDuration:", setAnimationDuration:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration);
@@ -8604,12 +6970,7 @@ void objc2_MKOverlayView_setAnimationDelay_(double delay) {
     objc2_c_ = (void *)objc_getClass("MKOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDelay:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDelay:", setAnimationDelay:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, delay);
@@ -8625,12 +6986,7 @@ void objc2_MKOverlayView_setAnimationRepeatCount_(double repeat_count) {
     objc2_c_ = (void *)objc_getClass("MKOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationRepeatCount:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationRepeatCount:", setAnimationRepeatCount:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, float);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)repeat_count);
@@ -8646,27 +7002,17 @@ void objc2_MKOverlayView_setAnimationTransition_forView_cache_(int64_t transitio
     objc2_c_ = (void *)objc_getClass("MKOverlayView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationTransition:forView:cache:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationTransition:forView:cache:", setAnimationTransition:forView:cache:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, void *, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)cache);
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)(cache != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MKOverlayPathView_path(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("path");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("path", path);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -8676,12 +7022,7 @@ void *objc2_MKOverlayPathView_path(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKOverlayPathView_setPath_(void *obj, void *value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setPath:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setPath:", setPath:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value);
@@ -8691,12 +7032,7 @@ void objc2_MKOverlayPathView_setPath_(void *obj, void *value) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKOverlayPathView_applyStrokePropertiesToContext_atZoomScale_(void *obj, void *context, double zoom_scale) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("applyStrokePropertiesToContext:atZoomScale:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("applyStrokePropertiesToContext:atZoomScale:", applyStrokePropertiesToContext:atZoomScale:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, context, zoom_scale);
@@ -8706,12 +7042,7 @@ void objc2_MKOverlayPathView_applyStrokePropertiesToContext_atZoomScale_(void *o
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKOverlayPathView_applyFillPropertiesToContext_atZoomScale_(void *obj, void *context, double zoom_scale) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("applyFillPropertiesToContext:atZoomScale:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("applyFillPropertiesToContext:atZoomScale:", applyFillPropertiesToContext:atZoomScale:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, context, zoom_scale);
@@ -8721,12 +7052,7 @@ void objc2_MKOverlayPathView_applyFillPropertiesToContext_atZoomScale_(void *obj
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKOverlayPathView_strokePath_inContext_(void *obj, void *path, void *context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("strokePath:inContext:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("strokePath:inContext:", strokePath:inContext:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, path, context);
@@ -8736,12 +7062,7 @@ void objc2_MKOverlayPathView_strokePath_inContext_(void *obj, void *path, void *
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MKOverlayPathView_fillPath_inContext_(void *obj, void *path, void *context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("fillPath:inContext:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("fillPath:inContext:", fillPath:inContext:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, path, context);
@@ -8757,12 +7078,7 @@ int64_t objc2_MKOverlayPathView_userInterfaceLayoutDirectionForSemanticContentAt
     objc2_c_ = (void *)objc_getClass("MKOverlayPathView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:", userInterfaceLayoutDirectionForSemanticContentAttribute:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, attribute);
@@ -8778,12 +7094,7 @@ int64_t objc2_MKOverlayPathView_userInterfaceLayoutDirectionForSemanticContentAt
     objc2_c_ = (void *)objc_getClass("MKOverlayPathView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:", userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, semantic_content_attribute, layout_direction);
@@ -8799,12 +7110,7 @@ void objc2_MKOverlayPathView_animateWithDuration_delay_options_animations_comple
     objc2_c_ = (void *)objc_getClass("MKOverlayPathView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:options:animations:completion:", animateWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -8820,12 +7126,7 @@ void objc2_MKOverlayPathView_animateWithDuration_animations_completion_(double d
     objc2_c_ = (void *)objc_getClass("MKOverlayPathView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:completion:", animateWithDuration:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -8841,12 +7142,7 @@ void objc2_MKOverlayPathView_animateWithDuration_animations_(double duration, vo
     objc2_c_ = (void *)objc_getClass("MKOverlayPathView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:", animateWithDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations));
@@ -8862,12 +7158,7 @@ void objc2_MKOverlayPathView_animateWithSpringDuration_bounce_initialSpringVeloc
     objc2_c_ = (void *)objc_getClass("MKOverlayPathView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:", animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, bounce, velocity, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -8883,12 +7174,7 @@ void objc2_MKOverlayPathView_animateWithDuration_delay_usingSpringWithDamping_in
     objc2_c_ = (void *)objc_getClass("MKOverlayPathView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:", animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, damping_ratio, velocity, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -8904,12 +7190,7 @@ void objc2_MKOverlayPathView_transitionWithView_duration_options_animations_comp
     objc2_c_ = (void *)objc_getClass("MKOverlayPathView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionWithView:duration:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionWithView:duration:options:animations:completion:", transitionWithView:duration:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(view), duration, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -8925,12 +7206,7 @@ void objc2_MKOverlayPathView_transitionFromView_toView_duration_options_completi
     objc2_c_ = (void *)objc_getClass("MKOverlayPathView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionFromView:toView:duration:options:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionFromView:toView:duration:options:completion:", transitionFromView:toView:duration:options:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, double, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(from_view), objc2_unwrap(to_view), duration, (uint64_t)options, objc2_unwrap(completion));
@@ -8946,12 +7222,7 @@ void objc2_MKOverlayPathView_performSystemAnimation_onViews_options_animations_c
     objc2_c_ = (void *)objc_getClass("MKOverlayPathView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("performSystemAnimation:onViews:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("performSystemAnimation:onViews:options:animations:completion:", performSystemAnimation:onViews:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, void *, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)animation, objc2_unwrap(views), (uint64_t)options, objc2_unwrap(parallel_animations), objc2_unwrap(completion));
@@ -8967,15 +7238,10 @@ void objc2_MKOverlayPathView_modifyAnimationsWithRepeatCount_autoreverses_animat
     objc2_c_ = (void *)objc_getClass("MKOverlayPathView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("modifyAnimationsWithRepeatCount:autoreverses:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("modifyAnimationsWithRepeatCount:autoreverses:animations:", modifyAnimationsWithRepeatCount:autoreverses:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, objc2_BOOL, void *);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)autoreverses, objc2_unwrap(animations));
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)(autoreverses != 0), objc2_unwrap(animations));
   OBJC2_END_CATCH_VOID
 }
 
@@ -8988,12 +7254,7 @@ void objc2_MKOverlayPathView_animateKeyframesWithDuration_delay_options_animatio
     objc2_c_ = (void *)objc_getClass("MKOverlayPathView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateKeyframesWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateKeyframesWithDuration:delay:options:animations:completion:", animateKeyframesWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -9009,12 +7270,7 @@ void objc2_MKOverlayPathView_addKeyframeWithRelativeStartTime_relativeDuration_a
     objc2_c_ = (void *)objc_getClass("MKOverlayPathView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addKeyframeWithRelativeStartTime:relativeDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addKeyframeWithRelativeStartTime:relativeDuration:animations:", addKeyframeWithRelativeStartTime:relativeDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, frame_start_time, frame_duration, objc2_unwrap(animations));
@@ -9030,12 +7286,7 @@ void objc2_MKOverlayPathView_beginAnimations_context_(void *animation_id, void *
     objc2_c_ = (void *)objc_getClass("MKOverlayPathView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("beginAnimations:context:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("beginAnimations:context:", beginAnimations:context:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(animation_id), context);
@@ -9051,12 +7302,7 @@ void objc2_MKOverlayPathView_setAnimationWillStartSelector_(void *selector) {
     objc2_c_ = (void *)objc_getClass("MKOverlayPathView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationWillStartSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationWillStartSelector:", setAnimationWillStartSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -9072,12 +7318,7 @@ void objc2_MKOverlayPathView_setAnimationDidStopSelector_(void *selector) {
     objc2_c_ = (void *)objc_getClass("MKOverlayPathView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDidStopSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDidStopSelector:", setAnimationDidStopSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -9093,12 +7334,7 @@ void objc2_MKOverlayPathView_setAnimationDuration_(double duration) {
     objc2_c_ = (void *)objc_getClass("MKOverlayPathView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDuration:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDuration:", setAnimationDuration:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration);
@@ -9114,12 +7350,7 @@ void objc2_MKOverlayPathView_setAnimationDelay_(double delay) {
     objc2_c_ = (void *)objc_getClass("MKOverlayPathView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDelay:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDelay:", setAnimationDelay:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, delay);
@@ -9135,12 +7366,7 @@ void objc2_MKOverlayPathView_setAnimationRepeatCount_(double repeat_count) {
     objc2_c_ = (void *)objc_getClass("MKOverlayPathView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationRepeatCount:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationRepeatCount:", setAnimationRepeatCount:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, float);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)repeat_count);
@@ -9156,15 +7382,10 @@ void objc2_MKOverlayPathView_setAnimationTransition_forView_cache_(int64_t trans
     objc2_c_ = (void *)objc_getClass("MKOverlayPathView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationTransition:forView:cache:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationTransition:forView:cache:", setAnimationTransition:forView:cache:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, void *, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)cache);
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)(cache != 0));
   OBJC2_END_CATCH_VOID
 }
 
@@ -9177,12 +7398,7 @@ int64_t objc2_MKPolygonView_userInterfaceLayoutDirectionForSemanticContentAttrib
     objc2_c_ = (void *)objc_getClass("MKPolygonView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:", userInterfaceLayoutDirectionForSemanticContentAttribute:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, attribute);
@@ -9198,12 +7414,7 @@ int64_t objc2_MKPolygonView_userInterfaceLayoutDirectionForSemanticContentAttrib
     objc2_c_ = (void *)objc_getClass("MKPolygonView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:", userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, semantic_content_attribute, layout_direction);
@@ -9219,12 +7430,7 @@ void objc2_MKPolygonView_animateWithDuration_delay_options_animations_completion
     objc2_c_ = (void *)objc_getClass("MKPolygonView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:options:animations:completion:", animateWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -9240,12 +7446,7 @@ void objc2_MKPolygonView_animateWithDuration_animations_completion_(double durat
     objc2_c_ = (void *)objc_getClass("MKPolygonView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:completion:", animateWithDuration:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -9261,12 +7462,7 @@ void objc2_MKPolygonView_animateWithDuration_animations_(double duration, void *
     objc2_c_ = (void *)objc_getClass("MKPolygonView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:", animateWithDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations));
@@ -9282,12 +7478,7 @@ void objc2_MKPolygonView_animateWithSpringDuration_bounce_initialSpringVelocity_
     objc2_c_ = (void *)objc_getClass("MKPolygonView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:", animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, bounce, velocity, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -9303,12 +7494,7 @@ void objc2_MKPolygonView_animateWithDuration_delay_usingSpringWithDamping_initia
     objc2_c_ = (void *)objc_getClass("MKPolygonView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:", animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, damping_ratio, velocity, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -9324,12 +7510,7 @@ void objc2_MKPolygonView_transitionWithView_duration_options_animations_completi
     objc2_c_ = (void *)objc_getClass("MKPolygonView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionWithView:duration:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionWithView:duration:options:animations:completion:", transitionWithView:duration:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(view), duration, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -9345,12 +7526,7 @@ void objc2_MKPolygonView_transitionFromView_toView_duration_options_completion_(
     objc2_c_ = (void *)objc_getClass("MKPolygonView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionFromView:toView:duration:options:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionFromView:toView:duration:options:completion:", transitionFromView:toView:duration:options:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, double, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(from_view), objc2_unwrap(to_view), duration, (uint64_t)options, objc2_unwrap(completion));
@@ -9366,12 +7542,7 @@ void objc2_MKPolygonView_performSystemAnimation_onViews_options_animations_compl
     objc2_c_ = (void *)objc_getClass("MKPolygonView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("performSystemAnimation:onViews:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("performSystemAnimation:onViews:options:animations:completion:", performSystemAnimation:onViews:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, void *, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)animation, objc2_unwrap(views), (uint64_t)options, objc2_unwrap(parallel_animations), objc2_unwrap(completion));
@@ -9387,15 +7558,10 @@ void objc2_MKPolygonView_modifyAnimationsWithRepeatCount_autoreverses_animations
     objc2_c_ = (void *)objc_getClass("MKPolygonView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("modifyAnimationsWithRepeatCount:autoreverses:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("modifyAnimationsWithRepeatCount:autoreverses:animations:", modifyAnimationsWithRepeatCount:autoreverses:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, objc2_BOOL, void *);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)autoreverses, objc2_unwrap(animations));
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)(autoreverses != 0), objc2_unwrap(animations));
   OBJC2_END_CATCH_VOID
 }
 
@@ -9408,12 +7574,7 @@ void objc2_MKPolygonView_animateKeyframesWithDuration_delay_options_animations_c
     objc2_c_ = (void *)objc_getClass("MKPolygonView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateKeyframesWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateKeyframesWithDuration:delay:options:animations:completion:", animateKeyframesWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -9429,12 +7590,7 @@ void objc2_MKPolygonView_addKeyframeWithRelativeStartTime_relativeDuration_anima
     objc2_c_ = (void *)objc_getClass("MKPolygonView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addKeyframeWithRelativeStartTime:relativeDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addKeyframeWithRelativeStartTime:relativeDuration:animations:", addKeyframeWithRelativeStartTime:relativeDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, frame_start_time, frame_duration, objc2_unwrap(animations));
@@ -9450,12 +7606,7 @@ void objc2_MKPolygonView_beginAnimations_context_(void *animation_id, void *cont
     objc2_c_ = (void *)objc_getClass("MKPolygonView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("beginAnimations:context:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("beginAnimations:context:", beginAnimations:context:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(animation_id), context);
@@ -9471,12 +7622,7 @@ void objc2_MKPolygonView_setAnimationWillStartSelector_(void *selector) {
     objc2_c_ = (void *)objc_getClass("MKPolygonView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationWillStartSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationWillStartSelector:", setAnimationWillStartSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -9492,12 +7638,7 @@ void objc2_MKPolygonView_setAnimationDidStopSelector_(void *selector) {
     objc2_c_ = (void *)objc_getClass("MKPolygonView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDidStopSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDidStopSelector:", setAnimationDidStopSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -9513,12 +7654,7 @@ void objc2_MKPolygonView_setAnimationDuration_(double duration) {
     objc2_c_ = (void *)objc_getClass("MKPolygonView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDuration:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDuration:", setAnimationDuration:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration);
@@ -9534,12 +7670,7 @@ void objc2_MKPolygonView_setAnimationDelay_(double delay) {
     objc2_c_ = (void *)objc_getClass("MKPolygonView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDelay:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDelay:", setAnimationDelay:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, delay);
@@ -9555,12 +7686,7 @@ void objc2_MKPolygonView_setAnimationRepeatCount_(double repeat_count) {
     objc2_c_ = (void *)objc_getClass("MKPolygonView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationRepeatCount:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationRepeatCount:", setAnimationRepeatCount:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, float);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)repeat_count);
@@ -9576,15 +7702,10 @@ void objc2_MKPolygonView_setAnimationTransition_forView_cache_(int64_t transitio
     objc2_c_ = (void *)objc_getClass("MKPolygonView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationTransition:forView:cache:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationTransition:forView:cache:", setAnimationTransition:forView:cache:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, void *, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)cache);
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)(cache != 0));
   OBJC2_END_CATCH_VOID
 }
 
@@ -9597,12 +7718,7 @@ int64_t objc2_MKPolylineView_userInterfaceLayoutDirectionForSemanticContentAttri
     objc2_c_ = (void *)objc_getClass("MKPolylineView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:", userInterfaceLayoutDirectionForSemanticContentAttribute:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, attribute);
@@ -9618,12 +7734,7 @@ int64_t objc2_MKPolylineView_userInterfaceLayoutDirectionForSemanticContentAttri
     objc2_c_ = (void *)objc_getClass("MKPolylineView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:", userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, semantic_content_attribute, layout_direction);
@@ -9639,12 +7750,7 @@ void objc2_MKPolylineView_animateWithDuration_delay_options_animations_completio
     objc2_c_ = (void *)objc_getClass("MKPolylineView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:options:animations:completion:", animateWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -9660,12 +7766,7 @@ void objc2_MKPolylineView_animateWithDuration_animations_completion_(double dura
     objc2_c_ = (void *)objc_getClass("MKPolylineView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:completion:", animateWithDuration:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -9681,12 +7782,7 @@ void objc2_MKPolylineView_animateWithDuration_animations_(double duration, void 
     objc2_c_ = (void *)objc_getClass("MKPolylineView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:", animateWithDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations));
@@ -9702,12 +7798,7 @@ void objc2_MKPolylineView_animateWithSpringDuration_bounce_initialSpringVelocity
     objc2_c_ = (void *)objc_getClass("MKPolylineView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:", animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, bounce, velocity, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -9723,12 +7814,7 @@ void objc2_MKPolylineView_animateWithDuration_delay_usingSpringWithDamping_initi
     objc2_c_ = (void *)objc_getClass("MKPolylineView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:", animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, damping_ratio, velocity, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -9744,12 +7830,7 @@ void objc2_MKPolylineView_transitionWithView_duration_options_animations_complet
     objc2_c_ = (void *)objc_getClass("MKPolylineView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionWithView:duration:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionWithView:duration:options:animations:completion:", transitionWithView:duration:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(view), duration, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -9765,12 +7846,7 @@ void objc2_MKPolylineView_transitionFromView_toView_duration_options_completion_
     objc2_c_ = (void *)objc_getClass("MKPolylineView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionFromView:toView:duration:options:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionFromView:toView:duration:options:completion:", transitionFromView:toView:duration:options:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, double, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(from_view), objc2_unwrap(to_view), duration, (uint64_t)options, objc2_unwrap(completion));
@@ -9786,12 +7862,7 @@ void objc2_MKPolylineView_performSystemAnimation_onViews_options_animations_comp
     objc2_c_ = (void *)objc_getClass("MKPolylineView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("performSystemAnimation:onViews:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("performSystemAnimation:onViews:options:animations:completion:", performSystemAnimation:onViews:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, void *, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)animation, objc2_unwrap(views), (uint64_t)options, objc2_unwrap(parallel_animations), objc2_unwrap(completion));
@@ -9807,15 +7878,10 @@ void objc2_MKPolylineView_modifyAnimationsWithRepeatCount_autoreverses_animation
     objc2_c_ = (void *)objc_getClass("MKPolylineView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("modifyAnimationsWithRepeatCount:autoreverses:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("modifyAnimationsWithRepeatCount:autoreverses:animations:", modifyAnimationsWithRepeatCount:autoreverses:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, objc2_BOOL, void *);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)autoreverses, objc2_unwrap(animations));
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)(autoreverses != 0), objc2_unwrap(animations));
   OBJC2_END_CATCH_VOID
 }
 
@@ -9828,12 +7894,7 @@ void objc2_MKPolylineView_animateKeyframesWithDuration_delay_options_animations_
     objc2_c_ = (void *)objc_getClass("MKPolylineView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateKeyframesWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateKeyframesWithDuration:delay:options:animations:completion:", animateKeyframesWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -9849,12 +7910,7 @@ void objc2_MKPolylineView_addKeyframeWithRelativeStartTime_relativeDuration_anim
     objc2_c_ = (void *)objc_getClass("MKPolylineView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addKeyframeWithRelativeStartTime:relativeDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addKeyframeWithRelativeStartTime:relativeDuration:animations:", addKeyframeWithRelativeStartTime:relativeDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, frame_start_time, frame_duration, objc2_unwrap(animations));
@@ -9870,12 +7926,7 @@ void objc2_MKPolylineView_beginAnimations_context_(void *animation_id, void *con
     objc2_c_ = (void *)objc_getClass("MKPolylineView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("beginAnimations:context:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("beginAnimations:context:", beginAnimations:context:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(animation_id), context);
@@ -9891,12 +7942,7 @@ void objc2_MKPolylineView_setAnimationWillStartSelector_(void *selector) {
     objc2_c_ = (void *)objc_getClass("MKPolylineView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationWillStartSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationWillStartSelector:", setAnimationWillStartSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -9912,12 +7958,7 @@ void objc2_MKPolylineView_setAnimationDidStopSelector_(void *selector) {
     objc2_c_ = (void *)objc_getClass("MKPolylineView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDidStopSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDidStopSelector:", setAnimationDidStopSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -9933,12 +7974,7 @@ void objc2_MKPolylineView_setAnimationDuration_(double duration) {
     objc2_c_ = (void *)objc_getClass("MKPolylineView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDuration:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDuration:", setAnimationDuration:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration);
@@ -9954,12 +7990,7 @@ void objc2_MKPolylineView_setAnimationDelay_(double delay) {
     objc2_c_ = (void *)objc_getClass("MKPolylineView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDelay:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDelay:", setAnimationDelay:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, delay);
@@ -9975,12 +8006,7 @@ void objc2_MKPolylineView_setAnimationRepeatCount_(double repeat_count) {
     objc2_c_ = (void *)objc_getClass("MKPolylineView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationRepeatCount:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationRepeatCount:", setAnimationRepeatCount:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, float);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)repeat_count);
@@ -9996,15 +8022,10 @@ void objc2_MKPolylineView_setAnimationTransition_forView_cache_(int64_t transiti
     objc2_c_ = (void *)objc_getClass("MKPolylineView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationTransition:forView:cache:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationTransition:forView:cache:", setAnimationTransition:forView:cache:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, void *, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)cache);
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)(cache != 0));
   OBJC2_END_CATCH_VOID
 }
 
@@ -10017,12 +8038,7 @@ int64_t objc2_MKCircleView_userInterfaceLayoutDirectionForSemanticContentAttribu
     objc2_c_ = (void *)objc_getClass("MKCircleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:", userInterfaceLayoutDirectionForSemanticContentAttribute:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, attribute);
@@ -10038,12 +8054,7 @@ int64_t objc2_MKCircleView_userInterfaceLayoutDirectionForSemanticContentAttribu
     objc2_c_ = (void *)objc_getClass("MKCircleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:", userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, semantic_content_attribute, layout_direction);
@@ -10059,12 +8070,7 @@ void objc2_MKCircleView_animateWithDuration_delay_options_animations_completion_
     objc2_c_ = (void *)objc_getClass("MKCircleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:options:animations:completion:", animateWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -10080,12 +8086,7 @@ void objc2_MKCircleView_animateWithDuration_animations_completion_(double durati
     objc2_c_ = (void *)objc_getClass("MKCircleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:completion:", animateWithDuration:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -10101,12 +8102,7 @@ void objc2_MKCircleView_animateWithDuration_animations_(double duration, void *a
     objc2_c_ = (void *)objc_getClass("MKCircleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:", animateWithDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations));
@@ -10122,12 +8118,7 @@ void objc2_MKCircleView_animateWithSpringDuration_bounce_initialSpringVelocity_d
     objc2_c_ = (void *)objc_getClass("MKCircleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:", animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, bounce, velocity, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -10143,12 +8134,7 @@ void objc2_MKCircleView_animateWithDuration_delay_usingSpringWithDamping_initial
     objc2_c_ = (void *)objc_getClass("MKCircleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:", animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, damping_ratio, velocity, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -10164,12 +8150,7 @@ void objc2_MKCircleView_transitionWithView_duration_options_animations_completio
     objc2_c_ = (void *)objc_getClass("MKCircleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionWithView:duration:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionWithView:duration:options:animations:completion:", transitionWithView:duration:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(view), duration, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -10185,12 +8166,7 @@ void objc2_MKCircleView_transitionFromView_toView_duration_options_completion_(v
     objc2_c_ = (void *)objc_getClass("MKCircleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionFromView:toView:duration:options:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionFromView:toView:duration:options:completion:", transitionFromView:toView:duration:options:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, double, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(from_view), objc2_unwrap(to_view), duration, (uint64_t)options, objc2_unwrap(completion));
@@ -10206,12 +8182,7 @@ void objc2_MKCircleView_performSystemAnimation_onViews_options_animations_comple
     objc2_c_ = (void *)objc_getClass("MKCircleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("performSystemAnimation:onViews:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("performSystemAnimation:onViews:options:animations:completion:", performSystemAnimation:onViews:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, void *, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)animation, objc2_unwrap(views), (uint64_t)options, objc2_unwrap(parallel_animations), objc2_unwrap(completion));
@@ -10227,15 +8198,10 @@ void objc2_MKCircleView_modifyAnimationsWithRepeatCount_autoreverses_animations_
     objc2_c_ = (void *)objc_getClass("MKCircleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("modifyAnimationsWithRepeatCount:autoreverses:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("modifyAnimationsWithRepeatCount:autoreverses:animations:", modifyAnimationsWithRepeatCount:autoreverses:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, objc2_BOOL, void *);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)autoreverses, objc2_unwrap(animations));
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)(autoreverses != 0), objc2_unwrap(animations));
   OBJC2_END_CATCH_VOID
 }
 
@@ -10248,12 +8214,7 @@ void objc2_MKCircleView_animateKeyframesWithDuration_delay_options_animations_co
     objc2_c_ = (void *)objc_getClass("MKCircleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateKeyframesWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateKeyframesWithDuration:delay:options:animations:completion:", animateKeyframesWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -10269,12 +8230,7 @@ void objc2_MKCircleView_addKeyframeWithRelativeStartTime_relativeDuration_animat
     objc2_c_ = (void *)objc_getClass("MKCircleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addKeyframeWithRelativeStartTime:relativeDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addKeyframeWithRelativeStartTime:relativeDuration:animations:", addKeyframeWithRelativeStartTime:relativeDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, frame_start_time, frame_duration, objc2_unwrap(animations));
@@ -10290,12 +8246,7 @@ void objc2_MKCircleView_beginAnimations_context_(void *animation_id, void *conte
     objc2_c_ = (void *)objc_getClass("MKCircleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("beginAnimations:context:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("beginAnimations:context:", beginAnimations:context:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(animation_id), context);
@@ -10311,12 +8262,7 @@ void objc2_MKCircleView_setAnimationWillStartSelector_(void *selector) {
     objc2_c_ = (void *)objc_getClass("MKCircleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationWillStartSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationWillStartSelector:", setAnimationWillStartSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -10332,12 +8278,7 @@ void objc2_MKCircleView_setAnimationDidStopSelector_(void *selector) {
     objc2_c_ = (void *)objc_getClass("MKCircleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDidStopSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDidStopSelector:", setAnimationDidStopSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -10353,12 +8294,7 @@ void objc2_MKCircleView_setAnimationDuration_(double duration) {
     objc2_c_ = (void *)objc_getClass("MKCircleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDuration:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDuration:", setAnimationDuration:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration);
@@ -10374,12 +8310,7 @@ void objc2_MKCircleView_setAnimationDelay_(double delay) {
     objc2_c_ = (void *)objc_getClass("MKCircleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDelay:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDelay:", setAnimationDelay:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, delay);
@@ -10395,12 +8326,7 @@ void objc2_MKCircleView_setAnimationRepeatCount_(double repeat_count) {
     objc2_c_ = (void *)objc_getClass("MKCircleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationRepeatCount:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationRepeatCount:", setAnimationRepeatCount:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, float);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)repeat_count);
@@ -10416,15 +8342,10 @@ void objc2_MKCircleView_setAnimationTransition_forView_cache_(int64_t transition
     objc2_c_ = (void *)objc_getClass("MKCircleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationTransition:forView:cache:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationTransition:forView:cache:", setAnimationTransition:forView:cache:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, void *, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)cache);
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)(cache != 0));
   OBJC2_END_CATCH_VOID
 }
 
@@ -10437,12 +8358,7 @@ int64_t objc2_MKScaleView_userInterfaceLayoutDirectionForSemanticContentAttribut
     objc2_c_ = (void *)objc_getClass("MKScaleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:", userInterfaceLayoutDirectionForSemanticContentAttribute:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, attribute);
@@ -10458,12 +8374,7 @@ int64_t objc2_MKScaleView_userInterfaceLayoutDirectionForSemanticContentAttribut
     objc2_c_ = (void *)objc_getClass("MKScaleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:", userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, semantic_content_attribute, layout_direction);
@@ -10479,12 +8390,7 @@ void objc2_MKScaleView_animateWithDuration_delay_options_animations_completion_(
     objc2_c_ = (void *)objc_getClass("MKScaleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:options:animations:completion:", animateWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -10500,12 +8406,7 @@ void objc2_MKScaleView_animateWithDuration_animations_completion_(double duratio
     objc2_c_ = (void *)objc_getClass("MKScaleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:completion:", animateWithDuration:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -10521,12 +8422,7 @@ void objc2_MKScaleView_animateWithDuration_animations_(double duration, void *an
     objc2_c_ = (void *)objc_getClass("MKScaleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:", animateWithDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations));
@@ -10542,12 +8438,7 @@ void objc2_MKScaleView_animateWithSpringDuration_bounce_initialSpringVelocity_de
     objc2_c_ = (void *)objc_getClass("MKScaleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:", animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, bounce, velocity, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -10563,12 +8454,7 @@ void objc2_MKScaleView_animateWithDuration_delay_usingSpringWithDamping_initialS
     objc2_c_ = (void *)objc_getClass("MKScaleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:", animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, damping_ratio, velocity, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -10584,12 +8470,7 @@ void objc2_MKScaleView_transitionWithView_duration_options_animations_completion
     objc2_c_ = (void *)objc_getClass("MKScaleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionWithView:duration:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionWithView:duration:options:animations:completion:", transitionWithView:duration:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(view), duration, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -10605,12 +8486,7 @@ void objc2_MKScaleView_transitionFromView_toView_duration_options_completion_(vo
     objc2_c_ = (void *)objc_getClass("MKScaleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionFromView:toView:duration:options:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionFromView:toView:duration:options:completion:", transitionFromView:toView:duration:options:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, double, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(from_view), objc2_unwrap(to_view), duration, (uint64_t)options, objc2_unwrap(completion));
@@ -10626,12 +8502,7 @@ void objc2_MKScaleView_performSystemAnimation_onViews_options_animations_complet
     objc2_c_ = (void *)objc_getClass("MKScaleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("performSystemAnimation:onViews:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("performSystemAnimation:onViews:options:animations:completion:", performSystemAnimation:onViews:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, void *, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)animation, objc2_unwrap(views), (uint64_t)options, objc2_unwrap(parallel_animations), objc2_unwrap(completion));
@@ -10647,15 +8518,10 @@ void objc2_MKScaleView_modifyAnimationsWithRepeatCount_autoreverses_animations_(
     objc2_c_ = (void *)objc_getClass("MKScaleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("modifyAnimationsWithRepeatCount:autoreverses:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("modifyAnimationsWithRepeatCount:autoreverses:animations:", modifyAnimationsWithRepeatCount:autoreverses:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, objc2_BOOL, void *);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)autoreverses, objc2_unwrap(animations));
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)(autoreverses != 0), objc2_unwrap(animations));
   OBJC2_END_CATCH_VOID
 }
 
@@ -10668,12 +8534,7 @@ void objc2_MKScaleView_animateKeyframesWithDuration_delay_options_animations_com
     objc2_c_ = (void *)objc_getClass("MKScaleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateKeyframesWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateKeyframesWithDuration:delay:options:animations:completion:", animateKeyframesWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -10689,12 +8550,7 @@ void objc2_MKScaleView_addKeyframeWithRelativeStartTime_relativeDuration_animati
     objc2_c_ = (void *)objc_getClass("MKScaleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addKeyframeWithRelativeStartTime:relativeDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addKeyframeWithRelativeStartTime:relativeDuration:animations:", addKeyframeWithRelativeStartTime:relativeDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, frame_start_time, frame_duration, objc2_unwrap(animations));
@@ -10710,12 +8566,7 @@ void objc2_MKScaleView_beginAnimations_context_(void *animation_id, void *contex
     objc2_c_ = (void *)objc_getClass("MKScaleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("beginAnimations:context:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("beginAnimations:context:", beginAnimations:context:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(animation_id), context);
@@ -10731,12 +8582,7 @@ void objc2_MKScaleView_setAnimationWillStartSelector_(void *selector) {
     objc2_c_ = (void *)objc_getClass("MKScaleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationWillStartSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationWillStartSelector:", setAnimationWillStartSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -10752,12 +8598,7 @@ void objc2_MKScaleView_setAnimationDidStopSelector_(void *selector) {
     objc2_c_ = (void *)objc_getClass("MKScaleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDidStopSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDidStopSelector:", setAnimationDidStopSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -10773,12 +8614,7 @@ void objc2_MKScaleView_setAnimationDuration_(double duration) {
     objc2_c_ = (void *)objc_getClass("MKScaleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDuration:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDuration:", setAnimationDuration:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration);
@@ -10794,12 +8630,7 @@ void objc2_MKScaleView_setAnimationDelay_(double delay) {
     objc2_c_ = (void *)objc_getClass("MKScaleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDelay:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDelay:", setAnimationDelay:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, delay);
@@ -10815,12 +8646,7 @@ void objc2_MKScaleView_setAnimationRepeatCount_(double repeat_count) {
     objc2_c_ = (void *)objc_getClass("MKScaleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationRepeatCount:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationRepeatCount:", setAnimationRepeatCount:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, float);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)repeat_count);
@@ -10836,27 +8662,17 @@ void objc2_MKScaleView_setAnimationTransition_forView_cache_(int64_t transition,
     objc2_c_ = (void *)objc_getClass("MKScaleView");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationTransition:forView:cache:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationTransition:forView:cache:", setAnimationTransition:forView:cache:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, void *, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)cache);
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)(cache != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MKUserTrackingBarButtonItem_initWithImage_style_target_action_(void *obj, void *image, int64_t style, void *target, void *action) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithImage:style:target:action:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithImage:style:target:action:", initWithImage:style:target:action:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, int64_t, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(image), style, objc2_unwrap(target), action), OBJC2_FAMILY_INIT);
@@ -10866,12 +8682,7 @@ void *objc2_MKUserTrackingBarButtonItem_initWithImage_style_target_action_(void 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MKUserTrackingBarButtonItem_initWithImage_landscapeImagePhone_style_target_action_(void *obj, void *image, void *landscape_image_phone, int64_t style, void *target, void *action) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithImage:landscapeImagePhone:style:target:action:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithImage:landscapeImagePhone:style:target:action:", initWithImage:landscapeImagePhone:style:target:action:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, int64_t, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(image), objc2_unwrap(landscape_image_phone), style, objc2_unwrap(target), action), OBJC2_FAMILY_INIT);
@@ -10881,12 +8692,7 @@ void *objc2_MKUserTrackingBarButtonItem_initWithImage_landscapeImagePhone_style_
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MKUserTrackingBarButtonItem_initWithTitle_style_target_action_(void *obj, void *title, int64_t style, void *target, void *action) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithTitle:style:target:action:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithTitle:style:target:action:", initWithTitle:style:target:action:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, int64_t, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(title), style, objc2_unwrap(target), action), OBJC2_FAMILY_INIT);
@@ -10896,12 +8702,7 @@ void *objc2_MKUserTrackingBarButtonItem_initWithTitle_style_target_action_(void 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MKUserTrackingBarButtonItem_initWithBarButtonSystemItem_target_action_(void *obj, int64_t system_item, void *target, void *action) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBarButtonSystemItem:target:action:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBarButtonSystemItem:target:action:", initWithBarButtonSystemItem:target:action:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, system_item, objc2_unwrap(target), action), OBJC2_FAMILY_INIT);
@@ -10911,12 +8712,7 @@ void *objc2_MKUserTrackingBarButtonItem_initWithBarButtonSystemItem_target_actio
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MKUserTrackingBarButtonItem_initWithTitle_image_target_action_menu_(void *obj, void *title, void *image, void *target, void *action, void *menu) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithTitle:image:target:action:menu:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithTitle:image:target:action:menu:", initWithTitle:image:target:action:menu:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(title), objc2_unwrap(image), objc2_unwrap(target), action, objc2_unwrap(menu)), OBJC2_FAMILY_INIT);
@@ -10932,12 +8728,7 @@ int64_t objc2_MKUserTrackingButton_userInterfaceLayoutDirectionForSemanticConten
     objc2_c_ = (void *)objc_getClass("MKUserTrackingButton");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:", userInterfaceLayoutDirectionForSemanticContentAttribute:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, attribute);
@@ -10953,12 +8744,7 @@ int64_t objc2_MKUserTrackingButton_userInterfaceLayoutDirectionForSemanticConten
     objc2_c_ = (void *)objc_getClass("MKUserTrackingButton");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:", userInterfaceLayoutDirectionForSemanticContentAttribute:relativeToLayoutDirection:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, semantic_content_attribute, layout_direction);
@@ -10974,12 +8760,7 @@ void objc2_MKUserTrackingButton_animateWithDuration_delay_options_animations_com
     objc2_c_ = (void *)objc_getClass("MKUserTrackingButton");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:options:animations:completion:", animateWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -10995,12 +8776,7 @@ void objc2_MKUserTrackingButton_animateWithDuration_animations_completion_(doubl
     objc2_c_ = (void *)objc_getClass("MKUserTrackingButton");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:completion:", animateWithDuration:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -11016,12 +8792,7 @@ void objc2_MKUserTrackingButton_animateWithDuration_animations_(double duration,
     objc2_c_ = (void *)objc_getClass("MKUserTrackingButton");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:animations:", animateWithDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, objc2_unwrap(animations));
@@ -11037,12 +8808,7 @@ void objc2_MKUserTrackingButton_animateWithSpringDuration_bounce_initialSpringVe
     objc2_c_ = (void *)objc_getClass("MKUserTrackingButton");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:", animateWithSpringDuration:bounce:initialSpringVelocity:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, bounce, velocity, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -11058,12 +8824,7 @@ void objc2_MKUserTrackingButton_animateWithDuration_delay_usingSpringWithDamping
     objc2_c_ = (void *)objc_getClass("MKUserTrackingButton");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:", animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, damping_ratio, velocity, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -11079,12 +8840,7 @@ void objc2_MKUserTrackingButton_transitionWithView_duration_options_animations_c
     objc2_c_ = (void *)objc_getClass("MKUserTrackingButton");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionWithView:duration:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionWithView:duration:options:animations:completion:", transitionWithView:duration:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(view), duration, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -11100,12 +8856,7 @@ void objc2_MKUserTrackingButton_transitionFromView_toView_duration_options_compl
     objc2_c_ = (void *)objc_getClass("MKUserTrackingButton");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("transitionFromView:toView:duration:options:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("transitionFromView:toView:duration:options:completion:", transitionFromView:toView:duration:options:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, double, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(from_view), objc2_unwrap(to_view), duration, (uint64_t)options, objc2_unwrap(completion));
@@ -11121,12 +8872,7 @@ void objc2_MKUserTrackingButton_performSystemAnimation_onViews_options_animation
     objc2_c_ = (void *)objc_getClass("MKUserTrackingButton");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("performSystemAnimation:onViews:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("performSystemAnimation:onViews:options:animations:completion:", performSystemAnimation:onViews:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, void *, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)animation, objc2_unwrap(views), (uint64_t)options, objc2_unwrap(parallel_animations), objc2_unwrap(completion));
@@ -11142,15 +8888,10 @@ void objc2_MKUserTrackingButton_modifyAnimationsWithRepeatCount_autoreverses_ani
     objc2_c_ = (void *)objc_getClass("MKUserTrackingButton");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("modifyAnimationsWithRepeatCount:autoreverses:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("modifyAnimationsWithRepeatCount:autoreverses:animations:", modifyAnimationsWithRepeatCount:autoreverses:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, objc2_BOOL, void *);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)autoreverses, objc2_unwrap(animations));
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, count, (objc2_BOOL)(autoreverses != 0), objc2_unwrap(animations));
   OBJC2_END_CATCH_VOID
 }
 
@@ -11163,12 +8904,7 @@ void objc2_MKUserTrackingButton_animateKeyframesWithDuration_delay_options_anima
     objc2_c_ = (void *)objc_getClass("MKUserTrackingButton");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("animateKeyframesWithDuration:delay:options:animations:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("animateKeyframesWithDuration:delay:options:animations:completion:", animateKeyframesWithDuration:delay:options:animations:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, uint64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration, delay, (uint64_t)options, objc2_unwrap(animations), objc2_unwrap(completion));
@@ -11184,12 +8920,7 @@ void objc2_MKUserTrackingButton_addKeyframeWithRelativeStartTime_relativeDuratio
     objc2_c_ = (void *)objc_getClass("MKUserTrackingButton");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addKeyframeWithRelativeStartTime:relativeDuration:animations:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addKeyframeWithRelativeStartTime:relativeDuration:animations:", addKeyframeWithRelativeStartTime:relativeDuration:animations:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double, double, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, frame_start_time, frame_duration, objc2_unwrap(animations));
@@ -11205,12 +8936,7 @@ void objc2_MKUserTrackingButton_beginAnimations_context_(void *animation_id, voi
     objc2_c_ = (void *)objc_getClass("MKUserTrackingButton");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("beginAnimations:context:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("beginAnimations:context:", beginAnimations:context:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(animation_id), context);
@@ -11226,12 +8952,7 @@ void objc2_MKUserTrackingButton_setAnimationWillStartSelector_(void *selector) {
     objc2_c_ = (void *)objc_getClass("MKUserTrackingButton");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationWillStartSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationWillStartSelector:", setAnimationWillStartSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -11247,12 +8968,7 @@ void objc2_MKUserTrackingButton_setAnimationDidStopSelector_(void *selector) {
     objc2_c_ = (void *)objc_getClass("MKUserTrackingButton");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDidStopSelector:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDidStopSelector:", setAnimationDidStopSelector:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, selector);
@@ -11268,12 +8984,7 @@ void objc2_MKUserTrackingButton_setAnimationDuration_(double duration) {
     objc2_c_ = (void *)objc_getClass("MKUserTrackingButton");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDuration:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDuration:", setAnimationDuration:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, duration);
@@ -11289,12 +9000,7 @@ void objc2_MKUserTrackingButton_setAnimationDelay_(double delay) {
     objc2_c_ = (void *)objc_getClass("MKUserTrackingButton");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationDelay:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationDelay:", setAnimationDelay:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, delay);
@@ -11310,12 +9016,7 @@ void objc2_MKUserTrackingButton_setAnimationRepeatCount_(double repeat_count) {
     objc2_c_ = (void *)objc_getClass("MKUserTrackingButton");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationRepeatCount:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationRepeatCount:", setAnimationRepeatCount:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, float);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)repeat_count);
@@ -11331,45 +9032,55 @@ void objc2_MKUserTrackingButton_setAnimationTransition_forView_cache_(int64_t tr
     objc2_c_ = (void *)objc_getClass("MKUserTrackingButton");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAnimationTransition:forView:cache:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAnimationTransition:forView:cache:", setAnimationTransition:forView:cache:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, void *, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)cache);
+  ((Send)objc_msgSend)(objc2_c_, objc2_s_, transition, objc2_unwrap(view), (objc2_BOOL)(cache != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MKCoordinateRegionMakeWithDistance_f0(double center_coordinate_f0, double center_coordinate_f1, double latitudinal_meters, double longitudinal_meters) {
-  return MKCoordinateRegionMakeWithDistance(center_coordinate_f0, center_coordinate_f1, latitudinal_meters, longitudinal_meters).f0;
+  objc2_struct_CLLocationCoordinate2D center_coordinate;
+  center_coordinate.f0 = center_coordinate_f0;
+  center_coordinate.f1 = center_coordinate_f1;
+  return MKCoordinateRegionMakeWithDistance(center_coordinate, latitudinal_meters, longitudinal_meters).f0;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKCoordinateRegionMakeWithDistance_f1(double center_coordinate_f0, double center_coordinate_f1, double latitudinal_meters, double longitudinal_meters) {
-  return MKCoordinateRegionMakeWithDistance(center_coordinate_f0, center_coordinate_f1, latitudinal_meters, longitudinal_meters).f1;
+  objc2_struct_CLLocationCoordinate2D center_coordinate;
+  center_coordinate.f0 = center_coordinate_f0;
+  center_coordinate.f1 = center_coordinate_f1;
+  return MKCoordinateRegionMakeWithDistance(center_coordinate, latitudinal_meters, longitudinal_meters).f1;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKCoordinateRegionMakeWithDistance_f2(double center_coordinate_f0, double center_coordinate_f1, double latitudinal_meters, double longitudinal_meters) {
-  return MKCoordinateRegionMakeWithDistance(center_coordinate_f0, center_coordinate_f1, latitudinal_meters, longitudinal_meters).f2;
+  objc2_struct_CLLocationCoordinate2D center_coordinate;
+  center_coordinate.f0 = center_coordinate_f0;
+  center_coordinate.f1 = center_coordinate_f1;
+  return MKCoordinateRegionMakeWithDistance(center_coordinate, latitudinal_meters, longitudinal_meters).f2;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKCoordinateRegionMakeWithDistance_f3(double center_coordinate_f0, double center_coordinate_f1, double latitudinal_meters, double longitudinal_meters) {
-  return MKCoordinateRegionMakeWithDistance(center_coordinate_f0, center_coordinate_f1, latitudinal_meters, longitudinal_meters).f3;
+  objc2_struct_CLLocationCoordinate2D center_coordinate;
+  center_coordinate.f0 = center_coordinate_f0;
+  center_coordinate.f1 = center_coordinate_f1;
+  return MKCoordinateRegionMakeWithDistance(center_coordinate, latitudinal_meters, longitudinal_meters).f3;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKCoordinateRegionMakeWithDistance_pack(double center_coordinate_f0, double center_coordinate_f1, double latitudinal_meters, double longitudinal_meters) {
+  objc2_struct_CLLocationCoordinate2D center_coordinate;
+  center_coordinate.f0 = center_coordinate_f0;
+  center_coordinate.f1 = center_coordinate_f1;
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
-  objc2_struct_anon4d s = MKCoordinateRegionMakeWithDistance(center_coordinate_f0, center_coordinate_f1, latitudinal_meters, longitudinal_meters);
+  objc2_struct_anon4d s = MKCoordinateRegionMakeWithDistance(center_coordinate, latitudinal_meters, longitudinal_meters);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -11379,18 +9090,27 @@ double objc2_MKCoordinateRegionMakeWithDistance_pack(double center_coordinate_f0
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MKMapPointForCoordinate_f0(double coordinate_f0, double coordinate_f1) {
-  return MKMapPointForCoordinate(coordinate_f0, coordinate_f1).f0;
+  objc2_struct_CLLocationCoordinate2D coordinate;
+  coordinate.f0 = coordinate_f0;
+  coordinate.f1 = coordinate_f1;
+  return MKMapPointForCoordinate(coordinate).f0;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapPointForCoordinate_f1(double coordinate_f0, double coordinate_f1) {
-  return MKMapPointForCoordinate(coordinate_f0, coordinate_f1).f1;
+  objc2_struct_CLLocationCoordinate2D coordinate;
+  coordinate.f0 = coordinate_f0;
+  coordinate.f1 = coordinate_f1;
+  return MKMapPointForCoordinate(coordinate).f1;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKMapPointForCoordinate_pack(double coordinate_f0, double coordinate_f1) {
+  objc2_struct_CLLocationCoordinate2D coordinate;
+  coordinate.f0 = coordinate_f0;
+  coordinate.f1 = coordinate_f1;
   objc2_set_lane_f64(1, 0.0);
-  objc2_struct_anon2d s = MKMapPointForCoordinate(coordinate_f0, coordinate_f1);
+  objc2_struct_anon2d s = MKMapPointForCoordinate(coordinate);
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
 }
@@ -11398,18 +9118,27 @@ double objc2_MKMapPointForCoordinate_pack(double coordinate_f0, double coordinat
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MKCoordinateForMapPoint_f0(double map_point_f0, double map_point_f1) {
-  return MKCoordinateForMapPoint(map_point_f0, map_point_f1).f0;
+  objc2_struct_anon2d map_point;
+  map_point.f0 = map_point_f0;
+  map_point.f1 = map_point_f1;
+  return MKCoordinateForMapPoint(map_point).f0;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKCoordinateForMapPoint_f1(double map_point_f0, double map_point_f1) {
-  return MKCoordinateForMapPoint(map_point_f0, map_point_f1).f1;
+  objc2_struct_anon2d map_point;
+  map_point.f0 = map_point_f0;
+  map_point.f1 = map_point_f1;
+  return MKCoordinateForMapPoint(map_point).f1;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MKCoordinateForMapPoint_pack(double map_point_f0, double map_point_f1) {
+  objc2_struct_anon2d map_point;
+  map_point.f0 = map_point_f0;
+  map_point.f1 = map_point_f1;
   objc2_set_lane_f64(1, 0.0);
-  objc2_struct_CLLocationCoordinate2D s = MKCoordinateForMapPoint(map_point_f0, map_point_f1);
+  objc2_struct_CLLocationCoordinate2D s = MKCoordinateForMapPoint(map_point);
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
 }
@@ -11417,7 +9146,13 @@ double objc2_MKCoordinateForMapPoint_pack(double map_point_f0, double map_point_
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MKMetersBetweenMapPoints(double a_f0, double a_f1, double b_f0, double b_f1) {
-  return MKMetersBetweenMapPoints(a_f0, a_f1, b_f0, b_f1);
+  objc2_struct_anon2d a;
+  a.f0 = a_f0;
+  a.f1 = a_f1;
+  objc2_struct_anon2d b;
+  b.f0 = b_f0;
+  b.f1 = b_f1;
+  return MKMetersBetweenMapPoints(a, b);
 }
 
 ///|
@@ -11733,7 +9468,10 @@ int32_t objc2_MKMapRectContainsPoint(double rect_f0, double rect_f1, double rect
   rect.f1 = rect_f1;
   rect.f2 = rect_f2;
   rect.f3 = rect_f3;
-  return MKMapRectContainsPoint(rect, point_f0, point_f1);
+  objc2_struct_anon2d point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
+  return MKMapRectContainsPoint(rect, point);
 }
 
 ///|

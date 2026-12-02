@@ -19,20 +19,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -60,13 +91,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_ERR_VOID }
 #define OBJC2_END_CATCH_ZERO(ty) }
 #define OBJC2_END_CATCH_VOID }
-#endif
-
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
 #endif
 
 typedef struct {
@@ -133,12 +157,7 @@ void *objc2_hop_strdup(const char *s);
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_NCWidgetProviding_widgetMarginInsetsForProposedMarginInsets__f0(void *obj, double default_margin_inset_f0, double default_margin_inset_f1, double default_margin_inset_f2, double default_margin_inset_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("widgetMarginInsetsForProposedMarginInsets:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("widgetMarginInsetsForProposedMarginInsets:", widgetMarginInsetsForProposedMarginInsets:);
   objc2_struct_NSEdgeInsets default_margin_inset;
   default_margin_inset.f0 = default_margin_inset_f0;
   default_margin_inset.f1 = default_margin_inset_f1;
@@ -146,18 +165,13 @@ double objc2_NCWidgetProviding_widgetMarginInsetsForProposedMarginInsets__f0(voi
   default_margin_inset.f3 = default_margin_inset_f3;
   OBJC2_TRY
   typedef objc2_struct_NSEdgeInsets (*Send)(void *, void *, objc2_struct_NSEdgeInsets);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, default_margin_inset).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_NSEdgeInsets, Send, objc2_unwrap(obj), objc2_s_, default_margin_inset).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_NCWidgetProviding_widgetMarginInsetsForProposedMarginInsets__f1(void *obj, double default_margin_inset_f0, double default_margin_inset_f1, double default_margin_inset_f2, double default_margin_inset_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("widgetMarginInsetsForProposedMarginInsets:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("widgetMarginInsetsForProposedMarginInsets:", widgetMarginInsetsForProposedMarginInsets:);
   objc2_struct_NSEdgeInsets default_margin_inset;
   default_margin_inset.f0 = default_margin_inset_f0;
   default_margin_inset.f1 = default_margin_inset_f1;
@@ -165,18 +179,13 @@ double objc2_NCWidgetProviding_widgetMarginInsetsForProposedMarginInsets__f1(voi
   default_margin_inset.f3 = default_margin_inset_f3;
   OBJC2_TRY
   typedef objc2_struct_NSEdgeInsets (*Send)(void *, void *, objc2_struct_NSEdgeInsets);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, default_margin_inset).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_NSEdgeInsets, Send, objc2_unwrap(obj), objc2_s_, default_margin_inset).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_NCWidgetProviding_widgetMarginInsetsForProposedMarginInsets__f2(void *obj, double default_margin_inset_f0, double default_margin_inset_f1, double default_margin_inset_f2, double default_margin_inset_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("widgetMarginInsetsForProposedMarginInsets:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("widgetMarginInsetsForProposedMarginInsets:", widgetMarginInsetsForProposedMarginInsets:);
   objc2_struct_NSEdgeInsets default_margin_inset;
   default_margin_inset.f0 = default_margin_inset_f0;
   default_margin_inset.f1 = default_margin_inset_f1;
@@ -184,18 +193,13 @@ double objc2_NCWidgetProviding_widgetMarginInsetsForProposedMarginInsets__f2(voi
   default_margin_inset.f3 = default_margin_inset_f3;
   OBJC2_TRY
   typedef objc2_struct_NSEdgeInsets (*Send)(void *, void *, objc2_struct_NSEdgeInsets);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, default_margin_inset).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_NSEdgeInsets, Send, objc2_unwrap(obj), objc2_s_, default_margin_inset).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_NCWidgetProviding_widgetMarginInsetsForProposedMarginInsets__f3(void *obj, double default_margin_inset_f0, double default_margin_inset_f1, double default_margin_inset_f2, double default_margin_inset_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("widgetMarginInsetsForProposedMarginInsets:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("widgetMarginInsetsForProposedMarginInsets:", widgetMarginInsetsForProposedMarginInsets:);
   objc2_struct_NSEdgeInsets default_margin_inset;
   default_margin_inset.f0 = default_margin_inset_f0;
   default_margin_inset.f1 = default_margin_inset_f1;
@@ -203,18 +207,13 @@ double objc2_NCWidgetProviding_widgetMarginInsetsForProposedMarginInsets__f3(voi
   default_margin_inset.f3 = default_margin_inset_f3;
   OBJC2_TRY
   typedef objc2_struct_NSEdgeInsets (*Send)(void *, void *, objc2_struct_NSEdgeInsets);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, default_margin_inset).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_NSEdgeInsets, Send, objc2_unwrap(obj), objc2_s_, default_margin_inset).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_NCWidgetProviding_widgetMarginInsetsForProposedMarginInsets__pack(void *obj, double default_margin_inset_f0, double default_margin_inset_f1, double default_margin_inset_f2, double default_margin_inset_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("widgetMarginInsetsForProposedMarginInsets:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("widgetMarginInsetsForProposedMarginInsets:", widgetMarginInsetsForProposedMarginInsets:);
   objc2_struct_NSEdgeInsets default_margin_inset;
   default_margin_inset.f0 = default_margin_inset_f0;
   default_margin_inset.f1 = default_margin_inset_f1;
@@ -225,7 +224,7 @@ double objc2_NCWidgetProviding_widgetMarginInsetsForProposedMarginInsets__pack(v
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_NSEdgeInsets (*Send)(void *, void *, objc2_struct_NSEdgeInsets);
-  objc2_struct_NSEdgeInsets s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, default_margin_inset);
+  objc2_struct_NSEdgeInsets s = OBJC2_SEND_STRUCT(objc2_struct_NSEdgeInsets, Send, objc2_unwrap(obj), objc2_s_, default_margin_inset);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -236,74 +235,52 @@ double objc2_NCWidgetProviding_widgetMarginInsetsForProposedMarginInsets__pack(v
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NCWidgetProviding_widgetActiveDisplayModeDidChange_withMaximumSize_(void *obj, int64_t active_display_mode, double max_size_f0, double max_size_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("widgetActiveDisplayModeDidChange:withMaximumSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("widgetActiveDisplayModeDidChange:withMaximumSize:", widgetActiveDisplayModeDidChange:withMaximumSize:);
+  objc2_struct_CGSize max_size;
+  max_size.f0 = max_size_f0;
+  max_size.f1 = max_size_f1;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int64_t, double, double);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, active_display_mode, max_size_f0, max_size_f1);
+  typedef void (*Send)(void *, void *, int64_t, objc2_struct_CGSize);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, active_display_mode, max_size);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NCWidgetListViewController_viewControllerAtRow_makeIfNecessary_(void *obj, int64_t row, int32_t make_if_necesary) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("viewControllerAtRow:makeIfNecessary:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("viewControllerAtRow:makeIfNecessary:", viewControllerAtRow:makeIfNecessary:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)row, (objc2_BOOL)make_if_necesary), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)row, (objc2_BOOL)(make_if_necesary != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_NSExtensionContext_NotificationCenter_widgetMaximumSizeForDisplayMode__f0(void *obj, int64_t display_mode) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("widgetMaximumSizeForDisplayMode:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("widgetMaximumSizeForDisplayMode:", widgetMaximumSizeForDisplayMode:);
   OBJC2_TRY
   typedef objc2_struct_CGSize (*Send)(void *, void *, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, display_mode).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGSize, Send, objc2_unwrap(obj), objc2_s_, display_mode).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_NSExtensionContext_NotificationCenter_widgetMaximumSizeForDisplayMode__f1(void *obj, int64_t display_mode) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("widgetMaximumSizeForDisplayMode:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("widgetMaximumSizeForDisplayMode:", widgetMaximumSizeForDisplayMode:);
   OBJC2_TRY
   typedef objc2_struct_CGSize (*Send)(void *, void *, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, display_mode).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGSize, Send, objc2_unwrap(obj), objc2_s_, display_mode).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_NSExtensionContext_NotificationCenter_widgetMaximumSizeForDisplayMode__pack(void *obj, int64_t display_mode) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("widgetMaximumSizeForDisplayMode:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("widgetMaximumSizeForDisplayMode:", widgetMaximumSizeForDisplayMode:);
   objc2_set_lane_f64(1, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGSize (*Send)(void *, void *, int64_t);
-  objc2_struct_CGSize s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, display_mode);
+  objc2_struct_CGSize s = OBJC2_SEND_STRUCT(objc2_struct_CGSize, Send, objc2_unwrap(obj), objc2_s_, display_mode);
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
   OBJC2_END_CATCH_RET(0.0)
@@ -378,20 +355,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -419,13 +427,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_ERR_VOID }
 #define OBJC2_END_CATCH_ZERO(ty) }
 #define OBJC2_END_CATCH_VOID }
-#endif
-
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
 #endif
 
 typedef struct {
@@ -492,12 +493,7 @@ void *objc2_hop_strdup(const char *s);
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_NCWidgetProviding_widgetMarginInsetsForProposedMarginInsets__f0(void *obj, double default_margin_insets_f0, double default_margin_insets_f1, double default_margin_insets_f2, double default_margin_insets_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("widgetMarginInsetsForProposedMarginInsets:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("widgetMarginInsetsForProposedMarginInsets:", widgetMarginInsetsForProposedMarginInsets:);
   objc2_struct_UIEdgeInsets default_margin_insets;
   default_margin_insets.f0 = default_margin_insets_f0;
   default_margin_insets.f1 = default_margin_insets_f1;
@@ -505,18 +501,13 @@ double objc2_NCWidgetProviding_widgetMarginInsetsForProposedMarginInsets__f0(voi
   default_margin_insets.f3 = default_margin_insets_f3;
   OBJC2_TRY
   typedef objc2_struct_UIEdgeInsets (*Send)(void *, void *, objc2_struct_UIEdgeInsets);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, default_margin_insets).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_UIEdgeInsets, Send, objc2_unwrap(obj), objc2_s_, default_margin_insets).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_NCWidgetProviding_widgetMarginInsetsForProposedMarginInsets__f1(void *obj, double default_margin_insets_f0, double default_margin_insets_f1, double default_margin_insets_f2, double default_margin_insets_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("widgetMarginInsetsForProposedMarginInsets:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("widgetMarginInsetsForProposedMarginInsets:", widgetMarginInsetsForProposedMarginInsets:);
   objc2_struct_UIEdgeInsets default_margin_insets;
   default_margin_insets.f0 = default_margin_insets_f0;
   default_margin_insets.f1 = default_margin_insets_f1;
@@ -524,18 +515,13 @@ double objc2_NCWidgetProviding_widgetMarginInsetsForProposedMarginInsets__f1(voi
   default_margin_insets.f3 = default_margin_insets_f3;
   OBJC2_TRY
   typedef objc2_struct_UIEdgeInsets (*Send)(void *, void *, objc2_struct_UIEdgeInsets);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, default_margin_insets).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_UIEdgeInsets, Send, objc2_unwrap(obj), objc2_s_, default_margin_insets).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_NCWidgetProviding_widgetMarginInsetsForProposedMarginInsets__f2(void *obj, double default_margin_insets_f0, double default_margin_insets_f1, double default_margin_insets_f2, double default_margin_insets_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("widgetMarginInsetsForProposedMarginInsets:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("widgetMarginInsetsForProposedMarginInsets:", widgetMarginInsetsForProposedMarginInsets:);
   objc2_struct_UIEdgeInsets default_margin_insets;
   default_margin_insets.f0 = default_margin_insets_f0;
   default_margin_insets.f1 = default_margin_insets_f1;
@@ -543,18 +529,13 @@ double objc2_NCWidgetProviding_widgetMarginInsetsForProposedMarginInsets__f2(voi
   default_margin_insets.f3 = default_margin_insets_f3;
   OBJC2_TRY
   typedef objc2_struct_UIEdgeInsets (*Send)(void *, void *, objc2_struct_UIEdgeInsets);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, default_margin_insets).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_UIEdgeInsets, Send, objc2_unwrap(obj), objc2_s_, default_margin_insets).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_NCWidgetProviding_widgetMarginInsetsForProposedMarginInsets__f3(void *obj, double default_margin_insets_f0, double default_margin_insets_f1, double default_margin_insets_f2, double default_margin_insets_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("widgetMarginInsetsForProposedMarginInsets:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("widgetMarginInsetsForProposedMarginInsets:", widgetMarginInsetsForProposedMarginInsets:);
   objc2_struct_UIEdgeInsets default_margin_insets;
   default_margin_insets.f0 = default_margin_insets_f0;
   default_margin_insets.f1 = default_margin_insets_f1;
@@ -562,18 +543,13 @@ double objc2_NCWidgetProviding_widgetMarginInsetsForProposedMarginInsets__f3(voi
   default_margin_insets.f3 = default_margin_insets_f3;
   OBJC2_TRY
   typedef objc2_struct_UIEdgeInsets (*Send)(void *, void *, objc2_struct_UIEdgeInsets);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, default_margin_insets).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_UIEdgeInsets, Send, objc2_unwrap(obj), objc2_s_, default_margin_insets).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_NCWidgetProviding_widgetMarginInsetsForProposedMarginInsets__pack(void *obj, double default_margin_insets_f0, double default_margin_insets_f1, double default_margin_insets_f2, double default_margin_insets_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("widgetMarginInsetsForProposedMarginInsets:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("widgetMarginInsetsForProposedMarginInsets:", widgetMarginInsetsForProposedMarginInsets:);
   objc2_struct_UIEdgeInsets default_margin_insets;
   default_margin_insets.f0 = default_margin_insets_f0;
   default_margin_insets.f1 = default_margin_insets_f1;
@@ -584,7 +560,7 @@ double objc2_NCWidgetProviding_widgetMarginInsetsForProposedMarginInsets__pack(v
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_UIEdgeInsets (*Send)(void *, void *, objc2_struct_UIEdgeInsets);
-  objc2_struct_UIEdgeInsets s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, default_margin_insets);
+  objc2_struct_UIEdgeInsets s = OBJC2_SEND_STRUCT(objc2_struct_UIEdgeInsets, Send, objc2_unwrap(obj), objc2_s_, default_margin_insets);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -595,74 +571,52 @@ double objc2_NCWidgetProviding_widgetMarginInsetsForProposedMarginInsets__pack(v
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NCWidgetProviding_widgetActiveDisplayModeDidChange_withMaximumSize_(void *obj, int64_t active_display_mode, double max_size_f0, double max_size_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("widgetActiveDisplayModeDidChange:withMaximumSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("widgetActiveDisplayModeDidChange:withMaximumSize:", widgetActiveDisplayModeDidChange:withMaximumSize:);
+  objc2_struct_CGSize max_size;
+  max_size.f0 = max_size_f0;
+  max_size.f1 = max_size_f1;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int64_t, double, double);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, active_display_mode, max_size_f0, max_size_f1);
+  typedef void (*Send)(void *, void *, int64_t, objc2_struct_CGSize);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, active_display_mode, max_size);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NCWidgetListViewController_viewControllerAtRow_makeIfNecessary_(void *obj, int64_t row, int32_t make_if_necesary) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("viewControllerAtRow:makeIfNecessary:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("viewControllerAtRow:makeIfNecessary:", viewControllerAtRow:makeIfNecessary:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)row, (objc2_BOOL)make_if_necesary), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)row, (objc2_BOOL)(make_if_necesary != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_NSExtensionContext_NotificationCenter_widgetMaximumSizeForDisplayMode__f0(void *obj, int64_t display_mode) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("widgetMaximumSizeForDisplayMode:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("widgetMaximumSizeForDisplayMode:", widgetMaximumSizeForDisplayMode:);
   OBJC2_TRY
   typedef objc2_struct_CGSize (*Send)(void *, void *, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, display_mode).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGSize, Send, objc2_unwrap(obj), objc2_s_, display_mode).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_NSExtensionContext_NotificationCenter_widgetMaximumSizeForDisplayMode__f1(void *obj, int64_t display_mode) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("widgetMaximumSizeForDisplayMode:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("widgetMaximumSizeForDisplayMode:", widgetMaximumSizeForDisplayMode:);
   OBJC2_TRY
   typedef objc2_struct_CGSize (*Send)(void *, void *, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, display_mode).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGSize, Send, objc2_unwrap(obj), objc2_s_, display_mode).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_NSExtensionContext_NotificationCenter_widgetMaximumSizeForDisplayMode__pack(void *obj, int64_t display_mode) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("widgetMaximumSizeForDisplayMode:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("widgetMaximumSizeForDisplayMode:", widgetMaximumSizeForDisplayMode:);
   objc2_set_lane_f64(1, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGSize (*Send)(void *, void *, int64_t);
-  objc2_struct_CGSize s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, display_mode);
+  objc2_struct_CGSize s = OBJC2_SEND_STRUCT(objc2_struct_CGSize, Send, objc2_unwrap(obj), objc2_s_, display_mode);
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
   OBJC2_END_CATCH_RET(0.0)

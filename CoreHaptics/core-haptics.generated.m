@@ -15,20 +15,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -58,21 +89,9 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
-
 MOONBIT_FFI_EXPORT
 int32_t objc2_CHHapticPatternPlayer_startAtTime_error_(void *obj, double time) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("startAtTime:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("startAtTime:error:", startAtTime:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, double, void **);
@@ -85,12 +104,7 @@ int32_t objc2_CHHapticPatternPlayer_startAtTime_error_(void *obj, double time) {
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_CHHapticPatternPlayer_stopAtTime_error_(void *obj, double time) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("stopAtTime:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("stopAtTime:error:", stopAtTime:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, double, void **);
@@ -103,12 +117,7 @@ int32_t objc2_CHHapticPatternPlayer_stopAtTime_error_(void *obj, double time) {
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_CHHapticPatternPlayer_sendParameters_atTime_error_(void *obj, void *parameters, double time) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sendParameters:atTime:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sendParameters:atTime:error:", sendParameters:atTime:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, double, void **);
@@ -121,12 +130,7 @@ int32_t objc2_CHHapticPatternPlayer_sendParameters_atTime_error_(void *obj, void
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_CHHapticPatternPlayer_scheduleParameterCurve_atTime_error_(void *obj, void *parameter_curve, double time) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("scheduleParameterCurve:atTime:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("scheduleParameterCurve:atTime:error:", scheduleParameterCurve:atTime:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, double, void **);
@@ -139,12 +143,7 @@ int32_t objc2_CHHapticPatternPlayer_scheduleParameterCurve_atTime_error_(void *o
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_CHHapticAdvancedPatternPlayer_pauseAtTime_error_(void *obj, double time) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("pauseAtTime:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("pauseAtTime:error:", pauseAtTime:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, double, void **);
@@ -157,12 +156,7 @@ int32_t objc2_CHHapticAdvancedPatternPlayer_pauseAtTime_error_(void *obj, double
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_CHHapticAdvancedPatternPlayer_resumeAtTime_error_(void *obj, double time) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("resumeAtTime:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("resumeAtTime:error:", resumeAtTime:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, double, void **);
@@ -175,12 +169,7 @@ int32_t objc2_CHHapticAdvancedPatternPlayer_resumeAtTime_error_(void *obj, doubl
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_CHHapticAdvancedPatternPlayer_seekToOffset_error_(void *obj, double offset_time) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("seekToOffset:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("seekToOffset:error:", seekToOffset:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, double, void **);
@@ -193,12 +182,7 @@ int32_t objc2_CHHapticAdvancedPatternPlayer_seekToOffset_error_(void *obj, doubl
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CHHapticEventParameter_initWithParameterID_value_(void *obj, void *parameter_id, double value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithParameterID:value:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithParameterID:value:", initWithParameterID:value:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, float);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(parameter_id), (float)value), OBJC2_FAMILY_INIT);
@@ -208,12 +192,7 @@ void *objc2_CHHapticEventParameter_initWithParameterID_value_(void *obj, void *p
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CHHapticDynamicParameter_initWithParameterID_value_relativeTime_(void *obj, void *parameter_id, double value, double time) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithParameterID:value:relativeTime:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithParameterID:value:relativeTime:", initWithParameterID:value:relativeTime:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, float, double);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(parameter_id), (float)value, time), OBJC2_FAMILY_INIT);
@@ -223,12 +202,7 @@ void *objc2_CHHapticDynamicParameter_initWithParameterID_value_relativeTime_(voi
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CHHapticParameterCurveControlPoint_initWithRelativeTime_value_(void *obj, double time, double value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithRelativeTime:value:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithRelativeTime:value:", initWithRelativeTime:value:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, double, float);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, time, (float)value), OBJC2_FAMILY_INIT);
@@ -238,12 +212,7 @@ void *objc2_CHHapticParameterCurveControlPoint_initWithRelativeTime_value_(void 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CHHapticParameterCurve_initWithParameterID_controlPoints_relativeTime_(void *obj, void *parameter_id, void *control_points, double relative_time) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithParameterID:controlPoints:relativeTime:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithParameterID:controlPoints:relativeTime:", initWithParameterID:controlPoints:relativeTime:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, double);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(parameter_id), objc2_unwrap(control_points), relative_time), OBJC2_FAMILY_INIT);
@@ -253,12 +222,7 @@ void *objc2_CHHapticParameterCurve_initWithParameterID_controlPoints_relativeTim
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CHHapticEvent_initWithEventType_parameters_relativeTime_(void *obj, void *type_, void *event_params, double time) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithEventType:parameters:relativeTime:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithEventType:parameters:relativeTime:", initWithEventType:parameters:relativeTime:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, double);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(type_), objc2_unwrap(event_params), time), OBJC2_FAMILY_INIT);
@@ -268,12 +232,7 @@ void *objc2_CHHapticEvent_initWithEventType_parameters_relativeTime_(void *obj, 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CHHapticEvent_initWithEventType_parameters_relativeTime_duration_(void *obj, void *type_, void *event_params, double time, double duration) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithEventType:parameters:relativeTime:duration:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithEventType:parameters:relativeTime:duration:", initWithEventType:parameters:relativeTime:duration:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, double, double);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(type_), objc2_unwrap(event_params), time, duration), OBJC2_FAMILY_INIT);
@@ -283,12 +242,7 @@ void *objc2_CHHapticEvent_initWithEventType_parameters_relativeTime_duration_(vo
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CHHapticEvent_initWithAudioResourceID_parameters_relativeTime_(void *obj, int64_t res_id, void *event_params, double time) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithAudioResourceID:parameters:relativeTime:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithAudioResourceID:parameters:relativeTime:", initWithAudioResourceID:parameters:relativeTime:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, void *, double);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, (uint64_t)res_id, objc2_unwrap(event_params), time), OBJC2_FAMILY_INIT);
@@ -298,12 +252,7 @@ void *objc2_CHHapticEvent_initWithAudioResourceID_parameters_relativeTime_(void 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CHHapticEvent_initWithAudioResourceID_parameters_relativeTime_duration_(void *obj, int64_t res_id, void *event_params, double time, double duration) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithAudioResourceID:parameters:relativeTime:duration:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithAudioResourceID:parameters:relativeTime:duration:", initWithAudioResourceID:parameters:relativeTime:duration:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, void *, double, double);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, (uint64_t)res_id, objc2_unwrap(event_params), time, duration), OBJC2_FAMILY_INIT);

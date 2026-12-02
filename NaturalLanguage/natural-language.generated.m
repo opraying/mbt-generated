@@ -15,20 +15,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -56,13 +87,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_ERR_VOID }
 #define OBJC2_END_CATCH_ZERO(ty) }
 #define OBJC2_END_CATCH_VOID }
-#endif
-
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
 #endif
 
 typedef struct {
@@ -124,27 +148,17 @@ void *objc2_hop_strdup(const char *s);
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_NLEmbedding_distanceBetweenString_andString_distanceType_(void *obj, void *first_string, void *second_string, int64_t distance_type) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("distanceBetweenString:andString:distanceType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("distanceBetweenString:andString:distanceType:", distanceBetweenString:andString:distanceType:);
   OBJC2_TRY
   typedef double (*Send)(void *, void *, void *, void *, int64_t);
-  return ((Send)OBJC2_MSGSEND_FPRET)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(first_string), objc2_unwrap(second_string), distance_type);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(first_string), objc2_unwrap(second_string), distance_type);
   OBJC2_END_CATCH_RET(0.0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NLEmbedding_enumerateNeighborsForString_maximumCount_distanceType_usingBlock_(void *obj, void *string, int64_t max_count, int64_t distance_type, void *block) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("enumerateNeighborsForString:maximumCount:distanceType:usingBlock:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("enumerateNeighborsForString:maximumCount:distanceType:usingBlock:", enumerateNeighborsForString:maximumCount:distanceType:usingBlock:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t, int64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(string), (uint64_t)max_count, distance_type, objc2_unwrap(block));
@@ -154,12 +168,7 @@ void objc2_NLEmbedding_enumerateNeighborsForString_maximumCount_distanceType_usi
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NLEmbedding_enumerateNeighborsForString_maximumCount_maximumDistance_distanceType_usingBlock_(void *obj, void *string, int64_t max_count, double max_distance, int64_t distance_type, void *block) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("enumerateNeighborsForString:maximumCount:maximumDistance:distanceType:usingBlock:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("enumerateNeighborsForString:maximumCount:maximumDistance:distanceType:usingBlock:", enumerateNeighborsForString:maximumCount:maximumDistance:distanceType:usingBlock:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t, double, int64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(string), (uint64_t)max_count, max_distance, distance_type, objc2_unwrap(block));
@@ -169,27 +178,17 @@ void objc2_NLEmbedding_enumerateNeighborsForString_maximumCount_maximumDistance_
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NLEmbedding_neighborsForString_maximumCount_maximumDistance_distanceType_(void *obj, void *string, int64_t max_count, double max_distance, int64_t distance_type) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("neighborsForString:maximumCount:maximumDistance:distanceType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("neighborsForString:maximumCount:maximumDistance:distanceType:", neighborsForString:maximumCount:maximumDistance:distanceType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, double, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(string), (uint64_t)max_count, max_distance, distance_type), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(string), (uint64_t)max_count, max_distance, distance_type)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_NLEmbedding_getVector_forString_(void *obj, void *vector, void *string) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getVector:forString:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getVector:forString:", getVector:forString:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, vector, objc2_unwrap(string)) ? 1 : 0;
@@ -199,12 +198,7 @@ int32_t objc2_NLEmbedding_getVector_forString_(void *obj, void *vector, void *st
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NLEmbedding_enumerateNeighborsForVector_maximumCount_distanceType_usingBlock_(void *obj, void *vector, int64_t max_count, int64_t distance_type, void *block) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("enumerateNeighborsForVector:maximumCount:distanceType:usingBlock:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("enumerateNeighborsForVector:maximumCount:distanceType:usingBlock:", enumerateNeighborsForVector:maximumCount:distanceType:usingBlock:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t, int64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(vector), (uint64_t)max_count, distance_type, objc2_unwrap(block));
@@ -214,12 +208,7 @@ void objc2_NLEmbedding_enumerateNeighborsForVector_maximumCount_distanceType_usi
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NLEmbedding_enumerateNeighborsForVector_maximumCount_maximumDistance_distanceType_usingBlock_(void *obj, void *vector, int64_t max_count, double max_distance, int64_t distance_type, void *block) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("enumerateNeighborsForVector:maximumCount:maximumDistance:distanceType:usingBlock:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("enumerateNeighborsForVector:maximumCount:maximumDistance:distanceType:usingBlock:", enumerateNeighborsForVector:maximumCount:maximumDistance:distanceType:usingBlock:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t, double, int64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(vector), (uint64_t)max_count, max_distance, distance_type, objc2_unwrap(block));
@@ -229,15 +218,10 @@ void objc2_NLEmbedding_enumerateNeighborsForVector_maximumCount_maximumDistance_
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NLEmbedding_neighborsForVector_maximumCount_maximumDistance_distanceType_(void *obj, void *vector, int64_t max_count, double max_distance, int64_t distance_type) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("neighborsForVector:maximumCount:maximumDistance:distanceType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("neighborsForVector:maximumCount:maximumDistance:distanceType:", neighborsForVector:maximumCount:maximumDistance:distanceType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, double, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(vector), (uint64_t)max_count, max_distance, distance_type), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(vector), (uint64_t)max_count, max_distance, distance_type)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -250,12 +234,7 @@ int32_t objc2_NLEmbedding_writeEmbeddingForDictionary_language_revision_toURL_er
     objc2_c_ = (void *)objc_getClass("NLEmbedding");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("writeEmbeddingForDictionary:language:revision:toURL:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("writeEmbeddingForDictionary:language:revision:toURL:error:", writeEmbeddingForDictionary:language:revision:toURL:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void *, uint64_t, void *, void **);
@@ -268,44 +247,29 @@ int32_t objc2_NLEmbedding_writeEmbeddingForDictionary_language_revision_toURL_er
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NLTokenizer_tokenRangeAtIndex__location(void *obj, int64_t character_index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tokenRangeAtIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tokenRangeAtIndex:", tokenRangeAtIndex:);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, uint64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)character_index).location;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)character_index).location;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NLTokenizer_tokenRangeAtIndex__length(void *obj, int64_t character_index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tokenRangeAtIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tokenRangeAtIndex:", tokenRangeAtIndex:);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, uint64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)character_index).length;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)character_index).length;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NLTokenizer_tokenRangeAtIndex__pack(void *obj, int64_t character_index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tokenRangeAtIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tokenRangeAtIndex:", tokenRangeAtIndex:);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, uint64_t);
-  objc2_struct__NSRange s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)character_index);
+  objc2_struct__NSRange s = OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)character_index);
   objc2_set_lane_i64(1, (int64_t)(s.length));
   return (int64_t)(s.location);
   OBJC2_END_CATCH_RET(0)
@@ -314,44 +278,38 @@ int64_t objc2_NLTokenizer_tokenRangeAtIndex__pack(void *obj, int64_t character_i
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NLTokenizer_tokenRangeForRange__location(void *obj, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tokenRangeForRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tokenRangeForRange:", tokenRangeForRange:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef objc2_struct__NSRange (*Send)(void *, void *, int64_t, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range_location, range_length).location;
+  typedef objc2_struct__NSRange (*Send)(void *, void *, objc2_struct__NSRange);
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, range).location;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NLTokenizer_tokenRangeForRange__length(void *obj, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tokenRangeForRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tokenRangeForRange:", tokenRangeForRange:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef objc2_struct__NSRange (*Send)(void *, void *, int64_t, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range_location, range_length).length;
+  typedef objc2_struct__NSRange (*Send)(void *, void *, objc2_struct__NSRange);
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, range).length;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NLTokenizer_tokenRangeForRange__pack(void *obj, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tokenRangeForRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tokenRangeForRange:", tokenRangeForRange:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
-  typedef objc2_struct__NSRange (*Send)(void *, void *, int64_t, int64_t);
-  objc2_struct__NSRange s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range_location, range_length);
+  typedef objc2_struct__NSRange (*Send)(void *, void *, objc2_struct__NSRange);
+  objc2_struct__NSRange s = OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, range);
   objc2_set_lane_i64(1, (int64_t)(s.length));
   return (int64_t)(s.location);
   OBJC2_END_CATCH_RET(0)
@@ -360,22 +318,17 @@ int64_t objc2_NLTokenizer_tokenRangeForRange__pack(void *obj, int64_t range_loca
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NLContextualEmbeddingResult_tokenVectorAtIndex_tokenRange_(void *obj, int64_t character_index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tokenVectorAtIndex:tokenRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tokenVectorAtIndex:tokenRange:", tokenVectorAtIndex:tokenRange:);
   objc2_struct__NSRange token_range;
   __builtin_memset(&token_range, 0, sizeof(token_range));
   objc2_set_lane_i64(0, (int64_t)(token_range.location));
   objc2_set_lane_i64(1, (int64_t)(token_range.length));
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, void *);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)character_index, (void *)&token_range);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)character_index, (void *)&token_range));
   objc2_set_lane_i64(0, (int64_t)(token_range.location));
   objc2_set_lane_i64(1, (int64_t)(token_range.length));
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -388,12 +341,7 @@ int32_t objc2_NLGazetteer_writeGazetteerForDictionary_language_toURL_error_(void
     objc2_c_ = (void *)objc_getClass("NLGazetteer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("writeGazetteerForDictionary:language:toURL:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("writeGazetteerForDictionary:language:toURL:error:", writeGazetteerForDictionary:language:toURL:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void *, void *, void **);
@@ -412,12 +360,7 @@ int64_t objc2_NLModelConfiguration_currentRevisionForType_(int64_t type_) {
     objc2_c_ = (void *)objc_getClass("NLModelConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("currentRevisionForType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("currentRevisionForType:", currentRevisionForType:);
   OBJC2_TRY
   typedef uint64_t (*Send)(void *, void *, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, type_);
@@ -427,44 +370,29 @@ int64_t objc2_NLModelConfiguration_currentRevisionForType_(int64_t type_) {
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NLTagger_tokenRangeAtIndex_unit__location(void *obj, int64_t character_index, int64_t unit) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tokenRangeAtIndex:unit:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tokenRangeAtIndex:unit:", tokenRangeAtIndex:unit:);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, uint64_t, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)character_index, unit).location;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)character_index, unit).location;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NLTagger_tokenRangeAtIndex_unit__length(void *obj, int64_t character_index, int64_t unit) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tokenRangeAtIndex:unit:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tokenRangeAtIndex:unit:", tokenRangeAtIndex:unit:);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, uint64_t, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)character_index, unit).length;
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)character_index, unit).length;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NLTagger_tokenRangeAtIndex_unit__pack(void *obj, int64_t character_index, int64_t unit) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tokenRangeAtIndex:unit:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tokenRangeAtIndex:unit:", tokenRangeAtIndex:unit:);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct__NSRange (*Send)(void *, void *, uint64_t, int64_t);
-  objc2_struct__NSRange s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)character_index, unit);
+  objc2_struct__NSRange s = OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)character_index, unit);
   objc2_set_lane_i64(1, (int64_t)(s.length));
   return (int64_t)(s.location);
   OBJC2_END_CATCH_RET(0)
@@ -473,44 +401,38 @@ int64_t objc2_NLTagger_tokenRangeAtIndex_unit__pack(void *obj, int64_t character
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NLTagger_tokenRangeForRange_unit__location(void *obj, int64_t range_location, int64_t range_length, int64_t unit) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tokenRangeForRange:unit:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tokenRangeForRange:unit:", tokenRangeForRange:unit:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef objc2_struct__NSRange (*Send)(void *, void *, int64_t, int64_t, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range_location, range_length, unit).location;
+  typedef objc2_struct__NSRange (*Send)(void *, void *, objc2_struct__NSRange, int64_t);
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, range, unit).location;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NLTagger_tokenRangeForRange_unit__length(void *obj, int64_t range_location, int64_t range_length, int64_t unit) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tokenRangeForRange:unit:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tokenRangeForRange:unit:", tokenRangeForRange:unit:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef objc2_struct__NSRange (*Send)(void *, void *, int64_t, int64_t, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range_location, range_length, unit).length;
+  typedef objc2_struct__NSRange (*Send)(void *, void *, objc2_struct__NSRange, int64_t);
+  return OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, range, unit).length;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_NLTagger_tokenRangeForRange_unit__pack(void *obj, int64_t range_location, int64_t range_length, int64_t unit) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tokenRangeForRange:unit:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tokenRangeForRange:unit:", tokenRangeForRange:unit:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
-  typedef objc2_struct__NSRange (*Send)(void *, void *, int64_t, int64_t, int64_t);
-  objc2_struct__NSRange s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range_location, range_length, unit);
+  typedef objc2_struct__NSRange (*Send)(void *, void *, objc2_struct__NSRange, int64_t);
+  objc2_struct__NSRange s = OBJC2_SEND_STRUCT(objc2_struct__NSRange, Send, objc2_unwrap(obj), objc2_s_, range, unit);
   objc2_set_lane_i64(1, (int64_t)(s.length));
   return (int64_t)(s.location);
   OBJC2_END_CATCH_RET(0)
@@ -519,77 +441,63 @@ int64_t objc2_NLTagger_tokenRangeForRange_unit__pack(void *obj, int64_t range_lo
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_NLTagger_enumerateTagsInRange_unit_scheme_options_usingBlock_(void *obj, int64_t range_location, int64_t range_length, int64_t unit, void *scheme, int64_t options, void *block) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("enumerateTagsInRange:unit:scheme:options:usingBlock:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("enumerateTagsInRange:unit:scheme:options:usingBlock:", enumerateTagsInRange:unit:scheme:options:usingBlock:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int64_t, int64_t, int64_t, void *, uint64_t, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range_location, range_length, unit, objc2_unwrap(scheme), (uint64_t)options, objc2_unwrap(block));
+  typedef void (*Send)(void *, void *, objc2_struct__NSRange, int64_t, void *, uint64_t, void *);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range, unit, objc2_unwrap(scheme), (uint64_t)options, objc2_unwrap(block));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NLTagger_tagAtIndex_unit_scheme_tokenRange_(void *obj, int64_t character_index, int64_t unit, void *scheme) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tagAtIndex:unit:scheme:tokenRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tagAtIndex:unit:scheme:tokenRange:", tagAtIndex:unit:scheme:tokenRange:);
   objc2_struct__NSRange token_range;
   __builtin_memset(&token_range, 0, sizeof(token_range));
   objc2_set_lane_i64(0, (int64_t)(token_range.location));
   objc2_set_lane_i64(1, (int64_t)(token_range.length));
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, int64_t, void *, void *);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)character_index, unit, objc2_unwrap(scheme), (void *)&token_range);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)character_index, unit, objc2_unwrap(scheme), (void *)&token_range));
   objc2_set_lane_i64(0, (int64_t)(token_range.location));
   objc2_set_lane_i64(1, (int64_t)(token_range.length));
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NLTagger_tagsInRange_unit_scheme_options_tokenRanges_(void *obj, int64_t range_location, int64_t range_length, int64_t unit, void *scheme, int64_t options, void *token_ranges) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tagsInRange:unit:scheme:options:tokenRanges:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tagsInRange:unit:scheme:options:tokenRanges:", tagsInRange:unit:scheme:options:tokenRanges:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   void *out_slot_0 = objc2_unwrap(token_ranges);
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, int64_t, int64_t, int64_t, void *, uint64_t, void **);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range_location, range_length, unit, objc2_unwrap(scheme), (uint64_t)options, &out_slot_0);
+  typedef void * (*Send)(void *, void *, objc2_struct__NSRange, int64_t, void *, uint64_t, void **);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, range, unit, objc2_unwrap(scheme), (uint64_t)options, &out_slot_0));
   objc2_stash_out_id(0, out_slot_0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NLTagger_tagHypothesesAtIndex_unit_scheme_maximumCount_tokenRange_(void *obj, int64_t character_index, int64_t unit, void *scheme, int64_t maximum_count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tagHypothesesAtIndex:unit:scheme:maximumCount:tokenRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tagHypothesesAtIndex:unit:scheme:maximumCount:tokenRange:", tagHypothesesAtIndex:unit:scheme:maximumCount:tokenRange:);
   objc2_struct__NSRange token_range;
   __builtin_memset(&token_range, 0, sizeof(token_range));
   objc2_set_lane_i64(0, (int64_t)(token_range.location));
   objc2_set_lane_i64(1, (int64_t)(token_range.length));
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, int64_t, void *, uint64_t, void *);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)character_index, unit, objc2_unwrap(scheme), (uint64_t)maximum_count, (void *)&token_range);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)character_index, unit, objc2_unwrap(scheme), (uint64_t)maximum_count, (void *)&token_range));
   objc2_set_lane_i64(0, (int64_t)(token_range.location));
   objc2_set_lane_i64(1, (int64_t)(token_range.length));
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_RET(0)
 }
 

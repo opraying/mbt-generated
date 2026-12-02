@@ -17,20 +17,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -60,33 +91,26 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
-
 typedef struct {
   uint16_t f0;
   uint16_t f1;
 } objc2_struct_anon_SS;
 
 ///|
-static objc2_struct_anon_SS objc2_send_struct_anon_SS(void *obj, const char *sel) {
+static objc2_struct_anon_SS objc2_send_struct_anon_SS(void *obj, void *sel) {
   OBJC2_TRY
   typedef objc2_struct_anon_SS (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel));
+  return OBJC2_SEND_STRUCT(objc2_struct_anon_SS, Send, objc2_unwrap(obj), sel);
   OBJC2_END_CATCH_ZERO(objc2_struct_anon_SS)
 }
 
-static void objc2_send_void_struct_anon_SS(void *obj, const char *sel, int32_t f0, int32_t f1) {
+static void objc2_send_void_struct_anon_SS(void *obj, void *sel, int32_t f0, int32_t f1) {
   objc2_struct_anon_SS s;
   s.f0 = (uint16_t)f0;
   s.f1 = (uint16_t)f1;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, objc2_struct_anon_SS);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel), s);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), sel, s);
   OBJC2_END_CATCH_VOID
 }
 
@@ -173,12 +197,7 @@ static void *objc2_wk_PGCopyOptionROMURL;
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_PGDevice_mmioWriteAtOffset_value_(void *obj, int64_t offset, int32_t value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mmioWriteAtOffset:value:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mmioWriteAtOffset:value:", mmioWriteAtOffset:value:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, int32_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)offset, value);
@@ -188,12 +207,7 @@ void objc2_PGDevice_mmioWriteAtOffset_value_(void *obj, int64_t offset, int32_t 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PGDevice_newDisplayWithDescriptor_port_serialNum_(void *obj, void *descriptor, int64_t port, int32_t serial_num) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("newDisplayWithDescriptor:port:serialNum:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("newDisplayWithDescriptor:port:serialNum:", newDisplayWithDescriptor:port:serialNum:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, int32_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(descriptor), (uint64_t)port, serial_num), OBJC2_FAMILY_NEW);
@@ -203,18 +217,18 @@ void *objc2_PGDevice_newDisplayWithDescriptor_port_serialNum_(void *obj, void *d
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_PGDisplay_cursorPosition_f0(void *obj) {
-  return (int32_t)objc2_send_struct_anon_SS(obj, "cursorPosition").f0;
+  return (int32_t)objc2_send_struct_anon_SS(obj, OBJC2_SEL("cursorPosition", cursorPosition)).f0;
 }
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_PGDisplay_cursorPosition_f1(void *obj) {
-  return (int32_t)objc2_send_struct_anon_SS(obj, "cursorPosition").f1;
+  return (int32_t)objc2_send_struct_anon_SS(obj, OBJC2_SEL("cursorPosition", cursorPosition)).f1;
 }
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_PGDisplay_cursorPosition_pack(void *obj) {
   objc2_set_lane_i64(1, 0);
-  objc2_struct_anon_SS s = objc2_send_struct_anon_SS(obj, "cursorPosition");
+  objc2_struct_anon_SS s = objc2_send_struct_anon_SS(obj, OBJC2_SEL("cursorPosition", cursorPosition));
   objc2_set_lane_i64(1, (int64_t)(int32_t)((int32_t)s.f1));
   return (int32_t)((int32_t)s.f0);
 }
@@ -222,12 +236,7 @@ int32_t objc2_PGDisplay_cursorPosition_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_PGDisplay_encodeCurrentFrameToCommandBuffer_texture_region_(void *obj, void *command_buffer, void *texture, int64_t region_f0, int64_t region_f1, int64_t region_f2, int64_t region_f3, int64_t region_f4, int64_t region_f5) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("encodeCurrentFrameToCommandBuffer:texture:region:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("encodeCurrentFrameToCommandBuffer:texture:region:", encodeCurrentFrameToCommandBuffer:texture:region:);
   objc2_struct_MTLRegion region;
   region.f0 = region_f0;
   region.f1 = region_f1;
@@ -244,18 +253,18 @@ int32_t objc2_PGDisplay_encodeCurrentFrameToCommandBuffer_texture_region_(void *
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_PGDisplayMode_sizeInPixels_f0(void *obj) {
-  return (int32_t)objc2_send_struct_anon_SS(obj, "sizeInPixels").f0;
+  return (int32_t)objc2_send_struct_anon_SS(obj, OBJC2_SEL("sizeInPixels", sizeInPixels)).f0;
 }
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_PGDisplayMode_sizeInPixels_f1(void *obj) {
-  return (int32_t)objc2_send_struct_anon_SS(obj, "sizeInPixels").f1;
+  return (int32_t)objc2_send_struct_anon_SS(obj, OBJC2_SEL("sizeInPixels", sizeInPixels)).f1;
 }
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_PGDisplayMode_sizeInPixels_pack(void *obj) {
   objc2_set_lane_i64(1, 0);
-  objc2_struct_anon_SS s = objc2_send_struct_anon_SS(obj, "sizeInPixels");
+  objc2_struct_anon_SS s = objc2_send_struct_anon_SS(obj, OBJC2_SEL("sizeInPixels", sizeInPixels));
   objc2_set_lane_i64(1, (int64_t)(int32_t)((int32_t)s.f1));
   return (int32_t)((int32_t)s.f0);
 }
@@ -263,12 +272,7 @@ int32_t objc2_PGDisplayMode_sizeInPixels_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_PGDisplayMode_initWithSizeInPixels_refreshRateInHz_(void *obj, int32_t size_in_pixels_f0, int32_t size_in_pixels_f1, double refresh_rate_in_hz) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithSizeInPixels:refreshRateInHz:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithSizeInPixels:refreshRateInHz:", initWithSizeInPixels:refreshRateInHz:);
   objc2_struct_anon_SS size_in_pixels;
   size_in_pixels.f0 = (uint16_t)size_in_pixels_f0;
   size_in_pixels.f1 = (uint16_t)size_in_pixels_f1;

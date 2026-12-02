@@ -17,20 +17,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -58,13 +89,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_ERR_VOID }
 #define OBJC2_END_CATCH_ZERO(ty) }
 #define OBJC2_END_CATCH_VOID }
-#endif
-
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
 #endif
 
 /* MoonBit-closure Blocks (Objc2Runtime/runtime.h; Objc2Tools/emit_block_gen.mbt). */
@@ -190,15 +214,10 @@ void *objc2_MLCDevice_deviceWithType_selectsMultipleComputeDevices_(int32_t type
     objc2_c_ = (void *)objc_getClass("MLCDevice");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("deviceWithType:selectsMultipleComputeDevices:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("deviceWithType:selectsMultipleComputeDevices:", deviceWithType:selectsMultipleComputeDevices:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, type_, (objc2_BOOL)selects_multiple_compute_devices), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, type_, (objc2_BOOL)(selects_multiple_compute_devices != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -211,15 +230,10 @@ void *objc2_MLCTensor_tensorWithShape_randomInitializerType_dataType_(void *shap
     objc2_c_ = (void *)objc_getClass("MLCTensor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tensorWithShape:randomInitializerType:dataType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tensorWithShape:randomInitializerType:dataType:", tensorWithShape:randomInitializerType:dataType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, int32_t, int32_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(shape), random_initializer_type, data_type), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(shape), random_initializer_type, data_type)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -232,15 +246,10 @@ void *objc2_MLCTensor_tensorWithShape_data_dataType_(void *shape, void *data, in
     objc2_c_ = (void *)objc_getClass("MLCTensor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tensorWithShape:data:dataType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tensorWithShape:data:dataType:", tensorWithShape:data:dataType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, int32_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(shape), objc2_unwrap(data), data_type), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(shape), objc2_unwrap(data), data_type)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -253,15 +262,10 @@ void *objc2_MLCTensor_tensorWithShape_fillWithData_dataType_(void *shape, void *
     objc2_c_ = (void *)objc_getClass("MLCTensor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tensorWithShape:fillWithData:dataType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tensorWithShape:fillWithData:dataType:", tensorWithShape:fillWithData:dataType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, int32_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(shape), objc2_unwrap(fill_data), data_type), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(shape), objc2_unwrap(fill_data), data_type)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -274,15 +278,10 @@ void *objc2_MLCTensor_tensorWithWidth_height_featureChannelCount_batchSize_fillW
     objc2_c_ = (void *)objc_getClass("MLCTensor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tensorWithWidth:height:featureChannelCount:batchSize:fillWithData:dataType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tensorWithWidth:height:featureChannelCount:batchSize:fillWithData:dataType:", tensorWithWidth:height:featureChannelCount:batchSize:fillWithData:dataType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, uint64_t, uint64_t, uint64_t, float, int32_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)width, (uint64_t)height, (uint64_t)feature_channel_count, (uint64_t)batch_size, (float)fill_data, data_type), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)width, (uint64_t)height, (uint64_t)feature_channel_count, (uint64_t)batch_size, (float)fill_data, data_type)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -295,15 +294,10 @@ void *objc2_MLCTensor_tensorWithWidth_height_featureChannelCount_batchSize_rando
     objc2_c_ = (void *)objc_getClass("MLCTensor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tensorWithWidth:height:featureChannelCount:batchSize:randomInitializerType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tensorWithWidth:height:featureChannelCount:batchSize:randomInitializerType:", tensorWithWidth:height:featureChannelCount:batchSize:randomInitializerType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, uint64_t, uint64_t, uint64_t, int32_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)width, (uint64_t)height, (uint64_t)feature_channel_count, (uint64_t)batch_size, random_initializer_type), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)width, (uint64_t)height, (uint64_t)feature_channel_count, (uint64_t)batch_size, random_initializer_type)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -316,15 +310,10 @@ void *objc2_MLCTensor_tensorWithWidth_height_featureChannelCount_batchSize_data_
     objc2_c_ = (void *)objc_getClass("MLCTensor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tensorWithWidth:height:featureChannelCount:batchSize:data:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tensorWithWidth:height:featureChannelCount:batchSize:data:", tensorWithWidth:height:featureChannelCount:batchSize:data:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, uint64_t, uint64_t, uint64_t, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)width, (uint64_t)height, (uint64_t)feature_channel_count, (uint64_t)batch_size, objc2_unwrap(data)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)width, (uint64_t)height, (uint64_t)feature_channel_count, (uint64_t)batch_size, objc2_unwrap(data))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -337,15 +326,10 @@ void *objc2_MLCTensor_tensorWithWidth_height_featureChannelCount_batchSize_data_
     objc2_c_ = (void *)objc_getClass("MLCTensor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tensorWithWidth:height:featureChannelCount:batchSize:data:dataType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tensorWithWidth:height:featureChannelCount:batchSize:data:dataType:", tensorWithWidth:height:featureChannelCount:batchSize:data:dataType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, uint64_t, uint64_t, uint64_t, void *, int32_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)width, (uint64_t)height, (uint64_t)feature_channel_count, (uint64_t)batch_size, objc2_unwrap(data), data_type), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)width, (uint64_t)height, (uint64_t)feature_channel_count, (uint64_t)batch_size, objc2_unwrap(data), data_type)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -358,15 +342,10 @@ void *objc2_MLCTensor_tensorWithSequenceLength_featureChannelCount_batchSize_(in
     objc2_c_ = (void *)objc_getClass("MLCTensor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tensorWithSequenceLength:featureChannelCount:batchSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tensorWithSequenceLength:featureChannelCount:batchSize:", tensorWithSequenceLength:featureChannelCount:batchSize:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, uint64_t, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)sequence_length, (uint64_t)feature_channel_count, (uint64_t)batch_size), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)sequence_length, (uint64_t)feature_channel_count, (uint64_t)batch_size)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -379,15 +358,10 @@ void *objc2_MLCTensor_tensorWithSequenceLength_featureChannelCount_batchSize_ran
     objc2_c_ = (void *)objc_getClass("MLCTensor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tensorWithSequenceLength:featureChannelCount:batchSize:randomInitializerType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tensorWithSequenceLength:featureChannelCount:batchSize:randomInitializerType:", tensorWithSequenceLength:featureChannelCount:batchSize:randomInitializerType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, uint64_t, uint64_t, int32_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)sequence_length, (uint64_t)feature_channel_count, (uint64_t)batch_size, random_initializer_type), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)sequence_length, (uint64_t)feature_channel_count, (uint64_t)batch_size, random_initializer_type)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -400,15 +374,10 @@ void *objc2_MLCTensor_tensorWithSequenceLength_featureChannelCount_batchSize_dat
     objc2_c_ = (void *)objc_getClass("MLCTensor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tensorWithSequenceLength:featureChannelCount:batchSize:data:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tensorWithSequenceLength:featureChannelCount:batchSize:data:", tensorWithSequenceLength:featureChannelCount:batchSize:data:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, uint64_t, uint64_t, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)sequence_length, (uint64_t)feature_channel_count, (uint64_t)batch_size, objc2_unwrap(data)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)sequence_length, (uint64_t)feature_channel_count, (uint64_t)batch_size, objc2_unwrap(data))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -421,15 +390,10 @@ void *objc2_MLCTensor_tensorWithSequenceLengths_sortedSequences_featureChannelCo
     objc2_c_ = (void *)objc_getClass("MLCTensor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tensorWithSequenceLengths:sortedSequences:featureChannelCount:batchSize:randomInitializerType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tensorWithSequenceLengths:sortedSequences:featureChannelCount:batchSize:randomInitializerType:", tensorWithSequenceLengths:sortedSequences:featureChannelCount:batchSize:randomInitializerType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, objc2_BOOL, uint64_t, uint64_t, int32_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(sequence_lengths), (objc2_BOOL)sorted_sequences, (uint64_t)feature_channel_count, (uint64_t)batch_size, random_initializer_type), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(sequence_lengths), (objc2_BOOL)(sorted_sequences != 0), (uint64_t)feature_channel_count, (uint64_t)batch_size, random_initializer_type)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -442,75 +406,50 @@ void *objc2_MLCTensor_tensorWithSequenceLengths_sortedSequences_featureChannelCo
     objc2_c_ = (void *)objc_getClass("MLCTensor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tensorWithSequenceLengths:sortedSequences:featureChannelCount:batchSize:data:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tensorWithSequenceLengths:sortedSequences:featureChannelCount:batchSize:data:", tensorWithSequenceLengths:sortedSequences:featureChannelCount:batchSize:data:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, objc2_BOOL, uint64_t, uint64_t, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(sequence_lengths), (objc2_BOOL)sorted_sequences, (uint64_t)feature_channel_count, (uint64_t)batch_size, objc2_unwrap(data)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(sequence_lengths), (objc2_BOOL)(sorted_sequences != 0), (uint64_t)feature_channel_count, (uint64_t)batch_size, objc2_unwrap(data))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_MLCTensor_copyDataFromDeviceMemoryToBytes_length_synchronizeWithDevice_(void *obj, void *bytes, int64_t length, int32_t synchronize_with_device) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("copyDataFromDeviceMemoryToBytes:length:synchronizeWithDevice:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("copyDataFromDeviceMemoryToBytes:length:synchronizeWithDevice:", copyDataFromDeviceMemoryToBytes:length:synchronizeWithDevice:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, uint64_t, objc2_BOOL);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, bytes, (uint64_t)length, (objc2_BOOL)synchronize_with_device) ? 1 : 0;
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, bytes, (uint64_t)length, (objc2_BOOL)(synchronize_with_device != 0)) ? 1 : 0;
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MLCTensor_tensorByQuantizingToType_scale_bias_(void *obj, int32_t type_, double scale, int64_t bias) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tensorByQuantizingToType:scale:bias:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tensorByQuantizingToType:scale:bias:", tensorByQuantizingToType:scale:bias:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, float, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, type_, (float)scale, bias), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, type_, (float)scale, bias)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MLCTensor_tensorByQuantizingToType_scale_bias_axis_(void *obj, int32_t type_, void *scale, void *bias, int64_t axis) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tensorByQuantizingToType:scale:bias:axis:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tensorByQuantizingToType:scale:bias:axis:", tensorByQuantizingToType:scale:bias:axis:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, void *, void *, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, type_, objc2_unwrap(scale), objc2_unwrap(bias), axis), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, type_, objc2_unwrap(scale), objc2_unwrap(bias), axis)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MLCTensor_tensorByDequantizingToType_scale_bias_axis_(void *obj, int32_t type_, void *scale, void *bias, int64_t axis) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tensorByDequantizingToType:scale:bias:axis:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tensorByDequantizingToType:scale:bias:axis:", tensorByDequantizingToType:scale:bias:axis:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, void *, void *, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, type_, objc2_unwrap(scale), objc2_unwrap(bias), axis), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, type_, objc2_unwrap(scale), objc2_unwrap(bias), axis)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -523,72 +462,47 @@ void *objc2_MLCTensorData_dataWithBytesNoCopy_length_deallocator_(void *bytes, i
     objc2_c_ = (void *)objc_getClass("MLCTensorData");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("dataWithBytesNoCopy:length:deallocator:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("dataWithBytesNoCopy:length:deallocator:", dataWithBytesNoCopy:length:deallocator:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, bytes, (uint64_t)length, objc2_unwrap(deallocator)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, bytes, (uint64_t)length, objc2_unwrap(deallocator))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MLCGraph_scatterWithDimension_source_indices_copyFrom_reductionType_(void *obj, int64_t dimension, void *source, void *indices, void *copy_from, int32_t reduction_type) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("scatterWithDimension:source:indices:copyFrom:reductionType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("scatterWithDimension:source:indices:copyFrom:reductionType:", scatterWithDimension:source:indices:copyFrom:reductionType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, void *, void *, void *, int32_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)dimension, objc2_unwrap(source), objc2_unwrap(indices), objc2_unwrap(copy_from), reduction_type), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)dimension, objc2_unwrap(source), objc2_unwrap(indices), objc2_unwrap(copy_from), reduction_type)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_MLCGraph_bindAndWriteData_forInputs_toDevice_batchSize_synchronous_(void *obj, void *inputs_data, void *input_tensors, void *device, int64_t batch_size, int32_t synchronous) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("bindAndWriteData:forInputs:toDevice:batchSize:synchronous:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("bindAndWriteData:forInputs:toDevice:batchSize:synchronous:", bindAndWriteData:forInputs:toDevice:batchSize:synchronous:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void *, void *, uint64_t, objc2_BOOL);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(inputs_data), objc2_unwrap(input_tensors), objc2_unwrap(device), (uint64_t)batch_size, (objc2_BOOL)synchronous) ? 1 : 0;
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(inputs_data), objc2_unwrap(input_tensors), objc2_unwrap(device), (uint64_t)batch_size, (objc2_BOOL)(synchronous != 0)) ? 1 : 0;
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_MLCGraph_bindAndWriteData_forInputs_toDevice_synchronous_(void *obj, void *inputs_data, void *input_tensors, void *device, int32_t synchronous) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("bindAndWriteData:forInputs:toDevice:synchronous:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("bindAndWriteData:forInputs:toDevice:synchronous:", bindAndWriteData:forInputs:toDevice:synchronous:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void *, void *, objc2_BOOL);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(inputs_data), objc2_unwrap(input_tensors), objc2_unwrap(device), (objc2_BOOL)synchronous) ? 1 : 0;
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(inputs_data), objc2_unwrap(input_tensors), objc2_unwrap(device), (objc2_BOOL)(synchronous != 0)) ? 1 : 0;
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_MLCTrainingGraph_compileWithOptions_device_(void *obj, int64_t options, void *device) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("compileWithOptions:device:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("compileWithOptions:device:", compileWithOptions:device:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, uint64_t, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)options, objc2_unwrap(device)) ? 1 : 0;
@@ -598,12 +512,7 @@ int32_t objc2_MLCTrainingGraph_compileWithOptions_device_(void *obj, int64_t opt
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_MLCTrainingGraph_compileWithOptions_device_inputTensors_inputTensorsData_(void *obj, int64_t options, void *device, void *input_tensors, void *input_tensors_data) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("compileWithOptions:device:inputTensors:inputTensorsData:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("compileWithOptions:device:inputTensors:inputTensorsData:", compileWithOptions:device:inputTensors:inputTensorsData:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, uint64_t, void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)options, objc2_unwrap(device), objc2_unwrap(input_tensors), objc2_unwrap(input_tensors_data)) ? 1 : 0;
@@ -613,12 +522,7 @@ int32_t objc2_MLCTrainingGraph_compileWithOptions_device_inputTensors_inputTenso
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_MLCTrainingGraph_executeWithInputsData_lossLabelsData_lossLabelWeightsData_batchSize_options_completionHandler_(void *obj, void *inputs_data, void *loss_labels_data, void *loss_label_weights_data, int64_t batch_size, int64_t options, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("executeWithInputsData:lossLabelsData:lossLabelWeightsData:batchSize:options:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("executeWithInputsData:lossLabelsData:lossLabelWeightsData:batchSize:options:completionHandler:", executeWithInputsData:lossLabelsData:lossLabelWeightsData:batchSize:options:completionHandler:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void *, void *, uint64_t, uint64_t, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(inputs_data), objc2_unwrap(loss_labels_data), objc2_unwrap(loss_label_weights_data), (uint64_t)batch_size, (uint64_t)options, objc2_unwrap(completion_handler)) ? 1 : 0;
@@ -628,12 +532,7 @@ int32_t objc2_MLCTrainingGraph_executeWithInputsData_lossLabelsData_lossLabelWei
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_MLCTrainingGraph_executeWithInputsData_lossLabelsData_lossLabelWeightsData_outputsData_batchSize_options_completionHandler_(void *obj, void *inputs_data, void *loss_labels_data, void *loss_label_weights_data, void *outputs_data, int64_t batch_size, int64_t options, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("executeWithInputsData:lossLabelsData:lossLabelWeightsData:outputsData:batchSize:options:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("executeWithInputsData:lossLabelsData:lossLabelWeightsData:outputsData:batchSize:options:completionHandler:", executeWithInputsData:lossLabelsData:lossLabelWeightsData:outputsData:batchSize:options:completionHandler:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void *, void *, void *, uint64_t, uint64_t, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(inputs_data), objc2_unwrap(loss_labels_data), objc2_unwrap(loss_label_weights_data), objc2_unwrap(outputs_data), (uint64_t)batch_size, (uint64_t)options, objc2_unwrap(completion_handler)) ? 1 : 0;
@@ -643,12 +542,7 @@ int32_t objc2_MLCTrainingGraph_executeWithInputsData_lossLabelsData_lossLabelWei
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_MLCTrainingGraph_executeForwardWithBatchSize_options_completionHandler_(void *obj, int64_t batch_size, int64_t options, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("executeForwardWithBatchSize:options:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("executeForwardWithBatchSize:options:completionHandler:", executeForwardWithBatchSize:options:completionHandler:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, uint64_t, uint64_t, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)batch_size, (uint64_t)options, objc2_unwrap(completion_handler)) ? 1 : 0;
@@ -658,12 +552,7 @@ int32_t objc2_MLCTrainingGraph_executeForwardWithBatchSize_options_completionHan
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_MLCTrainingGraph_executeForwardWithBatchSize_options_outputsData_completionHandler_(void *obj, int64_t batch_size, int64_t options, void *outputs_data, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("executeForwardWithBatchSize:options:outputsData:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("executeForwardWithBatchSize:options:outputsData:completionHandler:", executeForwardWithBatchSize:options:outputsData:completionHandler:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, uint64_t, uint64_t, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)batch_size, (uint64_t)options, objc2_unwrap(outputs_data), objc2_unwrap(completion_handler)) ? 1 : 0;
@@ -673,12 +562,7 @@ int32_t objc2_MLCTrainingGraph_executeForwardWithBatchSize_options_outputsData_c
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_MLCTrainingGraph_executeGradientWithBatchSize_options_completionHandler_(void *obj, int64_t batch_size, int64_t options, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("executeGradientWithBatchSize:options:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("executeGradientWithBatchSize:options:completionHandler:", executeGradientWithBatchSize:options:completionHandler:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, uint64_t, uint64_t, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)batch_size, (uint64_t)options, objc2_unwrap(completion_handler)) ? 1 : 0;
@@ -688,12 +572,7 @@ int32_t objc2_MLCTrainingGraph_executeGradientWithBatchSize_options_completionHa
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_MLCTrainingGraph_executeGradientWithBatchSize_options_outputsData_completionHandler_(void *obj, int64_t batch_size, int64_t options, void *outputs_data, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("executeGradientWithBatchSize:options:outputsData:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("executeGradientWithBatchSize:options:outputsData:completionHandler:", executeGradientWithBatchSize:options:outputsData:completionHandler:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, uint64_t, uint64_t, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)batch_size, (uint64_t)options, objc2_unwrap(outputs_data), objc2_unwrap(completion_handler)) ? 1 : 0;
@@ -703,12 +582,7 @@ int32_t objc2_MLCTrainingGraph_executeGradientWithBatchSize_options_outputsData_
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_MLCTrainingGraph_executeOptimizerUpdateWithOptions_completionHandler_(void *obj, int64_t options, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("executeOptimizerUpdateWithOptions:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("executeOptimizerUpdateWithOptions:completionHandler:", executeOptimizerUpdateWithOptions:completionHandler:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, uint64_t, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)options, objc2_unwrap(completion_handler)) ? 1 : 0;
@@ -718,12 +592,7 @@ int32_t objc2_MLCTrainingGraph_executeOptimizerUpdateWithOptions_completionHandl
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_MLCInferenceGraph_compileWithOptions_device_(void *obj, int64_t options, void *device) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("compileWithOptions:device:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("compileWithOptions:device:", compileWithOptions:device:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, uint64_t, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)options, objc2_unwrap(device)) ? 1 : 0;
@@ -733,12 +602,7 @@ int32_t objc2_MLCInferenceGraph_compileWithOptions_device_(void *obj, int64_t op
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_MLCInferenceGraph_compileWithOptions_device_inputTensors_inputTensorsData_(void *obj, int64_t options, void *device, void *input_tensors, void *input_tensors_data) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("compileWithOptions:device:inputTensors:inputTensorsData:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("compileWithOptions:device:inputTensors:inputTensorsData:", compileWithOptions:device:inputTensors:inputTensorsData:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, uint64_t, void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)options, objc2_unwrap(device), objc2_unwrap(input_tensors), objc2_unwrap(input_tensors_data)) ? 1 : 0;
@@ -748,12 +612,7 @@ int32_t objc2_MLCInferenceGraph_compileWithOptions_device_inputTensors_inputTens
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_MLCInferenceGraph_executeWithInputsData_batchSize_options_completionHandler_(void *obj, void *inputs_data, int64_t batch_size, int64_t options, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("executeWithInputsData:batchSize:options:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("executeWithInputsData:batchSize:options:completionHandler:", executeWithInputsData:batchSize:options:completionHandler:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, uint64_t, uint64_t, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(inputs_data), (uint64_t)batch_size, (uint64_t)options, objc2_unwrap(completion_handler)) ? 1 : 0;
@@ -763,12 +622,7 @@ int32_t objc2_MLCInferenceGraph_executeWithInputsData_batchSize_options_completi
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_MLCInferenceGraph_executeWithInputsData_outputsData_batchSize_options_completionHandler_(void *obj, void *inputs_data, void *outputs_data, int64_t batch_size, int64_t options, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("executeWithInputsData:outputsData:batchSize:options:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("executeWithInputsData:outputsData:batchSize:options:completionHandler:", executeWithInputsData:outputsData:batchSize:options:completionHandler:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void *, uint64_t, uint64_t, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(inputs_data), objc2_unwrap(outputs_data), (uint64_t)batch_size, (uint64_t)options, objc2_unwrap(completion_handler)) ? 1 : 0;
@@ -778,12 +632,7 @@ int32_t objc2_MLCInferenceGraph_executeWithInputsData_outputsData_batchSize_opti
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_MLCInferenceGraph_executeWithInputsData_lossLabelsData_lossLabelWeightsData_batchSize_options_completionHandler_(void *obj, void *inputs_data, void *loss_labels_data, void *loss_label_weights_data, int64_t batch_size, int64_t options, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("executeWithInputsData:lossLabelsData:lossLabelWeightsData:batchSize:options:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("executeWithInputsData:lossLabelsData:lossLabelWeightsData:batchSize:options:completionHandler:", executeWithInputsData:lossLabelsData:lossLabelWeightsData:batchSize:options:completionHandler:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void *, void *, uint64_t, uint64_t, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(inputs_data), objc2_unwrap(loss_labels_data), objc2_unwrap(loss_label_weights_data), (uint64_t)batch_size, (uint64_t)options, objc2_unwrap(completion_handler)) ? 1 : 0;
@@ -793,12 +642,7 @@ int32_t objc2_MLCInferenceGraph_executeWithInputsData_lossLabelsData_lossLabelWe
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_MLCInferenceGraph_executeWithInputsData_lossLabelsData_lossLabelWeightsData_outputsData_batchSize_options_completionHandler_(void *obj, void *inputs_data, void *loss_labels_data, void *loss_label_weights_data, void *outputs_data, int64_t batch_size, int64_t options, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("executeWithInputsData:lossLabelsData:lossLabelWeightsData:outputsData:batchSize:options:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("executeWithInputsData:lossLabelsData:lossLabelWeightsData:outputsData:batchSize:options:completionHandler:", executeWithInputsData:lossLabelsData:lossLabelWeightsData:outputsData:batchSize:options:completionHandler:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void *, void *, void *, uint64_t, uint64_t, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(inputs_data), objc2_unwrap(loss_labels_data), objc2_unwrap(loss_label_weights_data), objc2_unwrap(outputs_data), (uint64_t)batch_size, (uint64_t)options, objc2_unwrap(completion_handler)) ? 1 : 0;
@@ -814,15 +658,10 @@ void *objc2_MLCActivationDescriptor_descriptorWithType_a_(int32_t activation_typ
     objc2_c_ = (void *)objc_getClass("MLCActivationDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("descriptorWithType:a:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("descriptorWithType:a:", descriptorWithType:a:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, activation_type, (float)a), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, activation_type, (float)a)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -835,15 +674,10 @@ void *objc2_MLCActivationDescriptor_descriptorWithType_a_b_(int32_t activation_t
     objc2_c_ = (void *)objc_getClass("MLCActivationDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("descriptorWithType:a:b:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("descriptorWithType:a:b:", descriptorWithType:a:b:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, float, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, activation_type, (float)a, (float)b), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, activation_type, (float)a, (float)b)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -856,15 +690,10 @@ void *objc2_MLCActivationDescriptor_descriptorWithType_a_b_c_(int32_t activation
     objc2_c_ = (void *)objc_getClass("MLCActivationDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("descriptorWithType:a:b:c:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("descriptorWithType:a:b:c:", descriptorWithType:a:b:c:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, float, float, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, activation_type, (float)a, (float)b, (float)c), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, activation_type, (float)a, (float)b, (float)c)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -877,15 +706,10 @@ void *objc2_MLCPoolingDescriptor_poolingDescriptorWithType_kernelSize_stride_(in
     objc2_c_ = (void *)objc_getClass("MLCPoolingDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("poolingDescriptorWithType:kernelSize:stride:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("poolingDescriptorWithType:kernelSize:stride:", poolingDescriptorWithType:kernelSize:stride:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, uint64_t, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, pooling_type, (uint64_t)kernel_size, (uint64_t)stride), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, pooling_type, (uint64_t)kernel_size, (uint64_t)stride)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -898,15 +722,10 @@ void *objc2_MLCPoolingDescriptor_maxPoolingDescriptorWithKernelSizes_strides_pad
     objc2_c_ = (void *)objc_getClass("MLCPoolingDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("maxPoolingDescriptorWithKernelSizes:strides:paddingPolicy:paddingSizes:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("maxPoolingDescriptorWithKernelSizes:strides:paddingPolicy:paddingSizes:", maxPoolingDescriptorWithKernelSizes:strides:paddingPolicy:paddingSizes:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, int32_t, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(kernel_sizes), objc2_unwrap(strides), padding_policy, objc2_unwrap(padding_sizes)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(kernel_sizes), objc2_unwrap(strides), padding_policy, objc2_unwrap(padding_sizes))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -919,15 +738,10 @@ void *objc2_MLCPoolingDescriptor_maxPoolingDescriptorWithKernelSizes_strides_dil
     objc2_c_ = (void *)objc_getClass("MLCPoolingDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("maxPoolingDescriptorWithKernelSizes:strides:dilationRates:paddingPolicy:paddingSizes:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("maxPoolingDescriptorWithKernelSizes:strides:dilationRates:paddingPolicy:paddingSizes:", maxPoolingDescriptorWithKernelSizes:strides:dilationRates:paddingPolicy:paddingSizes:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, int32_t, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(kernel_sizes), objc2_unwrap(strides), objc2_unwrap(dilation_rates), padding_policy, objc2_unwrap(padding_sizes)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(kernel_sizes), objc2_unwrap(strides), objc2_unwrap(dilation_rates), padding_policy, objc2_unwrap(padding_sizes))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -940,15 +754,10 @@ void *objc2_MLCPoolingDescriptor_averagePoolingDescriptorWithKernelSizes_strides
     objc2_c_ = (void *)objc_getClass("MLCPoolingDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("averagePoolingDescriptorWithKernelSizes:strides:paddingPolicy:paddingSizes:countIncludesPadding:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("averagePoolingDescriptorWithKernelSizes:strides:paddingPolicy:paddingSizes:countIncludesPadding:", averagePoolingDescriptorWithKernelSizes:strides:paddingPolicy:paddingSizes:countIncludesPadding:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, int32_t, void *, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(kernel_sizes), objc2_unwrap(strides), padding_policy, objc2_unwrap(padding_sizes), (objc2_BOOL)count_includes_padding), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(kernel_sizes), objc2_unwrap(strides), padding_policy, objc2_unwrap(padding_sizes), (objc2_BOOL)(count_includes_padding != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -961,15 +770,10 @@ void *objc2_MLCPoolingDescriptor_averagePoolingDescriptorWithKernelSizes_strides
     objc2_c_ = (void *)objc_getClass("MLCPoolingDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("averagePoolingDescriptorWithKernelSizes:strides:dilationRates:paddingPolicy:paddingSizes:countIncludesPadding:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("averagePoolingDescriptorWithKernelSizes:strides:dilationRates:paddingPolicy:paddingSizes:countIncludesPadding:", averagePoolingDescriptorWithKernelSizes:strides:dilationRates:paddingPolicy:paddingSizes:countIncludesPadding:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, int32_t, void *, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(kernel_sizes), objc2_unwrap(strides), objc2_unwrap(dilation_rates), padding_policy, objc2_unwrap(padding_sizes), (objc2_BOOL)count_includes_padding), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(kernel_sizes), objc2_unwrap(strides), objc2_unwrap(dilation_rates), padding_policy, objc2_unwrap(padding_sizes), (objc2_BOOL)(count_includes_padding != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -982,15 +786,10 @@ void *objc2_MLCPoolingDescriptor_l2NormPoolingDescriptorWithKernelSizes_strides_
     objc2_c_ = (void *)objc_getClass("MLCPoolingDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("l2NormPoolingDescriptorWithKernelSizes:strides:paddingPolicy:paddingSizes:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("l2NormPoolingDescriptorWithKernelSizes:strides:paddingPolicy:paddingSizes:", l2NormPoolingDescriptorWithKernelSizes:strides:paddingPolicy:paddingSizes:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, int32_t, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(kernel_sizes), objc2_unwrap(strides), padding_policy, objc2_unwrap(padding_sizes)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(kernel_sizes), objc2_unwrap(strides), padding_policy, objc2_unwrap(padding_sizes))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1003,15 +802,10 @@ void *objc2_MLCPoolingDescriptor_l2NormPoolingDescriptorWithKernelSizes_strides_
     objc2_c_ = (void *)objc_getClass("MLCPoolingDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("l2NormPoolingDescriptorWithKernelSizes:strides:dilationRates:paddingPolicy:paddingSizes:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("l2NormPoolingDescriptorWithKernelSizes:strides:dilationRates:paddingPolicy:paddingSizes:", l2NormPoolingDescriptorWithKernelSizes:strides:dilationRates:paddingPolicy:paddingSizes:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, int32_t, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(kernel_sizes), objc2_unwrap(strides), objc2_unwrap(dilation_rates), padding_policy, objc2_unwrap(padding_sizes)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(kernel_sizes), objc2_unwrap(strides), objc2_unwrap(dilation_rates), padding_policy, objc2_unwrap(padding_sizes))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1024,15 +818,10 @@ void *objc2_MLCConvolutionDescriptor_descriptorWithType_kernelSizes_inputFeature
     objc2_c_ = (void *)objc_getClass("MLCConvolutionDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("descriptorWithType:kernelSizes:inputFeatureChannelCount:outputFeatureChannelCount:groupCount:strides:dilationRates:paddingPolicy:paddingSizes:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("descriptorWithType:kernelSizes:inputFeatureChannelCount:outputFeatureChannelCount:groupCount:strides:dilationRates:paddingPolicy:paddingSizes:", descriptorWithType:kernelSizes:inputFeatureChannelCount:outputFeatureChannelCount:groupCount:strides:dilationRates:paddingPolicy:paddingSizes:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, void *, uint64_t, uint64_t, uint64_t, void *, void *, int32_t, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, convolution_type, objc2_unwrap(kernel_sizes), (uint64_t)input_feature_channel_count, (uint64_t)output_feature_channel_count, (uint64_t)group_count, objc2_unwrap(strides), objc2_unwrap(dilation_rates), padding_policy, objc2_unwrap(padding_sizes)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, convolution_type, objc2_unwrap(kernel_sizes), (uint64_t)input_feature_channel_count, (uint64_t)output_feature_channel_count, (uint64_t)group_count, objc2_unwrap(strides), objc2_unwrap(dilation_rates), padding_policy, objc2_unwrap(padding_sizes))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1045,15 +834,10 @@ void *objc2_MLCConvolutionDescriptor_descriptorWithKernelSizes_inputFeatureChann
     objc2_c_ = (void *)objc_getClass("MLCConvolutionDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("descriptorWithKernelSizes:inputFeatureChannelCount:outputFeatureChannelCount:strides:paddingPolicy:paddingSizes:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("descriptorWithKernelSizes:inputFeatureChannelCount:outputFeatureChannelCount:strides:paddingPolicy:paddingSizes:", descriptorWithKernelSizes:inputFeatureChannelCount:outputFeatureChannelCount:strides:paddingPolicy:paddingSizes:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, uint64_t, void *, int32_t, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(kernel_sizes), (uint64_t)input_feature_channel_count, (uint64_t)output_feature_channel_count, objc2_unwrap(strides), padding_policy, objc2_unwrap(padding_sizes)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(kernel_sizes), (uint64_t)input_feature_channel_count, (uint64_t)output_feature_channel_count, objc2_unwrap(strides), padding_policy, objc2_unwrap(padding_sizes))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1066,15 +850,10 @@ void *objc2_MLCConvolutionDescriptor_descriptorWithKernelSizes_inputFeatureChann
     objc2_c_ = (void *)objc_getClass("MLCConvolutionDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("descriptorWithKernelSizes:inputFeatureChannelCount:outputFeatureChannelCount:groupCount:strides:dilationRates:paddingPolicy:paddingSizes:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("descriptorWithKernelSizes:inputFeatureChannelCount:outputFeatureChannelCount:groupCount:strides:dilationRates:paddingPolicy:paddingSizes:", descriptorWithKernelSizes:inputFeatureChannelCount:outputFeatureChannelCount:groupCount:strides:dilationRates:paddingPolicy:paddingSizes:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, uint64_t, uint64_t, void *, void *, int32_t, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(kernel_sizes), (uint64_t)input_feature_channel_count, (uint64_t)output_feature_channel_count, (uint64_t)group_count, objc2_unwrap(strides), objc2_unwrap(dilation_rates), padding_policy, objc2_unwrap(padding_sizes)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(kernel_sizes), (uint64_t)input_feature_channel_count, (uint64_t)output_feature_channel_count, (uint64_t)group_count, objc2_unwrap(strides), objc2_unwrap(dilation_rates), padding_policy, objc2_unwrap(padding_sizes))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1087,15 +866,10 @@ void *objc2_MLCConvolutionDescriptor_convolutionTransposeDescriptorWithKernelSiz
     objc2_c_ = (void *)objc_getClass("MLCConvolutionDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convolutionTransposeDescriptorWithKernelSizes:inputFeatureChannelCount:outputFeatureChannelCount:strides:paddingPolicy:paddingSizes:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convolutionTransposeDescriptorWithKernelSizes:inputFeatureChannelCount:outputFeatureChannelCount:strides:paddingPolicy:paddingSizes:", convolutionTransposeDescriptorWithKernelSizes:inputFeatureChannelCount:outputFeatureChannelCount:strides:paddingPolicy:paddingSizes:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, uint64_t, void *, int32_t, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(kernel_sizes), (uint64_t)input_feature_channel_count, (uint64_t)output_feature_channel_count, objc2_unwrap(strides), padding_policy, objc2_unwrap(padding_sizes)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(kernel_sizes), (uint64_t)input_feature_channel_count, (uint64_t)output_feature_channel_count, objc2_unwrap(strides), padding_policy, objc2_unwrap(padding_sizes))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1108,15 +882,10 @@ void *objc2_MLCConvolutionDescriptor_convolutionTransposeDescriptorWithKernelSiz
     objc2_c_ = (void *)objc_getClass("MLCConvolutionDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convolutionTransposeDescriptorWithKernelSizes:inputFeatureChannelCount:outputFeatureChannelCount:groupCount:strides:dilationRates:paddingPolicy:paddingSizes:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convolutionTransposeDescriptorWithKernelSizes:inputFeatureChannelCount:outputFeatureChannelCount:groupCount:strides:dilationRates:paddingPolicy:paddingSizes:", convolutionTransposeDescriptorWithKernelSizes:inputFeatureChannelCount:outputFeatureChannelCount:groupCount:strides:dilationRates:paddingPolicy:paddingSizes:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, uint64_t, uint64_t, void *, void *, int32_t, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(kernel_sizes), (uint64_t)input_feature_channel_count, (uint64_t)output_feature_channel_count, (uint64_t)group_count, objc2_unwrap(strides), objc2_unwrap(dilation_rates), padding_policy, objc2_unwrap(padding_sizes)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(kernel_sizes), (uint64_t)input_feature_channel_count, (uint64_t)output_feature_channel_count, (uint64_t)group_count, objc2_unwrap(strides), objc2_unwrap(dilation_rates), padding_policy, objc2_unwrap(padding_sizes))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1129,15 +898,10 @@ void *objc2_MLCConvolutionDescriptor_depthwiseConvolutionDescriptorWithKernelSiz
     objc2_c_ = (void *)objc_getClass("MLCConvolutionDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("depthwiseConvolutionDescriptorWithKernelSizes:inputFeatureChannelCount:channelMultiplier:strides:paddingPolicy:paddingSizes:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("depthwiseConvolutionDescriptorWithKernelSizes:inputFeatureChannelCount:channelMultiplier:strides:paddingPolicy:paddingSizes:", depthwiseConvolutionDescriptorWithKernelSizes:inputFeatureChannelCount:channelMultiplier:strides:paddingPolicy:paddingSizes:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, uint64_t, void *, int32_t, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(kernel_sizes), (uint64_t)input_feature_channel_count, (uint64_t)channel_multiplier, objc2_unwrap(strides), padding_policy, objc2_unwrap(padding_sizes)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(kernel_sizes), (uint64_t)input_feature_channel_count, (uint64_t)channel_multiplier, objc2_unwrap(strides), padding_policy, objc2_unwrap(padding_sizes))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1150,15 +914,10 @@ void *objc2_MLCConvolutionDescriptor_depthwiseConvolutionDescriptorWithKernelSiz
     objc2_c_ = (void *)objc_getClass("MLCConvolutionDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("depthwiseConvolutionDescriptorWithKernelSizes:inputFeatureChannelCount:channelMultiplier:strides:dilationRates:paddingPolicy:paddingSizes:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("depthwiseConvolutionDescriptorWithKernelSizes:inputFeatureChannelCount:channelMultiplier:strides:dilationRates:paddingPolicy:paddingSizes:", depthwiseConvolutionDescriptorWithKernelSizes:inputFeatureChannelCount:channelMultiplier:strides:dilationRates:paddingPolicy:paddingSizes:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, uint64_t, void *, void *, int32_t, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(kernel_sizes), (uint64_t)input_feature_channel_count, (uint64_t)channel_multiplier, objc2_unwrap(strides), objc2_unwrap(dilation_rates), padding_policy, objc2_unwrap(padding_sizes)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(kernel_sizes), (uint64_t)input_feature_channel_count, (uint64_t)channel_multiplier, objc2_unwrap(strides), objc2_unwrap(dilation_rates), padding_policy, objc2_unwrap(padding_sizes))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1171,15 +930,10 @@ void *objc2_MLCLossDescriptor_descriptorWithType_reductionType_(int32_t loss_typ
     objc2_c_ = (void *)objc_getClass("MLCLossDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("descriptorWithType:reductionType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("descriptorWithType:reductionType:", descriptorWithType:reductionType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, int32_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, loss_type, reduction_type), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, loss_type, reduction_type)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1192,15 +946,10 @@ void *objc2_MLCLossDescriptor_descriptorWithType_reductionType_weight_(int32_t l
     objc2_c_ = (void *)objc_getClass("MLCLossDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("descriptorWithType:reductionType:weight:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("descriptorWithType:reductionType:weight:", descriptorWithType:reductionType:weight:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, int32_t, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, loss_type, reduction_type, (float)weight), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, loss_type, reduction_type, (float)weight)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1213,15 +962,10 @@ void *objc2_MLCLossDescriptor_descriptorWithType_reductionType_weight_labelSmoot
     objc2_c_ = (void *)objc_getClass("MLCLossDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("descriptorWithType:reductionType:weight:labelSmoothing:classCount:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("descriptorWithType:reductionType:weight:labelSmoothing:classCount:", descriptorWithType:reductionType:weight:labelSmoothing:classCount:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, int32_t, float, float, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, loss_type, reduction_type, (float)weight, (float)label_smoothing, (uint64_t)class_count), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, loss_type, reduction_type, (float)weight, (float)label_smoothing, (uint64_t)class_count)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1234,15 +978,10 @@ void *objc2_MLCLossDescriptor_descriptorWithType_reductionType_weight_labelSmoot
     objc2_c_ = (void *)objc_getClass("MLCLossDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("descriptorWithType:reductionType:weight:labelSmoothing:classCount:epsilon:delta:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("descriptorWithType:reductionType:weight:labelSmoothing:classCount:epsilon:delta:", descriptorWithType:reductionType:weight:labelSmoothing:classCount:epsilon:delta:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, int32_t, float, float, uint64_t, float, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, loss_type, reduction_type, (float)weight, (float)label_smoothing, (uint64_t)class_count, (float)epsilon, (float)delta), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, loss_type, reduction_type, (float)weight, (float)label_smoothing, (uint64_t)class_count, (float)epsilon, (float)delta)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1255,15 +994,10 @@ void *objc2_MLCLSTMDescriptor_descriptorWithInputSize_hiddenSize_layerCount_(int
     objc2_c_ = (void *)objc_getClass("MLCLSTMDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("descriptorWithInputSize:hiddenSize:layerCount:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("descriptorWithInputSize:hiddenSize:layerCount:", descriptorWithInputSize:hiddenSize:layerCount:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, uint64_t, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)input_size, (uint64_t)hidden_size, (uint64_t)layer_count), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)input_size, (uint64_t)hidden_size, (uint64_t)layer_count)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1276,15 +1010,10 @@ void *objc2_MLCLSTMDescriptor_descriptorWithInputSize_hiddenSize_layerCount_uses
     objc2_c_ = (void *)objc_getClass("MLCLSTMDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("descriptorWithInputSize:hiddenSize:layerCount:usesBiases:isBidirectional:dropout:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("descriptorWithInputSize:hiddenSize:layerCount:usesBiases:isBidirectional:dropout:", descriptorWithInputSize:hiddenSize:layerCount:usesBiases:isBidirectional:dropout:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, uint64_t, uint64_t, objc2_BOOL, objc2_BOOL, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)input_size, (uint64_t)hidden_size, (uint64_t)layer_count, (objc2_BOOL)uses_biases, (objc2_BOOL)is_bidirectional, (float)dropout), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)input_size, (uint64_t)hidden_size, (uint64_t)layer_count, (objc2_BOOL)(uses_biases != 0), (objc2_BOOL)(is_bidirectional != 0), (float)dropout)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1297,15 +1026,10 @@ void *objc2_MLCLSTMDescriptor_descriptorWithInputSize_hiddenSize_layerCount_uses
     objc2_c_ = (void *)objc_getClass("MLCLSTMDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("descriptorWithInputSize:hiddenSize:layerCount:usesBiases:batchFirst:isBidirectional:dropout:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("descriptorWithInputSize:hiddenSize:layerCount:usesBiases:batchFirst:isBidirectional:dropout:", descriptorWithInputSize:hiddenSize:layerCount:usesBiases:batchFirst:isBidirectional:dropout:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, uint64_t, uint64_t, objc2_BOOL, objc2_BOOL, objc2_BOOL, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)input_size, (uint64_t)hidden_size, (uint64_t)layer_count, (objc2_BOOL)uses_biases, (objc2_BOOL)batch_first, (objc2_BOOL)is_bidirectional, (float)dropout), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)input_size, (uint64_t)hidden_size, (uint64_t)layer_count, (objc2_BOOL)(uses_biases != 0), (objc2_BOOL)(batch_first != 0), (objc2_BOOL)(is_bidirectional != 0), (float)dropout)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1318,15 +1042,10 @@ void *objc2_MLCLSTMDescriptor_descriptorWithInputSize_hiddenSize_layerCount_uses
     objc2_c_ = (void *)objc_getClass("MLCLSTMDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("descriptorWithInputSize:hiddenSize:layerCount:usesBiases:batchFirst:isBidirectional:returnsSequences:dropout:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("descriptorWithInputSize:hiddenSize:layerCount:usesBiases:batchFirst:isBidirectional:returnsSequences:dropout:", descriptorWithInputSize:hiddenSize:layerCount:usesBiases:batchFirst:isBidirectional:returnsSequences:dropout:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, uint64_t, uint64_t, objc2_BOOL, objc2_BOOL, objc2_BOOL, objc2_BOOL, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)input_size, (uint64_t)hidden_size, (uint64_t)layer_count, (objc2_BOOL)uses_biases, (objc2_BOOL)batch_first, (objc2_BOOL)is_bidirectional, (objc2_BOOL)returns_sequences, (float)dropout), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)input_size, (uint64_t)hidden_size, (uint64_t)layer_count, (objc2_BOOL)(uses_biases != 0), (objc2_BOOL)(batch_first != 0), (objc2_BOOL)(is_bidirectional != 0), (objc2_BOOL)(returns_sequences != 0), (float)dropout)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1339,15 +1058,10 @@ void *objc2_MLCLSTMDescriptor_descriptorWithInputSize_hiddenSize_layerCount_uses
     objc2_c_ = (void *)objc_getClass("MLCLSTMDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("descriptorWithInputSize:hiddenSize:layerCount:usesBiases:batchFirst:isBidirectional:returnsSequences:dropout:resultMode:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("descriptorWithInputSize:hiddenSize:layerCount:usesBiases:batchFirst:isBidirectional:returnsSequences:dropout:resultMode:", descriptorWithInputSize:hiddenSize:layerCount:usesBiases:batchFirst:isBidirectional:returnsSequences:dropout:resultMode:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, uint64_t, uint64_t, objc2_BOOL, objc2_BOOL, objc2_BOOL, objc2_BOOL, float, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)input_size, (uint64_t)hidden_size, (uint64_t)layer_count, (objc2_BOOL)uses_biases, (objc2_BOOL)batch_first, (objc2_BOOL)is_bidirectional, (objc2_BOOL)returns_sequences, (float)dropout, (uint64_t)result_mode), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)input_size, (uint64_t)hidden_size, (uint64_t)layer_count, (objc2_BOOL)(uses_biases != 0), (objc2_BOOL)(batch_first != 0), (objc2_BOOL)(is_bidirectional != 0), (objc2_BOOL)(returns_sequences != 0), (float)dropout, (uint64_t)result_mode)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1360,15 +1074,10 @@ void *objc2_MLCTensorDescriptor_descriptorWithShape_sequenceLengths_sortedSequen
     objc2_c_ = (void *)objc_getClass("MLCTensorDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("descriptorWithShape:sequenceLengths:sortedSequences:dataType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("descriptorWithShape:sequenceLengths:sortedSequences:dataType:", descriptorWithShape:sequenceLengths:sortedSequences:dataType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, objc2_BOOL, int32_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(shape), objc2_unwrap(sequence_lengths), (objc2_BOOL)sorted_sequences, data_type), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(shape), objc2_unwrap(sequence_lengths), (objc2_BOOL)(sorted_sequences != 0), data_type)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1381,15 +1090,10 @@ void *objc2_MLCTensorDescriptor_descriptorWithWidth_height_featureChannelCount_b
     objc2_c_ = (void *)objc_getClass("MLCTensorDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("descriptorWithWidth:height:featureChannelCount:batchSize:dataType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("descriptorWithWidth:height:featureChannelCount:batchSize:dataType:", descriptorWithWidth:height:featureChannelCount:batchSize:dataType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, uint64_t, uint64_t, uint64_t, int32_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)width, (uint64_t)height, (uint64_t)feature_channel_count, (uint64_t)batch_size, data_type), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)width, (uint64_t)height, (uint64_t)feature_channel_count, (uint64_t)batch_size, data_type)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1402,15 +1106,10 @@ void *objc2_MLCTensorDescriptor_convolutionWeightsDescriptorWithWidth_height_inp
     objc2_c_ = (void *)objc_getClass("MLCTensorDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convolutionWeightsDescriptorWithWidth:height:inputFeatureChannelCount:outputFeatureChannelCount:dataType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convolutionWeightsDescriptorWithWidth:height:inputFeatureChannelCount:outputFeatureChannelCount:dataType:", convolutionWeightsDescriptorWithWidth:height:inputFeatureChannelCount:outputFeatureChannelCount:dataType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, uint64_t, uint64_t, uint64_t, int32_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)width, (uint64_t)height, (uint64_t)input_feature_channel_count, (uint64_t)output_feature_channel_count, data_type), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)width, (uint64_t)height, (uint64_t)input_feature_channel_count, (uint64_t)output_feature_channel_count, data_type)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1423,15 +1122,10 @@ void *objc2_MLCTensorDescriptor_convolutionWeightsDescriptorWithInputFeatureChan
     objc2_c_ = (void *)objc_getClass("MLCTensorDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convolutionWeightsDescriptorWithInputFeatureChannelCount:outputFeatureChannelCount:dataType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convolutionWeightsDescriptorWithInputFeatureChannelCount:outputFeatureChannelCount:dataType:", convolutionWeightsDescriptorWithInputFeatureChannelCount:outputFeatureChannelCount:dataType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, uint64_t, int32_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)input_feature_channel_count, (uint64_t)output_feature_channel_count, data_type), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)input_feature_channel_count, (uint64_t)output_feature_channel_count, data_type)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1444,15 +1138,10 @@ void *objc2_MLCTensorDescriptor_convolutionBiasesDescriptorWithFeatureChannelCou
     objc2_c_ = (void *)objc_getClass("MLCTensorDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convolutionBiasesDescriptorWithFeatureChannelCount:dataType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convolutionBiasesDescriptorWithFeatureChannelCount:dataType:", convolutionBiasesDescriptorWithFeatureChannelCount:dataType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, int32_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)feature_channel_count, data_type), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)feature_channel_count, data_type)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1465,15 +1154,10 @@ void *objc2_MLCOptimizerDescriptor_descriptorWithLearningRate_gradientRescale_re
     objc2_c_ = (void *)objc_getClass("MLCOptimizerDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("descriptorWithLearningRate:gradientRescale:regularizationType:regularizationScale:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("descriptorWithLearningRate:gradientRescale:regularizationType:regularizationScale:", descriptorWithLearningRate:gradientRescale:regularizationType:regularizationScale:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, float, float, int32_t, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)learning_rate, (float)gradient_rescale, regularization_type, (float)regularization_scale), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)learning_rate, (float)gradient_rescale, regularization_type, (float)regularization_scale)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1486,15 +1170,10 @@ void *objc2_MLCOptimizerDescriptor_descriptorWithLearningRate_gradientRescale_ap
     objc2_c_ = (void *)objc_getClass("MLCOptimizerDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("descriptorWithLearningRate:gradientRescale:appliesGradientClipping:gradientClipMax:gradientClipMin:regularizationType:regularizationScale:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("descriptorWithLearningRate:gradientRescale:appliesGradientClipping:gradientClipMax:gradientClipMin:regularizationType:regularizationScale:", descriptorWithLearningRate:gradientRescale:appliesGradientClipping:gradientClipMax:gradientClipMin:regularizationType:regularizationScale:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, float, float, objc2_BOOL, float, float, int32_t, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)learning_rate, (float)gradient_rescale, (objc2_BOOL)applies_gradient_clipping, (float)gradient_clip_max, (float)gradient_clip_min, regularization_type, (float)regularization_scale), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)learning_rate, (float)gradient_rescale, (objc2_BOOL)(applies_gradient_clipping != 0), (float)gradient_clip_max, (float)gradient_clip_min, regularization_type, (float)regularization_scale)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1507,15 +1186,10 @@ void *objc2_MLCOptimizerDescriptor_descriptorWithLearningRate_gradientRescale_ap
     objc2_c_ = (void *)objc_getClass("MLCOptimizerDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("descriptorWithLearningRate:gradientRescale:appliesGradientClipping:gradientClippingType:gradientClipMax:gradientClipMin:maximumClippingNorm:customGlobalNorm:regularizationType:regularizationScale:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("descriptorWithLearningRate:gradientRescale:appliesGradientClipping:gradientClippingType:gradientClipMax:gradientClipMin:maximumClippingNorm:customGlobalNorm:regularizationType:regularizationScale:", descriptorWithLearningRate:gradientRescale:appliesGradientClipping:gradientClippingType:gradientClipMax:gradientClipMin:maximumClippingNorm:customGlobalNorm:regularizationType:regularizationScale:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, float, float, objc2_BOOL, int32_t, float, float, float, float, int32_t, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)learning_rate, (float)gradient_rescale, (objc2_BOOL)applies_gradient_clipping, gradient_clipping_type, (float)gradient_clip_max, (float)gradient_clip_min, (float)maximum_clipping_norm, (float)custom_global_norm, regularization_type, (float)regularization_scale), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)learning_rate, (float)gradient_rescale, (objc2_BOOL)(applies_gradient_clipping != 0), gradient_clipping_type, (float)gradient_clip_max, (float)gradient_clip_min, (float)maximum_clipping_norm, (float)custom_global_norm, regularization_type, (float)regularization_scale)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1528,15 +1202,10 @@ void *objc2_MLCMatMulDescriptor_descriptorWithAlpha_transposesX_transposesY_(dou
     objc2_c_ = (void *)objc_getClass("MLCMatMulDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("descriptorWithAlpha:transposesX:transposesY:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("descriptorWithAlpha:transposesX:transposesY:", descriptorWithAlpha:transposesX:transposesY:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, float, objc2_BOOL, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)alpha, (objc2_BOOL)transposes_x, (objc2_BOOL)transposes_y), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)alpha, (objc2_BOOL)(transposes_x != 0), (objc2_BOOL)(transposes_y != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1549,15 +1218,10 @@ void *objc2_MLCMultiheadAttentionDescriptor_descriptorWithModelDimension_keyDime
     objc2_c_ = (void *)objc_getClass("MLCMultiheadAttentionDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("descriptorWithModelDimension:keyDimension:valueDimension:headCount:dropout:hasBiases:hasAttentionBiases:addsZeroAttention:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("descriptorWithModelDimension:keyDimension:valueDimension:headCount:dropout:hasBiases:hasAttentionBiases:addsZeroAttention:", descriptorWithModelDimension:keyDimension:valueDimension:headCount:dropout:hasBiases:hasAttentionBiases:addsZeroAttention:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, uint64_t, uint64_t, uint64_t, float, objc2_BOOL, objc2_BOOL, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)model_dimension, (uint64_t)key_dimension, (uint64_t)value_dimension, (uint64_t)head_count, (float)dropout, (objc2_BOOL)has_biases, (objc2_BOOL)has_attention_biases, (objc2_BOOL)adds_zero_attention), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)model_dimension, (uint64_t)key_dimension, (uint64_t)value_dimension, (uint64_t)head_count, (float)dropout, (objc2_BOOL)(has_biases != 0), (objc2_BOOL)(has_attention_biases != 0), (objc2_BOOL)(adds_zero_attention != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1570,15 +1234,10 @@ void *objc2_MLCEmbeddingDescriptor_descriptorWithEmbeddingCount_embeddingDimensi
     objc2_c_ = (void *)objc_getClass("MLCEmbeddingDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("descriptorWithEmbeddingCount:embeddingDimension:paddingIndex:maximumNorm:pNorm:scalesGradientByFrequency:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("descriptorWithEmbeddingCount:embeddingDimension:paddingIndex:maximumNorm:pNorm:scalesGradientByFrequency:", descriptorWithEmbeddingCount:embeddingDimension:paddingIndex:maximumNorm:pNorm:scalesGradientByFrequency:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(embedding_count), objc2_unwrap(embedding_dimension), objc2_unwrap(padding_index), objc2_unwrap(maximum_norm), objc2_unwrap(p_norm), (objc2_BOOL)scales_gradient_by_frequency), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(embedding_count), objc2_unwrap(embedding_dimension), objc2_unwrap(padding_index), objc2_unwrap(maximum_norm), objc2_unwrap(p_norm), (objc2_BOOL)(scales_gradient_by_frequency != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1591,15 +1250,10 @@ void *objc2_MLCDropoutLayer_layerWithRate_seed_(double rate, int64_t seed) {
     objc2_c_ = (void *)objc_getClass("MLCDropoutLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("layerWithRate:seed:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("layerWithRate:seed:", layerWithRate:seed:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, float, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)rate, (uint64_t)seed), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)rate, (uint64_t)seed)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1612,15 +1266,10 @@ void *objc2_MLCActivationLayer_linearLayerWithScale_bias_(double scale, double b
     objc2_c_ = (void *)objc_getClass("MLCActivationLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("linearLayerWithScale:bias:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("linearLayerWithScale:bias:", linearLayerWithScale:bias:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, float, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)scale, (float)bias), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)scale, (float)bias)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1633,15 +1282,10 @@ void *objc2_MLCActivationLayer_relunLayerWithA_b_(double a, double b) {
     objc2_c_ = (void *)objc_getClass("MLCActivationLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("relunLayerWithA:b:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("relunLayerWithA:b:", relunLayerWithA:b:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, float, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)a, (float)b), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)a, (float)b)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1654,15 +1298,10 @@ void *objc2_MLCActivationLayer_thresholdLayerWithThreshold_replacement_(double t
     objc2_c_ = (void *)objc_getClass("MLCActivationLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("thresholdLayerWithThreshold:replacement:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("thresholdLayerWithThreshold:replacement:", thresholdLayerWithThreshold:replacement:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, float, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)threshold, (float)replacement), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)threshold, (float)replacement)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1675,15 +1314,10 @@ void *objc2_MLCActivationLayer_clampLayerWithMinValue_maxValue_(double min_value
     objc2_c_ = (void *)objc_getClass("MLCActivationLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("clampLayerWithMinValue:maxValue:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("clampLayerWithMinValue:maxValue:", clampLayerWithMinValue:maxValue:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, float, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)min_value, (float)max_value), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)min_value, (float)max_value)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1696,15 +1330,10 @@ void *objc2_MLCBatchNormalizationLayer_layerWithFeatureChannelCount_mean_varianc
     objc2_c_ = (void *)objc_getClass("MLCBatchNormalizationLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("layerWithFeatureChannelCount:mean:variance:beta:gamma:varianceEpsilon:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("layerWithFeatureChannelCount:mean:variance:beta:gamma:varianceEpsilon:", layerWithFeatureChannelCount:mean:variance:beta:gamma:varianceEpsilon:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, void *, void *, void *, void *, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)feature_channel_count, objc2_unwrap(mean), objc2_unwrap(variance), objc2_unwrap(beta), objc2_unwrap(gamma), (float)variance_epsilon), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)feature_channel_count, objc2_unwrap(mean), objc2_unwrap(variance), objc2_unwrap(beta), objc2_unwrap(gamma), (float)variance_epsilon)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1717,15 +1346,10 @@ void *objc2_MLCBatchNormalizationLayer_layerWithFeatureChannelCount_mean_varianc
     objc2_c_ = (void *)objc_getClass("MLCBatchNormalizationLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("layerWithFeatureChannelCount:mean:variance:beta:gamma:varianceEpsilon:momentum:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("layerWithFeatureChannelCount:mean:variance:beta:gamma:varianceEpsilon:momentum:", layerWithFeatureChannelCount:mean:variance:beta:gamma:varianceEpsilon:momentum:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, void *, void *, void *, void *, float, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)feature_channel_count, objc2_unwrap(mean), objc2_unwrap(variance), objc2_unwrap(beta), objc2_unwrap(gamma), (float)variance_epsilon, (float)momentum), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)feature_channel_count, objc2_unwrap(mean), objc2_unwrap(variance), objc2_unwrap(beta), objc2_unwrap(gamma), (float)variance_epsilon, (float)momentum)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1738,15 +1362,10 @@ void *objc2_MLCInstanceNormalizationLayer_layerWithFeatureChannelCount_beta_gamm
     objc2_c_ = (void *)objc_getClass("MLCInstanceNormalizationLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("layerWithFeatureChannelCount:beta:gamma:varianceEpsilon:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("layerWithFeatureChannelCount:beta:gamma:varianceEpsilon:", layerWithFeatureChannelCount:beta:gamma:varianceEpsilon:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, void *, void *, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)feature_channel_count, objc2_unwrap(beta), objc2_unwrap(gamma), (float)variance_epsilon), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)feature_channel_count, objc2_unwrap(beta), objc2_unwrap(gamma), (float)variance_epsilon)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1759,15 +1378,10 @@ void *objc2_MLCInstanceNormalizationLayer_layerWithFeatureChannelCount_beta_gamm
     objc2_c_ = (void *)objc_getClass("MLCInstanceNormalizationLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("layerWithFeatureChannelCount:beta:gamma:varianceEpsilon:momentum:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("layerWithFeatureChannelCount:beta:gamma:varianceEpsilon:momentum:", layerWithFeatureChannelCount:beta:gamma:varianceEpsilon:momentum:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, void *, void *, float, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)feature_channel_count, objc2_unwrap(beta), objc2_unwrap(gamma), (float)variance_epsilon, (float)momentum), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)feature_channel_count, objc2_unwrap(beta), objc2_unwrap(gamma), (float)variance_epsilon, (float)momentum)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1780,15 +1394,10 @@ void *objc2_MLCInstanceNormalizationLayer_layerWithFeatureChannelCount_mean_vari
     objc2_c_ = (void *)objc_getClass("MLCInstanceNormalizationLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("layerWithFeatureChannelCount:mean:variance:beta:gamma:varianceEpsilon:momentum:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("layerWithFeatureChannelCount:mean:variance:beta:gamma:varianceEpsilon:momentum:", layerWithFeatureChannelCount:mean:variance:beta:gamma:varianceEpsilon:momentum:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, void *, void *, void *, void *, float, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)feature_channel_count, objc2_unwrap(mean), objc2_unwrap(variance), objc2_unwrap(beta), objc2_unwrap(gamma), (float)variance_epsilon, (float)momentum), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)feature_channel_count, objc2_unwrap(mean), objc2_unwrap(variance), objc2_unwrap(beta), objc2_unwrap(gamma), (float)variance_epsilon, (float)momentum)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1801,15 +1410,10 @@ void *objc2_MLCLayerNormalizationLayer_layerWithNormalizedShape_beta_gamma_varia
     objc2_c_ = (void *)objc_getClass("MLCLayerNormalizationLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("layerWithNormalizedShape:beta:gamma:varianceEpsilon:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("layerWithNormalizedShape:beta:gamma:varianceEpsilon:", layerWithNormalizedShape:beta:gamma:varianceEpsilon:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(normalized_shape), objc2_unwrap(beta), objc2_unwrap(gamma), (float)variance_epsilon), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(normalized_shape), objc2_unwrap(beta), objc2_unwrap(gamma), (float)variance_epsilon)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1822,15 +1426,10 @@ void *objc2_MLCGroupNormalizationLayer_layerWithFeatureChannelCount_groupCount_b
     objc2_c_ = (void *)objc_getClass("MLCGroupNormalizationLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("layerWithFeatureChannelCount:groupCount:beta:gamma:varianceEpsilon:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("layerWithFeatureChannelCount:groupCount:beta:gamma:varianceEpsilon:", layerWithFeatureChannelCount:groupCount:beta:gamma:varianceEpsilon:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, uint64_t, void *, void *, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)feature_channel_count, (uint64_t)group_count, objc2_unwrap(beta), objc2_unwrap(gamma), (float)variance_epsilon), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)feature_channel_count, (uint64_t)group_count, objc2_unwrap(beta), objc2_unwrap(gamma), (float)variance_epsilon)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1843,15 +1442,10 @@ void *objc2_MLCSoftmaxLayer_layerWithOperation_dimension_(int32_t operation, int
     objc2_c_ = (void *)objc_getClass("MLCSoftmaxLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("layerWithOperation:dimension:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("layerWithOperation:dimension:", layerWithOperation:dimension:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, operation, (uint64_t)dimension), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, operation, (uint64_t)dimension)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1864,15 +1458,10 @@ void *objc2_MLCLossLayer_softmaxCrossEntropyLossWithReductionType_labelSmoothing
     objc2_c_ = (void *)objc_getClass("MLCLossLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("softmaxCrossEntropyLossWithReductionType:labelSmoothing:classCount:weight:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("softmaxCrossEntropyLossWithReductionType:labelSmoothing:classCount:weight:", softmaxCrossEntropyLossWithReductionType:labelSmoothing:classCount:weight:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, float, uint64_t, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)label_smoothing, (uint64_t)class_count, (float)weight), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)label_smoothing, (uint64_t)class_count, (float)weight)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1885,15 +1474,10 @@ void *objc2_MLCLossLayer_softmaxCrossEntropyLossWithReductionType_labelSmoothing
     objc2_c_ = (void *)objc_getClass("MLCLossLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("softmaxCrossEntropyLossWithReductionType:labelSmoothing:classCount:weights:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("softmaxCrossEntropyLossWithReductionType:labelSmoothing:classCount:weights:", softmaxCrossEntropyLossWithReductionType:labelSmoothing:classCount:weights:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, float, uint64_t, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)label_smoothing, (uint64_t)class_count, objc2_unwrap(weights)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)label_smoothing, (uint64_t)class_count, objc2_unwrap(weights))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1906,15 +1490,10 @@ void *objc2_MLCLossLayer_categoricalCrossEntropyLossWithReductionType_labelSmoot
     objc2_c_ = (void *)objc_getClass("MLCLossLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("categoricalCrossEntropyLossWithReductionType:labelSmoothing:classCount:weight:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("categoricalCrossEntropyLossWithReductionType:labelSmoothing:classCount:weight:", categoricalCrossEntropyLossWithReductionType:labelSmoothing:classCount:weight:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, float, uint64_t, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)label_smoothing, (uint64_t)class_count, (float)weight), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)label_smoothing, (uint64_t)class_count, (float)weight)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1927,15 +1506,10 @@ void *objc2_MLCLossLayer_categoricalCrossEntropyLossWithReductionType_labelSmoot
     objc2_c_ = (void *)objc_getClass("MLCLossLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("categoricalCrossEntropyLossWithReductionType:labelSmoothing:classCount:weights:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("categoricalCrossEntropyLossWithReductionType:labelSmoothing:classCount:weights:", categoricalCrossEntropyLossWithReductionType:labelSmoothing:classCount:weights:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, float, uint64_t, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)label_smoothing, (uint64_t)class_count, objc2_unwrap(weights)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)label_smoothing, (uint64_t)class_count, objc2_unwrap(weights))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1948,15 +1522,10 @@ void *objc2_MLCLossLayer_sigmoidCrossEntropyLossWithReductionType_labelSmoothing
     objc2_c_ = (void *)objc_getClass("MLCLossLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sigmoidCrossEntropyLossWithReductionType:labelSmoothing:weight:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sigmoidCrossEntropyLossWithReductionType:labelSmoothing:weight:", sigmoidCrossEntropyLossWithReductionType:labelSmoothing:weight:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, float, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)label_smoothing, (float)weight), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)label_smoothing, (float)weight)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1969,15 +1538,10 @@ void *objc2_MLCLossLayer_sigmoidCrossEntropyLossWithReductionType_labelSmoothing
     objc2_c_ = (void *)objc_getClass("MLCLossLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sigmoidCrossEntropyLossWithReductionType:labelSmoothing:weights:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sigmoidCrossEntropyLossWithReductionType:labelSmoothing:weights:", sigmoidCrossEntropyLossWithReductionType:labelSmoothing:weights:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, float, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)label_smoothing, objc2_unwrap(weights)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)label_smoothing, objc2_unwrap(weights))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1990,15 +1554,10 @@ void *objc2_MLCLossLayer_logLossWithReductionType_epsilon_weight_(int32_t reduct
     objc2_c_ = (void *)objc_getClass("MLCLossLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("logLossWithReductionType:epsilon:weight:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("logLossWithReductionType:epsilon:weight:", logLossWithReductionType:epsilon:weight:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, float, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)epsilon, (float)weight), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)epsilon, (float)weight)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -2011,15 +1570,10 @@ void *objc2_MLCLossLayer_logLossWithReductionType_epsilon_weights_(int32_t reduc
     objc2_c_ = (void *)objc_getClass("MLCLossLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("logLossWithReductionType:epsilon:weights:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("logLossWithReductionType:epsilon:weights:", logLossWithReductionType:epsilon:weights:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, float, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)epsilon, objc2_unwrap(weights)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)epsilon, objc2_unwrap(weights))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -2032,15 +1586,10 @@ void *objc2_MLCLossLayer_huberLossWithReductionType_delta_weight_(int32_t reduct
     objc2_c_ = (void *)objc_getClass("MLCLossLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("huberLossWithReductionType:delta:weight:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("huberLossWithReductionType:delta:weight:", huberLossWithReductionType:delta:weight:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, float, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)delta, (float)weight), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)delta, (float)weight)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -2053,15 +1602,10 @@ void *objc2_MLCLossLayer_huberLossWithReductionType_delta_weights_(int32_t reduc
     objc2_c_ = (void *)objc_getClass("MLCLossLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("huberLossWithReductionType:delta:weights:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("huberLossWithReductionType:delta:weights:", huberLossWithReductionType:delta:weights:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, float, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)delta, objc2_unwrap(weights)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)delta, objc2_unwrap(weights))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -2074,15 +1618,10 @@ void *objc2_MLCLossLayer_meanAbsoluteErrorLossWithReductionType_weight_(int32_t 
     objc2_c_ = (void *)objc_getClass("MLCLossLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("meanAbsoluteErrorLossWithReductionType:weight:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("meanAbsoluteErrorLossWithReductionType:weight:", meanAbsoluteErrorLossWithReductionType:weight:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)weight), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)weight)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -2095,15 +1634,10 @@ void *objc2_MLCLossLayer_meanSquaredErrorLossWithReductionType_weight_(int32_t r
     objc2_c_ = (void *)objc_getClass("MLCLossLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("meanSquaredErrorLossWithReductionType:weight:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("meanSquaredErrorLossWithReductionType:weight:", meanSquaredErrorLossWithReductionType:weight:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)weight), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)weight)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -2116,15 +1650,10 @@ void *objc2_MLCLossLayer_hingeLossWithReductionType_weight_(int32_t reduction_ty
     objc2_c_ = (void *)objc_getClass("MLCLossLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("hingeLossWithReductionType:weight:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("hingeLossWithReductionType:weight:", hingeLossWithReductionType:weight:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)weight), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)weight)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -2137,15 +1666,10 @@ void *objc2_MLCLossLayer_cosineDistanceLossWithReductionType_weight_(int32_t red
     objc2_c_ = (void *)objc_getClass("MLCLossLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("cosineDistanceLossWithReductionType:weight:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("cosineDistanceLossWithReductionType:weight:", cosineDistanceLossWithReductionType:weight:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)weight), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)weight)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -2158,15 +1682,10 @@ void *objc2_MLCYOLOLossLayer_softmaxCrossEntropyLossWithReductionType_labelSmoot
     objc2_c_ = (void *)objc_getClass("MLCYOLOLossLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("softmaxCrossEntropyLossWithReductionType:labelSmoothing:classCount:weight:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("softmaxCrossEntropyLossWithReductionType:labelSmoothing:classCount:weight:", softmaxCrossEntropyLossWithReductionType:labelSmoothing:classCount:weight:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, float, uint64_t, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)label_smoothing, (uint64_t)class_count, (float)weight), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)label_smoothing, (uint64_t)class_count, (float)weight)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -2179,15 +1698,10 @@ void *objc2_MLCYOLOLossLayer_softmaxCrossEntropyLossWithReductionType_labelSmoot
     objc2_c_ = (void *)objc_getClass("MLCYOLOLossLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("softmaxCrossEntropyLossWithReductionType:labelSmoothing:classCount:weights:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("softmaxCrossEntropyLossWithReductionType:labelSmoothing:classCount:weights:", softmaxCrossEntropyLossWithReductionType:labelSmoothing:classCount:weights:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, float, uint64_t, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)label_smoothing, (uint64_t)class_count, objc2_unwrap(weights)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)label_smoothing, (uint64_t)class_count, objc2_unwrap(weights))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -2200,15 +1714,10 @@ void *objc2_MLCYOLOLossLayer_categoricalCrossEntropyLossWithReductionType_labelS
     objc2_c_ = (void *)objc_getClass("MLCYOLOLossLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("categoricalCrossEntropyLossWithReductionType:labelSmoothing:classCount:weight:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("categoricalCrossEntropyLossWithReductionType:labelSmoothing:classCount:weight:", categoricalCrossEntropyLossWithReductionType:labelSmoothing:classCount:weight:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, float, uint64_t, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)label_smoothing, (uint64_t)class_count, (float)weight), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)label_smoothing, (uint64_t)class_count, (float)weight)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -2221,15 +1730,10 @@ void *objc2_MLCYOLOLossLayer_categoricalCrossEntropyLossWithReductionType_labelS
     objc2_c_ = (void *)objc_getClass("MLCYOLOLossLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("categoricalCrossEntropyLossWithReductionType:labelSmoothing:classCount:weights:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("categoricalCrossEntropyLossWithReductionType:labelSmoothing:classCount:weights:", categoricalCrossEntropyLossWithReductionType:labelSmoothing:classCount:weights:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, float, uint64_t, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)label_smoothing, (uint64_t)class_count, objc2_unwrap(weights)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)label_smoothing, (uint64_t)class_count, objc2_unwrap(weights))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -2242,15 +1746,10 @@ void *objc2_MLCYOLOLossLayer_sigmoidCrossEntropyLossWithReductionType_labelSmoot
     objc2_c_ = (void *)objc_getClass("MLCYOLOLossLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sigmoidCrossEntropyLossWithReductionType:labelSmoothing:weight:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sigmoidCrossEntropyLossWithReductionType:labelSmoothing:weight:", sigmoidCrossEntropyLossWithReductionType:labelSmoothing:weight:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, float, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)label_smoothing, (float)weight), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)label_smoothing, (float)weight)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -2263,15 +1762,10 @@ void *objc2_MLCYOLOLossLayer_sigmoidCrossEntropyLossWithReductionType_labelSmoot
     objc2_c_ = (void *)objc_getClass("MLCYOLOLossLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sigmoidCrossEntropyLossWithReductionType:labelSmoothing:weights:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sigmoidCrossEntropyLossWithReductionType:labelSmoothing:weights:", sigmoidCrossEntropyLossWithReductionType:labelSmoothing:weights:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, float, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)label_smoothing, objc2_unwrap(weights)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)label_smoothing, objc2_unwrap(weights))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -2284,15 +1778,10 @@ void *objc2_MLCYOLOLossLayer_logLossWithReductionType_epsilon_weight_(int32_t re
     objc2_c_ = (void *)objc_getClass("MLCYOLOLossLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("logLossWithReductionType:epsilon:weight:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("logLossWithReductionType:epsilon:weight:", logLossWithReductionType:epsilon:weight:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, float, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)epsilon, (float)weight), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)epsilon, (float)weight)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -2305,15 +1794,10 @@ void *objc2_MLCYOLOLossLayer_logLossWithReductionType_epsilon_weights_(int32_t r
     objc2_c_ = (void *)objc_getClass("MLCYOLOLossLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("logLossWithReductionType:epsilon:weights:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("logLossWithReductionType:epsilon:weights:", logLossWithReductionType:epsilon:weights:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, float, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)epsilon, objc2_unwrap(weights)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)epsilon, objc2_unwrap(weights))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -2326,15 +1810,10 @@ void *objc2_MLCYOLOLossLayer_huberLossWithReductionType_delta_weight_(int32_t re
     objc2_c_ = (void *)objc_getClass("MLCYOLOLossLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("huberLossWithReductionType:delta:weight:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("huberLossWithReductionType:delta:weight:", huberLossWithReductionType:delta:weight:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, float, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)delta, (float)weight), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)delta, (float)weight)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -2347,15 +1826,10 @@ void *objc2_MLCYOLOLossLayer_huberLossWithReductionType_delta_weights_(int32_t r
     objc2_c_ = (void *)objc_getClass("MLCYOLOLossLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("huberLossWithReductionType:delta:weights:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("huberLossWithReductionType:delta:weights:", huberLossWithReductionType:delta:weights:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, float, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)delta, objc2_unwrap(weights)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)delta, objc2_unwrap(weights))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -2368,15 +1842,10 @@ void *objc2_MLCYOLOLossLayer_meanAbsoluteErrorLossWithReductionType_weight_(int3
     objc2_c_ = (void *)objc_getClass("MLCYOLOLossLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("meanAbsoluteErrorLossWithReductionType:weight:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("meanAbsoluteErrorLossWithReductionType:weight:", meanAbsoluteErrorLossWithReductionType:weight:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)weight), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)weight)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -2389,15 +1858,10 @@ void *objc2_MLCYOLOLossLayer_meanSquaredErrorLossWithReductionType_weight_(int32
     objc2_c_ = (void *)objc_getClass("MLCYOLOLossLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("meanSquaredErrorLossWithReductionType:weight:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("meanSquaredErrorLossWithReductionType:weight:", meanSquaredErrorLossWithReductionType:weight:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)weight), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)weight)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -2410,15 +1874,10 @@ void *objc2_MLCYOLOLossLayer_hingeLossWithReductionType_weight_(int32_t reductio
     objc2_c_ = (void *)objc_getClass("MLCYOLOLossLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("hingeLossWithReductionType:weight:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("hingeLossWithReductionType:weight:", hingeLossWithReductionType:weight:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)weight), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)weight)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -2431,15 +1890,10 @@ void *objc2_MLCYOLOLossLayer_cosineDistanceLossWithReductionType_weight_(int32_t
     objc2_c_ = (void *)objc_getClass("MLCYOLOLossLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("cosineDistanceLossWithReductionType:weight:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("cosineDistanceLossWithReductionType:weight:", cosineDistanceLossWithReductionType:weight:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)weight), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (float)weight)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -2452,15 +1906,10 @@ void *objc2_MLCLSTMLayer_layerWithDescriptor_inputWeights_hiddenWeights_peephole
     objc2_c_ = (void *)objc_getClass("MLCLSTMLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("layerWithDescriptor:inputWeights:hiddenWeights:peepholeWeights:biases:gateActivations:outputResultActivation:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("layerWithDescriptor:inputWeights:hiddenWeights:peepholeWeights:biases:gateActivations:outputResultActivation:", layerWithDescriptor:inputWeights:hiddenWeights:peepholeWeights:biases:gateActivations:outputResultActivation:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(descriptor), objc2_unwrap(input_weights), objc2_unwrap(hidden_weights), objc2_unwrap(peephole_weights), objc2_unwrap(biases), objc2_unwrap(gate_activations), objc2_unwrap(output_result_activation)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(descriptor), objc2_unwrap(input_weights), objc2_unwrap(hidden_weights), objc2_unwrap(peephole_weights), objc2_unwrap(biases), objc2_unwrap(gate_activations), objc2_unwrap(output_result_activation))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -2473,15 +1922,10 @@ void *objc2_MLCUpsampleLayer_layerWithShape_sampleMode_alignsCorners_(void *shap
     objc2_c_ = (void *)objc_getClass("MLCUpsampleLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("layerWithShape:sampleMode:alignsCorners:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("layerWithShape:sampleMode:alignsCorners:", layerWithShape:sampleMode:alignsCorners:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, int32_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(shape), sample_mode, (objc2_BOOL)aligns_corners), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(shape), sample_mode, (objc2_BOOL)(aligns_corners != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -2494,15 +1938,10 @@ void *objc2_MLCPaddingLayer_layerWithConstantPadding_constantValue_(void *paddin
     objc2_c_ = (void *)objc_getClass("MLCPaddingLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("layerWithConstantPadding:constantValue:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("layerWithConstantPadding:constantValue:", layerWithConstantPadding:constantValue:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(padding), (float)constant_value), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(padding), (float)constant_value)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -2515,15 +1954,10 @@ void *objc2_MLCReductionLayer_layerWithReductionType_dimension_(int32_t reductio
     objc2_c_ = (void *)objc_getClass("MLCReductionLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("layerWithReductionType:dimension:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("layerWithReductionType:dimension:", layerWithReductionType:dimension:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (uint64_t)dimension), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, reduction_type, (uint64_t)dimension)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -2536,15 +1970,10 @@ void *objc2_MLCScatterLayer_layerWithDimension_reductionType_(int64_t dimension,
     objc2_c_ = (void *)objc_getClass("MLCScatterLayer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("layerWithDimension:reductionType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("layerWithDimension:reductionType:", layerWithDimension:reductionType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, int32_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)dimension, reduction_type), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)dimension, reduction_type)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -2557,15 +1986,10 @@ void *objc2_MLCSGDOptimizer_optimizerWithDescriptor_momentumScale_usesNesterovMo
     objc2_c_ = (void *)objc_getClass("MLCSGDOptimizer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("optimizerWithDescriptor:momentumScale:usesNesterovMomentum:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("optimizerWithDescriptor:momentumScale:usesNesterovMomentum:", optimizerWithDescriptor:momentumScale:usesNesterovMomentum:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, float, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(optimizer_descriptor), (float)momentum_scale, (objc2_BOOL)uses_nesterov_momentum), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(optimizer_descriptor), (float)momentum_scale, (objc2_BOOL)(uses_nesterov_momentum != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -2578,15 +2002,10 @@ void *objc2_MLCAdamOptimizer_optimizerWithDescriptor_beta1_beta2_epsilon_timeSte
     objc2_c_ = (void *)objc_getClass("MLCAdamOptimizer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("optimizerWithDescriptor:beta1:beta2:epsilon:timeStep:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("optimizerWithDescriptor:beta1:beta2:epsilon:timeStep:", optimizerWithDescriptor:beta1:beta2:epsilon:timeStep:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, float, float, float, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(optimizer_descriptor), (float)beta1, (float)beta2, (float)epsilon, (uint64_t)time_step), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(optimizer_descriptor), (float)beta1, (float)beta2, (float)epsilon, (uint64_t)time_step)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -2599,15 +2018,10 @@ void *objc2_MLCAdamOptimizer_optimizerWithDescriptor_beta1_beta2_epsilon_usesAMS
     objc2_c_ = (void *)objc_getClass("MLCAdamOptimizer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("optimizerWithDescriptor:beta1:beta2:epsilon:usesAMSGrad:timeStep:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("optimizerWithDescriptor:beta1:beta2:epsilon:usesAMSGrad:timeStep:", optimizerWithDescriptor:beta1:beta2:epsilon:usesAMSGrad:timeStep:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, float, float, float, objc2_BOOL, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(optimizer_descriptor), (float)beta1, (float)beta2, (float)epsilon, (objc2_BOOL)uses_ams_grad, (uint64_t)time_step), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(optimizer_descriptor), (float)beta1, (float)beta2, (float)epsilon, (objc2_BOOL)(uses_ams_grad != 0), (uint64_t)time_step)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -2620,15 +2034,10 @@ void *objc2_MLCAdamWOptimizer_optimizerWithDescriptor_beta1_beta2_epsilon_usesAM
     objc2_c_ = (void *)objc_getClass("MLCAdamWOptimizer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("optimizerWithDescriptor:beta1:beta2:epsilon:usesAMSGrad:timeStep:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("optimizerWithDescriptor:beta1:beta2:epsilon:usesAMSGrad:timeStep:", optimizerWithDescriptor:beta1:beta2:epsilon:usesAMSGrad:timeStep:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, float, float, float, objc2_BOOL, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(optimizer_descriptor), (float)beta1, (float)beta2, (float)epsilon, (objc2_BOOL)uses_ams_grad, (uint64_t)time_step), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(optimizer_descriptor), (float)beta1, (float)beta2, (float)epsilon, (objc2_BOOL)(uses_ams_grad != 0), (uint64_t)time_step)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -2641,15 +2050,10 @@ void *objc2_MLCRMSPropOptimizer_optimizerWithDescriptor_momentumScale_alpha_epsi
     objc2_c_ = (void *)objc_getClass("MLCRMSPropOptimizer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("optimizerWithDescriptor:momentumScale:alpha:epsilon:isCentered:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("optimizerWithDescriptor:momentumScale:alpha:epsilon:isCentered:", optimizerWithDescriptor:momentumScale:alpha:epsilon:isCentered:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, float, float, float, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(optimizer_descriptor), (float)momentum_scale, (float)alpha, (float)epsilon, (objc2_BOOL)is_centered), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(optimizer_descriptor), (float)momentum_scale, (float)alpha, (float)epsilon, (objc2_BOOL)(is_centered != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 

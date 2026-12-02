@@ -18,20 +18,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -61,13 +92,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
-
 typedef struct {
   double f0;
   double f1;
@@ -75,9 +99,6 @@ typedef struct {
   double f3;
 } objc2_struct_CGRect;
 
-///|
-void objc2_set_lane_f64(int32_t idx, double v);
-void objc2_set_lane_i64(int32_t idx, int64_t v);
 ///|
 typedef struct {
   double f0;
@@ -90,6 +111,9 @@ typedef struct {
   double f1;
 } objc2_struct_CGSize;
 
+///|
+void objc2_set_lane_f64(int32_t idx, double v);
+void objc2_set_lane_i64(int32_t idx, int64_t v);
 ///|
 typedef struct {
   double f0;
@@ -225,9 +249,9 @@ double CGRectGetWidth(objc2_struct_CGRect rect);
 ///|
 double CGRectGetHeight(objc2_struct_CGRect rect);
 ///|
-int32_t CGPointEqualToPoint(double point1_f0, double point1_f1, double point2_f0, double point2_f1);
+int32_t CGPointEqualToPoint(objc2_struct_CGPoint point1, objc2_struct_CGPoint point2);
 ///|
-int32_t CGSizeEqualToSize(double size1_f0, double size1_f1, double size2_f0, double size2_f1);
+int32_t CGSizeEqualToSize(objc2_struct_CGSize size1, objc2_struct_CGSize size2);
 ///|
 int32_t CGRectEqualToRect(objc2_struct_CGRect rect1, objc2_struct_CGRect rect2);
 ///|
@@ -251,17 +275,17 @@ objc2_struct_CGRect CGRectOffset(objc2_struct_CGRect rect, double dx, double dy)
 ///|
 void CGRectDivide(objc2_struct_CGRect rect, void *slice, void *remainder, double amount, int32_t edge);
 ///|
-int32_t CGRectContainsPoint(objc2_struct_CGRect rect, double point_f0, double point_f1);
+int32_t CGRectContainsPoint(objc2_struct_CGRect rect, objc2_struct_CGPoint point);
 ///|
 int32_t CGRectContainsRect(objc2_struct_CGRect rect1, objc2_struct_CGRect rect2);
 ///|
 int32_t CGRectIntersectsRect(objc2_struct_CGRect rect1, objc2_struct_CGRect rect2);
 ///|
-void *CGPointCreateDictionaryRepresentation(double point_f0, double point_f1);
+void *CGPointCreateDictionaryRepresentation(objc2_struct_CGPoint point);
 ///|
 int32_t CGPointMakeWithDictionaryRepresentation(void *dict, void *point);
 ///|
-void *CGSizeCreateDictionaryRepresentation(double size_f0, double size_f1);
+void *CGSizeCreateDictionaryRepresentation(objc2_struct_CGSize size);
 ///|
 int32_t CGSizeMakeWithDictionaryRepresentation(void *dict, void *size);
 ///|
@@ -291,9 +315,9 @@ objc2_struct_CGAffineTransform CGAffineTransformConcat(objc2_struct_CGAffineTran
 ///|
 int32_t CGAffineTransformEqualToTransform(objc2_struct_CGAffineTransform t1, objc2_struct_CGAffineTransform t2);
 ///|
-objc2_struct_CGPoint CGPointApplyAffineTransform(double point_f0, double point_f1, objc2_struct_CGAffineTransform t);
+objc2_struct_CGPoint CGPointApplyAffineTransform(objc2_struct_CGPoint point, objc2_struct_CGAffineTransform t);
 ///|
-objc2_struct_CGSize CGSizeApplyAffineTransform(double size_f0, double size_f1, objc2_struct_CGAffineTransform t);
+objc2_struct_CGSize CGSizeApplyAffineTransform(objc2_struct_CGSize size, objc2_struct_CGAffineTransform t);
 ///|
 objc2_struct_CGRect CGRectApplyAffineTransform(objc2_struct_CGRect rect, objc2_struct_CGAffineTransform t);
 ///|
@@ -471,7 +495,7 @@ objc2_struct_CGRect CGPathGetBoundingBox(void *path);
 ///|
 objc2_struct_CGRect CGPathGetPathBoundingBox(void *path);
 ///|
-int32_t CGPathContainsPoint(void *path, void *m, double point_f0, double point_f1, int32_t eo_fill);
+int32_t CGPathContainsPoint(void *path, void *m, objc2_struct_CGPoint point, int32_t eo_fill);
 ///|
 void CGPathApplyWithBlock(void *path, void *block);
 ///|
@@ -551,19 +575,19 @@ static void *objc2_wk_CGPDFDocumentGetRotationAngle;
 ///|
 void *CGFunctionCreate(void *info, int64_t domain_dimension, void *domain, int64_t range_dimension, void *range, void *callbacks);
 ///|
-void *CGShadingCreateAxial(void *space, double start_f0, double start_f1, double end_f0, double end_f1, void *function, int32_t extend_start, int32_t extend_end);
+void *CGShadingCreateAxial(void *space, objc2_struct_CGPoint start, objc2_struct_CGPoint end, void *function, int32_t extend_start, int32_t extend_end);
 ///|
 /* CGShadingCreateAxialWithContentHeadroom: not on every platform; resolved at run time. */
-static void *objc2_na_CGShadingCreateAxialWithContentHeadroom(float headroom, void *space, double start_f0, double start_f1, double end_f0, double end_f1, void *function, int32_t extend_start, int32_t extend_end) { void * objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static void *objc2_na_CGShadingCreateAxialWithContentHeadroom(float headroom, void *space, objc2_struct_CGPoint start, objc2_struct_CGPoint end, void *function, int32_t extend_start, int32_t extend_end) { void * objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_CGShadingCreateAxialWithContentHeadroom;
-#define CGShadingCreateAxialWithContentHeadroom ((void * (*)(float headroom, void *space, double start_f0, double start_f1, double end_f0, double end_f1, void *function, int32_t extend_start, int32_t extend_end))objc2_weak_symbol(&objc2_wk_CGShadingCreateAxialWithContentHeadroom, "CGShadingCreateAxialWithContentHeadroom", (void *)objc2_na_CGShadingCreateAxialWithContentHeadroom))
+#define CGShadingCreateAxialWithContentHeadroom ((void * (*)(float headroom, void *space, objc2_struct_CGPoint start, objc2_struct_CGPoint end, void *function, int32_t extend_start, int32_t extend_end))objc2_weak_symbol(&objc2_wk_CGShadingCreateAxialWithContentHeadroom, "CGShadingCreateAxialWithContentHeadroom", (void *)objc2_na_CGShadingCreateAxialWithContentHeadroom))
 ///|
-void *CGShadingCreateRadial(void *space, double start_f0, double start_f1, double start_radius, double end_f0, double end_f1, double end_radius, void *function, int32_t extend_start, int32_t extend_end);
+void *CGShadingCreateRadial(void *space, objc2_struct_CGPoint start, double start_radius, objc2_struct_CGPoint end, double end_radius, void *function, int32_t extend_start, int32_t extend_end);
 ///|
 /* CGShadingCreateRadialWithContentHeadroom: not on every platform; resolved at run time. */
-static void *objc2_na_CGShadingCreateRadialWithContentHeadroom(float headroom, void *space, double start_f0, double start_f1, double start_radius, double end_f0, double end_f1, double end_radius, void *function, int32_t extend_start, int32_t extend_end) { void * objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static void *objc2_na_CGShadingCreateRadialWithContentHeadroom(float headroom, void *space, objc2_struct_CGPoint start, double start_radius, objc2_struct_CGPoint end, double end_radius, void *function, int32_t extend_start, int32_t extend_end) { void * objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_CGShadingCreateRadialWithContentHeadroom;
-#define CGShadingCreateRadialWithContentHeadroom ((void * (*)(float headroom, void *space, double start_f0, double start_f1, double start_radius, double end_f0, double end_f1, double end_radius, void *function, int32_t extend_start, int32_t extend_end))objc2_weak_symbol(&objc2_wk_CGShadingCreateRadialWithContentHeadroom, "CGShadingCreateRadialWithContentHeadroom", (void *)objc2_na_CGShadingCreateRadialWithContentHeadroom))
+#define CGShadingCreateRadialWithContentHeadroom ((void * (*)(float headroom, void *space, objc2_struct_CGPoint start, double start_radius, objc2_struct_CGPoint end, double end_radius, void *function, int32_t extend_start, int32_t extend_end))objc2_weak_symbol(&objc2_wk_CGShadingCreateRadialWithContentHeadroom, "CGShadingCreateRadialWithContentHeadroom", (void *)objc2_na_CGShadingCreateRadialWithContentHeadroom))
 ///|
 /* CGShadingGetContentHeadroom: not on every platform; resolved at run time. */
 static float objc2_na_CGShadingGetContentHeadroom(void *shading) { float objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -593,7 +617,7 @@ objc2_struct_CGPoint CGContextGetPathCurrentPoint(void *c);
 ///|
 objc2_struct_CGRect CGContextGetPathBoundingBox(void *c);
 ///|
-int32_t CGContextPathContainsPoint(void *c, double point_f0, double point_f1, int32_t mode);
+int32_t CGContextPathContainsPoint(void *c, objc2_struct_CGPoint point, int32_t mode);
 ///|
 void CGContextFillRect(void *c, objc2_struct_CGRect rect);
 ///|
@@ -627,7 +651,7 @@ void CGContextSetFillPattern(void *c, void *pattern, void *components);
 ///|
 void CGContextSetStrokePattern(void *c, void *pattern, void *components);
 ///|
-void CGContextSetPatternPhase(void *c, double phase_f0, double phase_f1);
+void CGContextSetPatternPhase(void *c, objc2_struct_CGSize phase);
 ///|
 /* CGContextSetEDRTargetHeadroom: not on every platform; resolved at run time. */
 static int32_t objc2_na_CGContextSetEDRTargetHeadroom(void *c, float headroom) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -658,15 +682,15 @@ static void objc2_na_CGContextSetContentToneMappingInfo(void *c, objc2_struct_an
 static void *objc2_wk_CGContextSetContentToneMappingInfo;
 #define CGContextSetContentToneMappingInfo ((void (*)(void *c, objc2_struct_anon_Ip info))objc2_weak_symbol(&objc2_wk_CGContextSetContentToneMappingInfo, "CGContextSetContentToneMappingInfo", (void *)objc2_na_CGContextSetContentToneMappingInfo))
 ///|
-void CGContextSetShadowWithColor(void *c, double offset_f0, double offset_f1, double blur, void *color);
+void CGContextSetShadowWithColor(void *c, objc2_struct_CGSize offset, double blur, void *color);
 ///|
-void CGContextSetShadow(void *c, double offset_f0, double offset_f1, double blur);
+void CGContextSetShadow(void *c, objc2_struct_CGSize offset, double blur);
 ///|
-void CGContextDrawLinearGradient(void *c, void *gradient, double start_point_f0, double start_point_f1, double end_point_f0, double end_point_f1, int32_t options);
+void CGContextDrawLinearGradient(void *c, void *gradient, objc2_struct_CGPoint start_point, objc2_struct_CGPoint end_point, int32_t options);
 ///|
-void CGContextDrawRadialGradient(void *c, void *gradient, double start_center_f0, double start_center_f1, double start_radius, double end_center_f0, double end_center_f1, double end_radius, int32_t options);
+void CGContextDrawRadialGradient(void *c, void *gradient, objc2_struct_CGPoint start_center, double start_radius, objc2_struct_CGPoint end_center, double end_radius, int32_t options);
 ///|
-void CGContextDrawConicGradient(void *c, void *gradient, double center_f0, double center_f1, double angle);
+void CGContextDrawConicGradient(void *c, void *gradient, objc2_struct_CGPoint center, double angle);
 ///|
 objc2_struct_CGPoint CGContextGetTextPosition(void *c);
 ///|
@@ -687,13 +711,13 @@ void CGContextBeginTransparencyLayerWithRect(void *c, objc2_struct_CGRect rect, 
 ///|
 objc2_struct_CGAffineTransform CGContextGetUserSpaceToDeviceSpaceTransform(void *c);
 ///|
-objc2_struct_CGPoint CGContextConvertPointToDeviceSpace(void *c, double point_f0, double point_f1);
+objc2_struct_CGPoint CGContextConvertPointToDeviceSpace(void *c, objc2_struct_CGPoint point);
 ///|
-objc2_struct_CGPoint CGContextConvertPointToUserSpace(void *c, double point_f0, double point_f1);
+objc2_struct_CGPoint CGContextConvertPointToUserSpace(void *c, objc2_struct_CGPoint point);
 ///|
-objc2_struct_CGSize CGContextConvertSizeToDeviceSpace(void *c, double size_f0, double size_f1);
+objc2_struct_CGSize CGContextConvertSizeToDeviceSpace(void *c, objc2_struct_CGSize size);
 ///|
-objc2_struct_CGSize CGContextConvertSizeToUserSpace(void *c, double size_f0, double size_f1);
+objc2_struct_CGSize CGContextConvertSizeToUserSpace(void *c, objc2_struct_CGSize size);
 ///|
 objc2_struct_CGRect CGContextConvertRectToDeviceSpace(void *c, objc2_struct_CGRect rect);
 ///|
@@ -761,13 +785,13 @@ static void *objc2_wk_CGColorConversionInfoConvertData;
 ///|
 int32_t CGConvertColorDataWithFormat(int64_t width, int64_t height, void *dst_data, objc2_struct_anon_IpIQQip dst_format, void *src_data, objc2_struct_anon_IpIQQip src_format, void *options);
 ///|
-void *CGLayerCreateWithContext(void *context, double size_f0, double size_f1, void *auxiliary_info);
+void *CGLayerCreateWithContext(void *context, objc2_struct_CGSize size, void *auxiliary_info);
 ///|
 objc2_struct_CGSize CGLayerGetSize(void *layer);
 ///|
 void CGContextDrawLayerInRect(void *context, objc2_struct_CGRect rect, void *layer);
 ///|
-void CGContextDrawLayerAtPoint(void *context, double point_f0, double point_f1, void *layer);
+void CGContextDrawLayerAtPoint(void *context, objc2_struct_CGPoint point, void *layer);
 ///|
 /* CGPDFMarkedContentItemRetain: not on every platform; resolved at run time. */
 static void *objc2_na_CGPDFMarkedContentItemRetain(void *marked_content_item) { void * objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -785,7 +809,7 @@ void *CGPDFContextCreateWithURL(void *url, void *media_box, void *auxiliary_info
 ///|
 void CGPDFContextSetURLForRect(void *context, void *url, objc2_struct_CGRect rect);
 ///|
-void CGPDFContextAddDestinationAtPoint(void *context, void *name, double point_f0, double point_f1);
+void CGPDFContextAddDestinationAtPoint(void *context, void *name, objc2_struct_CGPoint point);
 ///|
 void CGPDFContextSetDestinationForRect(void *context, void *name, objc2_struct_CGRect rect);
 ///|
@@ -933,9 +957,9 @@ static void *objc2_wk_CGMainDisplayID;
 #define CGMainDisplayID ((int32_t (*)(void))objc2_weak_symbol(&objc2_wk_CGMainDisplayID, "CGMainDisplayID", (void *)objc2_na_CGMainDisplayID))
 ///|
 /* CGGetDisplaysWithPoint: not on every platform; resolved at run time. */
-static int32_t objc2_na_CGGetDisplaysWithPoint(double point_f0, double point_f1, int32_t max_displays, void *displays, void *matching_display_count) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static int32_t objc2_na_CGGetDisplaysWithPoint(objc2_struct_CGPoint point, int32_t max_displays, void *displays, void *matching_display_count) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_CGGetDisplaysWithPoint;
-#define CGGetDisplaysWithPoint ((int32_t (*)(double point_f0, double point_f1, int32_t max_displays, void *displays, void *matching_display_count))objc2_weak_symbol(&objc2_wk_CGGetDisplaysWithPoint, "CGGetDisplaysWithPoint", (void *)objc2_na_CGGetDisplaysWithPoint))
+#define CGGetDisplaysWithPoint ((int32_t (*)(objc2_struct_CGPoint point, int32_t max_displays, void *displays, void *matching_display_count))objc2_weak_symbol(&objc2_wk_CGGetDisplaysWithPoint, "CGGetDisplaysWithPoint", (void *)objc2_na_CGGetDisplaysWithPoint))
 ///|
 /* CGGetDisplaysWithRect: not on every platform; resolved at run time. */
 static int32_t objc2_na_CGGetDisplaysWithRect(objc2_struct_CGRect rect, int32_t max_displays, void *displays, void *matching_display_count) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -1158,9 +1182,9 @@ static void *objc2_wk_CGDisplayShowCursor;
 #define CGDisplayShowCursor ((int32_t (*)(int32_t display))objc2_weak_symbol(&objc2_wk_CGDisplayShowCursor, "CGDisplayShowCursor", (void *)objc2_na_CGDisplayShowCursor))
 ///|
 /* CGDisplayMoveCursorToPoint: not on every platform; resolved at run time. */
-static int32_t objc2_na_CGDisplayMoveCursorToPoint(int32_t display, double point_f0, double point_f1) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static int32_t objc2_na_CGDisplayMoveCursorToPoint(int32_t display, objc2_struct_CGPoint point) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_CGDisplayMoveCursorToPoint;
-#define CGDisplayMoveCursorToPoint ((int32_t (*)(int32_t display, double point_f0, double point_f1))objc2_weak_symbol(&objc2_wk_CGDisplayMoveCursorToPoint, "CGDisplayMoveCursorToPoint", (void *)objc2_na_CGDisplayMoveCursorToPoint))
+#define CGDisplayMoveCursorToPoint ((int32_t (*)(int32_t display, objc2_struct_CGPoint point))objc2_weak_symbol(&objc2_wk_CGDisplayMoveCursorToPoint, "CGDisplayMoveCursorToPoint", (void *)objc2_na_CGDisplayMoveCursorToPoint))
 ///|
 /* CGGetLastMouseDelta: not on every platform; resolved at run time. */
 static void objc2_na_CGGetLastMouseDelta(void *delta_x, void *delta_y) {}
@@ -1478,9 +1502,9 @@ static void *objc2_wk_CGCursorIsDrawnInFramebuffer;
 #define CGCursorIsDrawnInFramebuffer ((int32_t (*)(void))objc2_weak_symbol(&objc2_wk_CGCursorIsDrawnInFramebuffer, "CGCursorIsDrawnInFramebuffer", (void *)objc2_na_CGCursorIsDrawnInFramebuffer))
 ///|
 /* CGWarpMouseCursorPosition: not on every platform; resolved at run time. */
-static int32_t objc2_na_CGWarpMouseCursorPosition(double new_cursor_position_f0, double new_cursor_position_f1) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static int32_t objc2_na_CGWarpMouseCursorPosition(objc2_struct_CGPoint new_cursor_position) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_CGWarpMouseCursorPosition;
-#define CGWarpMouseCursorPosition ((int32_t (*)(double new_cursor_position_f0, double new_cursor_position_f1))objc2_weak_symbol(&objc2_wk_CGWarpMouseCursorPosition, "CGWarpMouseCursorPosition", (void *)objc2_na_CGWarpMouseCursorPosition))
+#define CGWarpMouseCursorPosition ((int32_t (*)(objc2_struct_CGPoint new_cursor_position))objc2_weak_symbol(&objc2_wk_CGWarpMouseCursorPosition, "CGWarpMouseCursorPosition", (void *)objc2_na_CGWarpMouseCursorPosition))
 ///|
 /* CGAssociateMouseAndMouseCursorPosition: not on every platform; resolved at run time. */
 static int32_t objc2_na_CGAssociateMouseAndMouseCursorPosition(int32_t connected) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -1543,9 +1567,9 @@ static void *objc2_wk_CGEventCreateFromData;
 #define CGEventCreateFromData ((void * (*)(void *allocator, void *data))objc2_weak_symbol(&objc2_wk_CGEventCreateFromData, "CGEventCreateFromData", (void *)objc2_na_CGEventCreateFromData))
 ///|
 /* CGEventCreateMouseEvent: not on every platform; resolved at run time. */
-static void *objc2_na_CGEventCreateMouseEvent(void *source, int32_t mouse_type, double mouse_cursor_position_f0, double mouse_cursor_position_f1, int32_t mouse_button) { void * objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static void *objc2_na_CGEventCreateMouseEvent(void *source, int32_t mouse_type, objc2_struct_CGPoint mouse_cursor_position, int32_t mouse_button) { void * objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_CGEventCreateMouseEvent;
-#define CGEventCreateMouseEvent ((void * (*)(void *source, int32_t mouse_type, double mouse_cursor_position_f0, double mouse_cursor_position_f1, int32_t mouse_button))objc2_weak_symbol(&objc2_wk_CGEventCreateMouseEvent, "CGEventCreateMouseEvent", (void *)objc2_na_CGEventCreateMouseEvent))
+#define CGEventCreateMouseEvent ((void * (*)(void *source, int32_t mouse_type, objc2_struct_CGPoint mouse_cursor_position, int32_t mouse_button))objc2_weak_symbol(&objc2_wk_CGEventCreateMouseEvent, "CGEventCreateMouseEvent", (void *)objc2_na_CGEventCreateMouseEvent))
 ///|
 /* CGEventCreateKeyboardEvent: not on every platform; resolved at run time. */
 static void *objc2_na_CGEventCreateKeyboardEvent(void *source, int32_t virtual_key, int32_t key_down) { void * objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -1603,9 +1627,9 @@ static void *objc2_wk_CGEventGetUnflippedLocation;
 #define CGEventGetUnflippedLocation ((objc2_struct_CGPoint (*)(void *event))objc2_weak_symbol(&objc2_wk_CGEventGetUnflippedLocation, "CGEventGetUnflippedLocation", (void *)objc2_na_CGEventGetUnflippedLocation))
 ///|
 /* CGEventSetLocation: not on every platform; resolved at run time. */
-static void objc2_na_CGEventSetLocation(void *event, double location_f0, double location_f1) {}
+static void objc2_na_CGEventSetLocation(void *event, objc2_struct_CGPoint location) {}
 static void *objc2_wk_CGEventSetLocation;
-#define CGEventSetLocation ((void (*)(void *event, double location_f0, double location_f1))objc2_weak_symbol(&objc2_wk_CGEventSetLocation, "CGEventSetLocation", (void *)objc2_na_CGEventSetLocation))
+#define CGEventSetLocation ((void (*)(void *event, objc2_struct_CGPoint location))objc2_weak_symbol(&objc2_wk_CGEventSetLocation, "CGEventSetLocation", (void *)objc2_na_CGEventSetLocation))
 ///|
 /* CGEventGetFlags: not on every platform; resolved at run time. */
 static int64_t objc2_na_CGEventGetFlags(void *event) { int64_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -1934,13 +1958,25 @@ double objc2_CGRectGetHeight(double rect_f0, double rect_f1, double rect_f2, dou
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_CGPointEqualToPoint(double point1_f0, double point1_f1, double point2_f0, double point2_f1) {
-  return CGPointEqualToPoint(point1_f0, point1_f1, point2_f0, point2_f1);
+  objc2_struct_CGPoint point1;
+  point1.f0 = point1_f0;
+  point1.f1 = point1_f1;
+  objc2_struct_CGPoint point2;
+  point2.f0 = point2_f0;
+  point2.f1 = point2_f1;
+  return CGPointEqualToPoint(point1, point2);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_CGSizeEqualToSize(double size1_f0, double size1_f1, double size2_f0, double size2_f1) {
-  return CGSizeEqualToSize(size1_f0, size1_f1, size2_f0, size2_f1);
+  objc2_struct_CGSize size1;
+  size1.f0 = size1_f0;
+  size1.f1 = size1_f1;
+  objc2_struct_CGSize size2;
+  size2.f0 = size2_f0;
+  size2.f1 = size2_f1;
+  return CGSizeEqualToSize(size1, size2);
 }
 
 ///|
@@ -2421,7 +2457,10 @@ int32_t objc2_CGRectContainsPoint(double rect_f0, double rect_f1, double rect_f2
   rect.f1 = rect_f1;
   rect.f2 = rect_f2;
   rect.f3 = rect_f3;
-  return CGRectContainsPoint(rect, point_f0, point_f1);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
+  return CGRectContainsPoint(rect, point);
 }
 
 ///|
@@ -2459,7 +2498,10 @@ int32_t objc2_CGRectIntersectsRect(double rect1_f0, double rect1_f1, double rect
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CGPointCreateDictionaryRepresentation(double point_f0, double point_f1) {
-  return CGPointCreateDictionaryRepresentation(point_f0, point_f1);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
+  return CGPointCreateDictionaryRepresentation(point);
 }
 
 ///|
@@ -2476,7 +2518,10 @@ int32_t objc2_CGPointMakeWithDictionaryRepresentation(void *dict) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CGSizeCreateDictionaryRepresentation(double size_f0, double size_f1) {
-  return CGSizeCreateDictionaryRepresentation(size_f0, size_f1);
+  objc2_struct_CGSize size;
+  size.f0 = size_f0;
+  size.f1 = size_f1;
+  return CGSizeCreateDictionaryRepresentation(size);
 }
 
 ///|
@@ -3267,6 +3312,9 @@ int32_t objc2_CGAffineTransformEqualToTransform(double t1_f0, double t1_f1, doub
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_CGPointApplyAffineTransform_f0(double point_f0, double point_f1, double t_f0, double t_f1, double t_f2, double t_f3, double t_f4, double t_f5) {
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   objc2_struct_CGAffineTransform t;
   t.f0 = t_f0;
   t.f1 = t_f1;
@@ -3274,11 +3322,14 @@ double objc2_CGPointApplyAffineTransform_f0(double point_f0, double point_f1, do
   t.f3 = t_f3;
   t.f4 = t_f4;
   t.f5 = t_f5;
-  return CGPointApplyAffineTransform(point_f0, point_f1, t).f0;
+  return CGPointApplyAffineTransform(point, t).f0;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CGPointApplyAffineTransform_f1(double point_f0, double point_f1, double t_f0, double t_f1, double t_f2, double t_f3, double t_f4, double t_f5) {
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   objc2_struct_CGAffineTransform t;
   t.f0 = t_f0;
   t.f1 = t_f1;
@@ -3286,11 +3337,14 @@ double objc2_CGPointApplyAffineTransform_f1(double point_f0, double point_f1, do
   t.f3 = t_f3;
   t.f4 = t_f4;
   t.f5 = t_f5;
-  return CGPointApplyAffineTransform(point_f0, point_f1, t).f1;
+  return CGPointApplyAffineTransform(point, t).f1;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CGPointApplyAffineTransform_pack(double point_f0, double point_f1, double t_f0, double t_f1, double t_f2, double t_f3, double t_f4, double t_f5) {
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   objc2_struct_CGAffineTransform t;
   t.f0 = t_f0;
   t.f1 = t_f1;
@@ -3299,7 +3353,7 @@ double objc2_CGPointApplyAffineTransform_pack(double point_f0, double point_f1, 
   t.f4 = t_f4;
   t.f5 = t_f5;
   objc2_set_lane_f64(1, 0.0);
-  objc2_struct_CGPoint s = CGPointApplyAffineTransform(point_f0, point_f1, t);
+  objc2_struct_CGPoint s = CGPointApplyAffineTransform(point, t);
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
 }
@@ -3307,6 +3361,9 @@ double objc2_CGPointApplyAffineTransform_pack(double point_f0, double point_f1, 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_CGSizeApplyAffineTransform_f0(double size_f0, double size_f1, double t_f0, double t_f1, double t_f2, double t_f3, double t_f4, double t_f5) {
+  objc2_struct_CGSize size;
+  size.f0 = size_f0;
+  size.f1 = size_f1;
   objc2_struct_CGAffineTransform t;
   t.f0 = t_f0;
   t.f1 = t_f1;
@@ -3314,11 +3371,14 @@ double objc2_CGSizeApplyAffineTransform_f0(double size_f0, double size_f1, doubl
   t.f3 = t_f3;
   t.f4 = t_f4;
   t.f5 = t_f5;
-  return CGSizeApplyAffineTransform(size_f0, size_f1, t).f0;
+  return CGSizeApplyAffineTransform(size, t).f0;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CGSizeApplyAffineTransform_f1(double size_f0, double size_f1, double t_f0, double t_f1, double t_f2, double t_f3, double t_f4, double t_f5) {
+  objc2_struct_CGSize size;
+  size.f0 = size_f0;
+  size.f1 = size_f1;
   objc2_struct_CGAffineTransform t;
   t.f0 = t_f0;
   t.f1 = t_f1;
@@ -3326,11 +3386,14 @@ double objc2_CGSizeApplyAffineTransform_f1(double size_f0, double size_f1, doubl
   t.f3 = t_f3;
   t.f4 = t_f4;
   t.f5 = t_f5;
-  return CGSizeApplyAffineTransform(size_f0, size_f1, t).f1;
+  return CGSizeApplyAffineTransform(size, t).f1;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CGSizeApplyAffineTransform_pack(double size_f0, double size_f1, double t_f0, double t_f1, double t_f2, double t_f3, double t_f4, double t_f5) {
+  objc2_struct_CGSize size;
+  size.f0 = size_f0;
+  size.f1 = size_f1;
   objc2_struct_CGAffineTransform t;
   t.f0 = t_f0;
   t.f1 = t_f1;
@@ -3339,7 +3402,7 @@ double objc2_CGSizeApplyAffineTransform_pack(double size_f0, double size_f1, dou
   t.f4 = t_f4;
   t.f5 = t_f5;
   objc2_set_lane_f64(1, 0.0);
-  objc2_struct_CGSize s = CGSizeApplyAffineTransform(size_f0, size_f1, t);
+  objc2_struct_CGSize s = CGSizeApplyAffineTransform(size, t);
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
 }
@@ -4413,7 +4476,10 @@ int32_t objc2_CGPathContainsPoint(void *path, int32_t m_some, double m_f0, doubl
   m.f3 = m_f3;
   m.f4 = m_f4;
   m.f5 = m_f5;
-  return CGPathContainsPoint(path, (m_some ? (void *)&m : (void *)0), point_f0, point_f1, eo_fill);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
+  return CGPathContainsPoint(path, (m_some ? (void *)&m : (void *)0), point, eo_fill);
 }
 
 ///|
@@ -4891,25 +4957,49 @@ void *objc2_CGFunctionCreate(void *info, int64_t domain_dimension, double *domai
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CGShadingCreateAxial(void *space, double start_f0, double start_f1, double end_f0, double end_f1, void *function, int32_t extend_start, int32_t extend_end) {
-  return CGShadingCreateAxial(space, start_f0, start_f1, end_f0, end_f1, function, extend_start, extend_end);
+  objc2_struct_CGPoint start;
+  start.f0 = start_f0;
+  start.f1 = start_f1;
+  objc2_struct_CGPoint end;
+  end.f0 = end_f0;
+  end.f1 = end_f1;
+  return CGShadingCreateAxial(space, start, end, function, extend_start, extend_end);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CGShadingCreateAxialWithContentHeadroom(double headroom, void *space, double start_f0, double start_f1, double end_f0, double end_f1, void *function, int32_t extend_start, int32_t extend_end) {
-  return CGShadingCreateAxialWithContentHeadroom((float)headroom, space, start_f0, start_f1, end_f0, end_f1, function, extend_start, extend_end);
+  objc2_struct_CGPoint start;
+  start.f0 = start_f0;
+  start.f1 = start_f1;
+  objc2_struct_CGPoint end;
+  end.f0 = end_f0;
+  end.f1 = end_f1;
+  return CGShadingCreateAxialWithContentHeadroom((float)headroom, space, start, end, function, extend_start, extend_end);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CGShadingCreateRadial(void *space, double start_f0, double start_f1, double start_radius, double end_f0, double end_f1, double end_radius, void *function, int32_t extend_start, int32_t extend_end) {
-  return CGShadingCreateRadial(space, start_f0, start_f1, start_radius, end_f0, end_f1, end_radius, function, extend_start, extend_end);
+  objc2_struct_CGPoint start;
+  start.f0 = start_f0;
+  start.f1 = start_f1;
+  objc2_struct_CGPoint end;
+  end.f0 = end_f0;
+  end.f1 = end_f1;
+  return CGShadingCreateRadial(space, start, start_radius, end, end_radius, function, extend_start, extend_end);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CGShadingCreateRadialWithContentHeadroom(double headroom, void *space, double start_f0, double start_f1, double start_radius, double end_f0, double end_f1, double end_radius, void *function, int32_t extend_start, int32_t extend_end) {
-  return CGShadingCreateRadialWithContentHeadroom((float)headroom, space, start_f0, start_f1, start_radius, end_f0, end_f1, end_radius, function, extend_start, extend_end);
+  objc2_struct_CGPoint start;
+  start.f0 = start_f0;
+  start.f1 = start_f1;
+  objc2_struct_CGPoint end;
+  end.f0 = end_f0;
+  end.f1 = end_f1;
+  return CGShadingCreateRadialWithContentHeadroom((float)headroom, space, start, start_radius, end, end_radius, function, extend_start, extend_end);
 }
 
 ///|
@@ -5095,7 +5185,10 @@ double objc2_CGContextGetPathBoundingBox_pack(void *c) {
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_CGContextPathContainsPoint(void *c, double point_f0, double point_f1, int32_t mode) {
-  return CGContextPathContainsPoint(c, point_f0, point_f1, mode);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
+  return CGContextPathContainsPoint(c, point, mode);
 }
 
 ///|
@@ -5299,7 +5392,10 @@ void objc2_CGContextSetStrokePattern(void *c, void *pattern, double *components_
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CGContextSetPatternPhase(void *c, double phase_f0, double phase_f1) {
-  CGContextSetPatternPhase(c, phase_f0, phase_f1);
+  objc2_struct_CGSize phase;
+  phase.f0 = phase_f0;
+  phase.f1 = phase_f1;
+  CGContextSetPatternPhase(c, phase);
 }
 
 ///|
@@ -5378,31 +5474,52 @@ void objc2_CGContextSetContentToneMappingInfo(void *c, uint32_t info_f0, int64_t
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CGContextSetShadowWithColor(void *c, double offset_f0, double offset_f1, double blur, void *color) {
-  CGContextSetShadowWithColor(c, offset_f0, offset_f1, blur, color);
+  objc2_struct_CGSize offset;
+  offset.f0 = offset_f0;
+  offset.f1 = offset_f1;
+  CGContextSetShadowWithColor(c, offset, blur, color);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CGContextSetShadow(void *c, double offset_f0, double offset_f1, double blur) {
-  CGContextSetShadow(c, offset_f0, offset_f1, blur);
+  objc2_struct_CGSize offset;
+  offset.f0 = offset_f0;
+  offset.f1 = offset_f1;
+  CGContextSetShadow(c, offset, blur);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CGContextDrawLinearGradient(void *c, void *gradient, double start_point_f0, double start_point_f1, double end_point_f0, double end_point_f1, int32_t options) {
-  CGContextDrawLinearGradient(c, gradient, start_point_f0, start_point_f1, end_point_f0, end_point_f1, options);
+  objc2_struct_CGPoint start_point;
+  start_point.f0 = start_point_f0;
+  start_point.f1 = start_point_f1;
+  objc2_struct_CGPoint end_point;
+  end_point.f0 = end_point_f0;
+  end_point.f1 = end_point_f1;
+  CGContextDrawLinearGradient(c, gradient, start_point, end_point, options);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CGContextDrawRadialGradient(void *c, void *gradient, double start_center_f0, double start_center_f1, double start_radius, double end_center_f0, double end_center_f1, double end_radius, int32_t options) {
-  CGContextDrawRadialGradient(c, gradient, start_center_f0, start_center_f1, start_radius, end_center_f0, end_center_f1, end_radius, options);
+  objc2_struct_CGPoint start_center;
+  start_center.f0 = start_center_f0;
+  start_center.f1 = start_center_f1;
+  objc2_struct_CGPoint end_center;
+  end_center.f0 = end_center_f0;
+  end_center.f1 = end_center_f1;
+  CGContextDrawRadialGradient(c, gradient, start_center, start_radius, end_center, end_radius, options);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CGContextDrawConicGradient(void *c, void *gradient, double center_f0, double center_f1, double angle) {
-  CGContextDrawConicGradient(c, gradient, center_f0, center_f1, angle);
+  objc2_struct_CGPoint center;
+  center.f0 = center_f0;
+  center.f1 = center_f1;
+  CGContextDrawConicGradient(c, gradient, center, angle);
 }
 
 ///|
@@ -5577,18 +5694,27 @@ double objc2_CGContextGetUserSpaceToDeviceSpaceTransform_pack(void *c) {
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_CGContextConvertPointToDeviceSpace_f0(void *c, double point_f0, double point_f1) {
-  return CGContextConvertPointToDeviceSpace(c, point_f0, point_f1).f0;
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
+  return CGContextConvertPointToDeviceSpace(c, point).f0;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CGContextConvertPointToDeviceSpace_f1(void *c, double point_f0, double point_f1) {
-  return CGContextConvertPointToDeviceSpace(c, point_f0, point_f1).f1;
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
+  return CGContextConvertPointToDeviceSpace(c, point).f1;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CGContextConvertPointToDeviceSpace_pack(void *c, double point_f0, double point_f1) {
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   objc2_set_lane_f64(1, 0.0);
-  objc2_struct_CGPoint s = CGContextConvertPointToDeviceSpace(c, point_f0, point_f1);
+  objc2_struct_CGPoint s = CGContextConvertPointToDeviceSpace(c, point);
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
 }
@@ -5596,18 +5722,27 @@ double objc2_CGContextConvertPointToDeviceSpace_pack(void *c, double point_f0, d
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_CGContextConvertPointToUserSpace_f0(void *c, double point_f0, double point_f1) {
-  return CGContextConvertPointToUserSpace(c, point_f0, point_f1).f0;
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
+  return CGContextConvertPointToUserSpace(c, point).f0;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CGContextConvertPointToUserSpace_f1(void *c, double point_f0, double point_f1) {
-  return CGContextConvertPointToUserSpace(c, point_f0, point_f1).f1;
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
+  return CGContextConvertPointToUserSpace(c, point).f1;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CGContextConvertPointToUserSpace_pack(void *c, double point_f0, double point_f1) {
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   objc2_set_lane_f64(1, 0.0);
-  objc2_struct_CGPoint s = CGContextConvertPointToUserSpace(c, point_f0, point_f1);
+  objc2_struct_CGPoint s = CGContextConvertPointToUserSpace(c, point);
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
 }
@@ -5615,18 +5750,27 @@ double objc2_CGContextConvertPointToUserSpace_pack(void *c, double point_f0, dou
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_CGContextConvertSizeToDeviceSpace_f0(void *c, double size_f0, double size_f1) {
-  return CGContextConvertSizeToDeviceSpace(c, size_f0, size_f1).f0;
+  objc2_struct_CGSize size;
+  size.f0 = size_f0;
+  size.f1 = size_f1;
+  return CGContextConvertSizeToDeviceSpace(c, size).f0;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CGContextConvertSizeToDeviceSpace_f1(void *c, double size_f0, double size_f1) {
-  return CGContextConvertSizeToDeviceSpace(c, size_f0, size_f1).f1;
+  objc2_struct_CGSize size;
+  size.f0 = size_f0;
+  size.f1 = size_f1;
+  return CGContextConvertSizeToDeviceSpace(c, size).f1;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CGContextConvertSizeToDeviceSpace_pack(void *c, double size_f0, double size_f1) {
+  objc2_struct_CGSize size;
+  size.f0 = size_f0;
+  size.f1 = size_f1;
   objc2_set_lane_f64(1, 0.0);
-  objc2_struct_CGSize s = CGContextConvertSizeToDeviceSpace(c, size_f0, size_f1);
+  objc2_struct_CGSize s = CGContextConvertSizeToDeviceSpace(c, size);
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
 }
@@ -5634,18 +5778,27 @@ double objc2_CGContextConvertSizeToDeviceSpace_pack(void *c, double size_f0, dou
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_CGContextConvertSizeToUserSpace_f0(void *c, double size_f0, double size_f1) {
-  return CGContextConvertSizeToUserSpace(c, size_f0, size_f1).f0;
+  objc2_struct_CGSize size;
+  size.f0 = size_f0;
+  size.f1 = size_f1;
+  return CGContextConvertSizeToUserSpace(c, size).f0;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CGContextConvertSizeToUserSpace_f1(void *c, double size_f0, double size_f1) {
-  return CGContextConvertSizeToUserSpace(c, size_f0, size_f1).f1;
+  objc2_struct_CGSize size;
+  size.f0 = size_f0;
+  size.f1 = size_f1;
+  return CGContextConvertSizeToUserSpace(c, size).f1;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CGContextConvertSizeToUserSpace_pack(void *c, double size_f0, double size_f1) {
+  objc2_struct_CGSize size;
+  size.f0 = size_f0;
+  size.f1 = size_f1;
   objc2_set_lane_f64(1, 0.0);
-  objc2_struct_CGSize s = CGContextConvertSizeToUserSpace(c, size_f0, size_f1);
+  objc2_struct_CGSize s = CGContextConvertSizeToUserSpace(c, size);
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
 }
@@ -5915,7 +6068,10 @@ int32_t objc2_CGConvertColorDataWithFormat(int64_t width, int64_t height, void *
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CGLayerCreateWithContext(void *context, double size_f0, double size_f1, void *auxiliary_info) {
-  return CGLayerCreateWithContext(context, size_f0, size_f1, auxiliary_info);
+  objc2_struct_CGSize size;
+  size.f0 = size_f0;
+  size.f1 = size_f1;
+  return CGLayerCreateWithContext(context, size, auxiliary_info);
 }
 
 ///|
@@ -5951,7 +6107,10 @@ void objc2_CGContextDrawLayerInRect(void *context, double rect_f0, double rect_f
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CGContextDrawLayerAtPoint(void *context, double point_f0, double point_f1, void *layer) {
-  CGContextDrawLayerAtPoint(context, point_f0, point_f1, layer);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
+  CGContextDrawLayerAtPoint(context, point, layer);
 }
 
 ///|
@@ -6002,7 +6161,10 @@ void objc2_CGPDFContextSetURLForRect(void *context, void *url, double rect_f0, d
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CGPDFContextAddDestinationAtPoint(void *context, void *name, double point_f0, double point_f1) {
-  CGPDFContextAddDestinationAtPoint(context, name, point_f0, point_f1);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
+  CGPDFContextAddDestinationAtPoint(context, name, point);
 }
 
 ///|
@@ -6253,7 +6415,10 @@ int32_t objc2_CGMainDisplayID(void) {
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_CGGetDisplaysWithPoint(double point_f0, double point_f1, int32_t max_displays, void *displays, void *matching_display_count) {
-  return CGGetDisplaysWithPoint(point_f0, point_f1, max_displays, objc2_bytes_or_null(displays), objc2_bytes_or_null(matching_display_count));
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
+  return CGGetDisplaysWithPoint(point, max_displays, objc2_bytes_or_null(displays), objc2_bytes_or_null(matching_display_count));
 }
 
 ///|
@@ -6600,7 +6765,10 @@ int32_t objc2_CGDisplayShowCursor(int32_t display) {
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_CGDisplayMoveCursorToPoint(int32_t display, double point_f0, double point_f1) {
-  return CGDisplayMoveCursorToPoint(display, point_f0, point_f1);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
+  return CGDisplayMoveCursorToPoint(display, point);
 }
 
 ///|
@@ -7033,7 +7201,10 @@ int32_t objc2_CGCursorIsDrawnInFramebuffer(void) {
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_CGWarpMouseCursorPosition(double new_cursor_position_f0, double new_cursor_position_f1) {
-  return CGWarpMouseCursorPosition(new_cursor_position_f0, new_cursor_position_f1);
+  objc2_struct_CGPoint new_cursor_position;
+  new_cursor_position.f0 = new_cursor_position_f0;
+  new_cursor_position.f1 = new_cursor_position_f1;
+  return CGWarpMouseCursorPosition(new_cursor_position);
 }
 
 ///|
@@ -7111,7 +7282,10 @@ void *objc2_CGEventCreateFromData(void *allocator, void *data) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CGEventCreateMouseEvent(void *source, int32_t mouse_type, double mouse_cursor_position_f0, double mouse_cursor_position_f1, int32_t mouse_button) {
-  return CGEventCreateMouseEvent(source, mouse_type, mouse_cursor_position_f0, mouse_cursor_position_f1, mouse_button);
+  objc2_struct_CGPoint mouse_cursor_position;
+  mouse_cursor_position.f0 = mouse_cursor_position_f0;
+  mouse_cursor_position.f1 = mouse_cursor_position_f1;
+  return CGEventCreateMouseEvent(source, mouse_type, mouse_cursor_position, mouse_button);
 }
 
 ///|
@@ -7209,7 +7383,10 @@ double objc2_CGEventGetUnflippedLocation_pack(void *event) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CGEventSetLocation(void *event, double location_f0, double location_f1) {
-  CGEventSetLocation(event, location_f0, location_f1);
+  objc2_struct_CGPoint location;
+  location.f0 = location_f0;
+  location.f1 = location_f1;
+  CGEventSetLocation(event, location);
 }
 
 ///|

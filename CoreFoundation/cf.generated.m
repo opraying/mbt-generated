@@ -18,20 +18,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -61,13 +92,12 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
+typedef struct {
+  int64_t location;
+  int64_t length;
+} objc2_struct_CFRange;
 
+///|
 typedef struct {
   int32_t f0;
   int8_t f1;
@@ -89,12 +119,6 @@ typedef struct {
   int32_t f4;
   double f5;
 } objc2_struct_anon_iiiiid;
-
-///|
-typedef struct {
-  int64_t location;
-  int64_t length;
-} objc2_struct_CFRange;
 
 ///|
 #include <stdlib.h>
@@ -224,39 +248,39 @@ static void *objc2_na_CFAllocatorReallocateBytes(void *allocator, void *ptr, int
 static void *objc2_wk_CFAllocatorReallocateBytes;
 #define CFAllocatorReallocateBytes ((void * (*)(void *allocator, void *ptr, int64_t newsize, int64_t hint))objc2_weak_symbol(&objc2_wk_CFAllocatorReallocateBytes, "CFAllocatorReallocateBytes", (void *)objc2_na_CFAllocatorReallocateBytes))
 ///|
-int64_t CFArrayGetCountOfValue(void *the_array, int64_t range_location, int64_t range_length, void *value);
+int64_t CFArrayGetCountOfValue(void *the_array, objc2_struct_CFRange range, void *value);
 ///|
-int32_t CFArrayContainsValue(void *the_array, int64_t range_location, int64_t range_length, void *value);
+int32_t CFArrayContainsValue(void *the_array, objc2_struct_CFRange range, void *value);
 ///|
-void CFArrayGetValues(void *the_array, int64_t range_location, int64_t range_length, void *values);
+void CFArrayGetValues(void *the_array, objc2_struct_CFRange range, void *values);
 ///|
-void CFArrayApplyFunction(void *the_array, int64_t range_location, int64_t range_length, void *applier, void *context);
+void CFArrayApplyFunction(void *the_array, objc2_struct_CFRange range, void *applier, void *context);
 ///|
-int64_t CFArrayGetFirstIndexOfValue(void *the_array, int64_t range_location, int64_t range_length, void *value);
+int64_t CFArrayGetFirstIndexOfValue(void *the_array, objc2_struct_CFRange range, void *value);
 ///|
-int64_t CFArrayGetLastIndexOfValue(void *the_array, int64_t range_location, int64_t range_length, void *value);
+int64_t CFArrayGetLastIndexOfValue(void *the_array, objc2_struct_CFRange range, void *value);
 ///|
-int64_t CFArrayBSearchValues(void *the_array, int64_t range_location, int64_t range_length, void *value, void *comparator, void *context);
+int64_t CFArrayBSearchValues(void *the_array, objc2_struct_CFRange range, void *value, void *comparator, void *context);
 ///|
-void CFArrayReplaceValues(void *the_array, int64_t range_location, int64_t range_length, void *new_values, int64_t new_count);
+void CFArrayReplaceValues(void *the_array, objc2_struct_CFRange range, void *new_values, int64_t new_count);
 ///|
-void CFArraySortValues(void *the_array, int64_t range_location, int64_t range_length, void *comparator, void *context);
+void CFArraySortValues(void *the_array, objc2_struct_CFRange range, void *comparator, void *context);
 ///|
-void CFArrayAppendArray(void *the_array, void *other_array, int64_t other_range_location, int64_t other_range_length);
+void CFArrayAppendArray(void *the_array, void *other_array, objc2_struct_CFRange other_range);
 ///|
-int64_t CFBitVectorGetCountOfBit(void *bv, int64_t range_location, int64_t range_length, int32_t value);
+int64_t CFBitVectorGetCountOfBit(void *bv, objc2_struct_CFRange range, int32_t value);
 ///|
-int32_t CFBitVectorContainsBit(void *bv, int64_t range_location, int64_t range_length, int32_t value);
+int32_t CFBitVectorContainsBit(void *bv, objc2_struct_CFRange range, int32_t value);
 ///|
-void CFBitVectorGetBits(void *bv, int64_t range_location, int64_t range_length, void *bytes);
+void CFBitVectorGetBits(void *bv, objc2_struct_CFRange range, void *bytes);
 ///|
-int64_t CFBitVectorGetFirstIndexOfBit(void *bv, int64_t range_location, int64_t range_length, int32_t value);
+int64_t CFBitVectorGetFirstIndexOfBit(void *bv, objc2_struct_CFRange range, int32_t value);
 ///|
-int64_t CFBitVectorGetLastIndexOfBit(void *bv, int64_t range_location, int64_t range_length, int32_t value);
+int64_t CFBitVectorGetLastIndexOfBit(void *bv, objc2_struct_CFRange range, int32_t value);
 ///|
-void CFBitVectorFlipBits(void *bv, int64_t range_location, int64_t range_length);
+void CFBitVectorFlipBits(void *bv, objc2_struct_CFRange range);
 ///|
-void CFBitVectorSetBits(void *bv, int64_t range_location, int64_t range_length, int32_t value);
+void CFBitVectorSetBits(void *bv, objc2_struct_CFRange range, int32_t value);
 ///|
 /* CFNotificationCenterGetDistributedCenter: not on every platform; resolved at run time. */
 static void *objc2_na_CFNotificationCenterGetDistributedCenter(void) { void * objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -273,63 +297,63 @@ double CFAbsoluteTimeAddGregorianUnits(double at, void *tz, objc2_struct_anon_ii
 ///|
 objc2_struct_anon_iiiiid CFAbsoluteTimeGetDifferenceAsGregorianUnits(double at1, double at2, void *tz, int64_t unit_flags);
 ///|
-void CFDataGetBytes(void *the_data, int64_t range_location, int64_t range_length, void *buffer);
+void CFDataGetBytes(void *the_data, objc2_struct_CFRange range, void *buffer);
 ///|
-void CFDataReplaceBytes(void *the_data, int64_t range_location, int64_t range_length, void *new_bytes, int64_t new_length);
+void CFDataReplaceBytes(void *the_data, objc2_struct_CFRange range, void *new_bytes, int64_t new_length);
 ///|
-void CFDataDeleteBytes(void *the_data, int64_t range_location, int64_t range_length);
+void CFDataDeleteBytes(void *the_data, objc2_struct_CFRange range);
 ///|
-objc2_struct_CFRange CFDataFind(void *the_data, void *data_to_find, int64_t search_range_location, int64_t search_range_length, int64_t compare_options);
+objc2_struct_CFRange CFDataFind(void *the_data, void *data_to_find, objc2_struct_CFRange search_range, int64_t compare_options);
 ///|
-void *CFCharacterSetCreateWithCharactersInRange(void *alloc, int64_t the_range_location, int64_t the_range_length);
+void *CFCharacterSetCreateWithCharactersInRange(void *alloc, objc2_struct_CFRange the_range);
 ///|
-void CFCharacterSetAddCharactersInRange(void *the_set, int64_t the_range_location, int64_t the_range_length);
+void CFCharacterSetAddCharactersInRange(void *the_set, objc2_struct_CFRange the_range);
 ///|
-void CFCharacterSetRemoveCharactersInRange(void *the_set, int64_t the_range_location, int64_t the_range_length);
+void CFCharacterSetRemoveCharactersInRange(void *the_set, objc2_struct_CFRange the_range);
 ///|
 void *CFStringCreateWithCharacters(void *alloc, void *chars, int64_t num_chars);
 ///|
 void *CFStringCreateWithCharactersNoCopy(void *alloc, void *chars, int64_t num_chars, void *contents_deallocator);
 ///|
-void *CFStringCreateWithSubstring(void *alloc, void *str, int64_t range_location, int64_t range_length);
+void *CFStringCreateWithSubstring(void *alloc, void *str, objc2_struct_CFRange range);
 ///|
 void *CFStringCreateMutableWithExternalCharactersNoCopy(void *alloc, void *chars, int64_t num_chars, int64_t capacity, void *external_characters_allocator);
 ///|
-void CFStringGetCharacters(void *the_string, int64_t range_location, int64_t range_length, void *buffer);
+void CFStringGetCharacters(void *the_string, objc2_struct_CFRange range, void *buffer);
 ///|
 void *CFStringGetCStringPtr(void *the_string, int32_t encoding);
 ///|
-int64_t CFStringGetBytes(void *the_string, int64_t range_location, int64_t range_length, int32_t encoding, int32_t loss_byte, int32_t is_external_representation, void *buffer, int64_t max_buf_len, void *used_buf_len);
+int64_t CFStringGetBytes(void *the_string, objc2_struct_CFRange range, int32_t encoding, int32_t loss_byte, int32_t is_external_representation, void *buffer, int64_t max_buf_len, void *used_buf_len);
 ///|
-int64_t CFStringCompareWithOptionsAndLocale(void *the_string1, void *the_string2, int64_t range_to_compare_location, int64_t range_to_compare_length, int64_t compare_options, void *locale);
+int64_t CFStringCompareWithOptionsAndLocale(void *the_string1, void *the_string2, objc2_struct_CFRange range_to_compare, int64_t compare_options, void *locale);
 ///|
-int64_t CFStringCompareWithOptions(void *the_string1, void *the_string2, int64_t range_to_compare_location, int64_t range_to_compare_length, int64_t compare_options);
+int64_t CFStringCompareWithOptions(void *the_string1, void *the_string2, objc2_struct_CFRange range_to_compare, int64_t compare_options);
 ///|
-int32_t CFStringFindWithOptionsAndLocale(void *the_string, void *string_to_find, int64_t range_to_search_location, int64_t range_to_search_length, int64_t search_options, void *locale, void *result);
+int32_t CFStringFindWithOptionsAndLocale(void *the_string, void *string_to_find, objc2_struct_CFRange range_to_search, int64_t search_options, void *locale, void *result);
 ///|
-int32_t CFStringFindWithOptions(void *the_string, void *string_to_find, int64_t range_to_search_location, int64_t range_to_search_length, int64_t search_options, void *result);
+int32_t CFStringFindWithOptions(void *the_string, void *string_to_find, objc2_struct_CFRange range_to_search, int64_t search_options, void *result);
 ///|
-void *CFStringCreateArrayWithFindResults(void *alloc, void *the_string, void *string_to_find, int64_t range_to_search_location, int64_t range_to_search_length, int64_t compare_options);
+void *CFStringCreateArrayWithFindResults(void *alloc, void *the_string, void *string_to_find, objc2_struct_CFRange range_to_search, int64_t compare_options);
 ///|
 objc2_struct_CFRange CFStringFind(void *the_string, void *string_to_find, int64_t compare_options);
 ///|
 objc2_struct_CFRange CFStringGetRangeOfComposedCharactersAtIndex(void *the_string, int64_t the_index);
 ///|
-int32_t CFStringFindCharacterFromSet(void *the_string, void *the_set, int64_t range_to_search_location, int64_t range_to_search_length, int64_t search_options, void *result);
+int32_t CFStringFindCharacterFromSet(void *the_string, void *the_set, objc2_struct_CFRange range_to_search, int64_t search_options, void *result);
 ///|
-void CFStringGetLineBounds(void *the_string, int64_t range_location, int64_t range_length, void *line_begin_index, void *line_end_index, void *contents_end_index);
+void CFStringGetLineBounds(void *the_string, objc2_struct_CFRange range, void *line_begin_index, void *line_end_index, void *contents_end_index);
 ///|
-void CFStringGetParagraphBounds(void *string, int64_t range_location, int64_t range_length, void *par_begin_index, void *par_end_index, void *contents_end_index);
+void CFStringGetParagraphBounds(void *string, objc2_struct_CFRange range, void *par_begin_index, void *par_end_index, void *contents_end_index);
 ///|
-int64_t CFStringGetHyphenationLocationBeforeIndex(void *string, int64_t location, int64_t limit_range_location, int64_t limit_range_length, int64_t options, void *locale, void *character);
+int64_t CFStringGetHyphenationLocationBeforeIndex(void *string, int64_t location, objc2_struct_CFRange limit_range, int64_t options, void *locale, void *character);
 ///|
 void CFStringAppendCharacters(void *the_string, void *chars, int64_t num_chars);
 ///|
-void CFStringDelete(void *the_string, int64_t range_location, int64_t range_length);
+void CFStringDelete(void *the_string, objc2_struct_CFRange range);
 ///|
-void CFStringReplace(void *the_string, int64_t range_location, int64_t range_length, void *replacement);
+void CFStringReplace(void *the_string, objc2_struct_CFRange range, void *replacement);
 ///|
-int64_t CFStringFindAndReplace(void *the_string, void *string_to_find, void *replacement_string, int64_t range_to_search_location, int64_t range_to_search_length, int64_t compare_options);
+int64_t CFStringFindAndReplace(void *the_string, void *string_to_find, void *replacement_string, objc2_struct_CFRange range_to_search, int64_t compare_options);
 ///|
 void CFStringSetExternalCharactersNoCopy(void *the_string, void *chars, int64_t length, int64_t capacity);
 ///|
@@ -515,32 +539,32 @@ void *CFMachPortCreate(void *allocator, void *callout, void *context, void *shou
 ///|
 void *CFMachPortCreateWithPort(void *allocator, int32_t port_num, void *callout, void *context, void *should_free_info);
 ///|
-void *CFAttributedStringCreateWithSubstring(void *alloc, void *a_str, int64_t range_location, int64_t range_length);
+void *CFAttributedStringCreateWithSubstring(void *alloc, void *a_str, objc2_struct_CFRange range);
 ///|
 void *CFAttributedStringGetAttributes(void *a_str, int64_t loc, void *effective_range);
 ///|
 void *CFAttributedStringGetAttribute(void *a_str, int64_t loc, void *attr_name, void *effective_range);
 ///|
-void *CFAttributedStringGetAttributesAndLongestEffectiveRange(void *a_str, int64_t loc, int64_t in_range_location, int64_t in_range_length, void *longest_effective_range);
+void *CFAttributedStringGetAttributesAndLongestEffectiveRange(void *a_str, int64_t loc, objc2_struct_CFRange in_range, void *longest_effective_range);
 ///|
-void *CFAttributedStringGetAttributeAndLongestEffectiveRange(void *a_str, int64_t loc, void *attr_name, int64_t in_range_location, int64_t in_range_length, void *longest_effective_range);
+void *CFAttributedStringGetAttributeAndLongestEffectiveRange(void *a_str, int64_t loc, void *attr_name, objc2_struct_CFRange in_range, void *longest_effective_range);
 ///|
-void CFAttributedStringReplaceString(void *a_str, int64_t range_location, int64_t range_length, void *replacement);
+void CFAttributedStringReplaceString(void *a_str, objc2_struct_CFRange range, void *replacement);
 ///|
-void CFAttributedStringSetAttributes(void *a_str, int64_t range_location, int64_t range_length, void *replacement, int32_t clear_other_attributes);
+void CFAttributedStringSetAttributes(void *a_str, objc2_struct_CFRange range, void *replacement, int32_t clear_other_attributes);
 ///|
-void CFAttributedStringSetAttribute(void *a_str, int64_t range_location, int64_t range_length, void *attr_name, void *value);
+void CFAttributedStringSetAttribute(void *a_str, objc2_struct_CFRange range, void *attr_name, void *value);
 ///|
-void CFAttributedStringRemoveAttribute(void *a_str, int64_t range_location, int64_t range_length, void *attr_name);
+void CFAttributedStringRemoveAttribute(void *a_str, objc2_struct_CFRange range, void *attr_name);
 ///|
-void CFAttributedStringReplaceAttributedString(void *a_str, int64_t range_location, int64_t range_length, void *replacement);
+void CFAttributedStringReplaceAttributedString(void *a_str, objc2_struct_CFRange range, void *replacement);
 ///|
-int32_t CFAttributedStringGetBidiLevelsAndResolvedDirections(void *attributed_string, int64_t range_location, int64_t range_length, int32_t base_direction, void *bidi_levels, void *base_directions);
+int32_t CFAttributedStringGetBidiLevelsAndResolvedDirections(void *attributed_string, objc2_struct_CFRange range, int32_t base_direction, void *bidi_levels, void *base_directions);
 ///|
 /* CFAttributedStringGetStatisticalWritingDirections: not on every platform; resolved at run time. */
-static int32_t objc2_na_CFAttributedStringGetStatisticalWritingDirections(void *attributed_string, int64_t range_location, int64_t range_length, int32_t base_direction, void *bidi_levels, void *base_directions) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static int32_t objc2_na_CFAttributedStringGetStatisticalWritingDirections(void *attributed_string, objc2_struct_CFRange range, int32_t base_direction, void *bidi_levels, void *base_directions) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_CFAttributedStringGetStatisticalWritingDirections;
-#define CFAttributedStringGetStatisticalWritingDirections ((int32_t (*)(void *attributed_string, int64_t range_location, int64_t range_length, int32_t base_direction, void *bidi_levels, void *base_directions))objc2_weak_symbol(&objc2_wk_CFAttributedStringGetStatisticalWritingDirections, "CFAttributedStringGetStatisticalWritingDirections", (void *)objc2_na_CFAttributedStringGetStatisticalWritingDirections))
+#define CFAttributedStringGetStatisticalWritingDirections ((int32_t (*)(void *attributed_string, objc2_struct_CFRange range, int32_t base_direction, void *bidi_levels, void *base_directions))objc2_weak_symbol(&objc2_wk_CFAttributedStringGetStatisticalWritingDirections, "CFAttributedStringGetStatisticalWritingDirections", (void *)objc2_na_CFAttributedStringGetStatisticalWritingDirections))
 ///|
 int64_t CFURLEnumeratorGetNextURL(void *enumerator, void **url, void **error);
 ///|
@@ -554,11 +578,11 @@ int32_t CFFileSecurityGetGroup(void *file_sec, void *group);
 ///|
 int32_t CFFileSecurityGetMode(void *file_sec, void *mode);
 ///|
-void *CFStringTokenizerCopyBestStringLanguage(void *string, int64_t range_location, int64_t range_length);
+void *CFStringTokenizerCopyBestStringLanguage(void *string, objc2_struct_CFRange range);
 ///|
-void *CFStringTokenizerCreate(void *alloc, void *string, int64_t range_location, int64_t range_length, int64_t options, void *locale);
+void *CFStringTokenizerCreate(void *alloc, void *string, objc2_struct_CFRange range, int64_t options, void *locale);
 ///|
-void CFStringTokenizerSetString(void *tokenizer, void *string, int64_t range_location, int64_t range_length);
+void CFStringTokenizerSetString(void *tokenizer, void *string, objc2_struct_CFRange range);
 ///|
 objc2_struct_CFRange CFStringTokenizerGetCurrentTokenRange(void *tokenizer);
 ///|
@@ -786,103 +810,154 @@ void *objc2_CFAllocatorReallocateBytes(void *allocator, void *ptr, int64_t newsi
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_CFArrayGetCountOfValue(void *the_array, int64_t range_location, int64_t range_length, void *value) {
-  return CFArrayGetCountOfValue(the_array, range_location, range_length, value);
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  return CFArrayGetCountOfValue(the_array, range, value);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_CFArrayContainsValue(void *the_array, int64_t range_location, int64_t range_length, void *value) {
-  return CFArrayContainsValue(the_array, range_location, range_length, value);
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  return CFArrayContainsValue(the_array, range, value);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CFArrayGetValues(void *the_array, int64_t range_location, int64_t range_length, void *values) {
-  CFArrayGetValues(the_array, range_location, range_length, values);
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  CFArrayGetValues(the_array, range, values);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CFArrayApplyFunction(void *the_array, int64_t range_location, int64_t range_length, void *applier, void *context) {
-  CFArrayApplyFunction(the_array, range_location, range_length, applier, context);
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  CFArrayApplyFunction(the_array, range, applier, context);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_CFArrayGetFirstIndexOfValue(void *the_array, int64_t range_location, int64_t range_length, void *value) {
-  return CFArrayGetFirstIndexOfValue(the_array, range_location, range_length, value);
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  return CFArrayGetFirstIndexOfValue(the_array, range, value);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_CFArrayGetLastIndexOfValue(void *the_array, int64_t range_location, int64_t range_length, void *value) {
-  return CFArrayGetLastIndexOfValue(the_array, range_location, range_length, value);
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  return CFArrayGetLastIndexOfValue(the_array, range, value);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_CFArrayBSearchValues(void *the_array, int64_t range_location, int64_t range_length, void *value, void *comparator, void *context) {
-  return CFArrayBSearchValues(the_array, range_location, range_length, value, comparator, context);
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  return CFArrayBSearchValues(the_array, range, value, comparator, context);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CFArrayReplaceValues(void *the_array, int64_t range_location, int64_t range_length, void *new_values, int64_t new_count) {
-  CFArrayReplaceValues(the_array, range_location, range_length, new_values, new_count);
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  CFArrayReplaceValues(the_array, range, new_values, new_count);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CFArraySortValues(void *the_array, int64_t range_location, int64_t range_length, void *comparator, void *context) {
-  CFArraySortValues(the_array, range_location, range_length, comparator, context);
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  CFArraySortValues(the_array, range, comparator, context);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CFArrayAppendArray(void *the_array, void *other_array, int64_t other_range_location, int64_t other_range_length) {
-  CFArrayAppendArray(the_array, other_array, other_range_location, other_range_length);
+  objc2_struct_CFRange other_range;
+  other_range.location = other_range_location;
+  other_range.length = other_range_length;
+  CFArrayAppendArray(the_array, other_array, other_range);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_CFBitVectorGetCountOfBit(void *bv, int64_t range_location, int64_t range_length, int32_t value) {
-  return CFBitVectorGetCountOfBit(bv, range_location, range_length, value);
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  return CFBitVectorGetCountOfBit(bv, range, value);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_CFBitVectorContainsBit(void *bv, int64_t range_location, int64_t range_length, int32_t value) {
-  return CFBitVectorContainsBit(bv, range_location, range_length, value);
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  return CFBitVectorContainsBit(bv, range, value);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CFBitVectorGetBits(void *bv, int64_t range_location, int64_t range_length, void *bytes) {
-  CFBitVectorGetBits(bv, range_location, range_length, bytes);
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  CFBitVectorGetBits(bv, range, bytes);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_CFBitVectorGetFirstIndexOfBit(void *bv, int64_t range_location, int64_t range_length, int32_t value) {
-  return CFBitVectorGetFirstIndexOfBit(bv, range_location, range_length, value);
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  return CFBitVectorGetFirstIndexOfBit(bv, range, value);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_CFBitVectorGetLastIndexOfBit(void *bv, int64_t range_location, int64_t range_length, int32_t value) {
-  return CFBitVectorGetLastIndexOfBit(bv, range_location, range_length, value);
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  return CFBitVectorGetLastIndexOfBit(bv, range, value);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CFBitVectorFlipBits(void *bv, int64_t range_location, int64_t range_length) {
-  CFBitVectorFlipBits(bv, range_location, range_length);
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  CFBitVectorFlipBits(bv, range);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CFBitVectorSetBits(void *bv, int64_t range_location, int64_t range_length, int32_t value) {
-  CFBitVectorSetBits(bv, range_location, range_length, value);
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  CFBitVectorSetBits(bv, range, value);
 }
 
 ///|
@@ -1027,36 +1102,54 @@ int32_t objc2_CFAbsoluteTimeGetDifferenceAsGregorianUnits_pack(double at1, doubl
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CFDataGetBytes(void *the_data, int64_t range_location, int64_t range_length, void *buffer) {
-  CFDataGetBytes(the_data, range_location, range_length, buffer);
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  CFDataGetBytes(the_data, range, buffer);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CFDataReplaceBytes(void *the_data, int64_t range_location, int64_t range_length, void *new_bytes, int64_t new_length) {
-  CFDataReplaceBytes(the_data, range_location, range_length, new_bytes, new_length);
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  CFDataReplaceBytes(the_data, range, new_bytes, new_length);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CFDataDeleteBytes(void *the_data, int64_t range_location, int64_t range_length) {
-  CFDataDeleteBytes(the_data, range_location, range_length);
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  CFDataDeleteBytes(the_data, range);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_CFDataFind_location(void *the_data, void *data_to_find, int64_t search_range_location, int64_t search_range_length, int64_t compare_options) {
-  return CFDataFind(the_data, data_to_find, search_range_location, search_range_length, compare_options).location;
+  objc2_struct_CFRange search_range;
+  search_range.location = search_range_location;
+  search_range.length = search_range_length;
+  return CFDataFind(the_data, data_to_find, search_range, compare_options).location;
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_CFDataFind_length(void *the_data, void *data_to_find, int64_t search_range_location, int64_t search_range_length, int64_t compare_options) {
-  return CFDataFind(the_data, data_to_find, search_range_location, search_range_length, compare_options).length;
+  objc2_struct_CFRange search_range;
+  search_range.location = search_range_location;
+  search_range.length = search_range_length;
+  return CFDataFind(the_data, data_to_find, search_range, compare_options).length;
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_CFDataFind_pack(void *the_data, void *data_to_find, int64_t search_range_location, int64_t search_range_length, int64_t compare_options) {
+  objc2_struct_CFRange search_range;
+  search_range.location = search_range_location;
+  search_range.length = search_range_length;
   objc2_set_lane_i64(1, 0);
-  objc2_struct_CFRange s = CFDataFind(the_data, data_to_find, search_range_location, search_range_length, compare_options);
+  objc2_struct_CFRange s = CFDataFind(the_data, data_to_find, search_range, compare_options);
   objc2_set_lane_i64(1, (int64_t)(s.length));
   return (int64_t)(s.location);
 }
@@ -1064,19 +1157,28 @@ int64_t objc2_CFDataFind_pack(void *the_data, void *data_to_find, int64_t search
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CFCharacterSetCreateWithCharactersInRange(void *alloc, int64_t the_range_location, int64_t the_range_length) {
-  return CFCharacterSetCreateWithCharactersInRange(alloc, the_range_location, the_range_length);
+  objc2_struct_CFRange the_range;
+  the_range.location = the_range_location;
+  the_range.length = the_range_length;
+  return CFCharacterSetCreateWithCharactersInRange(alloc, the_range);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CFCharacterSetAddCharactersInRange(void *the_set, int64_t the_range_location, int64_t the_range_length) {
-  CFCharacterSetAddCharactersInRange(the_set, the_range_location, the_range_length);
+  objc2_struct_CFRange the_range;
+  the_range.location = the_range_location;
+  the_range.length = the_range_length;
+  CFCharacterSetAddCharactersInRange(the_set, the_range);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CFCharacterSetRemoveCharactersInRange(void *the_set, int64_t the_range_location, int64_t the_range_length) {
-  CFCharacterSetRemoveCharactersInRange(the_set, the_range_location, the_range_length);
+  objc2_struct_CFRange the_range;
+  the_range.location = the_range_location;
+  the_range.length = the_range_length;
+  CFCharacterSetRemoveCharactersInRange(the_set, the_range);
 }
 
 ///|
@@ -1102,7 +1204,10 @@ void *objc2_CFStringCreateWithCharactersNoCopy(void *alloc, double *chars_d, int
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CFStringCreateWithSubstring(void *alloc, void *str, int64_t range_location, int64_t range_length) {
-  return CFStringCreateWithSubstring(alloc, str, range_location, range_length);
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  return CFStringCreateWithSubstring(alloc, str, range);
 }
 
 ///|
@@ -1114,7 +1219,10 @@ void *objc2_CFStringCreateMutableWithExternalCharactersNoCopy(void *alloc, void 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CFStringGetCharacters(void *the_string, int64_t range_location, int64_t range_length, void *buffer) {
-  CFStringGetCharacters(the_string, range_location, range_length, objc2_bytes_or_null(buffer));
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  CFStringGetCharacters(the_string, range, objc2_bytes_or_null(buffer));
 }
 
 ///|
@@ -1126,27 +1234,39 @@ void *objc2_CFStringGetCStringPtr(void *the_string, int32_t encoding) {
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_CFStringGetBytes(void *the_string, int64_t range_location, int64_t range_length, int32_t encoding, int32_t loss_byte, int32_t is_external_representation, void *buffer, int64_t max_buf_len, void *used_buf_len) {
-  return CFStringGetBytes(the_string, range_location, range_length, encoding, loss_byte, is_external_representation, buffer, max_buf_len, objc2_bytes_or_null(used_buf_len));
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  return CFStringGetBytes(the_string, range, encoding, loss_byte, is_external_representation, buffer, max_buf_len, objc2_bytes_or_null(used_buf_len));
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_CFStringCompareWithOptionsAndLocale(void *the_string1, void *the_string2, int64_t range_to_compare_location, int64_t range_to_compare_length, int64_t compare_options, void *locale) {
-  return CFStringCompareWithOptionsAndLocale(the_string1, the_string2, range_to_compare_location, range_to_compare_length, compare_options, locale);
+  objc2_struct_CFRange range_to_compare;
+  range_to_compare.location = range_to_compare_location;
+  range_to_compare.length = range_to_compare_length;
+  return CFStringCompareWithOptionsAndLocale(the_string1, the_string2, range_to_compare, compare_options, locale);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_CFStringCompareWithOptions(void *the_string1, void *the_string2, int64_t range_to_compare_location, int64_t range_to_compare_length, int64_t compare_options) {
-  return CFStringCompareWithOptions(the_string1, the_string2, range_to_compare_location, range_to_compare_length, compare_options);
+  objc2_struct_CFRange range_to_compare;
+  range_to_compare.location = range_to_compare_location;
+  range_to_compare.length = range_to_compare_length;
+  return CFStringCompareWithOptions(the_string1, the_string2, range_to_compare, compare_options);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_CFStringFindWithOptionsAndLocale(void *the_string, void *string_to_find, int64_t range_to_search_location, int64_t range_to_search_length, int64_t search_options, void *locale) {
+  objc2_struct_CFRange range_to_search;
+  range_to_search.location = range_to_search_location;
+  range_to_search.length = range_to_search_length;
   objc2_struct_CFRange result;
   __builtin_memset(&result, 0, sizeof(result));
-  int32_t objc2_r = (int32_t)CFStringFindWithOptionsAndLocale(the_string, string_to_find, range_to_search_location, range_to_search_length, search_options, locale, (void *)&result);
+  int32_t objc2_r = (int32_t)CFStringFindWithOptionsAndLocale(the_string, string_to_find, range_to_search, search_options, locale, (void *)&result);
   objc2_set_lane_i64(0, (int64_t)(result.location));
   objc2_set_lane_i64(1, (int64_t)(result.length));
   return objc2_r;
@@ -1155,9 +1275,12 @@ int32_t objc2_CFStringFindWithOptionsAndLocale(void *the_string, void *string_to
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_CFStringFindWithOptions(void *the_string, void *string_to_find, int64_t range_to_search_location, int64_t range_to_search_length, int64_t search_options) {
+  objc2_struct_CFRange range_to_search;
+  range_to_search.location = range_to_search_location;
+  range_to_search.length = range_to_search_length;
   objc2_struct_CFRange result;
   __builtin_memset(&result, 0, sizeof(result));
-  int32_t objc2_r = (int32_t)CFStringFindWithOptions(the_string, string_to_find, range_to_search_location, range_to_search_length, search_options, (void *)&result);
+  int32_t objc2_r = (int32_t)CFStringFindWithOptions(the_string, string_to_find, range_to_search, search_options, (void *)&result);
   objc2_set_lane_i64(0, (int64_t)(result.location));
   objc2_set_lane_i64(1, (int64_t)(result.length));
   return objc2_r;
@@ -1166,7 +1289,10 @@ int32_t objc2_CFStringFindWithOptions(void *the_string, void *string_to_find, in
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CFStringCreateArrayWithFindResults(void *alloc, void *the_string, void *string_to_find, int64_t range_to_search_location, int64_t range_to_search_length, int64_t compare_options) {
-  return CFStringCreateArrayWithFindResults(alloc, the_string, string_to_find, range_to_search_location, range_to_search_length, compare_options);
+  objc2_struct_CFRange range_to_search;
+  range_to_search.location = range_to_search_location;
+  range_to_search.length = range_to_search_length;
+  return CFStringCreateArrayWithFindResults(alloc, the_string, string_to_find, range_to_search, compare_options);
 }
 
 ///|
@@ -1210,9 +1336,12 @@ int64_t objc2_CFStringGetRangeOfComposedCharactersAtIndex_pack(void *the_string,
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_CFStringFindCharacterFromSet(void *the_string, void *the_set, int64_t range_to_search_location, int64_t range_to_search_length, int64_t search_options) {
+  objc2_struct_CFRange range_to_search;
+  range_to_search.location = range_to_search_location;
+  range_to_search.length = range_to_search_length;
   objc2_struct_CFRange result;
   __builtin_memset(&result, 0, sizeof(result));
-  int32_t objc2_r = (int32_t)CFStringFindCharacterFromSet(the_string, the_set, range_to_search_location, range_to_search_length, search_options, (void *)&result);
+  int32_t objc2_r = (int32_t)CFStringFindCharacterFromSet(the_string, the_set, range_to_search, search_options, (void *)&result);
   objc2_set_lane_i64(0, (int64_t)(result.location));
   objc2_set_lane_i64(1, (int64_t)(result.length));
   return objc2_r;
@@ -1221,13 +1350,16 @@ int32_t objc2_CFStringFindCharacterFromSet(void *the_string, void *the_set, int6
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CFStringGetLineBounds(void *the_string, int64_t range_location, int64_t range_length) {
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
   objc2_struct_scalar_i64 line_begin_index;
   __builtin_memset(&line_begin_index, 0, sizeof(line_begin_index));
   objc2_struct_scalar_i64 line_end_index;
   __builtin_memset(&line_end_index, 0, sizeof(line_end_index));
   objc2_struct_scalar_i64 contents_end_index;
   __builtin_memset(&contents_end_index, 0, sizeof(contents_end_index));
-  CFStringGetLineBounds(the_string, range_location, range_length, (void *)&line_begin_index, (void *)&line_end_index, (void *)&contents_end_index);
+  CFStringGetLineBounds(the_string, range, (void *)&line_begin_index, (void *)&line_end_index, (void *)&contents_end_index);
   objc2_set_lane_i64(0, (int64_t)(line_begin_index.value));
   objc2_set_lane_i64(1, (int64_t)(line_end_index.value));
   objc2_set_lane_i64(2, (int64_t)(contents_end_index.value));
@@ -1236,13 +1368,16 @@ void objc2_CFStringGetLineBounds(void *the_string, int64_t range_location, int64
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CFStringGetParagraphBounds(void *string, int64_t range_location, int64_t range_length) {
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
   objc2_struct_scalar_i64 par_begin_index;
   __builtin_memset(&par_begin_index, 0, sizeof(par_begin_index));
   objc2_struct_scalar_i64 par_end_index;
   __builtin_memset(&par_end_index, 0, sizeof(par_end_index));
   objc2_struct_scalar_i64 contents_end_index;
   __builtin_memset(&contents_end_index, 0, sizeof(contents_end_index));
-  CFStringGetParagraphBounds(string, range_location, range_length, (void *)&par_begin_index, (void *)&par_end_index, (void *)&contents_end_index);
+  CFStringGetParagraphBounds(string, range, (void *)&par_begin_index, (void *)&par_end_index, (void *)&contents_end_index);
   objc2_set_lane_i64(0, (int64_t)(par_begin_index.value));
   objc2_set_lane_i64(1, (int64_t)(par_end_index.value));
   objc2_set_lane_i64(2, (int64_t)(contents_end_index.value));
@@ -1251,7 +1386,10 @@ void objc2_CFStringGetParagraphBounds(void *string, int64_t range_location, int6
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_CFStringGetHyphenationLocationBeforeIndex(void *string, int64_t location, int64_t limit_range_location, int64_t limit_range_length, int64_t options, void *locale, void *character) {
-  return CFStringGetHyphenationLocationBeforeIndex(string, location, limit_range_location, limit_range_length, options, locale, objc2_bytes_or_null(character));
+  objc2_struct_CFRange limit_range;
+  limit_range.location = limit_range_location;
+  limit_range.length = limit_range_length;
+  return CFStringGetHyphenationLocationBeforeIndex(string, location, limit_range, options, locale, objc2_bytes_or_null(character));
 }
 
 ///|
@@ -1267,19 +1405,28 @@ void objc2_CFStringAppendCharacters(void *the_string, double *chars_d, int64_t *
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CFStringDelete(void *the_string, int64_t range_location, int64_t range_length) {
-  CFStringDelete(the_string, range_location, range_length);
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  CFStringDelete(the_string, range);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CFStringReplace(void *the_string, int64_t range_location, int64_t range_length, void *replacement) {
-  CFStringReplace(the_string, range_location, range_length, replacement);
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  CFStringReplace(the_string, range, replacement);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_CFStringFindAndReplace(void *the_string, void *string_to_find, void *replacement_string, int64_t range_to_search_location, int64_t range_to_search_length, int64_t compare_options) {
-  return CFStringFindAndReplace(the_string, string_to_find, replacement_string, range_to_search_location, range_to_search_length, compare_options);
+  objc2_struct_CFRange range_to_search;
+  range_to_search.location = range_to_search_location;
+  range_to_search.length = range_to_search_length;
+  return CFStringFindAndReplace(the_string, string_to_find, replacement_string, range_to_search, compare_options);
 }
 
 ///|
@@ -2094,7 +2241,10 @@ void *objc2_CFMachPortCreateWithPort(void *allocator, int32_t port_num, void *ca
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CFAttributedStringCreateWithSubstring(void *alloc, void *a_str, int64_t range_location, int64_t range_length) {
-  return CFAttributedStringCreateWithSubstring(alloc, a_str, range_location, range_length);
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  return CFAttributedStringCreateWithSubstring(alloc, a_str, range);
 }
 
 ///|
@@ -2122,9 +2272,12 @@ void *objc2_CFAttributedStringGetAttribute(void *a_str, int64_t loc, void *attr_
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CFAttributedStringGetAttributesAndLongestEffectiveRange(void *a_str, int64_t loc, int64_t in_range_location, int64_t in_range_length) {
+  objc2_struct_CFRange in_range;
+  in_range.location = in_range_location;
+  in_range.length = in_range_length;
   objc2_struct_CFRange longest_effective_range;
   __builtin_memset(&longest_effective_range, 0, sizeof(longest_effective_range));
-  void * objc2_r = (void *)CFAttributedStringGetAttributesAndLongestEffectiveRange(a_str, loc, in_range_location, in_range_length, (void *)&longest_effective_range);
+  void * objc2_r = (void *)CFAttributedStringGetAttributesAndLongestEffectiveRange(a_str, loc, in_range, (void *)&longest_effective_range);
   objc2_set_lane_i64(0, (int64_t)(longest_effective_range.location));
   objc2_set_lane_i64(1, (int64_t)(longest_effective_range.length));
   return objc2_r;
@@ -2133,9 +2286,12 @@ void *objc2_CFAttributedStringGetAttributesAndLongestEffectiveRange(void *a_str,
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CFAttributedStringGetAttributeAndLongestEffectiveRange(void *a_str, int64_t loc, void *attr_name, int64_t in_range_location, int64_t in_range_length) {
+  objc2_struct_CFRange in_range;
+  in_range.location = in_range_location;
+  in_range.length = in_range_length;
   objc2_struct_CFRange longest_effective_range;
   __builtin_memset(&longest_effective_range, 0, sizeof(longest_effective_range));
-  void * objc2_r = (void *)CFAttributedStringGetAttributeAndLongestEffectiveRange(a_str, loc, attr_name, in_range_location, in_range_length, (void *)&longest_effective_range);
+  void * objc2_r = (void *)CFAttributedStringGetAttributeAndLongestEffectiveRange(a_str, loc, attr_name, in_range, (void *)&longest_effective_range);
   objc2_set_lane_i64(0, (int64_t)(longest_effective_range.location));
   objc2_set_lane_i64(1, (int64_t)(longest_effective_range.length));
   return objc2_r;
@@ -2144,43 +2300,64 @@ void *objc2_CFAttributedStringGetAttributeAndLongestEffectiveRange(void *a_str, 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CFAttributedStringReplaceString(void *a_str, int64_t range_location, int64_t range_length, void *replacement) {
-  CFAttributedStringReplaceString(a_str, range_location, range_length, replacement);
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  CFAttributedStringReplaceString(a_str, range, replacement);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CFAttributedStringSetAttributes(void *a_str, int64_t range_location, int64_t range_length, void *replacement, int32_t clear_other_attributes) {
-  CFAttributedStringSetAttributes(a_str, range_location, range_length, replacement, clear_other_attributes);
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  CFAttributedStringSetAttributes(a_str, range, replacement, clear_other_attributes);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CFAttributedStringSetAttribute(void *a_str, int64_t range_location, int64_t range_length, void *attr_name, void *value) {
-  CFAttributedStringSetAttribute(a_str, range_location, range_length, attr_name, value);
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  CFAttributedStringSetAttribute(a_str, range, attr_name, value);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CFAttributedStringRemoveAttribute(void *a_str, int64_t range_location, int64_t range_length, void *attr_name) {
-  CFAttributedStringRemoveAttribute(a_str, range_location, range_length, attr_name);
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  CFAttributedStringRemoveAttribute(a_str, range, attr_name);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CFAttributedStringReplaceAttributedString(void *a_str, int64_t range_location, int64_t range_length, void *replacement) {
-  CFAttributedStringReplaceAttributedString(a_str, range_location, range_length, replacement);
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  CFAttributedStringReplaceAttributedString(a_str, range, replacement);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_CFAttributedStringGetBidiLevelsAndResolvedDirections(void *attributed_string, int64_t range_location, int64_t range_length, int32_t base_direction, void *bidi_levels, void *base_directions) {
-  return CFAttributedStringGetBidiLevelsAndResolvedDirections(attributed_string, range_location, range_length, base_direction, bidi_levels, base_directions);
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  return CFAttributedStringGetBidiLevelsAndResolvedDirections(attributed_string, range, base_direction, bidi_levels, base_directions);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_CFAttributedStringGetStatisticalWritingDirections(void *attributed_string, int64_t range_location, int64_t range_length, int32_t base_direction, void *bidi_levels, void *base_directions) {
-  return CFAttributedStringGetStatisticalWritingDirections(attributed_string, range_location, range_length, base_direction, bidi_levels, base_directions);
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  return CFAttributedStringGetStatisticalWritingDirections(attributed_string, range, base_direction, bidi_levels, base_directions);
 }
 
 ///|
@@ -2232,19 +2409,28 @@ int32_t objc2_CFFileSecurityGetMode(void *file_sec, void *mode) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CFStringTokenizerCopyBestStringLanguage(void *string, int64_t range_location, int64_t range_length) {
-  return CFStringTokenizerCopyBestStringLanguage(string, range_location, range_length);
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  return CFStringTokenizerCopyBestStringLanguage(string, range);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CFStringTokenizerCreate(void *alloc, void *string, int64_t range_location, int64_t range_length, int64_t options, void *locale) {
-  return CFStringTokenizerCreate(alloc, string, range_location, range_length, options, locale);
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  return CFStringTokenizerCreate(alloc, string, range, options, locale);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CFStringTokenizerSetString(void *tokenizer, void *string, int64_t range_location, int64_t range_length) {
-  CFStringTokenizerSetString(tokenizer, string, range_location, range_length);
+  objc2_struct_CFRange range;
+  range.location = range_location;
+  range.length = range_length;
+  CFStringTokenizerSetString(tokenizer, string, range);
 }
 
 ///|

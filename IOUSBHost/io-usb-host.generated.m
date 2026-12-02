@@ -17,20 +17,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -58,13 +89,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_ERR_VOID }
 #define OBJC2_END_CATCH_ZERO(ty) }
 #define OBJC2_END_CATCH_VOID }
-#endif
-
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
 #endif
 
 typedef struct {
@@ -426,12 +450,7 @@ static void *objc2_wk_IOUSBHostCIEndpointStateToString;
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IOUSBHostObject_initWithIOService_options_queue_error_interestHandler_(void *obj, int32_t io_service, int64_t options, void *queue, void *interest_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithIOService:options:queue:error:interestHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithIOService:options:queue:error:interestHandler:", initWithIOService:options:queue:error:interestHandler:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, uint64_t, void *, void **, void *);
@@ -444,12 +463,7 @@ void *objc2_IOUSBHostObject_initWithIOService_options_queue_error_interestHandle
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IOUSBHostObject_initWithIOService_queue_error_interestHandler_(void *obj, int32_t io_service, void *queue, void *interest_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithIOService:queue:error:interestHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithIOService:queue:error:interestHandler:", initWithIOService:queue:error:interestHandler:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, void *, void **, void *);
@@ -462,12 +476,7 @@ void *objc2_IOUSBHostObject_initWithIOService_queue_error_interestHandler_(void 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostObject_sendDeviceRequest_data_bytesTransferred_completionTimeout_error_(void *obj, int32_t request_f0, int32_t request_f1, int32_t request_f2, int32_t request_f3, int32_t request_f4, void *data, void *bytes_transferred, double completion_timeout) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sendDeviceRequest:data:bytesTransferred:completionTimeout:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sendDeviceRequest:data:bytesTransferred:completionTimeout:error:", sendDeviceRequest:data:bytesTransferred:completionTimeout:error:);
   objc2_struct_IOUSBDeviceRequest request;
   request.f0 = (uint8_t)request_f0;
   request.f1 = (uint8_t)request_f1;
@@ -486,12 +495,7 @@ int32_t objc2_IOUSBHostObject_sendDeviceRequest_data_bytesTransferred_completion
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostObject_sendDeviceRequest_data_bytesTransferred_error_(void *obj, int32_t request_f0, int32_t request_f1, int32_t request_f2, int32_t request_f3, int32_t request_f4, void *data, void *bytes_transferred) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sendDeviceRequest:data:bytesTransferred:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sendDeviceRequest:data:bytesTransferred:error:", sendDeviceRequest:data:bytesTransferred:error:);
   objc2_struct_IOUSBDeviceRequest request;
   request.f0 = (uint8_t)request_f0;
   request.f1 = (uint8_t)request_f1;
@@ -510,12 +514,7 @@ int32_t objc2_IOUSBHostObject_sendDeviceRequest_data_bytesTransferred_error_(voi
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostObject_sendDeviceRequest_error_(void *obj, int32_t request_f0, int32_t request_f1, int32_t request_f2, int32_t request_f3, int32_t request_f4) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sendDeviceRequest:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sendDeviceRequest:error:", sendDeviceRequest:error:);
   objc2_struct_IOUSBDeviceRequest request;
   request.f0 = (uint8_t)request_f0;
   request.f1 = (uint8_t)request_f1;
@@ -534,12 +533,7 @@ int32_t objc2_IOUSBHostObject_sendDeviceRequest_error_(void *obj, int32_t reques
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostObject_enqueueDeviceRequest_data_completionTimeout_error_completionHandler_(void *obj, int32_t request_f0, int32_t request_f1, int32_t request_f2, int32_t request_f3, int32_t request_f4, void *data, double completion_timeout, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("enqueueDeviceRequest:data:completionTimeout:error:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("enqueueDeviceRequest:data:completionTimeout:error:completionHandler:", enqueueDeviceRequest:data:completionTimeout:error:completionHandler:);
   objc2_struct_IOUSBDeviceRequest request;
   request.f0 = (uint8_t)request_f0;
   request.f1 = (uint8_t)request_f1;
@@ -558,12 +552,7 @@ int32_t objc2_IOUSBHostObject_enqueueDeviceRequest_data_completionTimeout_error_
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostObject_enqueueDeviceRequest_data_error_completionHandler_(void *obj, int32_t request_f0, int32_t request_f1, int32_t request_f2, int32_t request_f3, int32_t request_f4, void *data, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("enqueueDeviceRequest:data:error:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("enqueueDeviceRequest:data:error:completionHandler:", enqueueDeviceRequest:data:error:completionHandler:);
   objc2_struct_IOUSBDeviceRequest request;
   request.f0 = (uint8_t)request_f0;
   request.f1 = (uint8_t)request_f1;
@@ -582,12 +571,7 @@ int32_t objc2_IOUSBHostObject_enqueueDeviceRequest_data_error_completionHandler_
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostObject_enqueueDeviceRequest_error_completionHandler_(void *obj, int32_t request_f0, int32_t request_f1, int32_t request_f2, int32_t request_f3, int32_t request_f4, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("enqueueDeviceRequest:error:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("enqueueDeviceRequest:error:completionHandler:", enqueueDeviceRequest:error:completionHandler:);
   objc2_struct_IOUSBDeviceRequest request;
   request.f0 = (uint8_t)request_f0;
   request.f1 = (uint8_t)request_f1;
@@ -606,12 +590,7 @@ int32_t objc2_IOUSBHostObject_enqueueDeviceRequest_error_completionHandler_(void
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IOUSBHostObject_descriptorWithType_length_index_languageID_requestType_requestRecipient_error_(void *obj, int32_t type_, void *length, int64_t index, int64_t language_id, int32_t request_type, int32_t request_recipient) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("descriptorWithType:length:index:languageID:requestType:requestRecipient:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("descriptorWithType:length:index:languageID:requestType:requestRecipient:error:", descriptorWithType:length:index:languageID:requestType:requestRecipient:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, void *, uint64_t, uint64_t, int32_t, int32_t, void **);
@@ -624,12 +603,7 @@ void *objc2_IOUSBHostObject_descriptorWithType_length_index_languageID_requestTy
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IOUSBHostObject_descriptorWithType_length_index_languageID_error_(void *obj, int32_t type_, void *length, int64_t index, int64_t language_id) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("descriptorWithType:length:index:languageID:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("descriptorWithType:length:index:languageID:error:", descriptorWithType:length:index:languageID:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, void *, uint64_t, uint64_t, void **);
@@ -642,12 +616,7 @@ void *objc2_IOUSBHostObject_descriptorWithType_length_index_languageID_error_(vo
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IOUSBHostObject_descriptorWithType_length_error_(void *obj, int32_t type_, void *length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("descriptorWithType:length:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("descriptorWithType:length:error:", descriptorWithType:length:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, void *, void **);
@@ -660,12 +629,7 @@ void *objc2_IOUSBHostObject_descriptorWithType_length_error_(void *obj, int32_t 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IOUSBHostObject_deviceDescriptor(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("deviceDescriptor");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("deviceDescriptor", deviceDescriptor);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -675,12 +639,7 @@ void *objc2_IOUSBHostObject_deviceDescriptor(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IOUSBHostObject_capabilityDescriptors(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("capabilityDescriptors");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("capabilityDescriptors", capabilityDescriptors);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -690,12 +649,7 @@ void *objc2_IOUSBHostObject_capabilityDescriptors(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IOUSBHostObject_configurationDescriptorWithIndex_error_(void *obj, int64_t index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("configurationDescriptorWithIndex:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("configurationDescriptorWithIndex:error:", configurationDescriptorWithIndex:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, void **);
@@ -708,12 +662,7 @@ void *objc2_IOUSBHostObject_configurationDescriptorWithIndex_error_(void *obj, i
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IOUSBHostObject_configurationDescriptorWithConfigurationValue_error_(void *obj, int64_t configuration_value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("configurationDescriptorWithConfigurationValue:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("configurationDescriptorWithConfigurationValue:error:", configurationDescriptorWithConfigurationValue:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, void **);
@@ -726,30 +675,20 @@ void *objc2_IOUSBHostObject_configurationDescriptorWithConfigurationValue_error_
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IOUSBHostObject_stringWithIndex_languageID_error_(void *obj, int64_t index, int64_t language_id) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("stringWithIndex:languageID:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("stringWithIndex:languageID:error:", stringWithIndex:languageID:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, uint64_t, void **);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)index, (uint64_t)language_id, &slot);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)index, (uint64_t)language_id, &slot));
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_ERR_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_IOUSBHostObject_frameNumberWithTime_(void *obj, void *time) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameNumberWithTime:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameNumberWithTime:", frameNumberWithTime:);
   OBJC2_TRY
   typedef uint64_t (*Send)(void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, time);
@@ -759,12 +698,7 @@ int64_t objc2_IOUSBHostObject_frameNumberWithTime_(void *obj, void *time) {
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_IOUSBHostObject_currentMicroframeWithTime_error_(void *obj, void *time) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("currentMicroframeWithTime:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("currentMicroframeWithTime:error:", currentMicroframeWithTime:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef uint64_t (*Send)(void *, void *, void *, void **);
@@ -777,12 +711,7 @@ int64_t objc2_IOUSBHostObject_currentMicroframeWithTime_error_(void *obj, void *
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_IOUSBHostObject_referenceMicroframeWithTime_error_(void *obj, void *time) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("referenceMicroframeWithTime:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("referenceMicroframeWithTime:error:", referenceMicroframeWithTime:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef uint64_t (*Send)(void *, void *, void *, void **);
@@ -795,18 +724,13 @@ int64_t objc2_IOUSBHostObject_referenceMicroframeWithTime_error_(void *obj, void
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IOUSBHostObject_dataWithCapacity_options_error_(void *obj, int64_t capacity, int64_t options) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("dataWithCapacity:options:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("dataWithCapacity:options:error:", dataWithCapacity:options:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, uint64_t, void **);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)capacity, (uint64_t)options, &slot);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)capacity, (uint64_t)options, &slot));
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_ERR_RET(0)
 }
 
@@ -819,12 +743,7 @@ void *objc2_IOUSBHostDevice_createMatchingDictionaryWithVendorID_productID_bcdDe
     objc2_c_ = (void *)objc_getClass("IOUSBHostDevice");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("createMatchingDictionaryWithVendorID:productID:bcdDevice:deviceClass:deviceSubclass:deviceProtocol:speed:productIDArray:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("createMatchingDictionaryWithVendorID:productID:bcdDevice:deviceClass:deviceSubclass:deviceProtocol:speed:productIDArray:", createMatchingDictionaryWithVendorID:productID:bcdDevice:deviceClass:deviceSubclass:deviceProtocol:speed:productIDArray:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(vendor_id), objc2_unwrap(product_id), objc2_unwrap(bcd_device), objc2_unwrap(device_class), objc2_unwrap(device_subclass), objc2_unwrap(device_protocol), objc2_unwrap(speed), objc2_unwrap(product_id_array));
@@ -834,16 +753,11 @@ void *objc2_IOUSBHostDevice_createMatchingDictionaryWithVendorID_productID_bcdDe
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostDevice_configureWithValue_matchInterfaces_error_(void *obj, int64_t value, int32_t match_interfaces) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("configureWithValue:matchInterfaces:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("configureWithValue:matchInterfaces:error:", configureWithValue:matchInterfaces:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, uint64_t, objc2_BOOL, void **);
-  objc2_BOOL r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)value, (objc2_BOOL)match_interfaces, &slot);
+  objc2_BOOL r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)value, (objc2_BOOL)(match_interfaces != 0), &slot);
   objc2_stash_nserror_failed(r ? 0 : slot, r ? 0 : 1);
   return r ? 1 : 0;
   OBJC2_END_CATCH_ERR_RET(0)
@@ -852,12 +766,7 @@ int32_t objc2_IOUSBHostDevice_configureWithValue_matchInterfaces_error_(void *ob
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IOUSBHostDevice_configurationDescriptor(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("configurationDescriptor");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("configurationDescriptor", configurationDescriptor);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -867,12 +776,7 @@ void *objc2_IOUSBHostDevice_configurationDescriptor(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IOUSBHostDevice_initWithIOService_options_queue_error_interestHandler_(void *obj, int32_t io_service, int64_t options, void *queue, void *interest_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithIOService:options:queue:error:interestHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithIOService:options:queue:error:interestHandler:", initWithIOService:options:queue:error:interestHandler:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, uint64_t, void *, void **, void *);
@@ -885,12 +789,7 @@ void *objc2_IOUSBHostDevice_initWithIOService_options_queue_error_interestHandle
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IOUSBHostDevice_initWithIOService_queue_error_interestHandler_(void *obj, int32_t io_service, void *queue, void *interest_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithIOService:queue:error:interestHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithIOService:queue:error:interestHandler:", initWithIOService:queue:error:interestHandler:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, void *, void **, void *);
@@ -909,12 +808,7 @@ void *objc2_IOUSBHostInterface_createMatchingDictionaryWithVendorID_productID_bc
     objc2_c_ = (void *)objc_getClass("IOUSBHostInterface");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("createMatchingDictionaryWithVendorID:productID:bcdDevice:interfaceNumber:configurationValue:interfaceClass:interfaceSubclass:interfaceProtocol:speed:productIDArray:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("createMatchingDictionaryWithVendorID:productID:bcdDevice:interfaceNumber:configurationValue:interfaceClass:interfaceSubclass:interfaceProtocol:speed:productIDArray:", createMatchingDictionaryWithVendorID:productID:bcdDevice:interfaceNumber:configurationValue:interfaceClass:interfaceSubclass:interfaceProtocol:speed:productIDArray:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, void *, void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(vendor_id), objc2_unwrap(product_id), objc2_unwrap(bcd_device), objc2_unwrap(interface_number), objc2_unwrap(configuration_value), objc2_unwrap(interface_class), objc2_unwrap(interface_subclass), objc2_unwrap(interface_protocol), objc2_unwrap(speed), objc2_unwrap(product_id_array));
@@ -924,12 +818,7 @@ void *objc2_IOUSBHostInterface_createMatchingDictionaryWithVendorID_productID_bc
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IOUSBHostInterface_initWithIOService_options_queue_error_interestHandler_(void *obj, int32_t io_service, int64_t options, void *queue, void *interest_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithIOService:options:queue:error:interestHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithIOService:options:queue:error:interestHandler:", initWithIOService:options:queue:error:interestHandler:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, uint64_t, void *, void **, void *);
@@ -942,12 +831,7 @@ void *objc2_IOUSBHostInterface_initWithIOService_options_queue_error_interestHan
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostInterface_setIdleTimeout_error_(void *obj, double idle_timeout) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setIdleTimeout:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setIdleTimeout:error:", setIdleTimeout:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, double, void **);
@@ -960,12 +844,7 @@ int32_t objc2_IOUSBHostInterface_setIdleTimeout_error_(void *obj, double idle_ti
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IOUSBHostInterface_configurationDescriptor(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("configurationDescriptor");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("configurationDescriptor", configurationDescriptor);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -975,12 +854,7 @@ void *objc2_IOUSBHostInterface_configurationDescriptor(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IOUSBHostInterface_interfaceDescriptor(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("interfaceDescriptor");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("interfaceDescriptor", interfaceDescriptor);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -990,12 +864,7 @@ void *objc2_IOUSBHostInterface_interfaceDescriptor(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IOUSBHostInterface_initWithIOService_queue_error_interestHandler_(void *obj, int32_t io_service, void *queue, void *interest_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithIOService:queue:error:interestHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithIOService:queue:error:interestHandler:", initWithIOService:queue:error:interestHandler:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, void *, void **, void *);
@@ -1008,12 +877,7 @@ void *objc2_IOUSBHostInterface_initWithIOService_queue_error_interestHandler_(vo
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IOUSBHostPipe_originalDescriptors(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("originalDescriptors");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("originalDescriptors", originalDescriptors);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -1023,12 +887,7 @@ void *objc2_IOUSBHostPipe_originalDescriptors(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IOUSBHostPipe_descriptors(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("descriptors");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("descriptors", descriptors);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -1038,12 +897,7 @@ void *objc2_IOUSBHostPipe_descriptors(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostPipe_adjustPipeWithDescriptors_error_(void *obj, void *descriptors) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("adjustPipeWithDescriptors:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("adjustPipeWithDescriptors:error:", adjustPipeWithDescriptors:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void **);
@@ -1056,12 +910,7 @@ int32_t objc2_IOUSBHostPipe_adjustPipeWithDescriptors_error_(void *obj, void *de
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostPipe_setIdleTimeout_error_(void *obj, double idle_timeout) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setIdleTimeout:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setIdleTimeout:error:", setIdleTimeout:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, double, void **);
@@ -1074,12 +923,7 @@ int32_t objc2_IOUSBHostPipe_setIdleTimeout_error_(void *obj, double idle_timeout
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostPipe_sendControlRequest_data_bytesTransferred_completionTimeout_error_(void *obj, int32_t request_f0, int32_t request_f1, int32_t request_f2, int32_t request_f3, int32_t request_f4, void *data, void *bytes_transferred, double completion_timeout) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sendControlRequest:data:bytesTransferred:completionTimeout:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sendControlRequest:data:bytesTransferred:completionTimeout:error:", sendControlRequest:data:bytesTransferred:completionTimeout:error:);
   objc2_struct_IOUSBDeviceRequest request;
   request.f0 = (uint8_t)request_f0;
   request.f1 = (uint8_t)request_f1;
@@ -1098,12 +942,7 @@ int32_t objc2_IOUSBHostPipe_sendControlRequest_data_bytesTransferred_completionT
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostPipe_sendControlRequest_data_bytesTransferred_error_(void *obj, int32_t request_f0, int32_t request_f1, int32_t request_f2, int32_t request_f3, int32_t request_f4, void *data, void *bytes_transferred) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sendControlRequest:data:bytesTransferred:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sendControlRequest:data:bytesTransferred:error:", sendControlRequest:data:bytesTransferred:error:);
   objc2_struct_IOUSBDeviceRequest request;
   request.f0 = (uint8_t)request_f0;
   request.f1 = (uint8_t)request_f1;
@@ -1122,12 +961,7 @@ int32_t objc2_IOUSBHostPipe_sendControlRequest_data_bytesTransferred_error_(void
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostPipe_sendControlRequest_error_(void *obj, int32_t request_f0, int32_t request_f1, int32_t request_f2, int32_t request_f3, int32_t request_f4) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sendControlRequest:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sendControlRequest:error:", sendControlRequest:error:);
   objc2_struct_IOUSBDeviceRequest request;
   request.f0 = (uint8_t)request_f0;
   request.f1 = (uint8_t)request_f1;
@@ -1146,12 +980,7 @@ int32_t objc2_IOUSBHostPipe_sendControlRequest_error_(void *obj, int32_t request
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostPipe_enqueueControlRequest_data_completionTimeout_error_completionHandler_(void *obj, int32_t request_f0, int32_t request_f1, int32_t request_f2, int32_t request_f3, int32_t request_f4, void *data, double completion_timeout, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("enqueueControlRequest:data:completionTimeout:error:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("enqueueControlRequest:data:completionTimeout:error:completionHandler:", enqueueControlRequest:data:completionTimeout:error:completionHandler:);
   objc2_struct_IOUSBDeviceRequest request;
   request.f0 = (uint8_t)request_f0;
   request.f1 = (uint8_t)request_f1;
@@ -1170,12 +999,7 @@ int32_t objc2_IOUSBHostPipe_enqueueControlRequest_data_completionTimeout_error_c
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostPipe_enqueueControlRequest_data_error_completionHandler_(void *obj, int32_t request_f0, int32_t request_f1, int32_t request_f2, int32_t request_f3, int32_t request_f4, void *data, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("enqueueControlRequest:data:error:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("enqueueControlRequest:data:error:completionHandler:", enqueueControlRequest:data:error:completionHandler:);
   objc2_struct_IOUSBDeviceRequest request;
   request.f0 = (uint8_t)request_f0;
   request.f1 = (uint8_t)request_f1;
@@ -1194,12 +1018,7 @@ int32_t objc2_IOUSBHostPipe_enqueueControlRequest_data_error_completionHandler_(
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostPipe_enqueueControlRequest_error_completionHandler_(void *obj, int32_t request_f0, int32_t request_f1, int32_t request_f2, int32_t request_f3, int32_t request_f4, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("enqueueControlRequest:error:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("enqueueControlRequest:error:completionHandler:", enqueueControlRequest:error:completionHandler:);
   objc2_struct_IOUSBDeviceRequest request;
   request.f0 = (uint8_t)request_f0;
   request.f1 = (uint8_t)request_f1;
@@ -1218,12 +1037,7 @@ int32_t objc2_IOUSBHostPipe_enqueueControlRequest_error_completionHandler_(void 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostPipe_sendIORequestWithData_bytesTransferred_completionTimeout_error_(void *obj, void *data, void *bytes_transferred, double completion_timeout) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sendIORequestWithData:bytesTransferred:completionTimeout:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sendIORequestWithData:bytesTransferred:completionTimeout:error:", sendIORequestWithData:bytesTransferred:completionTimeout:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void *, double, void **);
@@ -1236,12 +1050,7 @@ int32_t objc2_IOUSBHostPipe_sendIORequestWithData_bytesTransferred_completionTim
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostPipe_enqueueIORequestWithData_completionTimeout_error_completionHandler_(void *obj, void *data, double completion_timeout, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("enqueueIORequestWithData:completionTimeout:error:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("enqueueIORequestWithData:completionTimeout:error:completionHandler:", enqueueIORequestWithData:completionTimeout:error:completionHandler:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, double, void **, void *);
@@ -1254,12 +1063,7 @@ int32_t objc2_IOUSBHostPipe_enqueueIORequestWithData_completionTimeout_error_com
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostPipe_sendIORequestWithData_frameList_frameListCount_firstFrameNumber_error_(void *obj, void *data, void *frame_list, int64_t frame_list_count, int64_t first_frame_number) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sendIORequestWithData:frameList:frameListCount:firstFrameNumber:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sendIORequestWithData:frameList:frameListCount:firstFrameNumber:error:", sendIORequestWithData:frameList:frameListCount:firstFrameNumber:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void *, uint64_t, uint64_t, void **);
@@ -1272,12 +1076,7 @@ int32_t objc2_IOUSBHostPipe_sendIORequestWithData_frameList_frameListCount_first
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostPipe_enqueueIORequestWithData_frameList_frameListCount_firstFrameNumber_error_completionHandler_(void *obj, void *data, void *frame_list, int64_t frame_list_count, int64_t first_frame_number, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("enqueueIORequestWithData:frameList:frameListCount:firstFrameNumber:error:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("enqueueIORequestWithData:frameList:frameListCount:firstFrameNumber:error:completionHandler:", enqueueIORequestWithData:frameList:frameListCount:firstFrameNumber:error:completionHandler:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void *, uint64_t, uint64_t, void **, void *);
@@ -1290,12 +1089,7 @@ int32_t objc2_IOUSBHostPipe_enqueueIORequestWithData_frameList_frameListCount_fi
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostPipe_sendIORequestWithData_transactionList_transactionListCount_firstFrameNumber_options_error_(void *obj, void *data, void *transaction_list, int64_t transaction_list_count, int64_t first_frame_number, int32_t options) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sendIORequestWithData:transactionList:transactionListCount:firstFrameNumber:options:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sendIORequestWithData:transactionList:transactionListCount:firstFrameNumber:options:error:", sendIORequestWithData:transactionList:transactionListCount:firstFrameNumber:options:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void *, uint64_t, uint64_t, int32_t, void **);
@@ -1308,12 +1102,7 @@ int32_t objc2_IOUSBHostPipe_sendIORequestWithData_transactionList_transactionLis
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostPipe_enqueueIORequestWithData_transactionList_transactionListCount_firstFrameNumber_options_error_completionHandler_(void *obj, void *data, void *transaction_list, int64_t transaction_list_count, int64_t first_frame_number, int32_t options, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("enqueueIORequestWithData:transactionList:transactionListCount:firstFrameNumber:options:error:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("enqueueIORequestWithData:transactionList:transactionListCount:firstFrameNumber:options:error:completionHandler:", enqueueIORequestWithData:transactionList:transactionListCount:firstFrameNumber:options:error:completionHandler:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void *, uint64_t, uint64_t, int32_t, void **, void *);
@@ -1326,12 +1115,7 @@ int32_t objc2_IOUSBHostPipe_enqueueIORequestWithData_transactionList_transaction
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostStream_sendIORequestWithData_bytesTransferred_error_(void *obj, void *data, void *bytes_transferred) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sendIORequestWithData:bytesTransferred:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sendIORequestWithData:bytesTransferred:error:", sendIORequestWithData:bytesTransferred:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void *, void **);
@@ -1344,12 +1128,7 @@ int32_t objc2_IOUSBHostStream_sendIORequestWithData_bytesTransferred_error_(void
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostStream_enqueueIORequestWithData_error_completionHandler_(void *obj, void *data, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("enqueueIORequestWithData:error:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("enqueueIORequestWithData:error:completionHandler:", enqueueIORequestWithData:error:completionHandler:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void **, void *);
@@ -1362,12 +1141,7 @@ int32_t objc2_IOUSBHostStream_enqueueIORequestWithData_error_completionHandler_(
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostCIControllerStateMachine_inspectCommand_error_(void *obj, uint32_t command_f0, uint32_t command_f1, uint64_t command_f2) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("inspectCommand:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("inspectCommand:error:", inspectCommand:error:);
   objc2_struct_IOUSBHostCIMessage command;
   command.f0 = command_f0;
   command.f1 = command_f1;
@@ -1384,12 +1158,7 @@ int32_t objc2_IOUSBHostCIControllerStateMachine_inspectCommand_error_(void *obj,
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostCIControllerStateMachine_respondToCommand_status_error_(void *obj, uint32_t command_f0, uint32_t command_f1, uint64_t command_f2, int32_t status) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("respondToCommand:status:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("respondToCommand:status:error:", respondToCommand:status:error:);
   objc2_struct_IOUSBHostCIMessage command;
   command.f0 = command_f0;
   command.f1 = command_f1;
@@ -1406,12 +1175,7 @@ int32_t objc2_IOUSBHostCIControllerStateMachine_respondToCommand_status_error_(v
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostCIControllerStateMachine_respondToCommand_status_frame_timestamp_error_(void *obj, uint32_t command_f0, uint32_t command_f1, uint64_t command_f2, int32_t status, int64_t frame, int64_t timestamp) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("respondToCommand:status:frame:timestamp:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("respondToCommand:status:frame:timestamp:error:", respondToCommand:status:frame:timestamp:error:);
   objc2_struct_IOUSBHostCIMessage command;
   command.f0 = command_f0;
   command.f1 = command_f1;
@@ -1428,12 +1192,7 @@ int32_t objc2_IOUSBHostCIControllerStateMachine_respondToCommand_status_frame_ti
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostCIControllerStateMachine_enqueueUpdatedFrame_timestamp_error_(void *obj, int64_t frame, int64_t timestamp) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("enqueueUpdatedFrame:timestamp:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("enqueueUpdatedFrame:timestamp:error:", enqueueUpdatedFrame:timestamp:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, uint64_t, uint64_t, void **);
@@ -1446,12 +1205,7 @@ int32_t objc2_IOUSBHostCIControllerStateMachine_enqueueUpdatedFrame_timestamp_er
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostCIPortStateMachine_inspectCommand_error_(void *obj, uint32_t command_f0, uint32_t command_f1, uint64_t command_f2) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("inspectCommand:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("inspectCommand:error:", inspectCommand:error:);
   objc2_struct_IOUSBHostCIMessage command;
   command.f0 = command_f0;
   command.f1 = command_f1;
@@ -1468,12 +1222,7 @@ int32_t objc2_IOUSBHostCIPortStateMachine_inspectCommand_error_(void *obj, uint3
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostCIPortStateMachine_respondToCommand_status_error_(void *obj, uint32_t command_f0, uint32_t command_f1, uint64_t command_f2, int32_t status) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("respondToCommand:status:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("respondToCommand:status:error:", respondToCommand:status:error:);
   objc2_struct_IOUSBHostCIMessage command;
   command.f0 = command_f0;
   command.f1 = command_f1;
@@ -1490,16 +1239,11 @@ int32_t objc2_IOUSBHostCIPortStateMachine_respondToCommand_status_error_(void *o
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostCIPortStateMachine_updateLinkState_speed_inhibitLinkStateChange_error_(void *obj, int32_t link_state, int32_t speed, int32_t inhibit_link_state_change) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("updateLinkState:speed:inhibitLinkStateChange:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("updateLinkState:speed:inhibitLinkStateChange:error:", updateLinkState:speed:inhibitLinkStateChange:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, int32_t, int32_t, objc2_BOOL, void **);
-  objc2_BOOL r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, link_state, speed, (objc2_BOOL)inhibit_link_state_change, &slot);
+  objc2_BOOL r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, link_state, speed, (objc2_BOOL)(inhibit_link_state_change != 0), &slot);
   objc2_stash_nserror_failed(r ? 0 : slot, r ? 0 : 1);
   return r ? 1 : 0;
   OBJC2_END_CATCH_ERR_RET(0)
@@ -1508,12 +1252,7 @@ int32_t objc2_IOUSBHostCIPortStateMachine_updateLinkState_speed_inhibitLinkState
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IOUSBHostControllerInterface_initWithCapabilities_queue_interruptRateHz_error_commandHandler_doorbellHandler_interestHandler_(void *obj, void *capabilities, void *queue, int64_t interrupt_rate_hz, void *command_handler, void *doorbell_handler, void *interest_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCapabilities:queue:interruptRateHz:error:commandHandler:doorbellHandler:interestHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCapabilities:queue:interruptRateHz:error:commandHandler:doorbellHandler:interestHandler:", initWithCapabilities:queue:interruptRateHz:error:commandHandler:doorbellHandler:interestHandler:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, uint64_t, void **, void *, void *, void *);
@@ -1526,12 +1265,7 @@ void *objc2_IOUSBHostControllerInterface_initWithCapabilities_queue_interruptRat
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostControllerInterface_enqueueInterrupt_error_(void *obj, uint32_t interrupt_f0, uint32_t interrupt_f1, uint64_t interrupt_f2) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("enqueueInterrupt:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("enqueueInterrupt:error:", enqueueInterrupt:error:);
   objc2_struct_IOUSBHostCIMessage interrupt;
   interrupt.f0 = interrupt_f0;
   interrupt.f1 = interrupt_f1;
@@ -1548,12 +1282,7 @@ int32_t objc2_IOUSBHostControllerInterface_enqueueInterrupt_error_(void *obj, ui
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostControllerInterface_enqueueInterrupt_expedite_error_(void *obj, uint32_t interrupt_f0, uint32_t interrupt_f1, uint64_t interrupt_f2, int32_t expedite) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("enqueueInterrupt:expedite:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("enqueueInterrupt:expedite:error:", enqueueInterrupt:expedite:error:);
   objc2_struct_IOUSBHostCIMessage interrupt;
   interrupt.f0 = interrupt_f0;
   interrupt.f1 = interrupt_f1;
@@ -1561,7 +1290,7 @@ int32_t objc2_IOUSBHostControllerInterface_enqueueInterrupt_expedite_error_(void
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, objc2_BOOL, void **);
-  objc2_BOOL r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (void *)&interrupt, (objc2_BOOL)expedite, &slot);
+  objc2_BOOL r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (void *)&interrupt, (objc2_BOOL)(expedite != 0), &slot);
   objc2_stash_nserror_failed(r ? 0 : slot, r ? 0 : 1);
   return r ? 1 : 0;
   OBJC2_END_CATCH_ERR_RET(0)
@@ -1570,12 +1299,7 @@ int32_t objc2_IOUSBHostControllerInterface_enqueueInterrupt_expedite_error_(void
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostControllerInterface_enqueueInterrupts_count_error_(void *obj, double *interrupts_d, int64_t *interrupts_i, int64_t interrupts_n, int64_t count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("enqueueInterrupts:count:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("enqueueInterrupts:count:error:", enqueueInterrupts:count:error:);
   objc2_struct_IOUSBHostCIMessage *interrupts __attribute__((cleanup(objc2_free_cleanup))) = interrupts_n < 0 ? NULL : (objc2_struct_IOUSBHostCIMessage *)calloc((size_t)(interrupts_n > 0 ? interrupts_n : 1), sizeof(objc2_struct_IOUSBHostCIMessage));
   for (int64_t interrupts_k = 0; interrupts_k < interrupts_n; interrupts_k++) {
     interrupts[interrupts_k].f0 = (uint32_t)interrupts_i[interrupts_k * 3 + 0];
@@ -1594,12 +1318,7 @@ int32_t objc2_IOUSBHostControllerInterface_enqueueInterrupts_count_error_(void *
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostControllerInterface_enqueueInterrupts_count_expedite_error_(void *obj, double *interrupts_d, int64_t *interrupts_i, int64_t interrupts_n, int64_t count, int32_t expedite) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("enqueueInterrupts:count:expedite:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("enqueueInterrupts:count:expedite:error:", enqueueInterrupts:count:expedite:error:);
   objc2_struct_IOUSBHostCIMessage *interrupts __attribute__((cleanup(objc2_free_cleanup))) = interrupts_n < 0 ? NULL : (objc2_struct_IOUSBHostCIMessage *)calloc((size_t)(interrupts_n > 0 ? interrupts_n : 1), sizeof(objc2_struct_IOUSBHostCIMessage));
   for (int64_t interrupts_k = 0; interrupts_k < interrupts_n; interrupts_k++) {
     interrupts[interrupts_k].f0 = (uint32_t)interrupts_i[interrupts_k * 3 + 0];
@@ -1609,7 +1328,7 @@ int32_t objc2_IOUSBHostControllerInterface_enqueueInterrupts_count_expedite_erro
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, uint64_t, objc2_BOOL, void **);
-  objc2_BOOL r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, interrupts, (uint64_t)count, (objc2_BOOL)expedite, &slot);
+  objc2_BOOL r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, interrupts, (uint64_t)count, (objc2_BOOL)(expedite != 0), &slot);
   objc2_stash_nserror_failed(r ? 0 : slot, r ? 0 : 1);
   return r ? 1 : 0;
   OBJC2_END_CATCH_ERR_RET(0)
@@ -1618,31 +1337,21 @@ int32_t objc2_IOUSBHostControllerInterface_enqueueInterrupts_count_expedite_erro
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IOUSBHostControllerInterface_descriptionForMessage_(void *obj, uint32_t message_f0, uint32_t message_f1, uint64_t message_f2) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("descriptionForMessage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("descriptionForMessage:", descriptionForMessage:);
   objc2_struct_IOUSBHostCIMessage message;
   message.f0 = message_f0;
   message.f1 = message_f1;
   message.f2 = message_f2;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (void *)&message), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (void *)&message)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IOUSBHostControllerInterface_getPortStateMachineForCommand_error_(void *obj, uint32_t command_f0, uint32_t command_f1, uint64_t command_f2) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getPortStateMachineForCommand:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getPortStateMachineForCommand:error:", getPortStateMachineForCommand:error:);
   objc2_struct_IOUSBHostCIMessage command;
   command.f0 = command_f0;
   command.f1 = command_f1;
@@ -1650,21 +1359,16 @@ void *objc2_IOUSBHostControllerInterface_getPortStateMachineForCommand_error_(vo
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void **);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (void *)&command, &slot);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (void *)&command, &slot));
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_ERR_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IOUSBHostControllerInterface_capabilities(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("capabilities");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("capabilities", capabilities);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -1674,12 +1378,7 @@ void *objc2_IOUSBHostControllerInterface_capabilities(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IOUSBHostControllerInterface_capabilitiesForPort_(void *obj, int64_t port) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("capabilitiesForPort:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("capabilitiesForPort:", capabilitiesForPort:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)port);
@@ -1689,12 +1388,7 @@ void *objc2_IOUSBHostControllerInterface_capabilitiesForPort_(void *obj, int64_t
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IOUSBHostCIDeviceStateMachine_initWithInterface_command_error_(void *obj, void *interface, uint32_t command_f0, uint32_t command_f1, uint64_t command_f2) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithInterface:command:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithInterface:command:error:", initWithInterface:command:error:);
   objc2_struct_IOUSBHostCIMessage command;
   command.f0 = command_f0;
   command.f1 = command_f1;
@@ -1711,12 +1405,7 @@ void *objc2_IOUSBHostCIDeviceStateMachine_initWithInterface_command_error_(void 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostCIDeviceStateMachine_inspectCommand_error_(void *obj, uint32_t command_f0, uint32_t command_f1, uint64_t command_f2) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("inspectCommand:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("inspectCommand:error:", inspectCommand:error:);
   objc2_struct_IOUSBHostCIMessage command;
   command.f0 = command_f0;
   command.f1 = command_f1;
@@ -1733,12 +1422,7 @@ int32_t objc2_IOUSBHostCIDeviceStateMachine_inspectCommand_error_(void *obj, uin
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostCIDeviceStateMachine_respondToCommand_status_error_(void *obj, uint32_t command_f0, uint32_t command_f1, uint64_t command_f2, int32_t status) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("respondToCommand:status:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("respondToCommand:status:error:", respondToCommand:status:error:);
   objc2_struct_IOUSBHostCIMessage command;
   command.f0 = command_f0;
   command.f1 = command_f1;
@@ -1755,12 +1439,7 @@ int32_t objc2_IOUSBHostCIDeviceStateMachine_respondToCommand_status_error_(void 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostCIDeviceStateMachine_respondToCommand_status_deviceAddress_error_(void *obj, uint32_t command_f0, uint32_t command_f1, uint64_t command_f2, int32_t status, int64_t device_address) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("respondToCommand:status:deviceAddress:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("respondToCommand:status:deviceAddress:error:", respondToCommand:status:deviceAddress:error:);
   objc2_struct_IOUSBHostCIMessage command;
   command.f0 = command_f0;
   command.f1 = command_f1;
@@ -1777,12 +1456,7 @@ int32_t objc2_IOUSBHostCIDeviceStateMachine_respondToCommand_status_deviceAddres
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IOUSBHostCIEndpointStateMachine_initWithInterface_command_error_(void *obj, void *interface, uint32_t command_f0, uint32_t command_f1, uint64_t command_f2) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithInterface:command:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithInterface:command:error:", initWithInterface:command:error:);
   objc2_struct_IOUSBHostCIMessage command;
   command.f0 = command_f0;
   command.f1 = command_f1;
@@ -1799,12 +1473,7 @@ void *objc2_IOUSBHostCIEndpointStateMachine_initWithInterface_command_error_(voi
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostCIEndpointStateMachine_inspectCommand_error_(void *obj, uint32_t command_f0, uint32_t command_f1, uint64_t command_f2) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("inspectCommand:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("inspectCommand:error:", inspectCommand:error:);
   objc2_struct_IOUSBHostCIMessage command;
   command.f0 = command_f0;
   command.f1 = command_f1;
@@ -1821,12 +1490,7 @@ int32_t objc2_IOUSBHostCIEndpointStateMachine_inspectCommand_error_(void *obj, u
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostCIEndpointStateMachine_respondToCommand_status_error_(void *obj, uint32_t command_f0, uint32_t command_f1, uint64_t command_f2, int32_t status) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("respondToCommand:status:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("respondToCommand:status:error:", respondToCommand:status:error:);
   objc2_struct_IOUSBHostCIMessage command;
   command.f0 = command_f0;
   command.f1 = command_f1;
@@ -1843,12 +1507,7 @@ int32_t objc2_IOUSBHostCIEndpointStateMachine_respondToCommand_status_error_(voi
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostCIEndpointStateMachine_processDoorbell_error_(void *obj, int32_t doorbell) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("processDoorbell:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("processDoorbell:error:", processDoorbell:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, int32_t, void **);
@@ -1861,12 +1520,7 @@ int32_t objc2_IOUSBHostCIEndpointStateMachine_processDoorbell_error_(void *obj, 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOUSBHostCIEndpointStateMachine_enqueueTransferCompletionForMessage_status_transferLength_error_(void *obj, uint32_t message_f0, uint32_t message_f1, uint64_t message_f2, int32_t status, int64_t transfer_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("enqueueTransferCompletionForMessage:status:transferLength:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("enqueueTransferCompletionForMessage:status:transferLength:error:", enqueueTransferCompletionForMessage:status:transferLength:error:);
   objc2_struct_IOUSBHostCIMessage message;
   message.f0 = message_f0;
   message.f1 = message_f1;
@@ -1883,12 +1537,7 @@ int32_t objc2_IOUSBHostCIEndpointStateMachine_enqueueTransferCompletionForMessag
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IOUSBHostCIEndpointStateMachine_currentTransferMessage(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("currentTransferMessage");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("currentTransferMessage", currentTransferMessage);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);

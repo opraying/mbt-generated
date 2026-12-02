@@ -15,20 +15,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -56,13 +87,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_ERR_VOID }
 #define OBJC2_END_CATCH_ZERO(ty) }
 #define OBJC2_END_CATCH_VOID }
-#endif
-
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
 #endif
 
 typedef struct {
@@ -123,18 +147,13 @@ void *objc2_hop_strdup(const char *s);
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CSSearchableIndexDelegate_fileURLForSearchableIndex_itemIdentifier_typeIdentifier_inPlace_error_(void *obj, void *searchable_index, void *item_identifier, void *type_identifier, int32_t in_place) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("fileURLForSearchableIndex:itemIdentifier:typeIdentifier:inPlace:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("fileURLForSearchableIndex:itemIdentifier:typeIdentifier:inPlace:error:", fileURLForSearchableIndex:itemIdentifier:typeIdentifier:inPlace:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, objc2_BOOL, void **);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(searchable_index), objc2_unwrap(item_identifier), objc2_unwrap(type_identifier), (objc2_BOOL)in_place, &slot);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(searchable_index), objc2_unwrap(item_identifier), objc2_unwrap(type_identifier), (objc2_BOOL)(in_place != 0), &slot));
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_ERR_RET(0)
 }
 
@@ -147,12 +166,7 @@ void *objc2_CSLocalizedString_availableStringEncodings(void) {
     objc2_c_ = (void *)objc_getClass("CSLocalizedString");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("availableStringEncodings");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("availableStringEncodings", availableStringEncodings);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_);
@@ -162,27 +176,17 @@ void *objc2_CSLocalizedString_availableStringEncodings(void) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CSLocalizedString_initWithCharactersNoCopy_length_freeWhenDone_(void *obj, void *characters, int64_t length, int32_t free_buffer) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCharactersNoCopy:length:freeWhenDone:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCharactersNoCopy:length:freeWhenDone:", initWithCharactersNoCopy:length:freeWhenDone:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, characters, (uint64_t)length, (objc2_BOOL)free_buffer), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, characters, (uint64_t)length, (objc2_BOOL)(free_buffer != 0)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CSLocalizedString_initWithCharactersNoCopy_length_deallocator_(void *obj, void *chars, int64_t len, void *deallocator) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCharactersNoCopy:length:deallocator:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCharactersNoCopy:length:deallocator:", initWithCharactersNoCopy:length:deallocator:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, chars, (uint64_t)len, objc2_unwrap(deallocator)), OBJC2_FAMILY_INIT);
@@ -192,12 +196,7 @@ void *objc2_CSLocalizedString_initWithCharactersNoCopy_length_deallocator_(void 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CSLocalizedString_initWithCharacters_length_(void *obj, void *characters, int64_t length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCharacters:length:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCharacters:length:", initWithCharacters:length:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, characters, (uint64_t)length), OBJC2_FAMILY_INIT);
@@ -207,12 +206,7 @@ void *objc2_CSLocalizedString_initWithCharacters_length_(void *obj, void *charac
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CSLocalizedString_initWithUTF8String_(void *obj, void *null_terminated_c_string) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithUTF8String:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithUTF8String:", initWithUTF8String:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, null_terminated_c_string), OBJC2_FAMILY_INIT);
@@ -222,12 +216,7 @@ void *objc2_CSLocalizedString_initWithUTF8String_(void *obj, void *null_terminat
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CSLocalizedString_initWithFormat_arguments_(void *obj, void *format, void *arg_list) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithFormat:arguments:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithFormat:arguments:", initWithFormat:arguments:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(format), arg_list), OBJC2_FAMILY_INIT);
@@ -237,12 +226,7 @@ void *objc2_CSLocalizedString_initWithFormat_arguments_(void *obj, void *format,
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CSLocalizedString_initWithFormat_locale_arguments_(void *obj, void *format, void *locale, void *arg_list) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithFormat:locale:arguments:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithFormat:locale:arguments:", initWithFormat:locale:arguments:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(format), objc2_unwrap(locale), arg_list), OBJC2_FAMILY_INIT);
@@ -252,12 +236,7 @@ void *objc2_CSLocalizedString_initWithFormat_locale_arguments_(void *obj, void *
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CSLocalizedString_initWithValidatedFormat_validFormatSpecifiers_arguments_error_(void *obj, void *format, void *valid_format_specifiers, void *arg_list) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithValidatedFormat:validFormatSpecifiers:arguments:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithValidatedFormat:validFormatSpecifiers:arguments:error:", initWithValidatedFormat:validFormatSpecifiers:arguments:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void **);
@@ -270,12 +249,7 @@ void *objc2_CSLocalizedString_initWithValidatedFormat_validFormatSpecifiers_argu
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CSLocalizedString_initWithValidatedFormat_validFormatSpecifiers_locale_arguments_error_(void *obj, void *format, void *valid_format_specifiers, void *locale, void *arg_list) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithValidatedFormat:validFormatSpecifiers:locale:arguments:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithValidatedFormat:validFormatSpecifiers:locale:arguments:error:", initWithValidatedFormat:validFormatSpecifiers:locale:arguments:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void **);
@@ -288,12 +262,7 @@ void *objc2_CSLocalizedString_initWithValidatedFormat_validFormatSpecifiers_loca
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CSLocalizedString_initWithBytes_length_encoding_(void *obj, void *bytes, int64_t len, int64_t encoding) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBytes:length:encoding:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBytes:length:encoding:", initWithBytes:length:encoding:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, uint64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes, (uint64_t)len, (uint64_t)encoding), OBJC2_FAMILY_INIT);
@@ -303,27 +272,17 @@ void *objc2_CSLocalizedString_initWithBytes_length_encoding_(void *obj, void *by
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CSLocalizedString_initWithBytesNoCopy_length_encoding_freeWhenDone_(void *obj, void *bytes, int64_t len, int64_t encoding, int32_t free_buffer) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBytesNoCopy:length:encoding:freeWhenDone:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBytesNoCopy:length:encoding:freeWhenDone:", initWithBytesNoCopy:length:encoding:freeWhenDone:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, uint64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes, (uint64_t)len, (uint64_t)encoding, (objc2_BOOL)free_buffer), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes, (uint64_t)len, (uint64_t)encoding, (objc2_BOOL)(free_buffer != 0)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CSLocalizedString_initWithBytesNoCopy_length_encoding_deallocator_(void *obj, void *bytes, int64_t len, int64_t encoding, void *deallocator) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBytesNoCopy:length:encoding:deallocator:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBytesNoCopy:length:encoding:deallocator:", initWithBytesNoCopy:length:encoding:deallocator:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, uint64_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, bytes, (uint64_t)len, (uint64_t)encoding, objc2_unwrap(deallocator)), OBJC2_FAMILY_INIT);
@@ -333,12 +292,7 @@ void *objc2_CSLocalizedString_initWithBytesNoCopy_length_encoding_deallocator_(v
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CSLocalizedString_initWithCString_encoding_(void *obj, void *null_terminated_c_string, int64_t encoding) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCString:encoding:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCString:encoding:", initWithCString:encoding:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, null_terminated_c_string, (uint64_t)encoding), OBJC2_FAMILY_INIT);
@@ -348,12 +302,7 @@ void *objc2_CSLocalizedString_initWithCString_encoding_(void *obj, void *null_te
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CSLocalizedString_initWithContentsOfURL_usedEncoding_error_(void *obj, void *url, void *enc) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithContentsOfURL:usedEncoding:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithContentsOfURL:usedEncoding:error:", initWithContentsOfURL:usedEncoding:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void **);
@@ -366,12 +315,7 @@ void *objc2_CSLocalizedString_initWithContentsOfURL_usedEncoding_error_(void *ob
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CSLocalizedString_initWithContentsOfFile_usedEncoding_error_(void *obj, void *path, void *enc) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithContentsOfFile:usedEncoding:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithContentsOfFile:usedEncoding:error:", initWithContentsOfFile:usedEncoding:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void **);
@@ -390,18 +334,13 @@ void *objc2_CSLocalizedString_stringWithContentsOfURL_usedEncoding_error_(void *
     objc2_c_ = (void *)objc_getClass("CSLocalizedString");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("stringWithContentsOfURL:usedEncoding:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("stringWithContentsOfURL:usedEncoding:error:", stringWithContentsOfURL:usedEncoding:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void **);
-  void *r = ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(url), enc, &slot);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(url), enc, &slot));
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_ERR_RET(0)
 }
 
@@ -414,18 +353,13 @@ void *objc2_CSLocalizedString_stringWithContentsOfFile_usedEncoding_error_(void 
     objc2_c_ = (void *)objc_getClass("CSLocalizedString");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("stringWithContentsOfFile:usedEncoding:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("stringWithContentsOfFile:usedEncoding:error:", stringWithContentsOfFile:usedEncoding:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void **);
-  void *r = ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(path), enc, &slot);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(path), enc, &slot));
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_ERR_RET(0)
 }
 
@@ -438,12 +372,7 @@ int64_t objc2_CSLocalizedString_stringEncodingForData_encodingOptions_convertedS
     objc2_c_ = (void *)objc_getClass("CSLocalizedString");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("stringEncodingForData:encodingOptions:convertedString:usedLossyConversion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("stringEncodingForData:encodingOptions:convertedString:usedLossyConversion:", stringEncodingForData:encodingOptions:convertedString:usedLossyConversion:);
   objc2_struct_scalar_b used_lossy_conversion;
   __builtin_memset(&used_lossy_conversion, 0, sizeof(used_lossy_conversion));
   void *out_slot_0 = objc2_unwrap(string);
@@ -460,15 +389,10 @@ int64_t objc2_CSLocalizedString_stringEncodingForData_encodingOptions_convertedS
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CSCustomAttributeKey_initWithKeyName_searchable_searchableByDefault_unique_multiValued_(void *obj, void *key_name, int32_t searchable, int32_t searchable_by_default, int32_t unique, int32_t multi_valued) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithKeyName:searchable:searchableByDefault:unique:multiValued:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithKeyName:searchable:searchableByDefault:unique:multiValued:", initWithKeyName:searchable:searchableByDefault:unique:multiValued:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, objc2_BOOL, objc2_BOOL, objc2_BOOL, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(key_name), (objc2_BOOL)searchable, (objc2_BOOL)searchable_by_default, (objc2_BOOL)unique, (objc2_BOOL)multi_valued), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(key_name), (objc2_BOOL)(searchable != 0), (objc2_BOOL)(searchable_by_default != 0), (objc2_BOOL)(unique != 0), (objc2_BOOL)(multi_valued != 0)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 

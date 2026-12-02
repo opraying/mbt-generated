@@ -15,20 +15,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -58,13 +89,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
-
 typedef struct {
   double f0;
   double f1;
@@ -78,14 +102,14 @@ typedef struct {
 } objc2_struct_anon9d;
 
 ///|
-static objc2_struct_anon9d objc2_send_struct_anon9d(void *obj, const char *sel) {
+static objc2_struct_anon9d objc2_send_struct_anon9d(void *obj, void *sel) {
   OBJC2_TRY
   typedef objc2_struct_anon9d (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel));
+  return OBJC2_SEND_STRUCT(objc2_struct_anon9d, Send, objc2_unwrap(obj), sel);
   OBJC2_END_CATCH_ZERO(objc2_struct_anon9d)
 }
 
-static void objc2_send_void_struct_anon9d(void *obj, const char *sel, double f0, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8) {
+static void objc2_send_void_struct_anon9d(void *obj, void *sel, double f0, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8) {
   objc2_struct_anon9d s;
   s.f0 = f0;
   s.f1 = f1;
@@ -98,7 +122,7 @@ static void objc2_send_void_struct_anon9d(void *obj, const char *sel, double f0,
   s.f8 = f8;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, objc2_struct_anon9d);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel), s);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), sel, s);
   OBJC2_END_CATCH_VOID
 }
 
@@ -111,14 +135,14 @@ typedef struct {
 } objc2_struct_anon_dddi;
 
 ///|
-static objc2_struct_anon_dddi objc2_send_struct_anon_dddi(void *obj, const char *sel) {
+static objc2_struct_anon_dddi objc2_send_struct_anon_dddi(void *obj, void *sel) {
   OBJC2_TRY
   typedef objc2_struct_anon_dddi (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel));
+  return OBJC2_SEND_STRUCT(objc2_struct_anon_dddi, Send, objc2_unwrap(obj), sel);
   OBJC2_END_CATCH_ZERO(objc2_struct_anon_dddi)
 }
 
-static void objc2_send_void_struct_anon_dddi(void *obj, const char *sel, double f0, double f1, double f2, int32_t f3) {
+static void objc2_send_void_struct_anon_dddi(void *obj, void *sel, double f0, double f1, double f2, int32_t f3) {
   objc2_struct_anon_dddi s;
   s.f0 = f0;
   s.f1 = f1;
@@ -126,7 +150,7 @@ static void objc2_send_void_struct_anon_dddi(void *obj, const char *sel, double 
   s.f3 = f3;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, objc2_struct_anon_dddi);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel), s);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), sel, s);
   OBJC2_END_CATCH_VOID
 }
 
@@ -181,47 +205,47 @@ void *objc2_hop_strdup(const char *s);
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_CMAttitude_rotationMatrix_f0(void *obj) {
-  return objc2_send_struct_anon9d(obj, "rotationMatrix").f0;
+  return objc2_send_struct_anon9d(obj, OBJC2_SEL("rotationMatrix", rotationMatrix)).f0;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CMAttitude_rotationMatrix_f1(void *obj) {
-  return objc2_send_struct_anon9d(obj, "rotationMatrix").f1;
+  return objc2_send_struct_anon9d(obj, OBJC2_SEL("rotationMatrix", rotationMatrix)).f1;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CMAttitude_rotationMatrix_f2(void *obj) {
-  return objc2_send_struct_anon9d(obj, "rotationMatrix").f2;
+  return objc2_send_struct_anon9d(obj, OBJC2_SEL("rotationMatrix", rotationMatrix)).f2;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CMAttitude_rotationMatrix_f3(void *obj) {
-  return objc2_send_struct_anon9d(obj, "rotationMatrix").f3;
+  return objc2_send_struct_anon9d(obj, OBJC2_SEL("rotationMatrix", rotationMatrix)).f3;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CMAttitude_rotationMatrix_f4(void *obj) {
-  return objc2_send_struct_anon9d(obj, "rotationMatrix").f4;
+  return objc2_send_struct_anon9d(obj, OBJC2_SEL("rotationMatrix", rotationMatrix)).f4;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CMAttitude_rotationMatrix_f5(void *obj) {
-  return objc2_send_struct_anon9d(obj, "rotationMatrix").f5;
+  return objc2_send_struct_anon9d(obj, OBJC2_SEL("rotationMatrix", rotationMatrix)).f5;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CMAttitude_rotationMatrix_f6(void *obj) {
-  return objc2_send_struct_anon9d(obj, "rotationMatrix").f6;
+  return objc2_send_struct_anon9d(obj, OBJC2_SEL("rotationMatrix", rotationMatrix)).f6;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CMAttitude_rotationMatrix_f7(void *obj) {
-  return objc2_send_struct_anon9d(obj, "rotationMatrix").f7;
+  return objc2_send_struct_anon9d(obj, OBJC2_SEL("rotationMatrix", rotationMatrix)).f7;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CMAttitude_rotationMatrix_f8(void *obj) {
-  return objc2_send_struct_anon9d(obj, "rotationMatrix").f8;
+  return objc2_send_struct_anon9d(obj, OBJC2_SEL("rotationMatrix", rotationMatrix)).f8;
 }
 
 MOONBIT_FFI_EXPORT
@@ -234,7 +258,7 @@ double objc2_CMAttitude_rotationMatrix_pack(void *obj) {
   objc2_set_lane_f64(6, 0.0);
   objc2_set_lane_f64(7, 0.0);
   objc2_set_lane_f64(8, 0.0);
-  objc2_struct_anon9d s = objc2_send_struct_anon9d(obj, "rotationMatrix");
+  objc2_struct_anon9d s = objc2_send_struct_anon9d(obj, OBJC2_SEL("rotationMatrix", rotationMatrix));
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -249,22 +273,22 @@ double objc2_CMAttitude_rotationMatrix_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_CMDeviceMotion_magneticField_f0(void *obj) {
-  return objc2_send_struct_anon_dddi(obj, "magneticField").f0;
+  return objc2_send_struct_anon_dddi(obj, OBJC2_SEL("magneticField", magneticField)).f0;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CMDeviceMotion_magneticField_f1(void *obj) {
-  return objc2_send_struct_anon_dddi(obj, "magneticField").f1;
+  return objc2_send_struct_anon_dddi(obj, OBJC2_SEL("magneticField", magneticField)).f1;
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_CMDeviceMotion_magneticField_f2(void *obj) {
-  return objc2_send_struct_anon_dddi(obj, "magneticField").f2;
+  return objc2_send_struct_anon_dddi(obj, OBJC2_SEL("magneticField", magneticField)).f2;
 }
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_CMDeviceMotion_magneticField_f3(void *obj) {
-  return objc2_send_struct_anon_dddi(obj, "magneticField").f3;
+  return objc2_send_struct_anon_dddi(obj, OBJC2_SEL("magneticField", magneticField)).f3;
 }
 
 MOONBIT_FFI_EXPORT
@@ -272,7 +296,7 @@ double objc2_CMDeviceMotion_magneticField_pack(void *obj) {
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_i64(3, 0);
-  objc2_struct_anon_dddi s = objc2_send_struct_anon_dddi(obj, "magneticField");
+  objc2_struct_anon_dddi s = objc2_send_struct_anon_dddi(obj, OBJC2_SEL("magneticField", magneticField));
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_i64(3, (int64_t)(int32_t)(s.f3));

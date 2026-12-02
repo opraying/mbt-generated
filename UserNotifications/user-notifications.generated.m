@@ -15,20 +15,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -56,13 +87,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_ERR_VOID }
 #define OBJC2_END_CATCH_ZERO(ty) }
 #define OBJC2_END_CATCH_VOID }
-#endif
-
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
 #endif
 
 /* MoonBit-closure Blocks (Objc2Runtime/runtime.h; Objc2Tools/emit_block_gen.mbt). */
@@ -121,15 +145,10 @@ void *objc2_UNNotificationAction_actionWithIdentifier_title_options_icon_(void *
     objc2_c_ = (void *)objc_getClass("UNNotificationAction");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("actionWithIdentifier:title:options:icon:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("actionWithIdentifier:title:options:icon:", actionWithIdentifier:title:options:icon:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, uint64_t, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(identifier), objc2_unwrap(title), (uint64_t)options, objc2_unwrap(icon)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(identifier), objc2_unwrap(title), (uint64_t)options, objc2_unwrap(icon))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -142,15 +161,10 @@ void *objc2_UNTextInputNotificationAction_actionWithIdentifier_title_options_tex
     objc2_c_ = (void *)objc_getClass("UNTextInputNotificationAction");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("actionWithIdentifier:title:options:textInputButtonTitle:textInputPlaceholder:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("actionWithIdentifier:title:options:textInputButtonTitle:textInputPlaceholder:", actionWithIdentifier:title:options:textInputButtonTitle:textInputPlaceholder:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, uint64_t, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(identifier), objc2_unwrap(title), (uint64_t)options, objc2_unwrap(text_input_button_title), objc2_unwrap(text_input_placeholder)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(identifier), objc2_unwrap(title), (uint64_t)options, objc2_unwrap(text_input_button_title), objc2_unwrap(text_input_placeholder))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -163,15 +177,10 @@ void *objc2_UNTextInputNotificationAction_actionWithIdentifier_title_options_ico
     objc2_c_ = (void *)objc_getClass("UNTextInputNotificationAction");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("actionWithIdentifier:title:options:icon:textInputButtonTitle:textInputPlaceholder:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("actionWithIdentifier:title:options:icon:textInputButtonTitle:textInputPlaceholder:", actionWithIdentifier:title:options:icon:textInputButtonTitle:textInputPlaceholder:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, uint64_t, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(identifier), objc2_unwrap(title), (uint64_t)options, objc2_unwrap(icon), objc2_unwrap(text_input_button_title), objc2_unwrap(text_input_placeholder)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(identifier), objc2_unwrap(title), (uint64_t)options, objc2_unwrap(icon), objc2_unwrap(text_input_button_title), objc2_unwrap(text_input_placeholder))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -184,15 +193,10 @@ void *objc2_UNTextInputNotificationAction_actionWithIdentifier_title_options_ico
     objc2_c_ = (void *)objc_getClass("UNTextInputNotificationAction");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("actionWithIdentifier:title:options:icon:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("actionWithIdentifier:title:options:icon:", actionWithIdentifier:title:options:icon:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, uint64_t, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(identifier), objc2_unwrap(title), (uint64_t)options, objc2_unwrap(icon)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(identifier), objc2_unwrap(title), (uint64_t)options, objc2_unwrap(icon))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -205,15 +209,10 @@ void *objc2_UNNotificationCategory_categoryWithIdentifier_actions_intentIdentifi
     objc2_c_ = (void *)objc_getClass("UNNotificationCategory");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("categoryWithIdentifier:actions:intentIdentifiers:options:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("categoryWithIdentifier:actions:intentIdentifiers:options:", categoryWithIdentifier:actions:intentIdentifiers:options:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(identifier), objc2_unwrap(actions), objc2_unwrap(intent_identifiers), (uint64_t)options), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(identifier), objc2_unwrap(actions), objc2_unwrap(intent_identifiers), (uint64_t)options)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -226,15 +225,10 @@ void *objc2_UNNotificationCategory_categoryWithIdentifier_actions_intentIdentifi
     objc2_c_ = (void *)objc_getClass("UNNotificationCategory");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("categoryWithIdentifier:actions:intentIdentifiers:hiddenPreviewsBodyPlaceholder:options:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("categoryWithIdentifier:actions:intentIdentifiers:hiddenPreviewsBodyPlaceholder:options:", categoryWithIdentifier:actions:intentIdentifiers:hiddenPreviewsBodyPlaceholder:options:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(identifier), objc2_unwrap(actions), objc2_unwrap(intent_identifiers), objc2_unwrap(hidden_previews_body_placeholder), (uint64_t)options), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(identifier), objc2_unwrap(actions), objc2_unwrap(intent_identifiers), objc2_unwrap(hidden_previews_body_placeholder), (uint64_t)options)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -247,15 +241,10 @@ void *objc2_UNNotificationCategory_categoryWithIdentifier_actions_intentIdentifi
     objc2_c_ = (void *)objc_getClass("UNNotificationCategory");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("categoryWithIdentifier:actions:intentIdentifiers:hiddenPreviewsBodyPlaceholder:categorySummaryFormat:options:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("categoryWithIdentifier:actions:intentIdentifiers:hiddenPreviewsBodyPlaceholder:categorySummaryFormat:options:", categoryWithIdentifier:actions:intentIdentifiers:hiddenPreviewsBodyPlaceholder:categorySummaryFormat:options:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(identifier), objc2_unwrap(actions), objc2_unwrap(intent_identifiers), objc2_unwrap(hidden_previews_body_placeholder), objc2_unwrap(category_summary_format), (uint64_t)options), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(identifier), objc2_unwrap(actions), objc2_unwrap(intent_identifiers), objc2_unwrap(hidden_previews_body_placeholder), objc2_unwrap(category_summary_format), (uint64_t)options)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -268,15 +257,10 @@ void *objc2_UNNotificationSound_criticalSoundNamed_withAudioVolume_(void *name, 
     objc2_c_ = (void *)objc_getClass("UNNotificationSound");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("criticalSoundNamed:withAudioVolume:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("criticalSoundNamed:withAudioVolume:", criticalSoundNamed:withAudioVolume:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(name), (float)volume), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(name), (float)volume)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -289,15 +273,10 @@ void *objc2_UNTimeIntervalNotificationTrigger_triggerWithTimeInterval_repeats_(d
     objc2_c_ = (void *)objc_getClass("UNTimeIntervalNotificationTrigger");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("triggerWithTimeInterval:repeats:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("triggerWithTimeInterval:repeats:", triggerWithTimeInterval:repeats:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, double, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, time_interval, (objc2_BOOL)repeats), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, time_interval, (objc2_BOOL)(repeats != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 

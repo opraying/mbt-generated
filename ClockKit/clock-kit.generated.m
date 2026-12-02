@@ -17,20 +17,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -60,13 +91,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
-
 /* CLKAllComplicationFamilies: not on every platform; resolved at run time. */
 static void *objc2_na_CLKAllComplicationFamilies(void) { void * objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_CLKAllComplicationFamilies;
@@ -76,12 +100,7 @@ static void *objc2_wk_CLKAllComplicationFamilies;
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CLKComplicationDataSource_getTimelineEntriesForComplication_afterDate_limit_withHandler_(void *obj, void *complication, void *date, int64_t limit, void *handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getTimelineEntriesForComplication:afterDate:limit:withHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getTimelineEntriesForComplication:afterDate:limit:withHandler:", getTimelineEntriesForComplication:afterDate:limit:withHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(complication), objc2_unwrap(date), (uint64_t)limit, objc2_unwrap(handler));
@@ -91,12 +110,7 @@ void objc2_CLKComplicationDataSource_getTimelineEntriesForComplication_afterDate
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CLKComplicationDataSource_getTimelineEntriesForComplication_beforeDate_limit_withHandler_(void *obj, void *complication, void *date, int64_t limit, void *handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getTimelineEntriesForComplication:beforeDate:limit:withHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getTimelineEntriesForComplication:beforeDate:limit:withHandler:", getTimelineEntriesForComplication:beforeDate:limit:withHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(complication), objc2_unwrap(date), (uint64_t)limit, objc2_unwrap(handler));
@@ -106,12 +120,7 @@ void objc2_CLKComplicationDataSource_getTimelineEntriesForComplication_beforeDat
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CLKComplicationTemplateModularSmallRingText_initWithTextProvider_fillFraction_ringStyle_(void *obj, void *text_provider, double fill_fraction, int64_t ring_style) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithTextProvider:fillFraction:ringStyle:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithTextProvider:fillFraction:ringStyle:", initWithTextProvider:fillFraction:ringStyle:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, float, int64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(text_provider), (float)fill_fraction, ring_style), OBJC2_FAMILY_INIT);
@@ -127,27 +136,17 @@ void *objc2_CLKComplicationTemplateModularSmallRingText_templateWithTextProvider
     objc2_c_ = (void *)objc_getClass("CLKComplicationTemplateModularSmallRingText");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("templateWithTextProvider:fillFraction:ringStyle:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("templateWithTextProvider:fillFraction:ringStyle:", templateWithTextProvider:fillFraction:ringStyle:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, float, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(text_provider), (float)fill_fraction, ring_style), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(text_provider), (float)fill_fraction, ring_style)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CLKComplicationTemplateModularSmallRingImage_initWithImageProvider_fillFraction_ringStyle_(void *obj, void *image_provider, double fill_fraction, int64_t ring_style) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithImageProvider:fillFraction:ringStyle:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithImageProvider:fillFraction:ringStyle:", initWithImageProvider:fillFraction:ringStyle:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, float, int64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(image_provider), (float)fill_fraction, ring_style), OBJC2_FAMILY_INIT);
@@ -163,15 +162,10 @@ void *objc2_CLKComplicationTemplateModularSmallRingImage_templateWithImageProvid
     objc2_c_ = (void *)objc_getClass("CLKComplicationTemplateModularSmallRingImage");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("templateWithImageProvider:fillFraction:ringStyle:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("templateWithImageProvider:fillFraction:ringStyle:", templateWithImageProvider:fillFraction:ringStyle:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, float, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(image_provider), (float)fill_fraction, ring_style), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(image_provider), (float)fill_fraction, ring_style)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -184,27 +178,17 @@ void *objc2_CLKComplicationTemplateModularLargeTable_templateWithHeaderImageProv
     objc2_c_ = (void *)objc_getClass("CLKComplicationTemplateModularLargeTable");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("templateWithHeaderImageProvider:headerTextProvider:row1Column1TextProvider:row1Column2TextProvider:row2Column1TextProvider:row2Column2TextProvider:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("templateWithHeaderImageProvider:headerTextProvider:row1Column1TextProvider:row1Column2TextProvider:row2Column1TextProvider:row2Column2TextProvider:", templateWithHeaderImageProvider:headerTextProvider:row1Column1TextProvider:row1Column2TextProvider:row2Column1TextProvider:row2Column2TextProvider:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(header_image_provider), objc2_unwrap(header_text_provider), objc2_unwrap(row1_column1_text_provider), objc2_unwrap(row1_column2_text_provider), objc2_unwrap(row2_column1_text_provider), objc2_unwrap(row2_column2_text_provider)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(header_image_provider), objc2_unwrap(header_text_provider), objc2_unwrap(row1_column1_text_provider), objc2_unwrap(row1_column2_text_provider), objc2_unwrap(row2_column1_text_provider), objc2_unwrap(row2_column2_text_provider))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CLKComplicationTemplateModularLargeColumns_initWithRow1ImageProvider_row1Column1TextProvider_row1Column2TextProvider_row2ImageProvider_row2Column1TextProvider_row2Column2TextProvider_row3ImageProvider_row3Column1TextProvider_row3Column2TextProvider_(void *obj, void *row1_image_provider, void *row1_column1_text_provider, void *row1_column2_text_provider, void *row2_image_provider, void *row2_column1_text_provider, void *row2_column2_text_provider, void *row3_image_provider, void *row3_column1_text_provider, void *row3_column2_text_provider) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithRow1ImageProvider:row1Column1TextProvider:row1Column2TextProvider:row2ImageProvider:row2Column1TextProvider:row2Column2TextProvider:row3ImageProvider:row3Column1TextProvider:row3Column2TextProvider:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithRow1ImageProvider:row1Column1TextProvider:row1Column2TextProvider:row2ImageProvider:row2Column1TextProvider:row2Column2TextProvider:row3ImageProvider:row3Column1TextProvider:row3Column2TextProvider:", initWithRow1ImageProvider:row1Column1TextProvider:row1Column2TextProvider:row2ImageProvider:row2Column1TextProvider:row2Column2TextProvider:row3ImageProvider:row3Column1TextProvider:row3Column2TextProvider:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(row1_image_provider), objc2_unwrap(row1_column1_text_provider), objc2_unwrap(row1_column2_text_provider), objc2_unwrap(row2_image_provider), objc2_unwrap(row2_column1_text_provider), objc2_unwrap(row2_column2_text_provider), objc2_unwrap(row3_image_provider), objc2_unwrap(row3_column1_text_provider), objc2_unwrap(row3_column2_text_provider)), OBJC2_FAMILY_INIT);
@@ -220,15 +204,10 @@ void *objc2_CLKComplicationTemplateModularLargeColumns_templateWithRow1Column1Te
     objc2_c_ = (void *)objc_getClass("CLKComplicationTemplateModularLargeColumns");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("templateWithRow1Column1TextProvider:row1Column2TextProvider:row2Column1TextProvider:row2Column2TextProvider:row3Column1TextProvider:row3Column2TextProvider:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("templateWithRow1Column1TextProvider:row1Column2TextProvider:row2Column1TextProvider:row2Column2TextProvider:row3Column1TextProvider:row3Column2TextProvider:", templateWithRow1Column1TextProvider:row1Column2TextProvider:row2Column1TextProvider:row2Column2TextProvider:row3Column1TextProvider:row3Column2TextProvider:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(row1_column1_text_provider), objc2_unwrap(row1_column2_text_provider), objc2_unwrap(row2_column1_text_provider), objc2_unwrap(row2_column2_text_provider), objc2_unwrap(row3_column1_text_provider), objc2_unwrap(row3_column2_text_provider)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(row1_column1_text_provider), objc2_unwrap(row1_column2_text_provider), objc2_unwrap(row2_column1_text_provider), objc2_unwrap(row2_column2_text_provider), objc2_unwrap(row3_column1_text_provider), objc2_unwrap(row3_column2_text_provider))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -241,27 +220,17 @@ void *objc2_CLKComplicationTemplateModularLargeColumns_templateWithRow1ImageProv
     objc2_c_ = (void *)objc_getClass("CLKComplicationTemplateModularLargeColumns");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("templateWithRow1ImageProvider:row1Column1TextProvider:row1Column2TextProvider:row2ImageProvider:row2Column1TextProvider:row2Column2TextProvider:row3ImageProvider:row3Column1TextProvider:row3Column2TextProvider:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("templateWithRow1ImageProvider:row1Column1TextProvider:row1Column2TextProvider:row2ImageProvider:row2Column1TextProvider:row2Column2TextProvider:row3ImageProvider:row3Column1TextProvider:row3Column2TextProvider:", templateWithRow1ImageProvider:row1Column1TextProvider:row1Column2TextProvider:row2ImageProvider:row2Column1TextProvider:row2Column2TextProvider:row3ImageProvider:row3Column1TextProvider:row3Column2TextProvider:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(row1_image_provider), objc2_unwrap(row1_column1_text_provider), objc2_unwrap(row1_column2_text_provider), objc2_unwrap(row2_image_provider), objc2_unwrap(row2_column1_text_provider), objc2_unwrap(row2_column2_text_provider), objc2_unwrap(row3_image_provider), objc2_unwrap(row3_column1_text_provider), objc2_unwrap(row3_column2_text_provider)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(row1_image_provider), objc2_unwrap(row1_column1_text_provider), objc2_unwrap(row1_column2_text_provider), objc2_unwrap(row2_image_provider), objc2_unwrap(row2_column1_text_provider), objc2_unwrap(row2_column2_text_provider), objc2_unwrap(row3_image_provider), objc2_unwrap(row3_column1_text_provider), objc2_unwrap(row3_column2_text_provider))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CLKComplicationTemplateUtilitarianSmallRingText_initWithTextProvider_fillFraction_ringStyle_(void *obj, void *text_provider, double fill_fraction, int64_t ring_style) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithTextProvider:fillFraction:ringStyle:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithTextProvider:fillFraction:ringStyle:", initWithTextProvider:fillFraction:ringStyle:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, float, int64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(text_provider), (float)fill_fraction, ring_style), OBJC2_FAMILY_INIT);
@@ -277,27 +246,17 @@ void *objc2_CLKComplicationTemplateUtilitarianSmallRingText_templateWithTextProv
     objc2_c_ = (void *)objc_getClass("CLKComplicationTemplateUtilitarianSmallRingText");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("templateWithTextProvider:fillFraction:ringStyle:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("templateWithTextProvider:fillFraction:ringStyle:", templateWithTextProvider:fillFraction:ringStyle:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, float, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(text_provider), (float)fill_fraction, ring_style), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(text_provider), (float)fill_fraction, ring_style)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CLKComplicationTemplateUtilitarianSmallRingImage_initWithImageProvider_fillFraction_ringStyle_(void *obj, void *image_provider, double fill_fraction, int64_t ring_style) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithImageProvider:fillFraction:ringStyle:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithImageProvider:fillFraction:ringStyle:", initWithImageProvider:fillFraction:ringStyle:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, float, int64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(image_provider), (float)fill_fraction, ring_style), OBJC2_FAMILY_INIT);
@@ -313,27 +272,17 @@ void *objc2_CLKComplicationTemplateUtilitarianSmallRingImage_templateWithImagePr
     objc2_c_ = (void *)objc_getClass("CLKComplicationTemplateUtilitarianSmallRingImage");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("templateWithImageProvider:fillFraction:ringStyle:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("templateWithImageProvider:fillFraction:ringStyle:", templateWithImageProvider:fillFraction:ringStyle:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, float, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(image_provider), (float)fill_fraction, ring_style), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(image_provider), (float)fill_fraction, ring_style)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CLKComplicationTemplateCircularSmallRingText_initWithTextProvider_fillFraction_ringStyle_(void *obj, void *text_provider, double fill_fraction, int64_t ring_style) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithTextProvider:fillFraction:ringStyle:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithTextProvider:fillFraction:ringStyle:", initWithTextProvider:fillFraction:ringStyle:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, float, int64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(text_provider), (float)fill_fraction, ring_style), OBJC2_FAMILY_INIT);
@@ -349,27 +298,17 @@ void *objc2_CLKComplicationTemplateCircularSmallRingText_templateWithTextProvide
     objc2_c_ = (void *)objc_getClass("CLKComplicationTemplateCircularSmallRingText");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("templateWithTextProvider:fillFraction:ringStyle:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("templateWithTextProvider:fillFraction:ringStyle:", templateWithTextProvider:fillFraction:ringStyle:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, float, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(text_provider), (float)fill_fraction, ring_style), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(text_provider), (float)fill_fraction, ring_style)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CLKComplicationTemplateCircularSmallRingImage_initWithImageProvider_fillFraction_ringStyle_(void *obj, void *image_provider, double fill_fraction, int64_t ring_style) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithImageProvider:fillFraction:ringStyle:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithImageProvider:fillFraction:ringStyle:", initWithImageProvider:fillFraction:ringStyle:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, float, int64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(image_provider), (float)fill_fraction, ring_style), OBJC2_FAMILY_INIT);
@@ -385,27 +324,17 @@ void *objc2_CLKComplicationTemplateCircularSmallRingImage_templateWithImageProvi
     objc2_c_ = (void *)objc_getClass("CLKComplicationTemplateCircularSmallRingImage");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("templateWithImageProvider:fillFraction:ringStyle:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("templateWithImageProvider:fillFraction:ringStyle:", templateWithImageProvider:fillFraction:ringStyle:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, float, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(image_provider), (float)fill_fraction, ring_style), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(image_provider), (float)fill_fraction, ring_style)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CLKComplicationTemplateExtraLargeRingText_initWithTextProvider_fillFraction_ringStyle_(void *obj, void *text_provider, double fill_fraction, int64_t ring_style) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithTextProvider:fillFraction:ringStyle:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithTextProvider:fillFraction:ringStyle:", initWithTextProvider:fillFraction:ringStyle:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, float, int64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(text_provider), (float)fill_fraction, ring_style), OBJC2_FAMILY_INIT);
@@ -421,27 +350,17 @@ void *objc2_CLKComplicationTemplateExtraLargeRingText_templateWithTextProvider_f
     objc2_c_ = (void *)objc_getClass("CLKComplicationTemplateExtraLargeRingText");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("templateWithTextProvider:fillFraction:ringStyle:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("templateWithTextProvider:fillFraction:ringStyle:", templateWithTextProvider:fillFraction:ringStyle:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, float, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(text_provider), (float)fill_fraction, ring_style), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(text_provider), (float)fill_fraction, ring_style)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CLKComplicationTemplateExtraLargeRingImage_initWithImageProvider_fillFraction_ringStyle_(void *obj, void *image_provider, double fill_fraction, int64_t ring_style) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithImageProvider:fillFraction:ringStyle:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithImageProvider:fillFraction:ringStyle:", initWithImageProvider:fillFraction:ringStyle:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, float, int64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(image_provider), (float)fill_fraction, ring_style), OBJC2_FAMILY_INIT);
@@ -457,27 +376,17 @@ void *objc2_CLKComplicationTemplateExtraLargeRingImage_templateWithImageProvider
     objc2_c_ = (void *)objc_getClass("CLKComplicationTemplateExtraLargeRingImage");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("templateWithImageProvider:fillFraction:ringStyle:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("templateWithImageProvider:fillFraction:ringStyle:", templateWithImageProvider:fillFraction:ringStyle:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, float, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(image_provider), (float)fill_fraction, ring_style), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(image_provider), (float)fill_fraction, ring_style)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CLKRelativeDateTextProvider_initWithDate_relativeToDate_style_units_(void *obj, void *date, void *relative_date, int64_t style, int64_t calendar_units) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithDate:relativeToDate:style:units:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithDate:relativeToDate:style:units:", initWithDate:relativeToDate:style:units:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, int64_t, uint64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(date), objc2_unwrap(relative_date), style, (uint64_t)calendar_units), OBJC2_FAMILY_INIT);
@@ -493,15 +402,10 @@ void *objc2_CLKRelativeDateTextProvider_textProviderWithDate_relativeToDate_styl
     objc2_c_ = (void *)objc_getClass("CLKRelativeDateTextProvider");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("textProviderWithDate:relativeToDate:style:units:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("textProviderWithDate:relativeToDate:style:units:", textProviderWithDate:relativeToDate:style:units:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, int64_t, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(date), objc2_unwrap(relative_to_date), style, (uint64_t)calendar_units), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(date), objc2_unwrap(relative_to_date), style, (uint64_t)calendar_units)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -514,15 +418,10 @@ void *objc2_CLKSimpleGaugeProvider_gaugeProviderWithStyle_gaugeColors_gaugeColor
     objc2_c_ = (void *)objc_getClass("CLKSimpleGaugeProvider");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("gaugeProviderWithStyle:gaugeColors:gaugeColorLocations:fillFraction:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("gaugeProviderWithStyle:gaugeColors:gaugeColorLocations:fillFraction:", gaugeProviderWithStyle:gaugeColors:gaugeColorLocations:fillFraction:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, void *, void *, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, style, objc2_unwrap(gauge_colors), objc2_unwrap(gauge_color_locations), (float)fill_fraction), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, style, objc2_unwrap(gauge_colors), objc2_unwrap(gauge_color_locations), (float)fill_fraction)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -535,15 +434,10 @@ void *objc2_CLKSimpleGaugeProvider_gaugeProviderWithStyle_gaugeColor_fillFractio
     objc2_c_ = (void *)objc_getClass("CLKSimpleGaugeProvider");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("gaugeProviderWithStyle:gaugeColor:fillFraction:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("gaugeProviderWithStyle:gaugeColor:fillFraction:", gaugeProviderWithStyle:gaugeColor:fillFraction:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, void *, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, style, objc2_unwrap(color), (float)fill_fraction), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, style, objc2_unwrap(color), (float)fill_fraction)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -556,15 +450,10 @@ void *objc2_CLKTimeIntervalGaugeProvider_gaugeProviderWithStyle_gaugeColors_gaug
     objc2_c_ = (void *)objc_getClass("CLKTimeIntervalGaugeProvider");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("gaugeProviderWithStyle:gaugeColors:gaugeColorLocations:startDate:endDate:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("gaugeProviderWithStyle:gaugeColors:gaugeColorLocations:startDate:endDate:", gaugeProviderWithStyle:gaugeColors:gaugeColorLocations:startDate:endDate:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, style, objc2_unwrap(gauge_colors), objc2_unwrap(gauge_color_locations), objc2_unwrap(start_date), objc2_unwrap(end_date)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, style, objc2_unwrap(gauge_colors), objc2_unwrap(gauge_color_locations), objc2_unwrap(start_date), objc2_unwrap(end_date))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -577,15 +466,10 @@ void *objc2_CLKTimeIntervalGaugeProvider_gaugeProviderWithStyle_gaugeColors_gaug
     objc2_c_ = (void *)objc_getClass("CLKTimeIntervalGaugeProvider");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("gaugeProviderWithStyle:gaugeColors:gaugeColorLocations:startDate:startFillFraction:endDate:endFillFraction:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("gaugeProviderWithStyle:gaugeColors:gaugeColorLocations:startDate:startFillFraction:endDate:endFillFraction:", gaugeProviderWithStyle:gaugeColors:gaugeColorLocations:startDate:startFillFraction:endDate:endFillFraction:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, void *, void *, void *, float, void *, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, style, objc2_unwrap(gauge_colors), objc2_unwrap(gauge_color_locations), objc2_unwrap(start_date), (float)start_fill_fraction, objc2_unwrap(end_date), (float)end_fill_fraction), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, style, objc2_unwrap(gauge_colors), objc2_unwrap(gauge_color_locations), objc2_unwrap(start_date), (float)start_fill_fraction, objc2_unwrap(end_date), (float)end_fill_fraction)));
   OBJC2_END_CATCH_RET(0)
 }
 

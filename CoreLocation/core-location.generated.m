@@ -15,20 +15,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -58,81 +89,69 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
+typedef struct {
+  double f0;
+  double f1;
+} objc2_struct_CLLocationCoordinate2D;
 
+///|
+
+///|
 MOONBIT_FFI_EXPORT
 void *objc2_CLRegion_initCircularRegionWithCenter_radius_identifier_(void *obj, double center_f0, double center_f1, double radius, void *identifier) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initCircularRegionWithCenter:radius:identifier:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initCircularRegionWithCenter:radius:identifier:", initCircularRegionWithCenter:radius:identifier:);
+  objc2_struct_CLLocationCoordinate2D center;
+  center.f0 = center_f0;
+  center.f1 = center_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, double, double, double, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, center_f0, center_f1, radius, objc2_unwrap(identifier)), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, objc2_struct_CLLocationCoordinate2D, double, void *);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, center, radius, objc2_unwrap(identifier)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CLCircularRegion_initWithCenter_radius_identifier_(void *obj, double center_f0, double center_f1, double radius, void *identifier) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCenter:radius:identifier:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCenter:radius:identifier:", initWithCenter:radius:identifier:);
+  objc2_struct_CLLocationCoordinate2D center;
+  center.f0 = center_f0;
+  center.f1 = center_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, double, double, double, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, center_f0, center_f1, radius, objc2_unwrap(identifier)), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, objc2_struct_CLLocationCoordinate2D, double, void *);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, center, radius, objc2_unwrap(identifier)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CLCircularRegion_initCircularRegionWithCenter_radius_identifier_(void *obj, double center_f0, double center_f1, double radius, void *identifier) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initCircularRegionWithCenter:radius:identifier:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initCircularRegionWithCenter:radius:identifier:", initCircularRegionWithCenter:radius:identifier:);
+  objc2_struct_CLLocationCoordinate2D center;
+  center.f0 = center_f0;
+  center.f1 = center_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, double, double, double, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, center_f0, center_f1, radius, objc2_unwrap(identifier)), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, objc2_struct_CLLocationCoordinate2D, double, void *);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, center, radius, objc2_unwrap(identifier)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CLCircularGeographicCondition_initWithCenter_radius_(void *obj, double center_f0, double center_f1, double radius) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCenter:radius:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCenter:radius:", initWithCenter:radius:);
+  objc2_struct_CLLocationCoordinate2D center;
+  center.f0 = center_f0;
+  center.f1 = center_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, double, double, double);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, center_f0, center_f1, radius), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, objc2_struct_CLLocationCoordinate2D, double);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, center, radius), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CLBeaconIdentityCondition_initWithUUID_major_(void *obj, void *uuid, int32_t major) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithUUID:major:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithUUID:major:", initWithUUID:major:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, int32_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(uuid), major), OBJC2_FAMILY_INIT);
@@ -142,12 +161,7 @@ void *objc2_CLBeaconIdentityCondition_initWithUUID_major_(void *obj, void *uuid,
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CLBeaconIdentityCondition_initWithUUID_major_minor_(void *obj, void *uuid, int32_t major, int32_t minor) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithUUID:major:minor:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithUUID:major:minor:", initWithUUID:major:minor:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, int32_t, int32_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(uuid), major, minor), OBJC2_FAMILY_INIT);
@@ -157,12 +171,7 @@ void *objc2_CLBeaconIdentityCondition_initWithUUID_major_minor_(void *obj, void 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CLBeaconIdentityConstraint_initWithUUID_major_(void *obj, void *uuid, int32_t major) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithUUID:major:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithUUID:major:", initWithUUID:major:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, int32_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(uuid), major), OBJC2_FAMILY_INIT);
@@ -172,12 +181,7 @@ void *objc2_CLBeaconIdentityConstraint_initWithUUID_major_(void *obj, void *uuid
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CLBeaconIdentityConstraint_initWithUUID_major_minor_(void *obj, void *uuid, int32_t major, int32_t minor) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithUUID:major:minor:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithUUID:major:minor:", initWithUUID:major:minor:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, int32_t, int32_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(uuid), major, minor), OBJC2_FAMILY_INIT);
@@ -187,12 +191,7 @@ void *objc2_CLBeaconIdentityConstraint_initWithUUID_major_minor_(void *obj, void
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CLBeaconRegion_initWithUUID_major_minor_identifier_(void *obj, void *uuid, int32_t major, int32_t minor, void *identifier) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithUUID:major:minor:identifier:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithUUID:major:minor:identifier:", initWithUUID:major:minor:identifier:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, int32_t, int32_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(uuid), major, minor, objc2_unwrap(identifier)), OBJC2_FAMILY_INIT);
@@ -202,12 +201,7 @@ void *objc2_CLBeaconRegion_initWithUUID_major_minor_identifier_(void *obj, void 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CLBeaconRegion_initWithProximityUUID_major_minor_identifier_(void *obj, void *proximity_uuid, int32_t major, int32_t minor, void *identifier) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithProximityUUID:major:minor:identifier:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithProximityUUID:major:minor:identifier:", initWithProximityUUID:major:minor:identifier:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, int32_t, int32_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(proximity_uuid), major, minor, objc2_unwrap(identifier)), OBJC2_FAMILY_INIT);
@@ -217,30 +211,26 @@ void *objc2_CLBeaconRegion_initWithProximityUUID_major_minor_identifier_(void *o
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CLBeaconRegion_initCircularRegionWithCenter_radius_identifier_(void *obj, double center_f0, double center_f1, double radius, void *identifier) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initCircularRegionWithCenter:radius:identifier:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initCircularRegionWithCenter:radius:identifier:", initCircularRegionWithCenter:radius:identifier:);
+  objc2_struct_CLLocationCoordinate2D center;
+  center.f0 = center_f0;
+  center.f1 = center_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, double, double, double, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, center_f0, center_f1, radius, objc2_unwrap(identifier)), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, objc2_struct_CLLocationCoordinate2D, double, void *);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, center, radius, objc2_unwrap(identifier)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_CLGeocoder_geocodeAddressString_inRegionCenteredAt_inRegionRadius_preferredLocale_completionHandler_(void *obj, void *address_string, double centroid_f0, double centroid_f1, double radius, void *locale, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("geocodeAddressString:inRegionCenteredAt:inRegionRadius:preferredLocale:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("geocodeAddressString:inRegionCenteredAt:inRegionRadius:preferredLocale:completionHandler:", geocodeAddressString:inRegionCenteredAt:inRegionRadius:preferredLocale:completionHandler:);
+  objc2_struct_CLLocationCoordinate2D centroid;
+  centroid.f0 = centroid_f0;
+  centroid.f1 = centroid_f1;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void *, double, double, double, void *, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(address_string), centroid_f0, centroid_f1, radius, objc2_unwrap(locale), objc2_unwrap(completion_handler));
+  typedef void (*Send)(void *, void *, void *, objc2_struct_CLLocationCoordinate2D, double, void *, void *);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(address_string), centroid, radius, objc2_unwrap(locale), objc2_unwrap(completion_handler));
   OBJC2_END_CATCH_VOID
 }
 
@@ -253,14 +243,9 @@ void *objc2_CLServiceSession_sessionRequiringAuthorization_fullAccuracyPurposeKe
     objc2_c_ = (void *)objc_getClass("CLServiceSession");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sessionRequiringAuthorization:fullAccuracyPurposeKey:queue:handler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sessionRequiringAuthorization:fullAccuracyPurposeKey:queue:handler:", sessionRequiringAuthorization:fullAccuracyPurposeKey:queue:handler:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, authorization_requirement, objc2_unwrap(purpose_key), objc2_unwrap(queue), objc2_unwrap(handler)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, authorization_requirement, objc2_unwrap(purpose_key), objc2_unwrap(queue), objc2_unwrap(handler))));
   OBJC2_END_CATCH_RET(0)
 }

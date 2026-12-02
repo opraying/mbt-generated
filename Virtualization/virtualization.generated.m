@@ -15,20 +15,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -58,13 +89,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
-
 typedef struct {
   _Bool value;
 } objc2_struct_scalar_b;
@@ -73,20 +97,21 @@ typedef struct {
 void objc2_set_lane_f64(int32_t idx, double v);
 void objc2_set_lane_i64(int32_t idx, int64_t v);
 ///|
+typedef struct {
+  double f0;
+  double f1;
+} objc2_struct_CGSize;
+
+///|
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_VZDiskBlockDeviceStorageDeviceAttachment_initWithFileHandle_readOnly_synchronizationMode_error_(void *obj, void *file_handle, int32_t read_only, int64_t synchronization_mode) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithFileHandle:readOnly:synchronizationMode:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithFileHandle:readOnly:synchronizationMode:error:", initWithFileHandle:readOnly:synchronizationMode:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, objc2_BOOL, int64_t, void **);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(file_handle), (objc2_BOOL)read_only, synchronization_mode, &slot);
+  void *r = ((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(file_handle), (objc2_BOOL)(read_only != 0), synchronization_mode, &slot);
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
   return objc2_wrap_returned(r, OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_ERR_RET(0)
@@ -95,16 +120,11 @@ void *objc2_VZDiskBlockDeviceStorageDeviceAttachment_initWithFileHandle_readOnly
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_VZDiskImageStorageDeviceAttachment_initWithURL_readOnly_error_(void *obj, void *url, int32_t read_only) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithURL:readOnly:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithURL:readOnly:error:", initWithURL:readOnly:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, objc2_BOOL, void **);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(url), (objc2_BOOL)read_only, &slot);
+  void *r = ((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(url), (objc2_BOOL)(read_only != 0), &slot);
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
   return objc2_wrap_returned(r, OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_ERR_RET(0)
@@ -113,16 +133,11 @@ void *objc2_VZDiskImageStorageDeviceAttachment_initWithURL_readOnly_error_(void 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_VZDiskImageStorageDeviceAttachment_initWithURL_readOnly_cachingMode_synchronizationMode_error_(void *obj, void *url, int32_t read_only, int64_t caching_mode, int64_t synchronization_mode) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithURL:readOnly:cachingMode:synchronizationMode:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithURL:readOnly:cachingMode:synchronizationMode:error:", initWithURL:readOnly:cachingMode:synchronizationMode:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, objc2_BOOL, int64_t, int64_t, void **);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(url), (objc2_BOOL)read_only, caching_mode, synchronization_mode, &slot);
+  void *r = ((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(url), (objc2_BOOL)(read_only != 0), caching_mode, synchronization_mode, &slot);
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
   return objc2_wrap_returned(r, OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_ERR_RET(0)
@@ -131,12 +146,7 @@ void *objc2_VZDiskImageStorageDeviceAttachment_initWithURL_readOnly_cachingMode_
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_VZEFIVariableStore_enableSecureBootWithPlatformKey_error_(void *obj, void *platform_key) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("enableSecureBootWithPlatformKey:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("enableSecureBootWithPlatformKey:error:", enableSecureBootWithPlatformKey:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, void **);
@@ -149,12 +159,7 @@ int32_t objc2_VZEFIVariableStore_enableSecureBootWithPlatformKey_error_(void *ob
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_VZEFIVariableStore_getSecureBootEnabled_error_(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getSecureBootEnabled:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getSecureBootEnabled:error:", getSecureBootEnabled:error:);
   objc2_struct_scalar_b enabled;
   __builtin_memset(&enabled, 0, sizeof(enabled));
   objc2_set_lane_i64(0, (enabled.value) ? 1 : 0);
@@ -171,12 +176,7 @@ int32_t objc2_VZEFIVariableStore_getSecureBootEnabled_error_(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_VZEFISignatureX509Certificate_initWithCertificate_(void *obj, void *certificate) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCertificate:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCertificate:", initWithCertificate:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, certificate), OBJC2_FAMILY_INIT);
@@ -186,12 +186,7 @@ void *objc2_VZEFISignatureX509Certificate_initWithCertificate_(void *obj, void *
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_VZEFISignatureX509Certificate_certificate(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("certificate");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("certificate", certificate);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -201,16 +196,11 @@ void *objc2_VZEFISignatureX509Certificate_certificate(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_VZFileSerialPortAttachment_initWithURL_append_error_(void *obj, void *url, int32_t should_append) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithURL:append:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithURL:append:error:", initWithURL:append:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, objc2_BOOL, void **);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(url), (objc2_BOOL)should_append, &slot);
+  void *r = ((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(url), (objc2_BOOL)(should_append != 0), &slot);
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
   return objc2_wrap_returned(r, OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_ERR_RET(0)
@@ -219,16 +209,14 @@ void *objc2_VZFileSerialPortAttachment_initWithURL_append_error_(void *obj, void
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_VZGraphicsDisplay_reconfigureWithSizeInPixels_error_(void *obj, double size_in_pixels_f0, double size_in_pixels_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("reconfigureWithSizeInPixels:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("reconfigureWithSizeInPixels:error:", reconfigureWithSizeInPixels:error:);
+  objc2_struct_CGSize size_in_pixels;
+  size_in_pixels.f0 = size_in_pixels_f0;
+  size_in_pixels.f1 = size_in_pixels_f1;
   void *slot = 0;
   OBJC2_TRY
-  typedef objc2_BOOL (*Send)(void *, void *, double, double, void **);
-  objc2_BOOL r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, size_in_pixels_f0, size_in_pixels_f1, &slot);
+  typedef objc2_BOOL (*Send)(void *, void *, objc2_struct_CGSize, void **);
+  objc2_BOOL r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, size_in_pixels, &slot);
   objc2_stash_nserror_failed(r ? 0 : slot, r ? 0 : 1);
   return r ? 1 : 0;
   OBJC2_END_CATCH_ERR_RET(0)
@@ -237,31 +225,24 @@ int32_t objc2_VZGraphicsDisplay_reconfigureWithSizeInPixels_error_(void *obj, do
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_VZMacGraphicsDisplayConfiguration_initForScreen_sizeInPoints_(void *obj, void *screen, double size_in_points_f0, double size_in_points_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initForScreen:sizeInPoints:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initForScreen:sizeInPoints:", initForScreen:sizeInPoints:);
+  objc2_struct_CGSize size_in_points;
+  size_in_points.f0 = size_in_points_f0;
+  size_in_points.f1 = size_in_points_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, double, double);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(screen), size_in_points_f0, size_in_points_f1), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, void *, objc2_struct_CGSize);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(screen), size_in_points), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_VZNetworkBlockDeviceStorageDeviceAttachment_initWithURL_timeout_forcedReadOnly_synchronizationMode_error_(void *obj, void *url, double timeout, int32_t forced_read_only, int64_t synchronization_mode) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithURL:timeout:forcedReadOnly:synchronizationMode:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithURL:timeout:forcedReadOnly:synchronizationMode:error:", initWithURL:timeout:forcedReadOnly:synchronizationMode:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, double, objc2_BOOL, int64_t, void **);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(url), timeout, (objc2_BOOL)forced_read_only, synchronization_mode, &slot);
+  void *r = ((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(url), timeout, (objc2_BOOL)(forced_read_only != 0), synchronization_mode, &slot);
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
   return objc2_wrap_returned(r, OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_ERR_RET(0)
@@ -270,12 +251,7 @@ void *objc2_VZNetworkBlockDeviceStorageDeviceAttachment_initWithURL_timeout_forc
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_VZVirtioQueueElement_readBytesIntoBuffer_exactLength_error_(void *obj, void *buffer, int64_t exact_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("readBytesIntoBuffer:exactLength:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("readBytesIntoBuffer:exactLength:error:", readBytesIntoBuffer:exactLength:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, uint64_t, void **);
@@ -288,12 +264,7 @@ int32_t objc2_VZVirtioQueueElement_readBytesIntoBuffer_exactLength_error_(void *
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_VZVirtioQueueElement_writeBuffer_exactLength_error_(void *obj, void *buffer, int64_t exact_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("writeBuffer:exactLength:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("writeBuffer:exactLength:error:", writeBuffer:exactLength:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, uint64_t, void **);
@@ -306,12 +277,7 @@ int32_t objc2_VZVirtioQueueElement_writeBuffer_exactLength_error_(void *obj, voi
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_VZVirtioSharedMemoryRegion_mapMemory_atOffset_size_completionHandler_(void *obj, void *memory, int64_t offset, int64_t size, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapMemory:atOffset:size:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapMemory:atOffset:size:completionHandler:", mapMemory:atOffset:size:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, memory, (uint64_t)offset, (uint64_t)size, objc2_unwrap(completion_handler));
@@ -321,12 +287,7 @@ void objc2_VZVirtioSharedMemoryRegion_mapMemory_atOffset_size_completionHandler_
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_VZVirtioSharedMemoryRegion_unmapMemoryAtOffset_size_completionHandler_(void *obj, int64_t offset, int64_t size, void *completion_handler) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("unmapMemoryAtOffset:size:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("unmapMemoryAtOffset:size:completionHandler:", unmapMemoryAtOffset:size:completionHandler:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)offset, (uint64_t)size, objc2_unwrap(completion_handler));
@@ -336,12 +297,7 @@ void objc2_VZVirtioSharedMemoryRegion_unmapMemoryAtOffset_size_completionHandler
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_VZVirtioSharedMemoryRegionConfiguration_initWithRegionID_size_(void *obj, int32_t region_id, int64_t size) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithRegionID:size:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithRegionID:size:", initWithRegionID:size:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, uint64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, region_id, (uint64_t)size), OBJC2_FAMILY_INIT);

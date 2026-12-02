@@ -17,20 +17,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -60,31 +91,24 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
-
 typedef struct {
   int64_t f0;
 } objc2_struct_MTLResourceID;
 
 ///|
-static objc2_struct_MTLResourceID objc2_send_struct_MTLResourceID(void *obj, const char *sel) {
+static objc2_struct_MTLResourceID objc2_send_struct_MTLResourceID(void *obj, void *sel) {
   OBJC2_TRY
   typedef objc2_struct_MTLResourceID (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel));
+  return OBJC2_SEND_STRUCT(objc2_struct_MTLResourceID, Send, objc2_unwrap(obj), sel);
   OBJC2_END_CATCH_ZERO(objc2_struct_MTLResourceID)
 }
 
-static void objc2_send_void_struct_MTLResourceID(void *obj, const char *sel, int64_t f0) {
+static void objc2_send_void_struct_MTLResourceID(void *obj, void *sel, int64_t f0) {
   objc2_struct_MTLResourceID s;
   s.f0 = f0;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, objc2_struct_MTLResourceID);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel), s);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), sel, s);
   OBJC2_END_CATCH_VOID
 }
 
@@ -100,6 +124,12 @@ typedef struct {
 
 ///|
 typedef struct {
+  int64_t location;
+  int64_t length;
+} objc2_struct__NSRange;
+
+///|
+typedef struct {
   uint8_t f0;
   uint8_t f1;
   uint8_t f2;
@@ -107,14 +137,14 @@ typedef struct {
 } objc2_struct_anon_CCCC;
 
 ///|
-static objc2_struct_anon_CCCC objc2_send_struct_anon_CCCC(void *obj, const char *sel) {
+static objc2_struct_anon_CCCC objc2_send_struct_anon_CCCC(void *obj, void *sel) {
   OBJC2_TRY
   typedef objc2_struct_anon_CCCC (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel));
+  return OBJC2_SEND_STRUCT(objc2_struct_anon_CCCC, Send, objc2_unwrap(obj), sel);
   OBJC2_END_CATCH_ZERO(objc2_struct_anon_CCCC)
 }
 
-static void objc2_send_void_struct_anon_CCCC(void *obj, const char *sel, int32_t f0, int32_t f1, int32_t f2, int32_t f3) {
+static void objc2_send_void_struct_anon_CCCC(void *obj, void *sel, int32_t f0, int32_t f1, int32_t f2, int32_t f3) {
   objc2_struct_anon_CCCC s;
   s.f0 = (uint8_t)f0;
   s.f1 = (uint8_t)f1;
@@ -122,7 +152,7 @@ static void objc2_send_void_struct_anon_CCCC(void *obj, const char *sel, int32_t
   s.f3 = (uint8_t)f3;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, objc2_struct_anon_CCCC);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel), s);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), sel, s);
   OBJC2_END_CATCH_VOID
 }
 
@@ -165,14 +195,14 @@ typedef struct {
 } objc2_struct_MTLOrigin;
 
 ///|
-static objc2_struct_MTLRegion objc2_send_struct_MTLRegion(void *obj, const char *sel) {
+static objc2_struct_MTLRegion objc2_send_struct_MTLRegion(void *obj, void *sel) {
   OBJC2_TRY
   typedef objc2_struct_MTLRegion (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel));
+  return OBJC2_SEND_STRUCT(objc2_struct_MTLRegion, Send, objc2_unwrap(obj), sel);
   OBJC2_END_CATCH_ZERO(objc2_struct_MTLRegion)
 }
 
-static void objc2_send_void_struct_MTLRegion(void *obj, const char *sel, int64_t f0, int64_t f1, int64_t f2, int64_t f3, int64_t f4, int64_t f5) {
+static void objc2_send_void_struct_MTLRegion(void *obj, void *sel, int64_t f0, int64_t f1, int64_t f2, int64_t f3, int64_t f4, int64_t f5) {
   objc2_struct_MTLRegion s;
   s.f0 = f0;
   s.f1 = f1;
@@ -182,7 +212,7 @@ static void objc2_send_void_struct_MTLRegion(void *obj, const char *sel, int64_t
   s.f5 = f5;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, objc2_struct_MTLRegion);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel), s);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), sel, s);
   OBJC2_END_CATCH_VOID
 }
 
@@ -205,14 +235,14 @@ typedef struct {
 } objc2_struct_anon4q;
 
 ///|
-static objc2_struct_anon4q objc2_send_struct_anon4q(void *obj, const char *sel) {
+static objc2_struct_anon4q objc2_send_struct_anon4q(void *obj, void *sel) {
   OBJC2_TRY
   typedef objc2_struct_anon4q (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel));
+  return OBJC2_SEND_STRUCT(objc2_struct_anon4q, Send, objc2_unwrap(obj), sel);
   OBJC2_END_CATCH_ZERO(objc2_struct_anon4q)
 }
 
-static void objc2_send_void_struct_anon4q(void *obj, const char *sel, int64_t f0, int64_t f1, int64_t f2, int64_t f3) {
+static void objc2_send_void_struct_anon4q(void *obj, void *sel, int64_t f0, int64_t f1, int64_t f2, int64_t f3) {
   objc2_struct_anon4q s;
   s.f0 = f0;
   s.f1 = f1;
@@ -220,9 +250,15 @@ static void objc2_send_void_struct_anon4q(void *obj, const char *sel, int64_t f0
   s.f3 = f3;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, objc2_struct_anon4q);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel), s);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), sel, s);
   OBJC2_END_CATCH_VOID
 }
+
+///|
+typedef struct {
+  int64_t location;
+  int64_t length;
+} objc2_struct_MTL4BufferRange;
 
 ///|
 typedef struct {
@@ -351,18 +387,13 @@ static void *objc2_wk_MTLIOFlushAndDestroyCompressionContext;
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLTensor_gpuResourceID_f0(void *obj) {
-  return objc2_send_struct_MTLResourceID(obj, "gpuResourceID").f0;
+  return objc2_send_struct_MTLResourceID(obj, OBJC2_SEL("gpuResourceID", gpuResourceID)).f0;
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLTensor_replaceSliceOrigin_sliceDimensions_withBytes_strides_(void *obj, void *slice_origin, void *slice_dimensions, void *bytes, void *strides) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("replaceSliceOrigin:sliceDimensions:withBytes:strides:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("replaceSliceOrigin:sliceDimensions:withBytes:strides:", replaceSliceOrigin:sliceDimensions:withBytes:strides:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(slice_origin), objc2_unwrap(slice_dimensions), bytes, objc2_unwrap(strides));
@@ -372,12 +403,7 @@ void objc2_MTLTensor_replaceSliceOrigin_sliceDimensions_withBytes_strides_(void 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLTensor_getBytes_strides_fromSliceOrigin_sliceDimensions_(void *obj, void *bytes, void *strides, void *slice_origin, void *slice_dimensions) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getBytes:strides:fromSliceOrigin:sliceDimensions:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getBytes:strides:fromSliceOrigin:sliceDimensions:", getBytes:strides:fromSliceOrigin:sliceDimensions:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, bytes, objc2_unwrap(strides), objc2_unwrap(slice_origin), objc2_unwrap(slice_dimensions));
@@ -387,12 +413,7 @@ void objc2_MTLTensor_getBytes_strides_fromSliceOrigin_sliceDimensions_(void *obj
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLTensor_getBytes_strides_fromSliceOrigin_sliceDimensions_plane_(void *obj, void *bytes, void *strides, void *slice_origin, void *slice_dimensions, int64_t plane) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getBytes:strides:fromSliceOrigin:sliceDimensions:plane:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getBytes:strides:fromSliceOrigin:sliceDimensions:plane:", getBytes:strides:fromSliceOrigin:sliceDimensions:plane:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, void *, int64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, bytes, objc2_unwrap(strides), objc2_unwrap(slice_origin), objc2_unwrap(slice_dimensions), plane);
@@ -402,12 +423,7 @@ void objc2_MTLTensor_getBytes_strides_fromSliceOrigin_sliceDimensions_plane_(voi
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLTensor_replaceSliceOrigin_sliceDimensions_plane_withBytes_strides_(void *obj, void *slice_origin, void *slice_dimensions, int64_t plane, void *bytes, void *strides) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("replaceSliceOrigin:sliceDimensions:plane:withBytes:strides:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("replaceSliceOrigin:sliceDimensions:plane:withBytes:strides:", replaceSliceOrigin:sliceDimensions:plane:withBytes:strides:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, int64_t, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(slice_origin), objc2_unwrap(slice_dimensions), plane, bytes, objc2_unwrap(strides));
@@ -417,12 +433,7 @@ void objc2_MTLTensor_replaceSliceOrigin_sliceDimensions_plane_withBytes_strides_
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MTLTexture_iosurface(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("iosurface");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("iosurface", iosurface);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -432,18 +443,13 @@ void *objc2_MTLTexture_iosurface(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLTexture_gpuResourceID_f0(void *obj) {
-  return objc2_send_struct_MTLResourceID(obj, "gpuResourceID").f0;
+  return objc2_send_struct_MTLResourceID(obj, OBJC2_SEL("gpuResourceID", gpuResourceID)).f0;
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLTexture_getBytes_bytesPerRow_bytesPerImage_fromRegion_mipmapLevel_slice_(void *obj, void *pixel_bytes, int64_t bytes_per_row, int64_t bytes_per_image, int64_t region_f0, int64_t region_f1, int64_t region_f2, int64_t region_f3, int64_t region_f4, int64_t region_f5, int64_t level, int64_t slice) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getBytes:bytesPerRow:bytesPerImage:fromRegion:mipmapLevel:slice:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getBytes:bytesPerRow:bytesPerImage:fromRegion:mipmapLevel:slice:", getBytes:bytesPerRow:bytesPerImage:fromRegion:mipmapLevel:slice:);
   objc2_struct_MTLRegion region;
   region.f0 = region_f0;
   region.f1 = region_f1;
@@ -460,12 +466,7 @@ void objc2_MTLTexture_getBytes_bytesPerRow_bytesPerImage_fromRegion_mipmapLevel_
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLTexture_replaceRegion_mipmapLevel_slice_withBytes_bytesPerRow_bytesPerImage_(void *obj, int64_t region_f0, int64_t region_f1, int64_t region_f2, int64_t region_f3, int64_t region_f4, int64_t region_f5, int64_t level, int64_t slice, void *pixel_bytes, int64_t bytes_per_row, int64_t bytes_per_image) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("replaceRegion:mipmapLevel:slice:withBytes:bytesPerRow:bytesPerImage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("replaceRegion:mipmapLevel:slice:withBytes:bytesPerRow:bytesPerImage:", replaceRegion:mipmapLevel:slice:withBytes:bytesPerRow:bytesPerImage:);
   objc2_struct_MTLRegion region;
   region.f0 = region_f0;
   region.f1 = region_f1;
@@ -482,12 +483,7 @@ void objc2_MTLTexture_replaceRegion_mipmapLevel_slice_withBytes_bytesPerRow_byte
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLTexture_getBytes_bytesPerRow_fromRegion_mipmapLevel_(void *obj, void *pixel_bytes, int64_t bytes_per_row, int64_t region_f0, int64_t region_f1, int64_t region_f2, int64_t region_f3, int64_t region_f4, int64_t region_f5, int64_t level) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getBytes:bytesPerRow:fromRegion:mipmapLevel:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getBytes:bytesPerRow:fromRegion:mipmapLevel:", getBytes:bytesPerRow:fromRegion:mipmapLevel:);
   objc2_struct_MTLRegion region;
   region.f0 = region_f0;
   region.f1 = region_f1;
@@ -504,12 +500,7 @@ void objc2_MTLTexture_getBytes_bytesPerRow_fromRegion_mipmapLevel_(void *obj, vo
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLTexture_replaceRegion_mipmapLevel_withBytes_bytesPerRow_(void *obj, int64_t region_f0, int64_t region_f1, int64_t region_f2, int64_t region_f3, int64_t region_f4, int64_t region_f5, int64_t level, void *pixel_bytes, int64_t bytes_per_row) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("replaceRegion:mipmapLevel:withBytes:bytesPerRow:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("replaceRegion:mipmapLevel:withBytes:bytesPerRow:", replaceRegion:mipmapLevel:withBytes:bytesPerRow:);
   objc2_struct_MTLRegion region;
   region.f0 = region_f0;
   region.f1 = region_f1;
@@ -526,37 +517,38 @@ void objc2_MTLTexture_replaceRegion_mipmapLevel_withBytes_bytesPerRow_(void *obj
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MTLTexture_newTextureViewWithPixelFormat_textureType_levels_slices_(void *obj, int64_t pixel_format, int64_t texture_type, int64_t level_range_location, int64_t level_range_length, int64_t slice_range_location, int64_t slice_range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("newTextureViewWithPixelFormat:textureType:levels:slices:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("newTextureViewWithPixelFormat:textureType:levels:slices:", newTextureViewWithPixelFormat:textureType:levels:slices:);
+  objc2_struct__NSRange level_range;
+  level_range.location = level_range_location;
+  level_range.length = level_range_length;
+  objc2_struct__NSRange slice_range;
+  slice_range.location = slice_range_location;
+  slice_range.length = slice_range_length;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, uint64_t, uint64_t, int64_t, int64_t, int64_t, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)pixel_format, (uint64_t)texture_type, level_range_location, level_range_length, slice_range_location, slice_range_length), OBJC2_FAMILY_NEW);
+  typedef void * (*Send)(void *, void *, uint64_t, uint64_t, objc2_struct__NSRange, objc2_struct__NSRange);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)pixel_format, (uint64_t)texture_type, level_range, slice_range), OBJC2_FAMILY_NEW);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_MTLTexture_swizzle_f0(void *obj) {
-  return (int32_t)objc2_send_struct_anon_CCCC(obj, "swizzle").f0;
+  return (int32_t)objc2_send_struct_anon_CCCC(obj, OBJC2_SEL("swizzle", swizzle)).f0;
 }
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_MTLTexture_swizzle_f1(void *obj) {
-  return (int32_t)objc2_send_struct_anon_CCCC(obj, "swizzle").f1;
+  return (int32_t)objc2_send_struct_anon_CCCC(obj, OBJC2_SEL("swizzle", swizzle)).f1;
 }
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_MTLTexture_swizzle_f2(void *obj) {
-  return (int32_t)objc2_send_struct_anon_CCCC(obj, "swizzle").f2;
+  return (int32_t)objc2_send_struct_anon_CCCC(obj, OBJC2_SEL("swizzle", swizzle)).f2;
 }
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_MTLTexture_swizzle_f3(void *obj) {
-  return (int32_t)objc2_send_struct_anon_CCCC(obj, "swizzle").f3;
+  return (int32_t)objc2_send_struct_anon_CCCC(obj, OBJC2_SEL("swizzle", swizzle)).f3;
 }
 
 MOONBIT_FFI_EXPORT
@@ -564,7 +556,7 @@ int32_t objc2_MTLTexture_swizzle_pack(void *obj) {
   objc2_set_lane_i64(1, 0);
   objc2_set_lane_i64(2, 0);
   objc2_set_lane_i64(3, 0);
-  objc2_struct_anon_CCCC s = objc2_send_struct_anon_CCCC(obj, "swizzle");
+  objc2_struct_anon_CCCC s = objc2_send_struct_anon_CCCC(obj, OBJC2_SEL("swizzle", swizzle));
   objc2_set_lane_i64(1, (int64_t)(int32_t)((int32_t)s.f1));
   objc2_set_lane_i64(2, (int64_t)(int32_t)((int32_t)s.f2));
   objc2_set_lane_i64(3, (int64_t)(int32_t)((int32_t)s.f3));
@@ -574,32 +566,28 @@ int32_t objc2_MTLTexture_swizzle_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MTLTexture_newTextureViewWithPixelFormat_textureType_levels_slices_swizzle_(void *obj, int64_t pixel_format, int64_t texture_type, int64_t level_range_location, int64_t level_range_length, int64_t slice_range_location, int64_t slice_range_length, int32_t swizzle_f0, int32_t swizzle_f1, int32_t swizzle_f2, int32_t swizzle_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("newTextureViewWithPixelFormat:textureType:levels:slices:swizzle:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("newTextureViewWithPixelFormat:textureType:levels:slices:swizzle:", newTextureViewWithPixelFormat:textureType:levels:slices:swizzle:);
+  objc2_struct__NSRange level_range;
+  level_range.location = level_range_location;
+  level_range.length = level_range_length;
+  objc2_struct__NSRange slice_range;
+  slice_range.location = slice_range_location;
+  slice_range.length = slice_range_length;
   objc2_struct_anon_CCCC swizzle;
   swizzle.f0 = (uint8_t)swizzle_f0;
   swizzle.f1 = (uint8_t)swizzle_f1;
   swizzle.f2 = (uint8_t)swizzle_f2;
   swizzle.f3 = (uint8_t)swizzle_f3;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, uint64_t, uint64_t, int64_t, int64_t, int64_t, int64_t, objc2_struct_anon_CCCC);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)pixel_format, (uint64_t)texture_type, level_range_location, level_range_length, slice_range_location, slice_range_length, swizzle), OBJC2_FAMILY_NEW);
+  typedef void * (*Send)(void *, void *, uint64_t, uint64_t, objc2_struct__NSRange, objc2_struct__NSRange, objc2_struct_anon_CCCC);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)pixel_format, (uint64_t)texture_type, level_range, slice_range, swizzle), OBJC2_FAMILY_NEW);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MTLFunction_newArgumentEncoderWithBufferIndex_reflection_(void *obj, int64_t buffer_index, void *reflection) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("newArgumentEncoderWithBufferIndex:reflection:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("newArgumentEncoderWithBufferIndex:reflection:", newArgumentEncoderWithBufferIndex:reflection:);
   void *out_slot_0 = objc2_unwrap(reflection);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, void **);
@@ -612,44 +600,29 @@ void *objc2_MTLFunction_newArgumentEncoderWithBufferIndex_reflection_(void *obj,
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLDevice_heapTextureSizeAndAlignWithDescriptor__location(void *obj, void *desc) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("heapTextureSizeAndAlignWithDescriptor:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("heapTextureSizeAndAlignWithDescriptor:", heapTextureSizeAndAlignWithDescriptor:);
   OBJC2_TRY
   typedef objc2_struct_anon2q (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(desc)).location;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon2q, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(desc)).location;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLDevice_heapTextureSizeAndAlignWithDescriptor__length(void *obj, void *desc) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("heapTextureSizeAndAlignWithDescriptor:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("heapTextureSizeAndAlignWithDescriptor:", heapTextureSizeAndAlignWithDescriptor:);
   OBJC2_TRY
   typedef objc2_struct_anon2q (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(desc)).length;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon2q, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(desc)).length;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLDevice_heapTextureSizeAndAlignWithDescriptor__pack(void *obj, void *desc) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("heapTextureSizeAndAlignWithDescriptor:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("heapTextureSizeAndAlignWithDescriptor:", heapTextureSizeAndAlignWithDescriptor:);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct_anon2q (*Send)(void *, void *, void *);
-  objc2_struct_anon2q s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(desc));
+  objc2_struct_anon2q s = OBJC2_SEND_STRUCT(objc2_struct_anon2q, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(desc));
   objc2_set_lane_i64(1, (int64_t)(s.length));
   return (int64_t)(s.location);
   OBJC2_END_CATCH_RET(0)
@@ -658,44 +631,29 @@ int64_t objc2_MTLDevice_heapTextureSizeAndAlignWithDescriptor__pack(void *obj, v
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLDevice_heapBufferSizeAndAlignWithLength_options__location(void *obj, int64_t length, int64_t options) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("heapBufferSizeAndAlignWithLength:options:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("heapBufferSizeAndAlignWithLength:options:", heapBufferSizeAndAlignWithLength:options:);
   OBJC2_TRY
   typedef objc2_struct_anon2q (*Send)(void *, void *, uint64_t, uint64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)length, (uint64_t)options).location;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon2q, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)length, (uint64_t)options).location;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLDevice_heapBufferSizeAndAlignWithLength_options__length(void *obj, int64_t length, int64_t options) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("heapBufferSizeAndAlignWithLength:options:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("heapBufferSizeAndAlignWithLength:options:", heapBufferSizeAndAlignWithLength:options:);
   OBJC2_TRY
   typedef objc2_struct_anon2q (*Send)(void *, void *, uint64_t, uint64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)length, (uint64_t)options).length;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon2q, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)length, (uint64_t)options).length;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLDevice_heapBufferSizeAndAlignWithLength_options__pack(void *obj, int64_t length, int64_t options) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("heapBufferSizeAndAlignWithLength:options:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("heapBufferSizeAndAlignWithLength:options:", heapBufferSizeAndAlignWithLength:options:);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct_anon2q (*Send)(void *, void *, uint64_t, uint64_t);
-  objc2_struct_anon2q s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)length, (uint64_t)options);
+  objc2_struct_anon2q s = OBJC2_SEND_STRUCT(objc2_struct_anon2q, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)length, (uint64_t)options);
   objc2_set_lane_i64(1, (int64_t)(s.length));
   return (int64_t)(s.location);
   OBJC2_END_CATCH_RET(0)
@@ -704,12 +662,7 @@ int64_t objc2_MTLDevice_heapBufferSizeAndAlignWithLength_options__pack(void *obj
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MTLDevice_newBufferWithBytes_length_options_(void *obj, void *pointer, int64_t length, int64_t options) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("newBufferWithBytes:length:options:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("newBufferWithBytes:length:options:", newBufferWithBytes:length:options:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, uint64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, pointer, (uint64_t)length, (uint64_t)options), OBJC2_FAMILY_NEW);
@@ -719,12 +672,7 @@ void *objc2_MTLDevice_newBufferWithBytes_length_options_(void *obj, void *pointe
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MTLDevice_newBufferWithBytesNoCopy_length_options_deallocator_(void *obj, void *pointer, int64_t length, int64_t options, void *deallocator) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("newBufferWithBytesNoCopy:length:options:deallocator:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("newBufferWithBytesNoCopy:length:options:deallocator:", newBufferWithBytesNoCopy:length:options:deallocator:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, uint64_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, pointer, (uint64_t)length, (uint64_t)options, objc2_unwrap(deallocator)), OBJC2_FAMILY_NEW);
@@ -734,12 +682,7 @@ void *objc2_MTLDevice_newBufferWithBytesNoCopy_length_options_deallocator_(void 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MTLDevice_newTextureWithDescriptor_iosurface_plane_(void *obj, void *descriptor, void *iosurface, int64_t plane) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("newTextureWithDescriptor:iosurface:plane:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("newTextureWithDescriptor:iosurface:plane:", newTextureWithDescriptor:iosurface:plane:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, uint64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(descriptor), iosurface, (uint64_t)plane), OBJC2_FAMILY_NEW);
@@ -749,12 +692,7 @@ void *objc2_MTLDevice_newTextureWithDescriptor_iosurface_plane_(void *obj, void 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MTLDevice_newRenderPipelineStateWithDescriptor_options_reflection_error_(void *obj, void *descriptor, int64_t options, void *reflection) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("newRenderPipelineStateWithDescriptor:options:reflection:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("newRenderPipelineStateWithDescriptor:options:reflection:error:", newRenderPipelineStateWithDescriptor:options:reflection:error:);
   void *out_slot_0 = objc2_unwrap(reflection);
   void *slot = 0;
   OBJC2_TRY
@@ -769,12 +707,7 @@ void *objc2_MTLDevice_newRenderPipelineStateWithDescriptor_options_reflection_er
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MTLDevice_newComputePipelineStateWithFunction_options_reflection_error_(void *obj, void *compute_function, int64_t options, void *reflection) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("newComputePipelineStateWithFunction:options:reflection:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("newComputePipelineStateWithFunction:options:reflection:error:", newComputePipelineStateWithFunction:options:reflection:error:);
   void *out_slot_0 = objc2_unwrap(reflection);
   void *slot = 0;
   OBJC2_TRY
@@ -789,12 +722,7 @@ void *objc2_MTLDevice_newComputePipelineStateWithFunction_options_reflection_err
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MTLDevice_newComputePipelineStateWithDescriptor_options_reflection_error_(void *obj, void *descriptor, int64_t options, void *reflection) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("newComputePipelineStateWithDescriptor:options:reflection:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("newComputePipelineStateWithDescriptor:options:reflection:error:", newComputePipelineStateWithDescriptor:options:reflection:error:);
   void *out_slot_0 = objc2_unwrap(reflection);
   void *slot = 0;
   OBJC2_TRY
@@ -809,12 +737,7 @@ void *objc2_MTLDevice_newComputePipelineStateWithDescriptor_options_reflection_e
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MTLDevice_newRenderPipelineStateWithTileDescriptor_options_reflection_error_(void *obj, void *descriptor, int64_t options, void *reflection) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("newRenderPipelineStateWithTileDescriptor:options:reflection:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("newRenderPipelineStateWithTileDescriptor:options:reflection:error:", newRenderPipelineStateWithTileDescriptor:options:reflection:error:);
   void *out_slot_0 = objc2_unwrap(reflection);
   void *slot = 0;
   OBJC2_TRY
@@ -829,12 +752,7 @@ void *objc2_MTLDevice_newRenderPipelineStateWithTileDescriptor_options_reflectio
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MTLDevice_newRenderPipelineStateWithMeshDescriptor_options_reflection_error_(void *obj, void *descriptor, int64_t options, void *reflection) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("newRenderPipelineStateWithMeshDescriptor:options:reflection:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("newRenderPipelineStateWithMeshDescriptor:options:reflection:error:", newRenderPipelineStateWithMeshDescriptor:options:reflection:error:);
   void *out_slot_0 = objc2_unwrap(reflection);
   void *slot = 0;
   OBJC2_TRY
@@ -849,12 +767,7 @@ void *objc2_MTLDevice_newRenderPipelineStateWithMeshDescriptor_options_reflectio
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLDevice_getDefaultSamplePositions_count_(void *obj, void *positions, int64_t count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getDefaultSamplePositions:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getDefaultSamplePositions:count:", getDefaultSamplePositions:count:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, positions, (uint64_t)count);
@@ -864,59 +777,39 @@ void objc2_MTLDevice_getDefaultSamplePositions_count_(void *obj, void *positions
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLDevice_sparseTileSizeWithTextureType_pixelFormat_sampleCount__f0(void *obj, int64_t texture_type, int64_t pixel_format, int64_t sample_count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sparseTileSizeWithTextureType:pixelFormat:sampleCount:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sparseTileSizeWithTextureType:pixelFormat:sampleCount:", sparseTileSizeWithTextureType:pixelFormat:sampleCount:);
   OBJC2_TRY
   typedef objc2_struct_MTLSize (*Send)(void *, void *, uint64_t, uint64_t, uint64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)texture_type, (uint64_t)pixel_format, (uint64_t)sample_count).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_MTLSize, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)texture_type, (uint64_t)pixel_format, (uint64_t)sample_count).f0;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLDevice_sparseTileSizeWithTextureType_pixelFormat_sampleCount__f1(void *obj, int64_t texture_type, int64_t pixel_format, int64_t sample_count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sparseTileSizeWithTextureType:pixelFormat:sampleCount:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sparseTileSizeWithTextureType:pixelFormat:sampleCount:", sparseTileSizeWithTextureType:pixelFormat:sampleCount:);
   OBJC2_TRY
   typedef objc2_struct_MTLSize (*Send)(void *, void *, uint64_t, uint64_t, uint64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)texture_type, (uint64_t)pixel_format, (uint64_t)sample_count).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_MTLSize, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)texture_type, (uint64_t)pixel_format, (uint64_t)sample_count).f1;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLDevice_sparseTileSizeWithTextureType_pixelFormat_sampleCount__f2(void *obj, int64_t texture_type, int64_t pixel_format, int64_t sample_count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sparseTileSizeWithTextureType:pixelFormat:sampleCount:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sparseTileSizeWithTextureType:pixelFormat:sampleCount:", sparseTileSizeWithTextureType:pixelFormat:sampleCount:);
   OBJC2_TRY
   typedef objc2_struct_MTLSize (*Send)(void *, void *, uint64_t, uint64_t, uint64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)texture_type, (uint64_t)pixel_format, (uint64_t)sample_count).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_MTLSize, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)texture_type, (uint64_t)pixel_format, (uint64_t)sample_count).f2;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLDevice_sparseTileSizeWithTextureType_pixelFormat_sampleCount__pack(void *obj, int64_t texture_type, int64_t pixel_format, int64_t sample_count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sparseTileSizeWithTextureType:pixelFormat:sampleCount:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sparseTileSizeWithTextureType:pixelFormat:sampleCount:", sparseTileSizeWithTextureType:pixelFormat:sampleCount:);
   objc2_set_lane_i64(1, 0);
   objc2_set_lane_i64(2, 0);
   OBJC2_TRY
   typedef objc2_struct_MTLSize (*Send)(void *, void *, uint64_t, uint64_t, uint64_t);
-  objc2_struct_MTLSize s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)texture_type, (uint64_t)pixel_format, (uint64_t)sample_count);
+  objc2_struct_MTLSize s = OBJC2_SEND_STRUCT(objc2_struct_MTLSize, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)texture_type, (uint64_t)pixel_format, (uint64_t)sample_count);
   objc2_set_lane_i64(1, (int64_t)(s.f1));
   objc2_set_lane_i64(2, (int64_t)(s.f2));
   return (int64_t)(s.f0);
@@ -926,12 +819,7 @@ int64_t objc2_MTLDevice_sparseTileSizeWithTextureType_pixelFormat_sampleCount__p
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLDevice_convertSparsePixelRegions_toTileRegions_withTileSize_alignmentMode_numRegions_(void *obj, void *pixel_regions, void *tile_regions, int64_t tile_size_f0, int64_t tile_size_f1, int64_t tile_size_f2, int64_t mode, int64_t num_regions) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertSparsePixelRegions:toTileRegions:withTileSize:alignmentMode:numRegions:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertSparsePixelRegions:toTileRegions:withTileSize:alignmentMode:numRegions:", convertSparsePixelRegions:toTileRegions:withTileSize:alignmentMode:numRegions:);
   objc2_struct_MTLSize tile_size;
   tile_size.f0 = tile_size_f0;
   tile_size.f1 = tile_size_f1;
@@ -945,12 +833,7 @@ void objc2_MTLDevice_convertSparsePixelRegions_toTileRegions_withTileSize_alignm
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLDevice_convertSparseTileRegions_toPixelRegions_withTileSize_numRegions_(void *obj, void *tile_regions, void *pixel_regions, int64_t tile_size_f0, int64_t tile_size_f1, int64_t tile_size_f2, int64_t num_regions) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertSparseTileRegions:toPixelRegions:withTileSize:numRegions:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertSparseTileRegions:toPixelRegions:withTileSize:numRegions:", convertSparseTileRegions:toPixelRegions:withTileSize:numRegions:);
   objc2_struct_MTLSize tile_size;
   tile_size.f0 = tile_size_f0;
   tile_size.f1 = tile_size_f1;
@@ -964,59 +847,39 @@ void objc2_MTLDevice_convertSparseTileRegions_toPixelRegions_withTileSize_numReg
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLDevice_sparseTileSizeWithTextureType_pixelFormat_sampleCount_sparsePageSize__f0(void *obj, int64_t texture_type, int64_t pixel_format, int64_t sample_count, int64_t sparse_page_size) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sparseTileSizeWithTextureType:pixelFormat:sampleCount:sparsePageSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sparseTileSizeWithTextureType:pixelFormat:sampleCount:sparsePageSize:", sparseTileSizeWithTextureType:pixelFormat:sampleCount:sparsePageSize:);
   OBJC2_TRY
   typedef objc2_struct_MTLSize (*Send)(void *, void *, uint64_t, uint64_t, uint64_t, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)texture_type, (uint64_t)pixel_format, (uint64_t)sample_count, sparse_page_size).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_MTLSize, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)texture_type, (uint64_t)pixel_format, (uint64_t)sample_count, sparse_page_size).f0;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLDevice_sparseTileSizeWithTextureType_pixelFormat_sampleCount_sparsePageSize__f1(void *obj, int64_t texture_type, int64_t pixel_format, int64_t sample_count, int64_t sparse_page_size) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sparseTileSizeWithTextureType:pixelFormat:sampleCount:sparsePageSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sparseTileSizeWithTextureType:pixelFormat:sampleCount:sparsePageSize:", sparseTileSizeWithTextureType:pixelFormat:sampleCount:sparsePageSize:);
   OBJC2_TRY
   typedef objc2_struct_MTLSize (*Send)(void *, void *, uint64_t, uint64_t, uint64_t, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)texture_type, (uint64_t)pixel_format, (uint64_t)sample_count, sparse_page_size).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_MTLSize, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)texture_type, (uint64_t)pixel_format, (uint64_t)sample_count, sparse_page_size).f1;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLDevice_sparseTileSizeWithTextureType_pixelFormat_sampleCount_sparsePageSize__f2(void *obj, int64_t texture_type, int64_t pixel_format, int64_t sample_count, int64_t sparse_page_size) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sparseTileSizeWithTextureType:pixelFormat:sampleCount:sparsePageSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sparseTileSizeWithTextureType:pixelFormat:sampleCount:sparsePageSize:", sparseTileSizeWithTextureType:pixelFormat:sampleCount:sparsePageSize:);
   OBJC2_TRY
   typedef objc2_struct_MTLSize (*Send)(void *, void *, uint64_t, uint64_t, uint64_t, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)texture_type, (uint64_t)pixel_format, (uint64_t)sample_count, sparse_page_size).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_MTLSize, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)texture_type, (uint64_t)pixel_format, (uint64_t)sample_count, sparse_page_size).f2;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLDevice_sparseTileSizeWithTextureType_pixelFormat_sampleCount_sparsePageSize__pack(void *obj, int64_t texture_type, int64_t pixel_format, int64_t sample_count, int64_t sparse_page_size) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sparseTileSizeWithTextureType:pixelFormat:sampleCount:sparsePageSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sparseTileSizeWithTextureType:pixelFormat:sampleCount:sparsePageSize:", sparseTileSizeWithTextureType:pixelFormat:sampleCount:sparsePageSize:);
   objc2_set_lane_i64(1, 0);
   objc2_set_lane_i64(2, 0);
   OBJC2_TRY
   typedef objc2_struct_MTLSize (*Send)(void *, void *, uint64_t, uint64_t, uint64_t, int64_t);
-  objc2_struct_MTLSize s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)texture_type, (uint64_t)pixel_format, (uint64_t)sample_count, sparse_page_size);
+  objc2_struct_MTLSize s = OBJC2_SEND_STRUCT(objc2_struct_MTLSize, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)texture_type, (uint64_t)pixel_format, (uint64_t)sample_count, sparse_page_size);
   objc2_set_lane_i64(1, (int64_t)(s.f1));
   objc2_set_lane_i64(2, (int64_t)(s.f2));
   return (int64_t)(s.f0);
@@ -1026,12 +889,7 @@ int64_t objc2_MTLDevice_sparseTileSizeWithTextureType_pixelFormat_sampleCount_sp
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLDevice_sampleTimestamps_gpuTimestamp_(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sampleTimestamps:gpuTimestamp:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sampleTimestamps:gpuTimestamp:", sampleTimestamps:gpuTimestamp:);
   objc2_struct_scalar_u64 cpu_timestamp;
   __builtin_memset(&cpu_timestamp, 0, sizeof(cpu_timestamp));
   objc2_struct_scalar_u64 gpu_timestamp;
@@ -1049,59 +907,39 @@ void objc2_MTLDevice_sampleTimestamps_gpuTimestamp_(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLDevice_accelerationStructureSizesWithDescriptor__f0(void *obj, void *descriptor) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("accelerationStructureSizesWithDescriptor:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("accelerationStructureSizesWithDescriptor:", accelerationStructureSizesWithDescriptor:);
   OBJC2_TRY
   typedef objc2_struct_anon3q (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(descriptor)).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon3q, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(descriptor)).f0;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLDevice_accelerationStructureSizesWithDescriptor__f1(void *obj, void *descriptor) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("accelerationStructureSizesWithDescriptor:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("accelerationStructureSizesWithDescriptor:", accelerationStructureSizesWithDescriptor:);
   OBJC2_TRY
   typedef objc2_struct_anon3q (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(descriptor)).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon3q, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(descriptor)).f1;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLDevice_accelerationStructureSizesWithDescriptor__f2(void *obj, void *descriptor) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("accelerationStructureSizesWithDescriptor:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("accelerationStructureSizesWithDescriptor:", accelerationStructureSizesWithDescriptor:);
   OBJC2_TRY
   typedef objc2_struct_anon3q (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(descriptor)).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon3q, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(descriptor)).f2;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLDevice_accelerationStructureSizesWithDescriptor__pack(void *obj, void *descriptor) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("accelerationStructureSizesWithDescriptor:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("accelerationStructureSizesWithDescriptor:", accelerationStructureSizesWithDescriptor:);
   objc2_set_lane_i64(1, 0);
   objc2_set_lane_i64(2, 0);
   OBJC2_TRY
   typedef objc2_struct_anon3q (*Send)(void *, void *, void *);
-  objc2_struct_anon3q s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(descriptor));
+  objc2_struct_anon3q s = OBJC2_SEND_STRUCT(objc2_struct_anon3q, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(descriptor));
   objc2_set_lane_i64(1, (int64_t)(s.f1));
   objc2_set_lane_i64(2, (int64_t)(s.f2));
   return (int64_t)(s.f0);
@@ -1111,44 +949,29 @@ int64_t objc2_MTLDevice_accelerationStructureSizesWithDescriptor__pack(void *obj
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLDevice_heapAccelerationStructureSizeAndAlignWithSize__location(void *obj, int64_t size) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("heapAccelerationStructureSizeAndAlignWithSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("heapAccelerationStructureSizeAndAlignWithSize:", heapAccelerationStructureSizeAndAlignWithSize:);
   OBJC2_TRY
   typedef objc2_struct_anon2q (*Send)(void *, void *, uint64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)size).location;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon2q, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)size).location;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLDevice_heapAccelerationStructureSizeAndAlignWithSize__length(void *obj, int64_t size) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("heapAccelerationStructureSizeAndAlignWithSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("heapAccelerationStructureSizeAndAlignWithSize:", heapAccelerationStructureSizeAndAlignWithSize:);
   OBJC2_TRY
   typedef objc2_struct_anon2q (*Send)(void *, void *, uint64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)size).length;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon2q, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)size).length;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLDevice_heapAccelerationStructureSizeAndAlignWithSize__pack(void *obj, int64_t size) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("heapAccelerationStructureSizeAndAlignWithSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("heapAccelerationStructureSizeAndAlignWithSize:", heapAccelerationStructureSizeAndAlignWithSize:);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct_anon2q (*Send)(void *, void *, uint64_t);
-  objc2_struct_anon2q s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)size);
+  objc2_struct_anon2q s = OBJC2_SEND_STRUCT(objc2_struct_anon2q, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)size);
   objc2_set_lane_i64(1, (int64_t)(s.length));
   return (int64_t)(s.location);
   OBJC2_END_CATCH_RET(0)
@@ -1157,44 +980,29 @@ int64_t objc2_MTLDevice_heapAccelerationStructureSizeAndAlignWithSize__pack(void
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLDevice_heapAccelerationStructureSizeAndAlignWithDescriptor__location(void *obj, void *descriptor) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("heapAccelerationStructureSizeAndAlignWithDescriptor:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("heapAccelerationStructureSizeAndAlignWithDescriptor:", heapAccelerationStructureSizeAndAlignWithDescriptor:);
   OBJC2_TRY
   typedef objc2_struct_anon2q (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(descriptor)).location;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon2q, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(descriptor)).location;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLDevice_heapAccelerationStructureSizeAndAlignWithDescriptor__length(void *obj, void *descriptor) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("heapAccelerationStructureSizeAndAlignWithDescriptor:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("heapAccelerationStructureSizeAndAlignWithDescriptor:", heapAccelerationStructureSizeAndAlignWithDescriptor:);
   OBJC2_TRY
   typedef objc2_struct_anon2q (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(descriptor)).length;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon2q, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(descriptor)).length;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLDevice_heapAccelerationStructureSizeAndAlignWithDescriptor__pack(void *obj, void *descriptor) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("heapAccelerationStructureSizeAndAlignWithDescriptor:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("heapAccelerationStructureSizeAndAlignWithDescriptor:", heapAccelerationStructureSizeAndAlignWithDescriptor:);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct_anon2q (*Send)(void *, void *, void *);
-  objc2_struct_anon2q s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(descriptor));
+  objc2_struct_anon2q s = OBJC2_SEND_STRUCT(objc2_struct_anon2q, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(descriptor));
   objc2_set_lane_i64(1, (int64_t)(s.length));
   return (int64_t)(s.location);
   OBJC2_END_CATCH_RET(0)
@@ -1203,44 +1011,29 @@ int64_t objc2_MTLDevice_heapAccelerationStructureSizeAndAlignWithDescriptor__pac
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLDevice_tensorSizeAndAlignWithDescriptor__location(void *obj, void *descriptor) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tensorSizeAndAlignWithDescriptor:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tensorSizeAndAlignWithDescriptor:", tensorSizeAndAlignWithDescriptor:);
   OBJC2_TRY
   typedef objc2_struct_anon2q (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(descriptor)).location;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon2q, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(descriptor)).location;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLDevice_tensorSizeAndAlignWithDescriptor__length(void *obj, void *descriptor) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tensorSizeAndAlignWithDescriptor:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tensorSizeAndAlignWithDescriptor:", tensorSizeAndAlignWithDescriptor:);
   OBJC2_TRY
   typedef objc2_struct_anon2q (*Send)(void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(descriptor)).length;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon2q, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(descriptor)).length;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLDevice_tensorSizeAndAlignWithDescriptor__pack(void *obj, void *descriptor) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tensorSizeAndAlignWithDescriptor:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tensorSizeAndAlignWithDescriptor:", tensorSizeAndAlignWithDescriptor:);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct_anon2q (*Send)(void *, void *, void *);
-  objc2_struct_anon2q s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(descriptor));
+  objc2_struct_anon2q s = OBJC2_SEND_STRUCT(objc2_struct_anon2q, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(descriptor));
   objc2_set_lane_i64(1, (int64_t)(s.length));
   return (int64_t)(s.location);
   OBJC2_END_CATCH_RET(0)
@@ -1249,12 +1042,7 @@ int64_t objc2_MTLDevice_tensorSizeAndAlignWithDescriptor__pack(void *obj, void *
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLResourceStateCommandEncoder_updateTextureMappings_mode_regions_mipLevels_slices_numRegions_(void *obj, void *texture, int64_t mode, double *regions_d, int64_t *regions_i, int64_t regions_n, double *mip_levels_d, int64_t *mip_levels_i, int64_t mip_levels_n, double *slices_d, int64_t *slices_i, int64_t slices_n, int64_t num_regions) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("updateTextureMappings:mode:regions:mipLevels:slices:numRegions:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("updateTextureMappings:mode:regions:mipLevels:slices:numRegions:", updateTextureMappings:mode:regions:mipLevels:slices:numRegions:);
   objc2_struct_MTLRegion *regions __attribute__((cleanup(objc2_free_cleanup))) = regions_n < 0 ? NULL : (objc2_struct_MTLRegion *)calloc((size_t)(regions_n > 0 ? regions_n : 1), sizeof(objc2_struct_MTLRegion));
   for (int64_t regions_k = 0; regions_k < regions_n; regions_k++) {
     regions[regions_k].f0 = (int64_t)regions_i[regions_k * 6 + 0];
@@ -1281,12 +1069,7 @@ void objc2_MTLResourceStateCommandEncoder_updateTextureMappings_mode_regions_mip
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLResourceStateCommandEncoder_updateTextureMapping_mode_region_mipLevel_slice_(void *obj, void *texture, int64_t mode, int64_t region_f0, int64_t region_f1, int64_t region_f2, int64_t region_f3, int64_t region_f4, int64_t region_f5, int64_t mip_level, int64_t slice) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("updateTextureMapping:mode:region:mipLevel:slice:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("updateTextureMapping:mode:region:mipLevel:slice:", updateTextureMapping:mode:region:mipLevel:slice:);
   objc2_struct_MTLRegion region;
   region.f0 = region_f0;
   region.f1 = region_f1;
@@ -1303,12 +1086,7 @@ void objc2_MTLResourceStateCommandEncoder_updateTextureMapping_mode_region_mipLe
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLResourceStateCommandEncoder_updateTextureMapping_mode_indirectBuffer_indirectBufferOffset_(void *obj, void *texture, int64_t mode, void *indirect_buffer, int64_t indirect_buffer_offset) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("updateTextureMapping:mode:indirectBuffer:indirectBufferOffset:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("updateTextureMapping:mode:indirectBuffer:indirectBufferOffset:", updateTextureMapping:mode:indirectBuffer:indirectBufferOffset:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t, void *, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(texture), (uint64_t)mode, objc2_unwrap(indirect_buffer), (uint64_t)indirect_buffer_offset);
@@ -1318,12 +1096,7 @@ void objc2_MTLResourceStateCommandEncoder_updateTextureMapping_mode_indirectBuff
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLResourceStateCommandEncoder_moveTextureMappingsFromTexture_sourceSlice_sourceLevel_sourceOrigin_sourceSize_toTexture_destinationSlice_destinationLevel_destinationOrigin_(void *obj, void *source_texture, int64_t source_slice, int64_t source_level, int64_t source_origin_f0, int64_t source_origin_f1, int64_t source_origin_f2, int64_t source_size_f0, int64_t source_size_f1, int64_t source_size_f2, void *destination_texture, int64_t destination_slice, int64_t destination_level, int64_t destination_origin_f0, int64_t destination_origin_f1, int64_t destination_origin_f2) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("moveTextureMappingsFromTexture:sourceSlice:sourceLevel:sourceOrigin:sourceSize:toTexture:destinationSlice:destinationLevel:destinationOrigin:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("moveTextureMappingsFromTexture:sourceSlice:sourceLevel:sourceOrigin:sourceSize:toTexture:destinationSlice:destinationLevel:destinationOrigin:", moveTextureMappingsFromTexture:sourceSlice:sourceLevel:sourceOrigin:sourceSize:toTexture:destinationSlice:destinationLevel:destinationOrigin:);
   objc2_struct_MTLOrigin source_origin;
   source_origin.f0 = source_origin_f0;
   source_origin.f1 = source_origin_f1;
@@ -1345,12 +1118,7 @@ void objc2_MTLResourceStateCommandEncoder_moveTextureMappingsFromTexture_sourceS
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLBlitCommandEncoder_copyFromTexture_sourceSlice_sourceLevel_sourceOrigin_sourceSize_toTexture_destinationSlice_destinationLevel_destinationOrigin_(void *obj, void *source_texture, int64_t source_slice, int64_t source_level, int64_t source_origin_f0, int64_t source_origin_f1, int64_t source_origin_f2, int64_t source_size_f0, int64_t source_size_f1, int64_t source_size_f2, void *destination_texture, int64_t destination_slice, int64_t destination_level, int64_t destination_origin_f0, int64_t destination_origin_f1, int64_t destination_origin_f2) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("copyFromTexture:sourceSlice:sourceLevel:sourceOrigin:sourceSize:toTexture:destinationSlice:destinationLevel:destinationOrigin:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("copyFromTexture:sourceSlice:sourceLevel:sourceOrigin:sourceSize:toTexture:destinationSlice:destinationLevel:destinationOrigin:", copyFromTexture:sourceSlice:sourceLevel:sourceOrigin:sourceSize:toTexture:destinationSlice:destinationLevel:destinationOrigin:);
   objc2_struct_MTLOrigin source_origin;
   source_origin.f0 = source_origin_f0;
   source_origin.f1 = source_origin_f1;
@@ -1372,12 +1140,7 @@ void objc2_MTLBlitCommandEncoder_copyFromTexture_sourceSlice_sourceLevel_sourceO
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLBlitCommandEncoder_copyFromBuffer_sourceOffset_sourceBytesPerRow_sourceBytesPerImage_sourceSize_toTexture_destinationSlice_destinationLevel_destinationOrigin_(void *obj, void *source_buffer, int64_t source_offset, int64_t source_bytes_per_row, int64_t source_bytes_per_image, int64_t source_size_f0, int64_t source_size_f1, int64_t source_size_f2, void *destination_texture, int64_t destination_slice, int64_t destination_level, int64_t destination_origin_f0, int64_t destination_origin_f1, int64_t destination_origin_f2) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("copyFromBuffer:sourceOffset:sourceBytesPerRow:sourceBytesPerImage:sourceSize:toTexture:destinationSlice:destinationLevel:destinationOrigin:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("copyFromBuffer:sourceOffset:sourceBytesPerRow:sourceBytesPerImage:sourceSize:toTexture:destinationSlice:destinationLevel:destinationOrigin:", copyFromBuffer:sourceOffset:sourceBytesPerRow:sourceBytesPerImage:sourceSize:toTexture:destinationSlice:destinationLevel:destinationOrigin:);
   objc2_struct_MTLSize source_size;
   source_size.f0 = source_size_f0;
   source_size.f1 = source_size_f1;
@@ -1395,12 +1158,7 @@ void objc2_MTLBlitCommandEncoder_copyFromBuffer_sourceOffset_sourceBytesPerRow_s
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLBlitCommandEncoder_copyFromBuffer_sourceOffset_sourceBytesPerRow_sourceBytesPerImage_sourceSize_toTexture_destinationSlice_destinationLevel_destinationOrigin_options_(void *obj, void *source_buffer, int64_t source_offset, int64_t source_bytes_per_row, int64_t source_bytes_per_image, int64_t source_size_f0, int64_t source_size_f1, int64_t source_size_f2, void *destination_texture, int64_t destination_slice, int64_t destination_level, int64_t destination_origin_f0, int64_t destination_origin_f1, int64_t destination_origin_f2, int64_t options) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("copyFromBuffer:sourceOffset:sourceBytesPerRow:sourceBytesPerImage:sourceSize:toTexture:destinationSlice:destinationLevel:destinationOrigin:options:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("copyFromBuffer:sourceOffset:sourceBytesPerRow:sourceBytesPerImage:sourceSize:toTexture:destinationSlice:destinationLevel:destinationOrigin:options:", copyFromBuffer:sourceOffset:sourceBytesPerRow:sourceBytesPerImage:sourceSize:toTexture:destinationSlice:destinationLevel:destinationOrigin:options:);
   objc2_struct_MTLSize source_size;
   source_size.f0 = source_size_f0;
   source_size.f1 = source_size_f1;
@@ -1418,12 +1176,7 @@ void objc2_MTLBlitCommandEncoder_copyFromBuffer_sourceOffset_sourceBytesPerRow_s
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLBlitCommandEncoder_copyFromTexture_sourceSlice_sourceLevel_sourceOrigin_sourceSize_toBuffer_destinationOffset_destinationBytesPerRow_destinationBytesPerImage_(void *obj, void *source_texture, int64_t source_slice, int64_t source_level, int64_t source_origin_f0, int64_t source_origin_f1, int64_t source_origin_f2, int64_t source_size_f0, int64_t source_size_f1, int64_t source_size_f2, void *destination_buffer, int64_t destination_offset, int64_t destination_bytes_per_row, int64_t destination_bytes_per_image) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("copyFromTexture:sourceSlice:sourceLevel:sourceOrigin:sourceSize:toBuffer:destinationOffset:destinationBytesPerRow:destinationBytesPerImage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("copyFromTexture:sourceSlice:sourceLevel:sourceOrigin:sourceSize:toBuffer:destinationOffset:destinationBytesPerRow:destinationBytesPerImage:", copyFromTexture:sourceSlice:sourceLevel:sourceOrigin:sourceSize:toBuffer:destinationOffset:destinationBytesPerRow:destinationBytesPerImage:);
   objc2_struct_MTLOrigin source_origin;
   source_origin.f0 = source_origin_f0;
   source_origin.f1 = source_origin_f1;
@@ -1441,12 +1194,7 @@ void objc2_MTLBlitCommandEncoder_copyFromTexture_sourceSlice_sourceLevel_sourceO
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLBlitCommandEncoder_copyFromTexture_sourceSlice_sourceLevel_sourceOrigin_sourceSize_toBuffer_destinationOffset_destinationBytesPerRow_destinationBytesPerImage_options_(void *obj, void *source_texture, int64_t source_slice, int64_t source_level, int64_t source_origin_f0, int64_t source_origin_f1, int64_t source_origin_f2, int64_t source_size_f0, int64_t source_size_f1, int64_t source_size_f2, void *destination_buffer, int64_t destination_offset, int64_t destination_bytes_per_row, int64_t destination_bytes_per_image, int64_t options) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("copyFromTexture:sourceSlice:sourceLevel:sourceOrigin:sourceSize:toBuffer:destinationOffset:destinationBytesPerRow:destinationBytesPerImage:options:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("copyFromTexture:sourceSlice:sourceLevel:sourceOrigin:sourceSize:toBuffer:destinationOffset:destinationBytesPerRow:destinationBytesPerImage:options:", copyFromTexture:sourceSlice:sourceLevel:sourceOrigin:sourceSize:toBuffer:destinationOffset:destinationBytesPerRow:destinationBytesPerImage:options:);
   objc2_struct_MTLOrigin source_origin;
   source_origin.f0 = source_origin_f0;
   source_origin.f1 = source_origin_f1;
@@ -1464,27 +1212,20 @@ void objc2_MTLBlitCommandEncoder_copyFromTexture_sourceSlice_sourceLevel_sourceO
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLBlitCommandEncoder_fillBuffer_range_value_(void *obj, void *buffer, int64_t range_location, int64_t range_length, int32_t value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("fillBuffer:range:value:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("fillBuffer:range:value:", fillBuffer:range:value:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void *, int64_t, int64_t, int32_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(buffer), range_location, range_length, value);
+  typedef void (*Send)(void *, void *, void *, objc2_struct__NSRange, int32_t);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(buffer), range, value);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLBlitCommandEncoder_copyFromTexture_sourceSlice_sourceLevel_toTexture_destinationSlice_destinationLevel_sliceCount_levelCount_(void *obj, void *source_texture, int64_t source_slice, int64_t source_level, void *destination_texture, int64_t destination_slice, int64_t destination_level, int64_t slice_count, int64_t level_count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("copyFromTexture:sourceSlice:sourceLevel:toTexture:destinationSlice:destinationLevel:sliceCount:levelCount:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("copyFromTexture:sourceSlice:sourceLevel:toTexture:destinationSlice:destinationLevel:sliceCount:levelCount:", copyFromTexture:sourceSlice:sourceLevel:toTexture:destinationSlice:destinationLevel:sliceCount:levelCount:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t, uint64_t, void *, uint64_t, uint64_t, uint64_t, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(source_texture), (uint64_t)source_slice, (uint64_t)source_level, objc2_unwrap(destination_texture), (uint64_t)destination_slice, (uint64_t)destination_level, (uint64_t)slice_count, (uint64_t)level_count);
@@ -1494,12 +1235,7 @@ void objc2_MTLBlitCommandEncoder_copyFromTexture_sourceSlice_sourceLevel_toTextu
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLBlitCommandEncoder_copyFromBuffer_sourceOffset_toBuffer_destinationOffset_size_(void *obj, void *source_buffer, int64_t source_offset, void *destination_buffer, int64_t destination_offset, int64_t size) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("copyFromBuffer:sourceOffset:toBuffer:destinationOffset:size:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("copyFromBuffer:sourceOffset:toBuffer:destinationOffset:size:", copyFromBuffer:sourceOffset:toBuffer:destinationOffset:size:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t, void *, uint64_t, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(source_buffer), (uint64_t)source_offset, objc2_unwrap(destination_buffer), (uint64_t)destination_offset, (uint64_t)size);
@@ -1509,12 +1245,7 @@ void objc2_MTLBlitCommandEncoder_copyFromBuffer_sourceOffset_toBuffer_destinatio
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLBlitCommandEncoder_getTextureAccessCounters_region_mipLevel_slice_resetCounters_countersBuffer_countersBufferOffset_(void *obj, void *texture, int64_t region_f0, int64_t region_f1, int64_t region_f2, int64_t region_f3, int64_t region_f4, int64_t region_f5, int64_t mip_level, int64_t slice, int32_t reset_counters, void *counters_buffer, int64_t counters_buffer_offset) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getTextureAccessCounters:region:mipLevel:slice:resetCounters:countersBuffer:countersBufferOffset:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getTextureAccessCounters:region:mipLevel:slice:resetCounters:countersBuffer:countersBufferOffset:", getTextureAccessCounters:region:mipLevel:slice:resetCounters:countersBuffer:countersBufferOffset:);
   objc2_struct_MTLRegion region;
   region.f0 = region_f0;
   region.f1 = region_f1;
@@ -1524,19 +1255,14 @@ void objc2_MTLBlitCommandEncoder_getTextureAccessCounters_region_mipLevel_slice_
   region.f5 = region_f5;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, objc2_struct_MTLRegion, uint64_t, uint64_t, objc2_BOOL, void *, uint64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(texture), region, (uint64_t)mip_level, (uint64_t)slice, (objc2_BOOL)reset_counters, objc2_unwrap(counters_buffer), (uint64_t)counters_buffer_offset);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(texture), region, (uint64_t)mip_level, (uint64_t)slice, (objc2_BOOL)(reset_counters != 0), objc2_unwrap(counters_buffer), (uint64_t)counters_buffer_offset);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLBlitCommandEncoder_resetTextureAccessCounters_region_mipLevel_slice_(void *obj, void *texture, int64_t region_f0, int64_t region_f1, int64_t region_f2, int64_t region_f3, int64_t region_f4, int64_t region_f5, int64_t mip_level, int64_t slice) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("resetTextureAccessCounters:region:mipLevel:slice:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("resetTextureAccessCounters:region:mipLevel:slice:", resetTextureAccessCounters:region:mipLevel:slice:);
   objc2_struct_MTLRegion region;
   region.f0 = region_f0;
   region.f1 = region_f1;
@@ -1553,57 +1279,43 @@ void objc2_MTLBlitCommandEncoder_resetTextureAccessCounters_region_mipLevel_slic
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLBlitCommandEncoder_copyIndirectCommandBuffer_sourceRange_destination_destinationIndex_(void *obj, void *source, int64_t source_range_location, int64_t source_range_length, void *destination, int64_t destination_index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("copyIndirectCommandBuffer:sourceRange:destination:destinationIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("copyIndirectCommandBuffer:sourceRange:destination:destinationIndex:", copyIndirectCommandBuffer:sourceRange:destination:destinationIndex:);
+  objc2_struct__NSRange source_range;
+  source_range.location = source_range_location;
+  source_range.length = source_range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void *, int64_t, int64_t, void *, uint64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(source), source_range_location, source_range_length, objc2_unwrap(destination), (uint64_t)destination_index);
+  typedef void (*Send)(void *, void *, void *, objc2_struct__NSRange, void *, uint64_t);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(source), source_range, objc2_unwrap(destination), (uint64_t)destination_index);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLBlitCommandEncoder_sampleCountersInBuffer_atSampleIndex_withBarrier_(void *obj, void *sample_buffer, int64_t sample_index, int32_t barrier) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sampleCountersInBuffer:atSampleIndex:withBarrier:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sampleCountersInBuffer:atSampleIndex:withBarrier:", sampleCountersInBuffer:atSampleIndex:withBarrier:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(sample_buffer), (uint64_t)sample_index, (objc2_BOOL)barrier);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(sample_buffer), (uint64_t)sample_index, (objc2_BOOL)(barrier != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLBlitCommandEncoder_resolveCounters_inRange_destinationBuffer_destinationOffset_(void *obj, void *sample_buffer, int64_t range_location, int64_t range_length, void *destination_buffer, int64_t destination_offset) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("resolveCounters:inRange:destinationBuffer:destinationOffset:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("resolveCounters:inRange:destinationBuffer:destinationOffset:", resolveCounters:inRange:destinationBuffer:destinationOffset:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void *, int64_t, int64_t, void *, uint64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(sample_buffer), range_location, range_length, objc2_unwrap(destination_buffer), (uint64_t)destination_offset);
+  typedef void (*Send)(void *, void *, void *, objc2_struct__NSRange, void *, uint64_t);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(sample_buffer), range, objc2_unwrap(destination_buffer), (uint64_t)destination_offset);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLBlitCommandEncoder_copyFromTensor_sourceOrigin_sourceDimensions_sourcePlane_toTensor_destinationOrigin_destinationDimensions_destinationPlane_(void *obj, void *source_tensor, void *source_origin, void *source_dimensions, int64_t source_plane, void *destination_tensor, void *destination_origin, void *destination_dimensions, int64_t destination_plane) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("copyFromTensor:sourceOrigin:sourceDimensions:sourcePlane:toTensor:destinationOrigin:destinationDimensions:destinationPlane:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("copyFromTensor:sourceOrigin:sourceDimensions:sourcePlane:toTensor:destinationOrigin:destinationDimensions:destinationPlane:", copyFromTensor:sourceOrigin:sourceDimensions:sourcePlane:toTensor:destinationOrigin:destinationDimensions:destinationPlane:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, int64_t, void *, void *, void *, int64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(source_tensor), objc2_unwrap(source_origin), objc2_unwrap(source_dimensions), source_plane, objc2_unwrap(destination_tensor), objc2_unwrap(destination_origin), objc2_unwrap(destination_dimensions), destination_plane);
@@ -1613,12 +1325,7 @@ void objc2_MTLBlitCommandEncoder_copyFromTensor_sourceOrigin_sourceDimensions_so
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLCommandBuffer_useResidencySets_count_(void *obj, void **residency_sets, int64_t residency_sets_n, int64_t count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("useResidencySets:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("useResidencySets:count:", useResidencySets:count:);
   void *residency_sets_ids[residency_sets_n > 0 ? residency_sets_n : 1];
   for (int64_t residency_sets_k = 0; residency_sets_k < residency_sets_n; residency_sets_k++) {
     residency_sets_ids[residency_sets_k] = objc2_unwrap(residency_sets[residency_sets_k]);
@@ -1632,31 +1339,24 @@ void objc2_MTLCommandBuffer_useResidencySets_count_(void *obj, void **residency_
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLComputeCommandEncoder_setBuffers_offsets_withRange_(void *obj, void **buffers, int64_t buffers_n, void *offsets, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setBuffers:offsets:withRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setBuffers:offsets:withRange:", setBuffers:offsets:withRange:);
   void *buffers_ids[buffers_n > 0 ? buffers_n : 1];
   for (int64_t buffers_k = 0; buffers_k < buffers_n; buffers_k++) {
     buffers_ids[buffers_k] = objc2_unwrap(buffers[buffers_k]);
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, void *, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, buffers_ids, offsets, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, void *, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, buffers_ids, offsets, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLComputeCommandEncoder_setBuffer_offset_attributeStride_atIndex_(void *obj, void *buffer, int64_t offset, int64_t stride, int64_t index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setBuffer:offset:attributeStride:atIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setBuffer:offset:attributeStride:atIndex:", setBuffer:offset:attributeStride:atIndex:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t, uint64_t, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(buffer), (uint64_t)offset, (uint64_t)stride, (uint64_t)index);
@@ -1666,31 +1366,24 @@ void objc2_MTLComputeCommandEncoder_setBuffer_offset_attributeStride_atIndex_(vo
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLComputeCommandEncoder_setBuffers_offsets_attributeStrides_withRange_(void *obj, void **buffers, int64_t buffers_n, void *offsets, void *strides, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setBuffers:offsets:attributeStrides:withRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setBuffers:offsets:attributeStrides:withRange:", setBuffers:offsets:attributeStrides:withRange:);
   void *buffers_ids[buffers_n > 0 ? buffers_n : 1];
   for (int64_t buffers_k = 0; buffers_k < buffers_n; buffers_k++) {
     buffers_ids[buffers_k] = objc2_unwrap(buffers[buffers_k]);
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, void *, void *, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, buffers_ids, offsets, strides, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, void *, void *, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, buffers_ids, offsets, strides, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLComputeCommandEncoder_setBytes_length_attributeStride_atIndex_(void *obj, void *bytes, int64_t length, int64_t stride, int64_t index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setBytes:length:attributeStride:atIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setBytes:length:attributeStride:atIndex:", setBytes:length:attributeStride:atIndex:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t, uint64_t, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, bytes, (uint64_t)length, (uint64_t)stride, (uint64_t)index);
@@ -1700,88 +1393,75 @@ void objc2_MTLComputeCommandEncoder_setBytes_length_attributeStride_atIndex_(voi
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLComputeCommandEncoder_setVisibleFunctionTables_withBufferRange_(void *obj, void **visible_function_tables, int64_t visible_function_tables_n, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setVisibleFunctionTables:withBufferRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setVisibleFunctionTables:withBufferRange:", setVisibleFunctionTables:withBufferRange:);
   void *visible_function_tables_ids[visible_function_tables_n > 0 ? visible_function_tables_n : 1];
   for (int64_t visible_function_tables_k = 0; visible_function_tables_k < visible_function_tables_n; visible_function_tables_k++) {
     visible_function_tables_ids[visible_function_tables_k] = objc2_unwrap(visible_function_tables[visible_function_tables_k]);
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, visible_function_tables_ids, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, visible_function_tables_ids, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLComputeCommandEncoder_setIntersectionFunctionTables_withBufferRange_(void *obj, void **intersection_function_tables, int64_t intersection_function_tables_n, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setIntersectionFunctionTables:withBufferRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setIntersectionFunctionTables:withBufferRange:", setIntersectionFunctionTables:withBufferRange:);
   void *intersection_function_tables_ids[intersection_function_tables_n > 0 ? intersection_function_tables_n : 1];
   for (int64_t intersection_function_tables_k = 0; intersection_function_tables_k < intersection_function_tables_n; intersection_function_tables_k++) {
     intersection_function_tables_ids[intersection_function_tables_k] = objc2_unwrap(intersection_function_tables[intersection_function_tables_k]);
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, intersection_function_tables_ids, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, intersection_function_tables_ids, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLComputeCommandEncoder_setTextures_withRange_(void *obj, void **textures, int64_t textures_n, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setTextures:withRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setTextures:withRange:", setTextures:withRange:);
   void *textures_ids[textures_n > 0 ? textures_n : 1];
   for (int64_t textures_k = 0; textures_k < textures_n; textures_k++) {
     textures_ids[textures_k] = objc2_unwrap(textures[textures_k]);
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, textures_ids, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, textures_ids, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLComputeCommandEncoder_setSamplerStates_withRange_(void *obj, void **samplers, int64_t samplers_n, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setSamplerStates:withRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setSamplerStates:withRange:", setSamplerStates:withRange:);
   void *samplers_ids[samplers_n > 0 ? samplers_n : 1];
   for (int64_t samplers_k = 0; samplers_k < samplers_n; samplers_k++) {
     samplers_ids[samplers_k] = objc2_unwrap(samplers[samplers_k]);
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, samplers_ids, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, samplers_ids, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLComputeCommandEncoder_setSamplerState_lodMinClamp_lodMaxClamp_atIndex_(void *obj, void *sampler, double lod_min_clamp, double lod_max_clamp, int64_t index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setSamplerState:lodMinClamp:lodMaxClamp:atIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setSamplerState:lodMinClamp:lodMaxClamp:atIndex:", setSamplerState:lodMinClamp:lodMaxClamp:atIndex:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, float, float, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(sampler), (float)lod_min_clamp, (float)lod_max_clamp, (uint64_t)index);
@@ -1791,12 +1471,7 @@ void objc2_MTLComputeCommandEncoder_setSamplerState_lodMinClamp_lodMaxClamp_atIn
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLComputeCommandEncoder_setSamplerStates_lodMinClamps_lodMaxClamps_withRange_(void *obj, void **samplers, int64_t samplers_n, double *lod_min_clamps_d, int64_t *lod_min_clamps_i, int64_t lod_min_clamps_n, double *lod_max_clamps_d, int64_t *lod_max_clamps_i, int64_t lod_max_clamps_n, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setSamplerStates:lodMinClamps:lodMaxClamps:withRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setSamplerStates:lodMinClamps:lodMaxClamps:withRange:", setSamplerStates:lodMinClamps:lodMaxClamps:withRange:);
   void *samplers_ids[samplers_n > 0 ? samplers_n : 1];
   for (int64_t samplers_k = 0; samplers_k < samplers_n; samplers_k++) {
     samplers_ids[samplers_k] = objc2_unwrap(samplers[samplers_k]);
@@ -1809,27 +1484,25 @@ void objc2_MTLComputeCommandEncoder_setSamplerStates_lodMinClamps_lodMaxClamps_w
   for (int64_t lod_max_clamps_k = 0; lod_max_clamps_k < lod_max_clamps_n; lod_max_clamps_k++) {
     lod_max_clamps[lod_max_clamps_k] = (float)lod_max_clamps_d[lod_max_clamps_k * 1 + 0];
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, void *, void *, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, samplers_ids, lod_min_clamps, lod_max_clamps, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, void *, void *, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, samplers_ids, lod_min_clamps, lod_max_clamps, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLComputeCommandEncoder_setStageInRegion_(void *obj, int64_t f0, int64_t f1, int64_t f2, int64_t f3, int64_t f4, int64_t f5) {
-  objc2_send_void_struct_MTLRegion(obj, "setStageInRegion:", f0, f1, f2, f3, f4, f5);
+  objc2_send_void_struct_MTLRegion(obj, OBJC2_SEL("setStageInRegion:", setStageInRegion:), f0, f1, f2, f3, f4, f5);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLComputeCommandEncoder_dispatchThreadgroups_threadsPerThreadgroup_(void *obj, int64_t threadgroups_per_grid_f0, int64_t threadgroups_per_grid_f1, int64_t threadgroups_per_grid_f2, int64_t threads_per_threadgroup_f0, int64_t threads_per_threadgroup_f1, int64_t threads_per_threadgroup_f2) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("dispatchThreadgroups:threadsPerThreadgroup:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("dispatchThreadgroups:threadsPerThreadgroup:", dispatchThreadgroups:threadsPerThreadgroup:);
   objc2_struct_MTLSize threadgroups_per_grid;
   threadgroups_per_grid.f0 = threadgroups_per_grid_f0;
   threadgroups_per_grid.f1 = threadgroups_per_grid_f1;
@@ -1847,12 +1520,7 @@ void objc2_MTLComputeCommandEncoder_dispatchThreadgroups_threadsPerThreadgroup_(
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLComputeCommandEncoder_dispatchThreadgroupsWithIndirectBuffer_indirectBufferOffset_threadsPerThreadgroup_(void *obj, void *indirect_buffer, int64_t indirect_buffer_offset, int64_t threads_per_threadgroup_f0, int64_t threads_per_threadgroup_f1, int64_t threads_per_threadgroup_f2) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("dispatchThreadgroupsWithIndirectBuffer:indirectBufferOffset:threadsPerThreadgroup:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("dispatchThreadgroupsWithIndirectBuffer:indirectBufferOffset:threadsPerThreadgroup:", dispatchThreadgroupsWithIndirectBuffer:indirectBufferOffset:threadsPerThreadgroup:);
   objc2_struct_MTLSize threads_per_threadgroup;
   threads_per_threadgroup.f0 = threads_per_threadgroup_f0;
   threads_per_threadgroup.f1 = threads_per_threadgroup_f1;
@@ -1866,12 +1534,7 @@ void objc2_MTLComputeCommandEncoder_dispatchThreadgroupsWithIndirectBuffer_indir
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLComputeCommandEncoder_dispatchThreads_threadsPerThreadgroup_(void *obj, int64_t threads_per_grid_f0, int64_t threads_per_grid_f1, int64_t threads_per_grid_f2, int64_t threads_per_threadgroup_f0, int64_t threads_per_threadgroup_f1, int64_t threads_per_threadgroup_f2) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("dispatchThreads:threadsPerThreadgroup:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("dispatchThreads:threadsPerThreadgroup:", dispatchThreads:threadsPerThreadgroup:);
   objc2_struct_MTLSize threads_per_grid;
   threads_per_grid.f0 = threads_per_grid_f0;
   threads_per_grid.f1 = threads_per_grid_f1;
@@ -1889,12 +1552,7 @@ void objc2_MTLComputeCommandEncoder_dispatchThreads_threadsPerThreadgroup_(void 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLComputeCommandEncoder_useResources_count_usage_(void *obj, void **resources, int64_t resources_n, int64_t count, int64_t usage) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("useResources:count:usage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("useResources:count:usage:", useResources:count:usage:);
   void *resources_ids[resources_n > 0 ? resources_n : 1];
   for (int64_t resources_k = 0; resources_k < resources_n; resources_k++) {
     resources_ids[resources_k] = objc2_unwrap(resources[resources_k]);
@@ -1908,12 +1566,7 @@ void objc2_MTLComputeCommandEncoder_useResources_count_usage_(void *obj, void **
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLComputeCommandEncoder_useHeaps_count_(void *obj, void **heaps, int64_t heaps_n, int64_t count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("useHeaps:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("useHeaps:count:", useHeaps:count:);
   void *heaps_ids[heaps_n > 0 ? heaps_n : 1];
   for (int64_t heaps_k = 0; heaps_k < heaps_n; heaps_k++) {
     heaps_ids[heaps_k] = objc2_unwrap(heaps[heaps_k]);
@@ -1927,12 +1580,7 @@ void objc2_MTLComputeCommandEncoder_useHeaps_count_(void *obj, void **heaps, int
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLComputeCommandEncoder_memoryBarrierWithResources_count_(void *obj, void **resources, int64_t resources_n, int64_t count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("memoryBarrierWithResources:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("memoryBarrierWithResources:count:", memoryBarrierWithResources:count:);
   void *resources_ids[resources_n > 0 ? resources_n : 1];
   for (int64_t resources_k = 0; resources_k < resources_n; resources_k++) {
     resources_ids[resources_k] = objc2_unwrap(resources[resources_k]);
@@ -1946,27 +1594,17 @@ void objc2_MTLComputeCommandEncoder_memoryBarrierWithResources_count_(void *obj,
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLComputeCommandEncoder_sampleCountersInBuffer_atSampleIndex_withBarrier_(void *obj, void *sample_buffer, int64_t sample_index, int32_t barrier) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sampleCountersInBuffer:atSampleIndex:withBarrier:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sampleCountersInBuffer:atSampleIndex:withBarrier:", sampleCountersInBuffer:atSampleIndex:withBarrier:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(sample_buffer), (uint64_t)sample_index, (objc2_BOOL)barrier);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(sample_buffer), (uint64_t)sample_index, (objc2_BOOL)(barrier != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLCommandQueue_addResidencySets_count_(void *obj, void **residency_sets, int64_t residency_sets_n, int64_t count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addResidencySets:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addResidencySets:count:", addResidencySets:count:);
   void *residency_sets_ids[residency_sets_n > 0 ? residency_sets_n : 1];
   for (int64_t residency_sets_k = 0; residency_sets_k < residency_sets_n; residency_sets_k++) {
     residency_sets_ids[residency_sets_k] = objc2_unwrap(residency_sets[residency_sets_k]);
@@ -1980,12 +1618,7 @@ void objc2_MTLCommandQueue_addResidencySets_count_(void *obj, void **residency_s
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLCommandQueue_removeResidencySets_count_(void *obj, void **residency_sets, int64_t residency_sets_n, int64_t count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("removeResidencySets:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("removeResidencySets:count:", removeResidencySets:count:);
   void *residency_sets_ids[residency_sets_n > 0 ? residency_sets_n : 1];
   for (int64_t residency_sets_k = 0; residency_sets_k < residency_sets_n; residency_sets_k++) {
     residency_sets_ids[residency_sets_k] = objc2_unwrap(residency_sets[residency_sets_k]);
@@ -1999,18 +1632,13 @@ void objc2_MTLCommandQueue_removeResidencySets_count_(void *obj, void **residenc
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLDepthStencilState_gpuResourceID_f0(void *obj) {
-  return objc2_send_struct_MTLResourceID(obj, "gpuResourceID").f0;
+  return objc2_send_struct_MTLResourceID(obj, OBJC2_SEL("gpuResourceID", gpuResourceID)).f0;
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLComputePipelineState_imageblockMemoryLengthForDimensions_(void *obj, int64_t imageblock_dimensions_f0, int64_t imageblock_dimensions_f1, int64_t imageblock_dimensions_f2) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("imageblockMemoryLengthForDimensions:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("imageblockMemoryLengthForDimensions:", imageblockMemoryLengthForDimensions:);
   objc2_struct_MTLSize imageblock_dimensions;
   imageblock_dimensions.f0 = imageblock_dimensions_f0;
   imageblock_dimensions.f1 = imageblock_dimensions_f1;
@@ -2024,18 +1652,13 @@ int64_t objc2_MTLComputePipelineState_imageblockMemoryLengthForDimensions_(void 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLComputePipelineState_gpuResourceID_f0(void *obj) {
-  return objc2_send_struct_MTLResourceID(obj, "gpuResourceID").f0;
+  return objc2_send_struct_MTLResourceID(obj, OBJC2_SEL("gpuResourceID", gpuResourceID)).f0;
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLComputePipelineState_recommendedPersistentThreadgroupsPerGridForThreadsPerThreadgroup_(void *obj, int64_t threads_per_threadgroup_f0, int64_t threads_per_threadgroup_f1, int64_t threads_per_threadgroup_f2) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("recommendedPersistentThreadgroupsPerGridForThreadsPerThreadgroup:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("recommendedPersistentThreadgroupsPerGridForThreadsPerThreadgroup:", recommendedPersistentThreadgroupsPerGridForThreadsPerThreadgroup:);
   objc2_struct_MTLSize threads_per_threadgroup;
   threads_per_threadgroup.f0 = threads_per_threadgroup_f0;
   threads_per_threadgroup.f1 = threads_per_threadgroup_f1;
@@ -2049,31 +1672,24 @@ int64_t objc2_MTLComputePipelineState_recommendedPersistentThreadgroupsPerGridFo
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setVertexBuffers_offsets_withRange_(void *obj, void **buffers, int64_t buffers_n, void *offsets, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setVertexBuffers:offsets:withRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setVertexBuffers:offsets:withRange:", setVertexBuffers:offsets:withRange:);
   void *buffers_ids[buffers_n > 0 ? buffers_n : 1];
   for (int64_t buffers_k = 0; buffers_k < buffers_n; buffers_k++) {
     buffers_ids[buffers_k] = objc2_unwrap(buffers[buffers_k]);
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, void *, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, buffers_ids, offsets, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, void *, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, buffers_ids, offsets, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setVertexBuffer_offset_attributeStride_atIndex_(void *obj, void *buffer, int64_t offset, int64_t stride, int64_t index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setVertexBuffer:offset:attributeStride:atIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setVertexBuffer:offset:attributeStride:atIndex:", setVertexBuffer:offset:attributeStride:atIndex:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t, uint64_t, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(buffer), (uint64_t)offset, (uint64_t)stride, (uint64_t)index);
@@ -2083,31 +1699,24 @@ void objc2_MTLRenderCommandEncoder_setVertexBuffer_offset_attributeStride_atInde
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setVertexBuffers_offsets_attributeStrides_withRange_(void *obj, void **buffers, int64_t buffers_n, void *offsets, void *strides, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setVertexBuffers:offsets:attributeStrides:withRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setVertexBuffers:offsets:attributeStrides:withRange:", setVertexBuffers:offsets:attributeStrides:withRange:);
   void *buffers_ids[buffers_n > 0 ? buffers_n : 1];
   for (int64_t buffers_k = 0; buffers_k < buffers_n; buffers_k++) {
     buffers_ids[buffers_k] = objc2_unwrap(buffers[buffers_k]);
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, void *, void *, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, buffers_ids, offsets, strides, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, void *, void *, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, buffers_ids, offsets, strides, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setVertexBytes_length_attributeStride_atIndex_(void *obj, void *bytes, int64_t length, int64_t stride, int64_t index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setVertexBytes:length:attributeStride:atIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setVertexBytes:length:attributeStride:atIndex:", setVertexBytes:length:attributeStride:atIndex:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t, uint64_t, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, bytes, (uint64_t)length, (uint64_t)stride, (uint64_t)index);
@@ -2117,50 +1726,41 @@ void objc2_MTLRenderCommandEncoder_setVertexBytes_length_attributeStride_atIndex
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setVertexTextures_withRange_(void *obj, void **textures, int64_t textures_n, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setVertexTextures:withRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setVertexTextures:withRange:", setVertexTextures:withRange:);
   void *textures_ids[textures_n > 0 ? textures_n : 1];
   for (int64_t textures_k = 0; textures_k < textures_n; textures_k++) {
     textures_ids[textures_k] = objc2_unwrap(textures[textures_k]);
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, textures_ids, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, textures_ids, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setVertexSamplerStates_withRange_(void *obj, void **samplers, int64_t samplers_n, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setVertexSamplerStates:withRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setVertexSamplerStates:withRange:", setVertexSamplerStates:withRange:);
   void *samplers_ids[samplers_n > 0 ? samplers_n : 1];
   for (int64_t samplers_k = 0; samplers_k < samplers_n; samplers_k++) {
     samplers_ids[samplers_k] = objc2_unwrap(samplers[samplers_k]);
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, samplers_ids, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, samplers_ids, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setVertexSamplerState_lodMinClamp_lodMaxClamp_atIndex_(void *obj, void *sampler, double lod_min_clamp, double lod_max_clamp, int64_t index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setVertexSamplerState:lodMinClamp:lodMaxClamp:atIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setVertexSamplerState:lodMinClamp:lodMaxClamp:atIndex:", setVertexSamplerState:lodMinClamp:lodMaxClamp:atIndex:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, float, float, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(sampler), (float)lod_min_clamp, (float)lod_max_clamp, (uint64_t)index);
@@ -2170,12 +1770,7 @@ void objc2_MTLRenderCommandEncoder_setVertexSamplerState_lodMinClamp_lodMaxClamp
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setVertexSamplerStates_lodMinClamps_lodMaxClamps_withRange_(void *obj, void **samplers, int64_t samplers_n, double *lod_min_clamps_d, int64_t *lod_min_clamps_i, int64_t lod_min_clamps_n, double *lod_max_clamps_d, int64_t *lod_max_clamps_i, int64_t lod_max_clamps_n, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setVertexSamplerStates:lodMinClamps:lodMaxClamps:withRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setVertexSamplerStates:lodMinClamps:lodMaxClamps:withRange:", setVertexSamplerStates:lodMinClamps:lodMaxClamps:withRange:);
   void *samplers_ids[samplers_n > 0 ? samplers_n : 1];
   for (int64_t samplers_k = 0; samplers_k < samplers_n; samplers_k++) {
     samplers_ids[samplers_k] = objc2_unwrap(samplers[samplers_k]);
@@ -2188,59 +1783,53 @@ void objc2_MTLRenderCommandEncoder_setVertexSamplerStates_lodMinClamps_lodMaxCla
   for (int64_t lod_max_clamps_k = 0; lod_max_clamps_k < lod_max_clamps_n; lod_max_clamps_k++) {
     lod_max_clamps[lod_max_clamps_k] = (float)lod_max_clamps_d[lod_max_clamps_k * 1 + 0];
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, void *, void *, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, samplers_ids, lod_min_clamps, lod_max_clamps, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, void *, void *, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, samplers_ids, lod_min_clamps, lod_max_clamps, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setVertexVisibleFunctionTables_withBufferRange_(void *obj, void **function_tables, int64_t function_tables_n, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setVertexVisibleFunctionTables:withBufferRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setVertexVisibleFunctionTables:withBufferRange:", setVertexVisibleFunctionTables:withBufferRange:);
   void *function_tables_ids[function_tables_n > 0 ? function_tables_n : 1];
   for (int64_t function_tables_k = 0; function_tables_k < function_tables_n; function_tables_k++) {
     function_tables_ids[function_tables_k] = objc2_unwrap(function_tables[function_tables_k]);
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, function_tables_ids, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, function_tables_ids, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setVertexIntersectionFunctionTables_withBufferRange_(void *obj, void **intersection_function_tables, int64_t intersection_function_tables_n, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setVertexIntersectionFunctionTables:withBufferRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setVertexIntersectionFunctionTables:withBufferRange:", setVertexIntersectionFunctionTables:withBufferRange:);
   void *intersection_function_tables_ids[intersection_function_tables_n > 0 ? intersection_function_tables_n : 1];
   for (int64_t intersection_function_tables_k = 0; intersection_function_tables_k < intersection_function_tables_n; intersection_function_tables_k++) {
     intersection_function_tables_ids[intersection_function_tables_k] = objc2_unwrap(intersection_function_tables[intersection_function_tables_k]);
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, intersection_function_tables_ids, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, intersection_function_tables_ids, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setViewports_count_(void *obj, double *viewports_d, int64_t *viewports_i, int64_t viewports_n, int64_t count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setViewports:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setViewports:count:", setViewports:count:);
   objc2_struct_anon6d *viewports __attribute__((cleanup(objc2_free_cleanup))) = viewports_n < 0 ? NULL : (objc2_struct_anon6d *)calloc((size_t)(viewports_n > 0 ? viewports_n : 1), sizeof(objc2_struct_anon6d));
   for (int64_t viewports_k = 0; viewports_k < viewports_n; viewports_k++) {
     viewports[viewports_k].f0 = (double)viewports_d[viewports_k * 6 + 0];
@@ -2259,12 +1848,7 @@ void objc2_MTLRenderCommandEncoder_setViewports_count_(void *obj, double *viewpo
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setVertexAmplificationCount_viewMappings_(void *obj, int64_t count, void *view_mappings) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setVertexAmplificationCount:viewMappings:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setVertexAmplificationCount:viewMappings:", setVertexAmplificationCount:viewMappings:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)count, view_mappings);
@@ -2274,12 +1858,7 @@ void objc2_MTLRenderCommandEncoder_setVertexAmplificationCount_viewMappings_(voi
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setDepthBias_slopeScale_clamp_(void *obj, double depth_bias, double slope_scale, double clamp) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setDepthBias:slopeScale:clamp:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setDepthBias:slopeScale:clamp:", setDepthBias:slopeScale:clamp:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, float, float, float);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (float)depth_bias, (float)slope_scale, (float)clamp);
@@ -2289,12 +1868,7 @@ void objc2_MTLRenderCommandEncoder_setDepthBias_slopeScale_clamp_(void *obj, dou
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setDepthTestMinBound_maxBound_(void *obj, double min_bound, double max_bound) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setDepthTestMinBound:maxBound:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setDepthTestMinBound:maxBound:", setDepthTestMinBound:maxBound:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, float, float);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (float)min_bound, (float)max_bound);
@@ -2304,18 +1878,13 @@ void objc2_MTLRenderCommandEncoder_setDepthTestMinBound_maxBound_(void *obj, dou
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setScissorRect_(void *obj, int64_t f0, int64_t f1, int64_t f2, int64_t f3) {
-  objc2_send_void_struct_anon4q(obj, "setScissorRect:", f0, f1, f2, f3);
+  objc2_send_void_struct_anon4q(obj, OBJC2_SEL("setScissorRect:", setScissorRect:), f0, f1, f2, f3);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setScissorRects_count_(void *obj, double *scissor_rects_d, int64_t *scissor_rects_i, int64_t scissor_rects_n, int64_t count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setScissorRects:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setScissorRects:count:", setScissorRects:count:);
   objc2_struct_anon4q *scissor_rects __attribute__((cleanup(objc2_free_cleanup))) = scissor_rects_n < 0 ? NULL : (objc2_struct_anon4q *)calloc((size_t)(scissor_rects_n > 0 ? scissor_rects_n : 1), sizeof(objc2_struct_anon4q));
   for (int64_t scissor_rects_k = 0; scissor_rects_k < scissor_rects_n; scissor_rects_k++) {
     scissor_rects[scissor_rects_k].f0 = (int64_t)scissor_rects_i[scissor_rects_k * 4 + 0];
@@ -2332,69 +1901,58 @@ void objc2_MTLRenderCommandEncoder_setScissorRects_count_(void *obj, double *sci
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setFragmentBuffers_offsets_withRange_(void *obj, void **buffers, int64_t buffers_n, void *offsets, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setFragmentBuffers:offsets:withRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setFragmentBuffers:offsets:withRange:", setFragmentBuffers:offsets:withRange:);
   void *buffers_ids[buffers_n > 0 ? buffers_n : 1];
   for (int64_t buffers_k = 0; buffers_k < buffers_n; buffers_k++) {
     buffers_ids[buffers_k] = objc2_unwrap(buffers[buffers_k]);
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, void *, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, buffers_ids, offsets, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, void *, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, buffers_ids, offsets, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setFragmentTextures_withRange_(void *obj, void **textures, int64_t textures_n, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setFragmentTextures:withRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setFragmentTextures:withRange:", setFragmentTextures:withRange:);
   void *textures_ids[textures_n > 0 ? textures_n : 1];
   for (int64_t textures_k = 0; textures_k < textures_n; textures_k++) {
     textures_ids[textures_k] = objc2_unwrap(textures[textures_k]);
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, textures_ids, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, textures_ids, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setFragmentSamplerStates_withRange_(void *obj, void **samplers, int64_t samplers_n, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setFragmentSamplerStates:withRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setFragmentSamplerStates:withRange:", setFragmentSamplerStates:withRange:);
   void *samplers_ids[samplers_n > 0 ? samplers_n : 1];
   for (int64_t samplers_k = 0; samplers_k < samplers_n; samplers_k++) {
     samplers_ids[samplers_k] = objc2_unwrap(samplers[samplers_k]);
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, samplers_ids, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, samplers_ids, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setFragmentSamplerState_lodMinClamp_lodMaxClamp_atIndex_(void *obj, void *sampler, double lod_min_clamp, double lod_max_clamp, int64_t index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setFragmentSamplerState:lodMinClamp:lodMaxClamp:atIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setFragmentSamplerState:lodMinClamp:lodMaxClamp:atIndex:", setFragmentSamplerState:lodMinClamp:lodMaxClamp:atIndex:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, float, float, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(sampler), (float)lod_min_clamp, (float)lod_max_clamp, (uint64_t)index);
@@ -2404,12 +1962,7 @@ void objc2_MTLRenderCommandEncoder_setFragmentSamplerState_lodMinClamp_lodMaxCla
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setFragmentSamplerStates_lodMinClamps_lodMaxClamps_withRange_(void *obj, void **samplers, int64_t samplers_n, double *lod_min_clamps_d, int64_t *lod_min_clamps_i, int64_t lod_min_clamps_n, double *lod_max_clamps_d, int64_t *lod_max_clamps_i, int64_t lod_max_clamps_n, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setFragmentSamplerStates:lodMinClamps:lodMaxClamps:withRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setFragmentSamplerStates:lodMinClamps:lodMaxClamps:withRange:", setFragmentSamplerStates:lodMinClamps:lodMaxClamps:withRange:);
   void *samplers_ids[samplers_n > 0 ? samplers_n : 1];
   for (int64_t samplers_k = 0; samplers_k < samplers_n; samplers_k++) {
     samplers_ids[samplers_k] = objc2_unwrap(samplers[samplers_k]);
@@ -2422,59 +1975,53 @@ void objc2_MTLRenderCommandEncoder_setFragmentSamplerStates_lodMinClamps_lodMaxC
   for (int64_t lod_max_clamps_k = 0; lod_max_clamps_k < lod_max_clamps_n; lod_max_clamps_k++) {
     lod_max_clamps[lod_max_clamps_k] = (float)lod_max_clamps_d[lod_max_clamps_k * 1 + 0];
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, void *, void *, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, samplers_ids, lod_min_clamps, lod_max_clamps, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, void *, void *, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, samplers_ids, lod_min_clamps, lod_max_clamps, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setFragmentVisibleFunctionTables_withBufferRange_(void *obj, void **function_tables, int64_t function_tables_n, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setFragmentVisibleFunctionTables:withBufferRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setFragmentVisibleFunctionTables:withBufferRange:", setFragmentVisibleFunctionTables:withBufferRange:);
   void *function_tables_ids[function_tables_n > 0 ? function_tables_n : 1];
   for (int64_t function_tables_k = 0; function_tables_k < function_tables_n; function_tables_k++) {
     function_tables_ids[function_tables_k] = objc2_unwrap(function_tables[function_tables_k]);
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, function_tables_ids, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, function_tables_ids, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setFragmentIntersectionFunctionTables_withBufferRange_(void *obj, void **intersection_function_tables, int64_t intersection_function_tables_n, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setFragmentIntersectionFunctionTables:withBufferRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setFragmentIntersectionFunctionTables:withBufferRange:", setFragmentIntersectionFunctionTables:withBufferRange:);
   void *intersection_function_tables_ids[intersection_function_tables_n > 0 ? intersection_function_tables_n : 1];
   for (int64_t intersection_function_tables_k = 0; intersection_function_tables_k < intersection_function_tables_n; intersection_function_tables_k++) {
     intersection_function_tables_ids[intersection_function_tables_k] = objc2_unwrap(intersection_function_tables[intersection_function_tables_k]);
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, intersection_function_tables_ids, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, intersection_function_tables_ids, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setBlendColorRed_green_blue_alpha_(void *obj, double red, double green, double blue, double alpha) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setBlendColorRed:green:blue:alpha:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setBlendColorRed:green:blue:alpha:", setBlendColorRed:green:blue:alpha:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, float, float, float, float);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (float)red, (float)green, (float)blue, (float)alpha);
@@ -2484,12 +2031,7 @@ void objc2_MTLRenderCommandEncoder_setBlendColorRed_green_blue_alpha_(void *obj,
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setStencilFrontReferenceValue_backReferenceValue_(void *obj, int32_t front_reference_value, int32_t back_reference_value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setStencilFrontReferenceValue:backReferenceValue:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setStencilFrontReferenceValue:backReferenceValue:", setStencilFrontReferenceValue:backReferenceValue:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int32_t, int32_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, front_reference_value, back_reference_value);
@@ -2499,69 +2041,58 @@ void objc2_MTLRenderCommandEncoder_setStencilFrontReferenceValue_backReferenceVa
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setObjectBuffers_offsets_withRange_(void *obj, void **buffers, int64_t buffers_n, void *offsets, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setObjectBuffers:offsets:withRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setObjectBuffers:offsets:withRange:", setObjectBuffers:offsets:withRange:);
   void *buffers_ids[buffers_n > 0 ? buffers_n : 1];
   for (int64_t buffers_k = 0; buffers_k < buffers_n; buffers_k++) {
     buffers_ids[buffers_k] = objc2_unwrap(buffers[buffers_k]);
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, void *, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, buffers_ids, offsets, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, void *, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, buffers_ids, offsets, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setObjectTextures_withRange_(void *obj, void **textures, int64_t textures_n, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setObjectTextures:withRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setObjectTextures:withRange:", setObjectTextures:withRange:);
   void *textures_ids[textures_n > 0 ? textures_n : 1];
   for (int64_t textures_k = 0; textures_k < textures_n; textures_k++) {
     textures_ids[textures_k] = objc2_unwrap(textures[textures_k]);
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, textures_ids, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, textures_ids, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setObjectSamplerStates_withRange_(void *obj, void **samplers, int64_t samplers_n, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setObjectSamplerStates:withRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setObjectSamplerStates:withRange:", setObjectSamplerStates:withRange:);
   void *samplers_ids[samplers_n > 0 ? samplers_n : 1];
   for (int64_t samplers_k = 0; samplers_k < samplers_n; samplers_k++) {
     samplers_ids[samplers_k] = objc2_unwrap(samplers[samplers_k]);
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, samplers_ids, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, samplers_ids, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setObjectSamplerState_lodMinClamp_lodMaxClamp_atIndex_(void *obj, void *sampler, double lod_min_clamp, double lod_max_clamp, int64_t index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setObjectSamplerState:lodMinClamp:lodMaxClamp:atIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setObjectSamplerState:lodMinClamp:lodMaxClamp:atIndex:", setObjectSamplerState:lodMinClamp:lodMaxClamp:atIndex:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, float, float, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(sampler), (float)lod_min_clamp, (float)lod_max_clamp, (uint64_t)index);
@@ -2571,12 +2102,7 @@ void objc2_MTLRenderCommandEncoder_setObjectSamplerState_lodMinClamp_lodMaxClamp
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setObjectSamplerStates_lodMinClamps_lodMaxClamps_withRange_(void *obj, void **samplers, int64_t samplers_n, double *lod_min_clamps_d, int64_t *lod_min_clamps_i, int64_t lod_min_clamps_n, double *lod_max_clamps_d, int64_t *lod_max_clamps_i, int64_t lod_max_clamps_n, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setObjectSamplerStates:lodMinClamps:lodMaxClamps:withRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setObjectSamplerStates:lodMinClamps:lodMaxClamps:withRange:", setObjectSamplerStates:lodMinClamps:lodMaxClamps:withRange:);
   void *samplers_ids[samplers_n > 0 ? samplers_n : 1];
   for (int64_t samplers_k = 0; samplers_k < samplers_n; samplers_k++) {
     samplers_ids[samplers_k] = objc2_unwrap(samplers[samplers_k]);
@@ -2589,78 +2115,70 @@ void objc2_MTLRenderCommandEncoder_setObjectSamplerStates_lodMinClamps_lodMaxCla
   for (int64_t lod_max_clamps_k = 0; lod_max_clamps_k < lod_max_clamps_n; lod_max_clamps_k++) {
     lod_max_clamps[lod_max_clamps_k] = (float)lod_max_clamps_d[lod_max_clamps_k * 1 + 0];
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, void *, void *, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, samplers_ids, lod_min_clamps, lod_max_clamps, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, void *, void *, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, samplers_ids, lod_min_clamps, lod_max_clamps, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setMeshBuffers_offsets_withRange_(void *obj, void **buffers, int64_t buffers_n, void *offsets, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setMeshBuffers:offsets:withRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setMeshBuffers:offsets:withRange:", setMeshBuffers:offsets:withRange:);
   void *buffers_ids[buffers_n > 0 ? buffers_n : 1];
   for (int64_t buffers_k = 0; buffers_k < buffers_n; buffers_k++) {
     buffers_ids[buffers_k] = objc2_unwrap(buffers[buffers_k]);
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, void *, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, buffers_ids, offsets, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, void *, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, buffers_ids, offsets, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setMeshTextures_withRange_(void *obj, void **textures, int64_t textures_n, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setMeshTextures:withRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setMeshTextures:withRange:", setMeshTextures:withRange:);
   void *textures_ids[textures_n > 0 ? textures_n : 1];
   for (int64_t textures_k = 0; textures_k < textures_n; textures_k++) {
     textures_ids[textures_k] = objc2_unwrap(textures[textures_k]);
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, textures_ids, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, textures_ids, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setMeshSamplerStates_withRange_(void *obj, void **samplers, int64_t samplers_n, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setMeshSamplerStates:withRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setMeshSamplerStates:withRange:", setMeshSamplerStates:withRange:);
   void *samplers_ids[samplers_n > 0 ? samplers_n : 1];
   for (int64_t samplers_k = 0; samplers_k < samplers_n; samplers_k++) {
     samplers_ids[samplers_k] = objc2_unwrap(samplers[samplers_k]);
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, samplers_ids, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, samplers_ids, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setMeshSamplerState_lodMinClamp_lodMaxClamp_atIndex_(void *obj, void *sampler, double lod_min_clamp, double lod_max_clamp, int64_t index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setMeshSamplerState:lodMinClamp:lodMaxClamp:atIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setMeshSamplerState:lodMinClamp:lodMaxClamp:atIndex:", setMeshSamplerState:lodMinClamp:lodMaxClamp:atIndex:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, float, float, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(sampler), (float)lod_min_clamp, (float)lod_max_clamp, (uint64_t)index);
@@ -2670,12 +2188,7 @@ void objc2_MTLRenderCommandEncoder_setMeshSamplerState_lodMinClamp_lodMaxClamp_a
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setMeshSamplerStates_lodMinClamps_lodMaxClamps_withRange_(void *obj, void **samplers, int64_t samplers_n, double *lod_min_clamps_d, int64_t *lod_min_clamps_i, int64_t lod_min_clamps_n, double *lod_max_clamps_d, int64_t *lod_max_clamps_i, int64_t lod_max_clamps_n, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setMeshSamplerStates:lodMinClamps:lodMaxClamps:withRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setMeshSamplerStates:lodMinClamps:lodMaxClamps:withRange:", setMeshSamplerStates:lodMinClamps:lodMaxClamps:withRange:);
   void *samplers_ids[samplers_n > 0 ? samplers_n : 1];
   for (int64_t samplers_k = 0; samplers_k < samplers_n; samplers_k++) {
     samplers_ids[samplers_k] = objc2_unwrap(samplers[samplers_k]);
@@ -2688,21 +2201,19 @@ void objc2_MTLRenderCommandEncoder_setMeshSamplerStates_lodMinClamps_lodMaxClamp
   for (int64_t lod_max_clamps_k = 0; lod_max_clamps_k < lod_max_clamps_n; lod_max_clamps_k++) {
     lod_max_clamps[lod_max_clamps_k] = (float)lod_max_clamps_d[lod_max_clamps_k * 1 + 0];
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, void *, void *, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, samplers_ids, lod_min_clamps, lod_max_clamps, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, void *, void *, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, samplers_ids, lod_min_clamps, lod_max_clamps, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_drawMeshThreadgroups_threadsPerObjectThreadgroup_threadsPerMeshThreadgroup_(void *obj, int64_t threadgroups_per_grid_f0, int64_t threadgroups_per_grid_f1, int64_t threadgroups_per_grid_f2, int64_t threads_per_object_threadgroup_f0, int64_t threads_per_object_threadgroup_f1, int64_t threads_per_object_threadgroup_f2, int64_t threads_per_mesh_threadgroup_f0, int64_t threads_per_mesh_threadgroup_f1, int64_t threads_per_mesh_threadgroup_f2) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawMeshThreadgroups:threadsPerObjectThreadgroup:threadsPerMeshThreadgroup:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawMeshThreadgroups:threadsPerObjectThreadgroup:threadsPerMeshThreadgroup:", drawMeshThreadgroups:threadsPerObjectThreadgroup:threadsPerMeshThreadgroup:);
   objc2_struct_MTLSize threadgroups_per_grid;
   threadgroups_per_grid.f0 = threadgroups_per_grid_f0;
   threadgroups_per_grid.f1 = threadgroups_per_grid_f1;
@@ -2724,12 +2235,7 @@ void objc2_MTLRenderCommandEncoder_drawMeshThreadgroups_threadsPerObjectThreadgr
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_drawMeshThreads_threadsPerObjectThreadgroup_threadsPerMeshThreadgroup_(void *obj, int64_t threads_per_grid_f0, int64_t threads_per_grid_f1, int64_t threads_per_grid_f2, int64_t threads_per_object_threadgroup_f0, int64_t threads_per_object_threadgroup_f1, int64_t threads_per_object_threadgroup_f2, int64_t threads_per_mesh_threadgroup_f0, int64_t threads_per_mesh_threadgroup_f1, int64_t threads_per_mesh_threadgroup_f2) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawMeshThreads:threadsPerObjectThreadgroup:threadsPerMeshThreadgroup:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawMeshThreads:threadsPerObjectThreadgroup:threadsPerMeshThreadgroup:", drawMeshThreads:threadsPerObjectThreadgroup:threadsPerMeshThreadgroup:);
   objc2_struct_MTLSize threads_per_grid;
   threads_per_grid.f0 = threads_per_grid_f0;
   threads_per_grid.f1 = threads_per_grid_f1;
@@ -2751,12 +2257,7 @@ void objc2_MTLRenderCommandEncoder_drawMeshThreads_threadsPerObjectThreadgroup_t
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_drawMeshThreadgroupsWithIndirectBuffer_indirectBufferOffset_threadsPerObjectThreadgroup_threadsPerMeshThreadgroup_(void *obj, void *indirect_buffer, int64_t indirect_buffer_offset, int64_t threads_per_object_threadgroup_f0, int64_t threads_per_object_threadgroup_f1, int64_t threads_per_object_threadgroup_f2, int64_t threads_per_mesh_threadgroup_f0, int64_t threads_per_mesh_threadgroup_f1, int64_t threads_per_mesh_threadgroup_f2) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawMeshThreadgroupsWithIndirectBuffer:indirectBufferOffset:threadsPerObjectThreadgroup:threadsPerMeshThreadgroup:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawMeshThreadgroupsWithIndirectBuffer:indirectBufferOffset:threadsPerObjectThreadgroup:threadsPerMeshThreadgroup:", drawMeshThreadgroupsWithIndirectBuffer:indirectBufferOffset:threadsPerObjectThreadgroup:threadsPerMeshThreadgroup:);
   objc2_struct_MTLSize threads_per_object_threadgroup;
   threads_per_object_threadgroup.f0 = threads_per_object_threadgroup_f0;
   threads_per_object_threadgroup.f1 = threads_per_object_threadgroup_f1;
@@ -2774,12 +2275,7 @@ void objc2_MTLRenderCommandEncoder_drawMeshThreadgroupsWithIndirectBuffer_indire
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_drawPrimitives_vertexStart_vertexCount_instanceCount_(void *obj, int64_t primitive_type, int64_t vertex_start, int64_t vertex_count, int64_t instance_count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawPrimitives:vertexStart:vertexCount:instanceCount:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawPrimitives:vertexStart:vertexCount:instanceCount:", drawPrimitives:vertexStart:vertexCount:instanceCount:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, uint64_t, uint64_t, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)primitive_type, (uint64_t)vertex_start, (uint64_t)vertex_count, (uint64_t)instance_count);
@@ -2789,12 +2285,7 @@ void objc2_MTLRenderCommandEncoder_drawPrimitives_vertexStart_vertexCount_instan
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_drawIndexedPrimitives_indexCount_indexType_indexBuffer_indexBufferOffset_instanceCount_(void *obj, int64_t primitive_type, int64_t index_count, int64_t index_type, void *index_buffer, int64_t index_buffer_offset, int64_t instance_count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawIndexedPrimitives:indexCount:indexType:indexBuffer:indexBufferOffset:instanceCount:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawIndexedPrimitives:indexCount:indexType:indexBuffer:indexBufferOffset:instanceCount:", drawIndexedPrimitives:indexCount:indexType:indexBuffer:indexBufferOffset:instanceCount:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, uint64_t, uint64_t, void *, uint64_t, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)primitive_type, (uint64_t)index_count, (uint64_t)index_type, objc2_unwrap(index_buffer), (uint64_t)index_buffer_offset, (uint64_t)instance_count);
@@ -2804,12 +2295,7 @@ void objc2_MTLRenderCommandEncoder_drawIndexedPrimitives_indexCount_indexType_in
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_drawIndexedPrimitives_indexCount_indexType_indexBuffer_indexBufferOffset_(void *obj, int64_t primitive_type, int64_t index_count, int64_t index_type, void *index_buffer, int64_t index_buffer_offset) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawIndexedPrimitives:indexCount:indexType:indexBuffer:indexBufferOffset:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawIndexedPrimitives:indexCount:indexType:indexBuffer:indexBufferOffset:", drawIndexedPrimitives:indexCount:indexType:indexBuffer:indexBufferOffset:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, uint64_t, uint64_t, void *, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)primitive_type, (uint64_t)index_count, (uint64_t)index_type, objc2_unwrap(index_buffer), (uint64_t)index_buffer_offset);
@@ -2819,12 +2305,7 @@ void objc2_MTLRenderCommandEncoder_drawIndexedPrimitives_indexCount_indexType_in
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_drawPrimitives_vertexStart_vertexCount_instanceCount_baseInstance_(void *obj, int64_t primitive_type, int64_t vertex_start, int64_t vertex_count, int64_t instance_count, int64_t base_instance) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawPrimitives:vertexStart:vertexCount:instanceCount:baseInstance:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawPrimitives:vertexStart:vertexCount:instanceCount:baseInstance:", drawPrimitives:vertexStart:vertexCount:instanceCount:baseInstance:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)primitive_type, (uint64_t)vertex_start, (uint64_t)vertex_count, (uint64_t)instance_count, (uint64_t)base_instance);
@@ -2834,12 +2315,7 @@ void objc2_MTLRenderCommandEncoder_drawPrimitives_vertexStart_vertexCount_instan
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_drawIndexedPrimitives_indexCount_indexType_indexBuffer_indexBufferOffset_instanceCount_baseVertex_baseInstance_(void *obj, int64_t primitive_type, int64_t index_count, int64_t index_type, void *index_buffer, int64_t index_buffer_offset, int64_t instance_count, int64_t base_vertex, int64_t base_instance) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawIndexedPrimitives:indexCount:indexType:indexBuffer:indexBufferOffset:instanceCount:baseVertex:baseInstance:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawIndexedPrimitives:indexCount:indexType:indexBuffer:indexBufferOffset:instanceCount:baseVertex:baseInstance:", drawIndexedPrimitives:indexCount:indexType:indexBuffer:indexBufferOffset:instanceCount:baseVertex:baseInstance:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, uint64_t, uint64_t, void *, uint64_t, uint64_t, int64_t, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)primitive_type, (uint64_t)index_count, (uint64_t)index_type, objc2_unwrap(index_buffer), (uint64_t)index_buffer_offset, (uint64_t)instance_count, base_vertex, (uint64_t)base_instance);
@@ -2849,12 +2325,7 @@ void objc2_MTLRenderCommandEncoder_drawIndexedPrimitives_indexCount_indexType_in
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_drawPrimitives_indirectBuffer_indirectBufferOffset_(void *obj, int64_t primitive_type, void *indirect_buffer, int64_t indirect_buffer_offset) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawPrimitives:indirectBuffer:indirectBufferOffset:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawPrimitives:indirectBuffer:indirectBufferOffset:", drawPrimitives:indirectBuffer:indirectBufferOffset:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, void *, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)primitive_type, objc2_unwrap(indirect_buffer), (uint64_t)indirect_buffer_offset);
@@ -2864,12 +2335,7 @@ void objc2_MTLRenderCommandEncoder_drawPrimitives_indirectBuffer_indirectBufferO
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_drawIndexedPrimitives_indexType_indexBuffer_indexBufferOffset_indirectBuffer_indirectBufferOffset_(void *obj, int64_t primitive_type, int64_t index_type, void *index_buffer, int64_t index_buffer_offset, void *indirect_buffer, int64_t indirect_buffer_offset) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawIndexedPrimitives:indexType:indexBuffer:indexBufferOffset:indirectBuffer:indirectBufferOffset:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawIndexedPrimitives:indexType:indexBuffer:indexBufferOffset:indirectBuffer:indirectBufferOffset:", drawIndexedPrimitives:indexType:indexBuffer:indexBufferOffset:indirectBuffer:indirectBufferOffset:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, uint64_t, void *, uint64_t, void *, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)primitive_type, (uint64_t)index_type, objc2_unwrap(index_buffer), (uint64_t)index_buffer_offset, objc2_unwrap(indirect_buffer), (uint64_t)indirect_buffer_offset);
@@ -2879,12 +2345,7 @@ void objc2_MTLRenderCommandEncoder_drawIndexedPrimitives_indexType_indexBuffer_i
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_drawPatches_patchStart_patchCount_patchIndexBuffer_patchIndexBufferOffset_instanceCount_baseInstance_(void *obj, int64_t number_of_patch_control_points, int64_t patch_start, int64_t patch_count, void *patch_index_buffer, int64_t patch_index_buffer_offset, int64_t instance_count, int64_t base_instance) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawPatches:patchStart:patchCount:patchIndexBuffer:patchIndexBufferOffset:instanceCount:baseInstance:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawPatches:patchStart:patchCount:patchIndexBuffer:patchIndexBufferOffset:instanceCount:baseInstance:", drawPatches:patchStart:patchCount:patchIndexBuffer:patchIndexBufferOffset:instanceCount:baseInstance:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, uint64_t, uint64_t, void *, uint64_t, uint64_t, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)number_of_patch_control_points, (uint64_t)patch_start, (uint64_t)patch_count, objc2_unwrap(patch_index_buffer), (uint64_t)patch_index_buffer_offset, (uint64_t)instance_count, (uint64_t)base_instance);
@@ -2894,12 +2355,7 @@ void objc2_MTLRenderCommandEncoder_drawPatches_patchStart_patchCount_patchIndexB
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_drawPatches_patchIndexBuffer_patchIndexBufferOffset_indirectBuffer_indirectBufferOffset_(void *obj, int64_t number_of_patch_control_points, void *patch_index_buffer, int64_t patch_index_buffer_offset, void *indirect_buffer, int64_t indirect_buffer_offset) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawPatches:patchIndexBuffer:patchIndexBufferOffset:indirectBuffer:indirectBufferOffset:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawPatches:patchIndexBuffer:patchIndexBufferOffset:indirectBuffer:indirectBufferOffset:", drawPatches:patchIndexBuffer:patchIndexBufferOffset:indirectBuffer:indirectBufferOffset:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, void *, uint64_t, void *, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)number_of_patch_control_points, objc2_unwrap(patch_index_buffer), (uint64_t)patch_index_buffer_offset, objc2_unwrap(indirect_buffer), (uint64_t)indirect_buffer_offset);
@@ -2909,12 +2365,7 @@ void objc2_MTLRenderCommandEncoder_drawPatches_patchIndexBuffer_patchIndexBuffer
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_drawIndexedPatches_patchStart_patchCount_patchIndexBuffer_patchIndexBufferOffset_controlPointIndexBuffer_controlPointIndexBufferOffset_instanceCount_baseInstance_(void *obj, int64_t number_of_patch_control_points, int64_t patch_start, int64_t patch_count, void *patch_index_buffer, int64_t patch_index_buffer_offset, void *control_point_index_buffer, int64_t control_point_index_buffer_offset, int64_t instance_count, int64_t base_instance) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawIndexedPatches:patchStart:patchCount:patchIndexBuffer:patchIndexBufferOffset:controlPointIndexBuffer:controlPointIndexBufferOffset:instanceCount:baseInstance:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawIndexedPatches:patchStart:patchCount:patchIndexBuffer:patchIndexBufferOffset:controlPointIndexBuffer:controlPointIndexBufferOffset:instanceCount:baseInstance:", drawIndexedPatches:patchStart:patchCount:patchIndexBuffer:patchIndexBufferOffset:controlPointIndexBuffer:controlPointIndexBufferOffset:instanceCount:baseInstance:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, uint64_t, uint64_t, void *, uint64_t, void *, uint64_t, uint64_t, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)number_of_patch_control_points, (uint64_t)patch_start, (uint64_t)patch_count, objc2_unwrap(patch_index_buffer), (uint64_t)patch_index_buffer_offset, objc2_unwrap(control_point_index_buffer), (uint64_t)control_point_index_buffer_offset, (uint64_t)instance_count, (uint64_t)base_instance);
@@ -2924,12 +2375,7 @@ void objc2_MTLRenderCommandEncoder_drawIndexedPatches_patchStart_patchCount_patc
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_drawIndexedPatches_patchIndexBuffer_patchIndexBufferOffset_controlPointIndexBuffer_controlPointIndexBufferOffset_indirectBuffer_indirectBufferOffset_(void *obj, int64_t number_of_patch_control_points, void *patch_index_buffer, int64_t patch_index_buffer_offset, void *control_point_index_buffer, int64_t control_point_index_buffer_offset, void *indirect_buffer, int64_t indirect_buffer_offset) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawIndexedPatches:patchIndexBuffer:patchIndexBufferOffset:controlPointIndexBuffer:controlPointIndexBufferOffset:indirectBuffer:indirectBufferOffset:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawIndexedPatches:patchIndexBuffer:patchIndexBufferOffset:controlPointIndexBuffer:controlPointIndexBufferOffset:indirectBuffer:indirectBufferOffset:", drawIndexedPatches:patchIndexBuffer:patchIndexBufferOffset:controlPointIndexBuffer:controlPointIndexBufferOffset:indirectBuffer:indirectBufferOffset:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, void *, uint64_t, void *, uint64_t, void *, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)number_of_patch_control_points, objc2_unwrap(patch_index_buffer), (uint64_t)patch_index_buffer_offset, objc2_unwrap(control_point_index_buffer), (uint64_t)control_point_index_buffer_offset, objc2_unwrap(indirect_buffer), (uint64_t)indirect_buffer_offset);
@@ -2939,69 +2385,58 @@ void objc2_MTLRenderCommandEncoder_drawIndexedPatches_patchIndexBuffer_patchInde
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setTileBuffers_offsets_withRange_(void *obj, void **buffers, int64_t buffers_n, void *offsets, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setTileBuffers:offsets:withRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setTileBuffers:offsets:withRange:", setTileBuffers:offsets:withRange:);
   void *buffers_ids[buffers_n > 0 ? buffers_n : 1];
   for (int64_t buffers_k = 0; buffers_k < buffers_n; buffers_k++) {
     buffers_ids[buffers_k] = objc2_unwrap(buffers[buffers_k]);
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, void *, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, buffers_ids, offsets, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, void *, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, buffers_ids, offsets, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setTileTextures_withRange_(void *obj, void **textures, int64_t textures_n, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setTileTextures:withRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setTileTextures:withRange:", setTileTextures:withRange:);
   void *textures_ids[textures_n > 0 ? textures_n : 1];
   for (int64_t textures_k = 0; textures_k < textures_n; textures_k++) {
     textures_ids[textures_k] = objc2_unwrap(textures[textures_k]);
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, textures_ids, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, textures_ids, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setTileSamplerStates_withRange_(void *obj, void **samplers, int64_t samplers_n, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setTileSamplerStates:withRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setTileSamplerStates:withRange:", setTileSamplerStates:withRange:);
   void *samplers_ids[samplers_n > 0 ? samplers_n : 1];
   for (int64_t samplers_k = 0; samplers_k < samplers_n; samplers_k++) {
     samplers_ids[samplers_k] = objc2_unwrap(samplers[samplers_k]);
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, samplers_ids, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, samplers_ids, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setTileSamplerState_lodMinClamp_lodMaxClamp_atIndex_(void *obj, void *sampler, double lod_min_clamp, double lod_max_clamp, int64_t index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setTileSamplerState:lodMinClamp:lodMaxClamp:atIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setTileSamplerState:lodMinClamp:lodMaxClamp:atIndex:", setTileSamplerState:lodMinClamp:lodMaxClamp:atIndex:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, float, float, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(sampler), (float)lod_min_clamp, (float)lod_max_clamp, (uint64_t)index);
@@ -3011,12 +2446,7 @@ void objc2_MTLRenderCommandEncoder_setTileSamplerState_lodMinClamp_lodMaxClamp_a
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setTileSamplerStates_lodMinClamps_lodMaxClamps_withRange_(void *obj, void **samplers, int64_t samplers_n, double *lod_min_clamps_d, int64_t *lod_min_clamps_i, int64_t lod_min_clamps_n, double *lod_max_clamps_d, int64_t *lod_max_clamps_i, int64_t lod_max_clamps_n, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setTileSamplerStates:lodMinClamps:lodMaxClamps:withRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setTileSamplerStates:lodMinClamps:lodMaxClamps:withRange:", setTileSamplerStates:lodMinClamps:lodMaxClamps:withRange:);
   void *samplers_ids[samplers_n > 0 ? samplers_n : 1];
   for (int64_t samplers_k = 0; samplers_k < samplers_n; samplers_k++) {
     samplers_ids[samplers_k] = objc2_unwrap(samplers[samplers_k]);
@@ -3029,59 +2459,53 @@ void objc2_MTLRenderCommandEncoder_setTileSamplerStates_lodMinClamps_lodMaxClamp
   for (int64_t lod_max_clamps_k = 0; lod_max_clamps_k < lod_max_clamps_n; lod_max_clamps_k++) {
     lod_max_clamps[lod_max_clamps_k] = (float)lod_max_clamps_d[lod_max_clamps_k * 1 + 0];
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, void *, void *, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, samplers_ids, lod_min_clamps, lod_max_clamps, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, void *, void *, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, samplers_ids, lod_min_clamps, lod_max_clamps, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setTileVisibleFunctionTables_withBufferRange_(void *obj, void **function_tables, int64_t function_tables_n, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setTileVisibleFunctionTables:withBufferRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setTileVisibleFunctionTables:withBufferRange:", setTileVisibleFunctionTables:withBufferRange:);
   void *function_tables_ids[function_tables_n > 0 ? function_tables_n : 1];
   for (int64_t function_tables_k = 0; function_tables_k < function_tables_n; function_tables_k++) {
     function_tables_ids[function_tables_k] = objc2_unwrap(function_tables[function_tables_k]);
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, function_tables_ids, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, function_tables_ids, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setTileIntersectionFunctionTables_withBufferRange_(void *obj, void **intersection_function_tables, int64_t intersection_function_tables_n, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setTileIntersectionFunctionTables:withBufferRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setTileIntersectionFunctionTables:withBufferRange:", setTileIntersectionFunctionTables:withBufferRange:);
   void *intersection_function_tables_ids[intersection_function_tables_n > 0 ? intersection_function_tables_n : 1];
   for (int64_t intersection_function_tables_k = 0; intersection_function_tables_k < intersection_function_tables_n; intersection_function_tables_k++) {
     intersection_function_tables_ids[intersection_function_tables_k] = objc2_unwrap(intersection_function_tables[intersection_function_tables_k]);
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, intersection_function_tables_ids, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, intersection_function_tables_ids, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_useResources_count_usage_(void *obj, void **resources, int64_t resources_n, int64_t count, int64_t usage) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("useResources:count:usage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("useResources:count:usage:", useResources:count:usage:);
   void *resources_ids[resources_n > 0 ? resources_n : 1];
   for (int64_t resources_k = 0; resources_k < resources_n; resources_k++) {
     resources_ids[resources_k] = objc2_unwrap(resources[resources_k]);
@@ -3095,12 +2519,7 @@ void objc2_MTLRenderCommandEncoder_useResources_count_usage_(void *obj, void **r
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_useResources_count_usage_stages_(void *obj, void **resources, int64_t resources_n, int64_t count, int64_t usage, int64_t stages) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("useResources:count:usage:stages:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("useResources:count:usage:stages:", useResources:count:usage:stages:);
   void *resources_ids[resources_n > 0 ? resources_n : 1];
   for (int64_t resources_k = 0; resources_k < resources_n; resources_k++) {
     resources_ids[resources_k] = objc2_unwrap(resources[resources_k]);
@@ -3114,12 +2533,7 @@ void objc2_MTLRenderCommandEncoder_useResources_count_usage_stages_(void *obj, v
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_useHeaps_count_(void *obj, void **heaps, int64_t heaps_n, int64_t count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("useHeaps:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("useHeaps:count:", useHeaps:count:);
   void *heaps_ids[heaps_n > 0 ? heaps_n : 1];
   for (int64_t heaps_k = 0; heaps_k < heaps_n; heaps_k++) {
     heaps_ids[heaps_k] = objc2_unwrap(heaps[heaps_k]);
@@ -3133,12 +2547,7 @@ void objc2_MTLRenderCommandEncoder_useHeaps_count_(void *obj, void **heaps, int6
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_useHeaps_count_stages_(void *obj, void **heaps, int64_t heaps_n, int64_t count, int64_t stages) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("useHeaps:count:stages:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("useHeaps:count:stages:", useHeaps:count:stages:);
   void *heaps_ids[heaps_n > 0 ? heaps_n : 1];
   for (int64_t heaps_k = 0; heaps_k < heaps_n; heaps_k++) {
     heaps_ids[heaps_k] = objc2_unwrap(heaps[heaps_k]);
@@ -3152,12 +2561,7 @@ void objc2_MTLRenderCommandEncoder_useHeaps_count_stages_(void *obj, void **heap
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_memoryBarrierWithResources_count_afterStages_beforeStages_(void *obj, void **resources, int64_t resources_n, int64_t count, int64_t after, int64_t before) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("memoryBarrierWithResources:count:afterStages:beforeStages:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("memoryBarrierWithResources:count:afterStages:beforeStages:", memoryBarrierWithResources:count:afterStages:beforeStages:);
   void *resources_ids[resources_n > 0 ? resources_n : 1];
   for (int64_t resources_k = 0; resources_k < resources_n; resources_k++) {
     resources_ids[resources_k] = objc2_unwrap(resources[resources_k]);
@@ -3171,58 +2575,46 @@ void objc2_MTLRenderCommandEncoder_memoryBarrierWithResources_count_afterStages_
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_sampleCountersInBuffer_atSampleIndex_withBarrier_(void *obj, void *sample_buffer, int64_t sample_index, int32_t barrier) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sampleCountersInBuffer:atSampleIndex:withBarrier:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sampleCountersInBuffer:atSampleIndex:withBarrier:", sampleCountersInBuffer:atSampleIndex:withBarrier:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(sample_buffer), (uint64_t)sample_index, (objc2_BOOL)barrier);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(sample_buffer), (uint64_t)sample_index, (objc2_BOOL)(barrier != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLFunctionHandle_gpuResourceID_f0(void *obj) {
-  return objc2_send_struct_MTLResourceID(obj, "gpuResourceID").f0;
+  return objc2_send_struct_MTLResourceID(obj, OBJC2_SEL("gpuResourceID", gpuResourceID)).f0;
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLVisibleFunctionTable_gpuResourceID_f0(void *obj) {
-  return objc2_send_struct_MTLResourceID(obj, "gpuResourceID").f0;
+  return objc2_send_struct_MTLResourceID(obj, OBJC2_SEL("gpuResourceID", gpuResourceID)).f0;
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLVisibleFunctionTable_setFunctions_withRange_(void *obj, void **functions, int64_t functions_n, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setFunctions:withRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setFunctions:withRange:", setFunctions:withRange:);
   void *functions_ids[functions_n > 0 ? functions_n : 1];
   for (int64_t functions_k = 0; functions_k < functions_n; functions_k++) {
     functions_ids[functions_k] = objc2_unwrap(functions[functions_k]);
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, functions_ids, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, functions_ids, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLRenderPipelineState_imageblockMemoryLengthForDimensions_(void *obj, int64_t imageblock_dimensions_f0, int64_t imageblock_dimensions_f1, int64_t imageblock_dimensions_f2) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("imageblockMemoryLengthForDimensions:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("imageblockMemoryLengthForDimensions:", imageblockMemoryLengthForDimensions:);
   objc2_struct_MTLSize imageblock_dimensions;
   imageblock_dimensions.f0 = imageblock_dimensions_f0;
   imageblock_dimensions.f1 = imageblock_dimensions_f1;
@@ -3236,87 +2628,76 @@ int64_t objc2_MTLRenderPipelineState_imageblockMemoryLengthForDimensions_(void *
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLRenderPipelineState_gpuResourceID_f0(void *obj) {
-  return objc2_send_struct_MTLResourceID(obj, "gpuResourceID").f0;
+  return objc2_send_struct_MTLResourceID(obj, OBJC2_SEL("gpuResourceID", gpuResourceID)).f0;
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLSamplerState_gpuResourceID_f0(void *obj) {
-  return objc2_send_struct_MTLResourceID(obj, "gpuResourceID").f0;
+  return objc2_send_struct_MTLResourceID(obj, OBJC2_SEL("gpuResourceID", gpuResourceID)).f0;
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLAccelerationStructure_gpuResourceID_f0(void *obj) {
-  return objc2_send_struct_MTLResourceID(obj, "gpuResourceID").f0;
+  return objc2_send_struct_MTLResourceID(obj, OBJC2_SEL("gpuResourceID", gpuResourceID)).f0;
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLArgumentEncoder_setBuffers_offsets_withRange_(void *obj, void **buffers, int64_t buffers_n, void *offsets, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setBuffers:offsets:withRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setBuffers:offsets:withRange:", setBuffers:offsets:withRange:);
   void *buffers_ids[buffers_n > 0 ? buffers_n : 1];
   for (int64_t buffers_k = 0; buffers_k < buffers_n; buffers_k++) {
     buffers_ids[buffers_k] = objc2_unwrap(buffers[buffers_k]);
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, void *, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, buffers_ids, offsets, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, void *, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, buffers_ids, offsets, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLArgumentEncoder_setTextures_withRange_(void *obj, void **textures, int64_t textures_n, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setTextures:withRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setTextures:withRange:", setTextures:withRange:);
   void *textures_ids[textures_n > 0 ? textures_n : 1];
   for (int64_t textures_k = 0; textures_k < textures_n; textures_k++) {
     textures_ids[textures_k] = objc2_unwrap(textures[textures_k]);
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, textures_ids, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, textures_ids, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLArgumentEncoder_setSamplerStates_withRange_(void *obj, void **samplers, int64_t samplers_n, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setSamplerStates:withRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setSamplerStates:withRange:", setSamplerStates:withRange:);
   void *samplers_ids[samplers_n > 0 ? samplers_n : 1];
   for (int64_t samplers_k = 0; samplers_k < samplers_n; samplers_k++) {
     samplers_ids[samplers_k] = objc2_unwrap(samplers[samplers_k]);
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, samplers_ids, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, samplers_ids, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MTLArgumentEncoder_constantDataAtIndex_(void *obj, int64_t index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("constantDataAtIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("constantDataAtIndex:", constantDataAtIndex:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)index);
@@ -3326,126 +2707,109 @@ void *objc2_MTLArgumentEncoder_constantDataAtIndex_(void *obj, int64_t index) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLArgumentEncoder_setRenderPipelineStates_withRange_(void *obj, void **pipelines, int64_t pipelines_n, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setRenderPipelineStates:withRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setRenderPipelineStates:withRange:", setRenderPipelineStates:withRange:);
   void *pipelines_ids[pipelines_n > 0 ? pipelines_n : 1];
   for (int64_t pipelines_k = 0; pipelines_k < pipelines_n; pipelines_k++) {
     pipelines_ids[pipelines_k] = objc2_unwrap(pipelines[pipelines_k]);
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, pipelines_ids, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, pipelines_ids, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLArgumentEncoder_setComputePipelineStates_withRange_(void *obj, void **pipelines, int64_t pipelines_n, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setComputePipelineStates:withRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setComputePipelineStates:withRange:", setComputePipelineStates:withRange:);
   void *pipelines_ids[pipelines_n > 0 ? pipelines_n : 1];
   for (int64_t pipelines_k = 0; pipelines_k < pipelines_n; pipelines_k++) {
     pipelines_ids[pipelines_k] = objc2_unwrap(pipelines[pipelines_k]);
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, pipelines_ids, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, pipelines_ids, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLArgumentEncoder_setIndirectCommandBuffers_withRange_(void *obj, void **buffers, int64_t buffers_n, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setIndirectCommandBuffers:withRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setIndirectCommandBuffers:withRange:", setIndirectCommandBuffers:withRange:);
   void *buffers_ids[buffers_n > 0 ? buffers_n : 1];
   for (int64_t buffers_k = 0; buffers_k < buffers_n; buffers_k++) {
     buffers_ids[buffers_k] = objc2_unwrap(buffers[buffers_k]);
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, buffers_ids, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, buffers_ids, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLArgumentEncoder_setVisibleFunctionTables_withRange_(void *obj, void **visible_function_tables, int64_t visible_function_tables_n, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setVisibleFunctionTables:withRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setVisibleFunctionTables:withRange:", setVisibleFunctionTables:withRange:);
   void *visible_function_tables_ids[visible_function_tables_n > 0 ? visible_function_tables_n : 1];
   for (int64_t visible_function_tables_k = 0; visible_function_tables_k < visible_function_tables_n; visible_function_tables_k++) {
     visible_function_tables_ids[visible_function_tables_k] = objc2_unwrap(visible_function_tables[visible_function_tables_k]);
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, visible_function_tables_ids, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, visible_function_tables_ids, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLArgumentEncoder_setIntersectionFunctionTables_withRange_(void *obj, void **intersection_function_tables, int64_t intersection_function_tables_n, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setIntersectionFunctionTables:withRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setIntersectionFunctionTables:withRange:", setIntersectionFunctionTables:withRange:);
   void *intersection_function_tables_ids[intersection_function_tables_n > 0 ? intersection_function_tables_n : 1];
   for (int64_t intersection_function_tables_k = 0; intersection_function_tables_k < intersection_function_tables_n; intersection_function_tables_k++) {
     intersection_function_tables_ids[intersection_function_tables_k] = objc2_unwrap(intersection_function_tables[intersection_function_tables_k]);
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, intersection_function_tables_ids, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, intersection_function_tables_ids, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLArgumentEncoder_setDepthStencilStates_withRange_(void *obj, void **depth_stencil_states, int64_t depth_stencil_states_n, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setDepthStencilStates:withRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setDepthStencilStates:withRange:", setDepthStencilStates:withRange:);
   void *depth_stencil_states_ids[depth_stencil_states_n > 0 ? depth_stencil_states_n : 1];
   for (int64_t depth_stencil_states_k = 0; depth_stencil_states_k < depth_stencil_states_n; depth_stencil_states_k++) {
     depth_stencil_states_ids[depth_stencil_states_k] = objc2_unwrap(depth_stencil_states[depth_stencil_states_k]);
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, depth_stencil_states_ids, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, depth_stencil_states_ids, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4RenderCommandEncoder_setViewports_count_(void *obj, double *viewports_d, int64_t *viewports_i, int64_t viewports_n, int64_t count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setViewports:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setViewports:count:", setViewports:count:);
   objc2_struct_anon6d *viewports __attribute__((cleanup(objc2_free_cleanup))) = viewports_n < 0 ? NULL : (objc2_struct_anon6d *)calloc((size_t)(viewports_n > 0 ? viewports_n : 1), sizeof(objc2_struct_anon6d));
   for (int64_t viewports_k = 0; viewports_k < viewports_n; viewports_k++) {
     viewports[viewports_k].f0 = (double)viewports_d[viewports_k * 6 + 0];
@@ -3464,12 +2828,7 @@ void objc2_MTL4RenderCommandEncoder_setViewports_count_(void *obj, double *viewp
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4RenderCommandEncoder_setVertexAmplificationCount_viewMappings_(void *obj, int64_t count, void *view_mappings) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setVertexAmplificationCount:viewMappings:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setVertexAmplificationCount:viewMappings:", setVertexAmplificationCount:viewMappings:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)count, view_mappings);
@@ -3479,12 +2838,7 @@ void objc2_MTL4RenderCommandEncoder_setVertexAmplificationCount_viewMappings_(vo
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4RenderCommandEncoder_setDepthBias_slopeScale_clamp_(void *obj, double depth_bias, double slope_scale, double clamp) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setDepthBias:slopeScale:clamp:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setDepthBias:slopeScale:clamp:", setDepthBias:slopeScale:clamp:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, float, float, float);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (float)depth_bias, (float)slope_scale, (float)clamp);
@@ -3494,12 +2848,7 @@ void objc2_MTL4RenderCommandEncoder_setDepthBias_slopeScale_clamp_(void *obj, do
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4RenderCommandEncoder_setDepthTestMinBound_maxBound_(void *obj, double min_bound, double max_bound) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setDepthTestMinBound:maxBound:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setDepthTestMinBound:maxBound:", setDepthTestMinBound:maxBound:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, float, float);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (float)min_bound, (float)max_bound);
@@ -3509,18 +2858,13 @@ void objc2_MTL4RenderCommandEncoder_setDepthTestMinBound_maxBound_(void *obj, do
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4RenderCommandEncoder_setScissorRect_(void *obj, int64_t f0, int64_t f1, int64_t f2, int64_t f3) {
-  objc2_send_void_struct_anon4q(obj, "setScissorRect:", f0, f1, f2, f3);
+  objc2_send_void_struct_anon4q(obj, OBJC2_SEL("setScissorRect:", setScissorRect:), f0, f1, f2, f3);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4RenderCommandEncoder_setScissorRects_count_(void *obj, double *scissor_rects_d, int64_t *scissor_rects_i, int64_t scissor_rects_n, int64_t count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setScissorRects:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setScissorRects:count:", setScissorRects:count:);
   objc2_struct_anon4q *scissor_rects __attribute__((cleanup(objc2_free_cleanup))) = scissor_rects_n < 0 ? NULL : (objc2_struct_anon4q *)calloc((size_t)(scissor_rects_n > 0 ? scissor_rects_n : 1), sizeof(objc2_struct_anon4q));
   for (int64_t scissor_rects_k = 0; scissor_rects_k < scissor_rects_n; scissor_rects_k++) {
     scissor_rects[scissor_rects_k].f0 = (int64_t)scissor_rects_i[scissor_rects_k * 4 + 0];
@@ -3537,12 +2881,7 @@ void objc2_MTL4RenderCommandEncoder_setScissorRects_count_(void *obj, double *sc
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4RenderCommandEncoder_setBlendColorRed_green_blue_alpha_(void *obj, double red, double green, double blue, double alpha) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setBlendColorRed:green:blue:alpha:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setBlendColorRed:green:blue:alpha:", setBlendColorRed:green:blue:alpha:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, float, float, float, float);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (float)red, (float)green, (float)blue, (float)alpha);
@@ -3552,12 +2891,7 @@ void objc2_MTL4RenderCommandEncoder_setBlendColorRed_green_blue_alpha_(void *obj
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4RenderCommandEncoder_setStencilFrontReferenceValue_backReferenceValue_(void *obj, int32_t front_reference_value, int32_t back_reference_value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setStencilFrontReferenceValue:backReferenceValue:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setStencilFrontReferenceValue:backReferenceValue:", setStencilFrontReferenceValue:backReferenceValue:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int32_t, int32_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, front_reference_value, back_reference_value);
@@ -3567,12 +2901,7 @@ void objc2_MTL4RenderCommandEncoder_setStencilFrontReferenceValue_backReferenceV
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4RenderCommandEncoder_drawPrimitives_vertexStart_vertexCount_instanceCount_(void *obj, int64_t primitive_type, int64_t vertex_start, int64_t vertex_count, int64_t instance_count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawPrimitives:vertexStart:vertexCount:instanceCount:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawPrimitives:vertexStart:vertexCount:instanceCount:", drawPrimitives:vertexStart:vertexCount:instanceCount:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, uint64_t, uint64_t, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)primitive_type, (uint64_t)vertex_start, (uint64_t)vertex_count, (uint64_t)instance_count);
@@ -3582,12 +2911,7 @@ void objc2_MTL4RenderCommandEncoder_drawPrimitives_vertexStart_vertexCount_insta
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4RenderCommandEncoder_drawPrimitives_vertexStart_vertexCount_instanceCount_baseInstance_(void *obj, int64_t primitive_type, int64_t vertex_start, int64_t vertex_count, int64_t instance_count, int64_t base_instance) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawPrimitives:vertexStart:vertexCount:instanceCount:baseInstance:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawPrimitives:vertexStart:vertexCount:instanceCount:baseInstance:", drawPrimitives:vertexStart:vertexCount:instanceCount:baseInstance:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)primitive_type, (uint64_t)vertex_start, (uint64_t)vertex_count, (uint64_t)instance_count, (uint64_t)base_instance);
@@ -3597,12 +2921,7 @@ void objc2_MTL4RenderCommandEncoder_drawPrimitives_vertexStart_vertexCount_insta
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4RenderCommandEncoder_drawIndexedPrimitives_indexCount_indexType_indexBuffer_indexBufferLength_(void *obj, int64_t primitive_type, int64_t index_count, int64_t index_type, int64_t index_buffer, int64_t index_buffer_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawIndexedPrimitives:indexCount:indexType:indexBuffer:indexBufferLength:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawIndexedPrimitives:indexCount:indexType:indexBuffer:indexBufferLength:", drawIndexedPrimitives:indexCount:indexType:indexBuffer:indexBufferLength:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)primitive_type, (uint64_t)index_count, (uint64_t)index_type, (uint64_t)index_buffer, (uint64_t)index_buffer_length);
@@ -3612,12 +2931,7 @@ void objc2_MTL4RenderCommandEncoder_drawIndexedPrimitives_indexCount_indexType_i
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4RenderCommandEncoder_drawIndexedPrimitives_indexCount_indexType_indexBuffer_indexBufferLength_instanceCount_(void *obj, int64_t primitive_type, int64_t index_count, int64_t index_type, int64_t index_buffer, int64_t index_buffer_length, int64_t instance_count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawIndexedPrimitives:indexCount:indexType:indexBuffer:indexBufferLength:instanceCount:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawIndexedPrimitives:indexCount:indexType:indexBuffer:indexBufferLength:instanceCount:", drawIndexedPrimitives:indexCount:indexType:indexBuffer:indexBufferLength:instanceCount:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)primitive_type, (uint64_t)index_count, (uint64_t)index_type, (uint64_t)index_buffer, (uint64_t)index_buffer_length, (uint64_t)instance_count);
@@ -3627,12 +2941,7 @@ void objc2_MTL4RenderCommandEncoder_drawIndexedPrimitives_indexCount_indexType_i
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4RenderCommandEncoder_drawIndexedPrimitives_indexCount_indexType_indexBuffer_indexBufferLength_instanceCount_baseVertex_baseInstance_(void *obj, int64_t primitive_type, int64_t index_count, int64_t index_type, int64_t index_buffer, int64_t index_buffer_length, int64_t instance_count, int64_t base_vertex, int64_t base_instance) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawIndexedPrimitives:indexCount:indexType:indexBuffer:indexBufferLength:instanceCount:baseVertex:baseInstance:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawIndexedPrimitives:indexCount:indexType:indexBuffer:indexBufferLength:instanceCount:baseVertex:baseInstance:", drawIndexedPrimitives:indexCount:indexType:indexBuffer:indexBufferLength:instanceCount:baseVertex:baseInstance:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, int64_t, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)primitive_type, (uint64_t)index_count, (uint64_t)index_type, (uint64_t)index_buffer, (uint64_t)index_buffer_length, (uint64_t)instance_count, base_vertex, (uint64_t)base_instance);
@@ -3642,12 +2951,7 @@ void objc2_MTL4RenderCommandEncoder_drawIndexedPrimitives_indexCount_indexType_i
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4RenderCommandEncoder_drawIndexedPrimitives_indexType_indexBuffer_indexBufferLength_indirectBuffer_(void *obj, int64_t primitive_type, int64_t index_type, int64_t index_buffer, int64_t index_buffer_length, int64_t indirect_buffer) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawIndexedPrimitives:indexType:indexBuffer:indexBufferLength:indirectBuffer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawIndexedPrimitives:indexType:indexBuffer:indexBufferLength:indirectBuffer:", drawIndexedPrimitives:indexType:indexBuffer:indexBufferLength:indirectBuffer:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)primitive_type, (uint64_t)index_type, (uint64_t)index_buffer, (uint64_t)index_buffer_length, (uint64_t)indirect_buffer);
@@ -3657,12 +2961,7 @@ void objc2_MTL4RenderCommandEncoder_drawIndexedPrimitives_indexType_indexBuffer_
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4RenderCommandEncoder_drawMeshThreadgroups_threadsPerObjectThreadgroup_threadsPerMeshThreadgroup_(void *obj, int64_t threadgroups_per_grid_f0, int64_t threadgroups_per_grid_f1, int64_t threadgroups_per_grid_f2, int64_t threads_per_object_threadgroup_f0, int64_t threads_per_object_threadgroup_f1, int64_t threads_per_object_threadgroup_f2, int64_t threads_per_mesh_threadgroup_f0, int64_t threads_per_mesh_threadgroup_f1, int64_t threads_per_mesh_threadgroup_f2) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawMeshThreadgroups:threadsPerObjectThreadgroup:threadsPerMeshThreadgroup:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawMeshThreadgroups:threadsPerObjectThreadgroup:threadsPerMeshThreadgroup:", drawMeshThreadgroups:threadsPerObjectThreadgroup:threadsPerMeshThreadgroup:);
   objc2_struct_MTLSize threadgroups_per_grid;
   threadgroups_per_grid.f0 = threadgroups_per_grid_f0;
   threadgroups_per_grid.f1 = threadgroups_per_grid_f1;
@@ -3684,12 +2983,7 @@ void objc2_MTL4RenderCommandEncoder_drawMeshThreadgroups_threadsPerObjectThreadg
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4RenderCommandEncoder_drawMeshThreads_threadsPerObjectThreadgroup_threadsPerMeshThreadgroup_(void *obj, int64_t threads_per_grid_f0, int64_t threads_per_grid_f1, int64_t threads_per_grid_f2, int64_t threads_per_object_threadgroup_f0, int64_t threads_per_object_threadgroup_f1, int64_t threads_per_object_threadgroup_f2, int64_t threads_per_mesh_threadgroup_f0, int64_t threads_per_mesh_threadgroup_f1, int64_t threads_per_mesh_threadgroup_f2) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawMeshThreads:threadsPerObjectThreadgroup:threadsPerMeshThreadgroup:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawMeshThreads:threadsPerObjectThreadgroup:threadsPerMeshThreadgroup:", drawMeshThreads:threadsPerObjectThreadgroup:threadsPerMeshThreadgroup:);
   objc2_struct_MTLSize threads_per_grid;
   threads_per_grid.f0 = threads_per_grid_f0;
   threads_per_grid.f1 = threads_per_grid_f1;
@@ -3711,12 +3005,7 @@ void objc2_MTL4RenderCommandEncoder_drawMeshThreads_threadsPerObjectThreadgroup_
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4RenderCommandEncoder_drawMeshThreadgroupsWithIndirectBuffer_threadsPerObjectThreadgroup_threadsPerMeshThreadgroup_(void *obj, int64_t indirect_buffer, int64_t threads_per_object_threadgroup_f0, int64_t threads_per_object_threadgroup_f1, int64_t threads_per_object_threadgroup_f2, int64_t threads_per_mesh_threadgroup_f0, int64_t threads_per_mesh_threadgroup_f1, int64_t threads_per_mesh_threadgroup_f2) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawMeshThreadgroupsWithIndirectBuffer:threadsPerObjectThreadgroup:threadsPerMeshThreadgroup:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawMeshThreadgroupsWithIndirectBuffer:threadsPerObjectThreadgroup:threadsPerMeshThreadgroup:", drawMeshThreadgroupsWithIndirectBuffer:threadsPerObjectThreadgroup:threadsPerMeshThreadgroup:);
   objc2_struct_MTLSize threads_per_object_threadgroup;
   threads_per_object_threadgroup.f0 = threads_per_object_threadgroup_f0;
   threads_per_object_threadgroup.f1 = threads_per_object_threadgroup_f1;
@@ -3734,12 +3023,7 @@ void objc2_MTL4RenderCommandEncoder_drawMeshThreadgroupsWithIndirectBuffer_threa
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4RenderCommandEncoder_writeTimestampWithGranularity_afterStage_intoHeap_atIndex_(void *obj, int64_t granularity, int64_t stage, void *counter_heap, int64_t index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("writeTimestampWithGranularity:afterStage:intoHeap:atIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("writeTimestampWithGranularity:afterStage:intoHeap:atIndex:", writeTimestampWithGranularity:afterStage:intoHeap:atIndex:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, uint64_t, void *, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, granularity, (uint64_t)stage, objc2_unwrap(counter_heap), (uint64_t)index);
@@ -3749,12 +3033,7 @@ void objc2_MTL4RenderCommandEncoder_writeTimestampWithGranularity_afterStage_int
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4CommandBuffer_useResidencySets_count_(void *obj, void **residency_sets, int64_t residency_sets_n, int64_t count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("useResidencySets:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("useResidencySets:count:", useResidencySets:count:);
   void *residency_sets_ids[residency_sets_n > 0 ? residency_sets_n : 1];
   for (int64_t residency_sets_k = 0; residency_sets_k < residency_sets_n; residency_sets_k++) {
     residency_sets_ids[residency_sets_k] = objc2_unwrap(residency_sets[residency_sets_k]);
@@ -3768,27 +3047,23 @@ void objc2_MTL4CommandBuffer_useResidencySets_count_(void *obj, void **residency
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4CommandBuffer_resolveCounterHeap_withRange_intoBuffer_waitFence_updateFence_(void *obj, void *counter_heap, int64_t range_location, int64_t range_length, int64_t buffer_range_location, int64_t buffer_range_length, void *fence_to_wait, void *fence_to_update) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("resolveCounterHeap:withRange:intoBuffer:waitFence:updateFence:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("resolveCounterHeap:withRange:intoBuffer:waitFence:updateFence:", resolveCounterHeap:withRange:intoBuffer:waitFence:updateFence:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
+  objc2_struct_MTL4BufferRange buffer_range;
+  buffer_range.location = buffer_range_location;
+  buffer_range.length = buffer_range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void *, int64_t, int64_t, int64_t, int64_t, void *, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(counter_heap), range_location, range_length, buffer_range_location, buffer_range_length, objc2_unwrap(fence_to_wait), objc2_unwrap(fence_to_update));
+  typedef void (*Send)(void *, void *, void *, objc2_struct__NSRange, objc2_struct_MTL4BufferRange, void *, void *);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(counter_heap), range, buffer_range, objc2_unwrap(fence_to_wait), objc2_unwrap(fence_to_update));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_MTLSharedEvent_waitUntilSignaledValue_timeoutMS_(void *obj, int64_t value, int64_t milliseconds) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("waitUntilSignaledValue:timeoutMS:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("waitUntilSignaledValue:timeoutMS:", waitUntilSignaledValue:timeoutMS:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, uint64_t, uint64_t);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)value, (uint64_t)milliseconds) ? 1 : 0;
@@ -3798,12 +3073,7 @@ int32_t objc2_MTLSharedEvent_waitUntilSignaledValue_timeoutMS_(void *obj, int64_
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4CommandQueue_commit_count_(void *obj, void **command_buffers, int64_t command_buffers_n, int64_t count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("commit:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("commit:count:", commit:count:);
   void *command_buffers_ids[command_buffers_n > 0 ? command_buffers_n : 1];
   for (int64_t command_buffers_k = 0; command_buffers_k < command_buffers_n; command_buffers_k++) {
     command_buffers_ids[command_buffers_k] = objc2_unwrap(command_buffers[command_buffers_k]);
@@ -3817,12 +3087,7 @@ void objc2_MTL4CommandQueue_commit_count_(void *obj, void **command_buffers, int
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4CommandQueue_commit_count_options_(void *obj, void **command_buffers, int64_t command_buffers_n, int64_t count, void *options) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("commit:count:options:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("commit:count:options:", commit:count:options:);
   void *command_buffers_ids[command_buffers_n > 0 ? command_buffers_n : 1];
   for (int64_t command_buffers_k = 0; command_buffers_k < command_buffers_n; command_buffers_k++) {
     command_buffers_ids[command_buffers_k] = objc2_unwrap(command_buffers[command_buffers_k]);
@@ -3836,12 +3101,7 @@ void objc2_MTL4CommandQueue_commit_count_options_(void *obj, void **command_buff
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4CommandQueue_addResidencySets_count_(void *obj, void **residency_sets, int64_t residency_sets_n, int64_t count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addResidencySets:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addResidencySets:count:", addResidencySets:count:);
   void *residency_sets_ids[residency_sets_n > 0 ? residency_sets_n : 1];
   for (int64_t residency_sets_k = 0; residency_sets_k < residency_sets_n; residency_sets_k++) {
     residency_sets_ids[residency_sets_k] = objc2_unwrap(residency_sets[residency_sets_k]);
@@ -3855,12 +3115,7 @@ void objc2_MTL4CommandQueue_addResidencySets_count_(void *obj, void **residency_
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4CommandQueue_removeResidencySets_count_(void *obj, void **residency_sets, int64_t residency_sets_n, int64_t count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("removeResidencySets:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("removeResidencySets:count:", removeResidencySets:count:);
   void *residency_sets_ids[residency_sets_n > 0 ? residency_sets_n : 1];
   for (int64_t residency_sets_k = 0; residency_sets_k < residency_sets_n; residency_sets_k++) {
     residency_sets_ids[residency_sets_k] = objc2_unwrap(residency_sets[residency_sets_k]);
@@ -3874,12 +3129,7 @@ void objc2_MTL4CommandQueue_removeResidencySets_count_(void *obj, void **residen
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4CommandQueue_updateTextureMappings_heap_operations_count_(void *obj, void *texture, void *heap, double *operations_d, int64_t *operations_i, int64_t operations_n, int64_t count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("updateTextureMappings:heap:operations:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("updateTextureMappings:heap:operations:count:", updateTextureMappings:heap:operations:count:);
   objc2_struct_anon10q *operations __attribute__((cleanup(objc2_free_cleanup))) = operations_n < 0 ? NULL : (objc2_struct_anon10q *)calloc((size_t)(operations_n > 0 ? operations_n : 1), sizeof(objc2_struct_anon10q));
   for (int64_t operations_k = 0; operations_k < operations_n; operations_k++) {
     operations[operations_k].f0 = (int64_t)operations_i[operations_k * 10 + 0];
@@ -3902,12 +3152,7 @@ void objc2_MTL4CommandQueue_updateTextureMappings_heap_operations_count_(void *o
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4CommandQueue_copyTextureMappingsFromTexture_toTexture_operations_count_(void *obj, void *source_texture, void *destination_texture, double *operations_d, int64_t *operations_i, int64_t operations_n, int64_t count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("copyTextureMappingsFromTexture:toTexture:operations:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("copyTextureMappingsFromTexture:toTexture:operations:count:", copyTextureMappingsFromTexture:toTexture:operations:count:);
   objc2_struct_anon13q *operations __attribute__((cleanup(objc2_free_cleanup))) = operations_n < 0 ? NULL : (objc2_struct_anon13q *)calloc((size_t)(operations_n > 0 ? operations_n : 1), sizeof(objc2_struct_anon13q));
   for (int64_t operations_k = 0; operations_k < operations_n; operations_k++) {
     operations[operations_k].f0 = (int64_t)operations_i[operations_k * 13 + 0];
@@ -3933,12 +3178,7 @@ void objc2_MTL4CommandQueue_copyTextureMappingsFromTexture_toTexture_operations_
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4CommandQueue_updateBufferMappings_heap_operations_count_(void *obj, void *buffer, void *heap, double *operations_d, int64_t *operations_i, int64_t operations_n, int64_t count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("updateBufferMappings:heap:operations:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("updateBufferMappings:heap:operations:count:", updateBufferMappings:heap:operations:count:);
   objc2_struct_anon4q *operations __attribute__((cleanup(objc2_free_cleanup))) = operations_n < 0 ? NULL : (objc2_struct_anon4q *)calloc((size_t)(operations_n > 0 ? operations_n : 1), sizeof(objc2_struct_anon4q));
   for (int64_t operations_k = 0; operations_k < operations_n; operations_k++) {
     operations[operations_k].f0 = (int64_t)operations_i[operations_k * 4 + 0];
@@ -3955,12 +3195,7 @@ void objc2_MTL4CommandQueue_updateBufferMappings_heap_operations_count_(void *ob
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4CommandQueue_copyBufferMappingsFromBuffer_toBuffer_operations_count_(void *obj, void *source_buffer, void *destination_buffer, double *operations_d, int64_t *operations_i, int64_t operations_n, int64_t count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("copyBufferMappingsFromBuffer:toBuffer:operations:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("copyBufferMappingsFromBuffer:toBuffer:operations:count:", copyBufferMappingsFromBuffer:toBuffer:operations:count:);
   objc2_struct_anon3q *operations __attribute__((cleanup(objc2_free_cleanup))) = operations_n < 0 ? NULL : (objc2_struct_anon3q *)calloc((size_t)(operations_n > 0 ? operations_n : 1), sizeof(objc2_struct_anon3q));
   for (int64_t operations_k = 0; operations_k < operations_n; operations_k++) {
     operations[operations_k].f0 = (int64_t)operations_i[operations_k * 3 + 0];
@@ -3976,12 +3211,7 @@ void objc2_MTL4CommandQueue_copyBufferMappingsFromBuffer_toBuffer_operations_cou
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLIndirectRenderCommand_setVertexBuffer_offset_attributeStride_atIndex_(void *obj, void *buffer, int64_t offset, int64_t stride, int64_t index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setVertexBuffer:offset:attributeStride:atIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setVertexBuffer:offset:attributeStride:atIndex:", setVertexBuffer:offset:attributeStride:atIndex:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t, uint64_t, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(buffer), (uint64_t)offset, (uint64_t)stride, (uint64_t)index);
@@ -3991,12 +3221,7 @@ void objc2_MTLIndirectRenderCommand_setVertexBuffer_offset_attributeStride_atInd
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLIndirectRenderCommand_drawPatches_patchStart_patchCount_patchIndexBuffer_patchIndexBufferOffset_instanceCount_baseInstance_tessellationFactorBuffer_tessellationFactorBufferOffset_tessellationFactorBufferInstanceStride_(void *obj, int64_t number_of_patch_control_points, int64_t patch_start, int64_t patch_count, void *patch_index_buffer, int64_t patch_index_buffer_offset, int64_t instance_count, int64_t base_instance, void *buffer, int64_t offset, int64_t instance_stride) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawPatches:patchStart:patchCount:patchIndexBuffer:patchIndexBufferOffset:instanceCount:baseInstance:tessellationFactorBuffer:tessellationFactorBufferOffset:tessellationFactorBufferInstanceStride:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawPatches:patchStart:patchCount:patchIndexBuffer:patchIndexBufferOffset:instanceCount:baseInstance:tessellationFactorBuffer:tessellationFactorBufferOffset:tessellationFactorBufferInstanceStride:", drawPatches:patchStart:patchCount:patchIndexBuffer:patchIndexBufferOffset:instanceCount:baseInstance:tessellationFactorBuffer:tessellationFactorBufferOffset:tessellationFactorBufferInstanceStride:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, uint64_t, uint64_t, void *, uint64_t, uint64_t, uint64_t, void *, uint64_t, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)number_of_patch_control_points, (uint64_t)patch_start, (uint64_t)patch_count, objc2_unwrap(patch_index_buffer), (uint64_t)patch_index_buffer_offset, (uint64_t)instance_count, (uint64_t)base_instance, objc2_unwrap(buffer), (uint64_t)offset, (uint64_t)instance_stride);
@@ -4006,12 +3231,7 @@ void objc2_MTLIndirectRenderCommand_drawPatches_patchStart_patchCount_patchIndex
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLIndirectRenderCommand_drawIndexedPatches_patchStart_patchCount_patchIndexBuffer_patchIndexBufferOffset_controlPointIndexBuffer_controlPointIndexBufferOffset_instanceCount_baseInstance_tessellationFactorBuffer_tessellationFactorBufferOffset_tessellationFactorBufferInstanceStride_(void *obj, int64_t number_of_patch_control_points, int64_t patch_start, int64_t patch_count, void *patch_index_buffer, int64_t patch_index_buffer_offset, void *control_point_index_buffer, int64_t control_point_index_buffer_offset, int64_t instance_count, int64_t base_instance, void *buffer, int64_t offset, int64_t instance_stride) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawIndexedPatches:patchStart:patchCount:patchIndexBuffer:patchIndexBufferOffset:controlPointIndexBuffer:controlPointIndexBufferOffset:instanceCount:baseInstance:tessellationFactorBuffer:tessellationFactorBufferOffset:tessellationFactorBufferInstanceStride:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawIndexedPatches:patchStart:patchCount:patchIndexBuffer:patchIndexBufferOffset:controlPointIndexBuffer:controlPointIndexBufferOffset:instanceCount:baseInstance:tessellationFactorBuffer:tessellationFactorBufferOffset:tessellationFactorBufferInstanceStride:", drawIndexedPatches:patchStart:patchCount:patchIndexBuffer:patchIndexBufferOffset:controlPointIndexBuffer:controlPointIndexBufferOffset:instanceCount:baseInstance:tessellationFactorBuffer:tessellationFactorBufferOffset:tessellationFactorBufferInstanceStride:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, uint64_t, uint64_t, void *, uint64_t, void *, uint64_t, uint64_t, uint64_t, void *, uint64_t, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)number_of_patch_control_points, (uint64_t)patch_start, (uint64_t)patch_count, objc2_unwrap(patch_index_buffer), (uint64_t)patch_index_buffer_offset, objc2_unwrap(control_point_index_buffer), (uint64_t)control_point_index_buffer_offset, (uint64_t)instance_count, (uint64_t)base_instance, objc2_unwrap(buffer), (uint64_t)offset, (uint64_t)instance_stride);
@@ -4021,12 +3241,7 @@ void objc2_MTLIndirectRenderCommand_drawIndexedPatches_patchStart_patchCount_pat
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLIndirectRenderCommand_drawPrimitives_vertexStart_vertexCount_instanceCount_baseInstance_(void *obj, int64_t primitive_type, int64_t vertex_start, int64_t vertex_count, int64_t instance_count, int64_t base_instance) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawPrimitives:vertexStart:vertexCount:instanceCount:baseInstance:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawPrimitives:vertexStart:vertexCount:instanceCount:baseInstance:", drawPrimitives:vertexStart:vertexCount:instanceCount:baseInstance:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)primitive_type, (uint64_t)vertex_start, (uint64_t)vertex_count, (uint64_t)instance_count, (uint64_t)base_instance);
@@ -4036,12 +3251,7 @@ void objc2_MTLIndirectRenderCommand_drawPrimitives_vertexStart_vertexCount_insta
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLIndirectRenderCommand_drawIndexedPrimitives_indexCount_indexType_indexBuffer_indexBufferOffset_instanceCount_baseVertex_baseInstance_(void *obj, int64_t primitive_type, int64_t index_count, int64_t index_type, void *index_buffer, int64_t index_buffer_offset, int64_t instance_count, int64_t base_vertex, int64_t base_instance) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawIndexedPrimitives:indexCount:indexType:indexBuffer:indexBufferOffset:instanceCount:baseVertex:baseInstance:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawIndexedPrimitives:indexCount:indexType:indexBuffer:indexBufferOffset:instanceCount:baseVertex:baseInstance:", drawIndexedPrimitives:indexCount:indexType:indexBuffer:indexBufferOffset:instanceCount:baseVertex:baseInstance:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, uint64_t, uint64_t, uint64_t, void *, uint64_t, uint64_t, int64_t, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)primitive_type, (uint64_t)index_count, (uint64_t)index_type, objc2_unwrap(index_buffer), (uint64_t)index_buffer_offset, (uint64_t)instance_count, base_vertex, (uint64_t)base_instance);
@@ -4051,12 +3261,7 @@ void objc2_MTLIndirectRenderCommand_drawIndexedPrimitives_indexCount_indexType_i
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLIndirectRenderCommand_drawMeshThreadgroups_threadsPerObjectThreadgroup_threadsPerMeshThreadgroup_(void *obj, int64_t threadgroups_per_grid_f0, int64_t threadgroups_per_grid_f1, int64_t threadgroups_per_grid_f2, int64_t threads_per_object_threadgroup_f0, int64_t threads_per_object_threadgroup_f1, int64_t threads_per_object_threadgroup_f2, int64_t threads_per_mesh_threadgroup_f0, int64_t threads_per_mesh_threadgroup_f1, int64_t threads_per_mesh_threadgroup_f2) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawMeshThreadgroups:threadsPerObjectThreadgroup:threadsPerMeshThreadgroup:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawMeshThreadgroups:threadsPerObjectThreadgroup:threadsPerMeshThreadgroup:", drawMeshThreadgroups:threadsPerObjectThreadgroup:threadsPerMeshThreadgroup:);
   objc2_struct_MTLSize threadgroups_per_grid;
   threadgroups_per_grid.f0 = threadgroups_per_grid_f0;
   threadgroups_per_grid.f1 = threadgroups_per_grid_f1;
@@ -4078,12 +3283,7 @@ void objc2_MTLIndirectRenderCommand_drawMeshThreadgroups_threadsPerObjectThreadg
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLIndirectRenderCommand_drawMeshThreads_threadsPerObjectThreadgroup_threadsPerMeshThreadgroup_(void *obj, int64_t threads_per_grid_f0, int64_t threads_per_grid_f1, int64_t threads_per_grid_f2, int64_t threads_per_object_threadgroup_f0, int64_t threads_per_object_threadgroup_f1, int64_t threads_per_object_threadgroup_f2, int64_t threads_per_mesh_threadgroup_f0, int64_t threads_per_mesh_threadgroup_f1, int64_t threads_per_mesh_threadgroup_f2) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("drawMeshThreads:threadsPerObjectThreadgroup:threadsPerMeshThreadgroup:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("drawMeshThreads:threadsPerObjectThreadgroup:threadsPerMeshThreadgroup:", drawMeshThreads:threadsPerObjectThreadgroup:threadsPerMeshThreadgroup:);
   objc2_struct_MTLSize threads_per_grid;
   threads_per_grid.f0 = threads_per_grid_f0;
   threads_per_grid.f1 = threads_per_grid_f1;
@@ -4105,12 +3305,7 @@ void objc2_MTLIndirectRenderCommand_drawMeshThreads_threadsPerObjectThreadgroup_
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLIndirectRenderCommand_setDepthBias_slopeScale_clamp_(void *obj, double depth_bias, double slope_scale, double clamp) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setDepthBias:slopeScale:clamp:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setDepthBias:slopeScale:clamp:", setDepthBias:slopeScale:clamp:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, float, float, float);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (float)depth_bias, (float)slope_scale, (float)clamp);
@@ -4120,12 +3315,7 @@ void objc2_MTLIndirectRenderCommand_setDepthBias_slopeScale_clamp_(void *obj, do
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLIndirectComputeCommand_setKernelBuffer_offset_attributeStride_atIndex_(void *obj, void *buffer, int64_t offset, int64_t stride, int64_t index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setKernelBuffer:offset:attributeStride:atIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setKernelBuffer:offset:attributeStride:atIndex:", setKernelBuffer:offset:attributeStride:atIndex:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t, uint64_t, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(buffer), (uint64_t)offset, (uint64_t)stride, (uint64_t)index);
@@ -4135,12 +3325,7 @@ void objc2_MTLIndirectComputeCommand_setKernelBuffer_offset_attributeStride_atIn
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLIndirectComputeCommand_concurrentDispatchThreadgroups_threadsPerThreadgroup_(void *obj, int64_t threadgroups_per_grid_f0, int64_t threadgroups_per_grid_f1, int64_t threadgroups_per_grid_f2, int64_t threads_per_threadgroup_f0, int64_t threads_per_threadgroup_f1, int64_t threads_per_threadgroup_f2) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("concurrentDispatchThreadgroups:threadsPerThreadgroup:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("concurrentDispatchThreadgroups:threadsPerThreadgroup:", concurrentDispatchThreadgroups:threadsPerThreadgroup:);
   objc2_struct_MTLSize threadgroups_per_grid;
   threadgroups_per_grid.f0 = threadgroups_per_grid_f0;
   threadgroups_per_grid.f1 = threadgroups_per_grid_f1;
@@ -4158,12 +3343,7 @@ void objc2_MTLIndirectComputeCommand_concurrentDispatchThreadgroups_threadsPerTh
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLIndirectComputeCommand_concurrentDispatchThreads_threadsPerThreadgroup_(void *obj, int64_t threads_per_grid_f0, int64_t threads_per_grid_f1, int64_t threads_per_grid_f2, int64_t threads_per_threadgroup_f0, int64_t threads_per_threadgroup_f1, int64_t threads_per_threadgroup_f2) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("concurrentDispatchThreads:threadsPerThreadgroup:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("concurrentDispatchThreads:threadsPerThreadgroup:", concurrentDispatchThreads:threadsPerThreadgroup:);
   objc2_struct_MTLSize threads_per_grid;
   threads_per_grid.f0 = threads_per_grid_f0;
   threads_per_grid.f1 = threads_per_grid_f1;
@@ -4181,24 +3361,19 @@ void objc2_MTLIndirectComputeCommand_concurrentDispatchThreads_threadsPerThreadg
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLIndirectComputeCommand_setStageInRegion_(void *obj, int64_t f0, int64_t f1, int64_t f2, int64_t f3, int64_t f4, int64_t f5) {
-  objc2_send_void_struct_MTLRegion(obj, "setStageInRegion:", f0, f1, f2, f3, f4, f5);
+  objc2_send_void_struct_MTLRegion(obj, OBJC2_SEL("setStageInRegion:", setStageInRegion:), f0, f1, f2, f3, f4, f5);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLIndirectCommandBuffer_gpuResourceID_f0(void *obj) {
-  return objc2_send_struct_MTLResourceID(obj, "gpuResourceID").f0;
+  return objc2_send_struct_MTLResourceID(obj, OBJC2_SEL("gpuResourceID", gpuResourceID)).f0;
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLAccelerationStructureCommandEncoder_buildAccelerationStructure_descriptor_scratchBuffer_scratchBufferOffset_(void *obj, void *acceleration_structure, void *descriptor, void *scratch_buffer, int64_t scratch_buffer_offset) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("buildAccelerationStructure:descriptor:scratchBuffer:scratchBufferOffset:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("buildAccelerationStructure:descriptor:scratchBuffer:scratchBufferOffset:", buildAccelerationStructure:descriptor:scratchBuffer:scratchBufferOffset:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(acceleration_structure), objc2_unwrap(descriptor), objc2_unwrap(scratch_buffer), (uint64_t)scratch_buffer_offset);
@@ -4208,12 +3383,7 @@ void objc2_MTLAccelerationStructureCommandEncoder_buildAccelerationStructure_des
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLAccelerationStructureCommandEncoder_refitAccelerationStructure_descriptor_destination_scratchBuffer_scratchBufferOffset_(void *obj, void *source_acceleration_structure, void *descriptor, void *destination_acceleration_structure, void *scratch_buffer, int64_t scratch_buffer_offset) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("refitAccelerationStructure:descriptor:destination:scratchBuffer:scratchBufferOffset:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("refitAccelerationStructure:descriptor:destination:scratchBuffer:scratchBufferOffset:", refitAccelerationStructure:descriptor:destination:scratchBuffer:scratchBufferOffset:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, void *, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(source_acceleration_structure), objc2_unwrap(descriptor), objc2_unwrap(destination_acceleration_structure), objc2_unwrap(scratch_buffer), (uint64_t)scratch_buffer_offset);
@@ -4223,12 +3393,7 @@ void objc2_MTLAccelerationStructureCommandEncoder_refitAccelerationStructure_des
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLAccelerationStructureCommandEncoder_refitAccelerationStructure_descriptor_destination_scratchBuffer_scratchBufferOffset_options_(void *obj, void *source_acceleration_structure, void *descriptor, void *destination_acceleration_structure, void *scratch_buffer, int64_t scratch_buffer_offset, int64_t options) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("refitAccelerationStructure:descriptor:destination:scratchBuffer:scratchBufferOffset:options:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("refitAccelerationStructure:descriptor:destination:scratchBuffer:scratchBufferOffset:options:", refitAccelerationStructure:descriptor:destination:scratchBuffer:scratchBufferOffset:options:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, void *, uint64_t, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(source_acceleration_structure), objc2_unwrap(descriptor), objc2_unwrap(destination_acceleration_structure), objc2_unwrap(scratch_buffer), (uint64_t)scratch_buffer_offset, (uint64_t)options);
@@ -4238,12 +3403,7 @@ void objc2_MTLAccelerationStructureCommandEncoder_refitAccelerationStructure_des
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLAccelerationStructureCommandEncoder_writeCompactedAccelerationStructureSize_toBuffer_offset_sizeDataType_(void *obj, void *acceleration_structure, void *buffer, int64_t offset, int64_t size_data_type) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("writeCompactedAccelerationStructureSize:toBuffer:offset:sizeDataType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("writeCompactedAccelerationStructureSize:toBuffer:offset:sizeDataType:", writeCompactedAccelerationStructureSize:toBuffer:offset:sizeDataType:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, uint64_t, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(acceleration_structure), objc2_unwrap(buffer), (uint64_t)offset, (uint64_t)size_data_type);
@@ -4253,12 +3413,7 @@ void objc2_MTLAccelerationStructureCommandEncoder_writeCompactedAccelerationStru
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLAccelerationStructureCommandEncoder_useResources_count_usage_(void *obj, void **resources, int64_t resources_n, int64_t count, int64_t usage) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("useResources:count:usage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("useResources:count:usage:", useResources:count:usage:);
   void *resources_ids[resources_n > 0 ? resources_n : 1];
   for (int64_t resources_k = 0; resources_k < resources_n; resources_k++) {
     resources_ids[resources_k] = objc2_unwrap(resources[resources_k]);
@@ -4272,12 +3427,7 @@ void objc2_MTLAccelerationStructureCommandEncoder_useResources_count_usage_(void
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLAccelerationStructureCommandEncoder_useHeaps_count_(void *obj, void **heaps, int64_t heaps_n, int64_t count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("useHeaps:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("useHeaps:count:", useHeaps:count:);
   void *heaps_ids[heaps_n > 0 ? heaps_n : 1];
   for (int64_t heaps_k = 0; heaps_k < heaps_n; heaps_k++) {
     heaps_ids[heaps_k] = objc2_unwrap(heaps[heaps_k]);
@@ -4291,74 +3441,49 @@ void objc2_MTLAccelerationStructureCommandEncoder_useHeaps_count_(void *obj, voi
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLAccelerationStructureCommandEncoder_sampleCountersInBuffer_atSampleIndex_withBarrier_(void *obj, void *sample_buffer, int64_t sample_index, int32_t barrier) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sampleCountersInBuffer:atSampleIndex:withBarrier:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sampleCountersInBuffer:atSampleIndex:withBarrier:", sampleCountersInBuffer:atSampleIndex:withBarrier:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(sample_buffer), (uint64_t)sample_index, (objc2_BOOL)barrier);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(sample_buffer), (uint64_t)sample_index, (objc2_BOOL)(barrier != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLRasterizationRateMap_physicalSizeForLayer__f0(void *obj, int64_t layer_index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("physicalSizeForLayer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("physicalSizeForLayer:", physicalSizeForLayer:);
   OBJC2_TRY
   typedef objc2_struct_MTLSize (*Send)(void *, void *, uint64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)layer_index).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_MTLSize, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)layer_index).f0;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLRasterizationRateMap_physicalSizeForLayer__f1(void *obj, int64_t layer_index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("physicalSizeForLayer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("physicalSizeForLayer:", physicalSizeForLayer:);
   OBJC2_TRY
   typedef objc2_struct_MTLSize (*Send)(void *, void *, uint64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)layer_index).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_MTLSize, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)layer_index).f1;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLRasterizationRateMap_physicalSizeForLayer__f2(void *obj, int64_t layer_index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("physicalSizeForLayer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("physicalSizeForLayer:", physicalSizeForLayer:);
   OBJC2_TRY
   typedef objc2_struct_MTLSize (*Send)(void *, void *, uint64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)layer_index).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_MTLSize, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)layer_index).f2;
   OBJC2_END_CATCH_RET(0)
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLRasterizationRateMap_physicalSizeForLayer__pack(void *obj, int64_t layer_index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("physicalSizeForLayer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("physicalSizeForLayer:", physicalSizeForLayer:);
   objc2_set_lane_i64(1, 0);
   objc2_set_lane_i64(2, 0);
   OBJC2_TRY
   typedef objc2_struct_MTLSize (*Send)(void *, void *, uint64_t);
-  objc2_struct_MTLSize s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)layer_index);
+  objc2_struct_MTLSize s = OBJC2_SEND_STRUCT(objc2_struct_MTLSize, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)layer_index);
   objc2_set_lane_i64(1, (int64_t)(s.f1));
   objc2_set_lane_i64(2, (int64_t)(s.f2));
   return (int64_t)(s.f0);
@@ -4368,53 +3493,38 @@ int64_t objc2_MTLRasterizationRateMap_physicalSizeForLayer__pack(void *obj, int6
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MTLRasterizationRateMap_mapScreenToPhysicalCoordinates_forLayer__x(void *obj, double screen_coordinates_x, double screen_coordinates_y, int64_t layer_index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapScreenToPhysicalCoordinates:forLayer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapScreenToPhysicalCoordinates:forLayer:", mapScreenToPhysicalCoordinates:forLayer:);
   objc2_struct_anon2f screen_coordinates;
   screen_coordinates.x = (float)screen_coordinates_x;
   screen_coordinates.y = (float)screen_coordinates_y;
   OBJC2_TRY
   typedef objc2_struct_anon2f (*Send)(void *, void *, objc2_struct_anon2f, uint64_t);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, screen_coordinates, (uint64_t)layer_index).x;
+  return (double)OBJC2_SEND_STRUCT(objc2_struct_anon2f, Send, objc2_unwrap(obj), objc2_s_, screen_coordinates, (uint64_t)layer_index).x;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MTLRasterizationRateMap_mapScreenToPhysicalCoordinates_forLayer__y(void *obj, double screen_coordinates_x, double screen_coordinates_y, int64_t layer_index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapScreenToPhysicalCoordinates:forLayer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapScreenToPhysicalCoordinates:forLayer:", mapScreenToPhysicalCoordinates:forLayer:);
   objc2_struct_anon2f screen_coordinates;
   screen_coordinates.x = (float)screen_coordinates_x;
   screen_coordinates.y = (float)screen_coordinates_y;
   OBJC2_TRY
   typedef objc2_struct_anon2f (*Send)(void *, void *, objc2_struct_anon2f, uint64_t);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, screen_coordinates, (uint64_t)layer_index).y;
+  return (double)OBJC2_SEND_STRUCT(objc2_struct_anon2f, Send, objc2_unwrap(obj), objc2_s_, screen_coordinates, (uint64_t)layer_index).y;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MTLRasterizationRateMap_mapScreenToPhysicalCoordinates_forLayer__pack(void *obj, double screen_coordinates_x, double screen_coordinates_y, int64_t layer_index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapScreenToPhysicalCoordinates:forLayer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapScreenToPhysicalCoordinates:forLayer:", mapScreenToPhysicalCoordinates:forLayer:);
   objc2_struct_anon2f screen_coordinates;
   screen_coordinates.x = (float)screen_coordinates_x;
   screen_coordinates.y = (float)screen_coordinates_y;
   objc2_set_lane_f64(1, 0.0);
   OBJC2_TRY
   typedef objc2_struct_anon2f (*Send)(void *, void *, objc2_struct_anon2f, uint64_t);
-  objc2_struct_anon2f s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, screen_coordinates, (uint64_t)layer_index);
+  objc2_struct_anon2f s = OBJC2_SEND_STRUCT(objc2_struct_anon2f, Send, objc2_unwrap(obj), objc2_s_, screen_coordinates, (uint64_t)layer_index);
   objc2_set_lane_f64(1, (double)s.y);
   return (double)s.x;
   OBJC2_END_CATCH_RET(0.0)
@@ -4423,53 +3533,38 @@ double objc2_MTLRasterizationRateMap_mapScreenToPhysicalCoordinates_forLayer__pa
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_MTLRasterizationRateMap_mapPhysicalToScreenCoordinates_forLayer__x(void *obj, double physical_coordinates_x, double physical_coordinates_y, int64_t layer_index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapPhysicalToScreenCoordinates:forLayer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapPhysicalToScreenCoordinates:forLayer:", mapPhysicalToScreenCoordinates:forLayer:);
   objc2_struct_anon2f physical_coordinates;
   physical_coordinates.x = (float)physical_coordinates_x;
   physical_coordinates.y = (float)physical_coordinates_y;
   OBJC2_TRY
   typedef objc2_struct_anon2f (*Send)(void *, void *, objc2_struct_anon2f, uint64_t);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, physical_coordinates, (uint64_t)layer_index).x;
+  return (double)OBJC2_SEND_STRUCT(objc2_struct_anon2f, Send, objc2_unwrap(obj), objc2_s_, physical_coordinates, (uint64_t)layer_index).x;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MTLRasterizationRateMap_mapPhysicalToScreenCoordinates_forLayer__y(void *obj, double physical_coordinates_x, double physical_coordinates_y, int64_t layer_index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapPhysicalToScreenCoordinates:forLayer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapPhysicalToScreenCoordinates:forLayer:", mapPhysicalToScreenCoordinates:forLayer:);
   objc2_struct_anon2f physical_coordinates;
   physical_coordinates.x = (float)physical_coordinates_x;
   physical_coordinates.y = (float)physical_coordinates_y;
   OBJC2_TRY
   typedef objc2_struct_anon2f (*Send)(void *, void *, objc2_struct_anon2f, uint64_t);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, physical_coordinates, (uint64_t)layer_index).y;
+  return (double)OBJC2_SEND_STRUCT(objc2_struct_anon2f, Send, objc2_unwrap(obj), objc2_s_, physical_coordinates, (uint64_t)layer_index).y;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_MTLRasterizationRateMap_mapPhysicalToScreenCoordinates_forLayer__pack(void *obj, double physical_coordinates_x, double physical_coordinates_y, int64_t layer_index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("mapPhysicalToScreenCoordinates:forLayer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("mapPhysicalToScreenCoordinates:forLayer:", mapPhysicalToScreenCoordinates:forLayer:);
   objc2_struct_anon2f physical_coordinates;
   physical_coordinates.x = (float)physical_coordinates_x;
   physical_coordinates.y = (float)physical_coordinates_y;
   objc2_set_lane_f64(1, 0.0);
   OBJC2_TRY
   typedef objc2_struct_anon2f (*Send)(void *, void *, objc2_struct_anon2f, uint64_t);
-  objc2_struct_anon2f s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, physical_coordinates, (uint64_t)layer_index);
+  objc2_struct_anon2f s = OBJC2_SEND_STRUCT(objc2_struct_anon2f, Send, objc2_unwrap(obj), objc2_s_, physical_coordinates, (uint64_t)layer_index);
   objc2_set_lane_f64(1, (double)s.y);
   return (double)s.x;
   OBJC2_END_CATCH_RET(0.0)
@@ -4478,105 +3573,90 @@ double objc2_MTLRasterizationRateMap_mapPhysicalToScreenCoordinates_forLayer__pa
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLIntersectionFunctionTable_setBuffers_offsets_withRange_(void *obj, void **buffers, int64_t buffers_n, void *offsets, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setBuffers:offsets:withRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setBuffers:offsets:withRange:", setBuffers:offsets:withRange:);
   void *buffers_ids[buffers_n > 0 ? buffers_n : 1];
   for (int64_t buffers_k = 0; buffers_k < buffers_n; buffers_k++) {
     buffers_ids[buffers_k] = objc2_unwrap(buffers[buffers_k]);
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, void *, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, buffers_ids, offsets, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, void *, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, buffers_ids, offsets, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLIntersectionFunctionTable_gpuResourceID_f0(void *obj) {
-  return objc2_send_struct_MTLResourceID(obj, "gpuResourceID").f0;
+  return objc2_send_struct_MTLResourceID(obj, OBJC2_SEL("gpuResourceID", gpuResourceID)).f0;
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLIntersectionFunctionTable_setFunctions_withRange_(void *obj, void **functions, int64_t functions_n, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setFunctions:withRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setFunctions:withRange:", setFunctions:withRange:);
   void *functions_ids[functions_n > 0 ? functions_n : 1];
   for (int64_t functions_k = 0; functions_k < functions_n; functions_k++) {
     functions_ids[functions_k] = objc2_unwrap(functions[functions_k]);
   }
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, functions_ids, range_location, range_length);
+  typedef void (*Send)(void *, void *, void **, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, functions_ids, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLIntersectionFunctionTable_setOpaqueTriangleIntersectionFunctionWithSignature_withRange_(void *obj, int64_t signature, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setOpaqueTriangleIntersectionFunctionWithSignature:withRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setOpaqueTriangleIntersectionFunctionWithSignature:withRange:", setOpaqueTriangleIntersectionFunctionWithSignature:withRange:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, uint64_t, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)signature, range_location, range_length);
+  typedef void (*Send)(void *, void *, uint64_t, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)signature, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLIntersectionFunctionTable_setOpaqueCurveIntersectionFunctionWithSignature_withRange_(void *obj, int64_t signature, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setOpaqueCurveIntersectionFunctionWithSignature:withRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setOpaqueCurveIntersectionFunctionWithSignature:withRange:", setOpaqueCurveIntersectionFunctionWithSignature:withRange:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, uint64_t, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)signature, range_location, range_length);
+  typedef void (*Send)(void *, void *, uint64_t, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)signature, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLIntersectionFunctionTable_setVisibleFunctionTables_withBufferRange_(void *obj, void **function_tables, int64_t function_tables_n, int64_t buffer_range_location, int64_t buffer_range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setVisibleFunctionTables:withBufferRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setVisibleFunctionTables:withBufferRange:", setVisibleFunctionTables:withBufferRange:);
   void *function_tables_ids[function_tables_n > 0 ? function_tables_n : 1];
   for (int64_t function_tables_k = 0; function_tables_k < function_tables_n; function_tables_k++) {
     function_tables_ids[function_tables_k] = objc2_unwrap(function_tables[function_tables_k]);
   }
+  objc2_struct__NSRange buffer_range;
+  buffer_range.location = buffer_range_location;
+  buffer_range.length = buffer_range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void **, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, function_tables_ids, buffer_range_location, buffer_range_length);
+  typedef void (*Send)(void *, void *, void **, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, function_tables_ids, buffer_range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLIOCommandBuffer_loadBytes_size_sourceHandle_sourceHandleOffset_(void *obj, void *pointer, int64_t size, void *source_handle, int64_t source_handle_offset) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("loadBytes:size:sourceHandle:sourceHandleOffset:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("loadBytes:size:sourceHandle:sourceHandleOffset:", loadBytes:size:sourceHandle:sourceHandleOffset:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t, void *, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, pointer, (uint64_t)size, objc2_unwrap(source_handle), (uint64_t)source_handle_offset);
@@ -4586,12 +3666,7 @@ void objc2_MTLIOCommandBuffer_loadBytes_size_sourceHandle_sourceHandleOffset_(vo
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLIOCommandBuffer_loadBuffer_offset_size_sourceHandle_sourceHandleOffset_(void *obj, void *buffer, int64_t offset, int64_t size, void *source_handle, int64_t source_handle_offset) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("loadBuffer:offset:size:sourceHandle:sourceHandleOffset:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("loadBuffer:offset:size:sourceHandle:sourceHandleOffset:", loadBuffer:offset:size:sourceHandle:sourceHandleOffset:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t, uint64_t, void *, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(buffer), (uint64_t)offset, (uint64_t)size, objc2_unwrap(source_handle), (uint64_t)source_handle_offset);
@@ -4601,12 +3676,7 @@ void objc2_MTLIOCommandBuffer_loadBuffer_offset_size_sourceHandle_sourceHandleOf
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLIOCommandBuffer_loadTexture_slice_level_size_sourceBytesPerRow_sourceBytesPerImage_destinationOrigin_sourceHandle_sourceHandleOffset_(void *obj, void *texture, int64_t slice, int64_t level, int64_t size_f0, int64_t size_f1, int64_t size_f2, int64_t source_bytes_per_row, int64_t source_bytes_per_image, int64_t destination_origin_f0, int64_t destination_origin_f1, int64_t destination_origin_f2, void *source_handle, int64_t source_handle_offset) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("loadTexture:slice:level:size:sourceBytesPerRow:sourceBytesPerImage:destinationOrigin:sourceHandle:sourceHandleOffset:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("loadTexture:slice:level:size:sourceBytesPerRow:sourceBytesPerImage:destinationOrigin:sourceHandle:sourceHandleOffset:", loadTexture:slice:level:size:sourceBytesPerRow:sourceBytesPerImage:destinationOrigin:sourceHandle:sourceHandleOffset:);
   objc2_struct_MTLSize size;
   size.f0 = size_f0;
   size.f1 = size_f1;
@@ -4624,12 +3694,7 @@ void objc2_MTLIOCommandBuffer_loadTexture_slice_level_size_sourceBytesPerRow_sou
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLResidencySet_addAllocations_count_(void *obj, void **allocations, int64_t allocations_n, int64_t count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addAllocations:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addAllocations:count:", addAllocations:count:);
   void *allocations_ids[allocations_n > 0 ? allocations_n : 1];
   for (int64_t allocations_k = 0; allocations_k < allocations_n; allocations_k++) {
     allocations_ids[allocations_k] = objc2_unwrap(allocations[allocations_k]);
@@ -4643,12 +3708,7 @@ void objc2_MTLResidencySet_addAllocations_count_(void *obj, void **allocations, 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLResidencySet_removeAllocations_count_(void *obj, void **allocations, int64_t allocations_n, int64_t count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("removeAllocations:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("removeAllocations:count:", removeAllocations:count:);
   void *allocations_ids[allocations_n > 0 ? allocations_n : 1];
   for (int64_t allocations_k = 0; allocations_k < allocations_n; allocations_k++) {
     allocations_ids[allocations_k] = objc2_unwrap(allocations[allocations_k]);
@@ -4662,123 +3722,92 @@ void objc2_MTLResidencySet_removeAllocations_count_(void *obj, void **allocation
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLResourceViewPool_baseResourceID_f0(void *obj) {
-  return objc2_send_struct_MTLResourceID(obj, "baseResourceID").f0;
+  return objc2_send_struct_MTLResourceID(obj, OBJC2_SEL("baseResourceID", baseResourceID)).f0;
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLResourceViewPool_copyResourceViewsFromPool_sourceRange_destinationIndex__f0(void *obj, void *source_pool, int64_t source_range_location, int64_t source_range_length, int64_t destination_index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("copyResourceViewsFromPool:sourceRange:destinationIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("copyResourceViewsFromPool:sourceRange:destinationIndex:", copyResourceViewsFromPool:sourceRange:destinationIndex:);
+  objc2_struct__NSRange source_range;
+  source_range.location = source_range_location;
+  source_range.length = source_range_length;
   OBJC2_TRY
-  typedef objc2_struct_MTLResourceID (*Send)(void *, void *, void *, int64_t, int64_t, uint64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(source_pool), source_range_location, source_range_length, (uint64_t)destination_index).f0;
+  typedef objc2_struct_MTLResourceID (*Send)(void *, void *, void *, objc2_struct__NSRange, uint64_t);
+  return OBJC2_SEND_STRUCT(objc2_struct_MTLResourceID, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(source_pool), source_range, (uint64_t)destination_index).f0;
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLTextureViewPool_setTextureView_atIndex__f0(void *obj, void *texture, int64_t index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setTextureView:atIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setTextureView:atIndex:", setTextureView:atIndex:);
   OBJC2_TRY
   typedef objc2_struct_MTLResourceID (*Send)(void *, void *, void *, uint64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(texture), (uint64_t)index).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_MTLResourceID, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(texture), (uint64_t)index).f0;
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLTextureViewPool_setTextureView_descriptor_atIndex__f0(void *obj, void *texture, void *descriptor, int64_t index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setTextureView:descriptor:atIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setTextureView:descriptor:atIndex:", setTextureView:descriptor:atIndex:);
   OBJC2_TRY
   typedef objc2_struct_MTLResourceID (*Send)(void *, void *, void *, void *, uint64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(texture), objc2_unwrap(descriptor), (uint64_t)index).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_MTLResourceID, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(texture), objc2_unwrap(descriptor), (uint64_t)index).f0;
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLTextureViewPool_setTextureViewFromBuffer_descriptor_offset_bytesPerRow_atIndex__f0(void *obj, void *buffer, void *descriptor, int64_t offset, int64_t bytes_per_row, int64_t index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setTextureViewFromBuffer:descriptor:offset:bytesPerRow:atIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setTextureViewFromBuffer:descriptor:offset:bytesPerRow:atIndex:", setTextureViewFromBuffer:descriptor:offset:bytesPerRow:atIndex:);
   OBJC2_TRY
   typedef objc2_struct_MTLResourceID (*Send)(void *, void *, void *, void *, uint64_t, uint64_t, uint64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(buffer), objc2_unwrap(descriptor), (uint64_t)offset, (uint64_t)bytes_per_row, (uint64_t)index).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_MTLResourceID, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(buffer), objc2_unwrap(descriptor), (uint64_t)offset, (uint64_t)bytes_per_row, (uint64_t)index).f0;
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4ArgumentTable_setResource_atBufferIndex_(void *obj, int64_t resource_id_f0, int64_t binding_index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setResource:atBufferIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setResource:atBufferIndex:", setResource:atBufferIndex:);
+  objc2_struct_MTLResourceID resource_id;
+  resource_id.f0 = resource_id_f0;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int64_t, uint64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, resource_id_f0, (uint64_t)binding_index);
+  typedef void (*Send)(void *, void *, objc2_struct_MTLResourceID, uint64_t);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, resource_id, (uint64_t)binding_index);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4ArgumentTable_setTexture_atIndex_(void *obj, int64_t resource_id_f0, int64_t binding_index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setTexture:atIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setTexture:atIndex:", setTexture:atIndex:);
+  objc2_struct_MTLResourceID resource_id;
+  resource_id.f0 = resource_id_f0;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int64_t, uint64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, resource_id_f0, (uint64_t)binding_index);
+  typedef void (*Send)(void *, void *, objc2_struct_MTLResourceID, uint64_t);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, resource_id, (uint64_t)binding_index);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4ArgumentTable_setSamplerState_atIndex_(void *obj, int64_t resource_id_f0, int64_t binding_index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setSamplerState:atIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setSamplerState:atIndex:", setSamplerState:atIndex:);
+  objc2_struct_MTLResourceID resource_id;
+  resource_id.f0 = resource_id_f0;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int64_t, uint64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, resource_id_f0, (uint64_t)binding_index);
+  typedef void (*Send)(void *, void *, objc2_struct_MTLResourceID, uint64_t);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, resource_id, (uint64_t)binding_index);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4ComputeCommandEncoder_dispatchThreads_threadsPerThreadgroup_(void *obj, int64_t threads_per_grid_f0, int64_t threads_per_grid_f1, int64_t threads_per_grid_f2, int64_t threads_per_threadgroup_f0, int64_t threads_per_threadgroup_f1, int64_t threads_per_threadgroup_f2) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("dispatchThreads:threadsPerThreadgroup:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("dispatchThreads:threadsPerThreadgroup:", dispatchThreads:threadsPerThreadgroup:);
   objc2_struct_MTLSize threads_per_grid;
   threads_per_grid.f0 = threads_per_grid_f0;
   threads_per_grid.f1 = threads_per_grid_f1;
@@ -4796,12 +3825,7 @@ void objc2_MTL4ComputeCommandEncoder_dispatchThreads_threadsPerThreadgroup_(void
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4ComputeCommandEncoder_dispatchThreadgroups_threadsPerThreadgroup_(void *obj, int64_t threadgroups_per_grid_f0, int64_t threadgroups_per_grid_f1, int64_t threadgroups_per_grid_f2, int64_t threads_per_threadgroup_f0, int64_t threads_per_threadgroup_f1, int64_t threads_per_threadgroup_f2) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("dispatchThreadgroups:threadsPerThreadgroup:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("dispatchThreadgroups:threadsPerThreadgroup:", dispatchThreadgroups:threadsPerThreadgroup:);
   objc2_struct_MTLSize threadgroups_per_grid;
   threadgroups_per_grid.f0 = threadgroups_per_grid_f0;
   threadgroups_per_grid.f1 = threadgroups_per_grid_f1;
@@ -4819,12 +3843,7 @@ void objc2_MTL4ComputeCommandEncoder_dispatchThreadgroups_threadsPerThreadgroup_
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4ComputeCommandEncoder_dispatchThreadgroupsWithIndirectBuffer_threadsPerThreadgroup_(void *obj, int64_t indirect_buffer, int64_t threads_per_threadgroup_f0, int64_t threads_per_threadgroup_f1, int64_t threads_per_threadgroup_f2) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("dispatchThreadgroupsWithIndirectBuffer:threadsPerThreadgroup:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("dispatchThreadgroupsWithIndirectBuffer:threadsPerThreadgroup:", dispatchThreadgroupsWithIndirectBuffer:threadsPerThreadgroup:);
   objc2_struct_MTLSize threads_per_threadgroup;
   threads_per_threadgroup.f0 = threads_per_threadgroup_f0;
   threads_per_threadgroup.f1 = threads_per_threadgroup_f1;
@@ -4838,12 +3857,7 @@ void objc2_MTL4ComputeCommandEncoder_dispatchThreadgroupsWithIndirectBuffer_thre
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4ComputeCommandEncoder_copyFromTexture_sourceSlice_sourceLevel_toTexture_destinationSlice_destinationLevel_sliceCount_levelCount_(void *obj, void *source_texture, int64_t source_slice, int64_t source_level, void *destination_texture, int64_t destination_slice, int64_t destination_level, int64_t slice_count, int64_t level_count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("copyFromTexture:sourceSlice:sourceLevel:toTexture:destinationSlice:destinationLevel:sliceCount:levelCount:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("copyFromTexture:sourceSlice:sourceLevel:toTexture:destinationSlice:destinationLevel:sliceCount:levelCount:", copyFromTexture:sourceSlice:sourceLevel:toTexture:destinationSlice:destinationLevel:sliceCount:levelCount:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t, uint64_t, void *, uint64_t, uint64_t, uint64_t, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(source_texture), (uint64_t)source_slice, (uint64_t)source_level, objc2_unwrap(destination_texture), (uint64_t)destination_slice, (uint64_t)destination_level, (uint64_t)slice_count, (uint64_t)level_count);
@@ -4853,12 +3867,7 @@ void objc2_MTL4ComputeCommandEncoder_copyFromTexture_sourceSlice_sourceLevel_toT
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4ComputeCommandEncoder_copyFromTexture_sourceSlice_sourceLevel_sourceOrigin_sourceSize_toTexture_destinationSlice_destinationLevel_destinationOrigin_(void *obj, void *source_texture, int64_t source_slice, int64_t source_level, int64_t source_origin_f0, int64_t source_origin_f1, int64_t source_origin_f2, int64_t source_size_f0, int64_t source_size_f1, int64_t source_size_f2, void *destination_texture, int64_t destination_slice, int64_t destination_level, int64_t destination_origin_f0, int64_t destination_origin_f1, int64_t destination_origin_f2) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("copyFromTexture:sourceSlice:sourceLevel:sourceOrigin:sourceSize:toTexture:destinationSlice:destinationLevel:destinationOrigin:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("copyFromTexture:sourceSlice:sourceLevel:sourceOrigin:sourceSize:toTexture:destinationSlice:destinationLevel:destinationOrigin:", copyFromTexture:sourceSlice:sourceLevel:sourceOrigin:sourceSize:toTexture:destinationSlice:destinationLevel:destinationOrigin:);
   objc2_struct_MTLOrigin source_origin;
   source_origin.f0 = source_origin_f0;
   source_origin.f1 = source_origin_f1;
@@ -4880,12 +3889,7 @@ void objc2_MTL4ComputeCommandEncoder_copyFromTexture_sourceSlice_sourceLevel_sou
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4ComputeCommandEncoder_copyFromTexture_sourceSlice_sourceLevel_sourceOrigin_sourceSize_toBuffer_destinationOffset_destinationBytesPerRow_destinationBytesPerImage_(void *obj, void *source_texture, int64_t source_slice, int64_t source_level, int64_t source_origin_f0, int64_t source_origin_f1, int64_t source_origin_f2, int64_t source_size_f0, int64_t source_size_f1, int64_t source_size_f2, void *destination_buffer, int64_t destination_offset, int64_t destination_bytes_per_row, int64_t destination_bytes_per_image) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("copyFromTexture:sourceSlice:sourceLevel:sourceOrigin:sourceSize:toBuffer:destinationOffset:destinationBytesPerRow:destinationBytesPerImage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("copyFromTexture:sourceSlice:sourceLevel:sourceOrigin:sourceSize:toBuffer:destinationOffset:destinationBytesPerRow:destinationBytesPerImage:", copyFromTexture:sourceSlice:sourceLevel:sourceOrigin:sourceSize:toBuffer:destinationOffset:destinationBytesPerRow:destinationBytesPerImage:);
   objc2_struct_MTLOrigin source_origin;
   source_origin.f0 = source_origin_f0;
   source_origin.f1 = source_origin_f1;
@@ -4903,12 +3907,7 @@ void objc2_MTL4ComputeCommandEncoder_copyFromTexture_sourceSlice_sourceLevel_sou
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4ComputeCommandEncoder_copyFromTexture_sourceSlice_sourceLevel_sourceOrigin_sourceSize_toBuffer_destinationOffset_destinationBytesPerRow_destinationBytesPerImage_options_(void *obj, void *source_texture, int64_t source_slice, int64_t source_level, int64_t source_origin_f0, int64_t source_origin_f1, int64_t source_origin_f2, int64_t source_size_f0, int64_t source_size_f1, int64_t source_size_f2, void *destination_buffer, int64_t destination_offset, int64_t destination_bytes_per_row, int64_t destination_bytes_per_image, int64_t options) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("copyFromTexture:sourceSlice:sourceLevel:sourceOrigin:sourceSize:toBuffer:destinationOffset:destinationBytesPerRow:destinationBytesPerImage:options:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("copyFromTexture:sourceSlice:sourceLevel:sourceOrigin:sourceSize:toBuffer:destinationOffset:destinationBytesPerRow:destinationBytesPerImage:options:", copyFromTexture:sourceSlice:sourceLevel:sourceOrigin:sourceSize:toBuffer:destinationOffset:destinationBytesPerRow:destinationBytesPerImage:options:);
   objc2_struct_MTLOrigin source_origin;
   source_origin.f0 = source_origin_f0;
   source_origin.f1 = source_origin_f1;
@@ -4926,12 +3925,7 @@ void objc2_MTL4ComputeCommandEncoder_copyFromTexture_sourceSlice_sourceLevel_sou
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4ComputeCommandEncoder_copyFromBuffer_sourceOffset_toBuffer_destinationOffset_size_(void *obj, void *source_buffer, int64_t source_offset, void *destination_buffer, int64_t destination_offset, int64_t size) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("copyFromBuffer:sourceOffset:toBuffer:destinationOffset:size:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("copyFromBuffer:sourceOffset:toBuffer:destinationOffset:size:", copyFromBuffer:sourceOffset:toBuffer:destinationOffset:size:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t, void *, uint64_t, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(source_buffer), (uint64_t)source_offset, objc2_unwrap(destination_buffer), (uint64_t)destination_offset, (uint64_t)size);
@@ -4941,12 +3935,7 @@ void objc2_MTL4ComputeCommandEncoder_copyFromBuffer_sourceOffset_toBuffer_destin
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4ComputeCommandEncoder_copyFromBuffer_sourceOffset_sourceBytesPerRow_sourceBytesPerImage_sourceSize_toTexture_destinationSlice_destinationLevel_destinationOrigin_(void *obj, void *source_buffer, int64_t source_offset, int64_t source_bytes_per_row, int64_t source_bytes_per_image, int64_t source_size_f0, int64_t source_size_f1, int64_t source_size_f2, void *destination_texture, int64_t destination_slice, int64_t destination_level, int64_t destination_origin_f0, int64_t destination_origin_f1, int64_t destination_origin_f2) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("copyFromBuffer:sourceOffset:sourceBytesPerRow:sourceBytesPerImage:sourceSize:toTexture:destinationSlice:destinationLevel:destinationOrigin:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("copyFromBuffer:sourceOffset:sourceBytesPerRow:sourceBytesPerImage:sourceSize:toTexture:destinationSlice:destinationLevel:destinationOrigin:", copyFromBuffer:sourceOffset:sourceBytesPerRow:sourceBytesPerImage:sourceSize:toTexture:destinationSlice:destinationLevel:destinationOrigin:);
   objc2_struct_MTLSize source_size;
   source_size.f0 = source_size_f0;
   source_size.f1 = source_size_f1;
@@ -4964,12 +3953,7 @@ void objc2_MTL4ComputeCommandEncoder_copyFromBuffer_sourceOffset_sourceBytesPerR
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4ComputeCommandEncoder_copyFromBuffer_sourceOffset_sourceBytesPerRow_sourceBytesPerImage_sourceSize_toTexture_destinationSlice_destinationLevel_destinationOrigin_options_(void *obj, void *source_buffer, int64_t source_offset, int64_t source_bytes_per_row, int64_t source_bytes_per_image, int64_t source_size_f0, int64_t source_size_f1, int64_t source_size_f2, void *destination_texture, int64_t destination_slice, int64_t destination_level, int64_t destination_origin_f0, int64_t destination_origin_f1, int64_t destination_origin_f2, int64_t options) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("copyFromBuffer:sourceOffset:sourceBytesPerRow:sourceBytesPerImage:sourceSize:toTexture:destinationSlice:destinationLevel:destinationOrigin:options:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("copyFromBuffer:sourceOffset:sourceBytesPerRow:sourceBytesPerImage:sourceSize:toTexture:destinationSlice:destinationLevel:destinationOrigin:options:", copyFromBuffer:sourceOffset:sourceBytesPerRow:sourceBytesPerImage:sourceSize:toTexture:destinationSlice:destinationLevel:destinationOrigin:options:);
   objc2_struct_MTLSize source_size;
   source_size.f0 = source_size_f0;
   source_size.f1 = source_size_f1;
@@ -4987,12 +3971,7 @@ void objc2_MTL4ComputeCommandEncoder_copyFromBuffer_sourceOffset_sourceBytesPerR
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4ComputeCommandEncoder_copyFromTensor_sourceOrigin_sourceDimensions_sourcePlane_toTensor_destinationOrigin_destinationDimensions_destinationPlane_(void *obj, void *source_tensor, void *source_origin, void *source_dimensions, int64_t source_plane, void *destination_tensor, void *destination_origin, void *destination_dimensions, int64_t destination_plane) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("copyFromTensor:sourceOrigin:sourceDimensions:sourcePlane:toTensor:destinationOrigin:destinationDimensions:destinationPlane:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("copyFromTensor:sourceOrigin:sourceDimensions:sourcePlane:toTensor:destinationOrigin:destinationDimensions:destinationPlane:", copyFromTensor:sourceOrigin:sourceDimensions:sourcePlane:toTensor:destinationOrigin:destinationDimensions:destinationPlane:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, int64_t, void *, void *, void *, int64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(source_tensor), objc2_unwrap(source_origin), objc2_unwrap(source_dimensions), source_plane, objc2_unwrap(destination_tensor), objc2_unwrap(destination_origin), objc2_unwrap(destination_dimensions), destination_plane);
@@ -5002,87 +3981,72 @@ void objc2_MTL4ComputeCommandEncoder_copyFromTensor_sourceOrigin_sourceDimension
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4ComputeCommandEncoder_fillBuffer_range_value_(void *obj, void *buffer, int64_t range_location, int64_t range_length, int32_t value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("fillBuffer:range:value:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("fillBuffer:range:value:", fillBuffer:range:value:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void *, int64_t, int64_t, int32_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(buffer), range_location, range_length, value);
+  typedef void (*Send)(void *, void *, void *, objc2_struct__NSRange, int32_t);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(buffer), range, value);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4ComputeCommandEncoder_copyIndirectCommandBuffer_sourceRange_destination_destinationIndex_(void *obj, void *source, int64_t source_range_location, int64_t source_range_length, void *destination, int64_t destination_index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("copyIndirectCommandBuffer:sourceRange:destination:destinationIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("copyIndirectCommandBuffer:sourceRange:destination:destinationIndex:", copyIndirectCommandBuffer:sourceRange:destination:destinationIndex:);
+  objc2_struct__NSRange source_range;
+  source_range.location = source_range_location;
+  source_range.length = source_range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void *, int64_t, int64_t, void *, uint64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(source), source_range_location, source_range_length, objc2_unwrap(destination), (uint64_t)destination_index);
+  typedef void (*Send)(void *, void *, void *, objc2_struct__NSRange, void *, uint64_t);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(source), source_range, objc2_unwrap(destination), (uint64_t)destination_index);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4ComputeCommandEncoder_buildAccelerationStructure_descriptor_scratchBuffer_(void *obj, void *acceleration_structure, void *descriptor, int64_t scratch_buffer_location, int64_t scratch_buffer_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("buildAccelerationStructure:descriptor:scratchBuffer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("buildAccelerationStructure:descriptor:scratchBuffer:", buildAccelerationStructure:descriptor:scratchBuffer:);
+  objc2_struct_MTL4BufferRange scratch_buffer;
+  scratch_buffer.location = scratch_buffer_location;
+  scratch_buffer.length = scratch_buffer_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void *, void *, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(acceleration_structure), objc2_unwrap(descriptor), scratch_buffer_location, scratch_buffer_length);
+  typedef void (*Send)(void *, void *, void *, void *, objc2_struct_MTL4BufferRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(acceleration_structure), objc2_unwrap(descriptor), scratch_buffer);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4ComputeCommandEncoder_refitAccelerationStructure_descriptor_destination_scratchBuffer_(void *obj, void *source_acceleration_structure, void *descriptor, void *destination_acceleration_structure, int64_t scratch_buffer_location, int64_t scratch_buffer_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("refitAccelerationStructure:descriptor:destination:scratchBuffer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("refitAccelerationStructure:descriptor:destination:scratchBuffer:", refitAccelerationStructure:descriptor:destination:scratchBuffer:);
+  objc2_struct_MTL4BufferRange scratch_buffer;
+  scratch_buffer.location = scratch_buffer_location;
+  scratch_buffer.length = scratch_buffer_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void *, void *, void *, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(source_acceleration_structure), objc2_unwrap(descriptor), objc2_unwrap(destination_acceleration_structure), scratch_buffer_location, scratch_buffer_length);
+  typedef void (*Send)(void *, void *, void *, void *, void *, objc2_struct_MTL4BufferRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(source_acceleration_structure), objc2_unwrap(descriptor), objc2_unwrap(destination_acceleration_structure), scratch_buffer);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4ComputeCommandEncoder_refitAccelerationStructure_descriptor_destination_scratchBuffer_options_(void *obj, void *source_acceleration_structure, void *descriptor, void *destination_acceleration_structure, int64_t scratch_buffer_location, int64_t scratch_buffer_length, int64_t options) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("refitAccelerationStructure:descriptor:destination:scratchBuffer:options:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("refitAccelerationStructure:descriptor:destination:scratchBuffer:options:", refitAccelerationStructure:descriptor:destination:scratchBuffer:options:);
+  objc2_struct_MTL4BufferRange scratch_buffer;
+  scratch_buffer.location = scratch_buffer_location;
+  scratch_buffer.length = scratch_buffer_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void *, void *, void *, int64_t, int64_t, uint64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(source_acceleration_structure), objc2_unwrap(descriptor), objc2_unwrap(destination_acceleration_structure), scratch_buffer_location, scratch_buffer_length, (uint64_t)options);
+  typedef void (*Send)(void *, void *, void *, void *, void *, objc2_struct_MTL4BufferRange, uint64_t);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(source_acceleration_structure), objc2_unwrap(descriptor), objc2_unwrap(destination_acceleration_structure), scratch_buffer, (uint64_t)options);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4ComputeCommandEncoder_writeTimestampWithGranularity_intoHeap_atIndex_(void *obj, int64_t granularity, void *counter_heap, int64_t index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("writeTimestampWithGranularity:intoHeap:atIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("writeTimestampWithGranularity:intoHeap:atIndex:", writeTimestampWithGranularity:intoHeap:atIndex:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, void *, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, granularity, objc2_unwrap(counter_heap), (uint64_t)index);
@@ -5092,12 +4056,7 @@ void objc2_MTL4ComputeCommandEncoder_writeTimestampWithGranularity_intoHeap_atIn
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MTLTensorExtents_initWithRank_values_(void *obj, int64_t rank, void *values) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithRank:values:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithRank:values:", initWithRank:values:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, (uint64_t)rank, values), OBJC2_FAMILY_INIT);
@@ -5113,15 +4072,10 @@ void *objc2_MTLTextureDescriptor_texture2DDescriptorWithPixelFormat_width_height
     objc2_c_ = (void *)objc_getClass("MTLTextureDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("texture2DDescriptorWithPixelFormat:width:height:mipmapped:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("texture2DDescriptorWithPixelFormat:width:height:mipmapped:", texture2DDescriptorWithPixelFormat:width:height:mipmapped:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, uint64_t, uint64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)pixel_format, (uint64_t)width, (uint64_t)height, (objc2_BOOL)mipmapped), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)pixel_format, (uint64_t)width, (uint64_t)height, (objc2_BOOL)(mipmapped != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -5134,37 +4088,32 @@ void *objc2_MTLTextureDescriptor_textureCubeDescriptorWithPixelFormat_size_mipma
     objc2_c_ = (void *)objc_getClass("MTLTextureDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("textureCubeDescriptorWithPixelFormat:size:mipmapped:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("textureCubeDescriptorWithPixelFormat:size:mipmapped:", textureCubeDescriptorWithPixelFormat:size:mipmapped:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, uint64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)pixel_format, (uint64_t)size, (objc2_BOOL)mipmapped), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)pixel_format, (uint64_t)size, (objc2_BOOL)(mipmapped != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_MTLTextureDescriptor_swizzle_f0(void *obj) {
-  return (int32_t)objc2_send_struct_anon_CCCC(obj, "swizzle").f0;
+  return (int32_t)objc2_send_struct_anon_CCCC(obj, OBJC2_SEL("swizzle", swizzle)).f0;
 }
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_MTLTextureDescriptor_swizzle_f1(void *obj) {
-  return (int32_t)objc2_send_struct_anon_CCCC(obj, "swizzle").f1;
+  return (int32_t)objc2_send_struct_anon_CCCC(obj, OBJC2_SEL("swizzle", swizzle)).f1;
 }
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_MTLTextureDescriptor_swizzle_f2(void *obj) {
-  return (int32_t)objc2_send_struct_anon_CCCC(obj, "swizzle").f2;
+  return (int32_t)objc2_send_struct_anon_CCCC(obj, OBJC2_SEL("swizzle", swizzle)).f2;
 }
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_MTLTextureDescriptor_swizzle_f3(void *obj) {
-  return (int32_t)objc2_send_struct_anon_CCCC(obj, "swizzle").f3;
+  return (int32_t)objc2_send_struct_anon_CCCC(obj, OBJC2_SEL("swizzle", swizzle)).f3;
 }
 
 MOONBIT_FFI_EXPORT
@@ -5172,7 +4121,7 @@ int32_t objc2_MTLTextureDescriptor_swizzle_pack(void *obj) {
   objc2_set_lane_i64(1, 0);
   objc2_set_lane_i64(2, 0);
   objc2_set_lane_i64(3, 0);
-  objc2_struct_anon_CCCC s = objc2_send_struct_anon_CCCC(obj, "swizzle");
+  objc2_struct_anon_CCCC s = objc2_send_struct_anon_CCCC(obj, OBJC2_SEL("swizzle", swizzle));
   objc2_set_lane_i64(1, (int64_t)(int32_t)((int32_t)s.f1));
   objc2_set_lane_i64(2, (int64_t)(int32_t)((int32_t)s.f2));
   objc2_set_lane_i64(3, (int64_t)(int32_t)((int32_t)s.f3));
@@ -5182,28 +4131,28 @@ int32_t objc2_MTLTextureDescriptor_swizzle_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLTextureDescriptor_setSwizzle_(void *obj, int32_t f0, int32_t f1, int32_t f2, int32_t f3) {
-  objc2_send_void_struct_anon_CCCC(obj, "setSwizzle:", f0, f1, f2, f3);
+  objc2_send_void_struct_anon_CCCC(obj, OBJC2_SEL("setSwizzle:", setSwizzle:), f0, f1, f2, f3);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_MTLTextureViewDescriptor_swizzle_f0(void *obj) {
-  return (int32_t)objc2_send_struct_anon_CCCC(obj, "swizzle").f0;
+  return (int32_t)objc2_send_struct_anon_CCCC(obj, OBJC2_SEL("swizzle", swizzle)).f0;
 }
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_MTLTextureViewDescriptor_swizzle_f1(void *obj) {
-  return (int32_t)objc2_send_struct_anon_CCCC(obj, "swizzle").f1;
+  return (int32_t)objc2_send_struct_anon_CCCC(obj, OBJC2_SEL("swizzle", swizzle)).f1;
 }
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_MTLTextureViewDescriptor_swizzle_f2(void *obj) {
-  return (int32_t)objc2_send_struct_anon_CCCC(obj, "swizzle").f2;
+  return (int32_t)objc2_send_struct_anon_CCCC(obj, OBJC2_SEL("swizzle", swizzle)).f2;
 }
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_MTLTextureViewDescriptor_swizzle_f3(void *obj) {
-  return (int32_t)objc2_send_struct_anon_CCCC(obj, "swizzle").f3;
+  return (int32_t)objc2_send_struct_anon_CCCC(obj, OBJC2_SEL("swizzle", swizzle)).f3;
 }
 
 MOONBIT_FFI_EXPORT
@@ -5211,7 +4160,7 @@ int32_t objc2_MTLTextureViewDescriptor_swizzle_pack(void *obj) {
   objc2_set_lane_i64(1, 0);
   objc2_set_lane_i64(2, 0);
   objc2_set_lane_i64(3, 0);
-  objc2_struct_anon_CCCC s = objc2_send_struct_anon_CCCC(obj, "swizzle");
+  objc2_struct_anon_CCCC s = objc2_send_struct_anon_CCCC(obj, OBJC2_SEL("swizzle", swizzle));
   objc2_set_lane_i64(1, (int64_t)(int32_t)((int32_t)s.f1));
   objc2_set_lane_i64(2, (int64_t)(int32_t)((int32_t)s.f2));
   objc2_set_lane_i64(3, (int64_t)(int32_t)((int32_t)s.f3));
@@ -5221,33 +4170,26 @@ int32_t objc2_MTLTextureViewDescriptor_swizzle_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLTextureViewDescriptor_setSwizzle_(void *obj, int32_t f0, int32_t f1, int32_t f2, int32_t f3) {
-  objc2_send_void_struct_anon_CCCC(obj, "setSwizzle:", f0, f1, f2, f3);
+  objc2_send_void_struct_anon_CCCC(obj, OBJC2_SEL("setSwizzle:", setSwizzle:), f0, f1, f2, f3);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLFunctionConstantValues_setConstantValues_type_withRange_(void *obj, void *values, int64_t type_, int64_t range_location, int64_t range_length) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setConstantValues:type:withRange:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setConstantValues:type:withRange:", setConstantValues:type:withRange:);
+  objc2_struct__NSRange range;
+  range.location = range_location;
+  range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void *, uint64_t, int64_t, int64_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, values, (uint64_t)type_, range_location, range_length);
+  typedef void (*Send)(void *, void *, void *, uint64_t, objc2_struct__NSRange);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, values, (uint64_t)type_, range);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLFunctionConstantValues_setConstantValue_type_withName_(void *obj, void *value, int64_t type_, void *name) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setConstantValue:type:withName:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setConstantValue:type:withName:", setConstantValue:type:withName:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value, (uint64_t)type_, objc2_unwrap(name));
@@ -5257,12 +4199,7 @@ void objc2_MTLFunctionConstantValues_setConstantValue_type_withName_(void *obj, 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderPassDescriptor_setSamplePositions_count_(void *obj, double *positions_d, int64_t *positions_i, int64_t positions_n, int64_t count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setSamplePositions:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setSamplePositions:count:", setSamplePositions:count:);
   objc2_struct_anon2f *positions __attribute__((cleanup(objc2_free_cleanup))) = positions_n < 0 ? NULL : (objc2_struct_anon2f *)calloc((size_t)(positions_n > 0 ? positions_n : 1), sizeof(objc2_struct_anon2f));
   for (int64_t positions_k = 0; positions_k < positions_n; positions_k++) {
     positions[positions_k].x = (float)positions_d[positions_k * 2 + 0];
@@ -5277,12 +4214,7 @@ void objc2_MTLRenderPassDescriptor_setSamplePositions_count_(void *obj, double *
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTLRenderPassDescriptor_getSamplePositions_count_(void *obj, void *positions, int64_t count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getSamplePositions:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getSamplePositions:count:", getSamplePositions:count:);
   OBJC2_TRY
   typedef uint64_t (*Send)(void *, void *, void *, uint64_t);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, positions, (uint64_t)count);
@@ -5292,12 +4224,7 @@ int64_t objc2_MTLRenderPassDescriptor_getSamplePositions_count_(void *obj, void 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MTLRasterizationRateLayerDescriptor_initWithSampleCount_(void *obj, int64_t sample_count_f0, int64_t sample_count_f1, int64_t sample_count_f2) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithSampleCount:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithSampleCount:", initWithSampleCount:);
   objc2_struct_MTLSize sample_count;
   sample_count.f0 = sample_count_f0;
   sample_count.f1 = sample_count_f1;
@@ -5311,12 +4238,7 @@ void *objc2_MTLRasterizationRateLayerDescriptor_initWithSampleCount_(void *obj, 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MTLRasterizationRateLayerDescriptor_initWithSampleCount_horizontal_vertical_(void *obj, int64_t sample_count_f0, int64_t sample_count_f1, int64_t sample_count_f2, double *horizontal_d, int64_t *horizontal_i, int64_t horizontal_n, double *vertical_d, int64_t *vertical_i, int64_t vertical_n) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithSampleCount:horizontal:vertical:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithSampleCount:horizontal:vertical:", initWithSampleCount:horizontal:vertical:);
   objc2_struct_MTLSize sample_count;
   sample_count.f0 = sample_count_f0;
   sample_count.f1 = sample_count_f1;
@@ -5344,19 +4266,14 @@ void *objc2_MTLRasterizationRateMapDescriptor_rasterizationRateMapDescriptorWith
     objc2_c_ = (void *)objc_getClass("MTLRasterizationRateMapDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rasterizationRateMapDescriptorWithScreenSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rasterizationRateMapDescriptorWithScreenSize:", rasterizationRateMapDescriptorWithScreenSize:);
   objc2_struct_MTLSize screen_size;
   screen_size.f0 = screen_size_f0;
   screen_size.f1 = screen_size_f1;
   screen_size.f2 = screen_size_f2;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, objc2_struct_MTLSize);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, screen_size), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, screen_size)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -5369,19 +4286,14 @@ void *objc2_MTLRasterizationRateMapDescriptor_rasterizationRateMapDescriptorWith
     objc2_c_ = (void *)objc_getClass("MTLRasterizationRateMapDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rasterizationRateMapDescriptorWithScreenSize:layer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rasterizationRateMapDescriptorWithScreenSize:layer:", rasterizationRateMapDescriptorWithScreenSize:layer:);
   objc2_struct_MTLSize screen_size;
   screen_size.f0 = screen_size_f0;
   screen_size.f1 = screen_size_f1;
   screen_size.f2 = screen_size_f2;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, objc2_struct_MTLSize, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, screen_size, objc2_unwrap(layer)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, screen_size, objc2_unwrap(layer))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -5394,12 +4306,7 @@ void *objc2_MTLRasterizationRateMapDescriptor_rasterizationRateMapDescriptorWith
     objc2_c_ = (void *)objc_getClass("MTLRasterizationRateMapDescriptor");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rasterizationRateMapDescriptorWithScreenSize:layerCount:layers:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rasterizationRateMapDescriptorWithScreenSize:layerCount:layers:", rasterizationRateMapDescriptorWithScreenSize:layerCount:layers:);
   objc2_struct_MTLSize screen_size;
   screen_size.f0 = screen_size_f0;
   screen_size.f1 = screen_size_f1;
@@ -5410,19 +4317,14 @@ void *objc2_MTLRasterizationRateMapDescriptor_rasterizationRateMapDescriptorWith
   }
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, objc2_struct_MTLSize, uint64_t, void **);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, screen_size, (uint64_t)layer_count, layers_ids), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, screen_size, (uint64_t)layer_count, layers_ids)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MTL4RenderPassDescriptor_setSamplePositions_count_(void *obj, double *positions_d, int64_t *positions_i, int64_t positions_n, int64_t count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setSamplePositions:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setSamplePositions:count:", setSamplePositions:count:);
   objc2_struct_anon2f *positions __attribute__((cleanup(objc2_free_cleanup))) = positions_n < 0 ? NULL : (objc2_struct_anon2f *)calloc((size_t)(positions_n > 0 ? positions_n : 1), sizeof(objc2_struct_anon2f));
   for (int64_t positions_k = 0; positions_k < positions_n; positions_k++) {
     positions[positions_k].x = (float)positions_d[positions_k * 2 + 0];
@@ -5437,12 +4339,7 @@ void objc2_MTL4RenderPassDescriptor_setSamplePositions_count_(void *obj, double 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_MTL4RenderPassDescriptor_getSamplePositions_count_(void *obj, void *positions, int64_t count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("getSamplePositions:count:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("getSamplePositions:count:", getSamplePositions:count:);
   OBJC2_TRY
   typedef uint64_t (*Send)(void *, void *, void *, uint64_t);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, positions, (uint64_t)count);

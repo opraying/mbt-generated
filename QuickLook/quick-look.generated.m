@@ -17,20 +17,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -58,13 +89,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_ERR_VOID }
 #define OBJC2_END_CATCH_ZERO(ty) }
 #define OBJC2_END_CATCH_VOID }
-#endif
-
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
 #endif
 
 typedef struct {
@@ -183,9 +207,9 @@ static void *objc2_wk_QLThumbnailRequestSetImageWithData;
 #define QLThumbnailRequestSetImageWithData ((void (*)(void *thumbnail, void *data, void *properties))objc2_weak_symbol(&objc2_wk_QLThumbnailRequestSetImageWithData, "QLThumbnailRequestSetImageWithData", (void *)objc2_na_QLThumbnailRequestSetImageWithData))
 ///|
 /* QLThumbnailRequestCreateContext: not on every platform; resolved at run time. */
-static void *objc2_na_QLThumbnailRequestCreateContext(void *thumbnail, double size_f0, double size_f1, int32_t is_bitmap, void *properties) { void * objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static void *objc2_na_QLThumbnailRequestCreateContext(void *thumbnail, objc2_struct_CGSize size, int32_t is_bitmap, void *properties) { void * objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_QLThumbnailRequestCreateContext;
-#define QLThumbnailRequestCreateContext ((void * (*)(void *thumbnail, double size_f0, double size_f1, int32_t is_bitmap, void *properties))objc2_weak_symbol(&objc2_wk_QLThumbnailRequestCreateContext, "QLThumbnailRequestCreateContext", (void *)objc2_na_QLThumbnailRequestCreateContext))
+#define QLThumbnailRequestCreateContext ((void * (*)(void *thumbnail, objc2_struct_CGSize size, int32_t is_bitmap, void *properties))objc2_weak_symbol(&objc2_wk_QLThumbnailRequestCreateContext, "QLThumbnailRequestCreateContext", (void *)objc2_na_QLThumbnailRequestCreateContext))
 ///|
 /* QLThumbnailRequestFlushContext: not on every platform; resolved at run time. */
 static void objc2_na_QLThumbnailRequestFlushContext(void *thumbnail, void *context) {}
@@ -263,9 +287,9 @@ static void *objc2_wk_QLPreviewRequestSetURLRepresentation;
 #define QLPreviewRequestSetURLRepresentation ((void (*)(void *preview, void *url, void *content_type_uti, void *properties))objc2_weak_symbol(&objc2_wk_QLPreviewRequestSetURLRepresentation, "QLPreviewRequestSetURLRepresentation", (void *)objc2_na_QLPreviewRequestSetURLRepresentation))
 ///|
 /* QLPreviewRequestCreateContext: not on every platform; resolved at run time. */
-static void *objc2_na_QLPreviewRequestCreateContext(void *preview, double size_f0, double size_f1, int32_t is_bitmap, void *properties) { void * objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static void *objc2_na_QLPreviewRequestCreateContext(void *preview, objc2_struct_CGSize size, int32_t is_bitmap, void *properties) { void * objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_QLPreviewRequestCreateContext;
-#define QLPreviewRequestCreateContext ((void * (*)(void *preview, double size_f0, double size_f1, int32_t is_bitmap, void *properties))objc2_weak_symbol(&objc2_wk_QLPreviewRequestCreateContext, "QLPreviewRequestCreateContext", (void *)objc2_na_QLPreviewRequestCreateContext))
+#define QLPreviewRequestCreateContext ((void * (*)(void *preview, objc2_struct_CGSize size, int32_t is_bitmap, void *properties))objc2_weak_symbol(&objc2_wk_QLPreviewRequestCreateContext, "QLPreviewRequestCreateContext", (void *)objc2_na_QLPreviewRequestCreateContext))
 ///|
 /* QLPreviewRequestCreatePDFContext: not on every platform; resolved at run time. */
 static void *objc2_na_QLPreviewRequestCreatePDFContext(void *preview, void *media_box, void *auxiliary_info, void *properties) { void * objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -278,9 +302,9 @@ static void *objc2_wk_QLPreviewRequestFlushContext;
 #define QLPreviewRequestFlushContext ((void (*)(void *preview, void *context))objc2_weak_symbol(&objc2_wk_QLPreviewRequestFlushContext, "QLPreviewRequestFlushContext", (void *)objc2_na_QLPreviewRequestFlushContext))
 ///|
 /* QLThumbnailImageCreate: not on every platform; resolved at run time. */
-static void *objc2_na_QLThumbnailImageCreate(void *allocator, void *url, double max_thumbnail_size_f0, double max_thumbnail_size_f1, void *options) { void * objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static void *objc2_na_QLThumbnailImageCreate(void *allocator, void *url, objc2_struct_CGSize max_thumbnail_size, void *options) { void * objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_QLThumbnailImageCreate;
-#define QLThumbnailImageCreate ((void * (*)(void *allocator, void *url, double max_thumbnail_size_f0, double max_thumbnail_size_f1, void *options))objc2_weak_symbol(&objc2_wk_QLThumbnailImageCreate, "QLThumbnailImageCreate", (void *)objc2_na_QLThumbnailImageCreate))
+#define QLThumbnailImageCreate ((void * (*)(void *allocator, void *url, objc2_struct_CGSize max_thumbnail_size, void *options))objc2_weak_symbol(&objc2_wk_QLThumbnailImageCreate, "QLThumbnailImageCreate", (void *)objc2_na_QLThumbnailImageCreate))
 ///|
 /* QLThumbnailGetTypeID: not on every platform; resolved at run time. */
 static int64_t objc2_na_QLThumbnailGetTypeID(void) { int64_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -288,9 +312,9 @@ static void *objc2_wk_QLThumbnailGetTypeID;
 #define QLThumbnailGetTypeID ((int64_t (*)(void))objc2_weak_symbol(&objc2_wk_QLThumbnailGetTypeID, "QLThumbnailGetTypeID", (void *)objc2_na_QLThumbnailGetTypeID))
 ///|
 /* QLThumbnailCreate: not on every platform; resolved at run time. */
-static void *objc2_na_QLThumbnailCreate(void *allocator, void *url, double max_thumbnail_size_f0, double max_thumbnail_size_f1, void *options) { void * objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static void *objc2_na_QLThumbnailCreate(void *allocator, void *url, objc2_struct_CGSize max_thumbnail_size, void *options) { void * objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_QLThumbnailCreate;
-#define QLThumbnailCreate ((void * (*)(void *allocator, void *url, double max_thumbnail_size_f0, double max_thumbnail_size_f1, void *options))objc2_weak_symbol(&objc2_wk_QLThumbnailCreate, "QLThumbnailCreate", (void *)objc2_na_QLThumbnailCreate))
+#define QLThumbnailCreate ((void * (*)(void *allocator, void *url, objc2_struct_CGSize max_thumbnail_size, void *options))objc2_weak_symbol(&objc2_wk_QLThumbnailCreate, "QLThumbnailCreate", (void *)objc2_na_QLThumbnailCreate))
 ///|
 /* QLThumbnailCopyDocumentURL: not on every platform; resolved at run time. */
 static void *objc2_na_QLThumbnailCopyDocumentURL(void *thumbnail) { void * objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -336,79 +360,54 @@ static void *objc2_wk_QLThumbnailIsCancelled;
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_QLPreviewControllerDelegate_previewController_frameForPreviewItem_inSourceView__f0(void *obj, void *controller, void *item, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("previewController:frameForPreviewItem:inSourceView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("previewController:frameForPreviewItem:inSourceView:", previewController:frameForPreviewItem:inSourceView:);
   void *out_slot_0 = objc2_unwrap(view);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, void *, void *, void **);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(controller), objc2_unwrap(item), &out_slot_0).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(controller), objc2_unwrap(item), &out_slot_0).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_QLPreviewControllerDelegate_previewController_frameForPreviewItem_inSourceView__f1(void *obj, void *controller, void *item, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("previewController:frameForPreviewItem:inSourceView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("previewController:frameForPreviewItem:inSourceView:", previewController:frameForPreviewItem:inSourceView:);
   void *out_slot_0 = objc2_unwrap(view);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, void *, void *, void **);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(controller), objc2_unwrap(item), &out_slot_0).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(controller), objc2_unwrap(item), &out_slot_0).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_QLPreviewControllerDelegate_previewController_frameForPreviewItem_inSourceView__f2(void *obj, void *controller, void *item, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("previewController:frameForPreviewItem:inSourceView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("previewController:frameForPreviewItem:inSourceView:", previewController:frameForPreviewItem:inSourceView:);
   void *out_slot_0 = objc2_unwrap(view);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, void *, void *, void **);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(controller), objc2_unwrap(item), &out_slot_0).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(controller), objc2_unwrap(item), &out_slot_0).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_QLPreviewControllerDelegate_previewController_frameForPreviewItem_inSourceView__f3(void *obj, void *controller, void *item, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("previewController:frameForPreviewItem:inSourceView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("previewController:frameForPreviewItem:inSourceView:", previewController:frameForPreviewItem:inSourceView:);
   void *out_slot_0 = objc2_unwrap(view);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, void *, void *, void **);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(controller), objc2_unwrap(item), &out_slot_0).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(controller), objc2_unwrap(item), &out_slot_0).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_QLPreviewControllerDelegate_previewController_frameForPreviewItem_inSourceView__pack(void *obj, void *controller, void *item, void *view) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("previewController:frameForPreviewItem:inSourceView:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("previewController:frameForPreviewItem:inSourceView:", previewController:frameForPreviewItem:inSourceView:);
   void *out_slot_0 = objc2_unwrap(view);
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, void *, void *, void **);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(controller), objc2_unwrap(item), &out_slot_0);
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, objc2_unwrap(controller), objc2_unwrap(item), &out_slot_0);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -420,12 +419,7 @@ double objc2_QLPreviewControllerDelegate_previewController_frameForPreviewItem_i
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_QLPreviewControllerDelegate_previewController_transitionImageForPreviewItem_contentRect_(void *obj, void *controller, void *item) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("previewController:transitionImageForPreviewItem:contentRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("previewController:transitionImageForPreviewItem:contentRect:", previewController:transitionImageForPreviewItem:contentRect:);
   objc2_struct_CGRect content_rect;
   __builtin_memset(&content_rect, 0, sizeof(content_rect));
   objc2_set_lane_f64(0, content_rect.f0);
@@ -434,57 +428,51 @@ void *objc2_QLPreviewControllerDelegate_previewController_transitionImageForPrev
   objc2_set_lane_f64(3, content_rect.f3);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(controller), objc2_unwrap(item), (void *)&content_rect);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(controller), objc2_unwrap(item), (void *)&content_rect));
   objc2_set_lane_f64(0, content_rect.f0);
   objc2_set_lane_f64(1, content_rect.f1);
   objc2_set_lane_f64(2, content_rect.f2);
   objc2_set_lane_f64(3, content_rect.f3);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_QLPreviewReply_initWithContextSize_isBitmap_drawingBlock_(void *obj, double context_size_f0, double context_size_f1, int32_t is_bitmap, void *drawing_block) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithContextSize:isBitmap:drawingBlock:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithContextSize:isBitmap:drawingBlock:", initWithContextSize:isBitmap:drawingBlock:);
+  objc2_struct_CGSize context_size;
+  context_size.f0 = context_size_f0;
+  context_size.f1 = context_size_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, double, double, objc2_BOOL, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, context_size_f0, context_size_f1, (objc2_BOOL)is_bitmap, objc2_unwrap(drawing_block)), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, objc2_struct_CGSize, objc2_BOOL, void *);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, context_size, (objc2_BOOL)(is_bitmap != 0), objc2_unwrap(drawing_block)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_QLPreviewReply_initWithDataOfContentType_contentSize_dataCreationBlock_(void *obj, void *content_type, double content_size_f0, double content_size_f1, void *data_creation_block) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithDataOfContentType:contentSize:dataCreationBlock:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithDataOfContentType:contentSize:dataCreationBlock:", initWithDataOfContentType:contentSize:dataCreationBlock:);
+  objc2_struct_CGSize content_size;
+  content_size.f0 = content_size_f0;
+  content_size.f1 = content_size_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, double, double, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(content_type), content_size_f0, content_size_f1, objc2_unwrap(data_creation_block)), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, void *, objc2_struct_CGSize, void *);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(content_type), content_size, objc2_unwrap(data_creation_block)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_QLPreviewReply_initForPDFWithPageSize_documentCreationBlock_(void *obj, double default_page_size_f0, double default_page_size_f1, void *document_creation_block) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initForPDFWithPageSize:documentCreationBlock:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initForPDFWithPageSize:documentCreationBlock:", initForPDFWithPageSize:documentCreationBlock:);
+  objc2_struct_CGSize default_page_size;
+  default_page_size.f0 = default_page_size_f0;
+  default_page_size.f1 = default_page_size_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, double, double, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, default_page_size_f0, default_page_size_f1, objc2_unwrap(document_creation_block)), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, objc2_struct_CGSize, void *);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, default_page_size, objc2_unwrap(document_creation_block)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -564,7 +552,10 @@ void objc2_QLThumbnailRequestSetImageWithData(void *thumbnail, void *data, void 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_QLThumbnailRequestCreateContext(void *thumbnail, double size_f0, double size_f1, int32_t is_bitmap, void *properties) {
-  return QLThumbnailRequestCreateContext(thumbnail, size_f0, size_f1, is_bitmap, properties);
+  objc2_struct_CGSize size;
+  size.f0 = size_f0;
+  size.f1 = size_f1;
+  return QLThumbnailRequestCreateContext(thumbnail, size, is_bitmap, properties);
 }
 
 ///|
@@ -660,7 +651,10 @@ void objc2_QLPreviewRequestSetURLRepresentation(void *preview, void *url, void *
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_QLPreviewRequestCreateContext(void *preview, double size_f0, double size_f1, int32_t is_bitmap, void *properties) {
-  return QLPreviewRequestCreateContext(preview, size_f0, size_f1, is_bitmap, properties);
+  objc2_struct_CGSize size;
+  size.f0 = size_f0;
+  size.f1 = size_f1;
+  return QLPreviewRequestCreateContext(preview, size, is_bitmap, properties);
 }
 
 ///|
@@ -683,7 +677,10 @@ void objc2_QLPreviewRequestFlushContext(void *preview, void *context) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_QLThumbnailImageCreate(void *allocator, void *url, double max_thumbnail_size_f0, double max_thumbnail_size_f1, void *options) {
-  return QLThumbnailImageCreate(allocator, url, max_thumbnail_size_f0, max_thumbnail_size_f1, options);
+  objc2_struct_CGSize max_thumbnail_size;
+  max_thumbnail_size.f0 = max_thumbnail_size_f0;
+  max_thumbnail_size.f1 = max_thumbnail_size_f1;
+  return QLThumbnailImageCreate(allocator, url, max_thumbnail_size, options);
 }
 
 ///|
@@ -695,7 +692,10 @@ int64_t objc2_QLThumbnailGetTypeID(void) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_QLThumbnailCreate(void *allocator, void *url, double max_thumbnail_size_f0, double max_thumbnail_size_f1, void *options) {
-  return QLThumbnailCreate(allocator, url, max_thumbnail_size_f0, max_thumbnail_size_f1, options);
+  objc2_struct_CGSize max_thumbnail_size;
+  max_thumbnail_size.f0 = max_thumbnail_size_f0;
+  max_thumbnail_size.f1 = max_thumbnail_size_f1;
+  return QLThumbnailCreate(allocator, url, max_thumbnail_size, options);
 }
 
 ///|

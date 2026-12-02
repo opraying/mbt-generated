@@ -21,20 +21,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -64,13 +95,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
-
 /* ASAuthorizationAllSupportedPublicKeyCredentialDescriptorTransports: not on every platform; resolved at run time. */
 static void *objc2_na_ASAuthorizationAllSupportedPublicKeyCredentialDescriptorTransports(void) { void * objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_ASAuthorizationAllSupportedPublicKeyCredentialDescriptorTransports;
@@ -80,12 +104,7 @@ static void *objc2_wk_ASAuthorizationAllSupportedPublicKeyCredentialDescriptorTr
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_ASAuthorizationProviderExtensionRegistrationHandler_beginUserRegistrationUsingLoginManager_userName_authenticationMethod_options_completion_(void *obj, void *login_manager, void *user_name, int64_t authentication_method, int64_t options, void *completion) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("beginUserRegistrationUsingLoginManager:userName:authenticationMethod:options:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("beginUserRegistrationUsingLoginManager:userName:authenticationMethod:options:completion:", beginUserRegistrationUsingLoginManager:userName:authenticationMethod:options:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, int64_t, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(login_manager), objc2_unwrap(user_name), authentication_method, (uint64_t)options, objc2_unwrap(completion));
@@ -95,12 +114,7 @@ void objc2_ASAuthorizationProviderExtensionRegistrationHandler_beginUserRegistra
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_ASAuthorizationProviderExtensionRegistrationHandler_keyWillRotateForKeyType_newKey_loginManager_completion_(void *obj, int64_t key_type, void *new_key, void *login_manager, void *completion) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("keyWillRotateForKeyType:newKey:loginManager:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("keyWillRotateForKeyType:newKey:loginManager:completion:", keyWillRotateForKeyType:newKey:loginManager:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, key_type, new_key, objc2_unwrap(login_manager), objc2_unwrap(completion));
@@ -110,12 +124,7 @@ void objc2_ASAuthorizationProviderExtensionRegistrationHandler_keyWillRotateForK
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ASSavePasswordRequest_initWithServiceIdentifier_credential_title_sessionID_event_(void *obj, void *service_identifier, void *credential, void *title, void *session_id, int64_t event) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithServiceIdentifier:credential:title:sessionID:event:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithServiceIdentifier:credential:title:sessionID:event:", initWithServiceIdentifier:credential:title:sessionID:event:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, int64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(service_identifier), objc2_unwrap(credential), objc2_unwrap(title), objc2_unwrap(session_id), event), OBJC2_FAMILY_INIT);
@@ -125,12 +134,7 @@ void *objc2_ASSavePasswordRequest_initWithServiceIdentifier_credential_title_ses
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ASSavePasswordRequest_initWithServiceIdentifier_credential_sessionID_event_passwordKind_(void *obj, void *service_identifier, void *credential, void *session_id, int64_t event, void *password_kind) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithServiceIdentifier:credential:sessionID:event:passwordKind:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithServiceIdentifier:credential:sessionID:event:passwordKind:", initWithServiceIdentifier:credential:sessionID:event:passwordKind:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, int64_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(service_identifier), objc2_unwrap(credential), objc2_unwrap(session_id), event, objc2_unwrap(password_kind)), OBJC2_FAMILY_INIT);
@@ -146,12 +150,7 @@ void objc2_ASAuthorizationProviderExtensionLoginConfiguration_configurationWithO
     objc2_c_ = (void *)objc_getClass("ASAuthorizationProviderExtensionLoginConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("configurationWithOpenIDConfigurationURL:clientID:issuer:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("configurationWithOpenIDConfigurationURL:clientID:issuer:completion:", configurationWithOpenIDConfigurationURL:clientID:issuer:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(open_id_configuration_url), objc2_unwrap(client_id), objc2_unwrap(issuer), objc2_unwrap(completion));
@@ -161,12 +160,7 @@ void objc2_ASAuthorizationProviderExtensionLoginConfiguration_configurationWithO
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ASAuthorizationProviderExtensionLoginConfiguration_loginRequestEncryptionPublicKey(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("loginRequestEncryptionPublicKey");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("loginRequestEncryptionPublicKey", loginRequestEncryptionPublicKey);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -176,12 +170,7 @@ void *objc2_ASAuthorizationProviderExtensionLoginConfiguration_loginRequestEncry
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_ASAuthorizationProviderExtensionLoginConfiguration_setLoginRequestEncryptionPublicKey_(void *obj, void *value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setLoginRequestEncryptionPublicKey:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setLoginRequestEncryptionPublicKey:", setLoginRequestEncryptionPublicKey:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value);
@@ -191,12 +180,7 @@ void objc2_ASAuthorizationProviderExtensionLoginConfiguration_setLoginRequestEnc
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ASAuthorizationProviderExtensionLoginConfiguration_hpkeAuthPublicKey(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("hpkeAuthPublicKey");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("hpkeAuthPublicKey", hpkeAuthPublicKey);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -206,12 +190,7 @@ void *objc2_ASAuthorizationProviderExtensionLoginConfiguration_hpkeAuthPublicKey
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_ASAuthorizationProviderExtensionLoginConfiguration_setHpkeAuthPublicKey_(void *obj, void *value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setHpkeAuthPublicKey:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setHpkeAuthPublicKey:", setHpkeAuthPublicKey:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value);
@@ -221,12 +200,7 @@ void objc2_ASAuthorizationProviderExtensionLoginConfiguration_setHpkeAuthPublicK
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_ASAuthorizationProviderExtensionLoginManager_saveCertificate_keyType_(void *obj, void *certificate, int64_t key_type) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("saveCertificate:keyType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("saveCertificate:keyType:", saveCertificate:keyType:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, int64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, certificate, key_type);
@@ -236,12 +210,7 @@ void objc2_ASAuthorizationProviderExtensionLoginManager_saveCertificate_keyType_
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ASAuthorizationProviderExtensionLoginManager_copyKeyForKeyType_(void *obj, int64_t key_type) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("copyKeyForKeyType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("copyKeyForKeyType:", copyKeyForKeyType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, key_type);
@@ -251,12 +220,7 @@ void *objc2_ASAuthorizationProviderExtensionLoginManager_copyKeyForKeyType_(void
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ASAuthorizationProviderExtensionLoginManager_copyIdentityForKeyType_(void *obj, int64_t key_type) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("copyIdentityForKeyType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("copyIdentityForKeyType:", copyIdentityForKeyType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, key_type);
@@ -266,12 +230,7 @@ void *objc2_ASAuthorizationProviderExtensionLoginManager_copyIdentityForKeyType_
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ASAuthorizationProviderExtensionLoginManager_beginKeyRotationForKeyType_(void *obj, int64_t key_type) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("beginKeyRotationForKeyType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("beginKeyRotationForKeyType:", beginKeyRotationForKeyType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, key_type);
@@ -281,12 +240,7 @@ void *objc2_ASAuthorizationProviderExtensionLoginManager_beginKeyRotationForKeyT
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ASPasskeyAssertionCredential_initWithUserHandle_relyingParty_signature_clientDataHash_authenticatorData_credentialID_extensionOutput_(void *obj, void *user_handle, void *relying_party, void *signature, void *client_data_hash, void *authenticator_data, void *credential_id, void *extension_output) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithUserHandle:relyingParty:signature:clientDataHash:authenticatorData:credentialID:extensionOutput:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithUserHandle:relyingParty:signature:clientDataHash:authenticatorData:credentialID:extensionOutput:", initWithUserHandle:relyingParty:signature:clientDataHash:authenticatorData:credentialID:extensionOutput:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(user_handle), objc2_unwrap(relying_party), objc2_unwrap(signature), objc2_unwrap(client_data_hash), objc2_unwrap(authenticator_data), objc2_unwrap(credential_id), objc2_unwrap(extension_output)), OBJC2_FAMILY_INIT);
@@ -302,15 +256,10 @@ void *objc2_ASPasskeyAssertionCredential_credentialWithUserHandle_relyingParty_s
     objc2_c_ = (void *)objc_getClass("ASPasskeyAssertionCredential");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("credentialWithUserHandle:relyingParty:signature:clientDataHash:authenticatorData:credentialID:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("credentialWithUserHandle:relyingParty:signature:clientDataHash:authenticatorData:credentialID:", credentialWithUserHandle:relyingParty:signature:clientDataHash:authenticatorData:credentialID:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(user_handle), objc2_unwrap(relying_party), objc2_unwrap(signature), objc2_unwrap(client_data_hash), objc2_unwrap(authenticator_data), objc2_unwrap(credential_id)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(user_handle), objc2_unwrap(relying_party), objc2_unwrap(signature), objc2_unwrap(client_data_hash), objc2_unwrap(authenticator_data), objc2_unwrap(credential_id))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -340,20 +289,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -383,13 +363,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
-
 /* ASAuthorizationAllSupportedPublicKeyCredentialDescriptorTransports: not on every platform; resolved at run time. */
 static void *objc2_na_ASAuthorizationAllSupportedPublicKeyCredentialDescriptorTransports(void) { void * objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_ASAuthorizationAllSupportedPublicKeyCredentialDescriptorTransports;
@@ -399,12 +372,7 @@ static void *objc2_wk_ASAuthorizationAllSupportedPublicKeyCredentialDescriptorTr
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_ASAuthorizationProviderExtensionRegistrationHandler_beginUserRegistrationUsingLoginManager_userName_authenticationMethod_options_completion_(void *obj, void *login_manager, void *user_name, int64_t authentication_method, int64_t options, void *completion) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("beginUserRegistrationUsingLoginManager:userName:authenticationMethod:options:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("beginUserRegistrationUsingLoginManager:userName:authenticationMethod:options:completion:", beginUserRegistrationUsingLoginManager:userName:authenticationMethod:options:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, int64_t, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(login_manager), objc2_unwrap(user_name), authentication_method, (uint64_t)options, objc2_unwrap(completion));
@@ -414,12 +382,7 @@ void objc2_ASAuthorizationProviderExtensionRegistrationHandler_beginUserRegistra
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_ASAuthorizationProviderExtensionRegistrationHandler_keyWillRotateForKeyType_newKey_loginManager_completion_(void *obj, int64_t key_type, void *new_key, void *login_manager, void *completion) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("keyWillRotateForKeyType:newKey:loginManager:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("keyWillRotateForKeyType:newKey:loginManager:completion:", keyWillRotateForKeyType:newKey:loginManager:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, key_type, new_key, objc2_unwrap(login_manager), objc2_unwrap(completion));
@@ -429,12 +392,7 @@ void objc2_ASAuthorizationProviderExtensionRegistrationHandler_keyWillRotateForK
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ASSavePasswordRequest_initWithServiceIdentifier_credential_title_sessionID_event_(void *obj, void *service_identifier, void *credential, void *title, void *session_id, int64_t event) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithServiceIdentifier:credential:title:sessionID:event:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithServiceIdentifier:credential:title:sessionID:event:", initWithServiceIdentifier:credential:title:sessionID:event:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, int64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(service_identifier), objc2_unwrap(credential), objc2_unwrap(title), objc2_unwrap(session_id), event), OBJC2_FAMILY_INIT);
@@ -444,12 +402,7 @@ void *objc2_ASSavePasswordRequest_initWithServiceIdentifier_credential_title_ses
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ASSavePasswordRequest_initWithServiceIdentifier_credential_sessionID_event_passwordKind_(void *obj, void *service_identifier, void *credential, void *session_id, int64_t event, void *password_kind) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithServiceIdentifier:credential:sessionID:event:passwordKind:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithServiceIdentifier:credential:sessionID:event:passwordKind:", initWithServiceIdentifier:credential:sessionID:event:passwordKind:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, int64_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(service_identifier), objc2_unwrap(credential), objc2_unwrap(session_id), event, objc2_unwrap(password_kind)), OBJC2_FAMILY_INIT);
@@ -465,12 +418,7 @@ void objc2_ASAuthorizationProviderExtensionLoginConfiguration_configurationWithO
     objc2_c_ = (void *)objc_getClass("ASAuthorizationProviderExtensionLoginConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("configurationWithOpenIDConfigurationURL:clientID:issuer:completion:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("configurationWithOpenIDConfigurationURL:clientID:issuer:completion:", configurationWithOpenIDConfigurationURL:clientID:issuer:completion:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(open_id_configuration_url), objc2_unwrap(client_id), objc2_unwrap(issuer), objc2_unwrap(completion));
@@ -480,12 +428,7 @@ void objc2_ASAuthorizationProviderExtensionLoginConfiguration_configurationWithO
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ASAuthorizationProviderExtensionLoginConfiguration_loginRequestEncryptionPublicKey(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("loginRequestEncryptionPublicKey");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("loginRequestEncryptionPublicKey", loginRequestEncryptionPublicKey);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -495,12 +438,7 @@ void *objc2_ASAuthorizationProviderExtensionLoginConfiguration_loginRequestEncry
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_ASAuthorizationProviderExtensionLoginConfiguration_setLoginRequestEncryptionPublicKey_(void *obj, void *value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setLoginRequestEncryptionPublicKey:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setLoginRequestEncryptionPublicKey:", setLoginRequestEncryptionPublicKey:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value);
@@ -510,12 +448,7 @@ void objc2_ASAuthorizationProviderExtensionLoginConfiguration_setLoginRequestEnc
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ASAuthorizationProviderExtensionLoginConfiguration_hpkeAuthPublicKey(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("hpkeAuthPublicKey");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("hpkeAuthPublicKey", hpkeAuthPublicKey);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -525,12 +458,7 @@ void *objc2_ASAuthorizationProviderExtensionLoginConfiguration_hpkeAuthPublicKey
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_ASAuthorizationProviderExtensionLoginConfiguration_setHpkeAuthPublicKey_(void *obj, void *value) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setHpkeAuthPublicKey:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setHpkeAuthPublicKey:", setHpkeAuthPublicKey:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value);
@@ -540,12 +468,7 @@ void objc2_ASAuthorizationProviderExtensionLoginConfiguration_setHpkeAuthPublicK
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_ASAuthorizationProviderExtensionLoginManager_saveCertificate_keyType_(void *obj, void *certificate, int64_t key_type) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("saveCertificate:keyType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("saveCertificate:keyType:", saveCertificate:keyType:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, int64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, certificate, key_type);
@@ -555,12 +478,7 @@ void objc2_ASAuthorizationProviderExtensionLoginManager_saveCertificate_keyType_
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ASAuthorizationProviderExtensionLoginManager_copyKeyForKeyType_(void *obj, int64_t key_type) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("copyKeyForKeyType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("copyKeyForKeyType:", copyKeyForKeyType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, key_type);
@@ -570,12 +488,7 @@ void *objc2_ASAuthorizationProviderExtensionLoginManager_copyKeyForKeyType_(void
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ASAuthorizationProviderExtensionLoginManager_copyIdentityForKeyType_(void *obj, int64_t key_type) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("copyIdentityForKeyType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("copyIdentityForKeyType:", copyIdentityForKeyType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, key_type);
@@ -585,12 +498,7 @@ void *objc2_ASAuthorizationProviderExtensionLoginManager_copyIdentityForKeyType_
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ASAuthorizationProviderExtensionLoginManager_beginKeyRotationForKeyType_(void *obj, int64_t key_type) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("beginKeyRotationForKeyType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("beginKeyRotationForKeyType:", beginKeyRotationForKeyType:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, key_type);
@@ -600,12 +508,7 @@ void *objc2_ASAuthorizationProviderExtensionLoginManager_beginKeyRotationForKeyT
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ASPasskeyAssertionCredential_initWithUserHandle_relyingParty_signature_clientDataHash_authenticatorData_credentialID_extensionOutput_(void *obj, void *user_handle, void *relying_party, void *signature, void *client_data_hash, void *authenticator_data, void *credential_id, void *extension_output) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithUserHandle:relyingParty:signature:clientDataHash:authenticatorData:credentialID:extensionOutput:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithUserHandle:relyingParty:signature:clientDataHash:authenticatorData:credentialID:extensionOutput:", initWithUserHandle:relyingParty:signature:clientDataHash:authenticatorData:credentialID:extensionOutput:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(user_handle), objc2_unwrap(relying_party), objc2_unwrap(signature), objc2_unwrap(client_data_hash), objc2_unwrap(authenticator_data), objc2_unwrap(credential_id), objc2_unwrap(extension_output)), OBJC2_FAMILY_INIT);
@@ -621,15 +524,10 @@ void *objc2_ASPasskeyAssertionCredential_credentialWithUserHandle_relyingParty_s
     objc2_c_ = (void *)objc_getClass("ASPasskeyAssertionCredential");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("credentialWithUserHandle:relyingParty:signature:clientDataHash:authenticatorData:credentialID:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("credentialWithUserHandle:relyingParty:signature:clientDataHash:authenticatorData:credentialID:", credentialWithUserHandle:relyingParty:signature:clientDataHash:authenticatorData:credentialID:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(user_handle), objc2_unwrap(relying_party), objc2_unwrap(signature), objc2_unwrap(client_data_hash), objc2_unwrap(authenticator_data), objc2_unwrap(credential_id)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(user_handle), objc2_unwrap(relying_party), objc2_unwrap(signature), objc2_unwrap(client_data_hash), objc2_unwrap(authenticator_data), objc2_unwrap(credential_id))));
   OBJC2_END_CATCH_RET(0)
 }
 

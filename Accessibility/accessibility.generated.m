@@ -17,20 +17,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -60,13 +91,14 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
+typedef struct {
+  double f0;
+  double f1;
+} objc2_struct_CGPoint;
 
+///|
+
+///|
 void *AXNameFromColor(void *color);
 ///|
 /* AXMFiHearingDeviceStreamingEar: not on every platform; resolved at run time. */
@@ -128,12 +160,7 @@ static void *objc2_wk_AXPrefersHeadAnchorAlternative;
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_AXNumericDataAxisDescriptor_initWithTitle_lowerBound_upperBound_gridlinePositions_valueDescriptionProvider_(void *obj, void *title, double lowerbound, double upper_bound, void *gridline_positions, void *value_description_provider) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithTitle:lowerBound:upperBound:gridlinePositions:valueDescriptionProvider:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithTitle:lowerBound:upperBound:gridlinePositions:valueDescriptionProvider:", initWithTitle:lowerBound:upperBound:gridlinePositions:valueDescriptionProvider:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, double, double, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(title), lowerbound, upper_bound, objc2_unwrap(gridline_positions), objc2_unwrap(value_description_provider)), OBJC2_FAMILY_INIT);
@@ -143,12 +170,7 @@ void *objc2_AXNumericDataAxisDescriptor_initWithTitle_lowerBound_upperBound_grid
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_AXNumericDataAxisDescriptor_initWithAttributedTitle_lowerBound_upperBound_gridlinePositions_valueDescriptionProvider_(void *obj, void *attributed_title, double lowerbound, double upper_bound, void *gridline_positions, void *value_description_provider) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithAttributedTitle:lowerBound:upperBound:gridlinePositions:valueDescriptionProvider:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithAttributedTitle:lowerBound:upperBound:gridlinePositions:valueDescriptionProvider:", initWithAttributedTitle:lowerBound:upperBound:gridlinePositions:valueDescriptionProvider:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, double, double, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(attributed_title), lowerbound, upper_bound, objc2_unwrap(gridline_positions), objc2_unwrap(value_description_provider)), OBJC2_FAMILY_INIT);
@@ -158,30 +180,20 @@ void *objc2_AXNumericDataAxisDescriptor_initWithAttributedTitle_lowerBound_upper
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_AXDataSeriesDescriptor_initWithName_isContinuous_dataPoints_(void *obj, void *name, int32_t is_continuous, void *data_points) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithName:isContinuous:dataPoints:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithName:isContinuous:dataPoints:", initWithName:isContinuous:dataPoints:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, objc2_BOOL, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(name), (objc2_BOOL)is_continuous, objc2_unwrap(data_points)), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(name), (objc2_BOOL)(is_continuous != 0), objc2_unwrap(data_points)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_AXDataSeriesDescriptor_initWithAttributedName_isContinuous_dataPoints_(void *obj, void *attributed_name, int32_t is_continuous, void *data_points) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithAttributedName:isContinuous:dataPoints:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithAttributedName:isContinuous:dataPoints:", initWithAttributedName:isContinuous:dataPoints:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, objc2_BOOL, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(attributed_name), (objc2_BOOL)is_continuous, objc2_unwrap(data_points)), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(attributed_name), (objc2_BOOL)(is_continuous != 0), objc2_unwrap(data_points)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -194,12 +206,7 @@ void objc2_AXLiveAudioGraph_updateValue_(double value) {
     objc2_c_ = (void *)objc_getClass("AXLiveAudioGraph");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("updateValue:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("updateValue:", updateValue:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, double);
   ((Send)objc_msgSend)(objc2_c_, objc2_s_, value);
@@ -209,42 +216,33 @@ void objc2_AXLiveAudioGraph_updateValue_(double value) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_AXBrailleMap_setHeight_atPoint_(void *obj, double status, double point_f0, double point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setHeight:atPoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setHeight:atPoint:", setHeight:atPoint:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, float, double, double);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (float)status, point_f0, point_f1);
+  typedef void (*Send)(void *, void *, float, objc2_struct_CGPoint);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (float)status, point);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_AXBrailleMap_heightAtPoint_(void *obj, double point_f0, double point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("heightAtPoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("heightAtPoint:", heightAtPoint:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef float (*Send)(void *, void *, double, double);
-  return (double)((Send)OBJC2_MSGSEND_FPRET)(objc2_unwrap(obj), objc2_s_, point_f0, point_f1);
+  typedef float (*Send)(void *, void *, objc2_struct_CGPoint);
+  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, point);
   OBJC2_END_CATCH_RET(0.0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_AXBrailleMap_presentImage_(void *obj, void *image) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("presentImage:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("presentImage:", presentImage:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, image);
@@ -254,18 +252,13 @@ void objc2_AXBrailleMap_presentImage_(void *obj, void *image) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_AXFeatureOverrideSessionManager_beginOverrideSessionEnablingOptions_disablingOptions_error_(void *obj, int64_t enable_options, int64_t disable_options) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("beginOverrideSessionEnablingOptions:disablingOptions:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("beginOverrideSessionEnablingOptions:disablingOptions:error:", beginOverrideSessionEnablingOptions:disablingOptions:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, uint64_t, uint64_t, void **);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)enable_options, (uint64_t)disable_options, &slot);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)enable_options, (uint64_t)disable_options, &slot));
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_ERR_RET(0)
 }
 

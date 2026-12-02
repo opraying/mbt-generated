@@ -15,20 +15,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -58,13 +89,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
-
 typedef struct {
   double f0;
   double f1;
@@ -73,16 +97,17 @@ typedef struct {
 } objc2_struct_CGRect;
 
 ///|
+typedef struct {
+  double f0;
+  double f1;
+} objc2_struct_CGPoint;
+
+///|
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_SFAuthorizationPluginView_initWithCallbacks_andEngineRef_(void *obj, void *callbacks, void *engine_ref) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCallbacks:andEngineRef:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCallbacks:andEngineRef:", initWithCallbacks:andEngineRef:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, callbacks, engine_ref), OBJC2_FAMILY_INIT);
@@ -92,12 +117,7 @@ void *objc2_SFAuthorizationPluginView_initWithCallbacks_andEngineRef_(void *obj,
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_SFAuthorizationPluginView_engineRef(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("engineRef");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("engineRef", engineRef);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -107,12 +127,7 @@ void *objc2_SFAuthorizationPluginView_engineRef(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_SFAuthorizationPluginView_callbacks(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("callbacks");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("callbacks", callbacks);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -122,27 +137,17 @@ void *objc2_SFAuthorizationPluginView_callbacks(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_SFAuthorizationPluginView_setButton_enabled_(void *obj, int32_t in_button_type, int32_t in_enabled) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setButton:enabled:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setButton:enabled:", setButton:enabled:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int32_t, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, in_button_type, (objc2_BOOL)in_enabled);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, in_button_type, (objc2_BOOL)(in_enabled != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_SFAuthorizationView_setString_(void *obj, void *authorization_string) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setString:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setString:", setString:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, authorization_string);
@@ -152,12 +157,7 @@ void objc2_SFAuthorizationView_setString_(void *obj, void *authorization_string)
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_SFAuthorizationView_setAuthorizationRights_(void *obj, void *authorization_rights) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAuthorizationRights:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAuthorizationRights:", setAuthorizationRights:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, authorization_rights);
@@ -167,12 +167,7 @@ void objc2_SFAuthorizationView_setAuthorizationRights_(void *obj, void *authoriz
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_SFAuthorizationView_authorizationRights(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("authorizationRights");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("authorizationRights", authorizationRights);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -182,75 +177,50 @@ void *objc2_SFAuthorizationView_authorizationRights(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_SFAuthorizationView_setAutoupdate_interval_(void *obj, int32_t autoupdate, double interval) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setAutoupdate:interval:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setAutoupdate:interval:", setAutoupdate:interval:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, objc2_BOOL, double);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (objc2_BOOL)autoupdate, interval);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (objc2_BOOL)(autoupdate != 0), interval);
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_SFCertificatePanel_runModalForTrust_showGroup_(void *obj, void *trust, int32_t show_group) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("runModalForTrust:showGroup:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("runModalForTrust:showGroup:", runModalForTrust:showGroup:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, void *, objc2_BOOL);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, trust, (objc2_BOOL)show_group);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, trust, (objc2_BOOL)(show_group != 0));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_SFCertificatePanel_runModalForCertificates_showGroup_(void *obj, void *certificates, int32_t show_group) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("runModalForCertificates:showGroup:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("runModalForCertificates:showGroup:", runModalForCertificates:showGroup:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, void *, objc2_BOOL);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(certificates), (objc2_BOOL)show_group);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(certificates), (objc2_BOOL)(show_group != 0));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_SFCertificatePanel_beginSheetForWindow_modalDelegate_didEndSelector_contextInfo_trust_showGroup_(void *obj, void *doc_window, void *delegate, void *did_end_selector, void *context_info, void *trust, int32_t show_group) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("beginSheetForWindow:modalDelegate:didEndSelector:contextInfo:trust:showGroup:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("beginSheetForWindow:modalDelegate:didEndSelector:contextInfo:trust:showGroup:", beginSheetForWindow:modalDelegate:didEndSelector:contextInfo:trust:showGroup:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, void *, void *, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(doc_window), objc2_unwrap(delegate), did_end_selector, context_info, trust, (objc2_BOOL)show_group);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(doc_window), objc2_unwrap(delegate), did_end_selector, context_info, trust, (objc2_BOOL)(show_group != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_SFCertificatePanel_beginSheetForWindow_modalDelegate_didEndSelector_contextInfo_certificates_showGroup_(void *obj, void *doc_window, void *delegate, void *did_end_selector, void *context_info, void *certificates, int32_t show_group) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("beginSheetForWindow:modalDelegate:didEndSelector:contextInfo:certificates:showGroup:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("beginSheetForWindow:modalDelegate:didEndSelector:contextInfo:certificates:showGroup:", beginSheetForWindow:modalDelegate:didEndSelector:contextInfo:certificates:showGroup:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, void *, void *, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(doc_window), objc2_unwrap(delegate), did_end_selector, context_info, objc2_unwrap(certificates), (objc2_BOOL)show_group);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(doc_window), objc2_unwrap(delegate), did_end_selector, context_info, objc2_unwrap(certificates), (objc2_BOOL)(show_group != 0));
   OBJC2_END_CATCH_VOID
 }
 
@@ -263,12 +233,7 @@ double objc2_SFCertificatePanel_frameRectForContentRect_styleMask__f0(double c_r
     objc2_c_ = (void *)objc_getClass("SFCertificatePanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -276,7 +241,7 @@ double objc2_SFCertificatePanel_frameRectForContentRect_styleMask__f0(double c_r
   c_rect.f3 = c_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -288,12 +253,7 @@ double objc2_SFCertificatePanel_frameRectForContentRect_styleMask__f1(double c_r
     objc2_c_ = (void *)objc_getClass("SFCertificatePanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -301,7 +261,7 @@ double objc2_SFCertificatePanel_frameRectForContentRect_styleMask__f1(double c_r
   c_rect.f3 = c_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -313,12 +273,7 @@ double objc2_SFCertificatePanel_frameRectForContentRect_styleMask__f2(double c_r
     objc2_c_ = (void *)objc_getClass("SFCertificatePanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -326,7 +281,7 @@ double objc2_SFCertificatePanel_frameRectForContentRect_styleMask__f2(double c_r
   c_rect.f3 = c_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -338,12 +293,7 @@ double objc2_SFCertificatePanel_frameRectForContentRect_styleMask__f3(double c_r
     objc2_c_ = (void *)objc_getClass("SFCertificatePanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -351,7 +301,7 @@ double objc2_SFCertificatePanel_frameRectForContentRect_styleMask__f3(double c_r
   c_rect.f3 = c_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -363,12 +313,7 @@ double objc2_SFCertificatePanel_frameRectForContentRect_styleMask__pack(double c
     objc2_c_ = (void *)objc_getClass("SFCertificatePanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -379,7 +324,7 @@ double objc2_SFCertificatePanel_frameRectForContentRect_styleMask__pack(double c
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style);
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -396,12 +341,7 @@ double objc2_SFCertificatePanel_contentRectForFrameRect_styleMask__f0(double f_r
     objc2_c_ = (void *)objc_getClass("SFCertificatePanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -409,7 +349,7 @@ double objc2_SFCertificatePanel_contentRectForFrameRect_styleMask__f0(double f_r
   f_rect.f3 = f_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -421,12 +361,7 @@ double objc2_SFCertificatePanel_contentRectForFrameRect_styleMask__f1(double f_r
     objc2_c_ = (void *)objc_getClass("SFCertificatePanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -434,7 +369,7 @@ double objc2_SFCertificatePanel_contentRectForFrameRect_styleMask__f1(double f_r
   f_rect.f3 = f_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -446,12 +381,7 @@ double objc2_SFCertificatePanel_contentRectForFrameRect_styleMask__f2(double f_r
     objc2_c_ = (void *)objc_getClass("SFCertificatePanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -459,7 +389,7 @@ double objc2_SFCertificatePanel_contentRectForFrameRect_styleMask__f2(double f_r
   f_rect.f3 = f_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -471,12 +401,7 @@ double objc2_SFCertificatePanel_contentRectForFrameRect_styleMask__f3(double f_r
     objc2_c_ = (void *)objc_getClass("SFCertificatePanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -484,7 +409,7 @@ double objc2_SFCertificatePanel_contentRectForFrameRect_styleMask__f3(double f_r
   f_rect.f3 = f_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -496,12 +421,7 @@ double objc2_SFCertificatePanel_contentRectForFrameRect_styleMask__pack(double f
     objc2_c_ = (void *)objc_getClass("SFCertificatePanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -512,7 +432,7 @@ double objc2_SFCertificatePanel_contentRectForFrameRect_styleMask__pack(double f
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style);
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -523,12 +443,7 @@ double objc2_SFCertificatePanel_contentRectForFrameRect_styleMask__pack(double f
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_SFCertificatePanel_initWithContentRect_styleMask_backing_defer_(void *obj, double content_rect_f0, double content_rect_f1, double content_rect_f2, double content_rect_f3, int64_t style, int64_t backing_store_type, int32_t flag) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithContentRect:styleMask:backing:defer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithContentRect:styleMask:backing:defer:", initWithContentRect:styleMask:backing:defer:);
   objc2_struct_CGRect content_rect;
   content_rect.f0 = content_rect_f0;
   content_rect.f1 = content_rect_f1;
@@ -536,19 +451,14 @@ void *objc2_SFCertificatePanel_initWithContentRect_styleMask_backing_defer_(void
   content_rect.f3 = content_rect_f3;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, objc2_struct_CGRect, uint64_t, uint64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, content_rect, (uint64_t)style, (uint64_t)backing_store_type, (objc2_BOOL)flag), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, content_rect, (uint64_t)style, (uint64_t)backing_store_type, (objc2_BOOL)(flag != 0)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_SFCertificatePanel_initWithContentRect_styleMask_backing_defer_screen_(void *obj, double content_rect_f0, double content_rect_f1, double content_rect_f2, double content_rect_f3, int64_t style, int64_t backing_store_type, int32_t flag, void *screen) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithContentRect:styleMask:backing:defer:screen:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithContentRect:styleMask:backing:defer:screen:", initWithContentRect:styleMask:backing:defer:screen:);
   objc2_struct_CGRect content_rect;
   content_rect.f0 = content_rect_f0;
   content_rect.f1 = content_rect_f1;
@@ -556,7 +466,7 @@ void *objc2_SFCertificatePanel_initWithContentRect_styleMask_backing_defer_scree
   content_rect.f3 = content_rect_f3;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, objc2_struct_CGRect, uint64_t, uint64_t, objc2_BOOL, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, content_rect, (uint64_t)style, (uint64_t)backing_store_type, (objc2_BOOL)flag, objc2_unwrap(screen)), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, content_rect, (uint64_t)style, (uint64_t)backing_store_type, (objc2_BOOL)(flag != 0), objc2_unwrap(screen)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -569,27 +479,20 @@ int64_t objc2_SFCertificatePanel_windowNumberAtPoint_belowWindowWithWindowNumber
     objc2_c_ = (void *)objc_getClass("SFCertificatePanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("windowNumberAtPoint:belowWindowWithWindowNumber:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("windowNumberAtPoint:belowWindowWithWindowNumber:", windowNumberAtPoint:belowWindowWithWindowNumber:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef int64_t (*Send)(void *, void *, double, double, int64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, point_f0, point_f1, window_number);
+  typedef int64_t (*Send)(void *, void *, objc2_struct_CGPoint, int64_t);
+  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, point, window_number);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_SFCertificateTrustPanel_runModalForTrust_message_(void *obj, void *trust, void *message) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("runModalForTrust:message:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("runModalForTrust:message:", runModalForTrust:message:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, trust, objc2_unwrap(message));
@@ -599,12 +502,7 @@ int64_t objc2_SFCertificateTrustPanel_runModalForTrust_message_(void *obj, void 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_SFCertificateTrustPanel_beginSheetForWindow_modalDelegate_didEndSelector_contextInfo_trust_message_(void *obj, void *doc_window, void *delegate, void *did_end_selector, void *context_info, void *trust, void *message) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("beginSheetForWindow:modalDelegate:didEndSelector:contextInfo:trust:message:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("beginSheetForWindow:modalDelegate:didEndSelector:contextInfo:trust:message:", beginSheetForWindow:modalDelegate:didEndSelector:contextInfo:trust:message:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(doc_window), objc2_unwrap(delegate), did_end_selector, context_info, trust, objc2_unwrap(message));
@@ -620,12 +518,7 @@ double objc2_SFCertificateTrustPanel_frameRectForContentRect_styleMask__f0(doubl
     objc2_c_ = (void *)objc_getClass("SFCertificateTrustPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -633,7 +526,7 @@ double objc2_SFCertificateTrustPanel_frameRectForContentRect_styleMask__f0(doubl
   c_rect.f3 = c_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -645,12 +538,7 @@ double objc2_SFCertificateTrustPanel_frameRectForContentRect_styleMask__f1(doubl
     objc2_c_ = (void *)objc_getClass("SFCertificateTrustPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -658,7 +546,7 @@ double objc2_SFCertificateTrustPanel_frameRectForContentRect_styleMask__f1(doubl
   c_rect.f3 = c_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -670,12 +558,7 @@ double objc2_SFCertificateTrustPanel_frameRectForContentRect_styleMask__f2(doubl
     objc2_c_ = (void *)objc_getClass("SFCertificateTrustPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -683,7 +566,7 @@ double objc2_SFCertificateTrustPanel_frameRectForContentRect_styleMask__f2(doubl
   c_rect.f3 = c_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -695,12 +578,7 @@ double objc2_SFCertificateTrustPanel_frameRectForContentRect_styleMask__f3(doubl
     objc2_c_ = (void *)objc_getClass("SFCertificateTrustPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -708,7 +586,7 @@ double objc2_SFCertificateTrustPanel_frameRectForContentRect_styleMask__f3(doubl
   c_rect.f3 = c_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -720,12 +598,7 @@ double objc2_SFCertificateTrustPanel_frameRectForContentRect_styleMask__pack(dou
     objc2_c_ = (void *)objc_getClass("SFCertificateTrustPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -736,7 +609,7 @@ double objc2_SFCertificateTrustPanel_frameRectForContentRect_styleMask__pack(dou
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style);
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -753,12 +626,7 @@ double objc2_SFCertificateTrustPanel_contentRectForFrameRect_styleMask__f0(doubl
     objc2_c_ = (void *)objc_getClass("SFCertificateTrustPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -766,7 +634,7 @@ double objc2_SFCertificateTrustPanel_contentRectForFrameRect_styleMask__f0(doubl
   f_rect.f3 = f_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -778,12 +646,7 @@ double objc2_SFCertificateTrustPanel_contentRectForFrameRect_styleMask__f1(doubl
     objc2_c_ = (void *)objc_getClass("SFCertificateTrustPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -791,7 +654,7 @@ double objc2_SFCertificateTrustPanel_contentRectForFrameRect_styleMask__f1(doubl
   f_rect.f3 = f_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -803,12 +666,7 @@ double objc2_SFCertificateTrustPanel_contentRectForFrameRect_styleMask__f2(doubl
     objc2_c_ = (void *)objc_getClass("SFCertificateTrustPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -816,7 +674,7 @@ double objc2_SFCertificateTrustPanel_contentRectForFrameRect_styleMask__f2(doubl
   f_rect.f3 = f_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -828,12 +686,7 @@ double objc2_SFCertificateTrustPanel_contentRectForFrameRect_styleMask__f3(doubl
     objc2_c_ = (void *)objc_getClass("SFCertificateTrustPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -841,7 +694,7 @@ double objc2_SFCertificateTrustPanel_contentRectForFrameRect_styleMask__f3(doubl
   f_rect.f3 = f_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -853,12 +706,7 @@ double objc2_SFCertificateTrustPanel_contentRectForFrameRect_styleMask__pack(dou
     objc2_c_ = (void *)objc_getClass("SFCertificateTrustPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -869,7 +717,7 @@ double objc2_SFCertificateTrustPanel_contentRectForFrameRect_styleMask__pack(dou
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style);
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -880,12 +728,7 @@ double objc2_SFCertificateTrustPanel_contentRectForFrameRect_styleMask__pack(dou
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_SFCertificateTrustPanel_initWithContentRect_styleMask_backing_defer_(void *obj, double content_rect_f0, double content_rect_f1, double content_rect_f2, double content_rect_f3, int64_t style, int64_t backing_store_type, int32_t flag) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithContentRect:styleMask:backing:defer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithContentRect:styleMask:backing:defer:", initWithContentRect:styleMask:backing:defer:);
   objc2_struct_CGRect content_rect;
   content_rect.f0 = content_rect_f0;
   content_rect.f1 = content_rect_f1;
@@ -893,19 +736,14 @@ void *objc2_SFCertificateTrustPanel_initWithContentRect_styleMask_backing_defer_
   content_rect.f3 = content_rect_f3;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, objc2_struct_CGRect, uint64_t, uint64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, content_rect, (uint64_t)style, (uint64_t)backing_store_type, (objc2_BOOL)flag), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, content_rect, (uint64_t)style, (uint64_t)backing_store_type, (objc2_BOOL)(flag != 0)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_SFCertificateTrustPanel_initWithContentRect_styleMask_backing_defer_screen_(void *obj, double content_rect_f0, double content_rect_f1, double content_rect_f2, double content_rect_f3, int64_t style, int64_t backing_store_type, int32_t flag, void *screen) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithContentRect:styleMask:backing:defer:screen:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithContentRect:styleMask:backing:defer:screen:", initWithContentRect:styleMask:backing:defer:screen:);
   objc2_struct_CGRect content_rect;
   content_rect.f0 = content_rect_f0;
   content_rect.f1 = content_rect_f1;
@@ -913,7 +751,7 @@ void *objc2_SFCertificateTrustPanel_initWithContentRect_styleMask_backing_defer_
   content_rect.f3 = content_rect_f3;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, objc2_struct_CGRect, uint64_t, uint64_t, objc2_BOOL, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, content_rect, (uint64_t)style, (uint64_t)backing_store_type, (objc2_BOOL)flag, objc2_unwrap(screen)), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, content_rect, (uint64_t)style, (uint64_t)backing_store_type, (objc2_BOOL)(flag != 0), objc2_unwrap(screen)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -926,27 +764,20 @@ int64_t objc2_SFCertificateTrustPanel_windowNumberAtPoint_belowWindowWithWindowN
     objc2_c_ = (void *)objc_getClass("SFCertificateTrustPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("windowNumberAtPoint:belowWindowWithWindowNumber:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("windowNumberAtPoint:belowWindowWithWindowNumber:", windowNumberAtPoint:belowWindowWithWindowNumber:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef int64_t (*Send)(void *, void *, double, double, int64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, point_f0, point_f1, window_number);
+  typedef int64_t (*Send)(void *, void *, objc2_struct_CGPoint, int64_t);
+  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, point, window_number);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_SFCertificateView_setCertificate_(void *obj, void *certificate) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setCertificate:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setCertificate:", setCertificate:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, certificate);
@@ -956,12 +787,7 @@ void objc2_SFCertificateView_setCertificate_(void *obj, void *certificate) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_SFCertificateView_certificate(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("certificate");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("certificate", certificate);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -971,12 +797,7 @@ void *objc2_SFCertificateView_certificate(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_SFChooseIdentityPanel_beginSheetForWindow_modalDelegate_didEndSelector_contextInfo_identities_message_(void *obj, void *doc_window, void *delegate, void *did_end_selector, void *context_info, void *identities, void *message) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("beginSheetForWindow:modalDelegate:didEndSelector:contextInfo:identities:message:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("beginSheetForWindow:modalDelegate:didEndSelector:contextInfo:identities:message:", beginSheetForWindow:modalDelegate:didEndSelector:contextInfo:identities:message:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(doc_window), objc2_unwrap(delegate), did_end_selector, context_info, objc2_unwrap(identities), objc2_unwrap(message));
@@ -986,12 +807,7 @@ void objc2_SFChooseIdentityPanel_beginSheetForWindow_modalDelegate_didEndSelecto
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_SFChooseIdentityPanel_identity(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("identity");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("identity", identity);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -1007,12 +823,7 @@ double objc2_SFChooseIdentityPanel_frameRectForContentRect_styleMask__f0(double 
     objc2_c_ = (void *)objc_getClass("SFChooseIdentityPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -1020,7 +831,7 @@ double objc2_SFChooseIdentityPanel_frameRectForContentRect_styleMask__f0(double 
   c_rect.f3 = c_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -1032,12 +843,7 @@ double objc2_SFChooseIdentityPanel_frameRectForContentRect_styleMask__f1(double 
     objc2_c_ = (void *)objc_getClass("SFChooseIdentityPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -1045,7 +851,7 @@ double objc2_SFChooseIdentityPanel_frameRectForContentRect_styleMask__f1(double 
   c_rect.f3 = c_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -1057,12 +863,7 @@ double objc2_SFChooseIdentityPanel_frameRectForContentRect_styleMask__f2(double 
     objc2_c_ = (void *)objc_getClass("SFChooseIdentityPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -1070,7 +871,7 @@ double objc2_SFChooseIdentityPanel_frameRectForContentRect_styleMask__f2(double 
   c_rect.f3 = c_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -1082,12 +883,7 @@ double objc2_SFChooseIdentityPanel_frameRectForContentRect_styleMask__f3(double 
     objc2_c_ = (void *)objc_getClass("SFChooseIdentityPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -1095,7 +891,7 @@ double objc2_SFChooseIdentityPanel_frameRectForContentRect_styleMask__f3(double 
   c_rect.f3 = c_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -1107,12 +903,7 @@ double objc2_SFChooseIdentityPanel_frameRectForContentRect_styleMask__pack(doubl
     objc2_c_ = (void *)objc_getClass("SFChooseIdentityPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -1123,7 +914,7 @@ double objc2_SFChooseIdentityPanel_frameRectForContentRect_styleMask__pack(doubl
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style);
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -1140,12 +931,7 @@ double objc2_SFChooseIdentityPanel_contentRectForFrameRect_styleMask__f0(double 
     objc2_c_ = (void *)objc_getClass("SFChooseIdentityPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -1153,7 +939,7 @@ double objc2_SFChooseIdentityPanel_contentRectForFrameRect_styleMask__f0(double 
   f_rect.f3 = f_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -1165,12 +951,7 @@ double objc2_SFChooseIdentityPanel_contentRectForFrameRect_styleMask__f1(double 
     objc2_c_ = (void *)objc_getClass("SFChooseIdentityPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -1178,7 +959,7 @@ double objc2_SFChooseIdentityPanel_contentRectForFrameRect_styleMask__f1(double 
   f_rect.f3 = f_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -1190,12 +971,7 @@ double objc2_SFChooseIdentityPanel_contentRectForFrameRect_styleMask__f2(double 
     objc2_c_ = (void *)objc_getClass("SFChooseIdentityPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -1203,7 +979,7 @@ double objc2_SFChooseIdentityPanel_contentRectForFrameRect_styleMask__f2(double 
   f_rect.f3 = f_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -1215,12 +991,7 @@ double objc2_SFChooseIdentityPanel_contentRectForFrameRect_styleMask__f3(double 
     objc2_c_ = (void *)objc_getClass("SFChooseIdentityPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -1228,7 +999,7 @@ double objc2_SFChooseIdentityPanel_contentRectForFrameRect_styleMask__f3(double 
   f_rect.f3 = f_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -1240,12 +1011,7 @@ double objc2_SFChooseIdentityPanel_contentRectForFrameRect_styleMask__pack(doubl
     objc2_c_ = (void *)objc_getClass("SFChooseIdentityPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -1256,7 +1022,7 @@ double objc2_SFChooseIdentityPanel_contentRectForFrameRect_styleMask__pack(doubl
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style);
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -1267,12 +1033,7 @@ double objc2_SFChooseIdentityPanel_contentRectForFrameRect_styleMask__pack(doubl
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_SFChooseIdentityPanel_initWithContentRect_styleMask_backing_defer_(void *obj, double content_rect_f0, double content_rect_f1, double content_rect_f2, double content_rect_f3, int64_t style, int64_t backing_store_type, int32_t flag) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithContentRect:styleMask:backing:defer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithContentRect:styleMask:backing:defer:", initWithContentRect:styleMask:backing:defer:);
   objc2_struct_CGRect content_rect;
   content_rect.f0 = content_rect_f0;
   content_rect.f1 = content_rect_f1;
@@ -1280,19 +1041,14 @@ void *objc2_SFChooseIdentityPanel_initWithContentRect_styleMask_backing_defer_(v
   content_rect.f3 = content_rect_f3;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, objc2_struct_CGRect, uint64_t, uint64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, content_rect, (uint64_t)style, (uint64_t)backing_store_type, (objc2_BOOL)flag), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, content_rect, (uint64_t)style, (uint64_t)backing_store_type, (objc2_BOOL)(flag != 0)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_SFChooseIdentityPanel_initWithContentRect_styleMask_backing_defer_screen_(void *obj, double content_rect_f0, double content_rect_f1, double content_rect_f2, double content_rect_f3, int64_t style, int64_t backing_store_type, int32_t flag, void *screen) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithContentRect:styleMask:backing:defer:screen:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithContentRect:styleMask:backing:defer:screen:", initWithContentRect:styleMask:backing:defer:screen:);
   objc2_struct_CGRect content_rect;
   content_rect.f0 = content_rect_f0;
   content_rect.f1 = content_rect_f1;
@@ -1300,7 +1056,7 @@ void *objc2_SFChooseIdentityPanel_initWithContentRect_styleMask_backing_defer_sc
   content_rect.f3 = content_rect_f3;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, objc2_struct_CGRect, uint64_t, uint64_t, objc2_BOOL, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, content_rect, (uint64_t)style, (uint64_t)backing_store_type, (objc2_BOOL)flag, objc2_unwrap(screen)), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, content_rect, (uint64_t)style, (uint64_t)backing_store_type, (objc2_BOOL)(flag != 0), objc2_unwrap(screen)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1313,27 +1069,20 @@ int64_t objc2_SFChooseIdentityPanel_windowNumberAtPoint_belowWindowWithWindowNum
     objc2_c_ = (void *)objc_getClass("SFChooseIdentityPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("windowNumberAtPoint:belowWindowWithWindowNumber:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("windowNumberAtPoint:belowWindowWithWindowNumber:", windowNumberAtPoint:belowWindowWithWindowNumber:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef int64_t (*Send)(void *, void *, double, double, int64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, point_f0, point_f1, window_number);
+  typedef int64_t (*Send)(void *, void *, objc2_struct_CGPoint, int64_t);
+  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, point, window_number);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_SFKeychainSavePanel_keychain(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("keychain");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("keychain", keychain);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -1343,12 +1092,7 @@ void *objc2_SFKeychainSavePanel_keychain(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_SFKeychainSavePanel_beginSheetForDirectory_file_modalForWindow_modalDelegate_didEndSelector_contextInfo_(void *obj, void *path, void *name, void *doc_window, void *delegate, void *did_end_selector, void *context_info) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("beginSheetForDirectory:file:modalForWindow:modalDelegate:didEndSelector:contextInfo:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("beginSheetForDirectory:file:modalForWindow:modalDelegate:didEndSelector:contextInfo:", beginSheetForDirectory:file:modalForWindow:modalDelegate:didEndSelector:contextInfo:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(path), objc2_unwrap(name), objc2_unwrap(doc_window), objc2_unwrap(delegate), did_end_selector, context_info);
@@ -1364,12 +1108,7 @@ double objc2_SFKeychainSavePanel_frameRectForContentRect_styleMask__f0(double c_
     objc2_c_ = (void *)objc_getClass("SFKeychainSavePanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -1377,7 +1116,7 @@ double objc2_SFKeychainSavePanel_frameRectForContentRect_styleMask__f0(double c_
   c_rect.f3 = c_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -1389,12 +1128,7 @@ double objc2_SFKeychainSavePanel_frameRectForContentRect_styleMask__f1(double c_
     objc2_c_ = (void *)objc_getClass("SFKeychainSavePanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -1402,7 +1136,7 @@ double objc2_SFKeychainSavePanel_frameRectForContentRect_styleMask__f1(double c_
   c_rect.f3 = c_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -1414,12 +1148,7 @@ double objc2_SFKeychainSavePanel_frameRectForContentRect_styleMask__f2(double c_
     objc2_c_ = (void *)objc_getClass("SFKeychainSavePanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -1427,7 +1156,7 @@ double objc2_SFKeychainSavePanel_frameRectForContentRect_styleMask__f2(double c_
   c_rect.f3 = c_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -1439,12 +1168,7 @@ double objc2_SFKeychainSavePanel_frameRectForContentRect_styleMask__f3(double c_
     objc2_c_ = (void *)objc_getClass("SFKeychainSavePanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -1452,7 +1176,7 @@ double objc2_SFKeychainSavePanel_frameRectForContentRect_styleMask__f3(double c_
   c_rect.f3 = c_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -1464,12 +1188,7 @@ double objc2_SFKeychainSavePanel_frameRectForContentRect_styleMask__pack(double 
     objc2_c_ = (void *)objc_getClass("SFKeychainSavePanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -1480,7 +1199,7 @@ double objc2_SFKeychainSavePanel_frameRectForContentRect_styleMask__pack(double 
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style);
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -1497,12 +1216,7 @@ double objc2_SFKeychainSavePanel_contentRectForFrameRect_styleMask__f0(double f_
     objc2_c_ = (void *)objc_getClass("SFKeychainSavePanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -1510,7 +1224,7 @@ double objc2_SFKeychainSavePanel_contentRectForFrameRect_styleMask__f0(double f_
   f_rect.f3 = f_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -1522,12 +1236,7 @@ double objc2_SFKeychainSavePanel_contentRectForFrameRect_styleMask__f1(double f_
     objc2_c_ = (void *)objc_getClass("SFKeychainSavePanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -1535,7 +1244,7 @@ double objc2_SFKeychainSavePanel_contentRectForFrameRect_styleMask__f1(double f_
   f_rect.f3 = f_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -1547,12 +1256,7 @@ double objc2_SFKeychainSavePanel_contentRectForFrameRect_styleMask__f2(double f_
     objc2_c_ = (void *)objc_getClass("SFKeychainSavePanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -1560,7 +1264,7 @@ double objc2_SFKeychainSavePanel_contentRectForFrameRect_styleMask__f2(double f_
   f_rect.f3 = f_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -1572,12 +1276,7 @@ double objc2_SFKeychainSavePanel_contentRectForFrameRect_styleMask__f3(double f_
     objc2_c_ = (void *)objc_getClass("SFKeychainSavePanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -1585,7 +1284,7 @@ double objc2_SFKeychainSavePanel_contentRectForFrameRect_styleMask__f3(double f_
   f_rect.f3 = f_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -1597,12 +1296,7 @@ double objc2_SFKeychainSavePanel_contentRectForFrameRect_styleMask__pack(double 
     objc2_c_ = (void *)objc_getClass("SFKeychainSavePanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -1613,7 +1307,7 @@ double objc2_SFKeychainSavePanel_contentRectForFrameRect_styleMask__pack(double 
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style);
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -1624,12 +1318,7 @@ double objc2_SFKeychainSavePanel_contentRectForFrameRect_styleMask__pack(double 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_SFKeychainSavePanel_initWithContentRect_styleMask_backing_defer_(void *obj, double content_rect_f0, double content_rect_f1, double content_rect_f2, double content_rect_f3, int64_t style, int64_t backing_store_type, int32_t flag) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithContentRect:styleMask:backing:defer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithContentRect:styleMask:backing:defer:", initWithContentRect:styleMask:backing:defer:);
   objc2_struct_CGRect content_rect;
   content_rect.f0 = content_rect_f0;
   content_rect.f1 = content_rect_f1;
@@ -1637,19 +1326,14 @@ void *objc2_SFKeychainSavePanel_initWithContentRect_styleMask_backing_defer_(voi
   content_rect.f3 = content_rect_f3;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, objc2_struct_CGRect, uint64_t, uint64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, content_rect, (uint64_t)style, (uint64_t)backing_store_type, (objc2_BOOL)flag), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, content_rect, (uint64_t)style, (uint64_t)backing_store_type, (objc2_BOOL)(flag != 0)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_SFKeychainSavePanel_initWithContentRect_styleMask_backing_defer_screen_(void *obj, double content_rect_f0, double content_rect_f1, double content_rect_f2, double content_rect_f3, int64_t style, int64_t backing_store_type, int32_t flag, void *screen) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithContentRect:styleMask:backing:defer:screen:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithContentRect:styleMask:backing:defer:screen:", initWithContentRect:styleMask:backing:defer:screen:);
   objc2_struct_CGRect content_rect;
   content_rect.f0 = content_rect_f0;
   content_rect.f1 = content_rect_f1;
@@ -1657,7 +1341,7 @@ void *objc2_SFKeychainSavePanel_initWithContentRect_styleMask_backing_defer_scre
   content_rect.f3 = content_rect_f3;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, objc2_struct_CGRect, uint64_t, uint64_t, objc2_BOOL, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, content_rect, (uint64_t)style, (uint64_t)backing_store_type, (objc2_BOOL)flag, objc2_unwrap(screen)), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, content_rect, (uint64_t)style, (uint64_t)backing_store_type, (objc2_BOOL)(flag != 0), objc2_unwrap(screen)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1670,27 +1354,20 @@ int64_t objc2_SFKeychainSavePanel_windowNumberAtPoint_belowWindowWithWindowNumbe
     objc2_c_ = (void *)objc_getClass("SFKeychainSavePanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("windowNumberAtPoint:belowWindowWithWindowNumber:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("windowNumberAtPoint:belowWindowWithWindowNumber:", windowNumberAtPoint:belowWindowWithWindowNumber:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef int64_t (*Send)(void *, void *, double, double, int64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, point_f0, point_f1, window_number);
+  typedef int64_t (*Send)(void *, void *, objc2_struct_CGPoint, int64_t);
+  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, point, window_number);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_SFKeychainSettingsPanel_runModalForSettings_keychain_(void *obj, void *settings, void *keychain) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("runModalForSettings:keychain:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("runModalForSettings:keychain:", runModalForSettings:keychain:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, settings, keychain);
@@ -1700,12 +1377,7 @@ int64_t objc2_SFKeychainSettingsPanel_runModalForSettings_keychain_(void *obj, v
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_SFKeychainSettingsPanel_beginSheetForWindow_modalDelegate_didEndSelector_contextInfo_settings_keychain_(void *obj, void *doc_window, void *delegate, void *did_end_selector, void *context_info, void *settings, void *keychain) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("beginSheetForWindow:modalDelegate:didEndSelector:contextInfo:settings:keychain:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("beginSheetForWindow:modalDelegate:didEndSelector:contextInfo:settings:keychain:", beginSheetForWindow:modalDelegate:didEndSelector:contextInfo:settings:keychain:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(doc_window), objc2_unwrap(delegate), did_end_selector, context_info, settings, keychain);
@@ -1721,12 +1393,7 @@ double objc2_SFKeychainSettingsPanel_frameRectForContentRect_styleMask__f0(doubl
     objc2_c_ = (void *)objc_getClass("SFKeychainSettingsPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -1734,7 +1401,7 @@ double objc2_SFKeychainSettingsPanel_frameRectForContentRect_styleMask__f0(doubl
   c_rect.f3 = c_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -1746,12 +1413,7 @@ double objc2_SFKeychainSettingsPanel_frameRectForContentRect_styleMask__f1(doubl
     objc2_c_ = (void *)objc_getClass("SFKeychainSettingsPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -1759,7 +1421,7 @@ double objc2_SFKeychainSettingsPanel_frameRectForContentRect_styleMask__f1(doubl
   c_rect.f3 = c_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -1771,12 +1433,7 @@ double objc2_SFKeychainSettingsPanel_frameRectForContentRect_styleMask__f2(doubl
     objc2_c_ = (void *)objc_getClass("SFKeychainSettingsPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -1784,7 +1441,7 @@ double objc2_SFKeychainSettingsPanel_frameRectForContentRect_styleMask__f2(doubl
   c_rect.f3 = c_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -1796,12 +1453,7 @@ double objc2_SFKeychainSettingsPanel_frameRectForContentRect_styleMask__f3(doubl
     objc2_c_ = (void *)objc_getClass("SFKeychainSettingsPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -1809,7 +1461,7 @@ double objc2_SFKeychainSettingsPanel_frameRectForContentRect_styleMask__f3(doubl
   c_rect.f3 = c_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -1821,12 +1473,7 @@ double objc2_SFKeychainSettingsPanel_frameRectForContentRect_styleMask__pack(dou
     objc2_c_ = (void *)objc_getClass("SFKeychainSettingsPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -1837,7 +1484,7 @@ double objc2_SFKeychainSettingsPanel_frameRectForContentRect_styleMask__pack(dou
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style);
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -1854,12 +1501,7 @@ double objc2_SFKeychainSettingsPanel_contentRectForFrameRect_styleMask__f0(doubl
     objc2_c_ = (void *)objc_getClass("SFKeychainSettingsPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -1867,7 +1509,7 @@ double objc2_SFKeychainSettingsPanel_contentRectForFrameRect_styleMask__f0(doubl
   f_rect.f3 = f_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -1879,12 +1521,7 @@ double objc2_SFKeychainSettingsPanel_contentRectForFrameRect_styleMask__f1(doubl
     objc2_c_ = (void *)objc_getClass("SFKeychainSettingsPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -1892,7 +1529,7 @@ double objc2_SFKeychainSettingsPanel_contentRectForFrameRect_styleMask__f1(doubl
   f_rect.f3 = f_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -1904,12 +1541,7 @@ double objc2_SFKeychainSettingsPanel_contentRectForFrameRect_styleMask__f2(doubl
     objc2_c_ = (void *)objc_getClass("SFKeychainSettingsPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -1917,7 +1549,7 @@ double objc2_SFKeychainSettingsPanel_contentRectForFrameRect_styleMask__f2(doubl
   f_rect.f3 = f_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -1929,12 +1561,7 @@ double objc2_SFKeychainSettingsPanel_contentRectForFrameRect_styleMask__f3(doubl
     objc2_c_ = (void *)objc_getClass("SFKeychainSettingsPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -1942,7 +1569,7 @@ double objc2_SFKeychainSettingsPanel_contentRectForFrameRect_styleMask__f3(doubl
   f_rect.f3 = f_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -1954,12 +1581,7 @@ double objc2_SFKeychainSettingsPanel_contentRectForFrameRect_styleMask__pack(dou
     objc2_c_ = (void *)objc_getClass("SFKeychainSettingsPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -1970,7 +1592,7 @@ double objc2_SFKeychainSettingsPanel_contentRectForFrameRect_styleMask__pack(dou
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style);
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -1981,12 +1603,7 @@ double objc2_SFKeychainSettingsPanel_contentRectForFrameRect_styleMask__pack(dou
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_SFKeychainSettingsPanel_initWithContentRect_styleMask_backing_defer_(void *obj, double content_rect_f0, double content_rect_f1, double content_rect_f2, double content_rect_f3, int64_t style, int64_t backing_store_type, int32_t flag) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithContentRect:styleMask:backing:defer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithContentRect:styleMask:backing:defer:", initWithContentRect:styleMask:backing:defer:);
   objc2_struct_CGRect content_rect;
   content_rect.f0 = content_rect_f0;
   content_rect.f1 = content_rect_f1;
@@ -1994,19 +1611,14 @@ void *objc2_SFKeychainSettingsPanel_initWithContentRect_styleMask_backing_defer_
   content_rect.f3 = content_rect_f3;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, objc2_struct_CGRect, uint64_t, uint64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, content_rect, (uint64_t)style, (uint64_t)backing_store_type, (objc2_BOOL)flag), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, content_rect, (uint64_t)style, (uint64_t)backing_store_type, (objc2_BOOL)(flag != 0)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_SFKeychainSettingsPanel_initWithContentRect_styleMask_backing_defer_screen_(void *obj, double content_rect_f0, double content_rect_f1, double content_rect_f2, double content_rect_f3, int64_t style, int64_t backing_store_type, int32_t flag, void *screen) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithContentRect:styleMask:backing:defer:screen:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithContentRect:styleMask:backing:defer:screen:", initWithContentRect:styleMask:backing:defer:screen:);
   objc2_struct_CGRect content_rect;
   content_rect.f0 = content_rect_f0;
   content_rect.f1 = content_rect_f1;
@@ -2014,7 +1626,7 @@ void *objc2_SFKeychainSettingsPanel_initWithContentRect_styleMask_backing_defer_
   content_rect.f3 = content_rect_f3;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, objc2_struct_CGRect, uint64_t, uint64_t, objc2_BOOL, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, content_rect, (uint64_t)style, (uint64_t)backing_store_type, (objc2_BOOL)flag, objc2_unwrap(screen)), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, content_rect, (uint64_t)style, (uint64_t)backing_store_type, (objc2_BOOL)(flag != 0), objc2_unwrap(screen)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -2027,14 +1639,12 @@ int64_t objc2_SFKeychainSettingsPanel_windowNumberAtPoint_belowWindowWithWindowN
     objc2_c_ = (void *)objc_getClass("SFKeychainSettingsPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("windowNumberAtPoint:belowWindowWithWindowNumber:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("windowNumberAtPoint:belowWindowWithWindowNumber:", windowNumberAtPoint:belowWindowWithWindowNumber:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef int64_t (*Send)(void *, void *, double, double, int64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, point_f0, point_f1, window_number);
+  typedef int64_t (*Send)(void *, void *, objc2_struct_CGPoint, int64_t);
+  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, point, window_number);
   OBJC2_END_CATCH_RET(0)
 }

@@ -15,20 +15,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -58,13 +89,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
-
 typedef struct {
   double f0;
   double f1;
@@ -84,6 +108,12 @@ void objc2_set_lane_i64(int32_t idx, int64_t v);
 typedef struct {
   double f0;
   double f1;
+} objc2_struct_CGSize;
+
+///|
+typedef struct {
+  double f0;
+  double f1;
 } objc2_struct_CGPoint;
 
 ///|
@@ -91,12 +121,7 @@ typedef struct {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_QCPlugInContext_colorSpace(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("colorSpace");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("colorSpace", colorSpace);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -106,12 +131,7 @@ void *objc2_QCPlugInContext_colorSpace(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_QCPlugInContext_CGLContextObj(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("CGLContextObj");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("CGLContextObj", CGLContextObj);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -121,42 +141,27 @@ void *objc2_QCPlugInContext_CGLContextObj(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_QCPlugInContext_outputImageProviderFromBufferWithPixelFormat_pixelsWide_pixelsHigh_baseAddress_bytesPerRow_releaseCallback_releaseContext_colorSpace_shouldColorMatch_(void *obj, void *format, int64_t width, int64_t height, void *base_address, int64_t row_bytes, void *callback, void *context, void *color_space, int32_t color_match) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("outputImageProviderFromBufferWithPixelFormat:pixelsWide:pixelsHigh:baseAddress:bytesPerRow:releaseCallback:releaseContext:colorSpace:shouldColorMatch:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("outputImageProviderFromBufferWithPixelFormat:pixelsWide:pixelsHigh:baseAddress:bytesPerRow:releaseCallback:releaseContext:colorSpace:shouldColorMatch:", outputImageProviderFromBufferWithPixelFormat:pixelsWide:pixelsHigh:baseAddress:bytesPerRow:releaseCallback:releaseContext:colorSpace:shouldColorMatch:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, uint64_t, void *, uint64_t, void *, void *, void *, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(format), (uint64_t)width, (uint64_t)height, base_address, (uint64_t)row_bytes, callback, context, color_space, (objc2_BOOL)color_match), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(format), (uint64_t)width, (uint64_t)height, base_address, (uint64_t)row_bytes, callback, context, color_space, (objc2_BOOL)(color_match != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_QCPlugInContext_outputImageProviderFromTextureWithPixelFormat_pixelsWide_pixelsHigh_name_flipped_releaseCallback_releaseContext_colorSpace_shouldColorMatch_(void *obj, void *format, int64_t width, int64_t height, int32_t name, int32_t flipped, void *callback, void *context, void *color_space, int32_t color_match) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("outputImageProviderFromTextureWithPixelFormat:pixelsWide:pixelsHigh:name:flipped:releaseCallback:releaseContext:colorSpace:shouldColorMatch:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("outputImageProviderFromTextureWithPixelFormat:pixelsWide:pixelsHigh:name:flipped:releaseCallback:releaseContext:colorSpace:shouldColorMatch:", outputImageProviderFromTextureWithPixelFormat:pixelsWide:pixelsHigh:name:flipped:releaseCallback:releaseContext:colorSpace:shouldColorMatch:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, uint64_t, uint64_t, int32_t, objc2_BOOL, void *, void *, void *, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(format), (uint64_t)width, (uint64_t)height, name, (objc2_BOOL)flipped, callback, context, color_space, (objc2_BOOL)color_match), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(format), (uint64_t)width, (uint64_t)height, name, (objc2_BOOL)(flipped != 0), callback, context, color_space, (objc2_BOOL)(color_match != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_QCPlugInInputImageSource_imageColorSpace(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("imageColorSpace");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("imageColorSpace", imageColorSpace);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -166,12 +171,7 @@ void *objc2_QCPlugInInputImageSource_imageColorSpace(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_QCPlugInInputImageSource_lockBufferRepresentationWithPixelFormat_colorSpace_forBounds_(void *obj, void *format, void *color_space, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("lockBufferRepresentationWithPixelFormat:colorSpace:forBounds:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("lockBufferRepresentationWithPixelFormat:colorSpace:forBounds:", lockBufferRepresentationWithPixelFormat:colorSpace:forBounds:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -186,12 +186,7 @@ int32_t objc2_QCPlugInInputImageSource_lockBufferRepresentationWithPixelFormat_c
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_QCPlugInInputImageSource_bufferColorSpace(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("bufferColorSpace");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("bufferColorSpace", bufferColorSpace);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -201,12 +196,7 @@ void *objc2_QCPlugInInputImageSource_bufferColorSpace(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_QCPlugInInputImageSource_lockTextureRepresentationWithColorSpace_forBounds_(void *obj, void *color_space, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("lockTextureRepresentationWithColorSpace:forBounds:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("lockTextureRepresentationWithColorSpace:forBounds:", lockTextureRepresentationWithColorSpace:forBounds:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -221,12 +211,7 @@ int32_t objc2_QCPlugInInputImageSource_lockTextureRepresentationWithColorSpace_f
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_QCPlugInInputImageSource_textureColorSpace(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("textureColorSpace");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("textureColorSpace", textureColorSpace);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -236,27 +221,17 @@ void *objc2_QCPlugInInputImageSource_textureColorSpace(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_QCPlugInInputImageSource_bindTextureRepresentationToCGLContext_textureUnit_normalizeCoordinates_(void *obj, void *cgl_ctx, int32_t unit, int32_t flag) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("bindTextureRepresentationToCGLContext:textureUnit:normalizeCoordinates:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("bindTextureRepresentationToCGLContext:textureUnit:normalizeCoordinates:", bindTextureRepresentationToCGLContext:textureUnit:normalizeCoordinates:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, int32_t, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, cgl_ctx, unit, (objc2_BOOL)flag);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, cgl_ctx, unit, (objc2_BOOL)(flag != 0));
   OBJC2_END_CATCH_VOID
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_QCPlugInInputImageSource_unbindTextureRepresentationFromCGLContext_textureUnit_(void *obj, void *cgl_ctx, int32_t unit) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("unbindTextureRepresentationFromCGLContext:textureUnit:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("unbindTextureRepresentationFromCGLContext:textureUnit:", unbindTextureRepresentationFromCGLContext:textureUnit:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, int32_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, cgl_ctx, unit);
@@ -266,12 +241,7 @@ void objc2_QCPlugInInputImageSource_unbindTextureRepresentationFromCGLContext_te
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_QCPlugInOutputImageProvider_imageColorSpace(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("imageColorSpace");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("imageColorSpace", imageColorSpace);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -281,12 +251,7 @@ void *objc2_QCPlugInOutputImageProvider_imageColorSpace(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_QCPlugInOutputImageProvider_renderToBuffer_withBytesPerRow_pixelFormat_forBounds_(void *obj, void *base_address, int64_t row_bytes, void *format, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("renderToBuffer:withBytesPerRow:pixelFormat:forBounds:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("renderToBuffer:withBytesPerRow:pixelFormat:forBounds:", renderToBuffer:withBytesPerRow:pixelFormat:forBounds:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -301,12 +266,7 @@ int32_t objc2_QCPlugInOutputImageProvider_renderToBuffer_withBytesPerRow_pixelFo
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_QCPlugInOutputImageProvider_copyRenderedTextureForCGLContext_pixelFormat_bounds_isFlipped_(void *obj, void *cgl_ctx, void *format, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("copyRenderedTextureForCGLContext:pixelFormat:bounds:isFlipped:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("copyRenderedTextureForCGLContext:pixelFormat:bounds:isFlipped:", copyRenderedTextureForCGLContext:pixelFormat:bounds:isFlipped:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -326,12 +286,7 @@ int32_t objc2_QCPlugInOutputImageProvider_copyRenderedTextureForCGLContext_pixel
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_QCPlugInOutputImageProvider_releaseRenderedTexture_forCGLContext_(void *obj, int32_t name, void *cgl_ctx) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("releaseRenderedTexture:forCGLContext:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("releaseRenderedTexture:forCGLContext:", releaseRenderedTexture:forCGLContext:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int32_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, name, cgl_ctx);
@@ -341,12 +296,7 @@ void objc2_QCPlugInOutputImageProvider_releaseRenderedTexture_forCGLContext_(voi
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_QCPlugInOutputImageProvider_canRenderWithCGLContext_(void *obj, void *cgl_ctx) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("canRenderWithCGLContext:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("canRenderWithCGLContext:", canRenderWithCGLContext:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, cgl_ctx) ? 1 : 0;
@@ -356,12 +306,7 @@ int32_t objc2_QCPlugInOutputImageProvider_canRenderWithCGLContext_(void *obj, vo
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_QCPlugInOutputImageProvider_renderWithCGLContext_forBounds_(void *obj, void *cgl_ctx, double bounds_f0, double bounds_f1, double bounds_f2, double bounds_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("renderWithCGLContext:forBounds:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("renderWithCGLContext:forBounds:", renderWithCGLContext:forBounds:);
   objc2_struct_CGRect bounds;
   bounds.f0 = bounds_f0;
   bounds.f1 = bounds_f1;
@@ -376,12 +321,7 @@ int32_t objc2_QCPlugInOutputImageProvider_renderWithCGLContext_forBounds_(void *
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IKSlideshowDataSource_canExportSlideshowItemAtIndex_toApplication_(void *obj, int64_t index, void *application_bundle_identifier) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("canExportSlideshowItemAtIndex:toApplication:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("canExportSlideshowItemAtIndex:toApplication:", canExportSlideshowItemAtIndex:toApplication:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, uint64_t, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)index, objc2_unwrap(application_bundle_identifier)) ? 1 : 0;
@@ -391,12 +331,7 @@ int32_t objc2_IKSlideshowDataSource_canExportSlideshowItemAtIndex_toApplication_
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IKImageEditPanelDataSource_image(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("image");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("image", image);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -406,12 +341,7 @@ void *objc2_IKImageEditPanelDataSource_image(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_IKImageEditPanelDataSource_setImage_imageProperties_(void *obj, void *image, void *meta_data) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setImage:imageProperties:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setImage:imageProperties:", setImage:imageProperties:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, image, objc2_unwrap(meta_data));
@@ -421,42 +351,30 @@ void objc2_IKImageEditPanelDataSource_setImage_imageProperties_(void *obj, void 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IKImageEditPanelDataSource_thumbnailWithMaximumSize_(void *obj, double size_f0, double size_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("thumbnailWithMaximumSize:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("thumbnailWithMaximumSize:", thumbnailWithMaximumSize:);
+  objc2_struct_CGSize size;
+  size.f0 = size_f0;
+  size.f1 = size_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, size_f0, size_f1);
+  typedef void * (*Send)(void *, void *, objc2_struct_CGSize);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, size);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_QCPlugIn_executionTimeForContext_atTime_withArguments_(void *obj, void *context, double time, void *arguments) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("executionTimeForContext:atTime:withArguments:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("executionTimeForContext:atTime:withArguments:", executionTimeForContext:atTime:withArguments:);
   OBJC2_TRY
   typedef double (*Send)(void *, void *, void *, double, void *);
-  return ((Send)OBJC2_MSGSEND_FPRET)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(context), time, objc2_unwrap(arguments));
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(context), time, objc2_unwrap(arguments));
   OBJC2_END_CATCH_RET(0.0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_QCPlugIn_execute_atTime_withArguments_(void *obj, void *context, double time, void *arguments) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("execute:atTime:withArguments:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("execute:atTime:withArguments:", execute:atTime:withArguments:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, double, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(context), time, objc2_unwrap(arguments)) ? 1 : 0;
@@ -466,12 +384,7 @@ int32_t objc2_QCPlugIn_execute_atTime_withArguments_(void *obj, void *context, d
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_QCRenderer_initWithComposition_colorSpace_(void *obj, void *composition, void *color_space) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithComposition:colorSpace:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithComposition:colorSpace:", initWithComposition:colorSpace:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(composition), color_space), OBJC2_FAMILY_INIT);
@@ -481,12 +394,7 @@ void *objc2_QCRenderer_initWithComposition_colorSpace_(void *obj, void *composit
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_QCRenderer_initWithCGLContext_pixelFormat_colorSpace_composition_(void *obj, void *context, void *format, void *color_space, void *composition) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithCGLContext:pixelFormat:colorSpace:composition:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithCGLContext:pixelFormat:colorSpace:composition:", initWithCGLContext:pixelFormat:colorSpace:composition:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, context, format, color_space, objc2_unwrap(composition)), OBJC2_FAMILY_INIT);
@@ -496,27 +404,20 @@ void *objc2_QCRenderer_initWithCGLContext_pixelFormat_colorSpace_composition_(vo
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_QCRenderer_initOffScreenWithSize_colorSpace_composition_(void *obj, double size_f0, double size_f1, void *color_space, void *composition) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initOffScreenWithSize:colorSpace:composition:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initOffScreenWithSize:colorSpace:composition:", initOffScreenWithSize:colorSpace:composition:);
+  objc2_struct_CGSize size;
+  size.f0 = size_f0;
+  size.f1 = size_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, double, double, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, size_f0, size_f1, color_space, objc2_unwrap(composition)), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, objc2_struct_CGSize, void *, void *);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, size, color_space, objc2_unwrap(composition)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_QCRenderer_renderAtTime_arguments_(void *obj, double time, void *arguments) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("renderAtTime:arguments:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("renderAtTime:arguments:", renderAtTime:arguments:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, double, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, time, objc2_unwrap(arguments)) ? 1 : 0;
@@ -526,27 +427,17 @@ int32_t objc2_QCRenderer_renderAtTime_arguments_(void *obj, double time, void *a
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_QCRenderer_renderingTimeForTime_arguments_(void *obj, double time, void *arguments) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("renderingTimeForTime:arguments:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("renderingTimeForTime:arguments:", renderingTimeForTime:arguments:);
   OBJC2_TRY
   typedef double (*Send)(void *, void *, double, void *);
-  return ((Send)OBJC2_MSGSEND_FPRET)(objc2_unwrap(obj), objc2_s_, time, objc2_unwrap(arguments));
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, time, objc2_unwrap(arguments));
   OBJC2_END_CATCH_RET(0.0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_QCView_renderAtTime_arguments_(void *obj, double time, void *arguments) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("renderAtTime:arguments:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("renderAtTime:arguments:", renderAtTime:arguments:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, double, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, time, objc2_unwrap(arguments)) ? 1 : 0;
@@ -562,12 +453,7 @@ double objc2_QCCompositionPickerPanel_frameRectForContentRect_styleMask__f0(doub
     objc2_c_ = (void *)objc_getClass("QCCompositionPickerPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -575,7 +461,7 @@ double objc2_QCCompositionPickerPanel_frameRectForContentRect_styleMask__f0(doub
   c_rect.f3 = c_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -587,12 +473,7 @@ double objc2_QCCompositionPickerPanel_frameRectForContentRect_styleMask__f1(doub
     objc2_c_ = (void *)objc_getClass("QCCompositionPickerPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -600,7 +481,7 @@ double objc2_QCCompositionPickerPanel_frameRectForContentRect_styleMask__f1(doub
   c_rect.f3 = c_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -612,12 +493,7 @@ double objc2_QCCompositionPickerPanel_frameRectForContentRect_styleMask__f2(doub
     objc2_c_ = (void *)objc_getClass("QCCompositionPickerPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -625,7 +501,7 @@ double objc2_QCCompositionPickerPanel_frameRectForContentRect_styleMask__f2(doub
   c_rect.f3 = c_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -637,12 +513,7 @@ double objc2_QCCompositionPickerPanel_frameRectForContentRect_styleMask__f3(doub
     objc2_c_ = (void *)objc_getClass("QCCompositionPickerPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -650,7 +521,7 @@ double objc2_QCCompositionPickerPanel_frameRectForContentRect_styleMask__f3(doub
   c_rect.f3 = c_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -662,12 +533,7 @@ double objc2_QCCompositionPickerPanel_frameRectForContentRect_styleMask__pack(do
     objc2_c_ = (void *)objc_getClass("QCCompositionPickerPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -678,7 +544,7 @@ double objc2_QCCompositionPickerPanel_frameRectForContentRect_styleMask__pack(do
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style);
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -695,12 +561,7 @@ double objc2_QCCompositionPickerPanel_contentRectForFrameRect_styleMask__f0(doub
     objc2_c_ = (void *)objc_getClass("QCCompositionPickerPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -708,7 +569,7 @@ double objc2_QCCompositionPickerPanel_contentRectForFrameRect_styleMask__f0(doub
   f_rect.f3 = f_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -720,12 +581,7 @@ double objc2_QCCompositionPickerPanel_contentRectForFrameRect_styleMask__f1(doub
     objc2_c_ = (void *)objc_getClass("QCCompositionPickerPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -733,7 +589,7 @@ double objc2_QCCompositionPickerPanel_contentRectForFrameRect_styleMask__f1(doub
   f_rect.f3 = f_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -745,12 +601,7 @@ double objc2_QCCompositionPickerPanel_contentRectForFrameRect_styleMask__f2(doub
     objc2_c_ = (void *)objc_getClass("QCCompositionPickerPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -758,7 +609,7 @@ double objc2_QCCompositionPickerPanel_contentRectForFrameRect_styleMask__f2(doub
   f_rect.f3 = f_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -770,12 +621,7 @@ double objc2_QCCompositionPickerPanel_contentRectForFrameRect_styleMask__f3(doub
     objc2_c_ = (void *)objc_getClass("QCCompositionPickerPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -783,7 +629,7 @@ double objc2_QCCompositionPickerPanel_contentRectForFrameRect_styleMask__f3(doub
   f_rect.f3 = f_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -795,12 +641,7 @@ double objc2_QCCompositionPickerPanel_contentRectForFrameRect_styleMask__pack(do
     objc2_c_ = (void *)objc_getClass("QCCompositionPickerPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -811,7 +652,7 @@ double objc2_QCCompositionPickerPanel_contentRectForFrameRect_styleMask__pack(do
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style);
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -822,12 +663,7 @@ double objc2_QCCompositionPickerPanel_contentRectForFrameRect_styleMask__pack(do
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_QCCompositionPickerPanel_initWithContentRect_styleMask_backing_defer_(void *obj, double content_rect_f0, double content_rect_f1, double content_rect_f2, double content_rect_f3, int64_t style, int64_t backing_store_type, int32_t flag) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithContentRect:styleMask:backing:defer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithContentRect:styleMask:backing:defer:", initWithContentRect:styleMask:backing:defer:);
   objc2_struct_CGRect content_rect;
   content_rect.f0 = content_rect_f0;
   content_rect.f1 = content_rect_f1;
@@ -835,19 +671,14 @@ void *objc2_QCCompositionPickerPanel_initWithContentRect_styleMask_backing_defer
   content_rect.f3 = content_rect_f3;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, objc2_struct_CGRect, uint64_t, uint64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, content_rect, (uint64_t)style, (uint64_t)backing_store_type, (objc2_BOOL)flag), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, content_rect, (uint64_t)style, (uint64_t)backing_store_type, (objc2_BOOL)(flag != 0)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_QCCompositionPickerPanel_initWithContentRect_styleMask_backing_defer_screen_(void *obj, double content_rect_f0, double content_rect_f1, double content_rect_f2, double content_rect_f3, int64_t style, int64_t backing_store_type, int32_t flag, void *screen) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithContentRect:styleMask:backing:defer:screen:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithContentRect:styleMask:backing:defer:screen:", initWithContentRect:styleMask:backing:defer:screen:);
   objc2_struct_CGRect content_rect;
   content_rect.f0 = content_rect_f0;
   content_rect.f1 = content_rect_f1;
@@ -855,7 +686,7 @@ void *objc2_QCCompositionPickerPanel_initWithContentRect_styleMask_backing_defer
   content_rect.f3 = content_rect_f3;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, objc2_struct_CGRect, uint64_t, uint64_t, objc2_BOOL, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, content_rect, (uint64_t)style, (uint64_t)backing_store_type, (objc2_BOOL)flag, objc2_unwrap(screen)), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, content_rect, (uint64_t)style, (uint64_t)backing_store_type, (objc2_BOOL)(flag != 0), objc2_unwrap(screen)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -868,27 +699,20 @@ int64_t objc2_QCCompositionPickerPanel_windowNumberAtPoint_belowWindowWithWindow
     objc2_c_ = (void *)objc_getClass("QCCompositionPickerPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("windowNumberAtPoint:belowWindowWithWindowNumber:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("windowNumberAtPoint:belowWindowWithWindowNumber:", windowNumberAtPoint:belowWindowWithWindowNumber:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef int64_t (*Send)(void *, void *, double, double, int64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, point_f0, point_f1, window_number);
+  typedef int64_t (*Send)(void *, void *, objc2_struct_CGPoint, int64_t);
+  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, point, window_number);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_QuartzFilter_applyToContext_(void *obj, void *a_context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("applyToContext:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("applyToContext:", applyToContext:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, a_context) ? 1 : 0;
@@ -898,12 +722,7 @@ int32_t objc2_QuartzFilter_applyToContext_(void *obj, void *a_context) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_QuartzFilter_removeFromContext_(void *obj, void *a_context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("removeFromContext:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("removeFromContext:", removeFromContext:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, a_context);
@@ -913,74 +732,49 @@ void objc2_QuartzFilter_removeFromContext_(void *obj, void *a_context) {
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_IKImageBrowserView_itemFrameAtIndex__f0(void *obj, int64_t index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("itemFrameAtIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("itemFrameAtIndex:", itemFrameAtIndex:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, index).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, index).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_IKImageBrowserView_itemFrameAtIndex__f1(void *obj, int64_t index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("itemFrameAtIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("itemFrameAtIndex:", itemFrameAtIndex:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, index).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, index).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_IKImageBrowserView_itemFrameAtIndex__f2(void *obj, int64_t index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("itemFrameAtIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("itemFrameAtIndex:", itemFrameAtIndex:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, index).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, index).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_IKImageBrowserView_itemFrameAtIndex__f3(void *obj, int64_t index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("itemFrameAtIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("itemFrameAtIndex:", itemFrameAtIndex:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, int64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, index).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, index).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_IKImageBrowserView_itemFrameAtIndex__pack(void *obj, int64_t index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("itemFrameAtIndex:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("itemFrameAtIndex:", itemFrameAtIndex:);
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, int64_t);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, index);
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, index);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -991,74 +785,49 @@ double objc2_IKImageBrowserView_itemFrameAtIndex__pack(void *obj, int64_t index)
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_IKImageBrowserView_rectOfColumn__f0(void *obj, int64_t column_index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rectOfColumn:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rectOfColumn:", rectOfColumn:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, uint64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)column_index).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)column_index).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_IKImageBrowserView_rectOfColumn__f1(void *obj, int64_t column_index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rectOfColumn:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rectOfColumn:", rectOfColumn:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, uint64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)column_index).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)column_index).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_IKImageBrowserView_rectOfColumn__f2(void *obj, int64_t column_index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rectOfColumn:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rectOfColumn:", rectOfColumn:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, uint64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)column_index).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)column_index).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_IKImageBrowserView_rectOfColumn__f3(void *obj, int64_t column_index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rectOfColumn:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rectOfColumn:", rectOfColumn:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, uint64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)column_index).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)column_index).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_IKImageBrowserView_rectOfColumn__pack(void *obj, int64_t column_index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rectOfColumn:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rectOfColumn:", rectOfColumn:);
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, uint64_t);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)column_index);
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)column_index);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -1069,74 +838,49 @@ double objc2_IKImageBrowserView_rectOfColumn__pack(void *obj, int64_t column_ind
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_IKImageBrowserView_rectOfRow__f0(void *obj, int64_t row_index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rectOfRow:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rectOfRow:", rectOfRow:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, uint64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)row_index).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)row_index).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_IKImageBrowserView_rectOfRow__f1(void *obj, int64_t row_index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rectOfRow:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rectOfRow:", rectOfRow:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, uint64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)row_index).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)row_index).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_IKImageBrowserView_rectOfRow__f2(void *obj, int64_t row_index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rectOfRow:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rectOfRow:", rectOfRow:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, uint64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)row_index).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)row_index).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_IKImageBrowserView_rectOfRow__f3(void *obj, int64_t row_index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rectOfRow:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rectOfRow:", rectOfRow:);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, uint64_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)row_index).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)row_index).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_IKImageBrowserView_rectOfRow__pack(void *obj, int64_t row_index) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("rectOfRow:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("rectOfRow:", rectOfRow:);
   objc2_set_lane_f64(1, 0.0);
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, uint64_t);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)row_index);
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, (uint64_t)row_index);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -1147,12 +891,7 @@ double objc2_IKImageBrowserView_rectOfRow__pack(void *obj, int64_t row_index) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_IKImageBrowserView_setDropIndex_dropOperation_(void *obj, int64_t index, int32_t operation) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setDropIndex:dropOperation:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setDropIndex:dropOperation:", setDropIndex:dropOperation:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, int64_t, int32_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, index, operation);
@@ -1168,12 +907,7 @@ double objc2_IKPictureTaker_frameRectForContentRect_styleMask__f0(double c_rect_
     objc2_c_ = (void *)objc_getClass("IKPictureTaker");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -1181,7 +915,7 @@ double objc2_IKPictureTaker_frameRectForContentRect_styleMask__f0(double c_rect_
   c_rect.f3 = c_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -1193,12 +927,7 @@ double objc2_IKPictureTaker_frameRectForContentRect_styleMask__f1(double c_rect_
     objc2_c_ = (void *)objc_getClass("IKPictureTaker");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -1206,7 +935,7 @@ double objc2_IKPictureTaker_frameRectForContentRect_styleMask__f1(double c_rect_
   c_rect.f3 = c_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -1218,12 +947,7 @@ double objc2_IKPictureTaker_frameRectForContentRect_styleMask__f2(double c_rect_
     objc2_c_ = (void *)objc_getClass("IKPictureTaker");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -1231,7 +955,7 @@ double objc2_IKPictureTaker_frameRectForContentRect_styleMask__f2(double c_rect_
   c_rect.f3 = c_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -1243,12 +967,7 @@ double objc2_IKPictureTaker_frameRectForContentRect_styleMask__f3(double c_rect_
     objc2_c_ = (void *)objc_getClass("IKPictureTaker");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -1256,7 +975,7 @@ double objc2_IKPictureTaker_frameRectForContentRect_styleMask__f3(double c_rect_
   c_rect.f3 = c_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -1268,12 +987,7 @@ double objc2_IKPictureTaker_frameRectForContentRect_styleMask__pack(double c_rec
     objc2_c_ = (void *)objc_getClass("IKPictureTaker");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -1284,7 +998,7 @@ double objc2_IKPictureTaker_frameRectForContentRect_styleMask__pack(double c_rec
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style);
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -1301,12 +1015,7 @@ double objc2_IKPictureTaker_contentRectForFrameRect_styleMask__f0(double f_rect_
     objc2_c_ = (void *)objc_getClass("IKPictureTaker");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -1314,7 +1023,7 @@ double objc2_IKPictureTaker_contentRectForFrameRect_styleMask__f0(double f_rect_
   f_rect.f3 = f_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -1326,12 +1035,7 @@ double objc2_IKPictureTaker_contentRectForFrameRect_styleMask__f1(double f_rect_
     objc2_c_ = (void *)objc_getClass("IKPictureTaker");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -1339,7 +1043,7 @@ double objc2_IKPictureTaker_contentRectForFrameRect_styleMask__f1(double f_rect_
   f_rect.f3 = f_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -1351,12 +1055,7 @@ double objc2_IKPictureTaker_contentRectForFrameRect_styleMask__f2(double f_rect_
     objc2_c_ = (void *)objc_getClass("IKPictureTaker");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -1364,7 +1063,7 @@ double objc2_IKPictureTaker_contentRectForFrameRect_styleMask__f2(double f_rect_
   f_rect.f3 = f_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -1376,12 +1075,7 @@ double objc2_IKPictureTaker_contentRectForFrameRect_styleMask__f3(double f_rect_
     objc2_c_ = (void *)objc_getClass("IKPictureTaker");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -1389,7 +1083,7 @@ double objc2_IKPictureTaker_contentRectForFrameRect_styleMask__f3(double f_rect_
   f_rect.f3 = f_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -1401,12 +1095,7 @@ double objc2_IKPictureTaker_contentRectForFrameRect_styleMask__pack(double f_rec
     objc2_c_ = (void *)objc_getClass("IKPictureTaker");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -1417,7 +1106,7 @@ double objc2_IKPictureTaker_contentRectForFrameRect_styleMask__pack(double f_rec
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style);
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -1428,12 +1117,7 @@ double objc2_IKPictureTaker_contentRectForFrameRect_styleMask__pack(double f_rec
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IKPictureTaker_initWithContentRect_styleMask_backing_defer_(void *obj, double content_rect_f0, double content_rect_f1, double content_rect_f2, double content_rect_f3, int64_t style, int64_t backing_store_type, int32_t flag) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithContentRect:styleMask:backing:defer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithContentRect:styleMask:backing:defer:", initWithContentRect:styleMask:backing:defer:);
   objc2_struct_CGRect content_rect;
   content_rect.f0 = content_rect_f0;
   content_rect.f1 = content_rect_f1;
@@ -1441,19 +1125,14 @@ void *objc2_IKPictureTaker_initWithContentRect_styleMask_backing_defer_(void *ob
   content_rect.f3 = content_rect_f3;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, objc2_struct_CGRect, uint64_t, uint64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, content_rect, (uint64_t)style, (uint64_t)backing_store_type, (objc2_BOOL)flag), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, content_rect, (uint64_t)style, (uint64_t)backing_store_type, (objc2_BOOL)(flag != 0)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IKPictureTaker_initWithContentRect_styleMask_backing_defer_screen_(void *obj, double content_rect_f0, double content_rect_f1, double content_rect_f2, double content_rect_f3, int64_t style, int64_t backing_store_type, int32_t flag, void *screen) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithContentRect:styleMask:backing:defer:screen:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithContentRect:styleMask:backing:defer:screen:", initWithContentRect:styleMask:backing:defer:screen:);
   objc2_struct_CGRect content_rect;
   content_rect.f0 = content_rect_f0;
   content_rect.f1 = content_rect_f1;
@@ -1461,7 +1140,7 @@ void *objc2_IKPictureTaker_initWithContentRect_styleMask_backing_defer_screen_(v
   content_rect.f3 = content_rect_f3;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, objc2_struct_CGRect, uint64_t, uint64_t, objc2_BOOL, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, content_rect, (uint64_t)style, (uint64_t)backing_store_type, (objc2_BOOL)flag, objc2_unwrap(screen)), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, content_rect, (uint64_t)style, (uint64_t)backing_store_type, (objc2_BOOL)(flag != 0), objc2_unwrap(screen)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1474,15 +1153,13 @@ int64_t objc2_IKPictureTaker_windowNumberAtPoint_belowWindowWithWindowNumber_(do
     objc2_c_ = (void *)objc_getClass("IKPictureTaker");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("windowNumberAtPoint:belowWindowWithWindowNumber:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("windowNumberAtPoint:belowWindowWithWindowNumber:", windowNumberAtPoint:belowWindowWithWindowNumber:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef int64_t (*Send)(void *, void *, double, double, int64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, point_f0, point_f1, window_number);
+  typedef int64_t (*Send)(void *, void *, objc2_struct_CGPoint, int64_t);
+  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, point, window_number);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1495,12 +1172,7 @@ double objc2_IKFilterBrowserPanel_frameRectForContentRect_styleMask__f0(double c
     objc2_c_ = (void *)objc_getClass("IKFilterBrowserPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -1508,7 +1180,7 @@ double objc2_IKFilterBrowserPanel_frameRectForContentRect_styleMask__f0(double c
   c_rect.f3 = c_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -1520,12 +1192,7 @@ double objc2_IKFilterBrowserPanel_frameRectForContentRect_styleMask__f1(double c
     objc2_c_ = (void *)objc_getClass("IKFilterBrowserPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -1533,7 +1200,7 @@ double objc2_IKFilterBrowserPanel_frameRectForContentRect_styleMask__f1(double c
   c_rect.f3 = c_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -1545,12 +1212,7 @@ double objc2_IKFilterBrowserPanel_frameRectForContentRect_styleMask__f2(double c
     objc2_c_ = (void *)objc_getClass("IKFilterBrowserPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -1558,7 +1220,7 @@ double objc2_IKFilterBrowserPanel_frameRectForContentRect_styleMask__f2(double c
   c_rect.f3 = c_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -1570,12 +1232,7 @@ double objc2_IKFilterBrowserPanel_frameRectForContentRect_styleMask__f3(double c
     objc2_c_ = (void *)objc_getClass("IKFilterBrowserPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -1583,7 +1240,7 @@ double objc2_IKFilterBrowserPanel_frameRectForContentRect_styleMask__f3(double c
   c_rect.f3 = c_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -1595,12 +1252,7 @@ double objc2_IKFilterBrowserPanel_frameRectForContentRect_styleMask__pack(double
     objc2_c_ = (void *)objc_getClass("IKFilterBrowserPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -1611,7 +1263,7 @@ double objc2_IKFilterBrowserPanel_frameRectForContentRect_styleMask__pack(double
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style);
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -1628,12 +1280,7 @@ double objc2_IKFilterBrowserPanel_contentRectForFrameRect_styleMask__f0(double f
     objc2_c_ = (void *)objc_getClass("IKFilterBrowserPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -1641,7 +1288,7 @@ double objc2_IKFilterBrowserPanel_contentRectForFrameRect_styleMask__f0(double f
   f_rect.f3 = f_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -1653,12 +1300,7 @@ double objc2_IKFilterBrowserPanel_contentRectForFrameRect_styleMask__f1(double f
     objc2_c_ = (void *)objc_getClass("IKFilterBrowserPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -1666,7 +1308,7 @@ double objc2_IKFilterBrowserPanel_contentRectForFrameRect_styleMask__f1(double f
   f_rect.f3 = f_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -1678,12 +1320,7 @@ double objc2_IKFilterBrowserPanel_contentRectForFrameRect_styleMask__f2(double f
     objc2_c_ = (void *)objc_getClass("IKFilterBrowserPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -1691,7 +1328,7 @@ double objc2_IKFilterBrowserPanel_contentRectForFrameRect_styleMask__f2(double f
   f_rect.f3 = f_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -1703,12 +1340,7 @@ double objc2_IKFilterBrowserPanel_contentRectForFrameRect_styleMask__f3(double f
     objc2_c_ = (void *)objc_getClass("IKFilterBrowserPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -1716,7 +1348,7 @@ double objc2_IKFilterBrowserPanel_contentRectForFrameRect_styleMask__f3(double f
   f_rect.f3 = f_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -1728,12 +1360,7 @@ double objc2_IKFilterBrowserPanel_contentRectForFrameRect_styleMask__pack(double
     objc2_c_ = (void *)objc_getClass("IKFilterBrowserPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -1744,7 +1371,7 @@ double objc2_IKFilterBrowserPanel_contentRectForFrameRect_styleMask__pack(double
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style);
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -1755,12 +1382,7 @@ double objc2_IKFilterBrowserPanel_contentRectForFrameRect_styleMask__pack(double
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IKFilterBrowserPanel_initWithContentRect_styleMask_backing_defer_(void *obj, double content_rect_f0, double content_rect_f1, double content_rect_f2, double content_rect_f3, int64_t style, int64_t backing_store_type, int32_t flag) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithContentRect:styleMask:backing:defer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithContentRect:styleMask:backing:defer:", initWithContentRect:styleMask:backing:defer:);
   objc2_struct_CGRect content_rect;
   content_rect.f0 = content_rect_f0;
   content_rect.f1 = content_rect_f1;
@@ -1768,19 +1390,14 @@ void *objc2_IKFilterBrowserPanel_initWithContentRect_styleMask_backing_defer_(vo
   content_rect.f3 = content_rect_f3;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, objc2_struct_CGRect, uint64_t, uint64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, content_rect, (uint64_t)style, (uint64_t)backing_store_type, (objc2_BOOL)flag), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, content_rect, (uint64_t)style, (uint64_t)backing_store_type, (objc2_BOOL)(flag != 0)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IKFilterBrowserPanel_initWithContentRect_styleMask_backing_defer_screen_(void *obj, double content_rect_f0, double content_rect_f1, double content_rect_f2, double content_rect_f3, int64_t style, int64_t backing_store_type, int32_t flag, void *screen) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithContentRect:styleMask:backing:defer:screen:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithContentRect:styleMask:backing:defer:screen:", initWithContentRect:styleMask:backing:defer:screen:);
   objc2_struct_CGRect content_rect;
   content_rect.f0 = content_rect_f0;
   content_rect.f1 = content_rect_f1;
@@ -1788,7 +1405,7 @@ void *objc2_IKFilterBrowserPanel_initWithContentRect_styleMask_backing_defer_scr
   content_rect.f3 = content_rect_f3;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, objc2_struct_CGRect, uint64_t, uint64_t, objc2_BOOL, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, content_rect, (uint64_t)style, (uint64_t)backing_store_type, (objc2_BOOL)flag, objc2_unwrap(screen)), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, content_rect, (uint64_t)style, (uint64_t)backing_store_type, (objc2_BOOL)(flag != 0), objc2_unwrap(screen)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1801,27 +1418,20 @@ int64_t objc2_IKFilterBrowserPanel_windowNumberAtPoint_belowWindowWithWindowNumb
     objc2_c_ = (void *)objc_getClass("IKFilterBrowserPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("windowNumberAtPoint:belowWindowWithWindowNumber:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("windowNumberAtPoint:belowWindowWithWindowNumber:", windowNumberAtPoint:belowWindowWithWindowNumber:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef int64_t (*Send)(void *, void *, double, double, int64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, point_f0, point_f1, window_number);
+  typedef int64_t (*Send)(void *, void *, objc2_struct_CGPoint, int64_t);
+  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, point, window_number);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_IKImageView_setImage_imageProperties_(void *obj, void *image, void *meta_data) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setImage:imageProperties:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setImage:imageProperties:", setImage:imageProperties:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, image, objc2_unwrap(meta_data));
@@ -1831,12 +1441,7 @@ void objc2_IKImageView_setImage_imageProperties_(void *obj, void *image, void *m
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IKImageView_image(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("image");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("image", image);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -1846,44 +1451,38 @@ void *objc2_IKImageView_image(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_IKImageView_convertViewPointToImagePoint__f0(void *obj, double view_point_f0, double view_point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertViewPointToImagePoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertViewPointToImagePoint:", convertViewPointToImagePoint:);
+  objc2_struct_CGPoint view_point;
+  view_point.f0 = view_point_f0;
+  view_point.f1 = view_point_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_point_f0, view_point_f1).f0;
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_CGPoint);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, view_point).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_IKImageView_convertViewPointToImagePoint__f1(void *obj, double view_point_f0, double view_point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertViewPointToImagePoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertViewPointToImagePoint:", convertViewPointToImagePoint:);
+  objc2_struct_CGPoint view_point;
+  view_point.f0 = view_point_f0;
+  view_point.f1 = view_point_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_point_f0, view_point_f1).f1;
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_CGPoint);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, view_point).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_IKImageView_convertViewPointToImagePoint__pack(void *obj, double view_point_f0, double view_point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertViewPointToImagePoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertViewPointToImagePoint:", convertViewPointToImagePoint:);
+  objc2_struct_CGPoint view_point;
+  view_point.f0 = view_point_f0;
+  view_point.f1 = view_point_f1;
   objc2_set_lane_f64(1, 0.0);
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double);
-  objc2_struct_CGPoint s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_point_f0, view_point_f1);
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_CGPoint);
+  objc2_struct_CGPoint s = OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, view_point);
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
   OBJC2_END_CATCH_RET(0.0)
@@ -1892,12 +1491,7 @@ double objc2_IKImageView_convertViewPointToImagePoint__pack(void *obj, double vi
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_IKImageView_convertViewRectToImageRect__f0(void *obj, double view_rect_f0, double view_rect_f1, double view_rect_f2, double view_rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertViewRectToImageRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertViewRectToImageRect:", convertViewRectToImageRect:);
   objc2_struct_CGRect view_rect;
   view_rect.f0 = view_rect_f0;
   view_rect.f1 = view_rect_f1;
@@ -1905,18 +1499,13 @@ double objc2_IKImageView_convertViewRectToImageRect__f0(void *obj, double view_r
   view_rect.f3 = view_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rect).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, view_rect).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_IKImageView_convertViewRectToImageRect__f1(void *obj, double view_rect_f0, double view_rect_f1, double view_rect_f2, double view_rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertViewRectToImageRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertViewRectToImageRect:", convertViewRectToImageRect:);
   objc2_struct_CGRect view_rect;
   view_rect.f0 = view_rect_f0;
   view_rect.f1 = view_rect_f1;
@@ -1924,18 +1513,13 @@ double objc2_IKImageView_convertViewRectToImageRect__f1(void *obj, double view_r
   view_rect.f3 = view_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rect).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, view_rect).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_IKImageView_convertViewRectToImageRect__f2(void *obj, double view_rect_f0, double view_rect_f1, double view_rect_f2, double view_rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertViewRectToImageRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertViewRectToImageRect:", convertViewRectToImageRect:);
   objc2_struct_CGRect view_rect;
   view_rect.f0 = view_rect_f0;
   view_rect.f1 = view_rect_f1;
@@ -1943,18 +1527,13 @@ double objc2_IKImageView_convertViewRectToImageRect__f2(void *obj, double view_r
   view_rect.f3 = view_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rect).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, view_rect).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_IKImageView_convertViewRectToImageRect__f3(void *obj, double view_rect_f0, double view_rect_f1, double view_rect_f2, double view_rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertViewRectToImageRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertViewRectToImageRect:", convertViewRectToImageRect:);
   objc2_struct_CGRect view_rect;
   view_rect.f0 = view_rect_f0;
   view_rect.f1 = view_rect_f1;
@@ -1962,18 +1541,13 @@ double objc2_IKImageView_convertViewRectToImageRect__f3(void *obj, double view_r
   view_rect.f3 = view_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rect).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, view_rect).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_IKImageView_convertViewRectToImageRect__pack(void *obj, double view_rect_f0, double view_rect_f1, double view_rect_f2, double view_rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertViewRectToImageRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertViewRectToImageRect:", convertViewRectToImageRect:);
   objc2_struct_CGRect view_rect;
   view_rect.f0 = view_rect_f0;
   view_rect.f1 = view_rect_f1;
@@ -1984,7 +1558,7 @@ double objc2_IKImageView_convertViewRectToImageRect__pack(void *obj, double view
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, view_rect);
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, view_rect);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -1995,44 +1569,38 @@ double objc2_IKImageView_convertViewRectToImageRect__pack(void *obj, double view
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_IKImageView_convertImagePointToViewPoint__f0(void *obj, double image_point_f0, double image_point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertImagePointToViewPoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertImagePointToViewPoint:", convertImagePointToViewPoint:);
+  objc2_struct_CGPoint image_point;
+  image_point.f0 = image_point_f0;
+  image_point.f1 = image_point_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, image_point_f0, image_point_f1).f0;
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_CGPoint);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, image_point).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_IKImageView_convertImagePointToViewPoint__f1(void *obj, double image_point_f0, double image_point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertImagePointToViewPoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertImagePointToViewPoint:", convertImagePointToViewPoint:);
+  objc2_struct_CGPoint image_point;
+  image_point.f0 = image_point_f0;
+  image_point.f1 = image_point_f1;
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, image_point_f0, image_point_f1).f1;
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_CGPoint);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, image_point).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_IKImageView_convertImagePointToViewPoint__pack(void *obj, double image_point_f0, double image_point_f1) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertImagePointToViewPoint:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertImagePointToViewPoint:", convertImagePointToViewPoint:);
+  objc2_struct_CGPoint image_point;
+  image_point.f0 = image_point_f0;
+  image_point.f1 = image_point_f1;
   objc2_set_lane_f64(1, 0.0);
   OBJC2_TRY
-  typedef objc2_struct_CGPoint (*Send)(void *, void *, double, double);
-  objc2_struct_CGPoint s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, image_point_f0, image_point_f1);
+  typedef objc2_struct_CGPoint (*Send)(void *, void *, objc2_struct_CGPoint);
+  objc2_struct_CGPoint s = OBJC2_SEND_STRUCT(objc2_struct_CGPoint, Send, objc2_unwrap(obj), objc2_s_, image_point);
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
   OBJC2_END_CATCH_RET(0.0)
@@ -2041,12 +1609,7 @@ double objc2_IKImageView_convertImagePointToViewPoint__pack(void *obj, double im
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_IKImageView_convertImageRectToViewRect__f0(void *obj, double image_rect_f0, double image_rect_f1, double image_rect_f2, double image_rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertImageRectToViewRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertImageRectToViewRect:", convertImageRectToViewRect:);
   objc2_struct_CGRect image_rect;
   image_rect.f0 = image_rect_f0;
   image_rect.f1 = image_rect_f1;
@@ -2054,18 +1617,13 @@ double objc2_IKImageView_convertImageRectToViewRect__f0(void *obj, double image_
   image_rect.f3 = image_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, image_rect).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, image_rect).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_IKImageView_convertImageRectToViewRect__f1(void *obj, double image_rect_f0, double image_rect_f1, double image_rect_f2, double image_rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertImageRectToViewRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertImageRectToViewRect:", convertImageRectToViewRect:);
   objc2_struct_CGRect image_rect;
   image_rect.f0 = image_rect_f0;
   image_rect.f1 = image_rect_f1;
@@ -2073,18 +1631,13 @@ double objc2_IKImageView_convertImageRectToViewRect__f1(void *obj, double image_
   image_rect.f3 = image_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, image_rect).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, image_rect).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_IKImageView_convertImageRectToViewRect__f2(void *obj, double image_rect_f0, double image_rect_f1, double image_rect_f2, double image_rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertImageRectToViewRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertImageRectToViewRect:", convertImageRectToViewRect:);
   objc2_struct_CGRect image_rect;
   image_rect.f0 = image_rect_f0;
   image_rect.f1 = image_rect_f1;
@@ -2092,18 +1645,13 @@ double objc2_IKImageView_convertImageRectToViewRect__f2(void *obj, double image_
   image_rect.f3 = image_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, image_rect).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, image_rect).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_IKImageView_convertImageRectToViewRect__f3(void *obj, double image_rect_f0, double image_rect_f1, double image_rect_f2, double image_rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertImageRectToViewRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertImageRectToViewRect:", convertImageRectToViewRect:);
   objc2_struct_CGRect image_rect;
   image_rect.f0 = image_rect_f0;
   image_rect.f1 = image_rect_f1;
@@ -2111,18 +1659,13 @@ double objc2_IKImageView_convertImageRectToViewRect__f3(void *obj, double image_
   image_rect.f3 = image_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, image_rect).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, image_rect).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
 MOONBIT_FFI_EXPORT
 double objc2_IKImageView_convertImageRectToViewRect__pack(void *obj, double image_rect_f0, double image_rect_f1, double image_rect_f2, double image_rect_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("convertImageRectToViewRect:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("convertImageRectToViewRect:", convertImageRectToViewRect:);
   objc2_struct_CGRect image_rect;
   image_rect.f0 = image_rect_f0;
   image_rect.f1 = image_rect_f1;
@@ -2133,7 +1676,7 @@ double objc2_IKImageView_convertImageRectToViewRect__pack(void *obj, double imag
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, image_rect);
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, image_rect);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -2150,12 +1693,7 @@ double objc2_IKImageEditPanel_frameRectForContentRect_styleMask__f0(double c_rec
     objc2_c_ = (void *)objc_getClass("IKImageEditPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -2163,7 +1701,7 @@ double objc2_IKImageEditPanel_frameRectForContentRect_styleMask__f0(double c_rec
   c_rect.f3 = c_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -2175,12 +1713,7 @@ double objc2_IKImageEditPanel_frameRectForContentRect_styleMask__f1(double c_rec
     objc2_c_ = (void *)objc_getClass("IKImageEditPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -2188,7 +1721,7 @@ double objc2_IKImageEditPanel_frameRectForContentRect_styleMask__f1(double c_rec
   c_rect.f3 = c_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -2200,12 +1733,7 @@ double objc2_IKImageEditPanel_frameRectForContentRect_styleMask__f2(double c_rec
     objc2_c_ = (void *)objc_getClass("IKImageEditPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -2213,7 +1741,7 @@ double objc2_IKImageEditPanel_frameRectForContentRect_styleMask__f2(double c_rec
   c_rect.f3 = c_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -2225,12 +1753,7 @@ double objc2_IKImageEditPanel_frameRectForContentRect_styleMask__f3(double c_rec
     objc2_c_ = (void *)objc_getClass("IKImageEditPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -2238,7 +1761,7 @@ double objc2_IKImageEditPanel_frameRectForContentRect_styleMask__f3(double c_rec
   c_rect.f3 = c_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -2250,12 +1773,7 @@ double objc2_IKImageEditPanel_frameRectForContentRect_styleMask__pack(double c_r
     objc2_c_ = (void *)objc_getClass("IKImageEditPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("frameRectForContentRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("frameRectForContentRect:styleMask:", frameRectForContentRect:styleMask:);
   objc2_struct_CGRect c_rect;
   c_rect.f0 = c_rect_f0;
   c_rect.f1 = c_rect_f1;
@@ -2266,7 +1784,7 @@ double objc2_IKImageEditPanel_frameRectForContentRect_styleMask__pack(double c_r
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_c_, objc2_s_, c_rect, (uint64_t)style);
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, c_rect, (uint64_t)style);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -2283,12 +1801,7 @@ double objc2_IKImageEditPanel_contentRectForFrameRect_styleMask__f0(double f_rec
     objc2_c_ = (void *)objc_getClass("IKImageEditPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -2296,7 +1809,7 @@ double objc2_IKImageEditPanel_contentRectForFrameRect_styleMask__f0(double f_rec
   f_rect.f3 = f_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -2308,12 +1821,7 @@ double objc2_IKImageEditPanel_contentRectForFrameRect_styleMask__f1(double f_rec
     objc2_c_ = (void *)objc_getClass("IKImageEditPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -2321,7 +1829,7 @@ double objc2_IKImageEditPanel_contentRectForFrameRect_styleMask__f1(double f_rec
   f_rect.f3 = f_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -2333,12 +1841,7 @@ double objc2_IKImageEditPanel_contentRectForFrameRect_styleMask__f2(double f_rec
     objc2_c_ = (void *)objc_getClass("IKImageEditPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -2346,7 +1849,7 @@ double objc2_IKImageEditPanel_contentRectForFrameRect_styleMask__f2(double f_rec
   f_rect.f3 = f_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style).f2;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -2358,12 +1861,7 @@ double objc2_IKImageEditPanel_contentRectForFrameRect_styleMask__f3(double f_rec
     objc2_c_ = (void *)objc_getClass("IKImageEditPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -2371,7 +1869,7 @@ double objc2_IKImageEditPanel_contentRectForFrameRect_styleMask__f3(double f_rec
   f_rect.f3 = f_rect_f3;
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style).f3;
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -2383,12 +1881,7 @@ double objc2_IKImageEditPanel_contentRectForFrameRect_styleMask__pack(double f_r
     objc2_c_ = (void *)objc_getClass("IKImageEditPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("contentRectForFrameRect:styleMask:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("contentRectForFrameRect:styleMask:", contentRectForFrameRect:styleMask:);
   objc2_struct_CGRect f_rect;
   f_rect.f0 = f_rect_f0;
   f_rect.f1 = f_rect_f1;
@@ -2399,7 +1892,7 @@ double objc2_IKImageEditPanel_contentRectForFrameRect_styleMask__pack(double f_r
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
   typedef objc2_struct_CGRect (*Send)(void *, void *, objc2_struct_CGRect, uint64_t);
-  objc2_struct_CGRect s = ((Send)objc_msgSend)(objc2_c_, objc2_s_, f_rect, (uint64_t)style);
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_c_, objc2_s_, f_rect, (uint64_t)style);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -2410,12 +1903,7 @@ double objc2_IKImageEditPanel_contentRectForFrameRect_styleMask__pack(double f_r
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IKImageEditPanel_initWithContentRect_styleMask_backing_defer_(void *obj, double content_rect_f0, double content_rect_f1, double content_rect_f2, double content_rect_f3, int64_t style, int64_t backing_store_type, int32_t flag) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithContentRect:styleMask:backing:defer:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithContentRect:styleMask:backing:defer:", initWithContentRect:styleMask:backing:defer:);
   objc2_struct_CGRect content_rect;
   content_rect.f0 = content_rect_f0;
   content_rect.f1 = content_rect_f1;
@@ -2423,19 +1911,14 @@ void *objc2_IKImageEditPanel_initWithContentRect_styleMask_backing_defer_(void *
   content_rect.f3 = content_rect_f3;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, objc2_struct_CGRect, uint64_t, uint64_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, content_rect, (uint64_t)style, (uint64_t)backing_store_type, (objc2_BOOL)flag), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, content_rect, (uint64_t)style, (uint64_t)backing_store_type, (objc2_BOOL)(flag != 0)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_IKImageEditPanel_initWithContentRect_styleMask_backing_defer_screen_(void *obj, double content_rect_f0, double content_rect_f1, double content_rect_f2, double content_rect_f3, int64_t style, int64_t backing_store_type, int32_t flag, void *screen) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithContentRect:styleMask:backing:defer:screen:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithContentRect:styleMask:backing:defer:screen:", initWithContentRect:styleMask:backing:defer:screen:);
   objc2_struct_CGRect content_rect;
   content_rect.f0 = content_rect_f0;
   content_rect.f1 = content_rect_f1;
@@ -2443,7 +1926,7 @@ void *objc2_IKImageEditPanel_initWithContentRect_styleMask_backing_defer_screen_
   content_rect.f3 = content_rect_f3;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, objc2_struct_CGRect, uint64_t, uint64_t, objc2_BOOL, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, content_rect, (uint64_t)style, (uint64_t)backing_store_type, (objc2_BOOL)flag, objc2_unwrap(screen)), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, content_rect, (uint64_t)style, (uint64_t)backing_store_type, (objc2_BOOL)(flag != 0), objc2_unwrap(screen)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -2456,27 +1939,20 @@ int64_t objc2_IKImageEditPanel_windowNumberAtPoint_belowWindowWithWindowNumber_(
     objc2_c_ = (void *)objc_getClass("IKImageEditPanel");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("windowNumberAtPoint:belowWindowWithWindowNumber:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("windowNumberAtPoint:belowWindowWithWindowNumber:", windowNumberAtPoint:belowWindowWithWindowNumber:);
+  objc2_struct_CGPoint point;
+  point.f0 = point_f0;
+  point.f1 = point_f1;
   OBJC2_TRY
-  typedef int64_t (*Send)(void *, void *, double, double, int64_t);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, point_f0, point_f1, window_number);
+  typedef int64_t (*Send)(void *, void *, objc2_struct_CGPoint, int64_t);
+  return ((Send)objc_msgSend)(objc2_c_, objc2_s_, point, window_number);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_NSObject_Quartz_imageBrowser_writeItemsAtIndexes_toPasteboard_(void *obj, void *a_browser, void *item_indexes, void *pasteboard) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("imageBrowser:writeItemsAtIndexes:toPasteboard:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("imageBrowser:writeItemsAtIndexes:toPasteboard:", imageBrowser:writeItemsAtIndexes:toPasteboard:);
   OBJC2_TRY
   typedef uint64_t (*Send)(void *, void *, void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(a_browser), objc2_unwrap(item_indexes), objc2_unwrap(pasteboard));

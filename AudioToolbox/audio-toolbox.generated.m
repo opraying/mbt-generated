@@ -17,20 +17,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -60,13 +91,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
-
 typedef struct {
   uint32_t f0;
   uint32_t f1;
@@ -79,14 +103,14 @@ typedef struct {
 #include <stdlib.h>
 static inline void objc2_free_cleanup(void *p) { free(*(void **)p); }
 ///|
-static objc2_struct_AudioComponentDescription objc2_send_struct_AudioComponentDescription(void *obj, const char *sel) {
+static objc2_struct_AudioComponentDescription objc2_send_struct_AudioComponentDescription(void *obj, void *sel) {
   OBJC2_TRY
   typedef objc2_struct_AudioComponentDescription (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel));
+  return OBJC2_SEND_STRUCT(objc2_struct_AudioComponentDescription, Send, objc2_unwrap(obj), sel);
   OBJC2_END_CATCH_ZERO(objc2_struct_AudioComponentDescription)
 }
 
-static void objc2_send_void_struct_AudioComponentDescription(void *obj, const char *sel, uint32_t f0, uint32_t f1, uint32_t f2, uint32_t f3, uint32_t f4) {
+static void objc2_send_void_struct_AudioComponentDescription(void *obj, void *sel, uint32_t f0, uint32_t f1, uint32_t f2, uint32_t f3, uint32_t f4) {
   objc2_struct_AudioComponentDescription s;
   s.f0 = f0;
   s.f1 = f1;
@@ -95,7 +119,7 @@ static void objc2_send_void_struct_AudioComponentDescription(void *obj, const ch
   s.f4 = f4;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, objc2_struct_AudioComponentDescription);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel), s);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), sel, s);
   OBJC2_END_CATCH_VOID
 }
 
@@ -1142,12 +1166,7 @@ int32_t CopyInstrumentInfoFromSoundBank(void *in_url, void **out_instrument_info
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_AUAudioUnitFactory_createAudioUnitWithComponentDescription_error_(void *obj, uint32_t desc_f0, uint32_t desc_f1, uint32_t desc_f2, uint32_t desc_f3, uint32_t desc_f4) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("createAudioUnitWithComponentDescription:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("createAudioUnitWithComponentDescription:error:", createAudioUnitWithComponentDescription:error:);
   objc2_struct_AudioComponentDescription desc;
   desc.f0 = desc_f0;
   desc.f1 = desc_f1;
@@ -1157,21 +1176,16 @@ void *objc2_AUAudioUnitFactory_createAudioUnitWithComponentDescription_error_(vo
   void *slot = 0;
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, objc2_struct_AudioComponentDescription, void **);
-  void *r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, desc, &slot);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, desc, &slot));
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
-  return objc2_wrap_returned(r, OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_ERR_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_AUParameterNode_tokenByAddingParameterObserver_(void *obj, void *observer) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tokenByAddingParameterObserver:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tokenByAddingParameterObserver:", tokenByAddingParameterObserver:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(observer));
@@ -1181,12 +1195,7 @@ void *objc2_AUParameterNode_tokenByAddingParameterObserver_(void *obj, void *obs
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_AUParameterNode_tokenByAddingParameterRecordingObserver_(void *obj, void *observer) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tokenByAddingParameterRecordingObserver:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tokenByAddingParameterRecordingObserver:", tokenByAddingParameterRecordingObserver:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(observer));
@@ -1196,12 +1205,7 @@ void *objc2_AUParameterNode_tokenByAddingParameterRecordingObserver_(void *obj, 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_AUParameterNode_tokenByAddingParameterAutomationObserver_(void *obj, void *observer) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("tokenByAddingParameterAutomationObserver:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("tokenByAddingParameterAutomationObserver:", tokenByAddingParameterAutomationObserver:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(observer));
@@ -1211,15 +1215,10 @@ void *objc2_AUParameterNode_tokenByAddingParameterAutomationObserver_(void *obj,
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_AUParameterTree_parameterWithID_scope_element_(void *obj, int32_t param_id, int32_t scope, int32_t element) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("parameterWithID:scope:element:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("parameterWithID:scope:element:", parameterWithID:scope:element:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, int32_t, int32_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, param_id, scope, element), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, param_id, scope, element)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1232,15 +1231,10 @@ void *objc2_AUParameterTree_createParameterWithIdentifier_name_address_min_max_u
     objc2_c_ = (void *)objc_getClass("AUParameterTree");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("createParameterWithIdentifier:name:address:min:max:unit:unitName:flags:valueStrings:dependentParameters:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("createParameterWithIdentifier:name:address:min:max:unit:unitName:flags:valueStrings:dependentParameters:", createParameterWithIdentifier:name:address:min:max:unit:unitName:flags:valueStrings:dependentParameters:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, uint64_t, float, float, int32_t, void *, int32_t, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(identifier), objc2_unwrap(name), (uint64_t)address, (float)min, (float)max, unit, objc2_unwrap(unit_name), flags, objc2_unwrap(value_strings), objc2_unwrap(dependent_parameters)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(identifier), objc2_unwrap(name), (uint64_t)address, (float)min, (float)max, unit, objc2_unwrap(unit_name), flags, objc2_unwrap(value_strings), objc2_unwrap(dependent_parameters))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1253,27 +1247,17 @@ void *objc2_AUParameterTree_createGroupFromTemplate_identifier_name_addressOffse
     objc2_c_ = (void *)objc_getClass("AUParameterTree");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("createGroupFromTemplate:identifier:name:addressOffset:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("createGroupFromTemplate:identifier:name:addressOffset:", createGroupFromTemplate:identifier:name:addressOffset:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(template_group), objc2_unwrap(identifier), objc2_unwrap(name), (uint64_t)address_offset), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(template_group), objc2_unwrap(identifier), objc2_unwrap(name), (uint64_t)address_offset)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_AUParameter_setValue_originator_(void *obj, double value, void *originator) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setValue:originator:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setValue:originator:", setValue:originator:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, float, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (float)value, originator);
@@ -1283,12 +1267,7 @@ void objc2_AUParameter_setValue_originator_(void *obj, double value, void *origi
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_AUParameter_setValue_originator_atHostTime_(void *obj, double value, void *originator, int64_t host_time) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setValue:originator:atHostTime:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setValue:originator:atHostTime:", setValue:originator:atHostTime:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, float, void *, uint64_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (float)value, originator, (uint64_t)host_time);
@@ -1298,12 +1277,7 @@ void objc2_AUParameter_setValue_originator_atHostTime_(void *obj, double value, 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_AUParameter_setValue_originator_atHostTime_eventType_(void *obj, double value, void *originator, int64_t host_time, int32_t event_type) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setValue:originator:atHostTime:eventType:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setValue:originator:atHostTime:eventType:", setValue:originator:atHostTime:eventType:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, float, void *, uint64_t, int32_t);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (float)value, originator, (uint64_t)host_time, event_type);
@@ -1313,46 +1287,31 @@ void objc2_AUParameter_setValue_originator_atHostTime_eventType_(void *obj, doub
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_AUParameter_stringFromValue_(void *obj, double *value_d, int64_t *value_i, int64_t value_n) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("stringFromValue:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("stringFromValue:", stringFromValue:);
   float *value __attribute__((cleanup(objc2_free_cleanup))) = value_n < 0 ? NULL : (float *)calloc((size_t)(value_n > 0 ? value_n : 1), sizeof(float));
   for (int64_t value_k = 0; value_k < value_n; value_k++) {
     value[value_k] = (float)value_d[value_k * 1 + 0];
   }
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, value)));
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 double objc2_AUParameter_valueFromString_(void *obj, void *string) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("valueFromString:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("valueFromString:", valueFromString:);
   OBJC2_TRY
   typedef float (*Send)(void *, void *, void *);
-  return (double)((Send)OBJC2_MSGSEND_FPRET)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(string));
+  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(string));
   OBJC2_END_CATCH_RET(0.0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_AUAudioUnit_initWithComponentDescription_options_error_(void *obj, uint32_t component_description_f0, uint32_t component_description_f1, uint32_t component_description_f2, uint32_t component_description_f3, uint32_t component_description_f4, int32_t options) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithComponentDescription:options:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithComponentDescription:options:error:", initWithComponentDescription:options:error:);
   objc2_struct_AudioComponentDescription component_description;
   component_description.f0 = component_description_f0;
   component_description.f1 = component_description_f1;
@@ -1371,12 +1330,7 @@ void *objc2_AUAudioUnit_initWithComponentDescription_options_error_(void *obj, u
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_AUAudioUnit_initWithComponentDescription_error_(void *obj, uint32_t component_description_f0, uint32_t component_description_f1, uint32_t component_description_f2, uint32_t component_description_f3, uint32_t component_description_f4) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithComponentDescription:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithComponentDescription:error:", initWithComponentDescription:error:);
   objc2_struct_AudioComponentDescription component_description;
   component_description.f0 = component_description_f0;
   component_description.f1 = component_description_f1;
@@ -1401,12 +1355,7 @@ void objc2_AUAudioUnit_instantiateWithComponentDescription_options_completionHan
     objc2_c_ = (void *)objc_getClass("AUAudioUnit");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("instantiateWithComponentDescription:options:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("instantiateWithComponentDescription:options:completionHandler:", instantiateWithComponentDescription:options:completionHandler:);
   objc2_struct_AudioComponentDescription component_description;
   component_description.f0 = component_description_f0;
   component_description.f1 = component_description_f1;
@@ -1422,27 +1371,27 @@ void objc2_AUAudioUnit_instantiateWithComponentDescription_options_completionHan
 ///|
 MOONBIT_FFI_EXPORT
 uint32_t objc2_AUAudioUnit_componentDescription_f0(void *obj) {
-  return objc2_send_struct_AudioComponentDescription(obj, "componentDescription").f0;
+  return objc2_send_struct_AudioComponentDescription(obj, OBJC2_SEL("componentDescription", componentDescription)).f0;
 }
 
 MOONBIT_FFI_EXPORT
 uint32_t objc2_AUAudioUnit_componentDescription_f1(void *obj) {
-  return objc2_send_struct_AudioComponentDescription(obj, "componentDescription").f1;
+  return objc2_send_struct_AudioComponentDescription(obj, OBJC2_SEL("componentDescription", componentDescription)).f1;
 }
 
 MOONBIT_FFI_EXPORT
 uint32_t objc2_AUAudioUnit_componentDescription_f2(void *obj) {
-  return objc2_send_struct_AudioComponentDescription(obj, "componentDescription").f2;
+  return objc2_send_struct_AudioComponentDescription(obj, OBJC2_SEL("componentDescription", componentDescription)).f2;
 }
 
 MOONBIT_FFI_EXPORT
 uint32_t objc2_AUAudioUnit_componentDescription_f3(void *obj) {
-  return objc2_send_struct_AudioComponentDescription(obj, "componentDescription").f3;
+  return objc2_send_struct_AudioComponentDescription(obj, OBJC2_SEL("componentDescription", componentDescription)).f3;
 }
 
 MOONBIT_FFI_EXPORT
 uint32_t objc2_AUAudioUnit_componentDescription_f4(void *obj) {
-  return objc2_send_struct_AudioComponentDescription(obj, "componentDescription").f4;
+  return objc2_send_struct_AudioComponentDescription(obj, OBJC2_SEL("componentDescription", componentDescription)).f4;
 }
 
 MOONBIT_FFI_EXPORT
@@ -1451,7 +1400,7 @@ int32_t objc2_AUAudioUnit_componentDescription_pack(void *obj) {
   objc2_set_lane_i64(2, 0);
   objc2_set_lane_i64(3, 0);
   objc2_set_lane_i64(4, 0);
-  objc2_struct_AudioComponentDescription s = objc2_send_struct_AudioComponentDescription(obj, "componentDescription");
+  objc2_struct_AudioComponentDescription s = objc2_send_struct_AudioComponentDescription(obj, OBJC2_SEL("componentDescription", componentDescription));
   objc2_set_lane_i64(1, (int64_t)(int32_t)(s.f1));
   objc2_set_lane_i64(2, (int64_t)(int32_t)(s.f2));
   objc2_set_lane_i64(3, (int64_t)(int32_t)(s.f3));
@@ -1462,12 +1411,7 @@ int32_t objc2_AUAudioUnit_componentDescription_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_AUAudioUnit_component(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("component");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("component", component);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -1477,12 +1421,7 @@ void *objc2_AUAudioUnit_component(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_AUAudioUnit_enableProfile_cable_onChannel_error_(void *obj, void *profile, int32_t cable, int32_t channel) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("enableProfile:cable:onChannel:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("enableProfile:cable:onChannel:error:", enableProfile:cable:onChannel:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, int32_t, int32_t, void **);
@@ -1495,12 +1434,7 @@ int32_t objc2_AUAudioUnit_enableProfile_cable_onChannel_error_(void *obj, void *
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_AUAudioUnit_disableProfile_cable_onChannel_error_(void *obj, void *profile, int32_t cable, int32_t channel) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("disableProfile:cable:onChannel:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("disableProfile:cable:onChannel:error:", disableProfile:cable:onChannel:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, int32_t, int32_t, void **);
@@ -1513,12 +1447,7 @@ int32_t objc2_AUAudioUnit_disableProfile_cable_onChannel_error_(void *obj, void 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_AUAudioUnit_setDeviceID_error_(void *obj, int32_t device_id) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setDeviceID:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setDeviceID:error:", setDeviceID:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, int32_t, void **);
@@ -1537,12 +1466,7 @@ void objc2_AUAudioUnit_registerSubclass_asComponentDescription_name_version_(voi
     objc2_c_ = (void *)objc_getClass("AUAudioUnit");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("registerSubclass:asComponentDescription:name:version:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("registerSubclass:asComponentDescription:name:version:", registerSubclass:asComponentDescription:name:version:);
   objc2_struct_AudioComponentDescription component_description;
   component_description.f0 = component_description_f0;
   component_description.f1 = component_description_f1;
@@ -1558,12 +1482,7 @@ void objc2_AUAudioUnit_registerSubclass_asComponentDescription_name_version_(voi
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_AUAudioUnitBusArray_addObserverToAllBusses_forKeyPath_options_context_(void *obj, void *observer, void *key_path, int64_t options, void *context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("addObserverToAllBusses:forKeyPath:options:context:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("addObserverToAllBusses:forKeyPath:options:context:", addObserverToAllBusses:forKeyPath:options:context:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, uint64_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(observer), objc2_unwrap(key_path), (uint64_t)options, context);
@@ -1573,12 +1492,7 @@ void objc2_AUAudioUnitBusArray_addObserverToAllBusses_forKeyPath_options_context
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_AUAudioUnitBusArray_removeObserverFromAllBusses_forKeyPath_context_(void *obj, void *observer, void *key_path, void *context) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("removeObserverFromAllBusses:forKeyPath:context:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("removeObserverFromAllBusses:forKeyPath:context:", removeObserverFromAllBusses:forKeyPath:context:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, void *, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(observer), objc2_unwrap(key_path), context);
@@ -1588,12 +1502,7 @@ void objc2_AUAudioUnitBusArray_removeObserverFromAllBusses_forKeyPath_context_(v
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_AUAudioUnitV2Bridge_audioUnit(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("audioUnit");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("audioUnit", audioUnit);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -1603,12 +1512,7 @@ void *objc2_AUAudioUnitV2Bridge_audioUnit(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_AUAudioUnitV2Bridge_initWithComponentDescription_options_error_(void *obj, uint32_t component_description_f0, uint32_t component_description_f1, uint32_t component_description_f2, uint32_t component_description_f3, uint32_t component_description_f4, int32_t options) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithComponentDescription:options:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithComponentDescription:options:error:", initWithComponentDescription:options:error:);
   objc2_struct_AudioComponentDescription component_description;
   component_description.f0 = component_description_f0;
   component_description.f1 = component_description_f1;
@@ -1627,12 +1531,7 @@ void *objc2_AUAudioUnitV2Bridge_initWithComponentDescription_options_error_(void
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_AUAudioUnitV2Bridge_initWithComponentDescription_error_(void *obj, uint32_t component_description_f0, uint32_t component_description_f1, uint32_t component_description_f2, uint32_t component_description_f3, uint32_t component_description_f4) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithComponentDescription:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithComponentDescription:error:", initWithComponentDescription:error:);
   objc2_struct_AudioComponentDescription component_description;
   component_description.f0 = component_description_f0;
   component_description.f1 = component_description_f1;
@@ -1657,12 +1556,7 @@ void objc2_AUAudioUnitV2Bridge_instantiateWithComponentDescription_options_compl
     objc2_c_ = (void *)objc_getClass("AUAudioUnitV2Bridge");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("instantiateWithComponentDescription:options:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("instantiateWithComponentDescription:options:completionHandler:", instantiateWithComponentDescription:options:completionHandler:);
   objc2_struct_AudioComponentDescription component_description;
   component_description.f0 = component_description_f0;
   component_description.f1 = component_description_f1;
@@ -1684,12 +1578,7 @@ void objc2_AUAudioUnitV2Bridge_registerSubclass_asComponentDescription_name_vers
     objc2_c_ = (void *)objc_getClass("AUAudioUnitV2Bridge");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("registerSubclass:asComponentDescription:name:version:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("registerSubclass:asComponentDescription:name:version:", registerSubclass:asComponentDescription:name:version:);
   objc2_struct_AudioComponentDescription component_description;
   component_description.f0 = component_description_f0;
   component_description.f1 = component_description_f1;
@@ -1705,12 +1594,7 @@ void objc2_AUAudioUnitV2Bridge_registerSubclass_asComponentDescription_name_vers
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_AUHeadTrackingBinauralRenderer_initWithComponentDescription_options_error_(void *obj, uint32_t component_description_f0, uint32_t component_description_f1, uint32_t component_description_f2, uint32_t component_description_f3, uint32_t component_description_f4, int32_t options) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithComponentDescription:options:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithComponentDescription:options:error:", initWithComponentDescription:options:error:);
   objc2_struct_AudioComponentDescription component_description;
   component_description.f0 = component_description_f0;
   component_description.f1 = component_description_f1;
@@ -1729,12 +1613,7 @@ void *objc2_AUHeadTrackingBinauralRenderer_initWithComponentDescription_options_
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_AUHeadTrackingBinauralRenderer_initWithComponentDescription_error_(void *obj, uint32_t component_description_f0, uint32_t component_description_f1, uint32_t component_description_f2, uint32_t component_description_f3, uint32_t component_description_f4) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithComponentDescription:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithComponentDescription:error:", initWithComponentDescription:error:);
   objc2_struct_AudioComponentDescription component_description;
   component_description.f0 = component_description_f0;
   component_description.f1 = component_description_f1;
@@ -1759,12 +1638,7 @@ void objc2_AUHeadTrackingBinauralRenderer_instantiateWithComponentDescription_op
     objc2_c_ = (void *)objc_getClass("AUHeadTrackingBinauralRenderer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("instantiateWithComponentDescription:options:completionHandler:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("instantiateWithComponentDescription:options:completionHandler:", instantiateWithComponentDescription:options:completionHandler:);
   objc2_struct_AudioComponentDescription component_description;
   component_description.f0 = component_description_f0;
   component_description.f1 = component_description_f1;
@@ -1786,12 +1660,7 @@ void objc2_AUHeadTrackingBinauralRenderer_registerSubclass_asComponentDescriptio
     objc2_c_ = (void *)objc_getClass("AUHeadTrackingBinauralRenderer");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("registerSubclass:asComponentDescription:name:version:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("registerSubclass:asComponentDescription:name:version:", registerSubclass:asComponentDescription:name:version:);
   objc2_struct_AudioComponentDescription component_description;
   component_description.f0 = component_description_f0;
   component_description.f1 = component_description_f1;

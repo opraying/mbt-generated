@@ -17,20 +17,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -60,13 +91,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
-
 typedef struct {
   int32_t f0;
   int32_t f1;
@@ -81,14 +105,14 @@ typedef struct {
 } objc2_struct_CMTime;
 
 ///|
-static objc2_struct_CMTime objc2_send_struct_CMTime(void *obj, const char *sel) {
+static objc2_struct_CMTime objc2_send_struct_CMTime(void *obj, void *sel) {
   OBJC2_TRY
   typedef objc2_struct_CMTime (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel));
+  return OBJC2_SEND_STRUCT(objc2_struct_CMTime, Send, objc2_unwrap(obj), sel);
   OBJC2_END_CATCH_ZERO(objc2_struct_CMTime)
 }
 
-static void objc2_send_void_struct_CMTime(void *obj, const char *sel, int64_t value, int32_t timescale, uint32_t flags, int64_t epoch) {
+static void objc2_send_void_struct_CMTime(void *obj, void *sel, int64_t value, int32_t timescale, uint32_t flags, int64_t epoch) {
   objc2_struct_CMTime s;
   s.value = value;
   s.timescale = timescale;
@@ -96,7 +120,7 @@ static void objc2_send_void_struct_CMTime(void *obj, const char *sel, int64_t va
   s.epoch = epoch;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, objc2_struct_CMTime);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel), s);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), sel, s);
   OBJC2_END_CATCH_VOID
 }
 
@@ -366,15 +390,10 @@ int32_t objc2_VTFrameProcessorConfiguration_maximumDimensions_f0(void) {
     objc2_c_ = (void *)objc_getClass("VTFrameProcessorConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("maximumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("maximumDimensions", maximumDimensions);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_).f0;
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -386,15 +405,10 @@ int32_t objc2_VTFrameProcessorConfiguration_maximumDimensions_f1(void) {
     objc2_c_ = (void *)objc_getClass("VTFrameProcessorConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("maximumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("maximumDimensions", maximumDimensions);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_).f1;
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -406,16 +420,11 @@ int32_t objc2_VTFrameProcessorConfiguration_maximumDimensions_pack(void) {
     objc2_c_ = (void *)objc_getClass("VTFrameProcessorConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("maximumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("maximumDimensions", maximumDimensions);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  objc2_struct_anon_ii s = ((Send)objc_msgSend)(objc2_c_, objc2_s_);
+  objc2_struct_anon_ii s = OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_);
   objc2_set_lane_i64(1, (int64_t)(int32_t)(s.f1));
   return (int32_t)(s.f0);
   OBJC2_END_CATCH_RET(0)
@@ -430,15 +439,10 @@ int32_t objc2_VTFrameProcessorConfiguration_minimumDimensions_f0(void) {
     objc2_c_ = (void *)objc_getClass("VTFrameProcessorConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("minimumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("minimumDimensions", minimumDimensions);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_).f0;
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -450,15 +454,10 @@ int32_t objc2_VTFrameProcessorConfiguration_minimumDimensions_f1(void) {
     objc2_c_ = (void *)objc_getClass("VTFrameProcessorConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("minimumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("minimumDimensions", minimumDimensions);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_).f1;
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -470,16 +469,11 @@ int32_t objc2_VTFrameProcessorConfiguration_minimumDimensions_pack(void) {
     objc2_c_ = (void *)objc_getClass("VTFrameProcessorConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("minimumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("minimumDimensions", minimumDimensions);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  objc2_struct_anon_ii s = ((Send)objc_msgSend)(objc2_c_, objc2_s_);
+  objc2_struct_anon_ii s = OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_);
   objc2_set_lane_i64(1, (int64_t)(int32_t)(s.f1));
   return (int32_t)(s.f0);
   OBJC2_END_CATCH_RET(0)
@@ -488,12 +482,7 @@ int32_t objc2_VTFrameProcessorConfiguration_minimumDimensions_pack(void) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_VTFrameProcessorFrame_initWithBuffer_presentationTimeStamp_(void *obj, void *buffer, int64_t presentation_time_stamp_value, int32_t presentation_time_stamp_timescale, uint32_t presentation_time_stamp_flags, int64_t presentation_time_stamp_epoch) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithBuffer:presentationTimeStamp:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithBuffer:presentationTimeStamp:", initWithBuffer:presentationTimeStamp:);
   objc2_struct_CMTime presentation_time_stamp;
   presentation_time_stamp.value = presentation_time_stamp_value;
   presentation_time_stamp.timescale = presentation_time_stamp_timescale;
@@ -508,12 +497,7 @@ void *objc2_VTFrameProcessorFrame_initWithBuffer_presentationTimeStamp_(void *ob
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_VTFrameProcessorFrame_buffer(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("buffer");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("buffer", buffer);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -523,22 +507,22 @@ void *objc2_VTFrameProcessorFrame_buffer(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 int64_t objc2_VTFrameProcessorFrame_presentationTimeStamp_value(void *obj) {
-  return objc2_send_struct_CMTime(obj, "presentationTimeStamp").value;
+  return objc2_send_struct_CMTime(obj, OBJC2_SEL("presentationTimeStamp", presentationTimeStamp)).value;
 }
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_VTFrameProcessorFrame_presentationTimeStamp_timescale(void *obj) {
-  return objc2_send_struct_CMTime(obj, "presentationTimeStamp").timescale;
+  return objc2_send_struct_CMTime(obj, OBJC2_SEL("presentationTimeStamp", presentationTimeStamp)).timescale;
 }
 
 MOONBIT_FFI_EXPORT
 uint32_t objc2_VTFrameProcessorFrame_presentationTimeStamp_flags(void *obj) {
-  return objc2_send_struct_CMTime(obj, "presentationTimeStamp").flags;
+  return objc2_send_struct_CMTime(obj, OBJC2_SEL("presentationTimeStamp", presentationTimeStamp)).flags;
 }
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_VTFrameProcessorFrame_presentationTimeStamp_epoch(void *obj) {
-  return objc2_send_struct_CMTime(obj, "presentationTimeStamp").epoch;
+  return objc2_send_struct_CMTime(obj, OBJC2_SEL("presentationTimeStamp", presentationTimeStamp)).epoch;
 }
 
 MOONBIT_FFI_EXPORT
@@ -546,7 +530,7 @@ int64_t objc2_VTFrameProcessorFrame_presentationTimeStamp_pack(void *obj) {
   objc2_set_lane_i64(1, 0);
   objc2_set_lane_i64(2, 0);
   objc2_set_lane_i64(3, 0);
-  objc2_struct_CMTime s = objc2_send_struct_CMTime(obj, "presentationTimeStamp");
+  objc2_struct_CMTime s = objc2_send_struct_CMTime(obj, OBJC2_SEL("presentationTimeStamp", presentationTimeStamp));
   objc2_set_lane_i64(1, (int64_t)(int32_t)(s.timescale));
   objc2_set_lane_i64(2, (int64_t)(int32_t)(s.flags));
   objc2_set_lane_i64(3, (int64_t)(s.epoch));
@@ -556,12 +540,7 @@ int64_t objc2_VTFrameProcessorFrame_presentationTimeStamp_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_VTFrameProcessorOpticalFlow_initWithForwardFlow_backwardFlow_(void *obj, void *forward_flow, void *backward_flow) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithForwardFlow:backwardFlow:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithForwardFlow:backwardFlow:", initWithForwardFlow:backwardFlow:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, forward_flow, backward_flow), OBJC2_FAMILY_INIT);
@@ -571,12 +550,7 @@ void *objc2_VTFrameProcessorOpticalFlow_initWithForwardFlow_backwardFlow_(void *
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_VTFrameProcessorOpticalFlow_forwardFlow(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("forwardFlow");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("forwardFlow", forwardFlow);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -586,12 +560,7 @@ void *objc2_VTFrameProcessorOpticalFlow_forwardFlow(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_VTFrameProcessorOpticalFlow_backwardFlow(void *obj) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("backwardFlow");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("backwardFlow", backwardFlow);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_);
@@ -601,15 +570,10 @@ void *objc2_VTFrameProcessorOpticalFlow_backwardFlow(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_VTMotionBlurConfiguration_initWithFrameWidth_frameHeight_usePrecomputedFlow_qualityPrioritization_revision_(void *obj, int64_t frame_width, int64_t frame_height, int32_t use_precomputed_flow, int64_t quality_prioritization, int64_t revision) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithFrameWidth:frameHeight:usePrecomputedFlow:qualityPrioritization:revision:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithFrameWidth:frameHeight:usePrecomputedFlow:qualityPrioritization:revision:", initWithFrameWidth:frameHeight:usePrecomputedFlow:qualityPrioritization:revision:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, int64_t, objc2_BOOL, int64_t, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, frame_width, frame_height, (objc2_BOOL)use_precomputed_flow, quality_prioritization, revision), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, frame_width, frame_height, (objc2_BOOL)(use_precomputed_flow != 0), quality_prioritization, revision), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -622,15 +586,10 @@ int32_t objc2_VTMotionBlurConfiguration_maximumDimensions_f0(void) {
     objc2_c_ = (void *)objc_getClass("VTMotionBlurConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("maximumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("maximumDimensions", maximumDimensions);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_).f0;
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -642,15 +601,10 @@ int32_t objc2_VTMotionBlurConfiguration_maximumDimensions_f1(void) {
     objc2_c_ = (void *)objc_getClass("VTMotionBlurConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("maximumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("maximumDimensions", maximumDimensions);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_).f1;
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -662,16 +616,11 @@ int32_t objc2_VTMotionBlurConfiguration_maximumDimensions_pack(void) {
     objc2_c_ = (void *)objc_getClass("VTMotionBlurConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("maximumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("maximumDimensions", maximumDimensions);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  objc2_struct_anon_ii s = ((Send)objc_msgSend)(objc2_c_, objc2_s_);
+  objc2_struct_anon_ii s = OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_);
   objc2_set_lane_i64(1, (int64_t)(int32_t)(s.f1));
   return (int32_t)(s.f0);
   OBJC2_END_CATCH_RET(0)
@@ -686,15 +635,10 @@ int32_t objc2_VTMotionBlurConfiguration_minimumDimensions_f0(void) {
     objc2_c_ = (void *)objc_getClass("VTMotionBlurConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("minimumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("minimumDimensions", minimumDimensions);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_).f0;
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -706,15 +650,10 @@ int32_t objc2_VTMotionBlurConfiguration_minimumDimensions_f1(void) {
     objc2_c_ = (void *)objc_getClass("VTMotionBlurConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("minimumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("minimumDimensions", minimumDimensions);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_).f1;
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -726,16 +665,11 @@ int32_t objc2_VTMotionBlurConfiguration_minimumDimensions_pack(void) {
     objc2_c_ = (void *)objc_getClass("VTMotionBlurConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("minimumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("minimumDimensions", minimumDimensions);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  objc2_struct_anon_ii s = ((Send)objc_msgSend)(objc2_c_, objc2_s_);
+  objc2_struct_anon_ii s = OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_);
   objc2_set_lane_i64(1, (int64_t)(int32_t)(s.f1));
   return (int32_t)(s.f0);
   OBJC2_END_CATCH_RET(0)
@@ -744,12 +678,7 @@ int32_t objc2_VTMotionBlurConfiguration_minimumDimensions_pack(void) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_VTMotionBlurParameters_initWithSourceFrame_nextFrame_previousFrame_nextOpticalFlow_previousOpticalFlow_motionBlurStrength_submissionMode_destinationFrame_(void *obj, void *source_frame, void *next_frame, void *previous_frame, void *next_optical_flow, void *previous_optical_flow, int64_t motion_blur_strength, int64_t submission_mode, void *destination_frame) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithSourceFrame:nextFrame:previousFrame:nextOpticalFlow:previousOpticalFlow:motionBlurStrength:submissionMode:destinationFrame:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithSourceFrame:nextFrame:previousFrame:nextOpticalFlow:previousOpticalFlow:motionBlurStrength:submissionMode:destinationFrame:", initWithSourceFrame:nextFrame:previousFrame:nextOpticalFlow:previousOpticalFlow:motionBlurStrength:submissionMode:destinationFrame:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, void *, void *, int64_t, int64_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(source_frame), objc2_unwrap(next_frame), objc2_unwrap(previous_frame), objc2_unwrap(next_optical_flow), objc2_unwrap(previous_optical_flow), motion_blur_strength, submission_mode, objc2_unwrap(destination_frame)), OBJC2_FAMILY_INIT);
@@ -759,15 +688,10 @@ void *objc2_VTMotionBlurParameters_initWithSourceFrame_nextFrame_previousFrame_n
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_VTFrameRateConversionConfiguration_initWithFrameWidth_frameHeight_usePrecomputedFlow_qualityPrioritization_revision_(void *obj, int64_t frame_width, int64_t frame_height, int32_t use_precomputed_flow, int64_t quality_prioritization, int64_t revision) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithFrameWidth:frameHeight:usePrecomputedFlow:qualityPrioritization:revision:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithFrameWidth:frameHeight:usePrecomputedFlow:qualityPrioritization:revision:", initWithFrameWidth:frameHeight:usePrecomputedFlow:qualityPrioritization:revision:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, int64_t, objc2_BOOL, int64_t, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, frame_width, frame_height, (objc2_BOOL)use_precomputed_flow, quality_prioritization, revision), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, frame_width, frame_height, (objc2_BOOL)(use_precomputed_flow != 0), quality_prioritization, revision), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -780,15 +704,10 @@ int32_t objc2_VTFrameRateConversionConfiguration_maximumDimensions_f0(void) {
     objc2_c_ = (void *)objc_getClass("VTFrameRateConversionConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("maximumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("maximumDimensions", maximumDimensions);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_).f0;
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -800,15 +719,10 @@ int32_t objc2_VTFrameRateConversionConfiguration_maximumDimensions_f1(void) {
     objc2_c_ = (void *)objc_getClass("VTFrameRateConversionConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("maximumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("maximumDimensions", maximumDimensions);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_).f1;
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -820,16 +734,11 @@ int32_t objc2_VTFrameRateConversionConfiguration_maximumDimensions_pack(void) {
     objc2_c_ = (void *)objc_getClass("VTFrameRateConversionConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("maximumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("maximumDimensions", maximumDimensions);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  objc2_struct_anon_ii s = ((Send)objc_msgSend)(objc2_c_, objc2_s_);
+  objc2_struct_anon_ii s = OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_);
   objc2_set_lane_i64(1, (int64_t)(int32_t)(s.f1));
   return (int32_t)(s.f0);
   OBJC2_END_CATCH_RET(0)
@@ -844,15 +753,10 @@ int32_t objc2_VTFrameRateConversionConfiguration_minimumDimensions_f0(void) {
     objc2_c_ = (void *)objc_getClass("VTFrameRateConversionConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("minimumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("minimumDimensions", minimumDimensions);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_).f0;
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -864,15 +768,10 @@ int32_t objc2_VTFrameRateConversionConfiguration_minimumDimensions_f1(void) {
     objc2_c_ = (void *)objc_getClass("VTFrameRateConversionConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("minimumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("minimumDimensions", minimumDimensions);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_).f1;
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -884,16 +783,11 @@ int32_t objc2_VTFrameRateConversionConfiguration_minimumDimensions_pack(void) {
     objc2_c_ = (void *)objc_getClass("VTFrameRateConversionConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("minimumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("minimumDimensions", minimumDimensions);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  objc2_struct_anon_ii s = ((Send)objc_msgSend)(objc2_c_, objc2_s_);
+  objc2_struct_anon_ii s = OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_);
   objc2_set_lane_i64(1, (int64_t)(int32_t)(s.f1));
   return (int32_t)(s.f0);
   OBJC2_END_CATCH_RET(0)
@@ -902,12 +796,7 @@ int32_t objc2_VTFrameRateConversionConfiguration_minimumDimensions_pack(void) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_VTOpticalFlowConfiguration_initWithFrameWidth_frameHeight_qualityPrioritization_revision_(void *obj, int64_t frame_width, int64_t frame_height, int64_t quality_prioritization, int64_t revision) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithFrameWidth:frameHeight:qualityPrioritization:revision:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithFrameWidth:frameHeight:qualityPrioritization:revision:", initWithFrameWidth:frameHeight:qualityPrioritization:revision:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, int64_t, int64_t, int64_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, frame_width, frame_height, quality_prioritization, revision), OBJC2_FAMILY_INIT);
@@ -923,15 +812,10 @@ int32_t objc2_VTOpticalFlowConfiguration_maximumDimensions_f0(void) {
     objc2_c_ = (void *)objc_getClass("VTOpticalFlowConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("maximumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("maximumDimensions", maximumDimensions);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_).f0;
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -943,15 +827,10 @@ int32_t objc2_VTOpticalFlowConfiguration_maximumDimensions_f1(void) {
     objc2_c_ = (void *)objc_getClass("VTOpticalFlowConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("maximumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("maximumDimensions", maximumDimensions);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_).f1;
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -963,16 +842,11 @@ int32_t objc2_VTOpticalFlowConfiguration_maximumDimensions_pack(void) {
     objc2_c_ = (void *)objc_getClass("VTOpticalFlowConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("maximumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("maximumDimensions", maximumDimensions);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  objc2_struct_anon_ii s = ((Send)objc_msgSend)(objc2_c_, objc2_s_);
+  objc2_struct_anon_ii s = OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_);
   objc2_set_lane_i64(1, (int64_t)(int32_t)(s.f1));
   return (int32_t)(s.f0);
   OBJC2_END_CATCH_RET(0)
@@ -987,15 +861,10 @@ int32_t objc2_VTOpticalFlowConfiguration_minimumDimensions_f0(void) {
     objc2_c_ = (void *)objc_getClass("VTOpticalFlowConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("minimumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("minimumDimensions", minimumDimensions);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_).f0;
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1007,15 +876,10 @@ int32_t objc2_VTOpticalFlowConfiguration_minimumDimensions_f1(void) {
     objc2_c_ = (void *)objc_getClass("VTOpticalFlowConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("minimumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("minimumDimensions", minimumDimensions);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_).f1;
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1027,16 +891,11 @@ int32_t objc2_VTOpticalFlowConfiguration_minimumDimensions_pack(void) {
     objc2_c_ = (void *)objc_getClass("VTOpticalFlowConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("minimumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("minimumDimensions", minimumDimensions);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  objc2_struct_anon_ii s = ((Send)objc_msgSend)(objc2_c_, objc2_s_);
+  objc2_struct_anon_ii s = OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_);
   objc2_set_lane_i64(1, (int64_t)(int32_t)(s.f1));
   return (int32_t)(s.f0);
   OBJC2_END_CATCH_RET(0)
@@ -1045,12 +904,7 @@ int32_t objc2_VTOpticalFlowConfiguration_minimumDimensions_pack(void) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_VTTemporalNoiseFilterConfiguration_initWithFrameWidth_frameHeight_sourcePixelFormat_(void *obj, int64_t frame_width, int64_t frame_height, int32_t source_pixel_format) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithFrameWidth:frameHeight:sourcePixelFormat:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithFrameWidth:frameHeight:sourcePixelFormat:", initWithFrameWidth:frameHeight:sourcePixelFormat:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, int64_t, int32_t);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, frame_width, frame_height, source_pixel_format), OBJC2_FAMILY_INIT);
@@ -1066,15 +920,10 @@ int32_t objc2_VTTemporalNoiseFilterConfiguration_maximumDimensions_f0(void) {
     objc2_c_ = (void *)objc_getClass("VTTemporalNoiseFilterConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("maximumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("maximumDimensions", maximumDimensions);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_).f0;
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1086,15 +935,10 @@ int32_t objc2_VTTemporalNoiseFilterConfiguration_maximumDimensions_f1(void) {
     objc2_c_ = (void *)objc_getClass("VTTemporalNoiseFilterConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("maximumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("maximumDimensions", maximumDimensions);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_).f1;
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1106,16 +950,11 @@ int32_t objc2_VTTemporalNoiseFilterConfiguration_maximumDimensions_pack(void) {
     objc2_c_ = (void *)objc_getClass("VTTemporalNoiseFilterConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("maximumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("maximumDimensions", maximumDimensions);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  objc2_struct_anon_ii s = ((Send)objc_msgSend)(objc2_c_, objc2_s_);
+  objc2_struct_anon_ii s = OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_);
   objc2_set_lane_i64(1, (int64_t)(int32_t)(s.f1));
   return (int32_t)(s.f0);
   OBJC2_END_CATCH_RET(0)
@@ -1130,15 +969,10 @@ int32_t objc2_VTTemporalNoiseFilterConfiguration_minimumDimensions_f0(void) {
     objc2_c_ = (void *)objc_getClass("VTTemporalNoiseFilterConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("minimumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("minimumDimensions", minimumDimensions);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_).f0;
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1150,15 +984,10 @@ int32_t objc2_VTTemporalNoiseFilterConfiguration_minimumDimensions_f1(void) {
     objc2_c_ = (void *)objc_getClass("VTTemporalNoiseFilterConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("minimumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("minimumDimensions", minimumDimensions);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_).f1;
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1170,16 +999,11 @@ int32_t objc2_VTTemporalNoiseFilterConfiguration_minimumDimensions_pack(void) {
     objc2_c_ = (void *)objc_getClass("VTTemporalNoiseFilterConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("minimumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("minimumDimensions", minimumDimensions);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  objc2_struct_anon_ii s = ((Send)objc_msgSend)(objc2_c_, objc2_s_);
+  objc2_struct_anon_ii s = OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_);
   objc2_set_lane_i64(1, (int64_t)(int32_t)(s.f1));
   return (int32_t)(s.f0);
   OBJC2_END_CATCH_RET(0)
@@ -1188,30 +1012,20 @@ int32_t objc2_VTTemporalNoiseFilterConfiguration_minimumDimensions_pack(void) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_VTTemporalNoiseFilterParameters_initWithSourceFrame_nextFrames_previousFrames_destinationFrame_filterStrength_hasDiscontinuity_(void *obj, void *source_frame, void *next_frames, void *previous_frames, void *destination_frame, double filter_strength, int32_t has_discontinuity) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithSourceFrame:nextFrames:previousFrames:destinationFrame:filterStrength:hasDiscontinuity:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithSourceFrame:nextFrames:previousFrames:destinationFrame:filterStrength:hasDiscontinuity:", initWithSourceFrame:nextFrames:previousFrames:destinationFrame:filterStrength:hasDiscontinuity:);
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, void *, void *, void *, float, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(source_frame), objc2_unwrap(next_frames), objc2_unwrap(previous_frames), objc2_unwrap(destination_frame), (float)filter_strength, (objc2_BOOL)has_discontinuity), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, void *, void *, void *, void *, float, unsigned char);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(source_frame), objc2_unwrap(next_frames), objc2_unwrap(previous_frames), objc2_unwrap(destination_frame), (float)filter_strength, (unsigned char)(has_discontinuity != 0)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_VTSuperResolutionScalerConfiguration_initWithFrameWidth_frameHeight_scaleFactor_inputType_usePrecomputedFlow_qualityPrioritization_revision_(void *obj, int64_t frame_width, int64_t frame_height, int64_t scale_factor, int64_t input_type, int32_t use_precomputed_flow, int64_t quality_prioritization, int64_t revision) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithFrameWidth:frameHeight:scaleFactor:inputType:usePrecomputedFlow:qualityPrioritization:revision:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithFrameWidth:frameHeight:scaleFactor:inputType:usePrecomputedFlow:qualityPrioritization:revision:", initWithFrameWidth:frameHeight:scaleFactor:inputType:usePrecomputedFlow:qualityPrioritization:revision:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, int64_t, int64_t, int64_t, objc2_BOOL, int64_t, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, frame_width, frame_height, scale_factor, input_type, (objc2_BOOL)use_precomputed_flow, quality_prioritization, revision), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, frame_width, frame_height, scale_factor, input_type, (objc2_BOOL)(use_precomputed_flow != 0), quality_prioritization, revision), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1224,15 +1038,10 @@ int32_t objc2_VTSuperResolutionScalerConfiguration_maximumDimensions_f0(void) {
     objc2_c_ = (void *)objc_getClass("VTSuperResolutionScalerConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("maximumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("maximumDimensions", maximumDimensions);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_).f0;
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1244,15 +1053,10 @@ int32_t objc2_VTSuperResolutionScalerConfiguration_maximumDimensions_f1(void) {
     objc2_c_ = (void *)objc_getClass("VTSuperResolutionScalerConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("maximumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("maximumDimensions", maximumDimensions);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_).f1;
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1264,16 +1068,11 @@ int32_t objc2_VTSuperResolutionScalerConfiguration_maximumDimensions_pack(void) 
     objc2_c_ = (void *)objc_getClass("VTSuperResolutionScalerConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("maximumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("maximumDimensions", maximumDimensions);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  objc2_struct_anon_ii s = ((Send)objc_msgSend)(objc2_c_, objc2_s_);
+  objc2_struct_anon_ii s = OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_);
   objc2_set_lane_i64(1, (int64_t)(int32_t)(s.f1));
   return (int32_t)(s.f0);
   OBJC2_END_CATCH_RET(0)
@@ -1288,15 +1087,10 @@ int32_t objc2_VTSuperResolutionScalerConfiguration_minimumDimensions_f0(void) {
     objc2_c_ = (void *)objc_getClass("VTSuperResolutionScalerConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("minimumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("minimumDimensions", minimumDimensions);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_).f0;
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1308,15 +1102,10 @@ int32_t objc2_VTSuperResolutionScalerConfiguration_minimumDimensions_f1(void) {
     objc2_c_ = (void *)objc_getClass("VTSuperResolutionScalerConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("minimumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("minimumDimensions", minimumDimensions);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_).f1;
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1328,16 +1117,11 @@ int32_t objc2_VTSuperResolutionScalerConfiguration_minimumDimensions_pack(void) 
     objc2_c_ = (void *)objc_getClass("VTSuperResolutionScalerConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("minimumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("minimumDimensions", minimumDimensions);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  objc2_struct_anon_ii s = ((Send)objc_msgSend)(objc2_c_, objc2_s_);
+  objc2_struct_anon_ii s = OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_);
   objc2_set_lane_i64(1, (int64_t)(int32_t)(s.f1));
   return (int32_t)(s.f0);
   OBJC2_END_CATCH_RET(0)
@@ -1346,12 +1130,7 @@ int32_t objc2_VTSuperResolutionScalerConfiguration_minimumDimensions_pack(void) 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_VTLowLatencySuperResolutionScalerConfiguration_initWithFrameWidth_frameHeight_scaleFactor_(void *obj, int64_t frame_width, int64_t frame_height, double scale_factor) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithFrameWidth:frameHeight:scaleFactor:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithFrameWidth:frameHeight:scaleFactor:", initWithFrameWidth:frameHeight:scaleFactor:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int64_t, int64_t, float);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, frame_width, frame_height, (float)scale_factor), OBJC2_FAMILY_INIT);
@@ -1367,15 +1146,10 @@ int32_t objc2_VTLowLatencySuperResolutionScalerConfiguration_maximumDimensions_f
     objc2_c_ = (void *)objc_getClass("VTLowLatencySuperResolutionScalerConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("maximumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("maximumDimensions", maximumDimensions);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_).f0;
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1387,15 +1161,10 @@ int32_t objc2_VTLowLatencySuperResolutionScalerConfiguration_maximumDimensions_f
     objc2_c_ = (void *)objc_getClass("VTLowLatencySuperResolutionScalerConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("maximumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("maximumDimensions", maximumDimensions);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_).f1;
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1407,16 +1176,11 @@ int32_t objc2_VTLowLatencySuperResolutionScalerConfiguration_maximumDimensions_p
     objc2_c_ = (void *)objc_getClass("VTLowLatencySuperResolutionScalerConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("maximumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("maximumDimensions", maximumDimensions);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  objc2_struct_anon_ii s = ((Send)objc_msgSend)(objc2_c_, objc2_s_);
+  objc2_struct_anon_ii s = OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_);
   objc2_set_lane_i64(1, (int64_t)(int32_t)(s.f1));
   return (int32_t)(s.f0);
   OBJC2_END_CATCH_RET(0)
@@ -1431,15 +1195,10 @@ int32_t objc2_VTLowLatencySuperResolutionScalerConfiguration_minimumDimensions_f
     objc2_c_ = (void *)objc_getClass("VTLowLatencySuperResolutionScalerConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("minimumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("minimumDimensions", minimumDimensions);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_).f0;
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1451,15 +1210,10 @@ int32_t objc2_VTLowLatencySuperResolutionScalerConfiguration_minimumDimensions_f
     objc2_c_ = (void *)objc_getClass("VTLowLatencySuperResolutionScalerConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("minimumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("minimumDimensions", minimumDimensions);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_).f1;
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1471,16 +1225,11 @@ int32_t objc2_VTLowLatencySuperResolutionScalerConfiguration_minimumDimensions_p
     objc2_c_ = (void *)objc_getClass("VTLowLatencySuperResolutionScalerConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("minimumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("minimumDimensions", minimumDimensions);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  objc2_struct_anon_ii s = ((Send)objc_msgSend)(objc2_c_, objc2_s_);
+  objc2_struct_anon_ii s = OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_);
   objc2_set_lane_i64(1, (int64_t)(int32_t)(s.f1));
   return (int32_t)(s.f0);
   OBJC2_END_CATCH_RET(0)
@@ -1495,12 +1244,7 @@ int64_t objc2_VTLowLatencySuperResolutionScalerConfiguration_maximumDimensionFor
     objc2_c_ = (void *)objc_getClass("VTLowLatencySuperResolutionScalerConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("maximumDimensionForSpatialScaleFactor:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("maximumDimensionForSpatialScaleFactor:", maximumDimensionForSpatialScaleFactor:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, float);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)spatial_scale_factor);
@@ -1516,12 +1260,7 @@ int64_t objc2_VTLowLatencySuperResolutionScalerConfiguration_maximumPixelCountFo
     objc2_c_ = (void *)objc_getClass("VTLowLatencySuperResolutionScalerConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("maximumPixelCountForSpatialScaleFactor:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("maximumPixelCountForSpatialScaleFactor:", maximumPixelCountForSpatialScaleFactor:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, float);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, (float)spatial_scale_factor);
@@ -1537,12 +1276,7 @@ int64_t objc2_VTLowLatencyFrameInterpolationConfiguration_maximumDimensionForSpa
     objc2_c_ = (void *)objc_getClass("VTLowLatencyFrameInterpolationConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("maximumDimensionForSpatialScaleFactor:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("maximumDimensionForSpatialScaleFactor:", maximumDimensionForSpatialScaleFactor:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, spatial_scale_factor);
@@ -1558,12 +1292,7 @@ int64_t objc2_VTLowLatencyFrameInterpolationConfiguration_maximumPixelCountForSp
     objc2_c_ = (void *)objc_getClass("VTLowLatencyFrameInterpolationConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("maximumPixelCountForSpatialScaleFactor:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("maximumPixelCountForSpatialScaleFactor:", maximumPixelCountForSpatialScaleFactor:);
   OBJC2_TRY
   typedef int64_t (*Send)(void *, void *, int64_t);
   return ((Send)objc_msgSend)(objc2_c_, objc2_s_, spatial_scale_factor);
@@ -1579,15 +1308,10 @@ int32_t objc2_VTLowLatencyFrameInterpolationConfiguration_maximumDimensions_f0(v
     objc2_c_ = (void *)objc_getClass("VTLowLatencyFrameInterpolationConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("maximumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("maximumDimensions", maximumDimensions);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_).f0;
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1599,15 +1323,10 @@ int32_t objc2_VTLowLatencyFrameInterpolationConfiguration_maximumDimensions_f1(v
     objc2_c_ = (void *)objc_getClass("VTLowLatencyFrameInterpolationConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("maximumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("maximumDimensions", maximumDimensions);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_).f1;
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1619,16 +1338,11 @@ int32_t objc2_VTLowLatencyFrameInterpolationConfiguration_maximumDimensions_pack
     objc2_c_ = (void *)objc_getClass("VTLowLatencyFrameInterpolationConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("maximumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("maximumDimensions", maximumDimensions);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  objc2_struct_anon_ii s = ((Send)objc_msgSend)(objc2_c_, objc2_s_);
+  objc2_struct_anon_ii s = OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_);
   objc2_set_lane_i64(1, (int64_t)(int32_t)(s.f1));
   return (int32_t)(s.f0);
   OBJC2_END_CATCH_RET(0)
@@ -1643,15 +1357,10 @@ int32_t objc2_VTLowLatencyFrameInterpolationConfiguration_minimumDimensions_f0(v
     objc2_c_ = (void *)objc_getClass("VTLowLatencyFrameInterpolationConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("minimumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("minimumDimensions", minimumDimensions);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_).f0;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_).f0;
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1663,15 +1372,10 @@ int32_t objc2_VTLowLatencyFrameInterpolationConfiguration_minimumDimensions_f1(v
     objc2_c_ = (void *)objc_getClass("VTLowLatencyFrameInterpolationConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("minimumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("minimumDimensions", minimumDimensions);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_c_, objc2_s_).f1;
+  return OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_).f1;
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1683,16 +1387,11 @@ int32_t objc2_VTLowLatencyFrameInterpolationConfiguration_minimumDimensions_pack
     objc2_c_ = (void *)objc_getClass("VTLowLatencyFrameInterpolationConfiguration");
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("minimumDimensions");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("minimumDimensions", minimumDimensions);
   objc2_set_lane_i64(1, 0);
   OBJC2_TRY
   typedef objc2_struct_anon_ii (*Send)(void *, void *);
-  objc2_struct_anon_ii s = ((Send)objc_msgSend)(objc2_c_, objc2_s_);
+  objc2_struct_anon_ii s = OBJC2_SEND_STRUCT(objc2_struct_anon_ii, Send, objc2_c_, objc2_s_);
   objc2_set_lane_i64(1, (int64_t)(int32_t)(s.f1));
   return (int32_t)(s.f0);
   OBJC2_END_CATCH_RET(0)

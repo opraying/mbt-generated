@@ -17,20 +17,51 @@ enum {
   OBJC2_FAMILY_OTHER = 5,
 };
 
+#if defined(__OBJC_BOOL_IS_BOOL)
+#if __OBJC_BOOL_IS_BOOL
+typedef _Bool objc2_BOOL;
+#else
 typedef signed char objc2_BOOL;
+#endif
+#elif defined(__arm64__)
+typedef _Bool objc2_BOOL;
+#else
+typedef signed char objc2_BOOL;
+#endif
 
 #ifdef __OBJC__
 id objc_getClass(const char *name);
 SEL sel_registerName(const char *name);
 id objc_msgSend(id self, SEL op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
 #else
 void *objc_getClass(const char *name);
 void *sel_registerName(const char *name);
 void *objc_msgSend(void *self, void *op, ...);
+#if defined(__x86_64__)
+void objc_msgSend_stret(void);
+#endif
+#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+#endif
+#if defined(__x86_64__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+#else
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#endif
+#if defined(__arm64__)
+void *objc_claimAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+#else
+void *objc_retainAutoreleasedReturnValue(void *val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
 #endif
 void *objc2_unwrap(void *p);
 void *objc2_unwrap_init(void *p);
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *result);
 void *objc2_wrap_block_returned(void *block);
 void *objc2_cstr_to_bytes(const char *utf8);
 void *objc2_bytes_or_null(void *b);
@@ -60,13 +91,6 @@ void objc2_gil_restore_ptr(int32_t *token);
 #define OBJC2_END_CATCH_VOID }
 #endif
 
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-double objc_msgSend_fpret(void *self, void *op, ...);
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
-
 typedef struct {
   uint8_t f0;
   uint8_t f1;
@@ -74,21 +98,21 @@ typedef struct {
 } objc2_struct_anon_CCC;
 
 ///|
-static objc2_struct_anon_CCC objc2_send_struct_anon_CCC(void *obj, const char *sel) {
+static objc2_struct_anon_CCC objc2_send_struct_anon_CCC(void *obj, void *sel) {
   OBJC2_TRY
   typedef objc2_struct_anon_CCC (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel));
+  return OBJC2_SEND_STRUCT(objc2_struct_anon_CCC, Send, objc2_unwrap(obj), sel);
   OBJC2_END_CATCH_ZERO(objc2_struct_anon_CCC)
 }
 
-static void objc2_send_void_struct_anon_CCC(void *obj, const char *sel, int32_t f0, int32_t f1, int32_t f2) {
+static void objc2_send_void_struct_anon_CCC(void *obj, void *sel, int32_t f0, int32_t f1, int32_t f2) {
   objc2_struct_anon_CCC s;
   s.f0 = (uint8_t)f0;
   s.f1 = (uint8_t)f1;
   s.f2 = (uint8_t)f2;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, objc2_struct_anon_CCC);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel), s);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), sel, s);
   OBJC2_END_CATCH_VOID
 }
 
@@ -101,14 +125,14 @@ typedef struct {
 } objc2_struct_anon_CCCC;
 
 ///|
-static objc2_struct_anon_CCCC objc2_send_struct_anon_CCCC(void *obj, const char *sel) {
+static objc2_struct_anon_CCCC objc2_send_struct_anon_CCCC(void *obj, void *sel) {
   OBJC2_TRY
   typedef objc2_struct_anon_CCCC (*Send)(void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel));
+  return OBJC2_SEND_STRUCT(objc2_struct_anon_CCCC, Send, objc2_unwrap(obj), sel);
   OBJC2_END_CATCH_ZERO(objc2_struct_anon_CCCC)
 }
 
-static void objc2_send_void_struct_anon_CCCC(void *obj, const char *sel, int32_t f0, int32_t f1, int32_t f2, int32_t f3) {
+static void objc2_send_void_struct_anon_CCCC(void *obj, void *sel, int32_t f0, int32_t f1, int32_t f2, int32_t f3) {
   objc2_struct_anon_CCCC s;
   s.f0 = (uint8_t)f0;
   s.f1 = (uint8_t)f1;
@@ -116,7 +140,7 @@ static void objc2_send_void_struct_anon_CCCC(void *obj, const char *sel, int32_t
   s.f3 = (uint8_t)f3;
   OBJC2_TRY
   typedef void (*Send)(void *, void *, objc2_struct_anon_CCCC);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel), s);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), sel, s);
   OBJC2_END_CATCH_VOID
 }
 
@@ -638,27 +662,17 @@ static void *objc2_wk_MIDIDriverEnableMonitoring;
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_MIDICIProfileResponderDelegate_willSetProfile_onChannel_enabled_(void *obj, void *a_profile, int32_t channel, int32_t should_enable) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("willSetProfile:onChannel:enabled:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("willSetProfile:onChannel:enabled:", willSetProfile:onChannel:enabled:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, int32_t, objc2_BOOL);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(a_profile), channel, (objc2_BOOL)should_enable) ? 1 : 0;
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(a_profile), channel, (objc2_BOOL)(should_enable != 0)) ? 1 : 0;
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_MIDICIProfileResponderDelegate_handleDataForProfile_onChannel_data_(void *obj, void *a_profile, int32_t channel, void *in_data) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("handleDataForProfile:onChannel:data:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("handleDataForProfile:onChannel:data:", handleDataForProfile:onChannel:data:);
   OBJC2_TRY
   typedef void (*Send)(void *, void *, void *, int32_t, void *);
   ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(a_profile), channel, objc2_unwrap(in_data));
@@ -668,24 +682,24 @@ void objc2_MIDICIProfileResponderDelegate_handleDataForProfile_onChannel_data_(v
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_MIDI2DeviceInfo_manufacturerID_f0(void *obj) {
-  return (int32_t)objc2_send_struct_anon_CCC(obj, "manufacturerID").f0;
+  return (int32_t)objc2_send_struct_anon_CCC(obj, OBJC2_SEL("manufacturerID", manufacturerID)).f0;
 }
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_MIDI2DeviceInfo_manufacturerID_f1(void *obj) {
-  return (int32_t)objc2_send_struct_anon_CCC(obj, "manufacturerID").f1;
+  return (int32_t)objc2_send_struct_anon_CCC(obj, OBJC2_SEL("manufacturerID", manufacturerID)).f1;
 }
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_MIDI2DeviceInfo_manufacturerID_f2(void *obj) {
-  return (int32_t)objc2_send_struct_anon_CCC(obj, "manufacturerID").f2;
+  return (int32_t)objc2_send_struct_anon_CCC(obj, OBJC2_SEL("manufacturerID", manufacturerID)).f2;
 }
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_MIDI2DeviceInfo_manufacturerID_pack(void *obj) {
   objc2_set_lane_i64(1, 0);
   objc2_set_lane_i64(2, 0);
-  objc2_struct_anon_CCC s = objc2_send_struct_anon_CCC(obj, "manufacturerID");
+  objc2_struct_anon_CCC s = objc2_send_struct_anon_CCC(obj, OBJC2_SEL("manufacturerID", manufacturerID));
   objc2_set_lane_i64(1, (int64_t)(int32_t)((int32_t)s.f1));
   objc2_set_lane_i64(2, (int64_t)(int32_t)((int32_t)s.f2));
   return (int32_t)((int32_t)s.f0);
@@ -694,22 +708,22 @@ int32_t objc2_MIDI2DeviceInfo_manufacturerID_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_MIDI2DeviceInfo_revisionLevel_f0(void *obj) {
-  return (int32_t)objc2_send_struct_anon_CCCC(obj, "revisionLevel").f0;
+  return (int32_t)objc2_send_struct_anon_CCCC(obj, OBJC2_SEL("revisionLevel", revisionLevel)).f0;
 }
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_MIDI2DeviceInfo_revisionLevel_f1(void *obj) {
-  return (int32_t)objc2_send_struct_anon_CCCC(obj, "revisionLevel").f1;
+  return (int32_t)objc2_send_struct_anon_CCCC(obj, OBJC2_SEL("revisionLevel", revisionLevel)).f1;
 }
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_MIDI2DeviceInfo_revisionLevel_f2(void *obj) {
-  return (int32_t)objc2_send_struct_anon_CCCC(obj, "revisionLevel").f2;
+  return (int32_t)objc2_send_struct_anon_CCCC(obj, OBJC2_SEL("revisionLevel", revisionLevel)).f2;
 }
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_MIDI2DeviceInfo_revisionLevel_f3(void *obj) {
-  return (int32_t)objc2_send_struct_anon_CCCC(obj, "revisionLevel").f3;
+  return (int32_t)objc2_send_struct_anon_CCCC(obj, OBJC2_SEL("revisionLevel", revisionLevel)).f3;
 }
 
 MOONBIT_FFI_EXPORT
@@ -717,7 +731,7 @@ int32_t objc2_MIDI2DeviceInfo_revisionLevel_pack(void *obj) {
   objc2_set_lane_i64(1, 0);
   objc2_set_lane_i64(2, 0);
   objc2_set_lane_i64(3, 0);
-  objc2_struct_anon_CCCC s = objc2_send_struct_anon_CCCC(obj, "revisionLevel");
+  objc2_struct_anon_CCCC s = objc2_send_struct_anon_CCCC(obj, OBJC2_SEL("revisionLevel", revisionLevel));
   objc2_set_lane_i64(1, (int64_t)(int32_t)((int32_t)s.f1));
   objc2_set_lane_i64(2, (int64_t)(int32_t)((int32_t)s.f2));
   objc2_set_lane_i64(3, (int64_t)(int32_t)((int32_t)s.f3));
@@ -727,12 +741,7 @@ int32_t objc2_MIDI2DeviceInfo_revisionLevel_pack(void *obj) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MIDI2DeviceInfo_initWithManufacturerID_family_modelNumber_revisionLevel_(void *obj, int32_t manufacturer_id_f0, int32_t manufacturer_id_f1, int32_t manufacturer_id_f2, int32_t family, int32_t model_number, int32_t revision_level_f0, int32_t revision_level_f1, int32_t revision_level_f2, int32_t revision_level_f3) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithManufacturerID:family:modelNumber:revisionLevel:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithManufacturerID:family:modelNumber:revisionLevel:", initWithManufacturerID:family:modelNumber:revisionLevel:);
   objc2_struct_anon_CCC manufacturer_id;
   manufacturer_id.f0 = (uint8_t)manufacturer_id_f0;
   manufacturer_id.f1 = (uint8_t)manufacturer_id_f1;
@@ -751,12 +760,7 @@ void *objc2_MIDI2DeviceInfo_initWithManufacturerID_family_modelNumber_revisionLe
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MIDIUMPMutableEndpoint_initWithName_deviceInfo_productInstanceID_MIDIProtocol_destinationCallback_(void *obj, void *name, void *device_info, void *product_instance_id, int32_t midi_protocol, void *destination_callback) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithName:deviceInfo:productInstanceID:MIDIProtocol:destinationCallback:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithName:deviceInfo:productInstanceID:MIDIProtocol:destinationCallback:", initWithName:deviceInfo:productInstanceID:MIDIProtocol:destinationCallback:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, int32_t, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(name), objc2_unwrap(device_info), objc2_unwrap(product_instance_id), midi_protocol, objc2_unwrap(destination_callback)), OBJC2_FAMILY_INIT);
@@ -766,27 +770,17 @@ void *objc2_MIDIUMPMutableEndpoint_initWithName_deviceInfo_productInstanceID_MID
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MIDIUMPMutableFunctionBlock_initWithName_direction_firstGroup_totalGroupsSpanned_maxSysEx8Streams_MIDI1Info_UIHint_isEnabled_(void *obj, void *name, int32_t direction, int32_t first_group, int32_t total_groups_spanned, int32_t max_sys_ex8_streams, int32_t midi1_info, int32_t ui_hint, int32_t is_enabled) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithName:direction:firstGroup:totalGroupsSpanned:maxSysEx8Streams:MIDI1Info:UIHint:isEnabled:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithName:direction:firstGroup:totalGroupsSpanned:maxSysEx8Streams:MIDI1Info:UIHint:isEnabled:", initWithName:direction:firstGroup:totalGroupsSpanned:maxSysEx8Streams:MIDI1Info:UIHint:isEnabled:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(name), direction, first_group, total_groups_spanned, max_sys_ex8_streams, midi1_info, ui_hint, (objc2_BOOL)is_enabled), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(name), direction, first_group, total_groups_spanned, max_sys_ex8_streams, midi1_info, ui_hint, (objc2_BOOL)(is_enabled != 0)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_MIDIUMPMutableFunctionBlock_reconfigureWithFirstGroup_direction_MIDI1Info_UIHint_error_(void *obj, int32_t first_group, int32_t direction, int32_t midi1_info, int32_t ui_hint) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("reconfigureWithFirstGroup:direction:MIDI1Info:UIHint:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("reconfigureWithFirstGroup:direction:MIDI1Info:UIHint:error:", reconfigureWithFirstGroup:direction:MIDI1Info:UIHint:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, int32_t, int32_t, int32_t, int32_t, void **);
@@ -802,16 +796,11 @@ int32_t objc2_MIDIUMPMutableFunctionBlock_reconfigureWithFirstGroup_direction_MI
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_MIDIUMPCIProfile_setProfileState_enabledChannelCount_error_(void *obj, int32_t is_enabled, int32_t enabled_channel_count) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("setProfileState:enabledChannelCount:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("setProfileState:enabledChannelCount:error:", setProfileState:enabledChannelCount:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, objc2_BOOL, int32_t, void **);
-  objc2_BOOL r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (objc2_BOOL)is_enabled, enabled_channel_count, &slot);
+  objc2_BOOL r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (objc2_BOOL)(is_enabled != 0), enabled_channel_count, &slot);
   objc2_stash_nserror_failed(r ? 0 : slot, r ? 0 : 1);
   return r ? 1 : 0;
   OBJC2_END_CATCH_ERR_RET(0)
@@ -820,12 +809,7 @@ int32_t objc2_MIDIUMPCIProfile_setProfileState_enabledChannelCount_error_(void *
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MIDICIDeviceInfo_initWithDestination_manufacturer_family_model_revision_(void *obj, int32_t midi_destination, void *manufacturer, void *family, void *model_number, void *revision_level) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithDestination:manufacturer:family:model:revision:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithDestination:manufacturer:family:model:revision:", initWithDestination:manufacturer:family:model:revision:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, void *, void *, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, midi_destination, objc2_unwrap(manufacturer), objc2_unwrap(family), objc2_unwrap(model_number), objc2_unwrap(revision_level)), OBJC2_FAMILY_INIT);
@@ -835,12 +819,7 @@ void *objc2_MIDICIDeviceInfo_initWithDestination_manufacturer_family_model_revis
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MIDICIProfileState_initWithChannel_enabledProfiles_disabledProfiles_(void *obj, int32_t midi_channel_num, void *enabled, void *disabled) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithChannel:enabledProfiles:disabledProfiles:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithChannel:enabledProfiles:disabledProfiles:", initWithChannel:enabledProfiles:disabledProfiles:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, int32_t, void *, void *);
   return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, midi_channel_num, objc2_unwrap(enabled), objc2_unwrap(disabled)), OBJC2_FAMILY_INIT);
@@ -850,12 +829,7 @@ void *objc2_MIDICIProfileState_initWithChannel_enabledProfiles_disabledProfiles_
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_MIDICISession_enableProfile_onChannel_error_(void *obj, void *profile, int32_t channel) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("enableProfile:onChannel:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("enableProfile:onChannel:error:", enableProfile:onChannel:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, int32_t, void **);
@@ -868,12 +842,7 @@ int32_t objc2_MIDICISession_enableProfile_onChannel_error_(void *obj, void *prof
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_MIDICISession_disableProfile_onChannel_error_(void *obj, void *profile, int32_t channel) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("disableProfile:onChannel:error:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("disableProfile:onChannel:error:", disableProfile:onChannel:error:);
   void *slot = 0;
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, int32_t, void **);
@@ -886,12 +855,7 @@ int32_t objc2_MIDICISession_disableProfile_onChannel_error_(void *obj, void *pro
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_MIDICISession_sendProfile_onChannel_profileData_(void *obj, void *profile, int32_t channel, void *profile_specific_data) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sendProfile:onChannel:profileData:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sendProfile:onChannel:profileData:", sendProfile:onChannel:profileData:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, int32_t, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(profile), channel, objc2_unwrap(profile_specific_data)) ? 1 : 0;
@@ -901,42 +865,27 @@ int32_t objc2_MIDICISession_sendProfile_onChannel_profileData_(void *obj, void *
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MIDICIResponder_initWithDeviceInfo_profileDelegate_profileStates_supportProperties_(void *obj, void *device_info, void *delegate, void *profile_list, int32_t properties_supported) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("initWithDeviceInfo:profileDelegate:profileStates:supportProperties:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("initWithDeviceInfo:profileDelegate:profileStates:supportProperties:", initWithDeviceInfo:profileDelegate:profileStates:supportProperties:);
   OBJC2_TRY
   typedef void * (*Send)(void *, void *, void *, void *, void *, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(device_info), objc2_unwrap(delegate), objc2_unwrap(profile_list), (objc2_BOOL)properties_supported), OBJC2_FAMILY_INIT);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(device_info), objc2_unwrap(delegate), objc2_unwrap(profile_list), (objc2_BOOL)(properties_supported != 0)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_MIDICIResponder_notifyProfile_onChannel_isEnabled_(void *obj, void *a_profile, int32_t channel, int32_t enabled_state) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("notifyProfile:onChannel:isEnabled:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("notifyProfile:onChannel:isEnabled:", notifyProfile:onChannel:isEnabled:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, int32_t, objc2_BOOL);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(a_profile), channel, (objc2_BOOL)enabled_state) ? 1 : 0;
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(a_profile), channel, (objc2_BOOL)(enabled_state != 0)) ? 1 : 0;
   OBJC2_END_CATCH_RET(0)
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_MIDICIResponder_sendProfile_onChannel_profileData_(void *obj, void *a_profile, int32_t channel, void *profile_specific_data) {
-  static void *objc2_sel_ = 0;
-  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);
-  if (!objc2_s_) {
-    objc2_s_ = (void *)sel_registerName("sendProfile:onChannel:profileData:");
-    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
-  }
+  void *objc2_s_ = OBJC2_SEL("sendProfile:onChannel:profileData:", sendProfile:onChannel:profileData:);
   OBJC2_TRY
   typedef objc2_BOOL (*Send)(void *, void *, void *, int32_t, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(a_profile), channel, objc2_unwrap(profile_specific_data)) ? 1 : 0;
