@@ -96,3 +96,44 @@ pub fn SecretKey::encoded(self : SecretKey) -> @JniRuntime.JByteArray? {
   self.as_key().encoded()
 }
 
+///|
+/// Proxy implementing `javax.crypto.SecretKey`.
+pub fn SecretKey::implement(algorithm? : () -> String? raise?, format? : () -> String? raise?, encoded? : () -> @JniRuntime.JByteArray? raise?) -> SecretKey raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"javax/crypto/SecretKey"], (__sig, _args) => {
+    if __sig == "getAlgorithm()Ljava/lang/String;" {
+      match algorithm {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__s) => @JniRuntime.jstring(__s)
+          }
+        }
+      }
+    } else if __sig == "getFormat()Ljava/lang/String;" {
+      match format {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__s) => @JniRuntime.jstring(__s)
+          }
+        }
+      }
+    } else if __sig == "getEncoded()[B" {
+      match encoded {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else {
+      None
+    }
+  })
+  SecretKey::from_jobject(__proxy)
+}
+

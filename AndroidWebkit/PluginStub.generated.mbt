@@ -83,3 +83,44 @@ pub fn[T : @JniRuntime.JavaObject] PluginStub::cast(obj : T) -> PluginStub? {
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.webkit.PluginStub`.
+pub fn PluginStub::implement(get_embedded_view? : (Int, @AndroidContent.Context?) -> @AndroidView.View? raise?, get_full_screen_view? : (Int, @AndroidContent.Context?) -> @AndroidView.View? raise?) -> PluginStub raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/webkit/PluginStub"], (__sig, __args) => {
+    if __sig == "getEmbeddedView(ILandroid/content/Context;)Landroid/view/View;" && __args.length() >= 2 {
+      match get_embedded_view {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          let __a1 : @AndroidContent.Context? = match __args[1] {
+            None => None
+            Some(obj) => Some(@AndroidContent.Context::from_jobject(obj))
+          }
+          match __cb(__a0, __a1) {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else if __sig == "getFullScreenView(ILandroid/content/Context;)Landroid/view/View;" && __args.length() >= 2 {
+      match get_full_screen_view {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          let __a1 : @AndroidContent.Context? = match __args[1] {
+            None => None
+            Some(obj) => Some(@AndroidContent.Context::from_jobject(obj))
+          }
+          match __cb(__a0, __a1) {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else {
+      None
+    }
+  })
+  PluginStub::from_jobject(__proxy)
+}
+

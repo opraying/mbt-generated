@@ -109,3 +109,31 @@ pub fn[E : @JniRuntime.JavaObject] Iterator::iter(self : Iterator[E]) -> Iter[E?
   })
 }
 
+///|
+/// Proxy implementing `java.util.Iterator`.
+pub fn[E : @JniRuntime.JavaObject] Iterator::implement(has_next? : () -> Bool raise?, next? : () -> E? raise?) -> Iterator[E] raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"java/util/Iterator"], (__sig, _args) => {
+    if __sig == "hasNext()Z" {
+      match has_next {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          Some(@JniRuntime.box_bool(__cb()))
+        }
+      }
+    } else if __sig == "next()Ljava/lang/Object;" {
+      match next {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else {
+      None
+    }
+  })
+  Iterator::from_jobject(__proxy)
+}
+

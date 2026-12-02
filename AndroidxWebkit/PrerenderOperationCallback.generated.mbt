@@ -75,3 +75,37 @@ pub fn[T : @JniRuntime.JavaObject] PrerenderOperationCallback::cast(obj : T) -> 
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `androidx.webkit.PrerenderOperationCallback`.
+pub fn PrerenderOperationCallback::implement(on_prerender_activated? : () -> Unit raise?, on_error? : (PrerenderException) -> Unit raise?) -> PrerenderOperationCallback raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/webkit/PrerenderOperationCallback"], (__sig, __args) => {
+    if __sig == "onPrerenderActivated()V" {
+      match on_prerender_activated {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else if __sig == "onError(Landroidx/webkit/PrerenderException;)V" && __args.length() >= 1 {
+      match on_error {
+        None => None
+        Some(__cb) => {
+          let __a0 : PrerenderException = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              PrerenderException::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => PrerenderException::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  PrerenderOperationCallback::from_jobject(__proxy)
+}
+

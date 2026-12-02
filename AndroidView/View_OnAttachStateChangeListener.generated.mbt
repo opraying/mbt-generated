@@ -75,3 +75,44 @@ pub fn[T : @JniRuntime.JavaObject] View_OnAttachStateChangeListener::cast(obj : 
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.view.View$OnAttachStateChangeListener`.
+pub fn View_OnAttachStateChangeListener::implement(on_view_attached_to_window? : (View) -> Unit raise?, on_view_detached_from_window? : (View) -> Unit raise?) -> View_OnAttachStateChangeListener raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/view/View$OnAttachStateChangeListener"], (__sig, __args) => {
+    if __sig == "onViewAttachedToWindow(Landroid/view/View;)V" && __args.length() >= 1 {
+      match on_view_attached_to_window {
+        None => None
+        Some(__cb) => {
+          let __a0 : View = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              View::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => View::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onViewDetachedFromWindow(Landroid/view/View;)V" && __args.length() >= 1 {
+      match on_view_detached_from_window {
+        None => None
+        Some(__cb) => {
+          let __a0 : View = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              View::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => View::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  View_OnAttachStateChangeListener::from_jobject(__proxy)
+}
+

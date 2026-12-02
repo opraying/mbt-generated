@@ -159,3 +159,68 @@ pub fn FormattedValue::code_points(self : FormattedValue) -> @JavaUtilStream.Int
   self.as_char_sequence().code_points()
 }
 
+///|
+/// Proxy implementing `android.icu.text.FormattedValue`.
+pub fn FormattedValue::implement(append_to? : (@JavaLang.Appendable?) -> @JavaLang.Appendable? raise?, next_position? : (ConstrainedFieldPosition?) -> Bool raise?, to_character_iterator? : () -> @JavaText.AttributedCharacterIterator? raise?, length? : () -> Int raise?, char_at? : (Int) -> UInt16 raise?, sub_sequence~ : (Int, Int) -> @JavaLang.CharSequence raise?) -> FormattedValue raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/icu/text/FormattedValue"], (__sig, __args) => {
+    if __sig == "appendTo(Ljava/lang/Appendable;)Ljava/lang/Appendable;" && __args.length() >= 1 {
+      match append_to {
+        None => None
+        Some(__cb) => {
+          let __a0 : @JavaLang.Appendable? = match __args[0] {
+            None => None
+            Some(obj) => Some(@JavaLang.Appendable::from_jobject(obj))
+          }
+          match __cb(__a0) {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else if __sig == "nextPosition(Landroid/icu/text/ConstrainedFieldPosition;)Z" && __args.length() >= 1 {
+      match next_position {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : ConstrainedFieldPosition? = match __args[0] {
+            None => None
+            Some(obj) => Some(ConstrainedFieldPosition::from_jobject(obj))
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0)))
+        }
+      }
+    } else if __sig == "toCharacterIterator()Ljava/text/AttributedCharacterIterator;" {
+      match to_character_iterator {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else if __sig == "length()I" {
+      match length {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_int(__cb()))
+        }
+      }
+    } else if __sig == "charAt(I)C" && __args.length() >= 1 {
+      match char_at {
+        None => Some(@JniRuntime.box_char((0 : UInt16)))
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          Some(@JniRuntime.box_char(__cb(__a0)))
+        }
+      }
+    } else if __sig == "subSequence(II)Ljava/lang/CharSequence;" && __args.length() >= 2 {
+      let __a0 = @JniRuntime.unbox_int(__args[0])
+      let __a1 = @JniRuntime.unbox_int(__args[1])
+      Some(sub_sequence(__a0, __a1).as_jobject())
+    } else {
+      None
+    }
+  })
+  FormattedValue::from_jobject(__proxy)
+}
+

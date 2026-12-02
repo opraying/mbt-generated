@@ -97,3 +97,144 @@ pub fn[T : @JniRuntime.JavaObject] NavigationBarMenuItemView::cast(obj : T) -> N
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `com.google.android.material.navigation.NavigationBarMenuItemView`.
+pub fn NavigationBarMenuItemView::implement(set_expanded? : (Bool) -> Unit raise?, is_expanded? : () -> Bool raise?, set_only_show_when_expanded? : (Bool) -> Unit raise?, is_only_visible_when_expanded? : () -> Bool raise?, initialize? : (@AndroidxAppcompatViewMenu.MenuItemImpl?, Int) -> Unit raise?, item_data? : () -> @AndroidxAppcompatViewMenu.MenuItemImpl? raise?, set_title? : (@JavaLang.CharSequence?) -> Unit raise?, set_enabled? : (Bool) -> Unit raise?, set_checkable? : (Bool) -> Unit raise?, set_checked? : (Bool) -> Unit raise?, set_shortcut? : (Bool, UInt16) -> Unit raise?, set_icon? : (@AndroidGraphicsDrawable.Drawable?) -> Unit raise?, prefers_condensed_title? : () -> Bool raise?, shows_icon? : () -> Bool raise?) -> NavigationBarMenuItemView raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"com/google/android/material/navigation/NavigationBarMenuItemView"], (__sig, __args) => {
+    if __sig == "setExpanded(Z)V" && __args.length() >= 1 {
+      match set_expanded {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_bool(__args[0])
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "isExpanded()Z" {
+      match is_expanded {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          Some(@JniRuntime.box_bool(__cb()))
+        }
+      }
+    } else if __sig == "setOnlyShowWhenExpanded(Z)V" && __args.length() >= 1 {
+      match set_only_show_when_expanded {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_bool(__args[0])
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "isOnlyVisibleWhenExpanded()Z" {
+      match is_only_visible_when_expanded {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          Some(@JniRuntime.box_bool(__cb()))
+        }
+      }
+    } else if __sig == "initialize(Landroidx/appcompat/view/menu/MenuItemImpl;I)V" && __args.length() >= 2 {
+      match initialize {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidxAppcompatViewMenu.MenuItemImpl? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidxAppcompatViewMenu.MenuItemImpl::from_jobject(obj))
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "getItemData()Landroidx/appcompat/view/menu/MenuItemImpl;" {
+      match item_data {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else if __sig == "setTitle(Ljava/lang/CharSequence;)V" && __args.length() >= 1 {
+      match set_title {
+        None => None
+        Some(__cb) => {
+          let __a0 : @JavaLang.CharSequence? = match __args[0] {
+            None => None
+            Some(obj) => Some(@JavaLang.CharSequence::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "setEnabled(Z)V" && __args.length() >= 1 {
+      match set_enabled {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_bool(__args[0])
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "setCheckable(Z)V" && __args.length() >= 1 {
+      match set_checkable {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_bool(__args[0])
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "setChecked(Z)V" && __args.length() >= 1 {
+      match set_checked {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_bool(__args[0])
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "setShortcut(ZC)V" && __args.length() >= 2 {
+      match set_shortcut {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_bool(__args[0])
+          let __a1 = @JniRuntime.unbox_char(__args[1])
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "setIcon(Landroid/graphics/drawable/Drawable;)V" && __args.length() >= 1 {
+      match set_icon {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidGraphicsDrawable.Drawable? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidGraphicsDrawable.Drawable::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "prefersCondensedTitle()Z" {
+      match prefers_condensed_title {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          Some(@JniRuntime.box_bool(__cb()))
+        }
+      }
+    } else if __sig == "showsIcon()Z" {
+      match shows_icon {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          Some(@JniRuntime.box_bool(__cb()))
+        }
+      }
+    } else {
+      None
+    }
+  })
+  NavigationBarMenuItemView::from_jobject(__proxy)
+}
+

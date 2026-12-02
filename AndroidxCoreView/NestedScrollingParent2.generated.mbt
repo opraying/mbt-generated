@@ -192,3 +192,265 @@ pub fn NestedScrollingParent2::nested_scroll_axes(self : NestedScrollingParent2)
   self.as_nested_scrolling_parent().nested_scroll_axes()
 }
 
+///|
+/// Proxy implementing `androidx.core.view.NestedScrollingParent2`.
+pub fn NestedScrollingParent2::implement(on_start_nested_scroll_int? : (@AndroidView.View, @AndroidView.View, Int, Int) -> Bool raise?, on_nested_scroll_accepted_int? : (@AndroidView.View, @AndroidView.View, Int, Int) -> Unit raise?, on_stop_nested_scroll_int? : (@AndroidView.View, Int) -> Unit raise?, on_nested_scroll_int? : (@AndroidView.View, Int, Int, Int, Int, Int) -> Unit raise?, on_nested_pre_scroll_int? : (@AndroidView.View, Int, Int, @JniRuntime.JIntArray, Int) -> Unit raise?, on_start_nested_scroll? : (@AndroidView.View, @AndroidView.View, Int) -> Bool raise?, on_nested_scroll_accepted? : (@AndroidView.View, @AndroidView.View, Int) -> Unit raise?, on_stop_nested_scroll? : (@AndroidView.View) -> Unit raise?, on_nested_scroll? : (@AndroidView.View, Int, Int, Int, Int) -> Unit raise?, on_nested_pre_scroll? : (@AndroidView.View, Int, Int, @JniRuntime.JIntArray) -> Unit raise?, on_nested_fling? : (@AndroidView.View, Float, Float, Bool) -> Bool raise?, on_nested_pre_fling? : (@AndroidView.View, Float, Float) -> Bool raise?, nested_scroll_axes? : () -> Int raise?) -> NestedScrollingParent2 raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/core/view/NestedScrollingParent2"], (__sig, __args) => {
+    if __sig == "onStartNestedScroll(Landroid/view/View;Landroid/view/View;II)Z" && __args.length() >= 4 {
+      match on_start_nested_scroll_int {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : @AndroidView.View = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidView.View::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidView.View::from_jobject(obj)
+          }
+          let __a1 : @AndroidView.View = match __args[1] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidView.View::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidView.View::from_jobject(obj)
+          }
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          let __a3 = @JniRuntime.unbox_int(__args[3])
+          Some(@JniRuntime.box_bool(__cb(__a0, __a1, __a2, __a3)))
+        }
+      }
+    } else if __sig == "onNestedScrollAccepted(Landroid/view/View;Landroid/view/View;II)V" && __args.length() >= 4 {
+      match on_nested_scroll_accepted_int {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidView.View = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidView.View::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidView.View::from_jobject(obj)
+          }
+          let __a1 : @AndroidView.View = match __args[1] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidView.View::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidView.View::from_jobject(obj)
+          }
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          let __a3 = @JniRuntime.unbox_int(__args[3])
+          __cb(__a0, __a1, __a2, __a3)
+          None
+        }
+      }
+    } else if __sig == "onStopNestedScroll(Landroid/view/View;I)V" && __args.length() >= 2 {
+      match on_stop_nested_scroll_int {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidView.View = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidView.View::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidView.View::from_jobject(obj)
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "onNestedScroll(Landroid/view/View;IIIII)V" && __args.length() >= 6 {
+      match on_nested_scroll_int {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidView.View = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidView.View::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidView.View::from_jobject(obj)
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          let __a3 = @JniRuntime.unbox_int(__args[3])
+          let __a4 = @JniRuntime.unbox_int(__args[4])
+          let __a5 = @JniRuntime.unbox_int(__args[5])
+          __cb(__a0, __a1, __a2, __a3, __a4, __a5)
+          None
+        }
+      }
+    } else if __sig == "onNestedPreScroll(Landroid/view/View;II[II)V" && __args.length() >= 5 {
+      match on_nested_pre_scroll_int {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidView.View = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidView.View::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidView.View::from_jobject(obj)
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          let __a3 : @JniRuntime.JIntArray = match __args[3] {
+            None => {
+              @JniRuntime.abort_null()
+              @JniRuntime.JIntArray::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @JniRuntime.JIntArray::from_jobject(obj)
+          }
+          let __a4 = @JniRuntime.unbox_int(__args[4])
+          __cb(__a0, __a1, __a2, __a3, __a4)
+          None
+        }
+      }
+    } else if __sig == "onStartNestedScroll(Landroid/view/View;Landroid/view/View;I)Z" && __args.length() >= 3 {
+      match on_start_nested_scroll {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : @AndroidView.View = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidView.View::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidView.View::from_jobject(obj)
+          }
+          let __a1 : @AndroidView.View = match __args[1] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidView.View::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidView.View::from_jobject(obj)
+          }
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          Some(@JniRuntime.box_bool(__cb(__a0, __a1, __a2)))
+        }
+      }
+    } else if __sig == "onNestedScrollAccepted(Landroid/view/View;Landroid/view/View;I)V" && __args.length() >= 3 {
+      match on_nested_scroll_accepted {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidView.View = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidView.View::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidView.View::from_jobject(obj)
+          }
+          let __a1 : @AndroidView.View = match __args[1] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidView.View::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidView.View::from_jobject(obj)
+          }
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          __cb(__a0, __a1, __a2)
+          None
+        }
+      }
+    } else if __sig == "onStopNestedScroll(Landroid/view/View;)V" && __args.length() >= 1 {
+      match on_stop_nested_scroll {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidView.View = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidView.View::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidView.View::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onNestedScroll(Landroid/view/View;IIII)V" && __args.length() >= 5 {
+      match on_nested_scroll {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidView.View = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidView.View::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidView.View::from_jobject(obj)
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          let __a3 = @JniRuntime.unbox_int(__args[3])
+          let __a4 = @JniRuntime.unbox_int(__args[4])
+          __cb(__a0, __a1, __a2, __a3, __a4)
+          None
+        }
+      }
+    } else if __sig == "onNestedPreScroll(Landroid/view/View;II[I)V" && __args.length() >= 4 {
+      match on_nested_pre_scroll {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidView.View = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidView.View::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidView.View::from_jobject(obj)
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          let __a3 : @JniRuntime.JIntArray = match __args[3] {
+            None => {
+              @JniRuntime.abort_null()
+              @JniRuntime.JIntArray::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @JniRuntime.JIntArray::from_jobject(obj)
+          }
+          __cb(__a0, __a1, __a2, __a3)
+          None
+        }
+      }
+    } else if __sig == "onNestedFling(Landroid/view/View;FFZ)Z" && __args.length() >= 4 {
+      match on_nested_fling {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : @AndroidView.View = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidView.View::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidView.View::from_jobject(obj)
+          }
+          let __a1 = @JniRuntime.unbox_float(__args[1])
+          let __a2 = @JniRuntime.unbox_float(__args[2])
+          let __a3 = @JniRuntime.unbox_bool(__args[3])
+          Some(@JniRuntime.box_bool(__cb(__a0, __a1, __a2, __a3)))
+        }
+      }
+    } else if __sig == "onNestedPreFling(Landroid/view/View;FF)Z" && __args.length() >= 3 {
+      match on_nested_pre_fling {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : @AndroidView.View = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidView.View::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidView.View::from_jobject(obj)
+          }
+          let __a1 = @JniRuntime.unbox_float(__args[1])
+          let __a2 = @JniRuntime.unbox_float(__args[2])
+          Some(@JniRuntime.box_bool(__cb(__a0, __a1, __a2)))
+        }
+      }
+    } else if __sig == "getNestedScrollAxes()I" {
+      match nested_scroll_axes {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_int(__cb()))
+        }
+      }
+    } else {
+      None
+    }
+  })
+  NestedScrollingParent2::from_jobject(__proxy)
+}
+

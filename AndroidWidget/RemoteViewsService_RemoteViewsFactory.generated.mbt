@@ -136,3 +136,88 @@ pub fn[T : @JniRuntime.JavaObject] RemoteViewsService_RemoteViewsFactory::cast(o
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.widget.RemoteViewsService$RemoteViewsFactory`.
+pub fn RemoteViewsService_RemoteViewsFactory::implement(on_create? : () -> Unit raise?, on_data_set_changed? : () -> Unit raise?, on_destroy? : () -> Unit raise?, count? : () -> Int raise?, get_view_at? : (Int) -> RemoteViews? raise?, loading_view? : () -> RemoteViews? raise?, view_type_count? : () -> Int raise?, get_item_id? : (Int) -> Int64 raise?, has_stable_ids? : () -> Bool raise?) -> RemoteViewsService_RemoteViewsFactory raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/widget/RemoteViewsService$RemoteViewsFactory"], (__sig, __args) => {
+    if __sig == "onCreate()V" {
+      match on_create {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else if __sig == "onDataSetChanged()V" {
+      match on_data_set_changed {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else if __sig == "onDestroy()V" {
+      match on_destroy {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else if __sig == "getCount()I" {
+      match count {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_int(__cb()))
+        }
+      }
+    } else if __sig == "getViewAt(I)Landroid/widget/RemoteViews;" && __args.length() >= 1 {
+      match get_view_at {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          match __cb(__a0) {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else if __sig == "getLoadingView()Landroid/widget/RemoteViews;" {
+      match loading_view {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else if __sig == "getViewTypeCount()I" {
+      match view_type_count {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_int(__cb()))
+        }
+      }
+    } else if __sig == "getItemId(I)J" && __args.length() >= 1 {
+      match get_item_id {
+        None => Some(@JniRuntime.box_long(0L))
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          Some(@JniRuntime.box_long(__cb(__a0)))
+        }
+      }
+    } else if __sig == "hasStableIds()Z" {
+      match has_stable_ids {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          Some(@JniRuntime.box_bool(__cb()))
+        }
+      }
+    } else {
+      None
+    }
+  })
+  RemoteViewsService_RemoteViewsFactory::from_jobject(__proxy)
+}
+

@@ -98,3 +98,58 @@ pub fn[T : @JniRuntime.JavaObject] PostMessageBackend::cast(obj : T) -> PostMess
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `androidx.browser.customtabs.PostMessageBackend`.
+pub fn PostMessageBackend::implement(on_post_message? : (String, @AndroidOs.Bundle?) -> Bool raise?, on_notify_message_channel_ready? : (@AndroidOs.Bundle?) -> Bool raise?, on_disconnect_channel? : (@AndroidContent.Context) -> Unit raise?) -> PostMessageBackend raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/browser/customtabs/PostMessageBackend"], (__sig, __args) => {
+    if __sig == "onPostMessage(Ljava/lang/String;Landroid/os/Bundle;)Z" && __args.length() >= 2 {
+      match on_post_message {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : String = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              ""
+            }
+            Some(obj) => obj.as_string()
+          }
+          let __a1 : @AndroidOs.Bundle? = match __args[1] {
+            None => None
+            Some(obj) => Some(@AndroidOs.Bundle::from_jobject(obj))
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0, __a1)))
+        }
+      }
+    } else if __sig == "onNotifyMessageChannelReady(Landroid/os/Bundle;)Z" && __args.length() >= 1 {
+      match on_notify_message_channel_ready {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : @AndroidOs.Bundle? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidOs.Bundle::from_jobject(obj))
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0)))
+        }
+      }
+    } else if __sig == "onDisconnectChannel(Landroid/content/Context;)V" && __args.length() >= 1 {
+      match on_disconnect_channel {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidContent.Context = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidContent.Context::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidContent.Context::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  PostMessageBackend::from_jobject(__proxy)
+}
+

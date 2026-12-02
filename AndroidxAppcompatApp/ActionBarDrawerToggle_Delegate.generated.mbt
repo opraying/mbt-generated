@@ -104,3 +104,63 @@ pub fn[T : @JniRuntime.JavaObject] ActionBarDrawerToggle_Delegate::cast(obj : T)
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `androidx.appcompat.app.ActionBarDrawerToggle$Delegate`.
+pub fn ActionBarDrawerToggle_Delegate::implement(set_action_bar_up_indicator? : (@AndroidGraphicsDrawable.Drawable?, Int) -> Unit raise?, set_action_bar_description? : (Int) -> Unit raise?, theme_up_indicator? : () -> @AndroidGraphicsDrawable.Drawable? raise?, action_bar_themed_context? : () -> @AndroidContent.Context? raise?, is_navigation_visible? : () -> Bool raise?) -> ActionBarDrawerToggle_Delegate raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/appcompat/app/ActionBarDrawerToggle$Delegate"], (__sig, __args) => {
+    if __sig == "setActionBarUpIndicator(Landroid/graphics/drawable/Drawable;I)V" && __args.length() >= 2 {
+      match set_action_bar_up_indicator {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidGraphicsDrawable.Drawable? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidGraphicsDrawable.Drawable::from_jobject(obj))
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "setActionBarDescription(I)V" && __args.length() >= 1 {
+      match set_action_bar_description {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "getThemeUpIndicator()Landroid/graphics/drawable/Drawable;" {
+      match theme_up_indicator {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else if __sig == "getActionBarThemedContext()Landroid/content/Context;" {
+      match action_bar_themed_context {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else if __sig == "isNavigationVisible()Z" {
+      match is_navigation_visible {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          Some(@JniRuntime.box_bool(__cb()))
+        }
+      }
+    } else {
+      None
+    }
+  })
+  ActionBarDrawerToggle_Delegate::from_jobject(__proxy)
+}
+

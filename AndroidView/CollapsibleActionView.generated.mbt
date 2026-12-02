@@ -75,3 +75,30 @@ pub fn[T : @JniRuntime.JavaObject] CollapsibleActionView::cast(obj : T) -> Colla
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.view.CollapsibleActionView`.
+pub fn CollapsibleActionView::implement(on_action_view_expanded? : () -> Unit raise?, on_action_view_collapsed? : () -> Unit raise?) -> CollapsibleActionView raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/view/CollapsibleActionView"], (__sig, _args) => {
+    if __sig == "onActionViewExpanded()V" {
+      match on_action_view_expanded {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else if __sig == "onActionViewCollapsed()V" {
+      match on_action_view_collapsed {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  CollapsibleActionView::from_jobject(__proxy)
+}
+

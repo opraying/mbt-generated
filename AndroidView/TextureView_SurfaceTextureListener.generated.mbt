@@ -90,3 +90,77 @@ pub fn[T : @JniRuntime.JavaObject] TextureView_SurfaceTextureListener::cast(obj 
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.view.TextureView$SurfaceTextureListener`.
+pub fn TextureView_SurfaceTextureListener::implement(on_surface_texture_available? : (@AndroidGraphics.SurfaceTexture, Int, Int) -> Unit raise?, on_surface_texture_size_changed? : (@AndroidGraphics.SurfaceTexture, Int, Int) -> Unit raise?, on_surface_texture_destroyed? : (@AndroidGraphics.SurfaceTexture) -> Bool raise?, on_surface_texture_updated? : (@AndroidGraphics.SurfaceTexture) -> Unit raise?) -> TextureView_SurfaceTextureListener raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/view/TextureView$SurfaceTextureListener"], (__sig, __args) => {
+    if __sig == "onSurfaceTextureAvailable(Landroid/graphics/SurfaceTexture;II)V" && __args.length() >= 3 {
+      match on_surface_texture_available {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidGraphics.SurfaceTexture = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidGraphics.SurfaceTexture::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidGraphics.SurfaceTexture::from_jobject(obj)
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          __cb(__a0, __a1, __a2)
+          None
+        }
+      }
+    } else if __sig == "onSurfaceTextureSizeChanged(Landroid/graphics/SurfaceTexture;II)V" && __args.length() >= 3 {
+      match on_surface_texture_size_changed {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidGraphics.SurfaceTexture = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidGraphics.SurfaceTexture::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidGraphics.SurfaceTexture::from_jobject(obj)
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          __cb(__a0, __a1, __a2)
+          None
+        }
+      }
+    } else if __sig == "onSurfaceTextureDestroyed(Landroid/graphics/SurfaceTexture;)Z" && __args.length() >= 1 {
+      match on_surface_texture_destroyed {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : @AndroidGraphics.SurfaceTexture = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidGraphics.SurfaceTexture::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidGraphics.SurfaceTexture::from_jobject(obj)
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0)))
+        }
+      }
+    } else if __sig == "onSurfaceTextureUpdated(Landroid/graphics/SurfaceTexture;)V" && __args.length() >= 1 {
+      match on_surface_texture_updated {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidGraphics.SurfaceTexture = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidGraphics.SurfaceTexture::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidGraphics.SurfaceTexture::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  TextureView_SurfaceTextureListener::from_jobject(__proxy)
+}
+

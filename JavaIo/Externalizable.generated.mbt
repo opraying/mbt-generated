@@ -80,3 +80,38 @@ pub fn[T : @JniRuntime.JavaObject] Externalizable::cast(obj : T) -> Externalizab
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `java.io.Externalizable`.
+pub fn Externalizable::implement(write_external? : (ObjectOutput?) -> Unit raise?, read_external? : (ObjectInput?) -> Unit raise?) -> Externalizable raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"java/io/Externalizable"], (__sig, __args) => {
+    if __sig == "writeExternal(Ljava/io/ObjectOutput;)V" && __args.length() >= 1 {
+      match write_external {
+        None => None
+        Some(__cb) => {
+          let __a0 : ObjectOutput? = match __args[0] {
+            None => None
+            Some(obj) => Some(ObjectOutput::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "readExternal(Ljava/io/ObjectInput;)V" && __args.length() >= 1 {
+      match read_external {
+        None => None
+        Some(__cb) => {
+          let __a0 : ObjectInput? = match __args[0] {
+            None => None
+            Some(obj) => Some(ObjectInput::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  Externalizable::from_jobject(__proxy)
+}
+

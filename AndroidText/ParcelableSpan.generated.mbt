@@ -87,3 +87,44 @@ pub fn[T : @AndroidOs.IsParcel] ParcelableSpan::write_to_parcel(self : Parcelabl
   self.as_parcelable().write_to_parcel(dest, flags)
 }
 
+///|
+/// Proxy implementing `android.text.ParcelableSpan`.
+pub fn ParcelableSpan::implement(span_type_id? : () -> Int raise?, describe_contents? : () -> Int raise?, write_to_parcel? : (@AndroidOs.Parcel, Int) -> Unit raise?) -> ParcelableSpan raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/text/ParcelableSpan"], (__sig, __args) => {
+    if __sig == "getSpanTypeId()I" {
+      match span_type_id {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_int(__cb()))
+        }
+      }
+    } else if __sig == "describeContents()I" {
+      match describe_contents {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_int(__cb()))
+        }
+      }
+    } else if __sig == "writeToParcel(Landroid/os/Parcel;I)V" && __args.length() >= 2 {
+      match write_to_parcel {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidOs.Parcel = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidOs.Parcel::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidOs.Parcel::from_jobject(obj)
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  ParcelableSpan::from_jobject(__proxy)
+}
+

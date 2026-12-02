@@ -115,3 +115,65 @@ pub fn[T : @JniRuntime.JavaObject] FragmentManager_BackStackEntry::cast(obj : T)
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `androidx.fragment.app.FragmentManager$BackStackEntry`.
+pub fn FragmentManager_BackStackEntry::implement(id? : () -> Int raise?, name? : () -> String? raise?, bread_crumb_title_res? : () -> Int raise?, bread_crumb_short_title_res? : () -> Int raise?, bread_crumb_title? : () -> @JavaLang.CharSequence? raise?, bread_crumb_short_title? : () -> @JavaLang.CharSequence? raise?) -> FragmentManager_BackStackEntry raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/fragment/app/FragmentManager$BackStackEntry"], (__sig, _args) => {
+    if __sig == "getId()I" {
+      match id {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_int(__cb()))
+        }
+      }
+    } else if __sig == "getName()Ljava/lang/String;" {
+      match name {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__s) => @JniRuntime.jstring(__s)
+          }
+        }
+      }
+    } else if __sig == "getBreadCrumbTitleRes()I" {
+      match bread_crumb_title_res {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_int(__cb()))
+        }
+      }
+    } else if __sig == "getBreadCrumbShortTitleRes()I" {
+      match bread_crumb_short_title_res {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_int(__cb()))
+        }
+      }
+    } else if __sig == "getBreadCrumbTitle()Ljava/lang/CharSequence;" {
+      match bread_crumb_title {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else if __sig == "getBreadCrumbShortTitle()Ljava/lang/CharSequence;" {
+      match bread_crumb_short_title {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else {
+      None
+    }
+  })
+  FragmentManager_BackStackEntry::from_jobject(__proxy)
+}
+

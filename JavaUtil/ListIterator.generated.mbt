@@ -167,3 +167,94 @@ pub fn[E : @JniRuntime.JavaObject] ListIterator::iter(self : ListIterator[E]) ->
   })
 }
 
+///|
+/// Proxy implementing `java.util.ListIterator`.
+pub fn[E : @JniRuntime.JavaObject] ListIterator::implement(has_next? : () -> Bool raise?, next? : () -> E? raise?, has_previous? : () -> Bool raise?, previous? : () -> E? raise?, next_index? : () -> Int raise?, previous_index? : () -> Int raise?, remove? : () -> Unit raise?, set? : (E?) -> Unit raise?, add? : (E?) -> Unit raise?) -> ListIterator[E] raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"java/util/ListIterator"], (__sig, __args) => {
+    if __sig == "hasNext()Z" {
+      match has_next {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          Some(@JniRuntime.box_bool(__cb()))
+        }
+      }
+    } else if __sig == "next()Ljava/lang/Object;" {
+      match next {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else if __sig == "hasPrevious()Z" {
+      match has_previous {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          Some(@JniRuntime.box_bool(__cb()))
+        }
+      }
+    } else if __sig == "previous()Ljava/lang/Object;" {
+      match previous {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else if __sig == "nextIndex()I" {
+      match next_index {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_int(__cb()))
+        }
+      }
+    } else if __sig == "previousIndex()I" {
+      match previous_index {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_int(__cb()))
+        }
+      }
+    } else if __sig == "remove()V" {
+      match remove {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else if __sig == "set(Ljava/lang/Object;)V" && __args.length() >= 1 {
+      match set {
+        None => None
+        Some(__cb) => {
+          let __a0 : E? = match __args[0] {
+            None => None
+            Some(obj) => Some(E::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "add(Ljava/lang/Object;)V" && __args.length() >= 1 {
+      match add {
+        None => None
+        Some(__cb) => {
+          let __a0 : E? = match __args[0] {
+            None => None
+            Some(obj) => Some(E::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  ListIterator::from_jobject(__proxy)
+}
+

@@ -102,3 +102,65 @@ pub fn[T : @JniRuntime.JavaObject] RemoteController_OnClientUpdateListener::cast
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.media.RemoteController$OnClientUpdateListener`.
+pub fn RemoteController_OnClientUpdateListener::implement(on_client_change? : (Bool) -> Unit raise?, on_client_playback_state_update? : (Int) -> Unit raise?, on_client_playback_state_update_long_long_float? : (Int, Int64, Int64, Float) -> Unit raise?, on_client_transport_control_update? : (Int) -> Unit raise?, on_client_metadata_update? : (RemoteController_MetadataEditor?) -> Unit raise?) -> RemoteController_OnClientUpdateListener raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/media/RemoteController$OnClientUpdateListener"], (__sig, __args) => {
+    if __sig == "onClientChange(Z)V" && __args.length() >= 1 {
+      match on_client_change {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_bool(__args[0])
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onClientPlaybackStateUpdate(I)V" && __args.length() >= 1 {
+      match on_client_playback_state_update {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onClientPlaybackStateUpdate(IJJF)V" && __args.length() >= 4 {
+      match on_client_playback_state_update_long_long_float {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          let __a1 = @JniRuntime.unbox_long(__args[1])
+          let __a2 = @JniRuntime.unbox_long(__args[2])
+          let __a3 = @JniRuntime.unbox_float(__args[3])
+          __cb(__a0, __a1, __a2, __a3)
+          None
+        }
+      }
+    } else if __sig == "onClientTransportControlUpdate(I)V" && __args.length() >= 1 {
+      match on_client_transport_control_update {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onClientMetadataUpdate(Landroid/media/RemoteController$MetadataEditor;)V" && __args.length() >= 1 {
+      match on_client_metadata_update {
+        None => None
+        Some(__cb) => {
+          let __a0 : RemoteController_MetadataEditor? = match __args[0] {
+            None => None
+            Some(obj) => Some(RemoteController_MetadataEditor::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  RemoteController_OnClientUpdateListener::from_jobject(__proxy)
+}
+

@@ -83,3 +83,37 @@ pub fn[T : @JniRuntime.JavaObject] Animatable::cast(obj : T) -> Animatable? {
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.graphics.drawable.Animatable`.
+pub fn Animatable::implement(start? : () -> Unit raise?, stop? : () -> Unit raise?, is_running? : () -> Bool raise?) -> Animatable raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/graphics/drawable/Animatable"], (__sig, _args) => {
+    if __sig == "start()V" {
+      match start {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else if __sig == "stop()V" {
+      match stop {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else if __sig == "isRunning()Z" {
+      match is_running {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          Some(@JniRuntime.box_bool(__cb()))
+        }
+      }
+    } else {
+      None
+    }
+  })
+  Animatable::from_jobject(__proxy)
+}
+

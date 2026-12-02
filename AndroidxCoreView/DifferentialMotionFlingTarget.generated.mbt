@@ -87,3 +87,37 @@ pub fn[T : @JniRuntime.JavaObject] DifferentialMotionFlingTarget::cast(obj : T) 
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `androidx.core.view.DifferentialMotionFlingTarget`.
+pub fn DifferentialMotionFlingTarget::implement(start_differential_motion_fling? : (Float) -> Bool raise?, stop_differential_motion_fling? : () -> Unit raise?, scaled_scroll_factor? : () -> Float raise?) -> DifferentialMotionFlingTarget raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/core/view/DifferentialMotionFlingTarget"], (__sig, __args) => {
+    if __sig == "startDifferentialMotionFling(F)Z" && __args.length() >= 1 {
+      match start_differential_motion_fling {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_float(__args[0])
+          Some(@JniRuntime.box_bool(__cb(__a0)))
+        }
+      }
+    } else if __sig == "stopDifferentialMotionFling()V" {
+      match stop_differential_motion_fling {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else if __sig == "getScaledScrollFactor()F" {
+      match scaled_scroll_factor {
+        None => Some(@JniRuntime.box_float((0.0 : Float)))
+        Some(__cb) => {
+          Some(@JniRuntime.box_float(__cb()))
+        }
+      }
+    } else {
+      None
+    }
+  })
+  DifferentialMotionFlingTarget::from_jobject(__proxy)
+}
+

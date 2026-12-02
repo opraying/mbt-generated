@@ -107,3 +107,103 @@ pub fn[T : @JniRuntime.JavaObject] MenuHost::cast(obj : T) -> MenuHost? {
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `androidx.core.view.MenuHost`.
+pub fn MenuHost::implement(add_menu_provider? : (MenuProvider) -> Unit raise?, add_menu_provider_lifecycle_owner? : (MenuProvider, @AndroidxLifecycle.LifecycleOwner) -> Unit raise?, add_menu_provider_lifecycle_owner_state? : (MenuProvider, @AndroidxLifecycle.LifecycleOwner, @AndroidxLifecycle.Lifecycle_State) -> Unit raise?, remove_menu_provider? : (MenuProvider) -> Unit raise?, invalidate_menu? : () -> Unit raise?) -> MenuHost raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/core/view/MenuHost"], (__sig, __args) => {
+    if __sig == "addMenuProvider(Landroidx/core/view/MenuProvider;)V" && __args.length() >= 1 {
+      match add_menu_provider {
+        None => None
+        Some(__cb) => {
+          let __a0 : MenuProvider = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              MenuProvider::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => MenuProvider::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "addMenuProvider(Landroidx/core/view/MenuProvider;Landroidx/lifecycle/LifecycleOwner;)V" && __args.length() >= 2 {
+      match add_menu_provider_lifecycle_owner {
+        None => None
+        Some(__cb) => {
+          let __a0 : MenuProvider = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              MenuProvider::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => MenuProvider::from_jobject(obj)
+          }
+          let __a1 : @AndroidxLifecycle.LifecycleOwner = match __args[1] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidxLifecycle.LifecycleOwner::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidxLifecycle.LifecycleOwner::from_jobject(obj)
+          }
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "addMenuProvider(Landroidx/core/view/MenuProvider;Landroidx/lifecycle/LifecycleOwner;Landroidx/lifecycle/Lifecycle$State;)V" && __args.length() >= 3 {
+      match add_menu_provider_lifecycle_owner_state {
+        None => None
+        Some(__cb) => {
+          let __a0 : MenuProvider = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              MenuProvider::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => MenuProvider::from_jobject(obj)
+          }
+          let __a1 : @AndroidxLifecycle.LifecycleOwner = match __args[1] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidxLifecycle.LifecycleOwner::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidxLifecycle.LifecycleOwner::from_jobject(obj)
+          }
+          let __a2 : @AndroidxLifecycle.Lifecycle_State = match __args[2] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidxLifecycle.Lifecycle_State::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidxLifecycle.Lifecycle_State::from_jobject(obj)
+          }
+          __cb(__a0, __a1, __a2)
+          None
+        }
+      }
+    } else if __sig == "removeMenuProvider(Landroidx/core/view/MenuProvider;)V" && __args.length() >= 1 {
+      match remove_menu_provider {
+        None => None
+        Some(__cb) => {
+          let __a0 : MenuProvider = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              MenuProvider::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => MenuProvider::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "invalidateMenu()V" {
+      match invalidate_menu {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  MenuHost::from_jobject(__proxy)
+}
+

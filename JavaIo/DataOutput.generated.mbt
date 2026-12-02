@@ -170,3 +170,157 @@ pub fn[T : @JniRuntime.JavaObject] DataOutput::cast(obj : T) -> DataOutput? {
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `java.io.DataOutput`.
+pub fn DataOutput::implement(write_int? : (Int) -> Unit raise?, write? : (@JniRuntime.JByteArray?) -> Unit raise?, write_int_int? : (@JniRuntime.JByteArray?, Int, Int) -> Unit raise?, write_boolean? : (Bool) -> Unit raise?, write_byte? : (Int) -> Unit raise?, write_short? : (Int) -> Unit raise?, write_char? : (Int) -> Unit raise?, write_int_void? : (Int) -> Unit raise?, write_long? : (Int64) -> Unit raise?, write_float? : (Float) -> Unit raise?, write_double? : (Double) -> Unit raise?, write_bytes? : (String?) -> Unit raise?, write_chars? : (String?) -> Unit raise?, write_utf? : (String?) -> Unit raise?) -> DataOutput raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"java/io/DataOutput"], (__sig, __args) => {
+    if __sig == "write(I)V" && __args.length() >= 1 {
+      match write_int {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "write([B)V" && __args.length() >= 1 {
+      match write {
+        None => None
+        Some(__cb) => {
+          let __a0 : @JniRuntime.JByteArray? = match __args[0] {
+            None => None
+            Some(obj) => Some(@JniRuntime.JByteArray::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "write([BII)V" && __args.length() >= 3 {
+      match write_int_int {
+        None => None
+        Some(__cb) => {
+          let __a0 : @JniRuntime.JByteArray? = match __args[0] {
+            None => None
+            Some(obj) => Some(@JniRuntime.JByteArray::from_jobject(obj))
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          __cb(__a0, __a1, __a2)
+          None
+        }
+      }
+    } else if __sig == "writeBoolean(Z)V" && __args.length() >= 1 {
+      match write_boolean {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_bool(__args[0])
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "writeByte(I)V" && __args.length() >= 1 {
+      match write_byte {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "writeShort(I)V" && __args.length() >= 1 {
+      match write_short {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "writeChar(I)V" && __args.length() >= 1 {
+      match write_char {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "writeInt(I)V" && __args.length() >= 1 {
+      match write_int_void {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "writeLong(J)V" && __args.length() >= 1 {
+      match write_long {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_long(__args[0])
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "writeFloat(F)V" && __args.length() >= 1 {
+      match write_float {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_float(__args[0])
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "writeDouble(D)V" && __args.length() >= 1 {
+      match write_double {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_double(__args[0])
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "writeBytes(Ljava/lang/String;)V" && __args.length() >= 1 {
+      match write_bytes {
+        None => None
+        Some(__cb) => {
+          let __a0 : String? = match __args[0] {
+            None => None
+            Some(obj) => Some(obj.as_string())
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "writeChars(Ljava/lang/String;)V" && __args.length() >= 1 {
+      match write_chars {
+        None => None
+        Some(__cb) => {
+          let __a0 : String? = match __args[0] {
+            None => None
+            Some(obj) => Some(obj.as_string())
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "writeUTF(Ljava/lang/String;)V" && __args.length() >= 1 {
+      match write_utf {
+        None => None
+        Some(__cb) => {
+          let __a0 : String? = match __args[0] {
+            None => None
+            Some(obj) => Some(obj.as_string())
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  DataOutput::from_jobject(__proxy)
+}
+

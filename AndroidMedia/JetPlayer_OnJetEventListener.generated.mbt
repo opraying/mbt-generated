@@ -99,3 +99,71 @@ pub fn[T : @JniRuntime.JavaObject] JetPlayer_OnJetEventListener::cast(obj : T) -
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.media.JetPlayer$OnJetEventListener`.
+pub fn JetPlayer_OnJetEventListener::implement(on_jet_event? : (JetPlayer?, Int16, Byte, Byte, Byte, Byte) -> Unit raise?, on_jet_user_id_update? : (JetPlayer?, Int, Int) -> Unit raise?, on_jet_num_queued_segment_update? : (JetPlayer?, Int) -> Unit raise?, on_jet_pause_update? : (JetPlayer?, Int) -> Unit raise?) -> JetPlayer_OnJetEventListener raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/media/JetPlayer$OnJetEventListener"], (__sig, __args) => {
+    if __sig == "onJetEvent(Landroid/media/JetPlayer;SBBBB)V" && __args.length() >= 6 {
+      match on_jet_event {
+        None => None
+        Some(__cb) => {
+          let __a0 : JetPlayer? = match __args[0] {
+            None => None
+            Some(obj) => Some(JetPlayer::from_jobject(obj))
+          }
+          let __a1 = @JniRuntime.unbox_short(__args[1])
+          let __a2 = @JniRuntime.unbox_byte(__args[2])
+          let __a3 = @JniRuntime.unbox_byte(__args[3])
+          let __a4 = @JniRuntime.unbox_byte(__args[4])
+          let __a5 = @JniRuntime.unbox_byte(__args[5])
+          __cb(__a0, __a1, __a2, __a3, __a4, __a5)
+          None
+        }
+      }
+    } else if __sig == "onJetUserIdUpdate(Landroid/media/JetPlayer;II)V" && __args.length() >= 3 {
+      match on_jet_user_id_update {
+        None => None
+        Some(__cb) => {
+          let __a0 : JetPlayer? = match __args[0] {
+            None => None
+            Some(obj) => Some(JetPlayer::from_jobject(obj))
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          __cb(__a0, __a1, __a2)
+          None
+        }
+      }
+    } else if __sig == "onJetNumQueuedSegmentUpdate(Landroid/media/JetPlayer;I)V" && __args.length() >= 2 {
+      match on_jet_num_queued_segment_update {
+        None => None
+        Some(__cb) => {
+          let __a0 : JetPlayer? = match __args[0] {
+            None => None
+            Some(obj) => Some(JetPlayer::from_jobject(obj))
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "onJetPauseUpdate(Landroid/media/JetPlayer;I)V" && __args.length() >= 2 {
+      match on_jet_pause_update {
+        None => None
+        Some(__cb) => {
+          let __a0 : JetPlayer? = match __args[0] {
+            None => None
+            Some(obj) => Some(JetPlayer::from_jobject(obj))
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  JetPlayer_OnJetEventListener::from_jobject(__proxy)
+}
+

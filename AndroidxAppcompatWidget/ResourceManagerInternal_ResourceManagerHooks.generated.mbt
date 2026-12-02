@@ -137,3 +137,91 @@ pub fn[T : @JniRuntime.JavaObject] ResourceManagerInternal_ResourceManagerHooks:
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `androidx.appcompat.widget.ResourceManagerInternal$ResourceManagerHooks`.
+pub fn ResourceManagerInternal_ResourceManagerHooks::implement(create_drawable_for? : (ResourceManagerInternal?, @AndroidContent.Context?, Int) -> @AndroidGraphicsDrawable.Drawable? raise?, tint_drawable? : (@AndroidContent.Context?, Int, @AndroidGraphicsDrawable.Drawable?) -> Bool raise?, get_tint_list_for_drawable_res? : (@AndroidContent.Context?, Int) -> @AndroidContentRes.ColorStateList? raise?, tint_drawable_using_color_filter? : (@AndroidContent.Context?, Int, @AndroidGraphicsDrawable.Drawable?) -> Bool raise?, get_tint_mode_for_drawable_res? : (Int) -> @AndroidGraphics.PorterDuff_Mode? raise?) -> ResourceManagerInternal_ResourceManagerHooks raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/appcompat/widget/ResourceManagerInternal$ResourceManagerHooks"], (__sig, __args) => {
+    if __sig == "createDrawableFor(Landroidx/appcompat/widget/ResourceManagerInternal;Landroid/content/Context;I)Landroid/graphics/drawable/Drawable;" && __args.length() >= 3 {
+      match create_drawable_for {
+        None => None
+        Some(__cb) => {
+          let __a0 : ResourceManagerInternal? = match __args[0] {
+            None => None
+            Some(obj) => Some(ResourceManagerInternal::from_jobject(obj))
+          }
+          let __a1 : @AndroidContent.Context? = match __args[1] {
+            None => None
+            Some(obj) => Some(@AndroidContent.Context::from_jobject(obj))
+          }
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          match __cb(__a0, __a1, __a2) {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else if __sig == "tintDrawable(Landroid/content/Context;ILandroid/graphics/drawable/Drawable;)Z" && __args.length() >= 3 {
+      match tint_drawable {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : @AndroidContent.Context? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidContent.Context::from_jobject(obj))
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          let __a2 : @AndroidGraphicsDrawable.Drawable? = match __args[2] {
+            None => None
+            Some(obj) => Some(@AndroidGraphicsDrawable.Drawable::from_jobject(obj))
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0, __a1, __a2)))
+        }
+      }
+    } else if __sig == "getTintListForDrawableRes(Landroid/content/Context;I)Landroid/content/res/ColorStateList;" && __args.length() >= 2 {
+      match get_tint_list_for_drawable_res {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidContent.Context? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidContent.Context::from_jobject(obj))
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          match __cb(__a0, __a1) {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else if __sig == "tintDrawableUsingColorFilter(Landroid/content/Context;ILandroid/graphics/drawable/Drawable;)Z" && __args.length() >= 3 {
+      match tint_drawable_using_color_filter {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : @AndroidContent.Context? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidContent.Context::from_jobject(obj))
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          let __a2 : @AndroidGraphicsDrawable.Drawable? = match __args[2] {
+            None => None
+            Some(obj) => Some(@AndroidGraphicsDrawable.Drawable::from_jobject(obj))
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0, __a1, __a2)))
+        }
+      }
+    } else if __sig == "getTintModeForDrawableRes(I)Landroid/graphics/PorterDuff$Mode;" && __args.length() >= 1 {
+      match get_tint_mode_for_drawable_res {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          match __cb(__a0) {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else {
+      None
+    }
+  })
+  ResourceManagerInternal_ResourceManagerHooks::from_jobject(__proxy)
+}
+

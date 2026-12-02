@@ -105,3 +105,76 @@ pub fn[T : @JniRuntime.JavaObject] Tracer::cast(obj : T) -> Tracer? {
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `androidx.work.Tracer`.
+pub fn Tracer::implement(is_enabled? : () -> Bool raise?, begin_section? : (String) -> Unit raise?, end_section? : () -> Unit raise?, begin_async_section? : (String, Int) -> Unit raise?, end_async_section? : (String, Int) -> Unit raise?) -> Tracer raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/work/Tracer"], (__sig, __args) => {
+    if __sig == "isEnabled()Z" {
+      match is_enabled {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          Some(@JniRuntime.box_bool(__cb()))
+        }
+      }
+    } else if __sig == "beginSection(Ljava/lang/String;)V" && __args.length() >= 1 {
+      match begin_section {
+        None => None
+        Some(__cb) => {
+          let __a0 : String = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              ""
+            }
+            Some(obj) => obj.as_string()
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "endSection()V" {
+      match end_section {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else if __sig == "beginAsyncSection(Ljava/lang/String;I)V" && __args.length() >= 2 {
+      match begin_async_section {
+        None => None
+        Some(__cb) => {
+          let __a0 : String = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              ""
+            }
+            Some(obj) => obj.as_string()
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "endAsyncSection(Ljava/lang/String;I)V" && __args.length() >= 2 {
+      match end_async_section {
+        None => None
+        Some(__cb) => {
+          let __a0 : String = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              ""
+            }
+            Some(obj) => obj.as_string()
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  Tracer::from_jobject(__proxy)
+}
+

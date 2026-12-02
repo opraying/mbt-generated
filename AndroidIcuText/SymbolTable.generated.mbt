@@ -105,3 +105,58 @@ pub fn[T : @JniRuntime.JavaObject] SymbolTable::cast(obj : T) -> SymbolTable? {
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.icu.text.SymbolTable`.
+pub fn SymbolTable::implement(lookup? : (String?) -> @JniRuntime.JCharArray? raise?, lookup_matcher? : (Int) -> UnicodeMatcher? raise?, parse_reference? : (String?, @JavaText.ParsePosition?, Int) -> String? raise?) -> SymbolTable raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/icu/text/SymbolTable"], (__sig, __args) => {
+    if __sig == "lookup(Ljava/lang/String;)[C" && __args.length() >= 1 {
+      match lookup {
+        None => None
+        Some(__cb) => {
+          let __a0 : String? = match __args[0] {
+            None => None
+            Some(obj) => Some(obj.as_string())
+          }
+          match __cb(__a0) {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else if __sig == "lookupMatcher(I)Landroid/icu/text/UnicodeMatcher;" && __args.length() >= 1 {
+      match lookup_matcher {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          match __cb(__a0) {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else if __sig == "parseReference(Ljava/lang/String;Ljava/text/ParsePosition;I)Ljava/lang/String;" && __args.length() >= 3 {
+      match parse_reference {
+        None => None
+        Some(__cb) => {
+          let __a0 : String? = match __args[0] {
+            None => None
+            Some(obj) => Some(obj.as_string())
+          }
+          let __a1 : @JavaText.ParsePosition? = match __args[1] {
+            None => None
+            Some(obj) => Some(@JavaText.ParsePosition::from_jobject(obj))
+          }
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          match __cb(__a0, __a1, __a2) {
+            None => None
+            Some(__s) => @JniRuntime.jstring(__s)
+          }
+        }
+      }
+    } else {
+      None
+    }
+  })
+  SymbolTable::from_jobject(__proxy)
+}
+

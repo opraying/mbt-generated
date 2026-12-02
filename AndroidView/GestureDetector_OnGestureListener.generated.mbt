@@ -133,3 +133,112 @@ pub fn[T : @JniRuntime.JavaObject] GestureDetector_OnGestureListener::cast(obj :
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.view.GestureDetector$OnGestureListener`.
+pub fn GestureDetector_OnGestureListener::implement(on_down? : (MotionEvent) -> Bool raise?, on_show_press? : (MotionEvent) -> Unit raise?, on_single_tap_up? : (MotionEvent) -> Bool raise?, on_scroll? : (MotionEvent?, MotionEvent, Float, Float) -> Bool raise?, on_long_press? : (MotionEvent) -> Unit raise?, on_fling? : (MotionEvent?, MotionEvent, Float, Float) -> Bool raise?) -> GestureDetector_OnGestureListener raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/view/GestureDetector$OnGestureListener"], (__sig, __args) => {
+    if __sig == "onDown(Landroid/view/MotionEvent;)Z" && __args.length() >= 1 {
+      match on_down {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : MotionEvent = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              MotionEvent::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => MotionEvent::from_jobject(obj)
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0)))
+        }
+      }
+    } else if __sig == "onShowPress(Landroid/view/MotionEvent;)V" && __args.length() >= 1 {
+      match on_show_press {
+        None => None
+        Some(__cb) => {
+          let __a0 : MotionEvent = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              MotionEvent::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => MotionEvent::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onSingleTapUp(Landroid/view/MotionEvent;)Z" && __args.length() >= 1 {
+      match on_single_tap_up {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : MotionEvent = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              MotionEvent::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => MotionEvent::from_jobject(obj)
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0)))
+        }
+      }
+    } else if __sig == "onScroll(Landroid/view/MotionEvent;Landroid/view/MotionEvent;FF)Z" && __args.length() >= 4 {
+      match on_scroll {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : MotionEvent? = match __args[0] {
+            None => None
+            Some(obj) => Some(MotionEvent::from_jobject(obj))
+          }
+          let __a1 : MotionEvent = match __args[1] {
+            None => {
+              @JniRuntime.abort_null()
+              MotionEvent::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => MotionEvent::from_jobject(obj)
+          }
+          let __a2 = @JniRuntime.unbox_float(__args[2])
+          let __a3 = @JniRuntime.unbox_float(__args[3])
+          Some(@JniRuntime.box_bool(__cb(__a0, __a1, __a2, __a3)))
+        }
+      }
+    } else if __sig == "onLongPress(Landroid/view/MotionEvent;)V" && __args.length() >= 1 {
+      match on_long_press {
+        None => None
+        Some(__cb) => {
+          let __a0 : MotionEvent = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              MotionEvent::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => MotionEvent::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onFling(Landroid/view/MotionEvent;Landroid/view/MotionEvent;FF)Z" && __args.length() >= 4 {
+      match on_fling {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : MotionEvent? = match __args[0] {
+            None => None
+            Some(obj) => Some(MotionEvent::from_jobject(obj))
+          }
+          let __a1 : MotionEvent = match __args[1] {
+            None => {
+              @JniRuntime.abort_null()
+              MotionEvent::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => MotionEvent::from_jobject(obj)
+          }
+          let __a2 = @JniRuntime.unbox_float(__args[2])
+          let __a3 = @JniRuntime.unbox_float(__args[3])
+          Some(@JniRuntime.box_bool(__cb(__a0, __a1, __a2, __a3)))
+        }
+      }
+    } else {
+      None
+    }
+  })
+  GestureDetector_OnGestureListener::from_jobject(__proxy)
+}
+

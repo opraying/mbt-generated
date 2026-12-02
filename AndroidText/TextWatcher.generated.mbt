@@ -104,6 +104,59 @@ pub fn[T : @JniRuntime.JavaObject] TextWatcher::cast(obj : T) -> TextWatcher? {
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.text.TextWatcher`.
+pub fn TextWatcher::implement(before_text_changed? : (@JavaLang.CharSequence?, Int, Int, Int) -> Unit raise?, on_text_changed? : (@JavaLang.CharSequence?, Int, Int, Int) -> Unit raise?, after_text_changed? : (Editable?) -> Unit raise?) -> TextWatcher raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/text/TextWatcher"], (__sig, __args) => {
+    if __sig == "beforeTextChanged(Ljava/lang/CharSequence;III)V" && __args.length() >= 4 {
+      match before_text_changed {
+        None => None
+        Some(__cb) => {
+          let __a0 : @JavaLang.CharSequence? = match __args[0] {
+            None => None
+            Some(obj) => Some(@JavaLang.CharSequence::from_jobject(obj))
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          let __a3 = @JniRuntime.unbox_int(__args[3])
+          __cb(__a0, __a1, __a2, __a3)
+          None
+        }
+      }
+    } else if __sig == "onTextChanged(Ljava/lang/CharSequence;III)V" && __args.length() >= 4 {
+      match on_text_changed {
+        None => None
+        Some(__cb) => {
+          let __a0 : @JavaLang.CharSequence? = match __args[0] {
+            None => None
+            Some(obj) => Some(@JavaLang.CharSequence::from_jobject(obj))
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          let __a3 = @JniRuntime.unbox_int(__args[3])
+          __cb(__a0, __a1, __a2, __a3)
+          None
+        }
+      }
+    } else if __sig == "afterTextChanged(Landroid/text/Editable;)V" && __args.length() >= 1 {
+      match after_text_changed {
+        None => None
+        Some(__cb) => {
+          let __a0 : Editable? = match __args[0] {
+            None => None
+            Some(obj) => Some(Editable::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  TextWatcher::from_jobject(__proxy)
+}
+
 /// MoonBit side of `mbt.sub.android.text.TextWatcher`, a generated Java class implementing this type.
 /// Each method gets the Java object first. A `raise` becomes a
 /// `RuntimeException` in Java. Methods marked `= _` default to nothing (when

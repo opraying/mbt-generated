@@ -72,3 +72,35 @@ pub fn[T : @JniRuntime.JavaObject] AccessibilityEventSource::cast(obj : T) -> Ac
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.view.accessibility.AccessibilityEventSource`.
+pub fn AccessibilityEventSource::implement(send_accessibility_event? : (Int) -> Unit raise?, send_accessibility_event_unchecked? : (AccessibilityEvent?) -> Unit raise?) -> AccessibilityEventSource raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/view/accessibility/AccessibilityEventSource"], (__sig, __args) => {
+    if __sig == "sendAccessibilityEvent(I)V" && __args.length() >= 1 {
+      match send_accessibility_event {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "sendAccessibilityEventUnchecked(Landroid/view/accessibility/AccessibilityEvent;)V" && __args.length() >= 1 {
+      match send_accessibility_event_unchecked {
+        None => None
+        Some(__cb) => {
+          let __a0 : AccessibilityEvent? = match __args[0] {
+            None => None
+            Some(obj) => Some(AccessibilityEvent::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  AccessibilityEventSource::from_jobject(__proxy)
+}
+

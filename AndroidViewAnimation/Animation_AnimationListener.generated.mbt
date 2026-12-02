@@ -78,3 +78,50 @@ pub fn[T : @JniRuntime.JavaObject] Animation_AnimationListener::cast(obj : T) ->
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.view.animation.Animation$AnimationListener`.
+pub fn Animation_AnimationListener::implement(on_animation_start? : (Animation?) -> Unit raise?, on_animation_end? : (Animation?) -> Unit raise?, on_animation_repeat? : (Animation?) -> Unit raise?) -> Animation_AnimationListener raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/view/animation/Animation$AnimationListener"], (__sig, __args) => {
+    if __sig == "onAnimationStart(Landroid/view/animation/Animation;)V" && __args.length() >= 1 {
+      match on_animation_start {
+        None => None
+        Some(__cb) => {
+          let __a0 : Animation? = match __args[0] {
+            None => None
+            Some(obj) => Some(Animation::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onAnimationEnd(Landroid/view/animation/Animation;)V" && __args.length() >= 1 {
+      match on_animation_end {
+        None => None
+        Some(__cb) => {
+          let __a0 : Animation? = match __args[0] {
+            None => None
+            Some(obj) => Some(Animation::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onAnimationRepeat(Landroid/view/animation/Animation;)V" && __args.length() >= 1 {
+      match on_animation_repeat {
+        None => None
+        Some(__cb) => {
+          let __a0 : Animation? = match __args[0] {
+            None => None
+            Some(obj) => Some(Animation::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  Animation_AnimationListener::from_jobject(__proxy)
+}
+

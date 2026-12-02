@@ -105,3 +105,58 @@ pub fn[T : @JniRuntime.JavaObject] TintableCompoundButton::cast(obj : T) -> Tint
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `androidx.core.widget.TintableCompoundButton`.
+pub fn TintableCompoundButton::implement(set_support_button_tint_list? : (@AndroidContentRes.ColorStateList?) -> Unit raise?, support_button_tint_list? : () -> @AndroidContentRes.ColorStateList? raise?, set_support_button_tint_mode? : (@AndroidGraphics.PorterDuff_Mode?) -> Unit raise?, support_button_tint_mode? : () -> @AndroidGraphics.PorterDuff_Mode? raise?) -> TintableCompoundButton raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/core/widget/TintableCompoundButton"], (__sig, __args) => {
+    if __sig == "setSupportButtonTintList(Landroid/content/res/ColorStateList;)V" && __args.length() >= 1 {
+      match set_support_button_tint_list {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidContentRes.ColorStateList? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidContentRes.ColorStateList::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "getSupportButtonTintList()Landroid/content/res/ColorStateList;" {
+      match support_button_tint_list {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else if __sig == "setSupportButtonTintMode(Landroid/graphics/PorterDuff$Mode;)V" && __args.length() >= 1 {
+      match set_support_button_tint_mode {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidGraphics.PorterDuff_Mode? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidGraphics.PorterDuff_Mode::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "getSupportButtonTintMode()Landroid/graphics/PorterDuff$Mode;" {
+      match support_button_tint_mode {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else {
+      None
+    }
+  })
+  TintableCompoundButton::from_jobject(__proxy)
+}
+

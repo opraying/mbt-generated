@@ -82,3 +82,59 @@ pub fn[T : @JniRuntime.JavaObject] ViewPropertyAnimatorListener::cast(obj : T) -
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `androidx.core.view.ViewPropertyAnimatorListener`.
+pub fn ViewPropertyAnimatorListener::implement(on_animation_start? : (@AndroidView.View) -> Unit raise?, on_animation_end? : (@AndroidView.View) -> Unit raise?, on_animation_cancel? : (@AndroidView.View) -> Unit raise?) -> ViewPropertyAnimatorListener raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/core/view/ViewPropertyAnimatorListener"], (__sig, __args) => {
+    if __sig == "onAnimationStart(Landroid/view/View;)V" && __args.length() >= 1 {
+      match on_animation_start {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidView.View = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidView.View::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidView.View::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onAnimationEnd(Landroid/view/View;)V" && __args.length() >= 1 {
+      match on_animation_end {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidView.View = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidView.View::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidView.View::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onAnimationCancel(Landroid/view/View;)V" && __args.length() >= 1 {
+      match on_animation_cancel {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidView.View = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidView.View::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidView.View::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  ViewPropertyAnimatorListener::from_jobject(__proxy)
+}
+

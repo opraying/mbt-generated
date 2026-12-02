@@ -78,3 +78,38 @@ pub fn[T : @JniRuntime.JavaObject] SSLSessionBindingListener::cast(obj : T) -> S
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `javax.net.ssl.SSLSessionBindingListener`.
+pub fn SSLSessionBindingListener::implement(value_bound? : (SSLSessionBindingEvent?) -> Unit raise?, value_unbound? : (SSLSessionBindingEvent?) -> Unit raise?) -> SSLSessionBindingListener raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"javax/net/ssl/SSLSessionBindingListener"], (__sig, __args) => {
+    if __sig == "valueBound(Ljavax/net/ssl/SSLSessionBindingEvent;)V" && __args.length() >= 1 {
+      match value_bound {
+        None => None
+        Some(__cb) => {
+          let __a0 : SSLSessionBindingEvent? = match __args[0] {
+            None => None
+            Some(obj) => Some(SSLSessionBindingEvent::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "valueUnbound(Ljavax/net/ssl/SSLSessionBindingEvent;)V" && __args.length() >= 1 {
+      match value_unbound {
+        None => None
+        Some(__cb) => {
+          let __a0 : SSLSessionBindingEvent? = match __args[0] {
+            None => None
+            Some(obj) => Some(SSLSessionBindingEvent::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  SSLSessionBindingListener::from_jobject(__proxy)
+}
+

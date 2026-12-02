@@ -114,3 +114,88 @@ pub fn[T : @JniRuntime.JavaObject] NsdManager_DiscoveryListener::cast(obj : T) -
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.net.nsd.NsdManager$DiscoveryListener`.
+pub fn NsdManager_DiscoveryListener::implement(on_start_discovery_failed? : (String?, Int) -> Unit raise?, on_stop_discovery_failed? : (String?, Int) -> Unit raise?, on_discovery_started? : (String?) -> Unit raise?, on_discovery_stopped? : (String?) -> Unit raise?, on_service_found? : (NsdServiceInfo?) -> Unit raise?, on_service_lost? : (NsdServiceInfo?) -> Unit raise?) -> NsdManager_DiscoveryListener raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/net/nsd/NsdManager$DiscoveryListener"], (__sig, __args) => {
+    if __sig == "onStartDiscoveryFailed(Ljava/lang/String;I)V" && __args.length() >= 2 {
+      match on_start_discovery_failed {
+        None => None
+        Some(__cb) => {
+          let __a0 : String? = match __args[0] {
+            None => None
+            Some(obj) => Some(obj.as_string())
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "onStopDiscoveryFailed(Ljava/lang/String;I)V" && __args.length() >= 2 {
+      match on_stop_discovery_failed {
+        None => None
+        Some(__cb) => {
+          let __a0 : String? = match __args[0] {
+            None => None
+            Some(obj) => Some(obj.as_string())
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "onDiscoveryStarted(Ljava/lang/String;)V" && __args.length() >= 1 {
+      match on_discovery_started {
+        None => None
+        Some(__cb) => {
+          let __a0 : String? = match __args[0] {
+            None => None
+            Some(obj) => Some(obj.as_string())
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onDiscoveryStopped(Ljava/lang/String;)V" && __args.length() >= 1 {
+      match on_discovery_stopped {
+        None => None
+        Some(__cb) => {
+          let __a0 : String? = match __args[0] {
+            None => None
+            Some(obj) => Some(obj.as_string())
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onServiceFound(Landroid/net/nsd/NsdServiceInfo;)V" && __args.length() >= 1 {
+      match on_service_found {
+        None => None
+        Some(__cb) => {
+          let __a0 : NsdServiceInfo? = match __args[0] {
+            None => None
+            Some(obj) => Some(NsdServiceInfo::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onServiceLost(Landroid/net/nsd/NsdServiceInfo;)V" && __args.length() >= 1 {
+      match on_service_lost {
+        None => None
+        Some(__cb) => {
+          let __a0 : NsdServiceInfo? = match __args[0] {
+            None => None
+            Some(obj) => Some(NsdServiceInfo::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  NsdManager_DiscoveryListener::from_jobject(__proxy)
+}
+

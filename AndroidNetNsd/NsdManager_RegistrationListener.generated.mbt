@@ -84,3 +84,64 @@ pub fn[T : @JniRuntime.JavaObject] NsdManager_RegistrationListener::cast(obj : T
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.net.nsd.NsdManager$RegistrationListener`.
+pub fn NsdManager_RegistrationListener::implement(on_registration_failed? : (NsdServiceInfo?, Int) -> Unit raise?, on_unregistration_failed? : (NsdServiceInfo?, Int) -> Unit raise?, on_service_registered? : (NsdServiceInfo?) -> Unit raise?, on_service_unregistered? : (NsdServiceInfo?) -> Unit raise?) -> NsdManager_RegistrationListener raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/net/nsd/NsdManager$RegistrationListener"], (__sig, __args) => {
+    if __sig == "onRegistrationFailed(Landroid/net/nsd/NsdServiceInfo;I)V" && __args.length() >= 2 {
+      match on_registration_failed {
+        None => None
+        Some(__cb) => {
+          let __a0 : NsdServiceInfo? = match __args[0] {
+            None => None
+            Some(obj) => Some(NsdServiceInfo::from_jobject(obj))
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "onUnregistrationFailed(Landroid/net/nsd/NsdServiceInfo;I)V" && __args.length() >= 2 {
+      match on_unregistration_failed {
+        None => None
+        Some(__cb) => {
+          let __a0 : NsdServiceInfo? = match __args[0] {
+            None => None
+            Some(obj) => Some(NsdServiceInfo::from_jobject(obj))
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "onServiceRegistered(Landroid/net/nsd/NsdServiceInfo;)V" && __args.length() >= 1 {
+      match on_service_registered {
+        None => None
+        Some(__cb) => {
+          let __a0 : NsdServiceInfo? = match __args[0] {
+            None => None
+            Some(obj) => Some(NsdServiceInfo::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onServiceUnregistered(Landroid/net/nsd/NsdServiceInfo;)V" && __args.length() >= 1 {
+      match on_service_unregistered {
+        None => None
+        Some(__cb) => {
+          let __a0 : NsdServiceInfo? = match __args[0] {
+            None => None
+            Some(obj) => Some(NsdServiceInfo::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  NsdManager_RegistrationListener::from_jobject(__proxy)
+}
+

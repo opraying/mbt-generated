@@ -105,3 +105,54 @@ pub fn[T : @JniRuntime.JavaObject] NsdManager_ServiceInfoCallback::cast(obj : T)
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.net.nsd.NsdManager$ServiceInfoCallback`.
+pub fn NsdManager_ServiceInfoCallback::implement(on_service_info_callback_registration_failed? : (Int) -> Unit raise?, on_service_updated? : (NsdServiceInfo) -> Unit raise?, on_service_lost? : () -> Unit raise?, on_service_info_callback_unregistered? : () -> Unit raise?) -> NsdManager_ServiceInfoCallback raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/net/nsd/NsdManager$ServiceInfoCallback"], (__sig, __args) => {
+    if __sig == "onServiceInfoCallbackRegistrationFailed(I)V" && __args.length() >= 1 {
+      match on_service_info_callback_registration_failed {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onServiceUpdated(Landroid/net/nsd/NsdServiceInfo;)V" && __args.length() >= 1 {
+      match on_service_updated {
+        None => None
+        Some(__cb) => {
+          let __a0 : NsdServiceInfo = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              NsdServiceInfo::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => NsdServiceInfo::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onServiceLost()V" {
+      match on_service_lost {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else if __sig == "onServiceInfoCallbackUnregistered()V" {
+      match on_service_info_callback_unregistered {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  NsdManager_ServiceInfoCallback::from_jobject(__proxy)
+}
+

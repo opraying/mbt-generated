@@ -140,3 +140,100 @@ pub fn[T : @JniRuntime.JavaObject] Replaceable::cast(obj : T) -> Replaceable? {
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.icu.text.Replaceable`.
+pub fn Replaceable::implement(length? : () -> Int raise?, char_at? : (Int) -> UInt16 raise?, char32at? : (Int) -> Int raise?, get_chars? : (Int, Int, @JniRuntime.JCharArray?, Int) -> Unit raise?, replace? : (Int, Int, String?) -> Unit raise?, replace_array_char_int_int? : (Int, Int, @JniRuntime.JCharArray?, Int, Int) -> Unit raise?, copy? : (Int, Int, Int) -> Unit raise?, has_meta_data? : () -> Bool raise?) -> Replaceable raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/icu/text/Replaceable"], (__sig, __args) => {
+    if __sig == "length()I" {
+      match length {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_int(__cb()))
+        }
+      }
+    } else if __sig == "charAt(I)C" && __args.length() >= 1 {
+      match char_at {
+        None => Some(@JniRuntime.box_char((0 : UInt16)))
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          Some(@JniRuntime.box_char(__cb(__a0)))
+        }
+      }
+    } else if __sig == "char32At(I)I" && __args.length() >= 1 {
+      match char32at {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          Some(@JniRuntime.box_int(__cb(__a0)))
+        }
+      }
+    } else if __sig == "getChars(II[CI)V" && __args.length() >= 4 {
+      match get_chars {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          let __a2 : @JniRuntime.JCharArray? = match __args[2] {
+            None => None
+            Some(obj) => Some(@JniRuntime.JCharArray::from_jobject(obj))
+          }
+          let __a3 = @JniRuntime.unbox_int(__args[3])
+          __cb(__a0, __a1, __a2, __a3)
+          None
+        }
+      }
+    } else if __sig == "replace(IILjava/lang/String;)V" && __args.length() >= 3 {
+      match replace {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          let __a2 : String? = match __args[2] {
+            None => None
+            Some(obj) => Some(obj.as_string())
+          }
+          __cb(__a0, __a1, __a2)
+          None
+        }
+      }
+    } else if __sig == "replace(II[CII)V" && __args.length() >= 5 {
+      match replace_array_char_int_int {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          let __a2 : @JniRuntime.JCharArray? = match __args[2] {
+            None => None
+            Some(obj) => Some(@JniRuntime.JCharArray::from_jobject(obj))
+          }
+          let __a3 = @JniRuntime.unbox_int(__args[3])
+          let __a4 = @JniRuntime.unbox_int(__args[4])
+          __cb(__a0, __a1, __a2, __a3, __a4)
+          None
+        }
+      }
+    } else if __sig == "copy(III)V" && __args.length() >= 3 {
+      match copy {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          __cb(__a0, __a1, __a2)
+          None
+        }
+      }
+    } else if __sig == "hasMetaData()Z" {
+      match has_meta_data {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          Some(@JniRuntime.box_bool(__cb()))
+        }
+      }
+    } else {
+      None
+    }
+  })
+  Replaceable::from_jobject(__proxy)
+}
+

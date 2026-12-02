@@ -96,3 +96,56 @@ pub fn[T : @JniRuntime.JavaObject] LayoutTransition_TransitionListener::cast(obj
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.animation.LayoutTransition$TransitionListener`.
+pub fn LayoutTransition_TransitionListener::implement(start_transition? : (LayoutTransition?, @AndroidView.ViewGroup?, @AndroidView.View?, Int) -> Unit raise?, end_transition? : (LayoutTransition?, @AndroidView.ViewGroup?, @AndroidView.View?, Int) -> Unit raise?) -> LayoutTransition_TransitionListener raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/animation/LayoutTransition$TransitionListener"], (__sig, __args) => {
+    if __sig == "startTransition(Landroid/animation/LayoutTransition;Landroid/view/ViewGroup;Landroid/view/View;I)V" && __args.length() >= 4 {
+      match start_transition {
+        None => None
+        Some(__cb) => {
+          let __a0 : LayoutTransition? = match __args[0] {
+            None => None
+            Some(obj) => Some(LayoutTransition::from_jobject(obj))
+          }
+          let __a1 : @AndroidView.ViewGroup? = match __args[1] {
+            None => None
+            Some(obj) => Some(@AndroidView.ViewGroup::from_jobject(obj))
+          }
+          let __a2 : @AndroidView.View? = match __args[2] {
+            None => None
+            Some(obj) => Some(@AndroidView.View::from_jobject(obj))
+          }
+          let __a3 = @JniRuntime.unbox_int(__args[3])
+          __cb(__a0, __a1, __a2, __a3)
+          None
+        }
+      }
+    } else if __sig == "endTransition(Landroid/animation/LayoutTransition;Landroid/view/ViewGroup;Landroid/view/View;I)V" && __args.length() >= 4 {
+      match end_transition {
+        None => None
+        Some(__cb) => {
+          let __a0 : LayoutTransition? = match __args[0] {
+            None => None
+            Some(obj) => Some(LayoutTransition::from_jobject(obj))
+          }
+          let __a1 : @AndroidView.ViewGroup? = match __args[1] {
+            None => None
+            Some(obj) => Some(@AndroidView.ViewGroup::from_jobject(obj))
+          }
+          let __a2 : @AndroidView.View? = match __args[2] {
+            None => None
+            Some(obj) => Some(@AndroidView.View::from_jobject(obj))
+          }
+          let __a3 = @JniRuntime.unbox_int(__args[3])
+          __cb(__a0, __a1, __a2, __a3)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  LayoutTransition_TransitionListener::from_jobject(__proxy)
+}
+

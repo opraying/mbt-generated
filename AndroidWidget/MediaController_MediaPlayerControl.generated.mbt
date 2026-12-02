@@ -135,3 +135,95 @@ pub fn[T : @JniRuntime.JavaObject] MediaController_MediaPlayerControl::cast(obj 
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.widget.MediaController$MediaPlayerControl`.
+pub fn MediaController_MediaPlayerControl::implement(start? : () -> Unit raise?, pause? : () -> Unit raise?, duration? : () -> Int raise?, current_position? : () -> Int raise?, seek_to? : (Int) -> Unit raise?, is_playing? : () -> Bool raise?, buffer_percentage? : () -> Int raise?, can_pause? : () -> Bool raise?, can_seek_backward? : () -> Bool raise?, can_seek_forward? : () -> Bool raise?, audio_session_id? : () -> Int raise?) -> MediaController_MediaPlayerControl raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/widget/MediaController$MediaPlayerControl"], (__sig, __args) => {
+    if __sig == "start()V" {
+      match start {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else if __sig == "pause()V" {
+      match pause {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else if __sig == "getDuration()I" {
+      match duration {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_int(__cb()))
+        }
+      }
+    } else if __sig == "getCurrentPosition()I" {
+      match current_position {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_int(__cb()))
+        }
+      }
+    } else if __sig == "seekTo(I)V" && __args.length() >= 1 {
+      match seek_to {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "isPlaying()Z" {
+      match is_playing {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          Some(@JniRuntime.box_bool(__cb()))
+        }
+      }
+    } else if __sig == "getBufferPercentage()I" {
+      match buffer_percentage {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_int(__cb()))
+        }
+      }
+    } else if __sig == "canPause()Z" {
+      match can_pause {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          Some(@JniRuntime.box_bool(__cb()))
+        }
+      }
+    } else if __sig == "canSeekBackward()Z" {
+      match can_seek_backward {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          Some(@JniRuntime.box_bool(__cb()))
+        }
+      }
+    } else if __sig == "canSeekForward()Z" {
+      match can_seek_forward {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          Some(@JniRuntime.box_bool(__cb()))
+        }
+      }
+    } else if __sig == "getAudioSessionId()I" {
+      match audio_session_id {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_int(__cb()))
+        }
+      }
+    } else {
+      None
+    }
+  })
+  MediaController_MediaPlayerControl::from_jobject(__proxy)
+}
+

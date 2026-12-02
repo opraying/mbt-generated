@@ -77,3 +77,30 @@ pub fn[T : @JniRuntime.JavaObject] SearchView_OnSuggestionListener::cast(obj : T
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.widget.SearchView$OnSuggestionListener`.
+pub fn SearchView_OnSuggestionListener::implement(on_suggestion_select? : (Int) -> Bool raise?, on_suggestion_click? : (Int) -> Bool raise?) -> SearchView_OnSuggestionListener raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/widget/SearchView$OnSuggestionListener"], (__sig, __args) => {
+    if __sig == "onSuggestionSelect(I)Z" && __args.length() >= 1 {
+      match on_suggestion_select {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          Some(@JniRuntime.box_bool(__cb(__a0)))
+        }
+      }
+    } else if __sig == "onSuggestionClick(I)Z" && __args.length() >= 1 {
+      match on_suggestion_click {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          Some(@JniRuntime.box_bool(__cb(__a0)))
+        }
+      }
+    } else {
+      None
+    }
+  })
+  SearchView_OnSuggestionListener::from_jobject(__proxy)
+}
+

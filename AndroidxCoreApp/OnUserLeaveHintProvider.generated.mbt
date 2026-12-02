@@ -72,3 +72,44 @@ pub fn[T : @JniRuntime.JavaObject] OnUserLeaveHintProvider::cast(obj : T) -> OnU
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `androidx.core.app.OnUserLeaveHintProvider`.
+pub fn OnUserLeaveHintProvider::implement(add_on_user_leave_hint_listener? : (@JavaLang.Runnable) -> Unit raise?, remove_on_user_leave_hint_listener? : (@JavaLang.Runnable) -> Unit raise?) -> OnUserLeaveHintProvider raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/core/app/OnUserLeaveHintProvider"], (__sig, __args) => {
+    if __sig == "addOnUserLeaveHintListener(Ljava/lang/Runnable;)V" && __args.length() >= 1 {
+      match add_on_user_leave_hint_listener {
+        None => None
+        Some(__cb) => {
+          let __a0 : @JavaLang.Runnable = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              @JavaLang.Runnable::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @JavaLang.Runnable::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "removeOnUserLeaveHintListener(Ljava/lang/Runnable;)V" && __args.length() >= 1 {
+      match remove_on_user_leave_hint_listener {
+        None => None
+        Some(__cb) => {
+          let __a0 : @JavaLang.Runnable = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              @JavaLang.Runnable::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @JavaLang.Runnable::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  OnUserLeaveHintProvider::from_jobject(__proxy)
+}
+

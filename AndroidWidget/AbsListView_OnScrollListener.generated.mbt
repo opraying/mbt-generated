@@ -92,3 +92,42 @@ pub fn[T : @JniRuntime.JavaObject] AbsListView_OnScrollListener::cast(obj : T) -
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.widget.AbsListView$OnScrollListener`.
+pub fn AbsListView_OnScrollListener::implement(on_scroll_state_changed? : (AbsListView?, Int) -> Unit raise?, on_scroll? : (AbsListView?, Int, Int, Int) -> Unit raise?) -> AbsListView_OnScrollListener raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/widget/AbsListView$OnScrollListener"], (__sig, __args) => {
+    if __sig == "onScrollStateChanged(Landroid/widget/AbsListView;I)V" && __args.length() >= 2 {
+      match on_scroll_state_changed {
+        None => None
+        Some(__cb) => {
+          let __a0 : AbsListView? = match __args[0] {
+            None => None
+            Some(obj) => Some(AbsListView::from_jobject(obj))
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "onScroll(Landroid/widget/AbsListView;III)V" && __args.length() >= 4 {
+      match on_scroll {
+        None => None
+        Some(__cb) => {
+          let __a0 : AbsListView? = match __args[0] {
+            None => None
+            Some(obj) => Some(AbsListView::from_jobject(obj))
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          let __a3 = @JniRuntime.unbox_int(__args[3])
+          __cb(__a0, __a1, __a2, __a3)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  AbsListView_OnScrollListener::from_jobject(__proxy)
+}
+

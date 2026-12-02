@@ -108,3 +108,74 @@ pub fn[T : @JniRuntime.JavaObject] Animator_AnimatorListener::cast(obj : T) -> A
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.animation.Animator$AnimatorListener`.
+pub fn Animator_AnimatorListener::implement(on_animation_start? : (Animator) -> Unit raise?, on_animation_end? : (Animator) -> Unit raise?, on_animation_cancel? : (Animator) -> Unit raise?, on_animation_repeat? : (Animator) -> Unit raise?) -> Animator_AnimatorListener raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/animation/Animator$AnimatorListener"], (__sig, __args) => {
+    if __sig == "onAnimationStart(Landroid/animation/Animator;)V" && __args.length() >= 1 {
+      match on_animation_start {
+        None => None
+        Some(__cb) => {
+          let __a0 : Animator = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              Animator::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => Animator::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onAnimationEnd(Landroid/animation/Animator;)V" && __args.length() >= 1 {
+      match on_animation_end {
+        None => None
+        Some(__cb) => {
+          let __a0 : Animator = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              Animator::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => Animator::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onAnimationCancel(Landroid/animation/Animator;)V" && __args.length() >= 1 {
+      match on_animation_cancel {
+        None => None
+        Some(__cb) => {
+          let __a0 : Animator = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              Animator::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => Animator::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onAnimationRepeat(Landroid/animation/Animator;)V" && __args.length() >= 1 {
+      match on_animation_repeat {
+        None => None
+        Some(__cb) => {
+          let __a0 : Animator = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              Animator::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => Animator::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  Animator_AnimatorListener::from_jobject(__proxy)
+}
+

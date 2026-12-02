@@ -82,3 +82,38 @@ pub fn[T : @JniRuntime.JavaObject] Checkable::cast(obj : T) -> Checkable? {
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.widget.Checkable`.
+pub fn Checkable::implement(set_checked? : (Bool) -> Unit raise?, is_checked? : () -> Bool raise?, toggle? : () -> Unit raise?) -> Checkable raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/widget/Checkable"], (__sig, __args) => {
+    if __sig == "setChecked(Z)V" && __args.length() >= 1 {
+      match set_checked {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_bool(__args[0])
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "isChecked()Z" {
+      match is_checked {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          Some(@JniRuntime.box_bool(__cb()))
+        }
+      }
+    } else if __sig == "toggle()V" {
+      match toggle {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  Checkable::from_jobject(__proxy)
+}
+

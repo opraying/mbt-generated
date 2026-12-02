@@ -178,3 +178,138 @@ pub fn[T : @JniRuntime.JavaObject] DataInput::cast(obj : T) -> DataInput? {
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `java.io.DataInput`.
+pub fn DataInput::implement(read_fully? : (@JniRuntime.JByteArray?) -> Unit raise?, read_fully_int_int? : (@JniRuntime.JByteArray?, Int, Int) -> Unit raise?, skip_bytes? : (Int) -> Int raise?, read_boolean? : () -> Bool raise?, read_byte? : () -> Byte raise?, read_unsigned_byte? : () -> Int raise?, read_short? : () -> Int16 raise?, read_unsigned_short? : () -> Int raise?, read_char? : () -> UInt16 raise?, read_int? : () -> Int raise?, read_long? : () -> Int64 raise?, read_float? : () -> Float raise?, read_double? : () -> Double raise?, read_line? : () -> String? raise?, read_utf? : () -> String? raise?) -> DataInput raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"java/io/DataInput"], (__sig, __args) => {
+    if __sig == "readFully([B)V" && __args.length() >= 1 {
+      match read_fully {
+        None => None
+        Some(__cb) => {
+          let __a0 : @JniRuntime.JByteArray? = match __args[0] {
+            None => None
+            Some(obj) => Some(@JniRuntime.JByteArray::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "readFully([BII)V" && __args.length() >= 3 {
+      match read_fully_int_int {
+        None => None
+        Some(__cb) => {
+          let __a0 : @JniRuntime.JByteArray? = match __args[0] {
+            None => None
+            Some(obj) => Some(@JniRuntime.JByteArray::from_jobject(obj))
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          __cb(__a0, __a1, __a2)
+          None
+        }
+      }
+    } else if __sig == "skipBytes(I)I" && __args.length() >= 1 {
+      match skip_bytes {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          Some(@JniRuntime.box_int(__cb(__a0)))
+        }
+      }
+    } else if __sig == "readBoolean()Z" {
+      match read_boolean {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          Some(@JniRuntime.box_bool(__cb()))
+        }
+      }
+    } else if __sig == "readByte()B" {
+      match read_byte {
+        None => Some(@JniRuntime.box_byte(b'\x00'))
+        Some(__cb) => {
+          Some(@JniRuntime.box_byte(__cb()))
+        }
+      }
+    } else if __sig == "readUnsignedByte()I" {
+      match read_unsigned_byte {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_int(__cb()))
+        }
+      }
+    } else if __sig == "readShort()S" {
+      match read_short {
+        None => Some(@JniRuntime.box_short((0 : Int16)))
+        Some(__cb) => {
+          Some(@JniRuntime.box_short(__cb()))
+        }
+      }
+    } else if __sig == "readUnsignedShort()I" {
+      match read_unsigned_short {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_int(__cb()))
+        }
+      }
+    } else if __sig == "readChar()C" {
+      match read_char {
+        None => Some(@JniRuntime.box_char((0 : UInt16)))
+        Some(__cb) => {
+          Some(@JniRuntime.box_char(__cb()))
+        }
+      }
+    } else if __sig == "readInt()I" {
+      match read_int {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_int(__cb()))
+        }
+      }
+    } else if __sig == "readLong()J" {
+      match read_long {
+        None => Some(@JniRuntime.box_long(0L))
+        Some(__cb) => {
+          Some(@JniRuntime.box_long(__cb()))
+        }
+      }
+    } else if __sig == "readFloat()F" {
+      match read_float {
+        None => Some(@JniRuntime.box_float((0.0 : Float)))
+        Some(__cb) => {
+          Some(@JniRuntime.box_float(__cb()))
+        }
+      }
+    } else if __sig == "readDouble()D" {
+      match read_double {
+        None => Some(@JniRuntime.box_double(0.0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_double(__cb()))
+        }
+      }
+    } else if __sig == "readLine()Ljava/lang/String;" {
+      match read_line {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__s) => @JniRuntime.jstring(__s)
+          }
+        }
+      }
+    } else if __sig == "readUTF()Ljava/lang/String;" {
+      match read_utf {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__s) => @JniRuntime.jstring(__s)
+          }
+        }
+      }
+    } else {
+      None
+    }
+  })
+  DataInput::from_jobject(__proxy)
+}
+

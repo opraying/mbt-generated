@@ -166,3 +166,153 @@ pub fn ThemedSpinnerAdapter::autofill_options(self : ThemedSpinnerAdapter) -> @J
   self.as_adapter().autofill_options()
 }
 
+///|
+/// Proxy implementing `androidx.appcompat.widget.ThemedSpinnerAdapter`.
+pub fn ThemedSpinnerAdapter::implement(set_drop_down_view_theme? : (@AndroidContentRes.Resources_Theme?) -> Unit raise?, drop_down_view_theme? : () -> @AndroidContentRes.Resources_Theme? raise?, get_drop_down_view? : (Int, @AndroidView.View?, @AndroidView.ViewGroup?) -> @AndroidView.View? raise?, register_data_set_observer? : (@AndroidDatabase.DataSetObserver?) -> Unit raise?, unregister_data_set_observer? : (@AndroidDatabase.DataSetObserver?) -> Unit raise?, count? : () -> Int raise?, get_item? : (Int) -> @JavaLang.Object? raise?, get_item_id? : (Int) -> Int64 raise?, has_stable_ids? : () -> Bool raise?, get_view? : (Int, @AndroidView.View?, @AndroidView.ViewGroup?) -> @AndroidView.View? raise?, get_item_view_type? : (Int) -> Int raise?, view_type_count? : () -> Int raise?, is_empty? : () -> Bool raise?) -> ThemedSpinnerAdapter raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/appcompat/widget/ThemedSpinnerAdapter"], (__sig, __args) => {
+    if __sig == "setDropDownViewTheme(Landroid/content/res/Resources$Theme;)V" && __args.length() >= 1 {
+      match set_drop_down_view_theme {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidContentRes.Resources_Theme? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidContentRes.Resources_Theme::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "getDropDownViewTheme()Landroid/content/res/Resources$Theme;" {
+      match drop_down_view_theme {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else if __sig == "getDropDownView(ILandroid/view/View;Landroid/view/ViewGroup;)Landroid/view/View;" && __args.length() >= 3 {
+      match get_drop_down_view {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          let __a1 : @AndroidView.View? = match __args[1] {
+            None => None
+            Some(obj) => Some(@AndroidView.View::from_jobject(obj))
+          }
+          let __a2 : @AndroidView.ViewGroup? = match __args[2] {
+            None => None
+            Some(obj) => Some(@AndroidView.ViewGroup::from_jobject(obj))
+          }
+          match __cb(__a0, __a1, __a2) {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else if __sig == "registerDataSetObserver(Landroid/database/DataSetObserver;)V" && __args.length() >= 1 {
+      match register_data_set_observer {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidDatabase.DataSetObserver? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidDatabase.DataSetObserver::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "unregisterDataSetObserver(Landroid/database/DataSetObserver;)V" && __args.length() >= 1 {
+      match unregister_data_set_observer {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidDatabase.DataSetObserver? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidDatabase.DataSetObserver::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "getCount()I" {
+      match count {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_int(__cb()))
+        }
+      }
+    } else if __sig == "getItem(I)Ljava/lang/Object;" && __args.length() >= 1 {
+      match get_item {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          match __cb(__a0) {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else if __sig == "getItemId(I)J" && __args.length() >= 1 {
+      match get_item_id {
+        None => Some(@JniRuntime.box_long(0L))
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          Some(@JniRuntime.box_long(__cb(__a0)))
+        }
+      }
+    } else if __sig == "hasStableIds()Z" {
+      match has_stable_ids {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          Some(@JniRuntime.box_bool(__cb()))
+        }
+      }
+    } else if __sig == "getView(ILandroid/view/View;Landroid/view/ViewGroup;)Landroid/view/View;" && __args.length() >= 3 {
+      match get_view {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          let __a1 : @AndroidView.View? = match __args[1] {
+            None => None
+            Some(obj) => Some(@AndroidView.View::from_jobject(obj))
+          }
+          let __a2 : @AndroidView.ViewGroup? = match __args[2] {
+            None => None
+            Some(obj) => Some(@AndroidView.ViewGroup::from_jobject(obj))
+          }
+          match __cb(__a0, __a1, __a2) {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else if __sig == "getItemViewType(I)I" && __args.length() >= 1 {
+      match get_item_view_type {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          Some(@JniRuntime.box_int(__cb(__a0)))
+        }
+      }
+    } else if __sig == "getViewTypeCount()I" {
+      match view_type_count {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_int(__cb()))
+        }
+      }
+    } else if __sig == "isEmpty()Z" {
+      match is_empty {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          Some(@JniRuntime.box_bool(__cb()))
+        }
+      }
+    } else {
+      None
+    }
+  })
+  ThemedSpinnerAdapter::from_jobject(__proxy)
+}
+

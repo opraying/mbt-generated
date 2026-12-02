@@ -80,3 +80,38 @@ pub fn[T : @AndroidNet.IsUri] MediaScannerConnection_MediaScannerConnectionClien
   self.as_media_scanner_connection_on_scan_completed_listener().on_scan_completed(path, uri)
 }
 
+///|
+/// Proxy implementing `android.media.MediaScannerConnection$MediaScannerConnectionClient`.
+pub fn MediaScannerConnection_MediaScannerConnectionClient::implement(on_media_scanner_connected? : () -> Unit raise?, on_scan_completed? : (String?, @AndroidNet.Uri?) -> Unit raise?) -> MediaScannerConnection_MediaScannerConnectionClient raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/media/MediaScannerConnection$MediaScannerConnectionClient"], (__sig, __args) => {
+    if __sig == "onMediaScannerConnected()V" {
+      match on_media_scanner_connected {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else if __sig == "onScanCompleted(Ljava/lang/String;Landroid/net/Uri;)V" && __args.length() >= 2 {
+      match on_scan_completed {
+        None => None
+        Some(__cb) => {
+          let __a0 : String? = match __args[0] {
+            None => None
+            Some(obj) => Some(obj.as_string())
+          }
+          let __a1 : @AndroidNet.Uri? = match __args[1] {
+            None => None
+            Some(obj) => Some(@AndroidNet.Uri::from_jobject(obj))
+          }
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  MediaScannerConnection_MediaScannerConnectionClient::from_jobject(__proxy)
+}
+

@@ -198,3 +198,170 @@ pub fn[T : @JniRuntime.JavaObject] MovementMethod::cast(obj : T) -> MovementMeth
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.text.method.MovementMethod`.
+pub fn MovementMethod::implement(initialize? : (@AndroidWidget.TextView?, @AndroidText.Spannable?) -> Unit raise?, on_key_down? : (@AndroidWidget.TextView?, @AndroidText.Spannable?, Int, @AndroidView.KeyEvent?) -> Bool raise?, on_key_up? : (@AndroidWidget.TextView?, @AndroidText.Spannable?, Int, @AndroidView.KeyEvent?) -> Bool raise?, on_key_other? : (@AndroidWidget.TextView?, @AndroidText.Spannable?, @AndroidView.KeyEvent?) -> Bool raise?, on_take_focus? : (@AndroidWidget.TextView?, @AndroidText.Spannable?, Int) -> Unit raise?, on_trackball_event? : (@AndroidWidget.TextView?, @AndroidText.Spannable?, @AndroidView.MotionEvent?) -> Bool raise?, on_touch_event? : (@AndroidWidget.TextView?, @AndroidText.Spannable?, @AndroidView.MotionEvent?) -> Bool raise?, on_generic_motion_event? : (@AndroidWidget.TextView?, @AndroidText.Spannable?, @AndroidView.MotionEvent?) -> Bool raise?, can_select_arbitrarily? : () -> Bool raise?) -> MovementMethod raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/text/method/MovementMethod"], (__sig, __args) => {
+    if __sig == "initialize(Landroid/widget/TextView;Landroid/text/Spannable;)V" && __args.length() >= 2 {
+      match initialize {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidWidget.TextView? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidWidget.TextView::from_jobject(obj))
+          }
+          let __a1 : @AndroidText.Spannable? = match __args[1] {
+            None => None
+            Some(obj) => Some(@AndroidText.Spannable::from_jobject(obj))
+          }
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "onKeyDown(Landroid/widget/TextView;Landroid/text/Spannable;ILandroid/view/KeyEvent;)Z" && __args.length() >= 4 {
+      match on_key_down {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : @AndroidWidget.TextView? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidWidget.TextView::from_jobject(obj))
+          }
+          let __a1 : @AndroidText.Spannable? = match __args[1] {
+            None => None
+            Some(obj) => Some(@AndroidText.Spannable::from_jobject(obj))
+          }
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          let __a3 : @AndroidView.KeyEvent? = match __args[3] {
+            None => None
+            Some(obj) => Some(@AndroidView.KeyEvent::from_jobject(obj))
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0, __a1, __a2, __a3)))
+        }
+      }
+    } else if __sig == "onKeyUp(Landroid/widget/TextView;Landroid/text/Spannable;ILandroid/view/KeyEvent;)Z" && __args.length() >= 4 {
+      match on_key_up {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : @AndroidWidget.TextView? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidWidget.TextView::from_jobject(obj))
+          }
+          let __a1 : @AndroidText.Spannable? = match __args[1] {
+            None => None
+            Some(obj) => Some(@AndroidText.Spannable::from_jobject(obj))
+          }
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          let __a3 : @AndroidView.KeyEvent? = match __args[3] {
+            None => None
+            Some(obj) => Some(@AndroidView.KeyEvent::from_jobject(obj))
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0, __a1, __a2, __a3)))
+        }
+      }
+    } else if __sig == "onKeyOther(Landroid/widget/TextView;Landroid/text/Spannable;Landroid/view/KeyEvent;)Z" && __args.length() >= 3 {
+      match on_key_other {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : @AndroidWidget.TextView? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidWidget.TextView::from_jobject(obj))
+          }
+          let __a1 : @AndroidText.Spannable? = match __args[1] {
+            None => None
+            Some(obj) => Some(@AndroidText.Spannable::from_jobject(obj))
+          }
+          let __a2 : @AndroidView.KeyEvent? = match __args[2] {
+            None => None
+            Some(obj) => Some(@AndroidView.KeyEvent::from_jobject(obj))
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0, __a1, __a2)))
+        }
+      }
+    } else if __sig == "onTakeFocus(Landroid/widget/TextView;Landroid/text/Spannable;I)V" && __args.length() >= 3 {
+      match on_take_focus {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidWidget.TextView? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidWidget.TextView::from_jobject(obj))
+          }
+          let __a1 : @AndroidText.Spannable? = match __args[1] {
+            None => None
+            Some(obj) => Some(@AndroidText.Spannable::from_jobject(obj))
+          }
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          __cb(__a0, __a1, __a2)
+          None
+        }
+      }
+    } else if __sig == "onTrackballEvent(Landroid/widget/TextView;Landroid/text/Spannable;Landroid/view/MotionEvent;)Z" && __args.length() >= 3 {
+      match on_trackball_event {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : @AndroidWidget.TextView? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidWidget.TextView::from_jobject(obj))
+          }
+          let __a1 : @AndroidText.Spannable? = match __args[1] {
+            None => None
+            Some(obj) => Some(@AndroidText.Spannable::from_jobject(obj))
+          }
+          let __a2 : @AndroidView.MotionEvent? = match __args[2] {
+            None => None
+            Some(obj) => Some(@AndroidView.MotionEvent::from_jobject(obj))
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0, __a1, __a2)))
+        }
+      }
+    } else if __sig == "onTouchEvent(Landroid/widget/TextView;Landroid/text/Spannable;Landroid/view/MotionEvent;)Z" && __args.length() >= 3 {
+      match on_touch_event {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : @AndroidWidget.TextView? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidWidget.TextView::from_jobject(obj))
+          }
+          let __a1 : @AndroidText.Spannable? = match __args[1] {
+            None => None
+            Some(obj) => Some(@AndroidText.Spannable::from_jobject(obj))
+          }
+          let __a2 : @AndroidView.MotionEvent? = match __args[2] {
+            None => None
+            Some(obj) => Some(@AndroidView.MotionEvent::from_jobject(obj))
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0, __a1, __a2)))
+        }
+      }
+    } else if __sig == "onGenericMotionEvent(Landroid/widget/TextView;Landroid/text/Spannable;Landroid/view/MotionEvent;)Z" && __args.length() >= 3 {
+      match on_generic_motion_event {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : @AndroidWidget.TextView? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidWidget.TextView::from_jobject(obj))
+          }
+          let __a1 : @AndroidText.Spannable? = match __args[1] {
+            None => None
+            Some(obj) => Some(@AndroidText.Spannable::from_jobject(obj))
+          }
+          let __a2 : @AndroidView.MotionEvent? = match __args[2] {
+            None => None
+            Some(obj) => Some(@AndroidView.MotionEvent::from_jobject(obj))
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0, __a1, __a2)))
+        }
+      }
+    } else if __sig == "canSelectArbitrarily()Z" {
+      match can_select_arbitrarily {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          Some(@JniRuntime.box_bool(__cb()))
+        }
+      }
+    } else {
+      None
+    }
+  })
+  MovementMethod::from_jobject(__proxy)
+}
+

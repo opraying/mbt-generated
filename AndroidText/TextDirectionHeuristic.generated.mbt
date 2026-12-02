@@ -91,3 +91,40 @@ pub fn[T : @JniRuntime.JavaObject] TextDirectionHeuristic::cast(obj : T) -> Text
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.text.TextDirectionHeuristic`.
+pub fn TextDirectionHeuristic::implement(is_rtl_array_char_int_int? : (@JniRuntime.JCharArray?, Int, Int) -> Bool raise?, is_rtl? : (@JavaLang.CharSequence?, Int, Int) -> Bool raise?) -> TextDirectionHeuristic raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/text/TextDirectionHeuristic"], (__sig, __args) => {
+    if __sig == "isRtl([CII)Z" && __args.length() >= 3 {
+      match is_rtl_array_char_int_int {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : @JniRuntime.JCharArray? = match __args[0] {
+            None => None
+            Some(obj) => Some(@JniRuntime.JCharArray::from_jobject(obj))
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          Some(@JniRuntime.box_bool(__cb(__a0, __a1, __a2)))
+        }
+      }
+    } else if __sig == "isRtl(Ljava/lang/CharSequence;II)Z" && __args.length() >= 3 {
+      match is_rtl {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : @JavaLang.CharSequence? = match __args[0] {
+            None => None
+            Some(obj) => Some(@JavaLang.CharSequence::from_jobject(obj))
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          Some(@JniRuntime.box_bool(__cb(__a0, __a1, __a2)))
+        }
+      }
+    } else {
+      None
+    }
+  })
+  TextDirectionHeuristic::from_jobject(__proxy)
+}
+

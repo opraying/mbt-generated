@@ -124,3 +124,47 @@ pub fn EntityIterator::iter(self : EntityIterator) -> Iter[Entity?] {
   })
 }
 
+///|
+/// Proxy implementing `android.content.EntityIterator`.
+pub fn EntityIterator::implement(reset? : () -> Unit raise?, close? : () -> Unit raise?, has_next? : () -> Bool raise?, next? : () -> Entity? raise?) -> EntityIterator raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/content/EntityIterator"], (__sig, _args) => {
+    if __sig == "reset()V" {
+      match reset {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else if __sig == "close()V" {
+      match close {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else if __sig == "hasNext()Z" {
+      match has_next {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          Some(@JniRuntime.box_bool(__cb()))
+        }
+      }
+    } else if __sig == "next()Ljava/lang/Object;" {
+      match next {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else {
+      None
+    }
+  })
+  EntityIterator::from_jobject(__proxy)
+}
+

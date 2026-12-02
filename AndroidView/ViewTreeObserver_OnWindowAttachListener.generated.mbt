@@ -75,3 +75,30 @@ pub fn[T : @JniRuntime.JavaObject] ViewTreeObserver_OnWindowAttachListener::cast
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.view.ViewTreeObserver$OnWindowAttachListener`.
+pub fn ViewTreeObserver_OnWindowAttachListener::implement(on_window_attached? : () -> Unit raise?, on_window_detached? : () -> Unit raise?) -> ViewTreeObserver_OnWindowAttachListener raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/view/ViewTreeObserver$OnWindowAttachListener"], (__sig, _args) => {
+    if __sig == "onWindowAttached()V" {
+      match on_window_attached {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else if __sig == "onWindowDetached()V" {
+      match on_window_detached {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  ViewTreeObserver_OnWindowAttachListener::from_jobject(__proxy)
+}
+

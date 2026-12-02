@@ -72,3 +72,30 @@ pub fn[T : @JniRuntime.JavaObject] ContentFrameLayout_OnAttachListener::cast(obj
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `androidx.appcompat.widget.ContentFrameLayout$OnAttachListener`.
+pub fn ContentFrameLayout_OnAttachListener::implement(on_detached_from_window? : () -> Unit raise?, on_attached_from_window? : () -> Unit raise?) -> ContentFrameLayout_OnAttachListener raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/appcompat/widget/ContentFrameLayout$OnAttachListener"], (__sig, _args) => {
+    if __sig == "onDetachedFromWindow()V" {
+      match on_detached_from_window {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else if __sig == "onAttachedFromWindow()V" {
+      match on_attached_from_window {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  ContentFrameLayout_OnAttachListener::from_jobject(__proxy)
+}
+

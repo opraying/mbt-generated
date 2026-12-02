@@ -75,3 +75,30 @@ pub fn[T : @JniRuntime.JavaObject] EmojiCompatConfigurationView::cast(obj : T) -
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `androidx.appcompat.widget.EmojiCompatConfigurationView`.
+pub fn EmojiCompatConfigurationView::implement(set_emoji_compat_enabled? : (Bool) -> Unit raise?, is_emoji_compat_enabled? : () -> Bool raise?) -> EmojiCompatConfigurationView raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/appcompat/widget/EmojiCompatConfigurationView"], (__sig, __args) => {
+    if __sig == "setEmojiCompatEnabled(Z)V" && __args.length() >= 1 {
+      match set_emoji_compat_enabled {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_bool(__args[0])
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "isEmojiCompatEnabled()Z" {
+      match is_emoji_compat_enabled {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          Some(@JniRuntime.box_bool(__cb()))
+        }
+      }
+    } else {
+      None
+    }
+  })
+  EmojiCompatConfigurationView::from_jobject(__proxy)
+}
+

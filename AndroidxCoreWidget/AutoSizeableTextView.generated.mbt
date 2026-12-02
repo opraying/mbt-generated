@@ -127,3 +127,89 @@ pub fn[T : @JniRuntime.JavaObject] AutoSizeableTextView::cast(obj : T) -> AutoSi
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `androidx.core.widget.AutoSizeableTextView`.
+pub fn AutoSizeableTextView::implement(set_auto_size_text_type_with_defaults? : (Int) -> Unit raise?, set_auto_size_text_type_uniform_with_configuration? : (Int, Int, Int, Int) -> Unit raise?, set_auto_size_text_type_uniform_with_preset_sizes? : (@JniRuntime.JIntArray, Int) -> Unit raise?, auto_size_text_type? : () -> Int raise?, auto_size_step_granularity? : () -> Int raise?, auto_size_min_text_size? : () -> Int raise?, auto_size_max_text_size? : () -> Int raise?, auto_size_text_available_sizes? : () -> @JniRuntime.JIntArray? raise?) -> AutoSizeableTextView raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/core/widget/AutoSizeableTextView"], (__sig, __args) => {
+    if __sig == "setAutoSizeTextTypeWithDefaults(I)V" && __args.length() >= 1 {
+      match set_auto_size_text_type_with_defaults {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "setAutoSizeTextTypeUniformWithConfiguration(IIII)V" && __args.length() >= 4 {
+      match set_auto_size_text_type_uniform_with_configuration {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          let __a3 = @JniRuntime.unbox_int(__args[3])
+          __cb(__a0, __a1, __a2, __a3)
+          None
+        }
+      }
+    } else if __sig == "setAutoSizeTextTypeUniformWithPresetSizes([II)V" && __args.length() >= 2 {
+      match set_auto_size_text_type_uniform_with_preset_sizes {
+        None => None
+        Some(__cb) => {
+          let __a0 : @JniRuntime.JIntArray = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              @JniRuntime.JIntArray::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @JniRuntime.JIntArray::from_jobject(obj)
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "getAutoSizeTextType()I" {
+      match auto_size_text_type {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_int(__cb()))
+        }
+      }
+    } else if __sig == "getAutoSizeStepGranularity()I" {
+      match auto_size_step_granularity {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_int(__cb()))
+        }
+      }
+    } else if __sig == "getAutoSizeMinTextSize()I" {
+      match auto_size_min_text_size {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_int(__cb()))
+        }
+      }
+    } else if __sig == "getAutoSizeMaxTextSize()I" {
+      match auto_size_max_text_size {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_int(__cb()))
+        }
+      }
+    } else if __sig == "getAutoSizeTextAvailableSizes()[I" {
+      match auto_size_text_available_sizes {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else {
+      None
+    }
+  })
+  AutoSizeableTextView::from_jobject(__proxy)
+}
+

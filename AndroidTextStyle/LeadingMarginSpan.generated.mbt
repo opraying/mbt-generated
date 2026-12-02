@@ -104,3 +104,54 @@ pub fn[T : @JniRuntime.JavaObject] LeadingMarginSpan::cast(obj : T) -> LeadingMa
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.text.style.LeadingMarginSpan`.
+pub fn LeadingMarginSpan::implement(get_leading_margin? : (Bool) -> Int raise?, draw_leading_margin? : (@AndroidGraphics.Canvas?, @AndroidGraphics.Paint?, Int, Int, Int, Int, Int, @JavaLang.CharSequence?, Int, Int, Bool, @AndroidText.Layout?) -> Unit raise?) -> LeadingMarginSpan raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/text/style/LeadingMarginSpan"], (__sig, __args) => {
+    if __sig == "getLeadingMargin(Z)I" && __args.length() >= 1 {
+      match get_leading_margin {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_bool(__args[0])
+          Some(@JniRuntime.box_int(__cb(__a0)))
+        }
+      }
+    } else if __sig == "drawLeadingMargin(Landroid/graphics/Canvas;Landroid/graphics/Paint;IIIIILjava/lang/CharSequence;IIZLandroid/text/Layout;)V" && __args.length() >= 12 {
+      match draw_leading_margin {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidGraphics.Canvas? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidGraphics.Canvas::from_jobject(obj))
+          }
+          let __a1 : @AndroidGraphics.Paint? = match __args[1] {
+            None => None
+            Some(obj) => Some(@AndroidGraphics.Paint::from_jobject(obj))
+          }
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          let __a3 = @JniRuntime.unbox_int(__args[3])
+          let __a4 = @JniRuntime.unbox_int(__args[4])
+          let __a5 = @JniRuntime.unbox_int(__args[5])
+          let __a6 = @JniRuntime.unbox_int(__args[6])
+          let __a7 : @JavaLang.CharSequence? = match __args[7] {
+            None => None
+            Some(obj) => Some(@JavaLang.CharSequence::from_jobject(obj))
+          }
+          let __a8 = @JniRuntime.unbox_int(__args[8])
+          let __a9 = @JniRuntime.unbox_int(__args[9])
+          let __a10 = @JniRuntime.unbox_bool(__args[10])
+          let __a11 : @AndroidText.Layout? = match __args[11] {
+            None => None
+            Some(obj) => Some(@AndroidText.Layout::from_jobject(obj))
+          }
+          __cb(__a0, __a1, __a2, __a3, __a4, __a5, __a6, __a7, __a8, __a9, __a10, __a11)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  LeadingMarginSpan::from_jobject(__proxy)
+}
+

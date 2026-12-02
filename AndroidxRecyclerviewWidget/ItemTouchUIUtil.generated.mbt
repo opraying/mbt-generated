@@ -119,3 +119,86 @@ pub fn[T : @JniRuntime.JavaObject] ItemTouchUIUtil::cast(obj : T) -> ItemTouchUI
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `androidx.recyclerview.widget.ItemTouchUIUtil`.
+pub fn ItemTouchUIUtil::implement(on_draw? : (@AndroidGraphics.Canvas?, RecyclerView?, @AndroidView.View?, Float, Float, Int, Bool) -> Unit raise?, on_draw_over? : (@AndroidGraphics.Canvas?, RecyclerView?, @AndroidView.View?, Float, Float, Int, Bool) -> Unit raise?, clear_view? : (@AndroidView.View?) -> Unit raise?, on_selected? : (@AndroidView.View?) -> Unit raise?) -> ItemTouchUIUtil raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/recyclerview/widget/ItemTouchUIUtil"], (__sig, __args) => {
+    if __sig == "onDraw(Landroid/graphics/Canvas;Landroidx/recyclerview/widget/RecyclerView;Landroid/view/View;FFIZ)V" && __args.length() >= 7 {
+      match on_draw {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidGraphics.Canvas? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidGraphics.Canvas::from_jobject(obj))
+          }
+          let __a1 : RecyclerView? = match __args[1] {
+            None => None
+            Some(obj) => Some(RecyclerView::from_jobject(obj))
+          }
+          let __a2 : @AndroidView.View? = match __args[2] {
+            None => None
+            Some(obj) => Some(@AndroidView.View::from_jobject(obj))
+          }
+          let __a3 = @JniRuntime.unbox_float(__args[3])
+          let __a4 = @JniRuntime.unbox_float(__args[4])
+          let __a5 = @JniRuntime.unbox_int(__args[5])
+          let __a6 = @JniRuntime.unbox_bool(__args[6])
+          __cb(__a0, __a1, __a2, __a3, __a4, __a5, __a6)
+          None
+        }
+      }
+    } else if __sig == "onDrawOver(Landroid/graphics/Canvas;Landroidx/recyclerview/widget/RecyclerView;Landroid/view/View;FFIZ)V" && __args.length() >= 7 {
+      match on_draw_over {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidGraphics.Canvas? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidGraphics.Canvas::from_jobject(obj))
+          }
+          let __a1 : RecyclerView? = match __args[1] {
+            None => None
+            Some(obj) => Some(RecyclerView::from_jobject(obj))
+          }
+          let __a2 : @AndroidView.View? = match __args[2] {
+            None => None
+            Some(obj) => Some(@AndroidView.View::from_jobject(obj))
+          }
+          let __a3 = @JniRuntime.unbox_float(__args[3])
+          let __a4 = @JniRuntime.unbox_float(__args[4])
+          let __a5 = @JniRuntime.unbox_int(__args[5])
+          let __a6 = @JniRuntime.unbox_bool(__args[6])
+          __cb(__a0, __a1, __a2, __a3, __a4, __a5, __a6)
+          None
+        }
+      }
+    } else if __sig == "clearView(Landroid/view/View;)V" && __args.length() >= 1 {
+      match clear_view {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidView.View? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidView.View::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onSelected(Landroid/view/View;)V" && __args.length() >= 1 {
+      match on_selected {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidView.View? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidView.View::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  ItemTouchUIUtil::from_jobject(__proxy)
+}
+

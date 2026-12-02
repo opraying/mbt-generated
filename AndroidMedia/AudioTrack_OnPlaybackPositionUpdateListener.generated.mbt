@@ -75,3 +75,38 @@ pub fn[T : @JniRuntime.JavaObject] AudioTrack_OnPlaybackPositionUpdateListener::
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.media.AudioTrack$OnPlaybackPositionUpdateListener`.
+pub fn AudioTrack_OnPlaybackPositionUpdateListener::implement(on_marker_reached? : (AudioTrack?) -> Unit raise?, on_periodic_notification? : (AudioTrack?) -> Unit raise?) -> AudioTrack_OnPlaybackPositionUpdateListener raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/media/AudioTrack$OnPlaybackPositionUpdateListener"], (__sig, __args) => {
+    if __sig == "onMarkerReached(Landroid/media/AudioTrack;)V" && __args.length() >= 1 {
+      match on_marker_reached {
+        None => None
+        Some(__cb) => {
+          let __a0 : AudioTrack? = match __args[0] {
+            None => None
+            Some(obj) => Some(AudioTrack::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onPeriodicNotification(Landroid/media/AudioTrack;)V" && __args.length() >= 1 {
+      match on_periodic_notification {
+        None => None
+        Some(__cb) => {
+          let __a0 : AudioTrack? = match __args[0] {
+            None => None
+            Some(obj) => Some(AudioTrack::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  AudioTrack_OnPlaybackPositionUpdateListener::from_jobject(__proxy)
+}
+

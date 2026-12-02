@@ -75,3 +75,34 @@ pub fn[T : @JniRuntime.JavaObject] ContentViewCallback::cast(obj : T) -> Content
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `com.google.android.material.snackbar.ContentViewCallback`.
+pub fn ContentViewCallback::implement(animate_content_in? : (Int, Int) -> Unit raise?, animate_content_out? : (Int, Int) -> Unit raise?) -> ContentViewCallback raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"com/google/android/material/snackbar/ContentViewCallback"], (__sig, __args) => {
+    if __sig == "animateContentIn(II)V" && __args.length() >= 2 {
+      match animate_content_in {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "animateContentOut(II)V" && __args.length() >= 2 {
+      match animate_content_out {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  ContentViewCallback::from_jobject(__proxy)
+}
+

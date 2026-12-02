@@ -99,3 +99,77 @@ pub fn[T : IsSurfaceHolder] SurfaceHolder_Callback2::surface_destroyed(self : Su
   self.as_surface_holder_callback().surface_destroyed(holder)
 }
 
+///|
+/// Proxy implementing `android.view.SurfaceHolder$Callback2`.
+pub fn SurfaceHolder_Callback2::implement(surface_redraw_needed? : (SurfaceHolder) -> Unit raise?, surface_created? : (SurfaceHolder) -> Unit raise?, surface_changed? : (SurfaceHolder, Int, Int, Int) -> Unit raise?, surface_destroyed? : (SurfaceHolder) -> Unit raise?) -> SurfaceHolder_Callback2 raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/view/SurfaceHolder$Callback2"], (__sig, __args) => {
+    if __sig == "surfaceRedrawNeeded(Landroid/view/SurfaceHolder;)V" && __args.length() >= 1 {
+      match surface_redraw_needed {
+        None => None
+        Some(__cb) => {
+          let __a0 : SurfaceHolder = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              SurfaceHolder::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => SurfaceHolder::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "surfaceCreated(Landroid/view/SurfaceHolder;)V" && __args.length() >= 1 {
+      match surface_created {
+        None => None
+        Some(__cb) => {
+          let __a0 : SurfaceHolder = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              SurfaceHolder::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => SurfaceHolder::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "surfaceChanged(Landroid/view/SurfaceHolder;III)V" && __args.length() >= 4 {
+      match surface_changed {
+        None => None
+        Some(__cb) => {
+          let __a0 : SurfaceHolder = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              SurfaceHolder::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => SurfaceHolder::from_jobject(obj)
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          let __a3 = @JniRuntime.unbox_int(__args[3])
+          __cb(__a0, __a1, __a2, __a3)
+          None
+        }
+      }
+    } else if __sig == "surfaceDestroyed(Landroid/view/SurfaceHolder;)V" && __args.length() >= 1 {
+      match surface_destroyed {
+        None => None
+        Some(__cb) => {
+          let __a0 : SurfaceHolder = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              SurfaceHolder::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => SurfaceHolder::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  SurfaceHolder_Callback2::from_jobject(__proxy)
+}
+

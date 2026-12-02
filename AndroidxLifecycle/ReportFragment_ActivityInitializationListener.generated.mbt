@@ -78,3 +78,38 @@ pub fn[T : @JniRuntime.JavaObject] ReportFragment_ActivityInitializationListener
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `androidx.lifecycle.ReportFragment$ActivityInitializationListener`.
+pub fn ReportFragment_ActivityInitializationListener::implement(on_create? : () -> Unit raise?, on_start? : () -> Unit raise?, on_resume? : () -> Unit raise?) -> ReportFragment_ActivityInitializationListener raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/lifecycle/ReportFragment$ActivityInitializationListener"], (__sig, _args) => {
+    if __sig == "onCreate()V" {
+      match on_create {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else if __sig == "onStart()V" {
+      match on_start {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else if __sig == "onResume()V" {
+      match on_resume {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  ReportFragment_ActivityInitializationListener::from_jobject(__proxy)
+}
+

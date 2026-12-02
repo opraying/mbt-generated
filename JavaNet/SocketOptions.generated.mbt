@@ -123,3 +123,38 @@ pub fn[T : @JniRuntime.JavaObject] SocketOptions::cast(obj : T) -> SocketOptions
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `java.net.SocketOptions`.
+pub fn SocketOptions::implement(set_option? : (Int, @JavaLang.Object?) -> Unit raise?, get_option? : (Int) -> @JavaLang.Object? raise?) -> SocketOptions raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"java/net/SocketOptions"], (__sig, __args) => {
+    if __sig == "setOption(ILjava/lang/Object;)V" && __args.length() >= 2 {
+      match set_option {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          let __a1 : @JavaLang.Object? = match __args[1] {
+            None => None
+            Some(obj) => Some(@JavaLang.Object::from_jobject(obj))
+          }
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "getOption(I)Ljava/lang/Object;" && __args.length() >= 1 {
+      match get_option {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          match __cb(__a0) {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else {
+      None
+    }
+  })
+  SocketOptions::from_jobject(__proxy)
+}
+

@@ -75,3 +75,58 @@ pub fn[T : @JniRuntime.JavaObject] MenuItemHoverListener::cast(obj : T) -> MenuI
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `androidx.appcompat.widget.MenuItemHoverListener`.
+pub fn MenuItemHoverListener::implement(on_item_hover_exit? : (@AndroidxAppcompatViewMenu.MenuBuilder, @AndroidView.MenuItem) -> Unit raise?, on_item_hover_enter? : (@AndroidxAppcompatViewMenu.MenuBuilder, @AndroidView.MenuItem) -> Unit raise?) -> MenuItemHoverListener raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/appcompat/widget/MenuItemHoverListener"], (__sig, __args) => {
+    if __sig == "onItemHoverExit(Landroidx/appcompat/view/menu/MenuBuilder;Landroid/view/MenuItem;)V" && __args.length() >= 2 {
+      match on_item_hover_exit {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidxAppcompatViewMenu.MenuBuilder = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidxAppcompatViewMenu.MenuBuilder::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidxAppcompatViewMenu.MenuBuilder::from_jobject(obj)
+          }
+          let __a1 : @AndroidView.MenuItem = match __args[1] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidView.MenuItem::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidView.MenuItem::from_jobject(obj)
+          }
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "onItemHoverEnter(Landroidx/appcompat/view/menu/MenuBuilder;Landroid/view/MenuItem;)V" && __args.length() >= 2 {
+      match on_item_hover_enter {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidxAppcompatViewMenu.MenuBuilder = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidxAppcompatViewMenu.MenuBuilder::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidxAppcompatViewMenu.MenuBuilder::from_jobject(obj)
+          }
+          let __a1 : @AndroidView.MenuItem = match __args[1] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidView.MenuItem::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidView.MenuItem::from_jobject(obj)
+          }
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  MenuItemHoverListener::from_jobject(__proxy)
+}
+

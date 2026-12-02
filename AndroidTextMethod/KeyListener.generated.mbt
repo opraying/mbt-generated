@@ -138,3 +138,97 @@ pub fn[T : @JniRuntime.JavaObject] KeyListener::cast(obj : T) -> KeyListener? {
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.text.method.KeyListener`.
+pub fn KeyListener::implement(input_type? : () -> Int raise?, on_key_down? : (@AndroidView.View?, @AndroidText.Editable?, Int, @AndroidView.KeyEvent?) -> Bool raise?, on_key_up? : (@AndroidView.View?, @AndroidText.Editable?, Int, @AndroidView.KeyEvent?) -> Bool raise?, on_key_other? : (@AndroidView.View?, @AndroidText.Editable?, @AndroidView.KeyEvent?) -> Bool raise?, clear_meta_key_state? : (@AndroidView.View?, @AndroidText.Editable?, Int) -> Unit raise?) -> KeyListener raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/text/method/KeyListener"], (__sig, __args) => {
+    if __sig == "getInputType()I" {
+      match input_type {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_int(__cb()))
+        }
+      }
+    } else if __sig == "onKeyDown(Landroid/view/View;Landroid/text/Editable;ILandroid/view/KeyEvent;)Z" && __args.length() >= 4 {
+      match on_key_down {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : @AndroidView.View? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidView.View::from_jobject(obj))
+          }
+          let __a1 : @AndroidText.Editable? = match __args[1] {
+            None => None
+            Some(obj) => Some(@AndroidText.Editable::from_jobject(obj))
+          }
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          let __a3 : @AndroidView.KeyEvent? = match __args[3] {
+            None => None
+            Some(obj) => Some(@AndroidView.KeyEvent::from_jobject(obj))
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0, __a1, __a2, __a3)))
+        }
+      }
+    } else if __sig == "onKeyUp(Landroid/view/View;Landroid/text/Editable;ILandroid/view/KeyEvent;)Z" && __args.length() >= 4 {
+      match on_key_up {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : @AndroidView.View? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidView.View::from_jobject(obj))
+          }
+          let __a1 : @AndroidText.Editable? = match __args[1] {
+            None => None
+            Some(obj) => Some(@AndroidText.Editable::from_jobject(obj))
+          }
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          let __a3 : @AndroidView.KeyEvent? = match __args[3] {
+            None => None
+            Some(obj) => Some(@AndroidView.KeyEvent::from_jobject(obj))
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0, __a1, __a2, __a3)))
+        }
+      }
+    } else if __sig == "onKeyOther(Landroid/view/View;Landroid/text/Editable;Landroid/view/KeyEvent;)Z" && __args.length() >= 3 {
+      match on_key_other {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : @AndroidView.View? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidView.View::from_jobject(obj))
+          }
+          let __a1 : @AndroidText.Editable? = match __args[1] {
+            None => None
+            Some(obj) => Some(@AndroidText.Editable::from_jobject(obj))
+          }
+          let __a2 : @AndroidView.KeyEvent? = match __args[2] {
+            None => None
+            Some(obj) => Some(@AndroidView.KeyEvent::from_jobject(obj))
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0, __a1, __a2)))
+        }
+      }
+    } else if __sig == "clearMetaKeyState(Landroid/view/View;Landroid/text/Editable;I)V" && __args.length() >= 3 {
+      match clear_meta_key_state {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidView.View? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidView.View::from_jobject(obj))
+          }
+          let __a1 : @AndroidText.Editable? = match __args[1] {
+            None => None
+            Some(obj) => Some(@AndroidText.Editable::from_jobject(obj))
+          }
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          __cb(__a0, __a1, __a2)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  KeyListener::from_jobject(__proxy)
+}
+

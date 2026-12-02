@@ -87,3 +87,52 @@ pub fn[T : @JniRuntime.JavaObject] MultiAutoCompleteTextView_Tokenizer::cast(obj
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.widget.MultiAutoCompleteTextView$Tokenizer`.
+pub fn MultiAutoCompleteTextView_Tokenizer::implement(find_token_start? : (@JavaLang.CharSequence?, Int) -> Int raise?, find_token_end? : (@JavaLang.CharSequence?, Int) -> Int raise?, terminate_token? : (@JavaLang.CharSequence?) -> @JavaLang.CharSequence? raise?) -> MultiAutoCompleteTextView_Tokenizer raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/widget/MultiAutoCompleteTextView$Tokenizer"], (__sig, __args) => {
+    if __sig == "findTokenStart(Ljava/lang/CharSequence;I)I" && __args.length() >= 2 {
+      match find_token_start {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          let __a0 : @JavaLang.CharSequence? = match __args[0] {
+            None => None
+            Some(obj) => Some(@JavaLang.CharSequence::from_jobject(obj))
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          Some(@JniRuntime.box_int(__cb(__a0, __a1)))
+        }
+      }
+    } else if __sig == "findTokenEnd(Ljava/lang/CharSequence;I)I" && __args.length() >= 2 {
+      match find_token_end {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          let __a0 : @JavaLang.CharSequence? = match __args[0] {
+            None => None
+            Some(obj) => Some(@JavaLang.CharSequence::from_jobject(obj))
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          Some(@JniRuntime.box_int(__cb(__a0, __a1)))
+        }
+      }
+    } else if __sig == "terminateToken(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;" && __args.length() >= 1 {
+      match terminate_token {
+        None => None
+        Some(__cb) => {
+          let __a0 : @JavaLang.CharSequence? = match __args[0] {
+            None => None
+            Some(obj) => Some(@JavaLang.CharSequence::from_jobject(obj))
+          }
+          match __cb(__a0) {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else {
+      None
+    }
+  })
+  MultiAutoCompleteTextView_Tokenizer::from_jobject(__proxy)
+}
+

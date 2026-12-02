@@ -120,3 +120,70 @@ pub fn[T : @JniRuntime.JavaObject] SpanWatcher::cast(obj : T) -> SpanWatcher? {
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.text.SpanWatcher`.
+pub fn SpanWatcher::implement(on_span_added? : (Spannable?, @JavaLang.Object?, Int, Int) -> Unit raise?, on_span_removed? : (Spannable?, @JavaLang.Object?, Int, Int) -> Unit raise?, on_span_changed? : (Spannable?, @JavaLang.Object?, Int, Int, Int, Int) -> Unit raise?) -> SpanWatcher raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/text/SpanWatcher"], (__sig, __args) => {
+    if __sig == "onSpanAdded(Landroid/text/Spannable;Ljava/lang/Object;II)V" && __args.length() >= 4 {
+      match on_span_added {
+        None => None
+        Some(__cb) => {
+          let __a0 : Spannable? = match __args[0] {
+            None => None
+            Some(obj) => Some(Spannable::from_jobject(obj))
+          }
+          let __a1 : @JavaLang.Object? = match __args[1] {
+            None => None
+            Some(obj) => Some(@JavaLang.Object::from_jobject(obj))
+          }
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          let __a3 = @JniRuntime.unbox_int(__args[3])
+          __cb(__a0, __a1, __a2, __a3)
+          None
+        }
+      }
+    } else if __sig == "onSpanRemoved(Landroid/text/Spannable;Ljava/lang/Object;II)V" && __args.length() >= 4 {
+      match on_span_removed {
+        None => None
+        Some(__cb) => {
+          let __a0 : Spannable? = match __args[0] {
+            None => None
+            Some(obj) => Some(Spannable::from_jobject(obj))
+          }
+          let __a1 : @JavaLang.Object? = match __args[1] {
+            None => None
+            Some(obj) => Some(@JavaLang.Object::from_jobject(obj))
+          }
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          let __a3 = @JniRuntime.unbox_int(__args[3])
+          __cb(__a0, __a1, __a2, __a3)
+          None
+        }
+      }
+    } else if __sig == "onSpanChanged(Landroid/text/Spannable;Ljava/lang/Object;IIII)V" && __args.length() >= 6 {
+      match on_span_changed {
+        None => None
+        Some(__cb) => {
+          let __a0 : Spannable? = match __args[0] {
+            None => None
+            Some(obj) => Some(Spannable::from_jobject(obj))
+          }
+          let __a1 : @JavaLang.Object? = match __args[1] {
+            None => None
+            Some(obj) => Some(@JavaLang.Object::from_jobject(obj))
+          }
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          let __a3 = @JniRuntime.unbox_int(__args[3])
+          let __a4 = @JniRuntime.unbox_int(__args[4])
+          let __a5 = @JniRuntime.unbox_int(__args[5])
+          __cb(__a0, __a1, __a2, __a3, __a4, __a5)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  SpanWatcher::from_jobject(__proxy)
+}
+

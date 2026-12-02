@@ -94,3 +94,42 @@ pub fn[T : @JniRuntime.JavaObject] ServiceConnection::cast(obj : T) -> ServiceCo
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.content.ServiceConnection`.
+pub fn ServiceConnection::implement(on_service_connected? : (ComponentName?, @AndroidOs.IBinder?) -> Unit raise?, on_service_disconnected? : (ComponentName?) -> Unit raise?) -> ServiceConnection raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/content/ServiceConnection"], (__sig, __args) => {
+    if __sig == "onServiceConnected(Landroid/content/ComponentName;Landroid/os/IBinder;)V" && __args.length() >= 2 {
+      match on_service_connected {
+        None => None
+        Some(__cb) => {
+          let __a0 : ComponentName? = match __args[0] {
+            None => None
+            Some(obj) => Some(ComponentName::from_jobject(obj))
+          }
+          let __a1 : @AndroidOs.IBinder? = match __args[1] {
+            None => None
+            Some(obj) => Some(@AndroidOs.IBinder::from_jobject(obj))
+          }
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "onServiceDisconnected(Landroid/content/ComponentName;)V" && __args.length() >= 1 {
+      match on_service_disconnected {
+        None => None
+        Some(__cb) => {
+          let __a0 : ComponentName? = match __args[0] {
+            None => None
+            Some(obj) => Some(ComponentName::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  ServiceConnection::from_jobject(__proxy)
+}
+

@@ -81,3 +81,38 @@ pub fn[T : @JniRuntime.JavaObject] ViewTypeStorage_ViewTypeLookup::cast(obj : T)
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `androidx.recyclerview.widget.ViewTypeStorage$ViewTypeLookup`.
+pub fn ViewTypeStorage_ViewTypeLookup::implement(local_to_global? : (Int) -> Int raise?, global_to_local? : (Int) -> Int raise?, dispose? : () -> Unit raise?) -> ViewTypeStorage_ViewTypeLookup raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/recyclerview/widget/ViewTypeStorage$ViewTypeLookup"], (__sig, __args) => {
+    if __sig == "localToGlobal(I)I" && __args.length() >= 1 {
+      match local_to_global {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          Some(@JniRuntime.box_int(__cb(__a0)))
+        }
+      }
+    } else if __sig == "globalToLocal(I)I" && __args.length() >= 1 {
+      match global_to_local {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          Some(@JniRuntime.box_int(__cb(__a0)))
+        }
+      }
+    } else if __sig == "dispose()V" {
+      match dispose {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  ViewTypeStorage_ViewTypeLookup::from_jobject(__proxy)
+}
+

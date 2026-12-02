@@ -83,3 +83,50 @@ pub fn[W : @JniRuntime.JavaObject, T] TabLayout_BaseOnTabSelectedListener::cast(
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `com.google.android.material.tabs.TabLayout$BaseOnTabSelectedListener`.
+pub fn[T : @JniRuntime.JavaObject] TabLayout_BaseOnTabSelectedListener::implement(on_tab_selected? : (T?) -> Unit raise?, on_tab_unselected? : (T?) -> Unit raise?, on_tab_reselected? : (T?) -> Unit raise?) -> TabLayout_BaseOnTabSelectedListener[T] raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"com/google/android/material/tabs/TabLayout$BaseOnTabSelectedListener"], (__sig, __args) => {
+    if __sig == "onTabSelected(Lcom/google/android/material/tabs/TabLayout$Tab;)V" && __args.length() >= 1 {
+      match on_tab_selected {
+        None => None
+        Some(__cb) => {
+          let __a0 : T? = match __args[0] {
+            None => None
+            Some(obj) => Some(T::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onTabUnselected(Lcom/google/android/material/tabs/TabLayout$Tab;)V" && __args.length() >= 1 {
+      match on_tab_unselected {
+        None => None
+        Some(__cb) => {
+          let __a0 : T? = match __args[0] {
+            None => None
+            Some(obj) => Some(T::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onTabReselected(Lcom/google/android/material/tabs/TabLayout$Tab;)V" && __args.length() >= 1 {
+      match on_tab_reselected {
+        None => None
+        Some(__cb) => {
+          let __a0 : T? = match __args[0] {
+            None => None
+            Some(obj) => Some(T::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  TabLayout_BaseOnTabSelectedListener::from_jobject(__proxy)
+}
+

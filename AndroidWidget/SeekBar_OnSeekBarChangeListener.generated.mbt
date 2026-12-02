@@ -89,3 +89,52 @@ pub fn[T : @JniRuntime.JavaObject] SeekBar_OnSeekBarChangeListener::cast(obj : T
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.widget.SeekBar$OnSeekBarChangeListener`.
+pub fn SeekBar_OnSeekBarChangeListener::implement(on_progress_changed? : (SeekBar?, Int, Bool) -> Unit raise?, on_start_tracking_touch? : (SeekBar?) -> Unit raise?, on_stop_tracking_touch? : (SeekBar?) -> Unit raise?) -> SeekBar_OnSeekBarChangeListener raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/widget/SeekBar$OnSeekBarChangeListener"], (__sig, __args) => {
+    if __sig == "onProgressChanged(Landroid/widget/SeekBar;IZ)V" && __args.length() >= 3 {
+      match on_progress_changed {
+        None => None
+        Some(__cb) => {
+          let __a0 : SeekBar? = match __args[0] {
+            None => None
+            Some(obj) => Some(SeekBar::from_jobject(obj))
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          let __a2 = @JniRuntime.unbox_bool(__args[2])
+          __cb(__a0, __a1, __a2)
+          None
+        }
+      }
+    } else if __sig == "onStartTrackingTouch(Landroid/widget/SeekBar;)V" && __args.length() >= 1 {
+      match on_start_tracking_touch {
+        None => None
+        Some(__cb) => {
+          let __a0 : SeekBar? = match __args[0] {
+            None => None
+            Some(obj) => Some(SeekBar::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onStopTrackingTouch(Landroid/widget/SeekBar;)V" && __args.length() >= 1 {
+      match on_stop_tracking_touch {
+        None => None
+        Some(__cb) => {
+          let __a0 : SeekBar? = match __args[0] {
+            None => None
+            Some(obj) => Some(SeekBar::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  SeekBar_OnSeekBarChangeListener::from_jobject(__proxy)
+}
+

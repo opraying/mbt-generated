@@ -79,3 +79,39 @@ pub fn[T : @JniRuntime.JavaObject] RunnableScheduler::cast(obj : T) -> RunnableS
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `androidx.work.RunnableScheduler`.
+pub fn RunnableScheduler::implement(schedule_with_delay? : (Int64, @JavaLang.Runnable?) -> Unit raise?, cancel? : (@JavaLang.Runnable?) -> Unit raise?) -> RunnableScheduler raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/work/RunnableScheduler"], (__sig, __args) => {
+    if __sig == "scheduleWithDelay(JLjava/lang/Runnable;)V" && __args.length() >= 2 {
+      match schedule_with_delay {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_long(__args[0])
+          let __a1 : @JavaLang.Runnable? = match __args[1] {
+            None => None
+            Some(obj) => Some(@JavaLang.Runnable::from_jobject(obj))
+          }
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "cancel(Ljava/lang/Runnable;)V" && __args.length() >= 1 {
+      match cancel {
+        None => None
+        Some(__cb) => {
+          let __a0 : @JavaLang.Runnable? = match __args[0] {
+            None => None
+            Some(obj) => Some(@JavaLang.Runnable::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  RunnableScheduler::from_jobject(__proxy)
+}
+

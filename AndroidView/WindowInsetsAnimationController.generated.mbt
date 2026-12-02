@@ -230,3 +230,78 @@ pub fn[T : @JniRuntime.JavaObject] WindowInsetsAnimationController::cast(obj : T
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.view.WindowInsetsAnimationController`.
+pub fn WindowInsetsAnimationController::implement(hidden_state_insets~ : () -> @AndroidGraphics.Insets raise?, shown_state_insets~ : () -> @AndroidGraphics.Insets raise?, current_insets~ : () -> @AndroidGraphics.Insets raise?, current_fraction? : () -> Float raise?, current_alpha? : () -> Float raise?, types? : () -> Int raise?, set_insets_and_alpha? : (@AndroidGraphics.Insets?, Float, Float) -> Unit raise?, finish? : (Bool) -> Unit raise?, is_finished? : () -> Bool raise?, is_cancelled? : () -> Bool raise?) -> WindowInsetsAnimationController raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/view/WindowInsetsAnimationController"], (__sig, __args) => {
+    if __sig == "getHiddenStateInsets()Landroid/graphics/Insets;" {
+      Some(hidden_state_insets().as_jobject())
+    } else if __sig == "getShownStateInsets()Landroid/graphics/Insets;" {
+      Some(shown_state_insets().as_jobject())
+    } else if __sig == "getCurrentInsets()Landroid/graphics/Insets;" {
+      Some(current_insets().as_jobject())
+    } else if __sig == "getCurrentFraction()F" {
+      match current_fraction {
+        None => Some(@JniRuntime.box_float((0.0 : Float)))
+        Some(__cb) => {
+          Some(@JniRuntime.box_float(__cb()))
+        }
+      }
+    } else if __sig == "getCurrentAlpha()F" {
+      match current_alpha {
+        None => Some(@JniRuntime.box_float((0.0 : Float)))
+        Some(__cb) => {
+          Some(@JniRuntime.box_float(__cb()))
+        }
+      }
+    } else if __sig == "getTypes()I" {
+      match types {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_int(__cb()))
+        }
+      }
+    } else if __sig == "setInsetsAndAlpha(Landroid/graphics/Insets;FF)V" && __args.length() >= 3 {
+      match set_insets_and_alpha {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidGraphics.Insets? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidGraphics.Insets::from_jobject(obj))
+          }
+          let __a1 = @JniRuntime.unbox_float(__args[1])
+          let __a2 = @JniRuntime.unbox_float(__args[2])
+          __cb(__a0, __a1, __a2)
+          None
+        }
+      }
+    } else if __sig == "finish(Z)V" && __args.length() >= 1 {
+      match finish {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_bool(__args[0])
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "isFinished()Z" {
+      match is_finished {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          Some(@JniRuntime.box_bool(__cb()))
+        }
+      }
+    } else if __sig == "isCancelled()Z" {
+      match is_cancelled {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          Some(@JniRuntime.box_bool(__cb()))
+        }
+      }
+    } else {
+      None
+    }
+  })
+  WindowInsetsAnimationController::from_jobject(__proxy)
+}
+

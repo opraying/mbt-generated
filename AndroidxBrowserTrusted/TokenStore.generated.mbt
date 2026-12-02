@@ -83,3 +83,36 @@ pub fn[T : @JniRuntime.JavaObject] TokenStore::cast(obj : T) -> TokenStore? {
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `androidx.browser.trusted.TokenStore`.
+pub fn TokenStore::implement(store? : (Token?) -> Unit raise?, load? : () -> Token? raise?) -> TokenStore raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/browser/trusted/TokenStore"], (__sig, __args) => {
+    if __sig == "store(Landroidx/browser/trusted/Token;)V" && __args.length() >= 1 {
+      match store {
+        None => None
+        Some(__cb) => {
+          let __a0 : Token? = match __args[0] {
+            None => None
+            Some(obj) => Some(Token::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "load()Landroidx/browser/trusted/Token;" {
+      match load {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else {
+      None
+    }
+  })
+  TokenStore::from_jobject(__proxy)
+}
+

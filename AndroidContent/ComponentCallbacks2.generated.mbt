@@ -107,3 +107,46 @@ pub fn ComponentCallbacks2::on_low_memory(self : ComponentCallbacks2) -> Unit {
   self.as_component_callbacks().on_low_memory()
 }
 
+///|
+/// Proxy implementing `android.content.ComponentCallbacks2`.
+pub fn ComponentCallbacks2::implement(on_trim_memory? : (Int) -> Unit raise?, on_configuration_changed? : (@AndroidContentRes.Configuration) -> Unit raise?, on_low_memory? : () -> Unit raise?) -> ComponentCallbacks2 raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/content/ComponentCallbacks2"], (__sig, __args) => {
+    if __sig == "onTrimMemory(I)V" && __args.length() >= 1 {
+      match on_trim_memory {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onConfigurationChanged(Landroid/content/res/Configuration;)V" && __args.length() >= 1 {
+      match on_configuration_changed {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidContentRes.Configuration = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidContentRes.Configuration::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidContentRes.Configuration::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onLowMemory()V" {
+      match on_low_memory {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  ComponentCallbacks2::from_jobject(__proxy)
+}
+

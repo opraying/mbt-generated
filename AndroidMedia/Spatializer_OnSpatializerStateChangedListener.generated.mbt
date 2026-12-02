@@ -98,3 +98,46 @@ pub fn[T : @JniRuntime.JavaObject] Spatializer_OnSpatializerStateChangedListener
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.media.Spatializer$OnSpatializerStateChangedListener`.
+pub fn Spatializer_OnSpatializerStateChangedListener::implement(on_spatializer_enabled_changed? : (Spatializer, Bool) -> Unit raise?, on_spatializer_available_changed? : (Spatializer, Bool) -> Unit raise?) -> Spatializer_OnSpatializerStateChangedListener raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/media/Spatializer$OnSpatializerStateChangedListener"], (__sig, __args) => {
+    if __sig == "onSpatializerEnabledChanged(Landroid/media/Spatializer;Z)V" && __args.length() >= 2 {
+      match on_spatializer_enabled_changed {
+        None => None
+        Some(__cb) => {
+          let __a0 : Spatializer = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              Spatializer::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => Spatializer::from_jobject(obj)
+          }
+          let __a1 = @JniRuntime.unbox_bool(__args[1])
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "onSpatializerAvailableChanged(Landroid/media/Spatializer;Z)V" && __args.length() >= 2 {
+      match on_spatializer_available_changed {
+        None => None
+        Some(__cb) => {
+          let __a0 : Spatializer = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              Spatializer::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => Spatializer::from_jobject(obj)
+          }
+          let __a1 = @JniRuntime.unbox_bool(__args[1])
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  Spatializer_OnSpatializerStateChangedListener::from_jobject(__proxy)
+}
+

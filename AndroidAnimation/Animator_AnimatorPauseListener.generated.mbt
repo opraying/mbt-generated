@@ -72,3 +72,44 @@ pub fn[T : @JniRuntime.JavaObject] Animator_AnimatorPauseListener::cast(obj : T)
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.animation.Animator$AnimatorPauseListener`.
+pub fn Animator_AnimatorPauseListener::implement(on_animation_pause? : (Animator) -> Unit raise?, on_animation_resume? : (Animator) -> Unit raise?) -> Animator_AnimatorPauseListener raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/animation/Animator$AnimatorPauseListener"], (__sig, __args) => {
+    if __sig == "onAnimationPause(Landroid/animation/Animator;)V" && __args.length() >= 1 {
+      match on_animation_pause {
+        None => None
+        Some(__cb) => {
+          let __a0 : Animator = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              Animator::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => Animator::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onAnimationResume(Landroid/animation/Animator;)V" && __args.length() >= 1 {
+      match on_animation_resume {
+        None => None
+        Some(__cb) => {
+          let __a0 : Animator = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              Animator::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => Animator::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  Animator_AnimatorPauseListener::from_jobject(__proxy)
+}
+

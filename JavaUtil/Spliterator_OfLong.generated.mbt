@@ -148,3 +148,49 @@ pub fn Spliterator_OfLong::comparator(self : Spliterator_OfLong) -> Comparator[@
   super_.comparator()
 }
 
+///|
+/// Proxy implementing `java.util.Spliterator$OfLong`.
+pub fn Spliterator_OfLong::implement(try_split? : () -> Spliterator_OfLong? raise?, try_advance_long_consumer? : (@JavaUtilFunction.LongConsumer?) -> Bool raise?, estimate_size? : () -> Int64 raise?, characteristics? : () -> Int raise?) -> Spliterator_OfLong raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"java/util/Spliterator$OfLong"], (__sig, __args) => {
+    if __sig == "trySplit()Ljava/util/Spliterator$OfLong;" {
+      match try_split {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else if __sig == "tryAdvance(Ljava/util/function/LongConsumer;)Z" && __args.length() >= 1 {
+      match try_advance_long_consumer {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : @JavaUtilFunction.LongConsumer? = match __args[0] {
+            None => None
+            Some(obj) => Some(@JavaUtilFunction.LongConsumer::from_jobject(obj))
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0)))
+        }
+      }
+    } else if __sig == "estimateSize()J" {
+      match estimate_size {
+        None => Some(@JniRuntime.box_long(0L))
+        Some(__cb) => {
+          Some(@JniRuntime.box_long(__cb()))
+        }
+      }
+    } else if __sig == "characteristics()I" {
+      match characteristics {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_int(__cb()))
+        }
+      }
+    } else {
+      None
+    }
+  })
+  Spliterator_OfLong::from_jobject(__proxy)
+}
+

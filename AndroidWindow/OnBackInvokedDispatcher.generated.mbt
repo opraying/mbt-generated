@@ -89,3 +89,45 @@ pub fn[T : @JniRuntime.JavaObject] OnBackInvokedDispatcher::cast(obj : T) -> OnB
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.window.OnBackInvokedDispatcher`.
+pub fn OnBackInvokedDispatcher::implement(register_on_back_invoked_callback? : (Int, OnBackInvokedCallback) -> Unit raise?, unregister_on_back_invoked_callback? : (OnBackInvokedCallback) -> Unit raise?) -> OnBackInvokedDispatcher raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/window/OnBackInvokedDispatcher"], (__sig, __args) => {
+    if __sig == "registerOnBackInvokedCallback(ILandroid/window/OnBackInvokedCallback;)V" && __args.length() >= 2 {
+      match register_on_back_invoked_callback {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          let __a1 : OnBackInvokedCallback = match __args[1] {
+            None => {
+              @JniRuntime.abort_null()
+              OnBackInvokedCallback::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => OnBackInvokedCallback::from_jobject(obj)
+          }
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "unregisterOnBackInvokedCallback(Landroid/window/OnBackInvokedCallback;)V" && __args.length() >= 1 {
+      match unregister_on_back_invoked_callback {
+        None => None
+        Some(__cb) => {
+          let __a0 : OnBackInvokedCallback = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              OnBackInvokedCallback::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => OnBackInvokedCallback::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  OnBackInvokedDispatcher::from_jobject(__proxy)
+}
+

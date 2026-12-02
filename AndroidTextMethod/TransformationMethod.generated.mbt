@@ -89,3 +89,54 @@ pub fn[T : @JniRuntime.JavaObject] TransformationMethod::cast(obj : T) -> Transf
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.text.method.TransformationMethod`.
+pub fn TransformationMethod::implement(get_transformation? : (@JavaLang.CharSequence?, @AndroidView.View?) -> @JavaLang.CharSequence? raise?, on_focus_changed? : (@AndroidView.View?, @JavaLang.CharSequence?, Bool, Int, @AndroidGraphics.Rect?) -> Unit raise?) -> TransformationMethod raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/text/method/TransformationMethod"], (__sig, __args) => {
+    if __sig == "getTransformation(Ljava/lang/CharSequence;Landroid/view/View;)Ljava/lang/CharSequence;" && __args.length() >= 2 {
+      match get_transformation {
+        None => None
+        Some(__cb) => {
+          let __a0 : @JavaLang.CharSequence? = match __args[0] {
+            None => None
+            Some(obj) => Some(@JavaLang.CharSequence::from_jobject(obj))
+          }
+          let __a1 : @AndroidView.View? = match __args[1] {
+            None => None
+            Some(obj) => Some(@AndroidView.View::from_jobject(obj))
+          }
+          match __cb(__a0, __a1) {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else if __sig == "onFocusChanged(Landroid/view/View;Ljava/lang/CharSequence;ZILandroid/graphics/Rect;)V" && __args.length() >= 5 {
+      match on_focus_changed {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidView.View? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidView.View::from_jobject(obj))
+          }
+          let __a1 : @JavaLang.CharSequence? = match __args[1] {
+            None => None
+            Some(obj) => Some(@JavaLang.CharSequence::from_jobject(obj))
+          }
+          let __a2 = @JniRuntime.unbox_bool(__args[2])
+          let __a3 = @JniRuntime.unbox_int(__args[3])
+          let __a4 : @AndroidGraphics.Rect? = match __args[4] {
+            None => None
+            Some(obj) => Some(@AndroidGraphics.Rect::from_jobject(obj))
+          }
+          __cb(__a0, __a1, __a2, __a3, __a4)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  TransformationMethod::from_jobject(__proxy)
+}
+

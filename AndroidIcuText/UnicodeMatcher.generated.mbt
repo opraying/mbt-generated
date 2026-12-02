@@ -115,3 +115,62 @@ pub fn[T : @JniRuntime.JavaObject] UnicodeMatcher::cast(obj : T) -> UnicodeMatch
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.icu.text.UnicodeMatcher`.
+pub fn UnicodeMatcher::implement(matches? : (Replaceable?, @JniRuntime.JIntArray?, Int, Bool) -> Int raise?, to_pattern? : (Bool) -> String? raise?, matches_index_value? : (Int) -> Bool raise?, add_match_set_to? : (UnicodeSet?) -> Unit raise?) -> UnicodeMatcher raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/icu/text/UnicodeMatcher"], (__sig, __args) => {
+    if __sig == "matches(Landroid/icu/text/Replaceable;[IIZ)I" && __args.length() >= 4 {
+      match matches {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          let __a0 : Replaceable? = match __args[0] {
+            None => None
+            Some(obj) => Some(Replaceable::from_jobject(obj))
+          }
+          let __a1 : @JniRuntime.JIntArray? = match __args[1] {
+            None => None
+            Some(obj) => Some(@JniRuntime.JIntArray::from_jobject(obj))
+          }
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          let __a3 = @JniRuntime.unbox_bool(__args[3])
+          Some(@JniRuntime.box_int(__cb(__a0, __a1, __a2, __a3)))
+        }
+      }
+    } else if __sig == "toPattern(Z)Ljava/lang/String;" && __args.length() >= 1 {
+      match to_pattern {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_bool(__args[0])
+          match __cb(__a0) {
+            None => None
+            Some(__s) => @JniRuntime.jstring(__s)
+          }
+        }
+      }
+    } else if __sig == "matchesIndexValue(I)Z" && __args.length() >= 1 {
+      match matches_index_value {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          Some(@JniRuntime.box_bool(__cb(__a0)))
+        }
+      }
+    } else if __sig == "addMatchSetTo(Landroid/icu/text/UnicodeSet;)V" && __args.length() >= 1 {
+      match add_match_set_to {
+        None => None
+        Some(__cb) => {
+          let __a0 : UnicodeSet? = match __args[0] {
+            None => None
+            Some(obj) => Some(UnicodeSet::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  UnicodeMatcher::from_jobject(__proxy)
+}
+

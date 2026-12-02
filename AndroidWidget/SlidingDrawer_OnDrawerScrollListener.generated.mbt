@@ -75,3 +75,30 @@ pub fn[T : @JniRuntime.JavaObject] SlidingDrawer_OnDrawerScrollListener::cast(ob
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.widget.SlidingDrawer$OnDrawerScrollListener`.
+pub fn SlidingDrawer_OnDrawerScrollListener::implement(on_scroll_started? : () -> Unit raise?, on_scroll_ended? : () -> Unit raise?) -> SlidingDrawer_OnDrawerScrollListener raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/widget/SlidingDrawer$OnDrawerScrollListener"], (__sig, _args) => {
+    if __sig == "onScrollStarted()V" {
+      match on_scroll_started {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else if __sig == "onScrollEnded()V" {
+      match on_scroll_ended {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  SlidingDrawer_OnDrawerScrollListener::from_jobject(__proxy)
+}
+

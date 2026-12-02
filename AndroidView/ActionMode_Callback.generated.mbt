@@ -116,3 +116,71 @@ pub fn[T : @JniRuntime.JavaObject] ActionMode_Callback::cast(obj : T) -> ActionM
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.view.ActionMode$Callback`.
+pub fn ActionMode_Callback::implement(on_create_action_mode? : (ActionMode?, Menu?) -> Bool raise?, on_prepare_action_mode? : (ActionMode?, Menu?) -> Bool raise?, on_action_item_clicked? : (ActionMode?, MenuItem?) -> Bool raise?, on_destroy_action_mode? : (ActionMode?) -> Unit raise?) -> ActionMode_Callback raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/view/ActionMode$Callback"], (__sig, __args) => {
+    if __sig == "onCreateActionMode(Landroid/view/ActionMode;Landroid/view/Menu;)Z" && __args.length() >= 2 {
+      match on_create_action_mode {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : ActionMode? = match __args[0] {
+            None => None
+            Some(obj) => Some(ActionMode::from_jobject(obj))
+          }
+          let __a1 : Menu? = match __args[1] {
+            None => None
+            Some(obj) => Some(Menu::from_jobject(obj))
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0, __a1)))
+        }
+      }
+    } else if __sig == "onPrepareActionMode(Landroid/view/ActionMode;Landroid/view/Menu;)Z" && __args.length() >= 2 {
+      match on_prepare_action_mode {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : ActionMode? = match __args[0] {
+            None => None
+            Some(obj) => Some(ActionMode::from_jobject(obj))
+          }
+          let __a1 : Menu? = match __args[1] {
+            None => None
+            Some(obj) => Some(Menu::from_jobject(obj))
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0, __a1)))
+        }
+      }
+    } else if __sig == "onActionItemClicked(Landroid/view/ActionMode;Landroid/view/MenuItem;)Z" && __args.length() >= 2 {
+      match on_action_item_clicked {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : ActionMode? = match __args[0] {
+            None => None
+            Some(obj) => Some(ActionMode::from_jobject(obj))
+          }
+          let __a1 : MenuItem? = match __args[1] {
+            None => None
+            Some(obj) => Some(MenuItem::from_jobject(obj))
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0, __a1)))
+        }
+      }
+    } else if __sig == "onDestroyActionMode(Landroid/view/ActionMode;)V" && __args.length() >= 1 {
+      match on_destroy_action_mode {
+        None => None
+        Some(__cb) => {
+          let __a0 : ActionMode? = match __args[0] {
+            None => None
+            Some(obj) => Some(ActionMode::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  ActionMode_Callback::from_jobject(__proxy)
+}
+

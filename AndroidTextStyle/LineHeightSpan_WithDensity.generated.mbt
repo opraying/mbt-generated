@@ -104,3 +104,58 @@ pub fn[T0 : @JavaLang.ToCharSequence, T5 : @AndroidGraphics.IsPaint_FontMetricsI
   self.as_line_height_span().choose_height(arg0, arg1, arg2, arg3, arg4, arg5)
 }
 
+///|
+/// Proxy implementing `android.text.style.LineHeightSpan$WithDensity`.
+pub fn LineHeightSpan_WithDensity::implement(choose_height_text_paint? : (@JavaLang.CharSequence?, Int, Int, Int, Int, @AndroidGraphics.Paint_FontMetricsInt?, @AndroidText.TextPaint?) -> Unit raise?, choose_height? : (@JavaLang.CharSequence?, Int, Int, Int, Int, @AndroidGraphics.Paint_FontMetricsInt?) -> Unit raise?) -> LineHeightSpan_WithDensity raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/text/style/LineHeightSpan$WithDensity"], (__sig, __args) => {
+    if __sig == "chooseHeight(Ljava/lang/CharSequence;IIIILandroid/graphics/Paint$FontMetricsInt;Landroid/text/TextPaint;)V" && __args.length() >= 7 {
+      match choose_height_text_paint {
+        None => None
+        Some(__cb) => {
+          let __a0 : @JavaLang.CharSequence? = match __args[0] {
+            None => None
+            Some(obj) => Some(@JavaLang.CharSequence::from_jobject(obj))
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          let __a3 = @JniRuntime.unbox_int(__args[3])
+          let __a4 = @JniRuntime.unbox_int(__args[4])
+          let __a5 : @AndroidGraphics.Paint_FontMetricsInt? = match __args[5] {
+            None => None
+            Some(obj) => Some(@AndroidGraphics.Paint_FontMetricsInt::from_jobject(obj))
+          }
+          let __a6 : @AndroidText.TextPaint? = match __args[6] {
+            None => None
+            Some(obj) => Some(@AndroidText.TextPaint::from_jobject(obj))
+          }
+          __cb(__a0, __a1, __a2, __a3, __a4, __a5, __a6)
+          None
+        }
+      }
+    } else if __sig == "chooseHeight(Ljava/lang/CharSequence;IIIILandroid/graphics/Paint$FontMetricsInt;)V" && __args.length() >= 6 {
+      match choose_height {
+        None => None
+        Some(__cb) => {
+          let __a0 : @JavaLang.CharSequence? = match __args[0] {
+            None => None
+            Some(obj) => Some(@JavaLang.CharSequence::from_jobject(obj))
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          let __a3 = @JniRuntime.unbox_int(__args[3])
+          let __a4 = @JniRuntime.unbox_int(__args[4])
+          let __a5 : @AndroidGraphics.Paint_FontMetricsInt? = match __args[5] {
+            None => None
+            Some(obj) => Some(@AndroidGraphics.Paint_FontMetricsInt::from_jobject(obj))
+          }
+          __cb(__a0, __a1, __a2, __a3, __a4, __a5)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  LineHeightSpan_WithDensity::from_jobject(__proxy)
+}
+

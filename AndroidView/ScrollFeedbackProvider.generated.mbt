@@ -128,3 +128,49 @@ pub fn[T : @JniRuntime.JavaObject] ScrollFeedbackProvider::cast(obj : T) -> Scro
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.view.ScrollFeedbackProvider`.
+pub fn ScrollFeedbackProvider::implement(on_snap_to_item? : (Int, Int, Int) -> Unit raise?, on_scroll_limit? : (Int, Int, Int, Bool) -> Unit raise?, on_scroll_progress? : (Int, Int, Int, Int) -> Unit raise?) -> ScrollFeedbackProvider raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/view/ScrollFeedbackProvider"], (__sig, __args) => {
+    if __sig == "onSnapToItem(III)V" && __args.length() >= 3 {
+      match on_snap_to_item {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          __cb(__a0, __a1, __a2)
+          None
+        }
+      }
+    } else if __sig == "onScrollLimit(IIIZ)V" && __args.length() >= 4 {
+      match on_scroll_limit {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          let __a3 = @JniRuntime.unbox_bool(__args[3])
+          __cb(__a0, __a1, __a2, __a3)
+          None
+        }
+      }
+    } else if __sig == "onScrollProgress(IIII)V" && __args.length() >= 4 {
+      match on_scroll_progress {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          let __a3 = @JniRuntime.unbox_int(__args[3])
+          __cb(__a0, __a1, __a2, __a3)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  ScrollFeedbackProvider::from_jobject(__proxy)
+}
+

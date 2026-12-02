@@ -102,3 +102,57 @@ pub fn[T : @JniRuntime.JavaObject] WindowInsetsAnimationControlListener::cast(ob
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.view.WindowInsetsAnimationControlListener`.
+pub fn WindowInsetsAnimationControlListener::implement(on_ready? : (WindowInsetsAnimationController, Int) -> Unit raise?, on_finished? : (WindowInsetsAnimationController) -> Unit raise?, on_cancelled? : (WindowInsetsAnimationController?) -> Unit raise?) -> WindowInsetsAnimationControlListener raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/view/WindowInsetsAnimationControlListener"], (__sig, __args) => {
+    if __sig == "onReady(Landroid/view/WindowInsetsAnimationController;I)V" && __args.length() >= 2 {
+      match on_ready {
+        None => None
+        Some(__cb) => {
+          let __a0 : WindowInsetsAnimationController = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              WindowInsetsAnimationController::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => WindowInsetsAnimationController::from_jobject(obj)
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "onFinished(Landroid/view/WindowInsetsAnimationController;)V" && __args.length() >= 1 {
+      match on_finished {
+        None => None
+        Some(__cb) => {
+          let __a0 : WindowInsetsAnimationController = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              WindowInsetsAnimationController::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => WindowInsetsAnimationController::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onCancelled(Landroid/view/WindowInsetsAnimationController;)V" && __args.length() >= 1 {
+      match on_cancelled {
+        None => None
+        Some(__cb) => {
+          let __a0 : WindowInsetsAnimationController? = match __args[0] {
+            None => None
+            Some(obj) => Some(WindowInsetsAnimationController::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  WindowInsetsAnimationControlListener::from_jobject(__proxy)
+}
+

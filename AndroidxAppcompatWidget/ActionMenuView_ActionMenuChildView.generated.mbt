@@ -74,3 +74,28 @@ pub fn[T : @JniRuntime.JavaObject] ActionMenuView_ActionMenuChildView::cast(obj 
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `androidx.appcompat.widget.ActionMenuView$ActionMenuChildView`.
+pub fn ActionMenuView_ActionMenuChildView::implement(needs_divider_before? : () -> Bool raise?, needs_divider_after? : () -> Bool raise?) -> ActionMenuView_ActionMenuChildView raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/appcompat/widget/ActionMenuView$ActionMenuChildView"], (__sig, _args) => {
+    if __sig == "needsDividerBefore()Z" {
+      match needs_divider_before {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          Some(@JniRuntime.box_bool(__cb()))
+        }
+      }
+    } else if __sig == "needsDividerAfter()Z" {
+      match needs_divider_after {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          Some(@JniRuntime.box_bool(__cb()))
+        }
+      }
+    } else {
+      None
+    }
+  })
+  ActionMenuView_ActionMenuChildView::from_jobject(__proxy)
+}
+

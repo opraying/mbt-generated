@@ -109,3 +109,86 @@ pub fn[W : @JniRuntime.JavaObject, T] FileVisitor::cast(obj : W) -> FileVisitor[
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `java.nio.file.FileVisitor`.
+pub fn[T : @JniRuntime.JavaObject] FileVisitor::implement(pre_visit_directory? : (T?, @JavaNioFileAttribute.BasicFileAttributes?) -> FileVisitResult? raise?, visit_file? : (T?, @JavaNioFileAttribute.BasicFileAttributes?) -> FileVisitResult? raise?, visit_file_failed? : (T?, @JavaIo.IOException?) -> FileVisitResult? raise?, post_visit_directory? : (T?, @JavaIo.IOException?) -> FileVisitResult? raise?) -> FileVisitor[T] raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"java/nio/file/FileVisitor"], (__sig, __args) => {
+    if __sig == "preVisitDirectory(Ljava/lang/Object;Ljava/nio/file/attribute/BasicFileAttributes;)Ljava/nio/file/FileVisitResult;" && __args.length() >= 2 {
+      match pre_visit_directory {
+        None => None
+        Some(__cb) => {
+          let __a0 : T? = match __args[0] {
+            None => None
+            Some(obj) => Some(T::from_jobject(obj))
+          }
+          let __a1 : @JavaNioFileAttribute.BasicFileAttributes? = match __args[1] {
+            None => None
+            Some(obj) => Some(@JavaNioFileAttribute.BasicFileAttributes::from_jobject(obj))
+          }
+          match __cb(__a0, __a1) {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else if __sig == "visitFile(Ljava/lang/Object;Ljava/nio/file/attribute/BasicFileAttributes;)Ljava/nio/file/FileVisitResult;" && __args.length() >= 2 {
+      match visit_file {
+        None => None
+        Some(__cb) => {
+          let __a0 : T? = match __args[0] {
+            None => None
+            Some(obj) => Some(T::from_jobject(obj))
+          }
+          let __a1 : @JavaNioFileAttribute.BasicFileAttributes? = match __args[1] {
+            None => None
+            Some(obj) => Some(@JavaNioFileAttribute.BasicFileAttributes::from_jobject(obj))
+          }
+          match __cb(__a0, __a1) {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else if __sig == "visitFileFailed(Ljava/lang/Object;Ljava/io/IOException;)Ljava/nio/file/FileVisitResult;" && __args.length() >= 2 {
+      match visit_file_failed {
+        None => None
+        Some(__cb) => {
+          let __a0 : T? = match __args[0] {
+            None => None
+            Some(obj) => Some(T::from_jobject(obj))
+          }
+          let __a1 : @JavaIo.IOException? = match __args[1] {
+            None => None
+            Some(obj) => Some(@JavaIo.IOException::from_jobject(obj))
+          }
+          match __cb(__a0, __a1) {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else if __sig == "postVisitDirectory(Ljava/lang/Object;Ljava/io/IOException;)Ljava/nio/file/FileVisitResult;" && __args.length() >= 2 {
+      match post_visit_directory {
+        None => None
+        Some(__cb) => {
+          let __a0 : T? = match __args[0] {
+            None => None
+            Some(obj) => Some(T::from_jobject(obj))
+          }
+          let __a1 : @JavaIo.IOException? = match __args[1] {
+            None => None
+            Some(obj) => Some(@JavaIo.IOException::from_jobject(obj))
+          }
+          match __cb(__a0, __a1) {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else {
+      None
+    }
+  })
+  FileVisitor::from_jobject(__proxy)
+}
+

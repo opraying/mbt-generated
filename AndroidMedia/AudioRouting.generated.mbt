@@ -105,3 +105,73 @@ pub fn[T : @JniRuntime.JavaObject] AudioRouting::cast(obj : T) -> AudioRouting? 
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.media.AudioRouting`.
+pub fn AudioRouting::implement(set_preferred_device? : (AudioDeviceInfo?) -> Bool raise?, preferred_device? : () -> AudioDeviceInfo? raise?, routed_device? : () -> AudioDeviceInfo? raise?, add_on_routing_changed_listener? : (AudioRouting_OnRoutingChangedListener?, @AndroidOs.Handler?) -> Unit raise?, remove_on_routing_changed_listener? : (AudioRouting_OnRoutingChangedListener?) -> Unit raise?) -> AudioRouting raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/media/AudioRouting"], (__sig, __args) => {
+    if __sig == "setPreferredDevice(Landroid/media/AudioDeviceInfo;)Z" && __args.length() >= 1 {
+      match set_preferred_device {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : AudioDeviceInfo? = match __args[0] {
+            None => None
+            Some(obj) => Some(AudioDeviceInfo::from_jobject(obj))
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0)))
+        }
+      }
+    } else if __sig == "getPreferredDevice()Landroid/media/AudioDeviceInfo;" {
+      match preferred_device {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else if __sig == "getRoutedDevice()Landroid/media/AudioDeviceInfo;" {
+      match routed_device {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else if __sig == "addOnRoutingChangedListener(Landroid/media/AudioRouting$OnRoutingChangedListener;Landroid/os/Handler;)V" && __args.length() >= 2 {
+      match add_on_routing_changed_listener {
+        None => None
+        Some(__cb) => {
+          let __a0 : AudioRouting_OnRoutingChangedListener? = match __args[0] {
+            None => None
+            Some(obj) => Some(AudioRouting_OnRoutingChangedListener::from_jobject(obj))
+          }
+          let __a1 : @AndroidOs.Handler? = match __args[1] {
+            None => None
+            Some(obj) => Some(@AndroidOs.Handler::from_jobject(obj))
+          }
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "removeOnRoutingChangedListener(Landroid/media/AudioRouting$OnRoutingChangedListener;)V" && __args.length() >= 1 {
+      match remove_on_routing_changed_listener {
+        None => None
+        Some(__cb) => {
+          let __a0 : AudioRouting_OnRoutingChangedListener? = match __args[0] {
+            None => None
+            Some(obj) => Some(AudioRouting_OnRoutingChangedListener::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  AudioRouting::from_jobject(__proxy)
+}
+

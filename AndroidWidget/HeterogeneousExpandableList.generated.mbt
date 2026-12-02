@@ -93,3 +93,45 @@ pub fn[T : @JniRuntime.JavaObject] HeterogeneousExpandableList::cast(obj : T) ->
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.widget.HeterogeneousExpandableList`.
+pub fn HeterogeneousExpandableList::implement(get_group_type? : (Int) -> Int raise?, get_child_type? : (Int, Int) -> Int raise?, group_type_count? : () -> Int raise?, child_type_count? : () -> Int raise?) -> HeterogeneousExpandableList raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/widget/HeterogeneousExpandableList"], (__sig, __args) => {
+    if __sig == "getGroupType(I)I" && __args.length() >= 1 {
+      match get_group_type {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          Some(@JniRuntime.box_int(__cb(__a0)))
+        }
+      }
+    } else if __sig == "getChildType(II)I" && __args.length() >= 2 {
+      match get_child_type {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          Some(@JniRuntime.box_int(__cb(__a0, __a1)))
+        }
+      }
+    } else if __sig == "getGroupTypeCount()I" {
+      match group_type_count {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_int(__cb()))
+        }
+      }
+    } else if __sig == "getChildTypeCount()I" {
+      match child_type_count {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_int(__cb()))
+        }
+      }
+    } else {
+      None
+    }
+  })
+  HeterogeneousExpandableList::from_jobject(__proxy)
+}
+

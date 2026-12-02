@@ -91,3 +91,74 @@ pub fn[T : @JniRuntime.JavaObject] Drawable_Callback::cast(obj : T) -> Drawable_
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.graphics.drawable.Drawable$Callback`.
+pub fn Drawable_Callback::implement(invalidate_drawable? : (Drawable) -> Unit raise?, schedule_drawable? : (Drawable, @JavaLang.Runnable, Int64) -> Unit raise?, unschedule_drawable? : (Drawable, @JavaLang.Runnable) -> Unit raise?) -> Drawable_Callback raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/graphics/drawable/Drawable$Callback"], (__sig, __args) => {
+    if __sig == "invalidateDrawable(Landroid/graphics/drawable/Drawable;)V" && __args.length() >= 1 {
+      match invalidate_drawable {
+        None => None
+        Some(__cb) => {
+          let __a0 : Drawable = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              Drawable::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => Drawable::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "scheduleDrawable(Landroid/graphics/drawable/Drawable;Ljava/lang/Runnable;J)V" && __args.length() >= 3 {
+      match schedule_drawable {
+        None => None
+        Some(__cb) => {
+          let __a0 : Drawable = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              Drawable::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => Drawable::from_jobject(obj)
+          }
+          let __a1 : @JavaLang.Runnable = match __args[1] {
+            None => {
+              @JniRuntime.abort_null()
+              @JavaLang.Runnable::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @JavaLang.Runnable::from_jobject(obj)
+          }
+          let __a2 = @JniRuntime.unbox_long(__args[2])
+          __cb(__a0, __a1, __a2)
+          None
+        }
+      }
+    } else if __sig == "unscheduleDrawable(Landroid/graphics/drawable/Drawable;Ljava/lang/Runnable;)V" && __args.length() >= 2 {
+      match unschedule_drawable {
+        None => None
+        Some(__cb) => {
+          let __a0 : Drawable = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              Drawable::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => Drawable::from_jobject(obj)
+          }
+          let __a1 : @JavaLang.Runnable = match __args[1] {
+            None => {
+              @JniRuntime.abort_null()
+              @JavaLang.Runnable::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @JavaLang.Runnable::from_jobject(obj)
+          }
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  Drawable_Callback::from_jobject(__proxy)
+}
+

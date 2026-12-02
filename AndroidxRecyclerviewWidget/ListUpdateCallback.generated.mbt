@@ -99,3 +99,58 @@ pub fn[T : @JniRuntime.JavaObject] ListUpdateCallback::cast(obj : T) -> ListUpda
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `androidx.recyclerview.widget.ListUpdateCallback`.
+pub fn ListUpdateCallback::implement(on_inserted? : (Int, Int) -> Unit raise?, on_removed? : (Int, Int) -> Unit raise?, on_moved? : (Int, Int) -> Unit raise?, on_changed? : (Int, Int, @JavaLang.Object?) -> Unit raise?) -> ListUpdateCallback raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/recyclerview/widget/ListUpdateCallback"], (__sig, __args) => {
+    if __sig == "onInserted(II)V" && __args.length() >= 2 {
+      match on_inserted {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "onRemoved(II)V" && __args.length() >= 2 {
+      match on_removed {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "onMoved(II)V" && __args.length() >= 2 {
+      match on_moved {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "onChanged(IILjava/lang/Object;)V" && __args.length() >= 3 {
+      match on_changed {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          let __a2 : @JavaLang.Object? = match __args[2] {
+            None => None
+            Some(obj) => Some(@JavaLang.Object::from_jobject(obj))
+          }
+          __cb(__a0, __a1, __a2)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  ListUpdateCallback::from_jobject(__proxy)
+}
+

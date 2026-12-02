@@ -75,3 +75,32 @@ pub fn[T : @JniRuntime.JavaObject] ZoomButtonsController_OnZoomListener::cast(ob
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.widget.ZoomButtonsController$OnZoomListener`.
+pub fn ZoomButtonsController_OnZoomListener::implement(on_visibility_changed? : (Bool) -> Unit raise?, on_zoom? : (Bool) -> Unit raise?) -> ZoomButtonsController_OnZoomListener raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/widget/ZoomButtonsController$OnZoomListener"], (__sig, __args) => {
+    if __sig == "onVisibilityChanged(Z)V" && __args.length() >= 1 {
+      match on_visibility_changed {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_bool(__args[0])
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onZoom(Z)V" && __args.length() >= 1 {
+      match on_zoom {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_bool(__args[0])
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  ZoomButtonsController_OnZoomListener::from_jobject(__proxy)
+}
+

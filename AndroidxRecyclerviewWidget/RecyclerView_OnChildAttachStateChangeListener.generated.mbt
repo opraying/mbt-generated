@@ -75,3 +75,44 @@ pub fn[T : @JniRuntime.JavaObject] RecyclerView_OnChildAttachStateChangeListener
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `androidx.recyclerview.widget.RecyclerView$OnChildAttachStateChangeListener`.
+pub fn RecyclerView_OnChildAttachStateChangeListener::implement(on_child_view_attached_to_window? : (@AndroidView.View) -> Unit raise?, on_child_view_detached_from_window? : (@AndroidView.View) -> Unit raise?) -> RecyclerView_OnChildAttachStateChangeListener raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/recyclerview/widget/RecyclerView$OnChildAttachStateChangeListener"], (__sig, __args) => {
+    if __sig == "onChildViewAttachedToWindow(Landroid/view/View;)V" && __args.length() >= 1 {
+      match on_child_view_attached_to_window {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidView.View = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidView.View::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidView.View::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onChildViewDetachedFromWindow(Landroid/view/View;)V" && __args.length() >= 1 {
+      match on_child_view_detached_from_window {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidView.View = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidView.View::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidView.View::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  RecyclerView_OnChildAttachStateChangeListener::from_jobject(__proxy)
+}
+

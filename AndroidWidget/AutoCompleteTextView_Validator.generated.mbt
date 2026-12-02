@@ -80,3 +80,39 @@ pub fn[T : @JniRuntime.JavaObject] AutoCompleteTextView_Validator::cast(obj : T)
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.widget.AutoCompleteTextView$Validator`.
+pub fn AutoCompleteTextView_Validator::implement(is_valid? : (@JavaLang.CharSequence?) -> Bool raise?, fix_text? : (@JavaLang.CharSequence?) -> @JavaLang.CharSequence? raise?) -> AutoCompleteTextView_Validator raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/widget/AutoCompleteTextView$Validator"], (__sig, __args) => {
+    if __sig == "isValid(Ljava/lang/CharSequence;)Z" && __args.length() >= 1 {
+      match is_valid {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : @JavaLang.CharSequence? = match __args[0] {
+            None => None
+            Some(obj) => Some(@JavaLang.CharSequence::from_jobject(obj))
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0)))
+        }
+      }
+    } else if __sig == "fixText(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;" && __args.length() >= 1 {
+      match fix_text {
+        None => None
+        Some(__cb) => {
+          let __a0 : @JavaLang.CharSequence? = match __args[0] {
+            None => None
+            Some(obj) => Some(@JavaLang.CharSequence::from_jobject(obj))
+          }
+          match __cb(__a0) {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else {
+      None
+    }
+  })
+  AutoCompleteTextView_Validator::from_jobject(__proxy)
+}
+

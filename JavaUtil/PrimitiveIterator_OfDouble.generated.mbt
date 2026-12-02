@@ -131,3 +131,28 @@ pub fn PrimitiveIterator_OfDouble::iter(self : PrimitiveIterator_OfDouble) -> It
   })
 }
 
+///|
+/// Proxy implementing `java.util.PrimitiveIterator$OfDouble`.
+pub fn PrimitiveIterator_OfDouble::implement(next_double? : () -> Double raise?, has_next? : () -> Bool raise?) -> PrimitiveIterator_OfDouble raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"java/util/PrimitiveIterator$OfDouble"], (__sig, _args) => {
+    if __sig == "nextDouble()D" {
+      match next_double {
+        None => Some(@JniRuntime.box_double(0.0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_double(__cb()))
+        }
+      }
+    } else if __sig == "hasNext()Z" {
+      match has_next {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          Some(@JniRuntime.box_bool(__cb()))
+        }
+      }
+    } else {
+      None
+    }
+  })
+  PrimitiveIterator_OfDouble::from_jobject(__proxy)
+}
+

@@ -105,3 +105,58 @@ pub fn[T : @JniRuntime.JavaObject] TintableCheckedTextView::cast(obj : T) -> Tin
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `androidx.core.widget.TintableCheckedTextView`.
+pub fn TintableCheckedTextView::implement(set_support_check_mark_tint_list? : (@AndroidContentRes.ColorStateList?) -> Unit raise?, support_check_mark_tint_list? : () -> @AndroidContentRes.ColorStateList? raise?, set_support_check_mark_tint_mode? : (@AndroidGraphics.PorterDuff_Mode?) -> Unit raise?, support_check_mark_tint_mode? : () -> @AndroidGraphics.PorterDuff_Mode? raise?) -> TintableCheckedTextView raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/core/widget/TintableCheckedTextView"], (__sig, __args) => {
+    if __sig == "setSupportCheckMarkTintList(Landroid/content/res/ColorStateList;)V" && __args.length() >= 1 {
+      match set_support_check_mark_tint_list {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidContentRes.ColorStateList? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidContentRes.ColorStateList::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "getSupportCheckMarkTintList()Landroid/content/res/ColorStateList;" {
+      match support_check_mark_tint_list {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else if __sig == "setSupportCheckMarkTintMode(Landroid/graphics/PorterDuff$Mode;)V" && __args.length() >= 1 {
+      match set_support_check_mark_tint_mode {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidGraphics.PorterDuff_Mode? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidGraphics.PorterDuff_Mode::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "getSupportCheckMarkTintMode()Landroid/graphics/PorterDuff$Mode;" {
+      match support_check_mark_tint_mode {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else {
+      None
+    }
+  })
+  TintableCheckedTextView::from_jobject(__proxy)
+}
+

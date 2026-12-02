@@ -110,3 +110,43 @@ pub fn[T : @JniRuntime.JavaObject, TCons] PrimitiveIterator::iter(self : Primiti
   })
 }
 
+///|
+/// Proxy implementing `java.util.PrimitiveIterator`.
+pub fn[T : @JniRuntime.JavaObject, TCons : @JniRuntime.JavaObject] PrimitiveIterator::implement(for_each_remaining? : (TCons?) -> Unit raise?, has_next? : () -> Bool raise?, next? : () -> T? raise?) -> PrimitiveIterator[T, TCons] raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"java/util/PrimitiveIterator"], (__sig, __args) => {
+    if __sig == "forEachRemaining(Ljava/lang/Object;)V" && __args.length() >= 1 {
+      match for_each_remaining {
+        None => None
+        Some(__cb) => {
+          let __a0 : TCons? = match __args[0] {
+            None => None
+            Some(obj) => Some(TCons::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "hasNext()Z" {
+      match has_next {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          Some(@JniRuntime.box_bool(__cb()))
+        }
+      }
+    } else if __sig == "next()Ljava/lang/Object;" {
+      match next {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else {
+      None
+    }
+  })
+  PrimitiveIterator::from_jobject(__proxy)
+}
+

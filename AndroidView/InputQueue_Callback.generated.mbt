@@ -75,3 +75,38 @@ pub fn[T : @JniRuntime.JavaObject] InputQueue_Callback::cast(obj : T) -> InputQu
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.view.InputQueue$Callback`.
+pub fn InputQueue_Callback::implement(on_input_queue_created? : (InputQueue?) -> Unit raise?, on_input_queue_destroyed? : (InputQueue?) -> Unit raise?) -> InputQueue_Callback raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/view/InputQueue$Callback"], (__sig, __args) => {
+    if __sig == "onInputQueueCreated(Landroid/view/InputQueue;)V" && __args.length() >= 1 {
+      match on_input_queue_created {
+        None => None
+        Some(__cb) => {
+          let __a0 : InputQueue? = match __args[0] {
+            None => None
+            Some(obj) => Some(InputQueue::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onInputQueueDestroyed(Landroid/view/InputQueue;)V" && __args.length() >= 1 {
+      match on_input_queue_destroyed {
+        None => None
+        Some(__cb) => {
+          let __a0 : InputQueue? = match __args[0] {
+            None => None
+            Some(obj) => Some(InputQueue::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  InputQueue_Callback::from_jobject(__proxy)
+}
+

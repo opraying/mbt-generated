@@ -131,3 +131,28 @@ pub fn PrimitiveIterator_OfLong::iter(self : PrimitiveIterator_OfLong) -> Iter[@
   })
 }
 
+///|
+/// Proxy implementing `java.util.PrimitiveIterator$OfLong`.
+pub fn PrimitiveIterator_OfLong::implement(next_long? : () -> Int64 raise?, has_next? : () -> Bool raise?) -> PrimitiveIterator_OfLong raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"java/util/PrimitiveIterator$OfLong"], (__sig, _args) => {
+    if __sig == "nextLong()J" {
+      match next_long {
+        None => Some(@JniRuntime.box_long(0L))
+        Some(__cb) => {
+          Some(@JniRuntime.box_long(__cb()))
+        }
+      }
+    } else if __sig == "hasNext()Z" {
+      match has_next {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          Some(@JniRuntime.box_bool(__cb()))
+        }
+      }
+    } else {
+      None
+    }
+  })
+  PrimitiveIterator_OfLong::from_jobject(__proxy)
+}
+

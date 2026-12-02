@@ -84,3 +84,18 @@ pub fn OnBackPressedDispatcherOwner::lifecycle(self : OnBackPressedDispatcherOwn
   self.as_lifecycle_owner().lifecycle()
 }
 
+///|
+/// Proxy implementing `androidx.activity.OnBackPressedDispatcherOwner`.
+pub fn OnBackPressedDispatcherOwner::implement(on_back_pressed_dispatcher~ : () -> OnBackPressedDispatcher raise?, lifecycle~ : () -> @AndroidxLifecycle.Lifecycle raise?) -> OnBackPressedDispatcherOwner raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/activity/OnBackPressedDispatcherOwner"], (__sig, _args) => {
+    if __sig == "getOnBackPressedDispatcher()Landroidx/activity/OnBackPressedDispatcher;" {
+      Some(on_back_pressed_dispatcher().as_jobject())
+    } else if __sig == "getLifecycle()Landroidx/lifecycle/Lifecycle;" {
+      Some(lifecycle().as_jobject())
+    } else {
+      None
+    }
+  })
+  OnBackPressedDispatcherOwner::from_jobject(__proxy)
+}
+

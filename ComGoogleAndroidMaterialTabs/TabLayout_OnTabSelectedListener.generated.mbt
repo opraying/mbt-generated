@@ -89,6 +89,53 @@ pub fn[T : IsTabLayout_Tab] TabLayout_OnTabSelectedListener::on_tab_reselected(s
   super_.on_tab_reselected(tab.as_tab_layout_tab())
 }
 
+///|
+/// Proxy implementing `com.google.android.material.tabs.TabLayout$OnTabSelectedListener`.
+pub fn TabLayout_OnTabSelectedListener::implement(on_tab_selected? : (TabLayout_Tab?) -> Unit raise?, on_tab_unselected? : (TabLayout_Tab?) -> Unit raise?, on_tab_reselected? : (TabLayout_Tab?) -> Unit raise?) -> TabLayout_OnTabSelectedListener raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"com/google/android/material/tabs/TabLayout$OnTabSelectedListener"], (__sig, __args) => {
+    if __sig == "onTabSelected(Lcom/google/android/material/tabs/TabLayout$Tab;)V" && __args.length() >= 1 {
+      match on_tab_selected {
+        None => None
+        Some(__cb) => {
+          let __a0 : TabLayout_Tab? = match __args[0] {
+            None => None
+            Some(obj) => Some(TabLayout_Tab::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onTabUnselected(Lcom/google/android/material/tabs/TabLayout$Tab;)V" && __args.length() >= 1 {
+      match on_tab_unselected {
+        None => None
+        Some(__cb) => {
+          let __a0 : TabLayout_Tab? = match __args[0] {
+            None => None
+            Some(obj) => Some(TabLayout_Tab::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onTabReselected(Lcom/google/android/material/tabs/TabLayout$Tab;)V" && __args.length() >= 1 {
+      match on_tab_reselected {
+        None => None
+        Some(__cb) => {
+          let __a0 : TabLayout_Tab? = match __args[0] {
+            None => None
+            Some(obj) => Some(TabLayout_Tab::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  TabLayout_OnTabSelectedListener::from_jobject(__proxy)
+}
+
 /// MoonBit side of `mbt.sub.com.google.android.material.tabs.TabLayout$OnTabSelectedListener`, a generated Java class implementing this type.
 /// Each method gets the Java object first. A `raise` becomes a
 /// `RuntimeException` in Java. Methods marked `= _` default to nothing (when

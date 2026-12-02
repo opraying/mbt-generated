@@ -79,3 +79,34 @@ pub fn BaseTransientBottomBar_ContentViewCallback::animate_content_out(self : Ba
   self.as_content_view_callback().animate_content_out(delay, duration)
 }
 
+///|
+/// Proxy implementing `com.google.android.material.snackbar.BaseTransientBottomBar$ContentViewCallback`.
+pub fn BaseTransientBottomBar_ContentViewCallback::implement(animate_content_in? : (Int, Int) -> Unit raise?, animate_content_out? : (Int, Int) -> Unit raise?) -> BaseTransientBottomBar_ContentViewCallback raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"com/google/android/material/snackbar/BaseTransientBottomBar$ContentViewCallback"], (__sig, __args) => {
+    if __sig == "animateContentIn(II)V" && __args.length() >= 2 {
+      match animate_content_in {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "animateContentOut(II)V" && __args.length() >= 2 {
+      match animate_content_out {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  BaseTransientBottomBar_ContentViewCallback::from_jobject(__proxy)
+}
+

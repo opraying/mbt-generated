@@ -105,3 +105,58 @@ pub fn[T : @JniRuntime.JavaObject] TintableBackgroundView::cast(obj : T) -> Tint
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `androidx.core.view.TintableBackgroundView`.
+pub fn TintableBackgroundView::implement(set_support_background_tint_list? : (@AndroidContentRes.ColorStateList?) -> Unit raise?, support_background_tint_list? : () -> @AndroidContentRes.ColorStateList? raise?, set_support_background_tint_mode? : (@AndroidGraphics.PorterDuff_Mode?) -> Unit raise?, support_background_tint_mode? : () -> @AndroidGraphics.PorterDuff_Mode? raise?) -> TintableBackgroundView raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/core/view/TintableBackgroundView"], (__sig, __args) => {
+    if __sig == "setSupportBackgroundTintList(Landroid/content/res/ColorStateList;)V" && __args.length() >= 1 {
+      match set_support_background_tint_list {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidContentRes.ColorStateList? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidContentRes.ColorStateList::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "getSupportBackgroundTintList()Landroid/content/res/ColorStateList;" {
+      match support_background_tint_list {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else if __sig == "setSupportBackgroundTintMode(Landroid/graphics/PorterDuff$Mode;)V" && __args.length() >= 1 {
+      match set_support_background_tint_mode {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidGraphics.PorterDuff_Mode? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidGraphics.PorterDuff_Mode::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "getSupportBackgroundTintMode()Landroid/graphics/PorterDuff$Mode;" {
+      match support_background_tint_mode {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else {
+      None
+    }
+  })
+  TintableBackgroundView::from_jobject(__proxy)
+}
+

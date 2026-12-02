@@ -114,3 +114,95 @@ pub fn[T : @JniRuntime.JavaObject] FragmentResultOwner::cast(obj : T) -> Fragmen
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `androidx.fragment.app.FragmentResultOwner`.
+pub fn FragmentResultOwner::implement(set_fragment_result? : (String, @AndroidOs.Bundle) -> Unit raise?, clear_fragment_result? : (String) -> Unit raise?, set_fragment_result_listener? : (String, @AndroidxLifecycle.LifecycleOwner, FragmentResultListener) -> Unit raise?, clear_fragment_result_listener? : (String) -> Unit raise?) -> FragmentResultOwner raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/fragment/app/FragmentResultOwner"], (__sig, __args) => {
+    if __sig == "setFragmentResult(Ljava/lang/String;Landroid/os/Bundle;)V" && __args.length() >= 2 {
+      match set_fragment_result {
+        None => None
+        Some(__cb) => {
+          let __a0 : String = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              ""
+            }
+            Some(obj) => obj.as_string()
+          }
+          let __a1 : @AndroidOs.Bundle = match __args[1] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidOs.Bundle::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidOs.Bundle::from_jobject(obj)
+          }
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "clearFragmentResult(Ljava/lang/String;)V" && __args.length() >= 1 {
+      match clear_fragment_result {
+        None => None
+        Some(__cb) => {
+          let __a0 : String = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              ""
+            }
+            Some(obj) => obj.as_string()
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "setFragmentResultListener(Ljava/lang/String;Landroidx/lifecycle/LifecycleOwner;Landroidx/fragment/app/FragmentResultListener;)V" && __args.length() >= 3 {
+      match set_fragment_result_listener {
+        None => None
+        Some(__cb) => {
+          let __a0 : String = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              ""
+            }
+            Some(obj) => obj.as_string()
+          }
+          let __a1 : @AndroidxLifecycle.LifecycleOwner = match __args[1] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidxLifecycle.LifecycleOwner::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidxLifecycle.LifecycleOwner::from_jobject(obj)
+          }
+          let __a2 : FragmentResultListener = match __args[2] {
+            None => {
+              @JniRuntime.abort_null()
+              FragmentResultListener::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => FragmentResultListener::from_jobject(obj)
+          }
+          __cb(__a0, __a1, __a2)
+          None
+        }
+      }
+    } else if __sig == "clearFragmentResultListener(Ljava/lang/String;)V" && __args.length() >= 1 {
+      match clear_fragment_result_listener {
+        None => None
+        Some(__cb) => {
+          let __a0 : String = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              ""
+            }
+            Some(obj) => obj.as_string()
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  FragmentResultOwner::from_jobject(__proxy)
+}
+

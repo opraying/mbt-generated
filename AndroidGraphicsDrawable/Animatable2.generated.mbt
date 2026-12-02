@@ -107,3 +107,74 @@ pub fn Animatable2::is_running(self : Animatable2) -> Bool {
   self.as_animatable().is_running()
 }
 
+///|
+/// Proxy implementing `android.graphics.drawable.Animatable2`.
+pub fn Animatable2::implement(register_animation_callback? : (Animatable2_AnimationCallback) -> Unit raise?, unregister_animation_callback? : (Animatable2_AnimationCallback) -> Bool raise?, clear_animation_callbacks? : () -> Unit raise?, start? : () -> Unit raise?, stop? : () -> Unit raise?, is_running? : () -> Bool raise?) -> Animatable2 raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/graphics/drawable/Animatable2"], (__sig, __args) => {
+    if __sig == "registerAnimationCallback(Landroid/graphics/drawable/Animatable2$AnimationCallback;)V" && __args.length() >= 1 {
+      match register_animation_callback {
+        None => None
+        Some(__cb) => {
+          let __a0 : Animatable2_AnimationCallback = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              Animatable2_AnimationCallback::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => Animatable2_AnimationCallback::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "unregisterAnimationCallback(Landroid/graphics/drawable/Animatable2$AnimationCallback;)Z" && __args.length() >= 1 {
+      match unregister_animation_callback {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : Animatable2_AnimationCallback = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              Animatable2_AnimationCallback::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => Animatable2_AnimationCallback::from_jobject(obj)
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0)))
+        }
+      }
+    } else if __sig == "clearAnimationCallbacks()V" {
+      match clear_animation_callbacks {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else if __sig == "start()V" {
+      match start {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else if __sig == "stop()V" {
+      match stop {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else if __sig == "isRunning()Z" {
+      match is_running {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          Some(@JniRuntime.box_bool(__cb()))
+        }
+      }
+    } else {
+      None
+    }
+  })
+  Animatable2::from_jobject(__proxy)
+}
+

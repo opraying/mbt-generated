@@ -99,3 +99,80 @@ pub fn[T1 : @AndroidContent.IsContext, T2 : @AndroidUtil.IsAttributeSet] LayoutI
   self.as_layout_inflater_factory().on_create_view(name, context, attrs)
 }
 
+///|
+/// Proxy implementing `android.view.LayoutInflater$Factory2`.
+pub fn LayoutInflater_Factory2::implement(on_create_view_view_string_context_attribute_set? : (View?, String, @AndroidContent.Context, @AndroidUtil.AttributeSet) -> View? raise?, on_create_view? : (String, @AndroidContent.Context, @AndroidUtil.AttributeSet) -> View? raise?) -> LayoutInflater_Factory2 raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/view/LayoutInflater$Factory2"], (__sig, __args) => {
+    if __sig == "onCreateView(Landroid/view/View;Ljava/lang/String;Landroid/content/Context;Landroid/util/AttributeSet;)Landroid/view/View;" && __args.length() >= 4 {
+      match on_create_view_view_string_context_attribute_set {
+        None => None
+        Some(__cb) => {
+          let __a0 : View? = match __args[0] {
+            None => None
+            Some(obj) => Some(View::from_jobject(obj))
+          }
+          let __a1 : String = match __args[1] {
+            None => {
+              @JniRuntime.abort_null()
+              ""
+            }
+            Some(obj) => obj.as_string()
+          }
+          let __a2 : @AndroidContent.Context = match __args[2] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidContent.Context::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidContent.Context::from_jobject(obj)
+          }
+          let __a3 : @AndroidUtil.AttributeSet = match __args[3] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidUtil.AttributeSet::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidUtil.AttributeSet::from_jobject(obj)
+          }
+          match __cb(__a0, __a1, __a2, __a3) {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else if __sig == "onCreateView(Ljava/lang/String;Landroid/content/Context;Landroid/util/AttributeSet;)Landroid/view/View;" && __args.length() >= 3 {
+      match on_create_view {
+        None => None
+        Some(__cb) => {
+          let __a0 : String = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              ""
+            }
+            Some(obj) => obj.as_string()
+          }
+          let __a1 : @AndroidContent.Context = match __args[1] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidContent.Context::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidContent.Context::from_jobject(obj)
+          }
+          let __a2 : @AndroidUtil.AttributeSet = match __args[2] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidUtil.AttributeSet::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidUtil.AttributeSet::from_jobject(obj)
+          }
+          match __cb(__a0, __a1, __a2) {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else {
+      None
+    }
+  })
+  LayoutInflater_Factory2::from_jobject(__proxy)
+}
+

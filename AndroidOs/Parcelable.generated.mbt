@@ -82,3 +82,37 @@ pub fn[T : @JniRuntime.JavaObject] Parcelable::cast(obj : T) -> Parcelable? {
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.os.Parcelable`.
+pub fn Parcelable::implement(describe_contents? : () -> Int raise?, write_to_parcel? : (Parcel, Int) -> Unit raise?) -> Parcelable raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/os/Parcelable"], (__sig, __args) => {
+    if __sig == "describeContents()I" {
+      match describe_contents {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_int(__cb()))
+        }
+      }
+    } else if __sig == "writeToParcel(Landroid/os/Parcel;I)V" && __args.length() >= 2 {
+      match write_to_parcel {
+        None => None
+        Some(__cb) => {
+          let __a0 : Parcel = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              Parcel::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => Parcel::from_jobject(obj)
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  Parcelable::from_jobject(__proxy)
+}
+

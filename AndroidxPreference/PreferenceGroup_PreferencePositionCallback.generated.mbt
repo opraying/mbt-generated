@@ -81,3 +81,42 @@ pub fn[T : @JniRuntime.JavaObject] PreferenceGroup_PreferencePositionCallback::c
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `androidx.preference.PreferenceGroup$PreferencePositionCallback`.
+pub fn PreferenceGroup_PreferencePositionCallback::implement(get_preference_adapter_position_string? : (String) -> Int raise?, get_preference_adapter_position? : (Preference) -> Int raise?) -> PreferenceGroup_PreferencePositionCallback raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/preference/PreferenceGroup$PreferencePositionCallback"], (__sig, __args) => {
+    if __sig == "getPreferenceAdapterPosition(Ljava/lang/String;)I" && __args.length() >= 1 {
+      match get_preference_adapter_position_string {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          let __a0 : String = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              ""
+            }
+            Some(obj) => obj.as_string()
+          }
+          Some(@JniRuntime.box_int(__cb(__a0)))
+        }
+      }
+    } else if __sig == "getPreferenceAdapterPosition(Landroidx/preference/Preference;)I" && __args.length() >= 1 {
+      match get_preference_adapter_position {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          let __a0 : Preference = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              Preference::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => Preference::from_jobject(obj)
+          }
+          Some(@JniRuntime.box_int(__cb(__a0)))
+        }
+      }
+    } else {
+      None
+    }
+  })
+  PreferenceGroup_PreferencePositionCallback::from_jobject(__proxy)
+}
+

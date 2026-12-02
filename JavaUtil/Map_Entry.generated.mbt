@@ -198,3 +198,48 @@ pub fn[T : @JniRuntime.JavaObject, K, V] Map_Entry::cast(obj : T) -> Map_Entry[K
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `java.util.Map$Entry`.
+pub fn[K : @JniRuntime.JavaObject, V : @JniRuntime.JavaObject] Map_Entry::implement(key? : () -> K? raise?, value? : () -> V? raise?, set_value? : (V?) -> V? raise?) -> Map_Entry[K, V] raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"java/util/Map$Entry"], (__sig, __args) => {
+    if __sig == "getKey()Ljava/lang/Object;" {
+      match key {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else if __sig == "getValue()Ljava/lang/Object;" {
+      match value {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else if __sig == "setValue(Ljava/lang/Object;)Ljava/lang/Object;" && __args.length() >= 1 {
+      match set_value {
+        None => None
+        Some(__cb) => {
+          let __a0 : V? = match __args[0] {
+            None => None
+            Some(obj) => Some(V::from_jobject(obj))
+          }
+          match __cb(__a0) {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else {
+      None
+    }
+  })
+  Map_Entry::from_jobject(__proxy)
+}
+

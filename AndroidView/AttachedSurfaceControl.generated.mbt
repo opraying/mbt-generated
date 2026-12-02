@@ -175,3 +175,45 @@ pub fn[T : @JniRuntime.JavaObject] AttachedSurfaceControl::cast(obj : T) -> Atta
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.view.AttachedSurfaceControl`.
+pub fn AttachedSurfaceControl::implement(build_reparent_transaction? : (SurfaceControl) -> SurfaceControl_Transaction? raise?, apply_transaction_on_draw? : (SurfaceControl_Transaction) -> Bool raise?) -> AttachedSurfaceControl raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/view/AttachedSurfaceControl"], (__sig, __args) => {
+    if __sig == "buildReparentTransaction(Landroid/view/SurfaceControl;)Landroid/view/SurfaceControl$Transaction;" && __args.length() >= 1 {
+      match build_reparent_transaction {
+        None => None
+        Some(__cb) => {
+          let __a0 : SurfaceControl = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              SurfaceControl::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => SurfaceControl::from_jobject(obj)
+          }
+          match __cb(__a0) {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else if __sig == "applyTransactionOnDraw(Landroid/view/SurfaceControl$Transaction;)Z" && __args.length() >= 1 {
+      match apply_transaction_on_draw {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : SurfaceControl_Transaction = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              SurfaceControl_Transaction::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => SurfaceControl_Transaction::from_jobject(obj)
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0)))
+        }
+      }
+    } else {
+      None
+    }
+  })
+  AttachedSurfaceControl::from_jobject(__proxy)
+}
+

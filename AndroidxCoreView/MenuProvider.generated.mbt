@@ -90,3 +90,50 @@ pub fn[T : @JniRuntime.JavaObject] MenuProvider::cast(obj : T) -> MenuProvider? 
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `androidx.core.view.MenuProvider`.
+pub fn MenuProvider::implement(on_create_menu? : (@AndroidView.Menu, @AndroidView.MenuInflater) -> Unit raise?, on_menu_item_selected? : (@AndroidView.MenuItem) -> Bool raise?) -> MenuProvider raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/core/view/MenuProvider"], (__sig, __args) => {
+    if __sig == "onCreateMenu(Landroid/view/Menu;Landroid/view/MenuInflater;)V" && __args.length() >= 2 {
+      match on_create_menu {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidView.Menu = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidView.Menu::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidView.Menu::from_jobject(obj)
+          }
+          let __a1 : @AndroidView.MenuInflater = match __args[1] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidView.MenuInflater::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidView.MenuInflater::from_jobject(obj)
+          }
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "onMenuItemSelected(Landroid/view/MenuItem;)Z" && __args.length() >= 1 {
+      match on_menu_item_selected {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : @AndroidView.MenuItem = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidView.MenuItem::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidView.MenuItem::from_jobject(obj)
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0)))
+        }
+      }
+    } else {
+      None
+    }
+  })
+  MenuProvider::from_jobject(__proxy)
+}
+

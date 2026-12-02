@@ -82,3 +82,31 @@ pub fn[T : @JniRuntime.JavaObject] StatefulAdapter::cast(obj : T) -> StatefulAda
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `androidx.viewpager2.adapter.StatefulAdapter`.
+pub fn StatefulAdapter::implement(save_state~ : () -> @AndroidOs.Parcelable raise?, restore_state? : (@AndroidOs.Parcelable) -> Unit raise?) -> StatefulAdapter raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/viewpager2/adapter/StatefulAdapter"], (__sig, __args) => {
+    if __sig == "saveState()Landroid/os/Parcelable;" {
+      Some(save_state().as_jobject())
+    } else if __sig == "restoreState(Landroid/os/Parcelable;)V" && __args.length() >= 1 {
+      match restore_state {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidOs.Parcelable = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidOs.Parcelable::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidOs.Parcelable::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  StatefulAdapter::from_jobject(__proxy)
+}
+

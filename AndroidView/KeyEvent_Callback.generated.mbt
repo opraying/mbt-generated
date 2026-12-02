@@ -117,3 +117,63 @@ pub fn[T : @JniRuntime.JavaObject] KeyEvent_Callback::cast(obj : T) -> KeyEvent_
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.view.KeyEvent$Callback`.
+pub fn KeyEvent_Callback::implement(on_key_down? : (Int, KeyEvent?) -> Bool raise?, on_key_long_press? : (Int, KeyEvent?) -> Bool raise?, on_key_up? : (Int, KeyEvent?) -> Bool raise?, on_key_multiple? : (Int, Int, KeyEvent?) -> Bool raise?) -> KeyEvent_Callback raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/view/KeyEvent$Callback"], (__sig, __args) => {
+    if __sig == "onKeyDown(ILandroid/view/KeyEvent;)Z" && __args.length() >= 2 {
+      match on_key_down {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          let __a1 : KeyEvent? = match __args[1] {
+            None => None
+            Some(obj) => Some(KeyEvent::from_jobject(obj))
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0, __a1)))
+        }
+      }
+    } else if __sig == "onKeyLongPress(ILandroid/view/KeyEvent;)Z" && __args.length() >= 2 {
+      match on_key_long_press {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          let __a1 : KeyEvent? = match __args[1] {
+            None => None
+            Some(obj) => Some(KeyEvent::from_jobject(obj))
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0, __a1)))
+        }
+      }
+    } else if __sig == "onKeyUp(ILandroid/view/KeyEvent;)Z" && __args.length() >= 2 {
+      match on_key_up {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          let __a1 : KeyEvent? = match __args[1] {
+            None => None
+            Some(obj) => Some(KeyEvent::from_jobject(obj))
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0, __a1)))
+        }
+      }
+    } else if __sig == "onKeyMultiple(IILandroid/view/KeyEvent;)Z" && __args.length() >= 3 {
+      match on_key_multiple {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          let __a2 : KeyEvent? = match __args[2] {
+            None => None
+            Some(obj) => Some(KeyEvent::from_jobject(obj))
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0, __a1, __a2)))
+        }
+      }
+    } else {
+      None
+    }
+  })
+  KeyEvent_Callback::from_jobject(__proxy)
+}
+

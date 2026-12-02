@@ -109,3 +109,44 @@ pub fn[T : @JniRuntime.JavaObject] MediaParser_InputReader::cast(obj : T) -> Med
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.media.MediaParser$InputReader`.
+pub fn MediaParser_InputReader::implement(read? : (@JniRuntime.JByteArray, Int, Int) -> Int raise?, position? : () -> Int64 raise?, length? : () -> Int64 raise?) -> MediaParser_InputReader raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/media/MediaParser$InputReader"], (__sig, __args) => {
+    if __sig == "read([BII)I" && __args.length() >= 3 {
+      match read {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          let __a0 : @JniRuntime.JByteArray = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              @JniRuntime.JByteArray::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @JniRuntime.JByteArray::from_jobject(obj)
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          Some(@JniRuntime.box_int(__cb(__a0, __a1, __a2)))
+        }
+      }
+    } else if __sig == "getPosition()J" {
+      match position {
+        None => Some(@JniRuntime.box_long(0L))
+        Some(__cb) => {
+          Some(@JniRuntime.box_long(__cb()))
+        }
+      }
+    } else if __sig == "getLength()J" {
+      match length {
+        None => Some(@JniRuntime.box_long(0L))
+        Some(__cb) => {
+          Some(@JniRuntime.box_long(__cb()))
+        }
+      }
+    } else {
+      None
+    }
+  })
+  MediaParser_InputReader::from_jobject(__proxy)
+}
+

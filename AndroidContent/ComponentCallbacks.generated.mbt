@@ -75,3 +75,37 @@ pub fn[T : @JniRuntime.JavaObject] ComponentCallbacks::cast(obj : T) -> Componen
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.content.ComponentCallbacks`.
+pub fn ComponentCallbacks::implement(on_configuration_changed? : (@AndroidContentRes.Configuration) -> Unit raise?, on_low_memory? : () -> Unit raise?) -> ComponentCallbacks raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/content/ComponentCallbacks"], (__sig, __args) => {
+    if __sig == "onConfigurationChanged(Landroid/content/res/Configuration;)V" && __args.length() >= 1 {
+      match on_configuration_changed {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidContentRes.Configuration = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidContentRes.Configuration::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidContentRes.Configuration::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onLowMemory()V" {
+      match on_low_memory {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  ComponentCallbacks::from_jobject(__proxy)
+}
+

@@ -173,3 +173,33 @@ pub fn[T : @JniRuntime.JavaObject] CharSequence::cast(obj : T) -> CharSequence? 
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `java.lang.CharSequence`.
+pub fn CharSequence::implement(length? : () -> Int raise?, char_at? : (Int) -> UInt16 raise?, sub_sequence~ : (Int, Int) -> CharSequence raise?) -> CharSequence raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"java/lang/CharSequence"], (__sig, __args) => {
+    if __sig == "length()I" {
+      match length {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_int(__cb()))
+        }
+      }
+    } else if __sig == "charAt(I)C" && __args.length() >= 1 {
+      match char_at {
+        None => Some(@JniRuntime.box_char((0 : UInt16)))
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          Some(@JniRuntime.box_char(__cb(__a0)))
+        }
+      }
+    } else if __sig == "subSequence(II)Ljava/lang/CharSequence;" && __args.length() >= 2 {
+      let __a0 = @JniRuntime.unbox_int(__args[0])
+      let __a1 = @JniRuntime.unbox_int(__args[1])
+      Some(sub_sequence(__a0, __a1).as_jobject())
+    } else {
+      None
+    }
+  })
+  CharSequence::from_jobject(__proxy)
+}
+

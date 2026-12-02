@@ -131,3 +131,28 @@ pub fn PrimitiveIterator_OfInt::iter(self : PrimitiveIterator_OfInt) -> Iter[@Ja
   })
 }
 
+///|
+/// Proxy implementing `java.util.PrimitiveIterator$OfInt`.
+pub fn PrimitiveIterator_OfInt::implement(next_int? : () -> Int raise?, has_next? : () -> Bool raise?) -> PrimitiveIterator_OfInt raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"java/util/PrimitiveIterator$OfInt"], (__sig, _args) => {
+    if __sig == "nextInt()I" {
+      match next_int {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_int(__cb()))
+        }
+      }
+    } else if __sig == "hasNext()Z" {
+      match has_next {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          Some(@JniRuntime.box_bool(__cb()))
+        }
+      }
+    } else {
+      None
+    }
+  })
+  PrimitiveIterator_OfInt::from_jobject(__proxy)
+}
+

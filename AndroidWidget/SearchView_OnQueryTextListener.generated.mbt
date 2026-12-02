@@ -85,3 +85,36 @@ pub fn[T : @JniRuntime.JavaObject] SearchView_OnQueryTextListener::cast(obj : T)
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.widget.SearchView$OnQueryTextListener`.
+pub fn SearchView_OnQueryTextListener::implement(on_query_text_submit? : (String?) -> Bool raise?, on_query_text_change? : (String?) -> Bool raise?) -> SearchView_OnQueryTextListener raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/widget/SearchView$OnQueryTextListener"], (__sig, __args) => {
+    if __sig == "onQueryTextSubmit(Ljava/lang/String;)Z" && __args.length() >= 1 {
+      match on_query_text_submit {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : String? = match __args[0] {
+            None => None
+            Some(obj) => Some(obj.as_string())
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0)))
+        }
+      }
+    } else if __sig == "onQueryTextChange(Ljava/lang/String;)Z" && __args.length() >= 1 {
+      match on_query_text_change {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : String? = match __args[0] {
+            None => None
+            Some(obj) => Some(obj.as_string())
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0)))
+        }
+      }
+    } else {
+      None
+    }
+  })
+  SearchView_OnQueryTextListener::from_jobject(__proxy)
+}
+

@@ -116,3 +116,31 @@ pub fn[T : @JniRuntime.JavaObject] Appendable::cast(obj : T) -> Appendable? {
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `java.lang.Appendable`.
+pub fn Appendable::implement(append~ : (CharSequence?) -> Appendable raise?, append_int_int~ : (CharSequence?, Int, Int) -> Appendable raise?, append_char~ : (UInt16) -> Appendable raise?) -> Appendable raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"java/lang/Appendable"], (__sig, __args) => {
+    if __sig == "append(Ljava/lang/CharSequence;)Ljava/lang/Appendable;" && __args.length() >= 1 {
+      let __a0 : CharSequence? = match __args[0] {
+        None => None
+        Some(obj) => Some(CharSequence::from_jobject(obj))
+      }
+      Some(append(__a0).as_jobject())
+    } else if __sig == "append(Ljava/lang/CharSequence;II)Ljava/lang/Appendable;" && __args.length() >= 3 {
+      let __a0 : CharSequence? = match __args[0] {
+        None => None
+        Some(obj) => Some(CharSequence::from_jobject(obj))
+      }
+      let __a1 = @JniRuntime.unbox_int(__args[1])
+      let __a2 = @JniRuntime.unbox_int(__args[2])
+      Some(append_int_int(__a0, __a1, __a2).as_jobject())
+    } else if __sig == "append(C)Ljava/lang/Appendable;" && __args.length() >= 1 {
+      let __a0 = @JniRuntime.unbox_char(__args[0])
+      Some(append_char(__a0).as_jobject())
+    } else {
+      None
+    }
+  })
+  Appendable::from_jobject(__proxy)
+}
+

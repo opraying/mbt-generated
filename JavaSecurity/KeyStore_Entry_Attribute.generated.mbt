@@ -72,3 +72,34 @@ pub fn[T : @JniRuntime.JavaObject] KeyStore_Entry_Attribute::cast(obj : T) -> Ke
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `java.security.KeyStore$Entry$Attribute`.
+pub fn KeyStore_Entry_Attribute::implement(name? : () -> String? raise?, value? : () -> String? raise?) -> KeyStore_Entry_Attribute raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"java/security/KeyStore$Entry$Attribute"], (__sig, _args) => {
+    if __sig == "getName()Ljava/lang/String;" {
+      match name {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__s) => @JniRuntime.jstring(__s)
+          }
+        }
+      }
+    } else if __sig == "getValue()Ljava/lang/String;" {
+      match value {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__s) => @JniRuntime.jstring(__s)
+          }
+        }
+      }
+    } else {
+      None
+    }
+  })
+  KeyStore_Entry_Attribute::from_jobject(__proxy)
+}
+

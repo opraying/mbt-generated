@@ -75,3 +75,30 @@ pub fn[T : @JniRuntime.JavaObject] Advanceable::cast(obj : T) -> Advanceable? {
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.widget.Advanceable`.
+pub fn Advanceable::implement(advance? : () -> Unit raise?, fyi_will_be_advanced_by_host_k_thx? : () -> Unit raise?) -> Advanceable raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/widget/Advanceable"], (__sig, _args) => {
+    if __sig == "advance()V" {
+      match advance {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else if __sig == "fyiWillBeAdvancedByHostKThx()V" {
+      match fyi_will_be_advanced_by_host_k_thx {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  Advanceable::from_jobject(__proxy)
+}
+

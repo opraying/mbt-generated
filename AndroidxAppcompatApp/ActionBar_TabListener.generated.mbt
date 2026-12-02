@@ -82,3 +82,62 @@ pub fn[T : @JniRuntime.JavaObject] ActionBar_TabListener::cast(obj : T) -> Actio
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `androidx.appcompat.app.ActionBar$TabListener`.
+pub fn ActionBar_TabListener::implement(on_tab_selected? : (ActionBar_Tab?, @AndroidxFragmentApp.FragmentTransaction?) -> Unit raise?, on_tab_unselected? : (ActionBar_Tab?, @AndroidxFragmentApp.FragmentTransaction?) -> Unit raise?, on_tab_reselected? : (ActionBar_Tab?, @AndroidxFragmentApp.FragmentTransaction?) -> Unit raise?) -> ActionBar_TabListener raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/appcompat/app/ActionBar$TabListener"], (__sig, __args) => {
+    if __sig == "onTabSelected(Landroidx/appcompat/app/ActionBar$Tab;Landroidx/fragment/app/FragmentTransaction;)V" && __args.length() >= 2 {
+      match on_tab_selected {
+        None => None
+        Some(__cb) => {
+          let __a0 : ActionBar_Tab? = match __args[0] {
+            None => None
+            Some(obj) => Some(ActionBar_Tab::from_jobject(obj))
+          }
+          let __a1 : @AndroidxFragmentApp.FragmentTransaction? = match __args[1] {
+            None => None
+            Some(obj) => Some(@AndroidxFragmentApp.FragmentTransaction::from_jobject(obj))
+          }
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "onTabUnselected(Landroidx/appcompat/app/ActionBar$Tab;Landroidx/fragment/app/FragmentTransaction;)V" && __args.length() >= 2 {
+      match on_tab_unselected {
+        None => None
+        Some(__cb) => {
+          let __a0 : ActionBar_Tab? = match __args[0] {
+            None => None
+            Some(obj) => Some(ActionBar_Tab::from_jobject(obj))
+          }
+          let __a1 : @AndroidxFragmentApp.FragmentTransaction? = match __args[1] {
+            None => None
+            Some(obj) => Some(@AndroidxFragmentApp.FragmentTransaction::from_jobject(obj))
+          }
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "onTabReselected(Landroidx/appcompat/app/ActionBar$Tab;Landroidx/fragment/app/FragmentTransaction;)V" && __args.length() >= 2 {
+      match on_tab_reselected {
+        None => None
+        Some(__cb) => {
+          let __a0 : ActionBar_Tab? = match __args[0] {
+            None => None
+            Some(obj) => Some(ActionBar_Tab::from_jobject(obj))
+          }
+          let __a1 : @AndroidxFragmentApp.FragmentTransaction? = match __args[1] {
+            None => None
+            Some(obj) => Some(@AndroidxFragmentApp.FragmentTransaction::from_jobject(obj))
+          }
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  ActionBar_TabListener::from_jobject(__proxy)
+}
+

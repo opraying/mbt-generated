@@ -93,3 +93,30 @@ pub fn[T : @JniRuntime.JavaObject] DialogInterface::cast(obj : T) -> DialogInter
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.content.DialogInterface`.
+pub fn DialogInterface::implement(cancel? : () -> Unit raise?, dismiss? : () -> Unit raise?) -> DialogInterface raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/content/DialogInterface"], (__sig, _args) => {
+    if __sig == "cancel()V" {
+      match cancel {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else if __sig == "dismiss()V" {
+      match dismiss {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  DialogInterface::from_jobject(__proxy)
+}
+

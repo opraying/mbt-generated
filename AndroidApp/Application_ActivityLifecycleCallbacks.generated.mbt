@@ -289,3 +289,130 @@ pub fn[T : @JniRuntime.JavaObject] Application_ActivityLifecycleCallbacks::cast(
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.app.Application$ActivityLifecycleCallbacks`.
+pub fn Application_ActivityLifecycleCallbacks::implement(on_activity_created? : (Activity, @AndroidOs.Bundle?) -> Unit raise?, on_activity_started? : (Activity) -> Unit raise?, on_activity_resumed? : (Activity) -> Unit raise?, on_activity_paused? : (Activity) -> Unit raise?, on_activity_stopped? : (Activity) -> Unit raise?, on_activity_save_instance_state? : (Activity, @AndroidOs.Bundle) -> Unit raise?, on_activity_destroyed? : (Activity) -> Unit raise?) -> Application_ActivityLifecycleCallbacks raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/app/Application$ActivityLifecycleCallbacks"], (__sig, __args) => {
+    if __sig == "onActivityCreated(Landroid/app/Activity;Landroid/os/Bundle;)V" && __args.length() >= 2 {
+      match on_activity_created {
+        None => None
+        Some(__cb) => {
+          let __a0 : Activity = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              Activity::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => Activity::from_jobject(obj)
+          }
+          let __a1 : @AndroidOs.Bundle? = match __args[1] {
+            None => None
+            Some(obj) => Some(@AndroidOs.Bundle::from_jobject(obj))
+          }
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "onActivityStarted(Landroid/app/Activity;)V" && __args.length() >= 1 {
+      match on_activity_started {
+        None => None
+        Some(__cb) => {
+          let __a0 : Activity = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              Activity::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => Activity::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onActivityResumed(Landroid/app/Activity;)V" && __args.length() >= 1 {
+      match on_activity_resumed {
+        None => None
+        Some(__cb) => {
+          let __a0 : Activity = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              Activity::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => Activity::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onActivityPaused(Landroid/app/Activity;)V" && __args.length() >= 1 {
+      match on_activity_paused {
+        None => None
+        Some(__cb) => {
+          let __a0 : Activity = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              Activity::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => Activity::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onActivityStopped(Landroid/app/Activity;)V" && __args.length() >= 1 {
+      match on_activity_stopped {
+        None => None
+        Some(__cb) => {
+          let __a0 : Activity = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              Activity::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => Activity::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onActivitySaveInstanceState(Landroid/app/Activity;Landroid/os/Bundle;)V" && __args.length() >= 2 {
+      match on_activity_save_instance_state {
+        None => None
+        Some(__cb) => {
+          let __a0 : Activity = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              Activity::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => Activity::from_jobject(obj)
+          }
+          let __a1 : @AndroidOs.Bundle = match __args[1] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidOs.Bundle::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidOs.Bundle::from_jobject(obj)
+          }
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "onActivityDestroyed(Landroid/app/Activity;)V" && __args.length() >= 1 {
+      match on_activity_destroyed {
+        None => None
+        Some(__cb) => {
+          let __a0 : Activity = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              Activity::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => Activity::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  Application_ActivityLifecycleCallbacks::from_jobject(__proxy)
+}
+

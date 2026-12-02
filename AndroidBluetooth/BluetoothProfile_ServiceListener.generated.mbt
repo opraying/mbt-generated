@@ -72,3 +72,36 @@ pub fn[T : @JniRuntime.JavaObject] BluetoothProfile_ServiceListener::cast(obj : 
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.bluetooth.BluetoothProfile$ServiceListener`.
+pub fn BluetoothProfile_ServiceListener::implement(on_service_connected? : (Int, BluetoothProfile?) -> Unit raise?, on_service_disconnected? : (Int) -> Unit raise?) -> BluetoothProfile_ServiceListener raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/bluetooth/BluetoothProfile$ServiceListener"], (__sig, __args) => {
+    if __sig == "onServiceConnected(ILandroid/bluetooth/BluetoothProfile;)V" && __args.length() >= 2 {
+      match on_service_connected {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          let __a1 : BluetoothProfile? = match __args[1] {
+            None => None
+            Some(obj) => Some(BluetoothProfile::from_jobject(obj))
+          }
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "onServiceDisconnected(I)V" && __args.length() >= 1 {
+      match on_service_disconnected {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  BluetoothProfile_ServiceListener::from_jobject(__proxy)
+}
+

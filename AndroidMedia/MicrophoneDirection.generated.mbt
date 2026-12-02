@@ -103,3 +103,30 @@ pub fn[T : @JniRuntime.JavaObject] MicrophoneDirection::cast(obj : T) -> Microph
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.media.MicrophoneDirection`.
+pub fn MicrophoneDirection::implement(set_preferred_microphone_direction? : (Int) -> Bool raise?, set_preferred_microphone_field_dimension? : (Float) -> Bool raise?) -> MicrophoneDirection raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/media/MicrophoneDirection"], (__sig, __args) => {
+    if __sig == "setPreferredMicrophoneDirection(I)Z" && __args.length() >= 1 {
+      match set_preferred_microphone_direction {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          Some(@JniRuntime.box_bool(__cb(__a0)))
+        }
+      }
+    } else if __sig == "setPreferredMicrophoneFieldDimension(F)Z" && __args.length() >= 1 {
+      match set_preferred_microphone_field_dimension {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_float(__args[0])
+          Some(@JniRuntime.box_bool(__cb(__a0)))
+        }
+      }
+    } else {
+      None
+    }
+  })
+  MicrophoneDirection::from_jobject(__proxy)
+}
+

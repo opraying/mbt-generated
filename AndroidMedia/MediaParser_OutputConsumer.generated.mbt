@@ -136,3 +136,87 @@ pub fn[T : @JniRuntime.JavaObject] MediaParser_OutputConsumer::cast(obj : T) -> 
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.media.MediaParser$OutputConsumer`.
+pub fn MediaParser_OutputConsumer::implement(on_seek_map_found? : (MediaParser_SeekMap) -> Unit raise?, on_track_count_found? : (Int) -> Unit raise?, on_track_data_found? : (Int, MediaParser_TrackData) -> Unit raise?, on_sample_data_found? : (Int, MediaParser_InputReader) -> Unit raise?, on_sample_completed? : (Int, Int64, Int, Int, Int, MediaCodec_CryptoInfo?) -> Unit raise?) -> MediaParser_OutputConsumer raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/media/MediaParser$OutputConsumer"], (__sig, __args) => {
+    if __sig == "onSeekMapFound(Landroid/media/MediaParser$SeekMap;)V" && __args.length() >= 1 {
+      match on_seek_map_found {
+        None => None
+        Some(__cb) => {
+          let __a0 : MediaParser_SeekMap = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              MediaParser_SeekMap::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => MediaParser_SeekMap::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onTrackCountFound(I)V" && __args.length() >= 1 {
+      match on_track_count_found {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onTrackDataFound(ILandroid/media/MediaParser$TrackData;)V" && __args.length() >= 2 {
+      match on_track_data_found {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          let __a1 : MediaParser_TrackData = match __args[1] {
+            None => {
+              @JniRuntime.abort_null()
+              MediaParser_TrackData::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => MediaParser_TrackData::from_jobject(obj)
+          }
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "onSampleDataFound(ILandroid/media/MediaParser$InputReader;)V" && __args.length() >= 2 {
+      match on_sample_data_found {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          let __a1 : MediaParser_InputReader = match __args[1] {
+            None => {
+              @JniRuntime.abort_null()
+              MediaParser_InputReader::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => MediaParser_InputReader::from_jobject(obj)
+          }
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "onSampleCompleted(IJIIILandroid/media/MediaCodec$CryptoInfo;)V" && __args.length() >= 6 {
+      match on_sample_completed {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          let __a1 = @JniRuntime.unbox_long(__args[1])
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          let __a3 = @JniRuntime.unbox_int(__args[3])
+          let __a4 = @JniRuntime.unbox_int(__args[4])
+          let __a5 : MediaCodec_CryptoInfo? = match __args[5] {
+            None => None
+            Some(obj) => Some(MediaCodec_CryptoInfo::from_jobject(obj))
+          }
+          __cb(__a0, __a1, __a2, __a3, __a4, __a5)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  MediaParser_OutputConsumer::from_jobject(__proxy)
+}
+

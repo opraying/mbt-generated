@@ -86,3 +86,57 @@ pub fn[T : @JniRuntime.JavaObject] WindowInsetsAnimationControlListenerCompat::c
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `androidx.core.view.WindowInsetsAnimationControlListenerCompat`.
+pub fn WindowInsetsAnimationControlListenerCompat::implement(on_ready? : (WindowInsetsAnimationControllerCompat, Int) -> Unit raise?, on_finished? : (WindowInsetsAnimationControllerCompat) -> Unit raise?, on_cancelled? : (WindowInsetsAnimationControllerCompat?) -> Unit raise?) -> WindowInsetsAnimationControlListenerCompat raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/core/view/WindowInsetsAnimationControlListenerCompat"], (__sig, __args) => {
+    if __sig == "onReady(Landroidx/core/view/WindowInsetsAnimationControllerCompat;I)V" && __args.length() >= 2 {
+      match on_ready {
+        None => None
+        Some(__cb) => {
+          let __a0 : WindowInsetsAnimationControllerCompat = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              WindowInsetsAnimationControllerCompat::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => WindowInsetsAnimationControllerCompat::from_jobject(obj)
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "onFinished(Landroidx/core/view/WindowInsetsAnimationControllerCompat;)V" && __args.length() >= 1 {
+      match on_finished {
+        None => None
+        Some(__cb) => {
+          let __a0 : WindowInsetsAnimationControllerCompat = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              WindowInsetsAnimationControllerCompat::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => WindowInsetsAnimationControllerCompat::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onCancelled(Landroidx/core/view/WindowInsetsAnimationControllerCompat;)V" && __args.length() >= 1 {
+      match on_cancelled {
+        None => None
+        Some(__cb) => {
+          let __a0 : WindowInsetsAnimationControllerCompat? = match __args[0] {
+            None => None
+            Some(obj) => Some(WindowInsetsAnimationControllerCompat::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  WindowInsetsAnimationControlListenerCompat::from_jobject(__proxy)
+}
+

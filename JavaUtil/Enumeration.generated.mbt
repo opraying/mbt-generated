@@ -111,3 +111,31 @@ pub fn[E : @JniRuntime.JavaObject] Enumeration::iter(self : Enumeration[E]) -> I
   })
 }
 
+///|
+/// Proxy implementing `java.util.Enumeration`.
+pub fn[E : @JniRuntime.JavaObject] Enumeration::implement(has_more_elements? : () -> Bool raise?, next_element? : () -> E? raise?) -> Enumeration[E] raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"java/util/Enumeration"], (__sig, _args) => {
+    if __sig == "hasMoreElements()Z" {
+      match has_more_elements {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          Some(@JniRuntime.box_bool(__cb()))
+        }
+      }
+    } else if __sig == "nextElement()Ljava/lang/Object;" {
+      match next_element {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else {
+      None
+    }
+  })
+  Enumeration::from_jobject(__proxy)
+}
+

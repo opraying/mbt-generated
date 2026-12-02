@@ -86,3 +86,44 @@ pub fn PublicKey::encoded(self : PublicKey) -> @JniRuntime.JByteArray? {
   self.as_key().encoded()
 }
 
+///|
+/// Proxy implementing `java.security.PublicKey`.
+pub fn PublicKey::implement(algorithm? : () -> String? raise?, format? : () -> String? raise?, encoded? : () -> @JniRuntime.JByteArray? raise?) -> PublicKey raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"java/security/PublicKey"], (__sig, _args) => {
+    if __sig == "getAlgorithm()Ljava/lang/String;" {
+      match algorithm {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__s) => @JniRuntime.jstring(__s)
+          }
+        }
+      }
+    } else if __sig == "getFormat()Ljava/lang/String;" {
+      match format {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__s) => @JniRuntime.jstring(__s)
+          }
+        }
+      }
+    } else if __sig == "getEncoded()[B" {
+      match encoded {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else {
+      None
+    }
+  })
+  PublicKey::from_jobject(__proxy)
+}
+

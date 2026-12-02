@@ -125,3 +125,48 @@ pub fn GetChars::code_points(self : GetChars) -> @JavaUtilStream.IntStream {
   self.as_char_sequence().code_points()
 }
 
+///|
+/// Proxy implementing `android.text.GetChars`.
+pub fn GetChars::implement(get_chars? : (Int, Int, @JniRuntime.JCharArray?, Int) -> Unit raise?, length? : () -> Int raise?, char_at? : (Int) -> UInt16 raise?, sub_sequence~ : (Int, Int) -> @JavaLang.CharSequence raise?) -> GetChars raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/text/GetChars"], (__sig, __args) => {
+    if __sig == "getChars(II[CI)V" && __args.length() >= 4 {
+      match get_chars {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          let __a2 : @JniRuntime.JCharArray? = match __args[2] {
+            None => None
+            Some(obj) => Some(@JniRuntime.JCharArray::from_jobject(obj))
+          }
+          let __a3 = @JniRuntime.unbox_int(__args[3])
+          __cb(__a0, __a1, __a2, __a3)
+          None
+        }
+      }
+    } else if __sig == "length()I" {
+      match length {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_int(__cb()))
+        }
+      }
+    } else if __sig == "charAt(I)C" && __args.length() >= 1 {
+      match char_at {
+        None => Some(@JniRuntime.box_char((0 : UInt16)))
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          Some(@JniRuntime.box_char(__cb(__a0)))
+        }
+      }
+    } else if __sig == "subSequence(II)Ljava/lang/CharSequence;" && __args.length() >= 2 {
+      let __a0 = @JniRuntime.unbox_int(__args[0])
+      let __a1 = @JniRuntime.unbox_int(__args[1])
+      Some(sub_sequence(__a0, __a1).as_jobject())
+    } else {
+      None
+    }
+  })
+  GetChars::from_jobject(__proxy)
+}
+

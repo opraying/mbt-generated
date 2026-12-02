@@ -96,3 +96,64 @@ pub fn[T : @JniRuntime.JavaObject] ActionBarOverlayLayout_ActionBarVisibilityCal
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `androidx.appcompat.widget.ActionBarOverlayLayout$ActionBarVisibilityCallback`.
+pub fn ActionBarOverlayLayout_ActionBarVisibilityCallback::implement(on_window_visibility_changed? : (Int) -> Unit raise?, show_for_system? : () -> Unit raise?, hide_for_system? : () -> Unit raise?, enable_content_animations? : (Bool) -> Unit raise?, on_content_scroll_started? : () -> Unit raise?, on_content_scroll_stopped? : () -> Unit raise?) -> ActionBarOverlayLayout_ActionBarVisibilityCallback raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/appcompat/widget/ActionBarOverlayLayout$ActionBarVisibilityCallback"], (__sig, __args) => {
+    if __sig == "onWindowVisibilityChanged(I)V" && __args.length() >= 1 {
+      match on_window_visibility_changed {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "showForSystem()V" {
+      match show_for_system {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else if __sig == "hideForSystem()V" {
+      match hide_for_system {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else if __sig == "enableContentAnimations(Z)V" && __args.length() >= 1 {
+      match enable_content_animations {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_bool(__args[0])
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onContentScrollStarted()V" {
+      match on_content_scroll_started {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else if __sig == "onContentScrollStopped()V" {
+      match on_content_scroll_stopped {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  ActionBarOverlayLayout_ActionBarVisibilityCallback::from_jobject(__proxy)
+}
+

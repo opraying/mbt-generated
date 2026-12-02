@@ -88,3 +88,42 @@ pub fn[T : @JniRuntime.JavaObject] DumpableContainer::cast(obj : T) -> DumpableC
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.util.DumpableContainer`.
+pub fn DumpableContainer::implement(add_dumpable? : (Dumpable) -> Bool raise?, remove_dumpable? : (Dumpable) -> Bool raise?) -> DumpableContainer raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/util/DumpableContainer"], (__sig, __args) => {
+    if __sig == "addDumpable(Landroid/util/Dumpable;)Z" && __args.length() >= 1 {
+      match add_dumpable {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : Dumpable = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              Dumpable::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => Dumpable::from_jobject(obj)
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0)))
+        }
+      }
+    } else if __sig == "removeDumpable(Landroid/util/Dumpable;)Z" && __args.length() >= 1 {
+      match remove_dumpable {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : Dumpable = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              Dumpable::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => Dumpable::from_jobject(obj)
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0)))
+        }
+      }
+    } else {
+      None
+    }
+  })
+  DumpableContainer::from_jobject(__proxy)
+}
+

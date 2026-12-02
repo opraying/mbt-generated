@@ -106,3 +106,86 @@ pub fn[T : @AndroidView.IsActionMode] AbsListView_MultiChoiceModeListener::on_de
   self.as_action_mode_callback().on_destroy_action_mode(mode)
 }
 
+///|
+/// Proxy implementing `android.widget.AbsListView$MultiChoiceModeListener`.
+pub fn AbsListView_MultiChoiceModeListener::implement(on_item_checked_state_changed? : (@AndroidView.ActionMode?, Int, Int64, Bool) -> Unit raise?, on_create_action_mode? : (@AndroidView.ActionMode?, @AndroidView.Menu?) -> Bool raise?, on_prepare_action_mode? : (@AndroidView.ActionMode?, @AndroidView.Menu?) -> Bool raise?, on_action_item_clicked? : (@AndroidView.ActionMode?, @AndroidView.MenuItem?) -> Bool raise?, on_destroy_action_mode? : (@AndroidView.ActionMode?) -> Unit raise?) -> AbsListView_MultiChoiceModeListener raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/widget/AbsListView$MultiChoiceModeListener"], (__sig, __args) => {
+    if __sig == "onItemCheckedStateChanged(Landroid/view/ActionMode;IJZ)V" && __args.length() >= 4 {
+      match on_item_checked_state_changed {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidView.ActionMode? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidView.ActionMode::from_jobject(obj))
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          let __a2 = @JniRuntime.unbox_long(__args[2])
+          let __a3 = @JniRuntime.unbox_bool(__args[3])
+          __cb(__a0, __a1, __a2, __a3)
+          None
+        }
+      }
+    } else if __sig == "onCreateActionMode(Landroid/view/ActionMode;Landroid/view/Menu;)Z" && __args.length() >= 2 {
+      match on_create_action_mode {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : @AndroidView.ActionMode? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidView.ActionMode::from_jobject(obj))
+          }
+          let __a1 : @AndroidView.Menu? = match __args[1] {
+            None => None
+            Some(obj) => Some(@AndroidView.Menu::from_jobject(obj))
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0, __a1)))
+        }
+      }
+    } else if __sig == "onPrepareActionMode(Landroid/view/ActionMode;Landroid/view/Menu;)Z" && __args.length() >= 2 {
+      match on_prepare_action_mode {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : @AndroidView.ActionMode? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidView.ActionMode::from_jobject(obj))
+          }
+          let __a1 : @AndroidView.Menu? = match __args[1] {
+            None => None
+            Some(obj) => Some(@AndroidView.Menu::from_jobject(obj))
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0, __a1)))
+        }
+      }
+    } else if __sig == "onActionItemClicked(Landroid/view/ActionMode;Landroid/view/MenuItem;)Z" && __args.length() >= 2 {
+      match on_action_item_clicked {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : @AndroidView.ActionMode? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidView.ActionMode::from_jobject(obj))
+          }
+          let __a1 : @AndroidView.MenuItem? = match __args[1] {
+            None => None
+            Some(obj) => Some(@AndroidView.MenuItem::from_jobject(obj))
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0, __a1)))
+        }
+      }
+    } else if __sig == "onDestroyActionMode(Landroid/view/ActionMode;)V" && __args.length() >= 1 {
+      match on_destroy_action_mode {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidView.ActionMode? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidView.ActionMode::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  AbsListView_MultiChoiceModeListener::from_jobject(__proxy)
+}
+

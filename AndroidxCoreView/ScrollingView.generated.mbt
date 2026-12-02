@@ -109,3 +109,56 @@ pub fn[T : @JniRuntime.JavaObject] ScrollingView::cast(obj : T) -> ScrollingView
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `androidx.core.view.ScrollingView`.
+pub fn ScrollingView::implement(compute_horizontal_scroll_range? : () -> Int raise?, compute_horizontal_scroll_offset? : () -> Int raise?, compute_horizontal_scroll_extent? : () -> Int raise?, compute_vertical_scroll_range? : () -> Int raise?, compute_vertical_scroll_offset? : () -> Int raise?, compute_vertical_scroll_extent? : () -> Int raise?) -> ScrollingView raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/core/view/ScrollingView"], (__sig, _args) => {
+    if __sig == "computeHorizontalScrollRange()I" {
+      match compute_horizontal_scroll_range {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_int(__cb()))
+        }
+      }
+    } else if __sig == "computeHorizontalScrollOffset()I" {
+      match compute_horizontal_scroll_offset {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_int(__cb()))
+        }
+      }
+    } else if __sig == "computeHorizontalScrollExtent()I" {
+      match compute_horizontal_scroll_extent {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_int(__cb()))
+        }
+      }
+    } else if __sig == "computeVerticalScrollRange()I" {
+      match compute_vertical_scroll_range {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_int(__cb()))
+        }
+      }
+    } else if __sig == "computeVerticalScrollOffset()I" {
+      match compute_vertical_scroll_offset {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_int(__cb()))
+        }
+      }
+    } else if __sig == "computeVerticalScrollExtent()I" {
+      match compute_vertical_scroll_extent {
+        None => Some(@JniRuntime.box_int(0))
+        Some(__cb) => {
+          Some(@JniRuntime.box_int(__cb()))
+        }
+      }
+    } else {
+      None
+    }
+  })
+  ScrollingView::from_jobject(__proxy)
+}
+

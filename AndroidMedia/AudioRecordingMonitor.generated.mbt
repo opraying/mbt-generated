@@ -102,3 +102,61 @@ pub fn[T : @JniRuntime.JavaObject] AudioRecordingMonitor::cast(obj : T) -> Audio
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.media.AudioRecordingMonitor`.
+pub fn AudioRecordingMonitor::implement(register_audio_recording_callback? : (@JavaUtilConcurrent.Executor, AudioManager_AudioRecordingCallback) -> Unit raise?, unregister_audio_recording_callback? : (AudioManager_AudioRecordingCallback) -> Unit raise?, active_recording_configuration? : () -> AudioRecordingConfiguration? raise?) -> AudioRecordingMonitor raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/media/AudioRecordingMonitor"], (__sig, __args) => {
+    if __sig == "registerAudioRecordingCallback(Ljava/util/concurrent/Executor;Landroid/media/AudioManager$AudioRecordingCallback;)V" && __args.length() >= 2 {
+      match register_audio_recording_callback {
+        None => None
+        Some(__cb) => {
+          let __a0 : @JavaUtilConcurrent.Executor = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              @JavaUtilConcurrent.Executor::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @JavaUtilConcurrent.Executor::from_jobject(obj)
+          }
+          let __a1 : AudioManager_AudioRecordingCallback = match __args[1] {
+            None => {
+              @JniRuntime.abort_null()
+              AudioManager_AudioRecordingCallback::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => AudioManager_AudioRecordingCallback::from_jobject(obj)
+          }
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "unregisterAudioRecordingCallback(Landroid/media/AudioManager$AudioRecordingCallback;)V" && __args.length() >= 1 {
+      match unregister_audio_recording_callback {
+        None => None
+        Some(__cb) => {
+          let __a0 : AudioManager_AudioRecordingCallback = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              AudioManager_AudioRecordingCallback::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => AudioManager_AudioRecordingCallback::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "getActiveRecordingConfiguration()Landroid/media/AudioRecordingConfiguration;" {
+      match active_recording_configuration {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else {
+      None
+    }
+  })
+  AudioRecordingMonitor::from_jobject(__proxy)
+}
+

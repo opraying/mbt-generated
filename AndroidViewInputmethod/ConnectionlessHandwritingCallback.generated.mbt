@@ -92,3 +92,38 @@ pub fn[T : @JniRuntime.JavaObject] ConnectionlessHandwritingCallback::cast(obj :
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.view.inputmethod.ConnectionlessHandwritingCallback`.
+pub fn ConnectionlessHandwritingCallback::implement(on_result? : (@JavaLang.CharSequence) -> Unit raise?, on_error? : (Int) -> Unit raise?) -> ConnectionlessHandwritingCallback raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/view/inputmethod/ConnectionlessHandwritingCallback"], (__sig, __args) => {
+    if __sig == "onResult(Ljava/lang/CharSequence;)V" && __args.length() >= 1 {
+      match on_result {
+        None => None
+        Some(__cb) => {
+          let __a0 : @JavaLang.CharSequence = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              @JavaLang.CharSequence::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @JavaLang.CharSequence::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onError(I)V" && __args.length() >= 1 {
+      match on_error {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  ConnectionlessHandwritingCallback::from_jobject(__proxy)
+}
+

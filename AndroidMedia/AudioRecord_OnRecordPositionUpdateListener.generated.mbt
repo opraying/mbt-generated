@@ -75,3 +75,38 @@ pub fn[T : @JniRuntime.JavaObject] AudioRecord_OnRecordPositionUpdateListener::c
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.media.AudioRecord$OnRecordPositionUpdateListener`.
+pub fn AudioRecord_OnRecordPositionUpdateListener::implement(on_marker_reached? : (AudioRecord?) -> Unit raise?, on_periodic_notification? : (AudioRecord?) -> Unit raise?) -> AudioRecord_OnRecordPositionUpdateListener raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/media/AudioRecord$OnRecordPositionUpdateListener"], (__sig, __args) => {
+    if __sig == "onMarkerReached(Landroid/media/AudioRecord;)V" && __args.length() >= 1 {
+      match on_marker_reached {
+        None => None
+        Some(__cb) => {
+          let __a0 : AudioRecord? = match __args[0] {
+            None => None
+            Some(obj) => Some(AudioRecord::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onPeriodicNotification(Landroid/media/AudioRecord;)V" && __args.length() >= 1 {
+      match on_periodic_notification {
+        None => None
+        Some(__cb) => {
+          let __a0 : AudioRecord? = match __args[0] {
+            None => None
+            Some(obj) => Some(AudioRecord::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  AudioRecord_OnRecordPositionUpdateListener::from_jobject(__proxy)
+}
+

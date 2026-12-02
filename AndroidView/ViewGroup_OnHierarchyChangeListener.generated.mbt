@@ -75,3 +75,46 @@ pub fn[T : @JniRuntime.JavaObject] ViewGroup_OnHierarchyChangeListener::cast(obj
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.view.ViewGroup$OnHierarchyChangeListener`.
+pub fn ViewGroup_OnHierarchyChangeListener::implement(on_child_view_added? : (View?, View?) -> Unit raise?, on_child_view_removed? : (View?, View?) -> Unit raise?) -> ViewGroup_OnHierarchyChangeListener raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/view/ViewGroup$OnHierarchyChangeListener"], (__sig, __args) => {
+    if __sig == "onChildViewAdded(Landroid/view/View;Landroid/view/View;)V" && __args.length() >= 2 {
+      match on_child_view_added {
+        None => None
+        Some(__cb) => {
+          let __a0 : View? = match __args[0] {
+            None => None
+            Some(obj) => Some(View::from_jobject(obj))
+          }
+          let __a1 : View? = match __args[1] {
+            None => None
+            Some(obj) => Some(View::from_jobject(obj))
+          }
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "onChildViewRemoved(Landroid/view/View;Landroid/view/View;)V" && __args.length() >= 2 {
+      match on_child_view_removed {
+        None => None
+        Some(__cb) => {
+          let __a0 : View? = match __args[0] {
+            None => None
+            Some(obj) => Some(View::from_jobject(obj))
+          }
+          let __a1 : View? = match __args[1] {
+            None => None
+            Some(obj) => Some(View::from_jobject(obj))
+          }
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  ViewGroup_OnHierarchyChangeListener::from_jobject(__proxy)
+}
+

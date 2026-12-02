@@ -144,3 +144,153 @@ pub fn[T : @JniRuntime.JavaObject] InputMethod::cast(obj : T) -> InputMethod? {
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.view.inputmethod.InputMethod`.
+pub fn InputMethod::implement(attach_token? : (@AndroidOs.IBinder?) -> Unit raise?, bind_input? : (InputBinding?) -> Unit raise?, unbind_input? : () -> Unit raise?, start_input? : (InputConnection?, EditorInfo?) -> Unit raise?, restart_input? : (InputConnection?, EditorInfo?) -> Unit raise?, create_session? : (InputMethod_SessionCallback?) -> Unit raise?, set_session_enabled? : (InputMethodSession?, Bool) -> Unit raise?, revoke_session? : (InputMethodSession?) -> Unit raise?, show_soft_input? : (Int, @AndroidOs.ResultReceiver?) -> Unit raise?, hide_soft_input? : (Int, @AndroidOs.ResultReceiver?) -> Unit raise?, change_input_method_subtype? : (InputMethodSubtype?) -> Unit raise?) -> InputMethod raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/view/inputmethod/InputMethod"], (__sig, __args) => {
+    if __sig == "attachToken(Landroid/os/IBinder;)V" && __args.length() >= 1 {
+      match attach_token {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidOs.IBinder? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidOs.IBinder::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "bindInput(Landroid/view/inputmethod/InputBinding;)V" && __args.length() >= 1 {
+      match bind_input {
+        None => None
+        Some(__cb) => {
+          let __a0 : InputBinding? = match __args[0] {
+            None => None
+            Some(obj) => Some(InputBinding::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "unbindInput()V" {
+      match unbind_input {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else if __sig == "startInput(Landroid/view/inputmethod/InputConnection;Landroid/view/inputmethod/EditorInfo;)V" && __args.length() >= 2 {
+      match start_input {
+        None => None
+        Some(__cb) => {
+          let __a0 : InputConnection? = match __args[0] {
+            None => None
+            Some(obj) => Some(InputConnection::from_jobject(obj))
+          }
+          let __a1 : EditorInfo? = match __args[1] {
+            None => None
+            Some(obj) => Some(EditorInfo::from_jobject(obj))
+          }
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "restartInput(Landroid/view/inputmethod/InputConnection;Landroid/view/inputmethod/EditorInfo;)V" && __args.length() >= 2 {
+      match restart_input {
+        None => None
+        Some(__cb) => {
+          let __a0 : InputConnection? = match __args[0] {
+            None => None
+            Some(obj) => Some(InputConnection::from_jobject(obj))
+          }
+          let __a1 : EditorInfo? = match __args[1] {
+            None => None
+            Some(obj) => Some(EditorInfo::from_jobject(obj))
+          }
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "createSession(Landroid/view/inputmethod/InputMethod$SessionCallback;)V" && __args.length() >= 1 {
+      match create_session {
+        None => None
+        Some(__cb) => {
+          let __a0 : InputMethod_SessionCallback? = match __args[0] {
+            None => None
+            Some(obj) => Some(InputMethod_SessionCallback::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "setSessionEnabled(Landroid/view/inputmethod/InputMethodSession;Z)V" && __args.length() >= 2 {
+      match set_session_enabled {
+        None => None
+        Some(__cb) => {
+          let __a0 : InputMethodSession? = match __args[0] {
+            None => None
+            Some(obj) => Some(InputMethodSession::from_jobject(obj))
+          }
+          let __a1 = @JniRuntime.unbox_bool(__args[1])
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "revokeSession(Landroid/view/inputmethod/InputMethodSession;)V" && __args.length() >= 1 {
+      match revoke_session {
+        None => None
+        Some(__cb) => {
+          let __a0 : InputMethodSession? = match __args[0] {
+            None => None
+            Some(obj) => Some(InputMethodSession::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "showSoftInput(ILandroid/os/ResultReceiver;)V" && __args.length() >= 2 {
+      match show_soft_input {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          let __a1 : @AndroidOs.ResultReceiver? = match __args[1] {
+            None => None
+            Some(obj) => Some(@AndroidOs.ResultReceiver::from_jobject(obj))
+          }
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "hideSoftInput(ILandroid/os/ResultReceiver;)V" && __args.length() >= 2 {
+      match hide_soft_input {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          let __a1 : @AndroidOs.ResultReceiver? = match __args[1] {
+            None => None
+            Some(obj) => Some(@AndroidOs.ResultReceiver::from_jobject(obj))
+          }
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "changeInputMethodSubtype(Landroid/view/inputmethod/InputMethodSubtype;)V" && __args.length() >= 1 {
+      match change_input_method_subtype {
+        None => None
+        Some(__cb) => {
+          let __a0 : InputMethodSubtype? = match __args[0] {
+            None => None
+            Some(obj) => Some(InputMethodSubtype::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  InputMethod::from_jobject(__proxy)
+}
+

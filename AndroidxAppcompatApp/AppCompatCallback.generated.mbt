@@ -86,3 +86,52 @@ pub fn[T : @JniRuntime.JavaObject] AppCompatCallback::cast(obj : T) -> AppCompat
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `androidx.appcompat.app.AppCompatCallback`.
+pub fn AppCompatCallback::implement(on_support_action_mode_started? : (@AndroidxAppcompatView.ActionMode?) -> Unit raise?, on_support_action_mode_finished? : (@AndroidxAppcompatView.ActionMode?) -> Unit raise?, on_window_starting_support_action_mode? : (@AndroidxAppcompatView.ActionMode_Callback?) -> @AndroidxAppcompatView.ActionMode? raise?) -> AppCompatCallback raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/appcompat/app/AppCompatCallback"], (__sig, __args) => {
+    if __sig == "onSupportActionModeStarted(Landroidx/appcompat/view/ActionMode;)V" && __args.length() >= 1 {
+      match on_support_action_mode_started {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidxAppcompatView.ActionMode? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidxAppcompatView.ActionMode::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onSupportActionModeFinished(Landroidx/appcompat/view/ActionMode;)V" && __args.length() >= 1 {
+      match on_support_action_mode_finished {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidxAppcompatView.ActionMode? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidxAppcompatView.ActionMode::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "onWindowStartingSupportActionMode(Landroidx/appcompat/view/ActionMode$Callback;)Landroidx/appcompat/view/ActionMode;" && __args.length() >= 1 {
+      match on_window_starting_support_action_mode {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidxAppcompatView.ActionMode_Callback? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidxAppcompatView.ActionMode_Callback::from_jobject(obj))
+          }
+          match __cb(__a0) {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else {
+      None
+    }
+  })
+  AppCompatCallback::from_jobject(__proxy)
+}
+

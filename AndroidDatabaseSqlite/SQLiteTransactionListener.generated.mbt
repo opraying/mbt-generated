@@ -78,3 +78,38 @@ pub fn[T : @JniRuntime.JavaObject] SQLiteTransactionListener::cast(obj : T) -> S
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.database.sqlite.SQLiteTransactionListener`.
+pub fn SQLiteTransactionListener::implement(on_begin? : () -> Unit raise?, on_commit? : () -> Unit raise?, on_rollback? : () -> Unit raise?) -> SQLiteTransactionListener raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/database/sqlite/SQLiteTransactionListener"], (__sig, _args) => {
+    if __sig == "onBegin()V" {
+      match on_begin {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else if __sig == "onCommit()V" {
+      match on_commit {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else if __sig == "onRollback()V" {
+      match on_rollback {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  SQLiteTransactionListener::from_jobject(__proxy)
+}
+

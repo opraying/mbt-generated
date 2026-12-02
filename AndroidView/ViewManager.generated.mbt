@@ -80,3 +80,58 @@ pub fn[T : @JniRuntime.JavaObject] ViewManager::cast(obj : T) -> ViewManager? {
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.view.ViewManager`.
+pub fn ViewManager::implement(add_view? : (View?, ViewGroup_LayoutParams?) -> Unit raise?, update_view_layout? : (View?, ViewGroup_LayoutParams?) -> Unit raise?, remove_view? : (View?) -> Unit raise?) -> ViewManager raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/view/ViewManager"], (__sig, __args) => {
+    if __sig == "addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V" && __args.length() >= 2 {
+      match add_view {
+        None => None
+        Some(__cb) => {
+          let __a0 : View? = match __args[0] {
+            None => None
+            Some(obj) => Some(View::from_jobject(obj))
+          }
+          let __a1 : ViewGroup_LayoutParams? = match __args[1] {
+            None => None
+            Some(obj) => Some(ViewGroup_LayoutParams::from_jobject(obj))
+          }
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "updateViewLayout(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V" && __args.length() >= 2 {
+      match update_view_layout {
+        None => None
+        Some(__cb) => {
+          let __a0 : View? = match __args[0] {
+            None => None
+            Some(obj) => Some(View::from_jobject(obj))
+          }
+          let __a1 : ViewGroup_LayoutParams? = match __args[1] {
+            None => None
+            Some(obj) => Some(ViewGroup_LayoutParams::from_jobject(obj))
+          }
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "removeView(Landroid/view/View;)V" && __args.length() >= 1 {
+      match remove_view {
+        None => None
+        Some(__cb) => {
+          let __a0 : View? = match __args[0] {
+            None => None
+            Some(obj) => Some(View::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  ViewManager::from_jobject(__proxy)
+}
+

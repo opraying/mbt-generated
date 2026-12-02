@@ -168,3 +168,104 @@ pub fn[T : @JniRuntime.JavaObject] NestedScrollingChild::cast(obj : T) -> Nested
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `androidx.core.view.NestedScrollingChild`.
+pub fn NestedScrollingChild::implement(set_nested_scrolling_enabled? : (Bool) -> Unit raise?, is_nested_scrolling_enabled? : () -> Bool raise?, start_nested_scroll? : (Int) -> Bool raise?, stop_nested_scroll? : () -> Unit raise?, has_nested_scrolling_parent? : () -> Bool raise?, dispatch_nested_scroll? : (Int, Int, Int, Int, @JniRuntime.JIntArray?) -> Bool raise?, dispatch_nested_pre_scroll? : (Int, Int, @JniRuntime.JIntArray?, @JniRuntime.JIntArray?) -> Bool raise?, dispatch_nested_fling? : (Float, Float, Bool) -> Bool raise?, dispatch_nested_pre_fling? : (Float, Float) -> Bool raise?) -> NestedScrollingChild raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/core/view/NestedScrollingChild"], (__sig, __args) => {
+    if __sig == "setNestedScrollingEnabled(Z)V" && __args.length() >= 1 {
+      match set_nested_scrolling_enabled {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_bool(__args[0])
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "isNestedScrollingEnabled()Z" {
+      match is_nested_scrolling_enabled {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          Some(@JniRuntime.box_bool(__cb()))
+        }
+      }
+    } else if __sig == "startNestedScroll(I)Z" && __args.length() >= 1 {
+      match start_nested_scroll {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          Some(@JniRuntime.box_bool(__cb(__a0)))
+        }
+      }
+    } else if __sig == "stopNestedScroll()V" {
+      match stop_nested_scroll {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else if __sig == "hasNestedScrollingParent()Z" {
+      match has_nested_scrolling_parent {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          Some(@JniRuntime.box_bool(__cb()))
+        }
+      }
+    } else if __sig == "dispatchNestedScroll(IIII[I)Z" && __args.length() >= 5 {
+      match dispatch_nested_scroll {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          let __a2 = @JniRuntime.unbox_int(__args[2])
+          let __a3 = @JniRuntime.unbox_int(__args[3])
+          let __a4 : @JniRuntime.JIntArray? = match __args[4] {
+            None => None
+            Some(obj) => Some(@JniRuntime.JIntArray::from_jobject(obj))
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0, __a1, __a2, __a3, __a4)))
+        }
+      }
+    } else if __sig == "dispatchNestedPreScroll(II[I[I)Z" && __args.length() >= 4 {
+      match dispatch_nested_pre_scroll {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          let __a2 : @JniRuntime.JIntArray? = match __args[2] {
+            None => None
+            Some(obj) => Some(@JniRuntime.JIntArray::from_jobject(obj))
+          }
+          let __a3 : @JniRuntime.JIntArray? = match __args[3] {
+            None => None
+            Some(obj) => Some(@JniRuntime.JIntArray::from_jobject(obj))
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0, __a1, __a2, __a3)))
+        }
+      }
+    } else if __sig == "dispatchNestedFling(FFZ)Z" && __args.length() >= 3 {
+      match dispatch_nested_fling {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_float(__args[0])
+          let __a1 = @JniRuntime.unbox_float(__args[1])
+          let __a2 = @JniRuntime.unbox_bool(__args[2])
+          Some(@JniRuntime.box_bool(__cb(__a0, __a1, __a2)))
+        }
+      }
+    } else if __sig == "dispatchNestedPreFling(FF)Z" && __args.length() >= 2 {
+      match dispatch_nested_pre_fling {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_float(__args[0])
+          let __a1 = @JniRuntime.unbox_float(__args[1])
+          Some(@JniRuntime.box_bool(__cb(__a0, __a1)))
+        }
+      }
+    } else {
+      None
+    }
+  })
+  NestedScrollingChild::from_jobject(__proxy)
+}
+

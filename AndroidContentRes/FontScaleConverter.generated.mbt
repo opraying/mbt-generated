@@ -129,3 +129,30 @@ pub fn[T : @JniRuntime.JavaObject] FontScaleConverter::cast(obj : T) -> FontScal
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.content.res.FontScaleConverter`.
+pub fn FontScaleConverter::implement(convert_sp_to_dp? : (Float) -> Float raise?, convert_dp_to_sp? : (Float) -> Float raise?) -> FontScaleConverter raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/content/res/FontScaleConverter"], (__sig, __args) => {
+    if __sig == "convertSpToDp(F)F" && __args.length() >= 1 {
+      match convert_sp_to_dp {
+        None => Some(@JniRuntime.box_float((0.0 : Float)))
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_float(__args[0])
+          Some(@JniRuntime.box_float(__cb(__a0)))
+        }
+      }
+    } else if __sig == "convertDpToSp(F)F" && __args.length() >= 1 {
+      match convert_dp_to_sp {
+        None => Some(@JniRuntime.box_float((0.0 : Float)))
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_float(__args[0])
+          Some(@JniRuntime.box_float(__cb(__a0)))
+        }
+      }
+    } else {
+      None
+    }
+  })
+  FontScaleConverter::from_jobject(__proxy)
+}
+

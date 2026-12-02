@@ -88,3 +88,45 @@ pub fn[W : @JniRuntime.JavaObject, T] DnsResolver_Callback::cast(obj : W) -> Dns
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.net.DnsResolver$Callback`.
+pub fn[T : @JniRuntime.JavaObject] DnsResolver_Callback::implement(on_answer? : (T, Int) -> Unit raise?, on_error? : (DnsResolver_DnsException) -> Unit raise?) -> DnsResolver_Callback[T] raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/net/DnsResolver$Callback"], (__sig, __args) => {
+    if __sig == "onAnswer(Ljava/lang/Object;I)V" && __args.length() >= 2 {
+      match on_answer {
+        None => None
+        Some(__cb) => {
+          let __a0 : T = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              T::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => T::from_jobject(obj)
+          }
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "onError(Landroid/net/DnsResolver$DnsException;)V" && __args.length() >= 1 {
+      match on_error {
+        None => None
+        Some(__cb) => {
+          let __a0 : DnsResolver_DnsException = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              DnsResolver_DnsException::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => DnsResolver_DnsException::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  DnsResolver_Callback::from_jobject(__proxy)
+}
+

@@ -192,3 +192,146 @@ pub fn[T : @JniRuntime.JavaObject] SurfaceHolder::cast(obj : T) -> SurfaceHolder
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.view.SurfaceHolder`.
+pub fn SurfaceHolder::implement(add_callback? : (SurfaceHolder_Callback?) -> Unit raise?, remove_callback? : (SurfaceHolder_Callback?) -> Unit raise?, is_creating? : () -> Bool raise?, set_type? : (Int) -> Unit raise?, set_fixed_size? : (Int, Int) -> Unit raise?, set_size_from_layout? : () -> Unit raise?, set_format? : (Int) -> Unit raise?, set_keep_screen_on? : (Bool) -> Unit raise?, lock_canvas? : () -> @AndroidGraphics.Canvas? raise?, lock_canvas_rect? : (@AndroidGraphics.Rect?) -> @AndroidGraphics.Canvas? raise?, unlock_canvas_and_post? : (@AndroidGraphics.Canvas?) -> Unit raise?, surface_frame? : () -> @AndroidGraphics.Rect? raise?, surface? : () -> Surface? raise?) -> SurfaceHolder raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/view/SurfaceHolder"], (__sig, __args) => {
+    if __sig == "addCallback(Landroid/view/SurfaceHolder$Callback;)V" && __args.length() >= 1 {
+      match add_callback {
+        None => None
+        Some(__cb) => {
+          let __a0 : SurfaceHolder_Callback? = match __args[0] {
+            None => None
+            Some(obj) => Some(SurfaceHolder_Callback::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "removeCallback(Landroid/view/SurfaceHolder$Callback;)V" && __args.length() >= 1 {
+      match remove_callback {
+        None => None
+        Some(__cb) => {
+          let __a0 : SurfaceHolder_Callback? = match __args[0] {
+            None => None
+            Some(obj) => Some(SurfaceHolder_Callback::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "isCreating()Z" {
+      match is_creating {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          Some(@JniRuntime.box_bool(__cb()))
+        }
+      }
+    } else if __sig == "setType(I)V" && __args.length() >= 1 {
+      match set_type {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "setFixedSize(II)V" && __args.length() >= 2 {
+      match set_fixed_size {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          let __a1 = @JniRuntime.unbox_int(__args[1])
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "setSizeFromLayout()V" {
+      match set_size_from_layout {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else if __sig == "setFormat(I)V" && __args.length() >= 1 {
+      match set_format {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "setKeepScreenOn(Z)V" && __args.length() >= 1 {
+      match set_keep_screen_on {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_bool(__args[0])
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "lockCanvas()Landroid/graphics/Canvas;" {
+      match lock_canvas {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else if __sig == "lockCanvas(Landroid/graphics/Rect;)Landroid/graphics/Canvas;" && __args.length() >= 1 {
+      match lock_canvas_rect {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidGraphics.Rect? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidGraphics.Rect::from_jobject(obj))
+          }
+          match __cb(__a0) {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else if __sig == "unlockCanvasAndPost(Landroid/graphics/Canvas;)V" && __args.length() >= 1 {
+      match unlock_canvas_and_post {
+        None => None
+        Some(__cb) => {
+          let __a0 : @AndroidGraphics.Canvas? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidGraphics.Canvas::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "getSurfaceFrame()Landroid/graphics/Rect;" {
+      match surface_frame {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else if __sig == "getSurface()Landroid/view/Surface;" {
+      match surface {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else {
+      None
+    }
+  })
+  SurfaceHolder::from_jobject(__proxy)
+}
+

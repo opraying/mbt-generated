@@ -91,3 +91,66 @@ pub fn[T : @JniRuntime.JavaObject] RecyclerView_OnItemTouchListener::cast(obj : 
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `androidx.recyclerview.widget.RecyclerView$OnItemTouchListener`.
+pub fn RecyclerView_OnItemTouchListener::implement(on_intercept_touch_event? : (RecyclerView, @AndroidView.MotionEvent) -> Bool raise?, on_touch_event? : (RecyclerView, @AndroidView.MotionEvent) -> Unit raise?, on_request_disallow_intercept_touch_event? : (Bool) -> Unit raise?) -> RecyclerView_OnItemTouchListener raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/recyclerview/widget/RecyclerView$OnItemTouchListener"], (__sig, __args) => {
+    if __sig == "onInterceptTouchEvent(Landroidx/recyclerview/widget/RecyclerView;Landroid/view/MotionEvent;)Z" && __args.length() >= 2 {
+      match on_intercept_touch_event {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : RecyclerView = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              RecyclerView::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => RecyclerView::from_jobject(obj)
+          }
+          let __a1 : @AndroidView.MotionEvent = match __args[1] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidView.MotionEvent::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidView.MotionEvent::from_jobject(obj)
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0, __a1)))
+        }
+      }
+    } else if __sig == "onTouchEvent(Landroidx/recyclerview/widget/RecyclerView;Landroid/view/MotionEvent;)V" && __args.length() >= 2 {
+      match on_touch_event {
+        None => None
+        Some(__cb) => {
+          let __a0 : RecyclerView = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              RecyclerView::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => RecyclerView::from_jobject(obj)
+          }
+          let __a1 : @AndroidView.MotionEvent = match __args[1] {
+            None => {
+              @JniRuntime.abort_null()
+              @AndroidView.MotionEvent::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => @AndroidView.MotionEvent::from_jobject(obj)
+          }
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "onRequestDisallowInterceptTouchEvent(Z)V" && __args.length() >= 1 {
+      match on_request_disallow_intercept_touch_event {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_bool(__args[0])
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  RecyclerView_OnItemTouchListener::from_jobject(__proxy)
+}
+

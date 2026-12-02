@@ -449,3 +449,80 @@ pub fn[T : IsView] WindowManager::remove_view(self : WindowManager, view : T) ->
   self.as_view_manager().remove_view(view)
 }
 
+///|
+/// Proxy implementing `android.view.WindowManager`.
+pub fn WindowManager::implement(default_display? : () -> Display? raise?, remove_view_immediate? : (View?) -> Unit raise?, add_view? : (View?, ViewGroup_LayoutParams?) -> Unit raise?, update_view_layout? : (View?, ViewGroup_LayoutParams?) -> Unit raise?, remove_view? : (View?) -> Unit raise?) -> WindowManager raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/view/WindowManager"], (__sig, __args) => {
+    if __sig == "getDefaultDisplay()Landroid/view/Display;" {
+      match default_display {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else if __sig == "removeViewImmediate(Landroid/view/View;)V" && __args.length() >= 1 {
+      match remove_view_immediate {
+        None => None
+        Some(__cb) => {
+          let __a0 : View? = match __args[0] {
+            None => None
+            Some(obj) => Some(View::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V" && __args.length() >= 2 {
+      match add_view {
+        None => None
+        Some(__cb) => {
+          let __a0 : View? = match __args[0] {
+            None => None
+            Some(obj) => Some(View::from_jobject(obj))
+          }
+          let __a1 : ViewGroup_LayoutParams? = match __args[1] {
+            None => None
+            Some(obj) => Some(ViewGroup_LayoutParams::from_jobject(obj))
+          }
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "updateViewLayout(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V" && __args.length() >= 2 {
+      match update_view_layout {
+        None => None
+        Some(__cb) => {
+          let __a0 : View? = match __args[0] {
+            None => None
+            Some(obj) => Some(View::from_jobject(obj))
+          }
+          let __a1 : ViewGroup_LayoutParams? = match __args[1] {
+            None => None
+            Some(obj) => Some(ViewGroup_LayoutParams::from_jobject(obj))
+          }
+          __cb(__a0, __a1)
+          None
+        }
+      }
+    } else if __sig == "removeView(Landroid/view/View;)V" && __args.length() >= 1 {
+      match remove_view {
+        None => None
+        Some(__cb) => {
+          let __a0 : View? = match __args[0] {
+            None => None
+            Some(obj) => Some(View::from_jobject(obj))
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  WindowManager::from_jobject(__proxy)
+}
+

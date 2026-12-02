@@ -117,3 +117,57 @@ pub fn[T : @JniRuntime.JavaObject] WatchService::cast(obj : T) -> WatchService? 
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `java.nio.file.WatchService`.
+pub fn WatchService::implement(close? : () -> Unit raise?, poll? : () -> WatchKey? raise?, poll_long_time_unit? : (Int64, @JavaUtilConcurrent.TimeUnit?) -> WatchKey? raise?, take? : () -> WatchKey? raise?) -> WatchService raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"java/nio/file/WatchService"], (__sig, __args) => {
+    if __sig == "close()V" {
+      match close {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else if __sig == "poll()Ljava/nio/file/WatchKey;" {
+      match poll {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else if __sig == "poll(JLjava/util/concurrent/TimeUnit;)Ljava/nio/file/WatchKey;" && __args.length() >= 2 {
+      match poll_long_time_unit {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_long(__args[0])
+          let __a1 : @JavaUtilConcurrent.TimeUnit? = match __args[1] {
+            None => None
+            Some(obj) => Some(@JavaUtilConcurrent.TimeUnit::from_jobject(obj))
+          }
+          match __cb(__a0, __a1) {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else if __sig == "take()Ljava/nio/file/WatchKey;" {
+      match take {
+        None => None
+        Some(__cb) => {
+          match __cb() {
+            None => None
+            Some(__v) => Some(__v.as_jobject())
+          }
+        }
+      }
+    } else {
+      None
+    }
+  })
+  WatchService::from_jobject(__proxy)
+}
+

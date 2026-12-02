@@ -84,3 +84,57 @@ pub fn[T : @JniRuntime.JavaObject] ScaleGestureDetector_OnScaleGestureListener::
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.view.ScaleGestureDetector$OnScaleGestureListener`.
+pub fn ScaleGestureDetector_OnScaleGestureListener::implement(on_scale? : (ScaleGestureDetector) -> Bool raise?, on_scale_begin? : (ScaleGestureDetector) -> Bool raise?, on_scale_end? : (ScaleGestureDetector) -> Unit raise?) -> ScaleGestureDetector_OnScaleGestureListener raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/view/ScaleGestureDetector$OnScaleGestureListener"], (__sig, __args) => {
+    if __sig == "onScale(Landroid/view/ScaleGestureDetector;)Z" && __args.length() >= 1 {
+      match on_scale {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : ScaleGestureDetector = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              ScaleGestureDetector::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => ScaleGestureDetector::from_jobject(obj)
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0)))
+        }
+      }
+    } else if __sig == "onScaleBegin(Landroid/view/ScaleGestureDetector;)Z" && __args.length() >= 1 {
+      match on_scale_begin {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : ScaleGestureDetector = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              ScaleGestureDetector::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => ScaleGestureDetector::from_jobject(obj)
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0)))
+        }
+      }
+    } else if __sig == "onScaleEnd(Landroid/view/ScaleGestureDetector;)V" && __args.length() >= 1 {
+      match on_scale_end {
+        None => None
+        Some(__cb) => {
+          let __a0 : ScaleGestureDetector = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              ScaleGestureDetector::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => ScaleGestureDetector::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  ScaleGestureDetector_OnScaleGestureListener::from_jobject(__proxy)
+}
+

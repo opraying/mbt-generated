@@ -100,3 +100,46 @@ pub fn[T : @JniRuntime.JavaObject] SplashScreen::cast(obj : T) -> SplashScreen? 
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.window.SplashScreen`.
+pub fn SplashScreen::implement(set_on_exit_animation_listener? : (SplashScreen_OnExitAnimationListener) -> Unit raise?, clear_on_exit_animation_listener? : () -> Unit raise?, set_splash_screen_theme? : (Int) -> Unit raise?) -> SplashScreen raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/window/SplashScreen"], (__sig, __args) => {
+    if __sig == "setOnExitAnimationListener(Landroid/window/SplashScreen$OnExitAnimationListener;)V" && __args.length() >= 1 {
+      match set_on_exit_animation_listener {
+        None => None
+        Some(__cb) => {
+          let __a0 : SplashScreen_OnExitAnimationListener = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              SplashScreen_OnExitAnimationListener::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => SplashScreen_OnExitAnimationListener::from_jobject(obj)
+          }
+          __cb(__a0)
+          None
+        }
+      }
+    } else if __sig == "clearOnExitAnimationListener()V" {
+      match clear_on_exit_animation_listener {
+        None => None
+        Some(__cb) => {
+          __cb()
+          None
+        }
+      }
+    } else if __sig == "setSplashScreenTheme(I)V" && __args.length() >= 1 {
+      match set_splash_screen_theme {
+        None => None
+        Some(__cb) => {
+          let __a0 = @JniRuntime.unbox_int(__args[0])
+          __cb(__a0)
+          None
+        }
+      }
+    } else {
+      None
+    }
+  })
+  SplashScreen::from_jobject(__proxy)
+}
+

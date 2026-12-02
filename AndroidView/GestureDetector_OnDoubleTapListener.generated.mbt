@@ -85,3 +85,56 @@ pub fn[T : @JniRuntime.JavaObject] GestureDetector_OnDoubleTapListener::cast(obj
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `android.view.GestureDetector$OnDoubleTapListener`.
+pub fn GestureDetector_OnDoubleTapListener::implement(on_single_tap_confirmed? : (MotionEvent) -> Bool raise?, on_double_tap? : (MotionEvent) -> Bool raise?, on_double_tap_event? : (MotionEvent) -> Bool raise?) -> GestureDetector_OnDoubleTapListener raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"android/view/GestureDetector$OnDoubleTapListener"], (__sig, __args) => {
+    if __sig == "onSingleTapConfirmed(Landroid/view/MotionEvent;)Z" && __args.length() >= 1 {
+      match on_single_tap_confirmed {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : MotionEvent = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              MotionEvent::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => MotionEvent::from_jobject(obj)
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0)))
+        }
+      }
+    } else if __sig == "onDoubleTap(Landroid/view/MotionEvent;)Z" && __args.length() >= 1 {
+      match on_double_tap {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : MotionEvent = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              MotionEvent::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => MotionEvent::from_jobject(obj)
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0)))
+        }
+      }
+    } else if __sig == "onDoubleTapEvent(Landroid/view/MotionEvent;)Z" && __args.length() >= 1 {
+      match on_double_tap_event {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : MotionEvent = match __args[0] {
+            None => {
+              @JniRuntime.abort_null()
+              MotionEvent::from_jobject(@JniRuntime.null_object())
+            }
+            Some(obj) => MotionEvent::from_jobject(obj)
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0)))
+        }
+      }
+    } else {
+      None
+    }
+  })
+  GestureDetector_OnDoubleTapListener::from_jobject(__proxy)
+}
+

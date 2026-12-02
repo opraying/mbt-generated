@@ -77,3 +77,36 @@ pub fn[T : @JniRuntime.JavaObject] MenuItemCompat_OnActionExpandListener::cast(o
   @JniRuntime.cast(obj.as_jobject())
 }
 
+///|
+/// Proxy implementing `androidx.core.view.MenuItemCompat$OnActionExpandListener`.
+pub fn MenuItemCompat_OnActionExpandListener::implement(on_menu_item_action_expand? : (@AndroidView.MenuItem?) -> Bool raise?, on_menu_item_action_collapse? : (@AndroidView.MenuItem?) -> Bool raise?) -> MenuItemCompat_OnActionExpandListener raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/core/view/MenuItemCompat$OnActionExpandListener"], (__sig, __args) => {
+    if __sig == "onMenuItemActionExpand(Landroid/view/MenuItem;)Z" && __args.length() >= 1 {
+      match on_menu_item_action_expand {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : @AndroidView.MenuItem? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidView.MenuItem::from_jobject(obj))
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0)))
+        }
+      }
+    } else if __sig == "onMenuItemActionCollapse(Landroid/view/MenuItem;)Z" && __args.length() >= 1 {
+      match on_menu_item_action_collapse {
+        None => Some(@JniRuntime.box_bool(false))
+        Some(__cb) => {
+          let __a0 : @AndroidView.MenuItem? = match __args[0] {
+            None => None
+            Some(obj) => Some(@AndroidView.MenuItem::from_jobject(obj))
+          }
+          Some(@JniRuntime.box_bool(__cb(__a0)))
+        }
+      }
+    } else {
+      None
+    }
+  })
+  MenuItemCompat_OnActionExpandListener::from_jobject(__proxy)
+}
+
