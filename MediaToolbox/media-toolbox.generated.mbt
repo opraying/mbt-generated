@@ -34,7 +34,7 @@ pub fn mt_audio_processing_tap_get_type_id() -> UInt64 {
 ///|
 #borrow(allocator, callbacks)
 extern "C" fn objc2_ffi_mt_audio_processing_tap_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   callbacks : @Objc2Runtime.Ptr,
   flags : Int32,
 ) -> MTAudioProcessingTap = "objc2_MTAudioProcessingTapCreate"
@@ -66,13 +66,17 @@ extern "C" fn objc2_ffi_mt_audio_processing_tap_create(
 ///
 /// Docs: https://developer.apple.com/documentation/mediatoolbox/mtaudioprocessingtapcreate(_:_:_:_:)
 fn objc2_st_mt_audio_processing_tap_create(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   callbacks : @Objc2Runtime.Ptr,
   flags : UInt32,
 ) -> @Objc2Runtime.CFRetained[MTAudioProcessingTap]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_mt_audio_processing_tap_create(
-      allocator,
+      objc2_allocator_raw,
       callbacks,
       flags.reinterpret_as_int(),
     ),
@@ -81,14 +85,15 @@ fn objc2_st_mt_audio_processing_tap_create(
 
 ///|
 /// Raw form of `mt_audio_processing_tap_create`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] mt_audio_processing_tap_create_status(
-  allocator : S,
+pub fn mt_audio_processing_tap_create_status(
+  allocator? : @CoreFoundation.CFAllocator,
   callbacks : @Objc2Runtime.Ptr,
   flags : UInt32,
 ) -> (Int32, @Objc2Runtime.CFRetained[MTAudioProcessingTap]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_mt_audio_processing_tap_create(
-    allocator, callbacks, flags,
+    allocator?,
+    callbacks,
+    flags,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -121,14 +126,15 @@ pub fn[S : @Objc2Runtime.IsCFType] mt_audio_processing_tap_create_status(
 /// Docs: https://developer.apple.com/documentation/mediatoolbox/mtaudioprocessingtapcreate(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `mt_audio_processing_tap_create_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] mt_audio_processing_tap_create(
-  allocator : S,
+pub fn mt_audio_processing_tap_create(
+  allocator? : @CoreFoundation.CFAllocator,
   callbacks : @Objc2Runtime.Ptr,
   flags : UInt32,
 ) -> @Objc2Runtime.CFRetained[MTAudioProcessingTap]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = mt_audio_processing_tap_create_status(
-    allocator, callbacks, flags,
+    allocator?,
+    callbacks,
+    flags,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -137,7 +143,7 @@ pub fn[S : @Objc2Runtime.IsCFType] mt_audio_processing_tap_create(
 ///|
 #borrow(allocator, callbacks, preferred_format)
 extern "C" fn objc2_ffi_mt_audio_processing_tap_create_with_preferred_format(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   callbacks : @Objc2Runtime.Ptr,
   flags : Int32,
   preferred_format : @CoreMedia.CMAudioFormatDescription,
@@ -175,18 +181,22 @@ extern "C" fn objc2_ffi_mt_audio_processing_tap_create_with_preferred_format(
 ///
 /// Docs: https://developer.apple.com/documentation/mediatoolbox/mtaudioprocessingtapcreatewithpreferredformat(_:_:_:_:_:)
 fn objc2_st_mt_audio_processing_tap_create_with_preferred_format(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   callbacks : @Objc2Runtime.Ptr,
   flags : UInt32,
   preferred_format : @CoreMedia.CMAudioFormatDescription?,
 ) -> @Objc2Runtime.CFRetained[MTAudioProcessingTap]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_preferred_format_raw = match preferred_format {
     Some(v) => v
     None => @CoreMedia.null_cmaudioformatdescription()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_mt_audio_processing_tap_create_with_preferred_format(
-      allocator,
+      objc2_allocator_raw,
       callbacks,
       flags.reinterpret_as_int(),
       objc2_preferred_format_raw,
@@ -196,13 +206,12 @@ fn objc2_st_mt_audio_processing_tap_create_with_preferred_format(
 
 ///|
 /// Raw form of `mt_audio_processing_tap_create_with_preferred_format`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] mt_audio_processing_tap_create_with_preferred_format_status(
-  allocator : S,
+pub fn mt_audio_processing_tap_create_with_preferred_format_status(
+  allocator? : @CoreFoundation.CFAllocator,
   callbacks : @Objc2Runtime.Ptr,
   flags : UInt32,
   preferred_format : @CoreMedia.CMAudioFormatDescription?,
 ) -> (Int32, @Objc2Runtime.CFRetained[MTAudioProcessingTap]?) raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "mt_audio_processing_tap_create_with_preferred_format_status", b"MTAudioProcessingTapCreateWithPreferredFormat",
   )
@@ -211,7 +220,10 @@ pub fn[S : @Objc2Runtime.IsCFType] mt_audio_processing_tap_create_with_preferred
     270000, 0, 270000, 270000,
   )
   let objc2_v = objc2_st_mt_audio_processing_tap_create_with_preferred_format(
-    allocator, callbacks, flags, preferred_format,
+    allocator?,
+    callbacks,
+    flags,
+    preferred_format,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -249,13 +261,12 @@ pub fn[S : @Objc2Runtime.IsCFType] mt_audio_processing_tap_create_with_preferred
 /// Docs: https://developer.apple.com/documentation/mediatoolbox/mtaudioprocessingtapcreatewithpreferredformat(_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `mt_audio_processing_tap_create_with_preferred_format_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] mt_audio_processing_tap_create_with_preferred_format(
-  allocator : S,
+pub fn mt_audio_processing_tap_create_with_preferred_format(
+  allocator? : @CoreFoundation.CFAllocator,
   callbacks : @Objc2Runtime.Ptr,
   flags : UInt32,
   preferred_format : @CoreMedia.CMAudioFormatDescription?,
 ) -> @Objc2Runtime.CFRetained[MTAudioProcessingTap]? raise {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "mt_audio_processing_tap_create_with_preferred_format", b"MTAudioProcessingTapCreateWithPreferredFormat",
   )
@@ -264,7 +275,10 @@ pub fn[S : @Objc2Runtime.IsCFType] mt_audio_processing_tap_create_with_preferred
     0, 270000, 270000,
   )
   let (objc2_s, objc2_v) = mt_audio_processing_tap_create_with_preferred_format_status(
-    allocator, callbacks, flags, preferred_format,
+    allocator?,
+    callbacks,
+    flags,
+    preferred_format,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v

@@ -7099,7 +7099,7 @@ void objc2_ar_session_stop(void *session) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ar_session_copy_data_providers(void *session) {
-  return objc2_wrap_returned(ar_session_copy_data_providers(objc2_unwrap(session)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(ar_session_copy_data_providers(objc2_unwrap(session)), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -7183,7 +7183,7 @@ void *objc2_ar_accessory_get_name(void *accessory) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ar_accessory_copy_location_names(void *accessory) {
-  return objc2_wrap_returned(ar_accessory_copy_location_names(objc2_unwrap(accessory)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(ar_accessory_copy_location_names(objc2_unwrap(accessory)), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -7832,7 +7832,7 @@ void *objc2_ar_barcode_anchor_get_payload_string_value(void *barcode_anchor) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ar_barcode_anchor_copy_payload_data(void *barcode_anchor) {
-  return objc2_wrap_returned(ar_barcode_anchor_copy_payload_data(objc2_unwrap(barcode_anchor)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(ar_barcode_anchor_copy_payload_data(objc2_unwrap(barcode_anchor)), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -8231,7 +8231,7 @@ int64_t objc2_ar_camera_video_format_get_camera_rectification_type(void *video_f
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ar_camera_video_format_copy_supported_video_formats(int64_t camera_type, int32_t camera_position) {
-  return objc2_wrap_returned(ar_camera_video_format_copy_supported_video_formats(camera_type, camera_position), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(ar_camera_video_format_copy_supported_video_formats(camera_type, camera_position), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -10503,7 +10503,7 @@ void *objc2_ar_reference_images_create(void) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ar_reference_images_load_reference_images_in_group(void *group_name, void *bundle) {
-  return objc2_wrap_returned(ar_reference_images_load_reference_images_in_group(group_name, bundle), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_returned(ar_reference_images_load_reference_images_in_group(group_name, bundle), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -10569,7 +10569,7 @@ void objc2_ar_image_tracking_provider_set_update_handler_f(void *image_tracking_
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ar_image_tracking_provider_copy_all_image_anchors(void *image_tracking_provider) {
-  return objc2_wrap_returned(ar_image_tracking_provider_copy_all_image_anchors(objc2_unwrap(image_tracking_provider)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(ar_image_tracking_provider_copy_all_image_anchors(objc2_unwrap(image_tracking_provider)), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -11213,7 +11213,7 @@ void objc2_ar_object_tracking_provider_set_update_handler_f(void *object_trackin
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ar_object_tracking_provider_copy_all_object_anchors(void *object_tracking_provider) {
-  return objc2_wrap_returned(ar_object_tracking_provider_copy_all_object_anchors(objc2_unwrap(object_tracking_provider)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(ar_object_tracking_provider_copy_all_object_anchors(objc2_unwrap(object_tracking_provider)), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -11669,7 +11669,7 @@ void objc2_ar_scene_reconstruction_provider_set_update_handler_f(void *scene_rec
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ar_scene_reconstruction_provider_copy_all_mesh_anchors(void *scene_reconstruction_provider) {
-  return objc2_wrap_returned(ar_scene_reconstruction_provider_copy_all_mesh_anchors(objc2_unwrap(scene_reconstruction_provider)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(ar_scene_reconstruction_provider_copy_all_mesh_anchors(objc2_unwrap(scene_reconstruction_provider)), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -12170,7 +12170,7 @@ void objc2_ar_plane_detection_provider_set_update_handler_f(void *plane_detectio
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ar_plane_detection_provider_copy_all_plane_anchors(void *plane_detection_provider) {
-  return objc2_wrap_returned(ar_plane_detection_provider_copy_all_plane_anchors(objc2_unwrap(plane_detection_provider)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(ar_plane_detection_provider_copy_all_plane_anchors(objc2_unwrap(plane_detection_provider)), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -12516,13 +12516,13 @@ void objc2_ar_room_tracking_provider_set_update_handler_f(void *room_tracking_pr
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ar_room_tracking_provider_copy_current_room_anchor(void *room_tracking_provider) {
-  return objc2_wrap_returned(ar_room_tracking_provider_copy_current_room_anchor(objc2_unwrap(room_tracking_provider)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(ar_room_tracking_provider_copy_current_room_anchor(objc2_unwrap(room_tracking_provider)), OBJC2_FAMILY_NEW);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ar_room_tracking_provider_copy_all_room_anchors(void *room_tracking_provider) {
-  return objc2_wrap_returned(ar_room_tracking_provider_copy_all_room_anchors(objc2_unwrap(room_tracking_provider)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(ar_room_tracking_provider_copy_all_room_anchors(objc2_unwrap(room_tracking_provider)), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -12552,13 +12552,13 @@ int64_t objc2_ar_room_tracking_provider_get_required_authorization_type(void) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ar_coordinate_space_data_copy_recipient_identifers(void *shared_coordinate_space_data) {
-  return objc2_wrap_returned(ar_coordinate_space_data_copy_recipient_identifers(objc2_unwrap(shared_coordinate_space_data)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(ar_coordinate_space_data_copy_recipient_identifers(objc2_unwrap(shared_coordinate_space_data)), OBJC2_FAMILY_NEW);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ar_coordinate_space_data_copy_recipient_identifiers(void *shared_coordinate_space_data) {
-  return objc2_wrap_returned(ar_coordinate_space_data_copy_recipient_identifiers(objc2_unwrap(shared_coordinate_space_data)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(ar_coordinate_space_data_copy_recipient_identifiers(objc2_unwrap(shared_coordinate_space_data)), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -12612,7 +12612,7 @@ int32_t objc2_ar_shared_coordinate_space_provider_is_supported(void) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_ar_shared_coordinate_space_provider_copy_next_coordinate_space_data(void *shared_coordinate_space_provider) {
-  return objc2_wrap_returned(ar_shared_coordinate_space_provider_copy_next_coordinate_space_data(objc2_unwrap(shared_coordinate_space_provider)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(ar_shared_coordinate_space_provider_copy_next_coordinate_space_data(objc2_unwrap(shared_coordinate_space_provider)), OBJC2_FAMILY_NEW);
 }
 
 ///|

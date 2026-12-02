@@ -9234,7 +9234,7 @@ pub fn od_node_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
 ///|
 #borrow(allocator, session)
 extern "C" fn objc2_ffi_od_node_create_with_node_type(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   session : ODSessionRef,
   node_type : Int32,
 ) -> ODNodeRef = "objc2_ODNodeCreateWithNodeType"
@@ -9255,13 +9255,17 @@ extern "C" fn objc2_ffi_od_node_create_with_node_type(
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecreatewithnodetype(_:_:_:_:)
 fn objc2_ce_od_node_create_with_node_type(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   session : ODSessionRef,
   node_type : ODNodeType,
 ) -> @Objc2Runtime.CFRetained[ODNodeRef]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_od_node_create_with_node_type(
-      allocator,
+      objc2_allocator_raw,
       session,
       @Objc2Runtime.enum_to_i32(node_type),
     ),
@@ -9285,17 +9289,18 @@ fn objc2_ce_od_node_create_with_node_type(
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecreatewithnodetype(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @Objc2Runtime.IsCFType] od_node_create_with_node_type(
-  allocator : S,
+pub fn od_node_create_with_node_type(
+  allocator? : @CoreFoundation.CFAllocator,
   session : ODSessionRef,
   node_type : ODNodeType,
 ) -> @Objc2Runtime.CFRetained[ODNodeRef]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "od_node_create_with_node_type", b"ODNodeCreateWithNodeType",
   )
   let objc2_v = objc2_ce_od_node_create_with_node_type(
-    allocator, session, node_type,
+    allocator?,
+    session,
+    node_type,
   )
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -9304,7 +9309,7 @@ pub fn[S : @Objc2Runtime.IsCFType] od_node_create_with_node_type(
 ///|
 #borrow(allocator, session, node_name)
 extern "C" fn objc2_ffi_od_node_create_with_name(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   session : ODSessionRef,
   node_name : @CoreFoundation.CFString,
 ) -> ODNodeRef = "objc2_ODNodeCreateWithName"
@@ -9325,12 +9330,16 @@ extern "C" fn objc2_ffi_od_node_create_with_name(
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecreatewithname(_:_:_:_:)
 fn objc2_ce_od_node_create_with_name(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   session : ODSessionRef,
   node_name : @CoreFoundation.CFString,
 ) -> @Objc2Runtime.CFRetained[ODNodeRef]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_od_node_create_with_name(allocator, session, node_name),
+    objc2_ffi_od_node_create_with_name(objc2_allocator_raw, session, node_name),
   )
 }
 
@@ -9351,17 +9360,20 @@ fn objc2_ce_od_node_create_with_name(
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecreatewithname(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] od_node_create_with_name(
-  allocator : S,
+pub fn[S : @CoreFoundation.AsCFString] od_node_create_with_name(
+  allocator? : @CoreFoundation.CFAllocator,
   session : ODSessionRef,
-  node_name : S2,
+  node_name : S,
 ) -> @Objc2Runtime.CFRetained[ODNodeRef]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let node_name = node_name.as_cfstring()
   @Objc2Runtime.require_symbol(
     "od_node_create_with_name", b"ODNodeCreateWithName",
   )
-  let objc2_v = objc2_ce_od_node_create_with_name(allocator, session, node_name)
+  let objc2_v = objc2_ce_od_node_create_with_name(
+    allocator?,
+    session,
+    node_name,
+  )
   @Objc2Runtime.check_cferror()
   objc2_v
 }
@@ -9369,7 +9381,7 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] od_node_crea
 ///|
 #borrow(allocator, node)
 extern "C" fn objc2_ffi_od_node_create_copy(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   node : ODNodeRef,
 ) -> ODNodeRef = "objc2_ODNodeCreateCopy"
 
@@ -9388,11 +9400,15 @@ extern "C" fn objc2_ffi_od_node_create_copy(
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecreatecopy(_:_:_:)
 fn objc2_ce_od_node_create_copy(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   node : ODNodeRef,
 ) -> @Objc2Runtime.CFRetained[ODNodeRef]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_od_node_create_copy(allocator, node),
+    objc2_ffi_od_node_create_copy(objc2_allocator_raw, node),
   )
 }
 
@@ -9412,13 +9428,12 @@ fn objc2_ce_od_node_create_copy(
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecreatecopy(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @Objc2Runtime.IsCFType] od_node_create_copy(
-  allocator : S,
+pub fn od_node_create_copy(
+  allocator? : @CoreFoundation.CFAllocator,
   node : ODNodeRef,
 ) -> @Objc2Runtime.CFRetained[ODNodeRef]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol("od_node_create_copy", b"ODNodeCreateCopy")
-  let objc2_v = objc2_ce_od_node_create_copy(allocator, node)
+  let objc2_v = objc2_ce_od_node_create_copy(allocator?, node)
   @Objc2Runtime.check_cferror()
   objc2_v
 }
@@ -10069,6 +10084,14 @@ pub fn[
 }
 
 ///|
+#borrow(node, data)
+extern "C" fn objc2_ffi_od_node_custom_call(
+  node : ODNodeRef,
+  custom_code : Int64,
+  data : @CoreFoundation.CFData,
+) -> @CoreFoundation.CFData = "objc2_ODNodeCustomCall"
+
+///|
 /// Sends a custom call to a node.
 ///
 /// This will send a custom call to a node along with the specified data, returning the result.
@@ -10082,25 +10105,83 @@ pub fn[
 /// Returns: a CFDataRef with the result of the operation, otherwise outError can be checked for specific details
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecustomcall(_:_:_:_:)
-#borrow(node, data)
-extern "C" fn objc2_ce_od_node_custom_call(
+fn objc2_ce_od_node_custom_call(
   node : ODNodeRef,
   custom_code : Int64,
   data : @CoreFoundation.CFData,
-) -> @CoreFoundation.CFData = "objc2_ODNodeCustomCall"
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? {
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_od_node_custom_call(node, custom_code, data),
+  )
+}
 
 ///|
+/// Sends a custom call to a node.
+///
+/// This will send a custom call to a node along with the specified data, returning the result.
+///
+/// Parameters:
+/// - `node`: an ODNodeRef to use
+/// - `customCode`: the custom code to be sent to the node
+/// - `data`: a data blob expected by the custom code, can be NULL of no send data
+/// - `error`: an optional CFErrorRef reference for error details
+///
+/// Returns: a CFDataRef with the result of the operation, otherwise outError can be checked for specific details
+///
+/// Docs: https://developer.apple.com/documentation/opendirectory/odnodecustomcall(_:_:_:_:)
+///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
 pub fn[S : @CoreFoundation.AsCFData] od_node_custom_call(
   node : ODNodeRef,
   custom_code : Int64,
   data : S,
-) -> @CoreFoundation.CFData raise @Objc2Runtime.CocoaError {
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError {
   let data = data.as_cfdata()
   @Objc2Runtime.require_symbol("od_node_custom_call", b"ODNodeCustomCall")
   let objc2_v = objc2_ce_od_node_custom_call(node, custom_code, data)
   @Objc2Runtime.check_cferror()
   objc2_v
+}
+
+///|
+#borrow(node, function, payload)
+extern "C" fn objc2_ffi_od_node_custom_function(
+  node : ODNodeRef,
+  function : @CoreFoundation.CFString,
+  payload : CFType,
+) -> CFType = "objc2_ODNodeCustomFunction"
+
+///|
+/// Sends a named custom function call to a node.
+///
+/// Sends a named custom function call to a node.  Custom functions are defined by the modules that implement them
+/// and the parameter is defined by the module.
+///
+/// Parameters:
+/// - `node`
+///   An ODNodeRef to use
+///
+/// - `function`
+///   A CFStringRef that specifies the name of the function
+///
+/// - `payload`
+///   A CFType appropriate for the custom function.  The type is dictated by the module implementing the function.
+///
+/// - `error`
+///   An optional CFErrorRef reference to receive any errors from the custom function call.
+///
+/// Returns:
+/// Returns a CFType appropriate for the function.
+///
+/// Docs: https://developer.apple.com/documentation/opendirectory/odnodecustomfunction(_:_:_:_:)
+fn objc2_ce_od_node_custom_function(
+  node : ODNodeRef,
+  function : @CoreFoundation.CFString,
+  payload : CFType,
+) -> @Objc2Runtime.CFRetained[CFType]? {
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_od_node_custom_function(node, function, payload),
+  )
 }
 
 ///|
@@ -10126,20 +10207,13 @@ pub fn[S : @CoreFoundation.AsCFData] od_node_custom_call(
 /// Returns a CFType appropriate for the function.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecustomfunction(_:_:_:_:)
-#borrow(node, function, payload)
-extern "C" fn objc2_ce_od_node_custom_function(
-  node : ODNodeRef,
-  function : @CoreFoundation.CFString,
-  payload : CFType,
-) -> CFType = "objc2_ODNodeCustomFunction"
-
-///|
+///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
 pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] od_node_custom_function(
   node : ODNodeRef,
   function : S,
   payload : S2,
-) -> CFType raise @Objc2Runtime.CocoaError {
+) -> @Objc2Runtime.CFRetained[CFType]? raise @Objc2Runtime.CocoaError {
   let function = function.as_cfstring()
   let payload = payload.as_cftype()
   @Objc2Runtime.require_symbol(
@@ -10723,7 +10797,7 @@ pub fn od_query_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
 ///|
 #borrow(allocator, node, record_type_or_list, attribute, query_value_or_list, return_attribute_or_list)
 extern "C" fn objc2_ffi_od_query_create_with_node(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   node : ODNodeRef,
   record_type_or_list : CFType,
   attribute : Object,
@@ -10756,7 +10830,7 @@ extern "C" fn objc2_ffi_od_query_create_with_node(
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odquerycreatewithnode(_:_:_:_:_:_:_:_:_:)
 fn objc2_ce_od_query_create_with_node(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   node : ODNodeRef,
   record_type_or_list : CFType,
   attribute : @Foundation.NSString,
@@ -10765,9 +10839,13 @@ fn objc2_ce_od_query_create_with_node(
   return_attribute_or_list : CFType,
   max_results : Int64,
 ) -> @Objc2Runtime.CFRetained[ODQueryRef]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_od_query_create_with_node(
-      allocator,
+      objc2_allocator_raw,
       node,
       record_type_or_list,
       attribute.as_object(),
@@ -10808,18 +10886,16 @@ pub fn[
   S2 : @Objc2Runtime.IsCFType,
   S3 : @Objc2Runtime.IsCFType,
   S4 : @Objc2Runtime.IsCFType,
-  S5 : @Objc2Runtime.IsCFType,
 ] od_query_create_with_node(
-  allocator : S2,
+  allocator? : @CoreFoundation.CFAllocator,
   node : ODNodeRef,
-  record_type_or_list : S3,
+  record_type_or_list : S2,
   attribute : S,
   match_type : UInt32,
-  query_value_or_list : S4,
-  return_attribute_or_list : S5,
+  query_value_or_list : S3,
+  return_attribute_or_list : S4,
   max_results : Int64,
 ) -> @Objc2Runtime.CFRetained[ODQueryRef]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let record_type_or_list = record_type_or_list.as_cftype()
   let query_value_or_list = query_value_or_list.as_cftype()
   let return_attribute_or_list = return_attribute_or_list.as_cftype()
@@ -10828,8 +10904,14 @@ pub fn[
     "od_query_create_with_node", b"ODQueryCreateWithNode",
   )
   let objc2_v = objc2_ce_od_query_create_with_node(
-    allocator, node, record_type_or_list, attribute, match_type, query_value_or_list,
-    return_attribute_or_list, max_results,
+    allocator?,
+    node,
+    record_type_or_list,
+    attribute,
+    match_type,
+    query_value_or_list,
+    return_attribute_or_list,
+    max_results,
   )
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -10838,7 +10920,7 @@ pub fn[
 ///|
 #borrow(allocator, record_type_or_list, attribute, query_value_or_list, return_attribute_or_list)
 extern "C" fn objc2_ffi_od_query_create_with_node_type(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   node_type : Int32,
   record_type_or_list : CFType,
   attribute : Object,
@@ -10872,7 +10954,7 @@ extern "C" fn objc2_ffi_od_query_create_with_node_type(
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odquerycreatewithnodetype(_:_:_:_:_:_:_:_:_:)
 fn objc2_ce_od_query_create_with_node_type(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   node_type : ODNodeType,
   record_type_or_list : CFType,
   attribute : @Foundation.NSString,
@@ -10881,9 +10963,13 @@ fn objc2_ce_od_query_create_with_node_type(
   return_attribute_or_list : CFType,
   max_results : Int64,
 ) -> @Objc2Runtime.CFRetained[ODQueryRef]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_od_query_create_with_node_type(
-      allocator,
+      objc2_allocator_raw,
       @Objc2Runtime.enum_to_i32(node_type),
       record_type_or_list,
       attribute.as_object(),
@@ -10925,18 +11011,16 @@ pub fn[
   S2 : @Objc2Runtime.IsCFType,
   S3 : @Objc2Runtime.IsCFType,
   S4 : @Objc2Runtime.IsCFType,
-  S5 : @Objc2Runtime.IsCFType,
 ] od_query_create_with_node_type(
-  allocator : S2,
+  allocator? : @CoreFoundation.CFAllocator,
   node_type : ODNodeType,
-  record_type_or_list : S3,
+  record_type_or_list : S2,
   attribute : S,
   match_type : UInt32,
-  query_value_or_list : S4,
-  return_attribute_or_list : S5,
+  query_value_or_list : S3,
+  return_attribute_or_list : S4,
   max_results : Int64,
 ) -> @Objc2Runtime.CFRetained[ODQueryRef]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let record_type_or_list = record_type_or_list.as_cftype()
   let query_value_or_list = query_value_or_list.as_cftype()
   let return_attribute_or_list = return_attribute_or_list.as_cftype()
@@ -10945,8 +11029,14 @@ pub fn[
     "od_query_create_with_node_type", b"ODQueryCreateWithNodeType",
   )
   let objc2_v = objc2_ce_od_query_create_with_node_type(
-    allocator, node_type, record_type_or_list, attribute, match_type, query_value_or_list,
-    return_attribute_or_list, max_results,
+    allocator?,
+    node_type,
+    record_type_or_list,
+    attribute,
+    match_type,
+    query_value_or_list,
+    return_attribute_or_list,
+    max_results,
   )
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -11297,7 +11387,7 @@ pub fn[S : @CoreFoundation.AsCFString] od_record_set_node_credentials_using_kerb
 ///|
 #borrow(allocator, record)
 extern "C" fn objc2_ffi_od_record_copy_password_policy(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   record : ODRecordRef,
 ) -> @CoreFoundation.CFDictionary = "objc2_ODRecordCopyPasswordPolicy"
 
@@ -11317,11 +11407,15 @@ extern "C" fn objc2_ffi_od_record_copy_password_policy(
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordcopypasswordpolicy
 fn objc2_ce_od_record_copy_password_policy(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   record : ODRecordRef,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_od_record_copy_password_policy(allocator, record),
+    objc2_ffi_od_record_copy_password_policy(objc2_allocator_raw, record),
   )
 }
 
@@ -11342,15 +11436,14 @@ fn objc2_ce_od_record_copy_password_policy(
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordcopypasswordpolicy
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @Objc2Runtime.IsCFType] od_record_copy_password_policy(
-  allocator : S,
+pub fn od_record_copy_password_policy(
+  allocator? : @CoreFoundation.CFAllocator,
   record : ODRecordRef,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "od_record_copy_password_policy", b"ODRecordCopyPasswordPolicy",
   )
-  let objc2_v = objc2_ce_od_record_copy_password_policy(allocator, record)
+  let objc2_v = objc2_ce_od_record_copy_password_policy(allocator?, record)
   @Objc2Runtime.check_cferror()
   objc2_v
 }
@@ -12790,7 +12883,7 @@ pub fn od_session_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
 ///|
 #borrow(allocator, options)
 extern "C" fn objc2_ffi_od_session_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   options : @CoreFoundation.CFDictionary,
 ) -> ODSessionRef = "objc2_ODSessionCreate"
 
@@ -12819,11 +12912,15 @@ extern "C" fn objc2_ffi_od_session_create(
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odsessioncreate(_:_:_:)
 fn objc2_ce_od_session_create(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   options : @CoreFoundation.CFDictionary,
 ) -> @Objc2Runtime.CFRetained[ODSessionRef]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_od_session_create(allocator, options),
+    objc2_ffi_od_session_create(objc2_allocator_raw, options),
   )
 }
 
@@ -12853,14 +12950,13 @@ fn objc2_ce_od_session_create(
 /// Docs: https://developer.apple.com/documentation/opendirectory/odsessioncreate(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFDictionary] od_session_create(
-  allocator : S,
-  options : S2,
+pub fn[S : @CoreFoundation.AsCFDictionary] od_session_create(
+  allocator? : @CoreFoundation.CFAllocator,
+  options : S,
 ) -> @Objc2Runtime.CFRetained[ODSessionRef]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let options = options.as_cfdictionary()
   @Objc2Runtime.require_symbol("od_session_create", b"ODSessionCreate")
-  let objc2_v = objc2_ce_od_session_create(allocator, options)
+  let objc2_v = objc2_ce_od_session_create(allocator?, options)
   @Objc2Runtime.check_cferror()
   objc2_v
 }
@@ -12868,7 +12964,7 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFDictionary] od_sessi
 ///|
 #borrow(allocator, session)
 extern "C" fn objc2_ffi_od_session_copy_node_names(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   session : ODSessionRef,
 ) -> @CoreFoundation.CFArray = "objc2_ODSessionCopyNodeNames"
 
@@ -12886,11 +12982,15 @@ extern "C" fn objc2_ffi_od_session_copy_node_names(
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odsessioncopynodenames(_:_:_:)
 fn objc2_ce_od_session_copy_node_names(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   session : ODSessionRef,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_od_session_copy_node_names(allocator, session),
+    objc2_ffi_od_session_copy_node_names(objc2_allocator_raw, session),
   )
 }
 
@@ -12909,15 +13009,14 @@ fn objc2_ce_od_session_copy_node_names(
 /// Docs: https://developer.apple.com/documentation/opendirectory/odsessioncopynodenames(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @Objc2Runtime.IsCFType] od_session_copy_node_names(
-  allocator : S,
+pub fn od_session_copy_node_names(
+  allocator? : @CoreFoundation.CFAllocator,
   session : ODSessionRef,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "od_session_copy_node_names", b"ODSessionCopyNodeNames",
   )
-  let objc2_v = objc2_ce_od_session_copy_node_names(allocator, session)
+  let objc2_v = objc2_ce_od_session_copy_node_names(allocator?, session)
   @Objc2Runtime.check_cferror()
   objc2_v
 }

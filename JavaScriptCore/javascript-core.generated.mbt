@@ -7163,7 +7163,7 @@ pub fn[S : @CoreFoundation.AsCFString] js_string_create_with_cf_string(
 ///|
 #borrow(alloc, string)
 extern "C" fn objc2_ffi_js_string_copy_cf_string(
-  alloc : CFType,
+  alloc : @CoreFoundation.CFAllocator,
   string : JSString,
 ) -> @CoreFoundation.CFString = "JSStringCopyCFString"
 
@@ -7177,13 +7177,16 @@ extern "C" fn objc2_ffi_js_string_copy_cf_string(
 /// Returns: A CFString containing string. Ownership follows the Create Rule.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsstringcopycfstring(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] js_string_copy_cf_string(
-  alloc : S,
+pub fn js_string_copy_cf_string(
+  allocator? : @CoreFoundation.CFAllocator,
   string : JSString,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
-  let alloc = alloc.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_js_string_copy_cf_string(alloc, string),
+    objc2_ffi_js_string_copy_cf_string(objc2_allocator_raw, string),
   )
 }
 

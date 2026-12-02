@@ -16231,16 +16231,21 @@ pub fn glk_matrix4_invert_and_transpose(
 ///|
 #borrow(alloc)
 extern "C" fn objc2_ffi_glk_matrix_stack_create(
-  alloc : CFType,
+  alloc : @CoreFoundation.CFAllocator,
 ) -> GLKMatrixStack = "GLKMatrixStackCreate"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/glkit/glkmatrixstackcreate(_:)
-pub fn[S : @Objc2Runtime.IsCFType] glk_matrix_stack_create(
-  alloc : S,
+pub fn glk_matrix_stack_create(
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[GLKMatrixStack]? {
-  let alloc = alloc.as_cftype()
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_glk_matrix_stack_create(alloc))
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_glk_matrix_stack_create(objc2_allocator_raw),
+  )
 }
 
 ///|

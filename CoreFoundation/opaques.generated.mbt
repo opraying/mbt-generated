@@ -2240,6 +2240,108 @@ pub extend CFTimeZone with Eq::{equal, not_equal}
 
 ///|
 #external
+pub type CFAllocator
+
+///|
+pub extern "C" fn null_cfallocator() -> CFAllocator = "objc2_null_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_cfallocator_is_null(p : CFAllocator) -> Bool = "objc2_is_null"
+
+///|
+pub fn adopt_cfallocator(p : CFAllocator) -> CFAllocator? {
+  if objc2_cfallocator_is_null(p) {
+    None
+  } else {
+    Some(p)
+  }
+}
+
+///|
+#borrow(p)
+extern "C" fn objc2_cfallocator_to_ptr(p : CFAllocator) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_cfallocator_from_ptr(p : @Objc2Runtime.Ptr) -> CFAllocator = "objc2_assume_object"
+
+///|
+pub fn CFAllocator::as_ptr(self : CFAllocator) -> @Objc2Runtime.Ptr {
+  objc2_cfallocator_to_ptr(self)
+}
+
+///|
+pub fn CFAllocator::from_ptr(p : @Objc2Runtime.Ptr) -> CFAllocator {
+  objc2_cfallocator_from_ptr(p)
+}
+
+///|
+#borrow(p)
+extern "C" fn objc2_cfallocator_to_cftype(
+  p : CFAllocator,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_cfallocator_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> CFAllocator = "objc2_assume_object"
+
+///|
+pub fn CFAllocator::as_cftype(self : CFAllocator) -> @Objc2Runtime.CFType {
+  objc2_cfallocator_to_cftype(self)
+}
+
+///|
+pub fn CFAllocator::from_cftype(cf : @Objc2Runtime.CFType) -> CFAllocator {
+  objc2_cfallocator_from_cftype(cf)
+}
+
+///|
+/// `Some` when `cf` really is a CFAllocator (`CFAllocatorGetTypeID`).
+pub fn CFAllocator::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFAllocator? {
+  if @Objc2Runtime.cf_is_type(cf, b"CFAllocatorGetTypeID") {
+    Some(objc2_cfallocator_from_cftype(cf))
+  } else {
+    None
+  }
+}
+
+///|
+pub impl @Objc2Runtime.IsCFType for CFAllocator with fn as_cftype(self) {
+  objc2_cfallocator_to_cftype(self)
+}
+
+///|
+pub impl @Objc2Runtime.IsCFType for CFAllocator with fn from_cftype(cf) {
+  objc2_cfallocator_from_cftype(cf)
+}
+
+///|
+pub fn adopt_cfallocator_retained(
+  p : CFAllocator,
+) -> @Objc2Runtime.CFRetained[CFAllocator]? {
+  @Objc2Runtime.CFRetained::adopt(p)
+}
+
+///|
+pub fn retain_cfallocator(
+  p : CFAllocator,
+) -> @Objc2Runtime.CFRetained[CFAllocator]? {
+  @Objc2Runtime.CFRetained::retain(p)
+}
+
+///|
+pub impl Eq for CFAllocator with fn equal(self, other) {
+  @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
+}
+
+///|
+pub extend CFAllocator with Eq::{equal, not_equal}
+
+///|
+#external
 pub type CFBitVector
 
 ///|

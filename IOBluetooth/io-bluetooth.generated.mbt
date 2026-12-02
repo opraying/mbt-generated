@@ -45466,9 +45466,11 @@ extern "C" fn objc2_ffi_obex_get_headers(
 pub fn obex_get_headers(
   in_data : Bytes,
   in_data_size : UInt64,
-) -> @CoreFoundation.CFDictionary raise @Objc2Runtime.CocoaError {
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("obex_get_headers", b"OBEXGetHeaders")
-  objc2_ffi_obex_get_headers(in_data, in_data_size.reinterpret_as_int64())
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_obex_get_headers(in_data, in_data_size.reinterpret_as_int64()),
+  )
 }
 
 ///|

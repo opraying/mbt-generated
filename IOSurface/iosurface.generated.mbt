@@ -668,8 +668,10 @@ extern "C" fn objc2_ffi_io_surface_lookup(csid : Int32) -> IOSurface = "IOSurfac
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfacelookup(_:)
-pub fn io_surface_lookup(csid : UInt32) -> IOSurface {
-  objc2_ffi_io_surface_lookup(csid.reinterpret_as_int())
+pub fn io_surface_lookup(csid : UInt32) -> @Objc2Runtime.CFRetained[IOSurface]? {
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_io_surface_lookup(csid.reinterpret_as_int()),
+  )
 }
 
 ///|
@@ -1261,8 +1263,12 @@ extern "C" fn objc2_ffi_io_surface_lookup_from_mach_port(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iosurface/iosurfacelookupfrommachport(_:)
-pub fn io_surface_lookup_from_mach_port(port : UInt32) -> IOSurface {
-  objc2_ffi_io_surface_lookup_from_mach_port(port.reinterpret_as_int())
+pub fn io_surface_lookup_from_mach_port(
+  port : UInt32,
+) -> @Objc2Runtime.CFRetained[IOSurface]? {
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_io_surface_lookup_from_mach_port(port.reinterpret_as_int()),
+  )
 }
 
 ///|

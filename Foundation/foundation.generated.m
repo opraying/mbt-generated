@@ -9054,7 +9054,7 @@ int32_t objc2_NSCompareMapTables(void *table1, void *table2) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_NSCopyMapTableWithZone(void *table, void *zone) {
-  return objc2_wrap_returned(NSCopyMapTableWithZone(objc2_unwrap(table), zone), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(NSCopyMapTableWithZone(objc2_unwrap(table), zone), OBJC2_FAMILY_NEW);
 }
 
 ///|

@@ -7668,7 +7668,7 @@ void *objc2_CGSessionCopyCurrentDictionary(void) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CGDirectDisplayCopyCurrentMetalDevice(int32_t display) {
-  return objc2_wrap_returned(CGDirectDisplayCopyCurrentMetalDevice(display), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(CGDirectDisplayCopyCurrentMetalDevice(display), OBJC2_FAMILY_NEW);
 }
 
 ///|

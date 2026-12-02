@@ -3339,7 +3339,7 @@ extern "C" fn objc2_ffi_cm_time_copy_as_dictionary(
   time_timescale : Int32,
   time_flags : Int32,
   time_epoch : Int64,
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
 ) -> @CoreFoundation.CFDictionary = "objc2_CMTimeCopyAsDictionary"
 
 ///|
@@ -3350,18 +3350,21 @@ extern "C" fn objc2_ffi_cm_time_copy_as_dictionary(
 /// Returns: A CFDictionary version of the CMTime.
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtimecopyasdictionary(_:allocator:)
-pub fn[S : @Objc2Runtime.IsCFType] cm_time_copy_as_dictionary(
+pub fn cm_time_copy_as_dictionary(
   time : CMTime,
-  allocator : S,
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_time_copy_as_dictionary(
       time.value,
       time.timescale,
       time.flags.bits().to_int(),
       time.epoch,
-      allocator,
+      objc2_allocator_raw,
     ),
   )
 }
@@ -3408,7 +3411,7 @@ pub fn cm_time_make_from_dictionary(
 ///|
 #borrow(allocator)
 extern "C" fn objc2_ffi_cm_time_copy_description(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   time_value : Int64,
   time_timescale : Int32,
   time_flags : Int32,
@@ -3425,14 +3428,17 @@ extern "C" fn objc2_ffi_cm_time_copy_description(
 /// Returns: The created CFString description.
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtimecopydescription(allocator:time:)
-pub fn[S : @Objc2Runtime.IsCFType] cm_time_copy_description(
-  allocator : S,
+pub fn cm_time_copy_description(
+  allocator? : @CoreFoundation.CFAllocator,
   time : CMTime,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_time_copy_description(
-      allocator,
+      objc2_allocator_raw,
       time.value,
       time.timescale,
       time.flags.bits().to_int(),
@@ -4206,7 +4212,7 @@ extern "C" fn objc2_ffi_cm_time_range_copy_as_dictionary(
   range_duration_timescale : Int32,
   range_duration_flags : Int32,
   range_duration_epoch : Int64,
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
 ) -> @CoreFoundation.CFDictionary = "objc2_CMTimeRangeCopyAsDictionary"
 
 ///|
@@ -4217,11 +4223,14 @@ extern "C" fn objc2_ffi_cm_time_range_copy_as_dictionary(
 /// Returns: A CFDictionary version of the CMTimeRange.
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtimerangecopyasdictionary(_:allocator:)
-pub fn[S : @Objc2Runtime.IsCFType] cm_time_range_copy_as_dictionary(
+pub fn cm_time_range_copy_as_dictionary(
   range : CMTimeRange,
-  allocator : S,
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_time_range_copy_as_dictionary(
       range.start.value,
@@ -4232,7 +4241,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_time_range_copy_as_dictionary(
       range.duration.timescale,
       range.duration.flags.bits().to_int(),
       range.duration.epoch,
-      allocator,
+      objc2_allocator_raw,
     ),
   )
 }
@@ -4289,7 +4298,7 @@ pub fn[S : @CoreFoundation.AsCFDictionary] cm_time_range_make_from_dictionary(
 ///|
 #borrow(allocator)
 extern "C" fn objc2_ffi_cm_time_range_copy_description(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   range_start_value : Int64,
   range_start_timescale : Int32,
   range_start_flags : Int32,
@@ -4309,14 +4318,17 @@ extern "C" fn objc2_ffi_cm_time_range_copy_description(
 /// Returns: The created CFString description.
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtimerangecopydescription(allocator:range:)
-pub fn[S : @Objc2Runtime.IsCFType] cm_time_range_copy_description(
-  allocator : S,
+pub fn cm_time_range_copy_description(
+  allocator? : @CoreFoundation.CFAllocator,
   range : CMTimeRange,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_time_range_copy_description(
-      allocator,
+      objc2_allocator_raw,
       range.start.value,
       range.start.timescale,
       range.start.flags.bits().to_int(),
@@ -4536,7 +4548,7 @@ extern "C" fn objc2_ffi_cm_time_mapping_copy_as_dictionary(
   mapping_f13 : Int32,
   mapping_f14 : Int32,
   mapping_f15 : Int64,
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
 ) -> @CoreFoundation.CFDictionary = "objc2_CMTimeMappingCopyAsDictionary"
 
 ///|
@@ -4547,7 +4559,7 @@ extern "C" fn objc2_ffi_cm_time_mapping_copy_as_dictionary(
 /// Returns: A CFDictionary version of the CMTimeMapping.
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtimemappingcopyasdictionary(_:allocator:)
-pub fn[S : @Objc2Runtime.IsCFType] cm_time_mapping_copy_as_dictionary(
+pub fn cm_time_mapping_copy_as_dictionary(
   mapping : (
     Int64,
     Int32,
@@ -4566,9 +4578,12 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_time_mapping_copy_as_dictionary(
     UInt32,
     Int64,
   ),
-  allocator : S,
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_time_mapping_copy_as_dictionary(
       mapping.0,
@@ -4587,7 +4602,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_time_mapping_copy_as_dictionary(
       mapping.13,
       mapping.14.reinterpret_as_int(),
       mapping.15,
-      allocator,
+      objc2_allocator_raw,
     ),
   )
 }
@@ -4654,7 +4669,7 @@ pub fn[S : @CoreFoundation.AsCFDictionary] cm_time_mapping_make_from_dictionary(
 ///|
 #borrow(allocator)
 extern "C" fn objc2_ffi_cm_time_mapping_copy_description(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   mapping_f0 : Int64,
   mapping_f1 : Int32,
   mapping_f2 : Int32,
@@ -4682,8 +4697,8 @@ extern "C" fn objc2_ffi_cm_time_mapping_copy_description(
 /// Returns: The created CFString description.
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtimemappingcopydescription(allocator:mapping:)
-pub fn[S : @Objc2Runtime.IsCFType] cm_time_mapping_copy_description(
-  allocator : S,
+pub fn cm_time_mapping_copy_description(
+  allocator? : @CoreFoundation.CFAllocator,
   mapping : (
     Int64,
     Int32,
@@ -4703,10 +4718,13 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_time_mapping_copy_description(
     Int64,
   ),
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_time_mapping_copy_description(
-      allocator,
+      objc2_allocator_raw,
       mapping.0,
       mapping.1,
       mapping.2.reinterpret_as_int(),
@@ -4929,7 +4947,7 @@ pub extern "C" fn cm_remove_all_attachments(
 ///|
 #borrow(allocator, target)
 extern "C" fn objc2_ffi_cm_copy_dictionary_of_attachments(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   target : CMAttachmentBearer,
   attachment_mode : Int32,
 ) -> @CoreFoundation.CFDictionary = "CMCopyDictionaryOfAttachments"
@@ -4947,15 +4965,18 @@ extern "C" fn objc2_ffi_cm_copy_dictionary_of_attachments(
 /// for invalid attachment mode.
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmcopydictionaryofattachments(allocator:target:attachmentmode:)
-pub fn[S : @Objc2Runtime.IsCFType] cm_copy_dictionary_of_attachments(
-  allocator : S,
+pub fn cm_copy_dictionary_of_attachments(
+  allocator? : @CoreFoundation.CFAllocator,
   target : CMAttachmentBearer,
   attachment_mode : CMAttachmentMode,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_copy_dictionary_of_attachments(
-      allocator,
+      objc2_allocator_raw,
       target,
       @Objc2Runtime.enum_to_i32(attachment_mode),
     ),
@@ -5012,7 +5033,7 @@ pub extern "C" fn cm_propagate_attachments(
 ///|
 #borrow(structure_allocator)
 extern "C" fn objc2_ffi_cm_block_buffer_create_empty(
-  structure_allocator : CFType,
+  structure_allocator : @CoreFoundation.CFAllocator,
   sub_block_capacity : Int32,
   flags : Int32,
 ) -> CMBlockBuffer = "objc2_CMBlockBufferCreateEmpty"
@@ -5039,13 +5060,17 @@ extern "C" fn objc2_ffi_cm_block_buffer_create_empty(
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmblockbuffercreateempty(allocator:capacity:flags:blockbufferout:)
 fn objc2_st_cm_block_buffer_create_empty(
-  structure_allocator : CFType,
+  structure_allocator? : @CoreFoundation.CFAllocator,
   sub_block_capacity : UInt32,
   flags : UInt32,
 ) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? {
+  let objc2_structure_allocator_raw = match structure_allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_block_buffer_create_empty(
-      structure_allocator,
+      objc2_structure_allocator_raw,
       sub_block_capacity.reinterpret_as_int(),
       flags.reinterpret_as_int(),
     ),
@@ -5054,14 +5079,15 @@ fn objc2_st_cm_block_buffer_create_empty(
 
 ///|
 /// Raw form of `cm_block_buffer_create_empty`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_block_buffer_create_empty_status(
-  structure_allocator : S,
+pub fn cm_block_buffer_create_empty_status(
+  structure_allocator? : @CoreFoundation.CFAllocator,
   sub_block_capacity : UInt32,
   flags : UInt32,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMBlockBuffer]?) {
-  let structure_allocator = structure_allocator.as_cftype()
   let objc2_v = objc2_st_cm_block_buffer_create_empty(
-    structure_allocator, sub_block_capacity, flags,
+    structure_allocator?,
+    sub_block_capacity,
+    flags,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -5089,14 +5115,15 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_block_buffer_create_empty_status(
 /// Docs: https://developer.apple.com/documentation/coremedia/cmblockbuffercreateempty(allocator:capacity:flags:blockbufferout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_block_buffer_create_empty_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_block_buffer_create_empty(
-  structure_allocator : S,
+pub fn cm_block_buffer_create_empty(
+  structure_allocator? : @CoreFoundation.CFAllocator,
   sub_block_capacity : UInt32,
   flags : UInt32,
 ) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? raise @Objc2Runtime.StatusError {
-  let structure_allocator = structure_allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_block_buffer_create_empty_status(
-    structure_allocator, sub_block_capacity, flags,
+    structure_allocator?,
+    sub_block_capacity,
+    flags,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -5105,10 +5132,10 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_block_buffer_create_empty(
 ///|
 #borrow(structure_allocator, memory_block, block_allocator, custom_block_source)
 extern "C" fn objc2_ffi_cm_block_buffer_create_with_memory_block(
-  structure_allocator : CFType,
+  structure_allocator : @CoreFoundation.CFAllocator,
   memory_block : Bytes,
   block_length : Int64,
-  block_allocator : CFType,
+  block_allocator : @CoreFoundation.CFAllocator,
   custom_block_source : @Objc2Runtime.Ptr,
   offset_to_data : Int64,
   data_length : Int64,
@@ -5150,21 +5177,29 @@ extern "C" fn objc2_ffi_cm_block_buffer_create_with_memory_block(
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmblockbuffercreatewithmemoryblock(allocator:memoryblock:blocklength:blockallocator:customblocksource:offsettodata:datalength:flags:blockbufferout:)
 fn objc2_st_cm_block_buffer_create_with_memory_block(
-  structure_allocator : CFType,
+  structure_allocator? : @CoreFoundation.CFAllocator,
   memory_block : Bytes,
   block_length : UInt64,
-  block_allocator : CFType,
+  block_allocator? : @CoreFoundation.CFAllocator,
   custom_block_source : @Objc2Runtime.Ptr,
   offset_to_data : UInt64,
   data_length : UInt64,
   flags : UInt32,
 ) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? {
+  let objc2_structure_allocator_raw = match structure_allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
+  let objc2_block_allocator_raw = match block_allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_block_buffer_create_with_memory_block(
-      structure_allocator,
+      objc2_structure_allocator_raw,
       memory_block,
       block_length.reinterpret_as_int64(),
-      block_allocator,
+      objc2_block_allocator_raw,
       custom_block_source,
       offset_to_data.reinterpret_as_int64(),
       data_length.reinterpret_as_int64(),
@@ -5175,21 +5210,25 @@ fn objc2_st_cm_block_buffer_create_with_memory_block(
 
 ///|
 /// Raw form of `cm_block_buffer_create_with_memory_block`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cm_block_buffer_create_with_memory_block_status(
-  structure_allocator : S,
+pub fn cm_block_buffer_create_with_memory_block_status(
+  structure_allocator? : @CoreFoundation.CFAllocator,
   memory_block : Bytes,
   block_length : UInt64,
-  block_allocator : S2,
+  block_allocator? : @CoreFoundation.CFAllocator,
   custom_block_source : @Objc2Runtime.Ptr,
   offset_to_data : UInt64,
   data_length : UInt64,
   flags : UInt32,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMBlockBuffer]?) {
-  let structure_allocator = structure_allocator.as_cftype()
-  let block_allocator = block_allocator.as_cftype()
   let objc2_v = objc2_st_cm_block_buffer_create_with_memory_block(
-    structure_allocator, memory_block, block_length, block_allocator, custom_block_source,
-    offset_to_data, data_length, flags,
+    structure_allocator?,
+    memory_block,
+    block_length,
+    block_allocator?,
+    custom_block_source,
+    offset_to_data,
+    data_length,
+    flags,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -5230,21 +5269,25 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cm_block_buffer_
 /// Docs: https://developer.apple.com/documentation/coremedia/cmblockbuffercreatewithmemoryblock(allocator:memoryblock:blocklength:blockallocator:customblocksource:offsettodata:datalength:flags:blockbufferout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_block_buffer_create_with_memory_block_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cm_block_buffer_create_with_memory_block(
-  structure_allocator : S,
+pub fn cm_block_buffer_create_with_memory_block(
+  structure_allocator? : @CoreFoundation.CFAllocator,
   memory_block : Bytes,
   block_length : UInt64,
-  block_allocator : S2,
+  block_allocator? : @CoreFoundation.CFAllocator,
   custom_block_source : @Objc2Runtime.Ptr,
   offset_to_data : UInt64,
   data_length : UInt64,
   flags : UInt32,
 ) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? raise @Objc2Runtime.StatusError {
-  let structure_allocator = structure_allocator.as_cftype()
-  let block_allocator = block_allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_block_buffer_create_with_memory_block_status(
-    structure_allocator, memory_block, block_length, block_allocator, custom_block_source,
-    offset_to_data, data_length, flags,
+    structure_allocator?,
+    memory_block,
+    block_length,
+    block_allocator?,
+    custom_block_source,
+    offset_to_data,
+    data_length,
+    flags,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -5253,7 +5296,7 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cm_block_buffer_
 ///|
 #borrow(structure_allocator, buffer_reference)
 extern "C" fn objc2_ffi_cm_block_buffer_create_with_buffer_reference(
-  structure_allocator : CFType,
+  structure_allocator : @CoreFoundation.CFAllocator,
   buffer_reference : CMBlockBuffer,
   offset_to_data : Int64,
   data_length : Int64,
@@ -5281,15 +5324,19 @@ extern "C" fn objc2_ffi_cm_block_buffer_create_with_buffer_reference(
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmblockbuffercreatewithbufferreference(allocator:referencebuffer:offsettodata:datalength:flags:blockbufferout:)
 fn objc2_st_cm_block_buffer_create_with_buffer_reference(
-  structure_allocator : CFType,
+  structure_allocator? : @CoreFoundation.CFAllocator,
   buffer_reference : CMBlockBuffer,
   offset_to_data : UInt64,
   data_length : UInt64,
   flags : UInt32,
 ) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? {
+  let objc2_structure_allocator_raw = match structure_allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_block_buffer_create_with_buffer_reference(
-      structure_allocator,
+      objc2_structure_allocator_raw,
       buffer_reference,
       offset_to_data.reinterpret_as_int64(),
       data_length.reinterpret_as_int64(),
@@ -5300,16 +5347,19 @@ fn objc2_st_cm_block_buffer_create_with_buffer_reference(
 
 ///|
 /// Raw form of `cm_block_buffer_create_with_buffer_reference`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_block_buffer_create_with_buffer_reference_status(
-  structure_allocator : S,
+pub fn cm_block_buffer_create_with_buffer_reference_status(
+  structure_allocator? : @CoreFoundation.CFAllocator,
   buffer_reference : CMBlockBuffer,
   offset_to_data : UInt64,
   data_length : UInt64,
   flags : UInt32,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMBlockBuffer]?) {
-  let structure_allocator = structure_allocator.as_cftype()
   let objc2_v = objc2_st_cm_block_buffer_create_with_buffer_reference(
-    structure_allocator, buffer_reference, offset_to_data, data_length, flags,
+    structure_allocator?,
+    buffer_reference,
+    offset_to_data,
+    data_length,
+    flags,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -5336,16 +5386,19 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_block_buffer_create_with_buffer_reference_
 /// Docs: https://developer.apple.com/documentation/coremedia/cmblockbuffercreatewithbufferreference(allocator:referencebuffer:offsettodata:datalength:flags:blockbufferout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_block_buffer_create_with_buffer_reference_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_block_buffer_create_with_buffer_reference(
-  structure_allocator : S,
+pub fn cm_block_buffer_create_with_buffer_reference(
+  structure_allocator? : @CoreFoundation.CFAllocator,
   buffer_reference : CMBlockBuffer,
   offset_to_data : UInt64,
   data_length : UInt64,
   flags : UInt32,
 ) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? raise @Objc2Runtime.StatusError {
-  let structure_allocator = structure_allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_block_buffer_create_with_buffer_reference_status(
-    structure_allocator, buffer_reference, offset_to_data, data_length, flags,
+    structure_allocator?,
+    buffer_reference,
+    offset_to_data,
+    data_length,
+    flags,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -5354,9 +5407,9 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_block_buffer_create_with_buffer_reference(
 ///|
 #borrow(structure_allocator, source_buffer, block_allocator, custom_block_source)
 extern "C" fn objc2_ffi_cm_block_buffer_create_contiguous(
-  structure_allocator : CFType,
+  structure_allocator : @CoreFoundation.CFAllocator,
   source_buffer : CMBlockBuffer,
-  block_allocator : CFType,
+  block_allocator : @CoreFoundation.CFAllocator,
   custom_block_source : @Objc2Runtime.Ptr,
   offset_to_data : Int64,
   data_length : Int64,
@@ -5392,19 +5445,27 @@ extern "C" fn objc2_ffi_cm_block_buffer_create_contiguous(
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmblockbuffercreatecontiguous(allocator:sourcebuffer:blockallocator:customblocksource:offsettodata:datalength:flags:blockbufferout:)
 fn objc2_st_cm_block_buffer_create_contiguous(
-  structure_allocator : CFType,
+  structure_allocator? : @CoreFoundation.CFAllocator,
   source_buffer : CMBlockBuffer,
-  block_allocator : CFType,
+  block_allocator? : @CoreFoundation.CFAllocator,
   custom_block_source : @Objc2Runtime.Ptr,
   offset_to_data : UInt64,
   data_length : UInt64,
   flags : UInt32,
 ) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? {
+  let objc2_structure_allocator_raw = match structure_allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
+  let objc2_block_allocator_raw = match block_allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_block_buffer_create_contiguous(
-      structure_allocator,
+      objc2_structure_allocator_raw,
       source_buffer,
-      block_allocator,
+      objc2_block_allocator_raw,
       custom_block_source,
       offset_to_data.reinterpret_as_int64(),
       data_length.reinterpret_as_int64(),
@@ -5415,20 +5476,23 @@ fn objc2_st_cm_block_buffer_create_contiguous(
 
 ///|
 /// Raw form of `cm_block_buffer_create_contiguous`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cm_block_buffer_create_contiguous_status(
-  structure_allocator : S,
+pub fn cm_block_buffer_create_contiguous_status(
+  structure_allocator? : @CoreFoundation.CFAllocator,
   source_buffer : CMBlockBuffer,
-  block_allocator : S2,
+  block_allocator? : @CoreFoundation.CFAllocator,
   custom_block_source : @Objc2Runtime.Ptr,
   offset_to_data : UInt64,
   data_length : UInt64,
   flags : UInt32,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMBlockBuffer]?) {
-  let structure_allocator = structure_allocator.as_cftype()
-  let block_allocator = block_allocator.as_cftype()
   let objc2_v = objc2_st_cm_block_buffer_create_contiguous(
-    structure_allocator, source_buffer, block_allocator, custom_block_source, offset_to_data,
-    data_length, flags,
+    structure_allocator?,
+    source_buffer,
+    block_allocator?,
+    custom_block_source,
+    offset_to_data,
+    data_length,
+    flags,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -5463,20 +5527,23 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cm_block_buffer_
 /// Docs: https://developer.apple.com/documentation/coremedia/cmblockbuffercreatecontiguous(allocator:sourcebuffer:blockallocator:customblocksource:offsettodata:datalength:flags:blockbufferout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_block_buffer_create_contiguous_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cm_block_buffer_create_contiguous(
-  structure_allocator : S,
+pub fn cm_block_buffer_create_contiguous(
+  structure_allocator? : @CoreFoundation.CFAllocator,
   source_buffer : CMBlockBuffer,
-  block_allocator : S2,
+  block_allocator? : @CoreFoundation.CFAllocator,
   custom_block_source : @Objc2Runtime.Ptr,
   offset_to_data : UInt64,
   data_length : UInt64,
   flags : UInt32,
 ) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? raise @Objc2Runtime.StatusError {
-  let structure_allocator = structure_allocator.as_cftype()
-  let block_allocator = block_allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_block_buffer_create_contiguous_status(
-    structure_allocator, source_buffer, block_allocator, custom_block_source, offset_to_data,
-    data_length, flags,
+    structure_allocator?,
+    source_buffer,
+    block_allocator?,
+    custom_block_source,
+    offset_to_data,
+    data_length,
+    flags,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -5503,7 +5570,7 @@ extern "C" fn objc2_ffi_cm_block_buffer_append_memory_block(
   the_buffer : CMBlockBuffer,
   memory_block : Bytes,
   block_length : Int64,
-  block_allocator : CFType,
+  block_allocator : @CoreFoundation.CFAllocator,
   custom_block_source : @Objc2Runtime.Ptr,
   offset_to_data : Int64,
   data_length : Int64,
@@ -5544,22 +5611,25 @@ extern "C" fn objc2_ffi_cm_block_buffer_append_memory_block(
 /// Returns: Returns kCMBlockBufferNoErr if successful.
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmblockbufferappendmemoryblock(_:memoryblock:length:blockallocator:customblocksource:offsettodata:datalength:flags:)
-pub fn[S : @Objc2Runtime.IsCFType] cm_block_buffer_append_memory_block_status(
+pub fn cm_block_buffer_append_memory_block_status(
   the_buffer : CMBlockBuffer,
   memory_block : Bytes,
   block_length : UInt64,
-  block_allocator : S,
+  block_allocator? : @CoreFoundation.CFAllocator,
   custom_block_source : @Objc2Runtime.Ptr,
   offset_to_data : UInt64,
   data_length : UInt64,
   flags : UInt32,
 ) -> Int32 {
-  let block_allocator = block_allocator.as_cftype()
+  let objc2_block_allocator_raw = match block_allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   objc2_ffi_cm_block_buffer_append_memory_block(
     the_buffer,
     memory_block,
     block_length.reinterpret_as_int64(),
-    block_allocator,
+    objc2_block_allocator_raw,
     custom_block_source,
     offset_to_data.reinterpret_as_int64(),
     data_length.reinterpret_as_int64(),
@@ -5603,22 +5673,27 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_block_buffer_append_memory_block_status(
 /// Docs: https://developer.apple.com/documentation/coremedia/cmblockbufferappendmemoryblock(_:memoryblock:length:blockallocator:customblocksource:offsettodata:datalength:flags:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_block_buffer_append_memory_block_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_block_buffer_append_memory_block(
+pub fn cm_block_buffer_append_memory_block(
   the_buffer : CMBlockBuffer,
   memory_block : Bytes,
   block_length : UInt64,
-  block_allocator : S,
+  block_allocator? : @CoreFoundation.CFAllocator,
   custom_block_source : @Objc2Runtime.Ptr,
   offset_to_data : UInt64,
   data_length : UInt64,
   flags : UInt32,
 ) -> Unit raise @Objc2Runtime.StatusError {
-  let block_allocator = block_allocator.as_cftype()
   @Objc2Runtime.check_status(
     @Objc2Runtime.StatusKind::OSStatus,
     cm_block_buffer_append_memory_block_status(
-      the_buffer, memory_block, block_length, block_allocator, custom_block_source,
-      offset_to_data, data_length, flags,
+      the_buffer,
+      memory_block,
+      block_length,
+      block_allocator?,
+      custom_block_source,
+      offset_to_data,
+      data_length,
+      flags,
     ),
   )
 }
@@ -6221,7 +6296,7 @@ pub extern "C" fn cm_block_buffer_is_empty(the_buffer : CMBlockBuffer) -> Bool =
 ///|
 #borrow(allocator, extensions)
 extern "C" fn objc2_ffi_cm_format_description_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   media_type : Int32,
   media_sub_type : Int32,
   extensions : @CoreFoundation.CFDictionary,
@@ -6240,18 +6315,22 @@ extern "C" fn objc2_ffi_cm_format_description_create(
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmformatdescriptioncreate(allocator:mediatype:mediasubtype:extensions:formatdescriptionout:)
 fn objc2_st_cm_format_description_create(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   media_type : CMMediaType,
   media_sub_type : UInt32,
   extensions : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[CMFormatDescription]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_extensions_raw = match extensions {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_format_description_create(
-      allocator,
+      objc2_allocator_raw,
       @Objc2Runtime.enum_to_i32(media_type),
       media_sub_type.reinterpret_as_int(),
       objc2_extensions_raw,
@@ -6261,15 +6340,17 @@ fn objc2_st_cm_format_description_create(
 
 ///|
 /// Raw form of `cm_format_description_create`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_format_description_create_status(
-  allocator : S,
+pub fn cm_format_description_create_status(
+  allocator? : @CoreFoundation.CFAllocator,
   media_type : CMMediaType,
   media_sub_type : UInt32,
   extensions : @CoreFoundation.CFDictionary?,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMFormatDescription]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_format_description_create(
-    allocator, media_type, media_sub_type, extensions,
+    allocator?,
+    media_type,
+    media_sub_type,
+    extensions,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -6288,15 +6369,17 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_format_description_create_status(
 /// Docs: https://developer.apple.com/documentation/coremedia/cmformatdescriptioncreate(allocator:mediatype:mediasubtype:extensions:formatdescriptionout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_format_description_create_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_format_description_create(
-  allocator : S,
+pub fn cm_format_description_create(
+  allocator? : @CoreFoundation.CFAllocator,
   media_type : CMMediaType,
   media_sub_type : UInt32,
   extensions : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[CMFormatDescription]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_format_description_create_status(
-    allocator, media_type, media_sub_type, extensions,
+    allocator?,
+    media_type,
+    media_sub_type,
+    extensions,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -6522,7 +6605,7 @@ pub fn[S : @CoreFoundation.AsCFString] cm_format_description_get_extension(
 ///|
 #borrow(allocator, magic_cookie, extensions)
 extern "C" fn objc2_ffi_cm_audio_format_description_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   asbd_f0 : Double,
   asbd_f1 : Int32,
   asbd_f2 : Int32,
@@ -6558,7 +6641,7 @@ extern "C" fn objc2_ffi_cm_audio_format_description_create(
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmaudioformatdescriptioncreate(allocator:asbd:layoutsize:layout:magiccookiesize:magiccookie:extensions:formatdescriptionout:)
 fn objc2_st_cm_audio_format_description_create(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   asbd : (
     Double,
     UInt32,
@@ -6576,6 +6659,10 @@ fn objc2_st_cm_audio_format_description_create(
   magic_cookie : @Objc2Runtime.Ptr,
   extensions : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[CMAudioFormatDescription]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let (
     objc2_layout_some,
     layout_f0,
@@ -6607,7 +6694,7 @@ fn objc2_st_cm_audio_format_description_create(
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_audio_format_description_create(
-      allocator,
+      objc2_allocator_raw,
       asbd.0,
       asbd.1.reinterpret_as_int(),
       asbd.2.reinterpret_as_int(),
@@ -6636,8 +6723,8 @@ fn objc2_st_cm_audio_format_description_create(
 
 ///|
 /// Raw form of `cm_audio_format_description_create`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_format_description_create_status(
-  allocator : S,
+pub fn cm_audio_format_description_create_status(
+  allocator? : @CoreFoundation.CFAllocator,
   asbd : (
     Double,
     UInt32,
@@ -6655,9 +6742,14 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_audio_format_description_create_status(
   magic_cookie : @Objc2Runtime.Ptr,
   extensions : @CoreFoundation.CFDictionary?,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMAudioFormatDescription]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_audio_format_description_create(
-    allocator, asbd, layout_size, layout, magic_cookie_size, magic_cookie, extensions,
+    allocator?,
+    asbd,
+    layout_size,
+    layout,
+    magic_cookie_size,
+    magic_cookie,
+    extensions,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -6674,8 +6766,8 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_audio_format_description_create_status(
 /// Docs: https://developer.apple.com/documentation/coremedia/cmaudioformatdescriptioncreate(allocator:asbd:layoutsize:layout:magiccookiesize:magiccookie:extensions:formatdescriptionout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_audio_format_description_create_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_format_description_create(
-  allocator : S,
+pub fn cm_audio_format_description_create(
+  allocator? : @CoreFoundation.CFAllocator,
   asbd : (
     Double,
     UInt32,
@@ -6693,9 +6785,14 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_audio_format_description_create(
   magic_cookie : @Objc2Runtime.Ptr,
   extensions : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[CMAudioFormatDescription]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_audio_format_description_create_status(
-    allocator, asbd, layout_size, layout, magic_cookie_size, magic_cookie, extensions,
+    allocator?,
+    asbd,
+    layout_size,
+    layout,
+    magic_cookie_size,
+    magic_cookie,
+    extensions,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -6839,7 +6936,7 @@ pub extern "C" fn cm_audio_format_description_get_most_compatible_format(
 ///|
 #borrow(allocator, format_description_array)
 extern "C" fn objc2_ffi_cm_audio_format_description_create_summary(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   format_description_array : @CoreFoundation.CFArray,
   flags : Int32,
 ) -> CMAudioFormatDescription = "objc2_CMAudioFormatDescriptionCreateSummary"
@@ -6853,13 +6950,17 @@ extern "C" fn objc2_ffi_cm_audio_format_description_create_summary(
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmaudioformatdescriptioncreatesummary(allocator:formatdescriptionarray:flags:formatdescriptionout:)
 fn objc2_st_cm_audio_format_description_create_summary(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   format_description_array : @CoreFoundation.CFArray,
   flags : UInt32,
 ) -> @Objc2Runtime.CFRetained[CMAudioFormatDescription]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_audio_format_description_create_summary(
-      allocator,
+      objc2_allocator_raw,
       format_description_array,
       flags.reinterpret_as_int(),
     ),
@@ -6868,15 +6969,16 @@ fn objc2_st_cm_audio_format_description_create_summary(
 
 ///|
 /// Raw form of `cm_audio_format_description_create_summary`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFArray] cm_audio_format_description_create_summary_status(
-  allocator : S,
-  format_description_array : S2,
+pub fn[S : @CoreFoundation.AsCFArray] cm_audio_format_description_create_summary_status(
+  allocator? : @CoreFoundation.CFAllocator,
+  format_description_array : S,
   flags : UInt32,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMAudioFormatDescription]?) {
-  let allocator = allocator.as_cftype()
   let format_description_array = format_description_array.as_cfarray()
   let objc2_v = objc2_st_cm_audio_format_description_create_summary(
-    allocator, format_description_array, flags,
+    allocator?,
+    format_description_array,
+    flags,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -6891,15 +6993,16 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFArray] cm_audio_form
 /// Docs: https://developer.apple.com/documentation/coremedia/cmaudioformatdescriptioncreatesummary(allocator:formatdescriptionarray:flags:formatdescriptionout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_audio_format_description_create_summary_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFArray] cm_audio_format_description_create_summary(
-  allocator : S,
-  format_description_array : S2,
+pub fn[S : @CoreFoundation.AsCFArray] cm_audio_format_description_create_summary(
+  allocator? : @CoreFoundation.CFAllocator,
+  format_description_array : S,
   flags : UInt32,
 ) -> @Objc2Runtime.CFRetained[CMAudioFormatDescription]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let format_description_array = format_description_array.as_cfarray()
   let (objc2_s, objc2_v) = cm_audio_format_description_create_summary_status(
-    allocator, format_description_array, flags,
+    allocator?,
+    format_description_array,
+    flags,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -6968,7 +7071,7 @@ pub fn cm_audio_format_description_equal(
 ///|
 #borrow(allocator, extensions)
 extern "C" fn objc2_ffi_cm_video_format_description_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   codec_type : Int32,
   width : Int32,
   height : Int32,
@@ -6983,19 +7086,23 @@ extern "C" fn objc2_ffi_cm_video_format_description_create(
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmvideoformatdescriptioncreate(allocator:codectype:width:height:extensions:formatdescriptionout:)
 fn objc2_st_cm_video_format_description_create(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   codec_type : CMVideoCodecType,
   width : Int32,
   height : Int32,
   extensions : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[CMVideoFormatDescription]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_extensions_raw = match extensions {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_video_format_description_create(
-      allocator,
+      objc2_allocator_raw,
       @Objc2Runtime.enum_to_i32(codec_type),
       width,
       height,
@@ -7006,16 +7113,19 @@ fn objc2_st_cm_video_format_description_create(
 
 ///|
 /// Raw form of `cm_video_format_description_create`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_video_format_description_create_status(
-  allocator : S,
+pub fn cm_video_format_description_create_status(
+  allocator? : @CoreFoundation.CFAllocator,
   codec_type : CMVideoCodecType,
   width : Int32,
   height : Int32,
   extensions : @CoreFoundation.CFDictionary?,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMVideoFormatDescription]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_video_format_description_create(
-    allocator, codec_type, width, height, extensions,
+    allocator?,
+    codec_type,
+    width,
+    height,
+    extensions,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -7029,16 +7139,19 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_video_format_description_create_status(
 /// Docs: https://developer.apple.com/documentation/coremedia/cmvideoformatdescriptioncreate(allocator:codectype:width:height:extensions:formatdescriptionout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_video_format_description_create_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_video_format_description_create(
-  allocator : S,
+pub fn cm_video_format_description_create(
+  allocator? : @CoreFoundation.CFAllocator,
   codec_type : CMVideoCodecType,
   width : Int32,
   height : Int32,
   extensions : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[CMVideoFormatDescription]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_video_format_description_create_status(
-    allocator, codec_type, width, height, extensions,
+    allocator?,
+    codec_type,
+    width,
+    height,
+    extensions,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -7047,7 +7160,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_video_format_description_create(
 ///|
 #borrow(allocator, image_buffer)
 extern "C" fn objc2_ffi_cm_video_format_description_create_for_image_buffer(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   image_buffer : @CoreVideo.CVImageBuffer,
 ) -> CMVideoFormatDescription = "objc2_CMVideoFormatDescriptionCreateForImageBuffer"
 
@@ -7068,25 +7181,29 @@ extern "C" fn objc2_ffi_cm_video_format_description_create_for_image_buffer(
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmvideoformatdescriptioncreateforimagebuffer(allocator:imagebuffer:formatdescriptionout:)
 fn objc2_st_cm_video_format_description_create_for_image_buffer(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   image_buffer : @CoreVideo.CVImageBuffer,
 ) -> @Objc2Runtime.CFRetained[CMVideoFormatDescription]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_video_format_description_create_for_image_buffer(
-      allocator, image_buffer,
+      objc2_allocator_raw, image_buffer,
     ),
   )
 }
 
 ///|
 /// Raw form of `cm_video_format_description_create_for_image_buffer`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_video_format_description_create_for_image_buffer_status(
-  allocator : S,
+pub fn cm_video_format_description_create_for_image_buffer_status(
+  allocator? : @CoreFoundation.CFAllocator,
   image_buffer : @CoreVideo.CVImageBuffer,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMVideoFormatDescription]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_video_format_description_create_for_image_buffer(
-    allocator, image_buffer,
+    allocator?,
+    image_buffer,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -7109,13 +7226,13 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_video_format_description_create_for_image_
 /// Docs: https://developer.apple.com/documentation/coremedia/cmvideoformatdescriptioncreateforimagebuffer(allocator:imagebuffer:formatdescriptionout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_video_format_description_create_for_image_buffer_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_video_format_description_create_for_image_buffer(
-  allocator : S,
+pub fn cm_video_format_description_create_for_image_buffer(
+  allocator? : @CoreFoundation.CFAllocator,
   image_buffer : @CoreVideo.CVImageBuffer,
 ) -> @Objc2Runtime.CFRetained[CMVideoFormatDescription]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_video_format_description_create_for_image_buffer_status(
-    allocator, image_buffer,
+    allocator?,
+    image_buffer,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -7124,7 +7241,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_video_format_description_create_for_image_
 ///|
 #borrow(allocator, parameter_set_pointers, parameter_set_sizes)
 extern "C" fn objc2_ffi_cm_video_format_description_create_from_h264_parameter_sets(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   parameter_set_count : Int64,
   parameter_set_pointers : @Objc2Runtime.Ptr,
   parameter_set_sizes : Bytes,
@@ -7140,15 +7257,19 @@ extern "C" fn objc2_ffi_cm_video_format_description_create_from_h264_parameter_s
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmvideoformatdescriptioncreatefromh264parametersets(allocator:parametersetcount:parametersetpointers:parametersetsizes:nalunitheaderlength:formatdescriptionout:)
 fn objc2_st_cm_video_format_description_create_from_h264_parameter_sets(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   parameter_set_count : UInt64,
   parameter_set_pointers : @Objc2Runtime.Ptr,
   parameter_set_sizes : Bytes,
   nal_unit_header_length : Int32,
 ) -> @Objc2Runtime.CFRetained[CMFormatDescription]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_video_format_description_create_from_h264_parameter_sets(
-      allocator,
+      objc2_allocator_raw,
       parameter_set_count.reinterpret_as_int64(),
       parameter_set_pointers,
       parameter_set_sizes,
@@ -7159,16 +7280,18 @@ fn objc2_st_cm_video_format_description_create_from_h264_parameter_sets(
 
 ///|
 /// Raw form of `cm_video_format_description_create_from_h264_parameter_sets`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_video_format_description_create_from_h264_parameter_sets_status(
-  allocator : S,
+pub fn cm_video_format_description_create_from_h264_parameter_sets_status(
+  allocator? : @CoreFoundation.CFAllocator,
   parameter_set_count : UInt64,
   parameter_set_pointers : @Objc2Runtime.Ptr,
   parameter_set_sizes : Bytes,
   nal_unit_header_length : Int32,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMFormatDescription]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_video_format_description_create_from_h264_parameter_sets(
-    allocator, parameter_set_count, parameter_set_pointers, parameter_set_sizes,
+    allocator?,
+    parameter_set_count,
+    parameter_set_pointers,
+    parameter_set_sizes,
     nal_unit_header_length,
   )
   (@Objc2Runtime.last_status(), objc2_v)
@@ -7184,16 +7307,18 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_video_format_description_create_from_h264_
 /// Docs: https://developer.apple.com/documentation/coremedia/cmvideoformatdescriptioncreatefromh264parametersets(allocator:parametersetcount:parametersetpointers:parametersetsizes:nalunitheaderlength:formatdescriptionout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_video_format_description_create_from_h264_parameter_sets_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_video_format_description_create_from_h264_parameter_sets(
-  allocator : S,
+pub fn cm_video_format_description_create_from_h264_parameter_sets(
+  allocator? : @CoreFoundation.CFAllocator,
   parameter_set_count : UInt64,
   parameter_set_pointers : @Objc2Runtime.Ptr,
   parameter_set_sizes : Bytes,
   nal_unit_header_length : Int32,
 ) -> @Objc2Runtime.CFRetained[CMFormatDescription]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_video_format_description_create_from_h264_parameter_sets_status(
-    allocator, parameter_set_count, parameter_set_pointers, parameter_set_sizes,
+    allocator?,
+    parameter_set_count,
+    parameter_set_pointers,
+    parameter_set_sizes,
     nal_unit_header_length,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
@@ -7203,7 +7328,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_video_format_description_create_from_h264_
 ///|
 #borrow(allocator, parameter_set_pointers, parameter_set_sizes, extensions)
 extern "C" fn objc2_ffi_cm_video_format_description_create_from_hevc_parameter_sets(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   parameter_set_count : Int64,
   parameter_set_pointers : @Objc2Runtime.Ptr,
   parameter_set_sizes : Bytes,
@@ -7220,20 +7345,24 @@ extern "C" fn objc2_ffi_cm_video_format_description_create_from_hevc_parameter_s
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmvideoformatdescriptioncreatefromhevcparametersets(allocator:parametersetcount:parametersetpointers:parametersetsizes:nalunitheaderlength:extensions:formatdescriptionout:)
 fn objc2_st_cm_video_format_description_create_from_hevc_parameter_sets(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   parameter_set_count : UInt64,
   parameter_set_pointers : @Objc2Runtime.Ptr,
   parameter_set_sizes : Bytes,
   nal_unit_header_length : Int32,
   extensions : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[CMFormatDescription]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_extensions_raw = match extensions {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_video_format_description_create_from_hevc_parameter_sets(
-      allocator,
+      objc2_allocator_raw,
       parameter_set_count.reinterpret_as_int64(),
       parameter_set_pointers,
       parameter_set_sizes,
@@ -7245,18 +7374,21 @@ fn objc2_st_cm_video_format_description_create_from_hevc_parameter_sets(
 
 ///|
 /// Raw form of `cm_video_format_description_create_from_hevc_parameter_sets`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_video_format_description_create_from_hevc_parameter_sets_status(
-  allocator : S,
+pub fn cm_video_format_description_create_from_hevc_parameter_sets_status(
+  allocator? : @CoreFoundation.CFAllocator,
   parameter_set_count : UInt64,
   parameter_set_pointers : @Objc2Runtime.Ptr,
   parameter_set_sizes : Bytes,
   nal_unit_header_length : Int32,
   extensions : @CoreFoundation.CFDictionary?,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMFormatDescription]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_video_format_description_create_from_hevc_parameter_sets(
-    allocator, parameter_set_count, parameter_set_pointers, parameter_set_sizes,
-    nal_unit_header_length, extensions,
+    allocator?,
+    parameter_set_count,
+    parameter_set_pointers,
+    parameter_set_sizes,
+    nal_unit_header_length,
+    extensions,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -7271,18 +7403,21 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_video_format_description_create_from_hevc_
 /// Docs: https://developer.apple.com/documentation/coremedia/cmvideoformatdescriptioncreatefromhevcparametersets(allocator:parametersetcount:parametersetpointers:parametersetsizes:nalunitheaderlength:extensions:formatdescriptionout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_video_format_description_create_from_hevc_parameter_sets_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_video_format_description_create_from_hevc_parameter_sets(
-  allocator : S,
+pub fn cm_video_format_description_create_from_hevc_parameter_sets(
+  allocator? : @CoreFoundation.CFAllocator,
   parameter_set_count : UInt64,
   parameter_set_pointers : @Objc2Runtime.Ptr,
   parameter_set_sizes : Bytes,
   nal_unit_header_length : Int32,
   extensions : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[CMFormatDescription]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_video_format_description_create_from_hevc_parameter_sets_status(
-    allocator, parameter_set_count, parameter_set_pointers, parameter_set_sizes,
-    nal_unit_header_length, extensions,
+    allocator?,
+    parameter_set_count,
+    parameter_set_pointers,
+    parameter_set_sizes,
+    nal_unit_header_length,
+    extensions,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -7652,7 +7787,7 @@ pub fn cm_video_format_description_copy_tag_collection_array(
 ///|
 #borrow(allocator, extensions)
 extern "C" fn objc2_ffi_cm_muxed_format_description_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   mux_type : Int32,
   extensions : @CoreFoundation.CFDictionary,
 ) -> CMMuxedFormatDescription = "objc2_CMMuxedFormatDescriptionCreate"
@@ -7669,17 +7804,21 @@ extern "C" fn objc2_ffi_cm_muxed_format_description_create(
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmmuxedformatdescriptioncreate(allocator:muxtype:extensions:formatdescriptionout:)
 fn objc2_st_cm_muxed_format_description_create(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   mux_type : CMMuxedStreamType,
   extensions : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[CMMuxedFormatDescription]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_extensions_raw = match extensions {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_muxed_format_description_create(
-      allocator,
+      objc2_allocator_raw,
       @Objc2Runtime.enum_to_i32(mux_type),
       objc2_extensions_raw,
     ),
@@ -7688,14 +7827,15 @@ fn objc2_st_cm_muxed_format_description_create(
 
 ///|
 /// Raw form of `cm_muxed_format_description_create`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_muxed_format_description_create_status(
-  allocator : S,
+pub fn cm_muxed_format_description_create_status(
+  allocator? : @CoreFoundation.CFAllocator,
   mux_type : CMMuxedStreamType,
   extensions : @CoreFoundation.CFDictionary?,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMMuxedFormatDescription]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_muxed_format_description_create(
-    allocator, mux_type, extensions,
+    allocator?,
+    mux_type,
+    extensions,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -7713,14 +7853,15 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_muxed_format_description_create_status(
 /// Docs: https://developer.apple.com/documentation/coremedia/cmmuxedformatdescriptioncreate(allocator:muxtype:extensions:formatdescriptionout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_muxed_format_description_create_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_muxed_format_description_create(
-  allocator : S,
+pub fn cm_muxed_format_description_create(
+  allocator? : @CoreFoundation.CFAllocator,
   mux_type : CMMuxedStreamType,
   extensions : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[CMMuxedFormatDescription]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_muxed_format_description_create_status(
-    allocator, mux_type, extensions,
+    allocator?,
+    mux_type,
+    extensions,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -7983,7 +8124,7 @@ pub fn cm_text_format_description_get_font_name(
 ///|
 #borrow(allocator, extensions)
 extern "C" fn objc2_ffi_cm_time_code_format_description_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   time_code_format_type : Int32,
   frame_duration_value : Int64,
   frame_duration_timescale : Int32,
@@ -8002,20 +8143,24 @@ extern "C" fn objc2_ffi_cm_time_code_format_description_create(
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtimecodeformatdescriptioncreate(allocator:timecodeformattype:frameduration:framequanta:flags:extensions:formatdescriptionout:)
 fn objc2_st_cm_time_code_format_description_create(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   time_code_format_type : CMTimeCodeFormatType,
   frame_duration : CMTime,
   frame_quanta : UInt32,
   flags : UInt32,
   extensions : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[CMTimeCodeFormatDescription]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_extensions_raw = match extensions {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_time_code_format_description_create(
-      allocator,
+      objc2_allocator_raw,
       @Objc2Runtime.enum_to_i32(time_code_format_type),
       frame_duration.value,
       frame_duration.timescale,
@@ -8030,17 +8175,21 @@ fn objc2_st_cm_time_code_format_description_create(
 
 ///|
 /// Raw form of `cm_time_code_format_description_create`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_time_code_format_description_create_status(
-  allocator : S,
+pub fn cm_time_code_format_description_create_status(
+  allocator? : @CoreFoundation.CFAllocator,
   time_code_format_type : CMTimeCodeFormatType,
   frame_duration : CMTime,
   frame_quanta : UInt32,
   flags : UInt32,
   extensions : @CoreFoundation.CFDictionary?,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMTimeCodeFormatDescription]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_time_code_format_description_create(
-    allocator, time_code_format_type, frame_duration, frame_quanta, flags, extensions,
+    allocator?,
+    time_code_format_type,
+    frame_duration,
+    frame_quanta,
+    flags,
+    extensions,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -8054,17 +8203,21 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_time_code_format_description_create_status
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtimecodeformatdescriptioncreate(allocator:timecodeformattype:frameduration:framequanta:flags:extensions:formatdescriptionout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_time_code_format_description_create_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_time_code_format_description_create(
-  allocator : S,
+pub fn cm_time_code_format_description_create(
+  allocator? : @CoreFoundation.CFAllocator,
   time_code_format_type : CMTimeCodeFormatType,
   frame_duration : CMTime,
   frame_quanta : UInt32,
   flags : UInt32,
   extensions : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[CMTimeCodeFormatDescription]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_time_code_format_description_create_status(
-    allocator, time_code_format_type, frame_duration, frame_quanta, flags, extensions,
+    allocator?,
+    time_code_format_type,
+    frame_duration,
+    frame_quanta,
+    flags,
+    extensions,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -8137,7 +8290,7 @@ pub fn cm_time_code_format_description_get_time_code_flags(
 ///|
 #borrow(allocator, keys)
 extern "C" fn objc2_ffi_cm_metadata_format_description_create_with_keys(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   metadata_type : Int32,
   keys : @CoreFoundation.CFArray,
 ) -> CMMetadataFormatDescription = "objc2_CMMetadataFormatDescriptionCreateWithKeys"
@@ -8145,17 +8298,21 @@ extern "C" fn objc2_ffi_cm_metadata_format_description_create_with_keys(
 ///|
 /// Docs: https://developer.apple.com/documentation/coremedia/cmmetadataformatdescriptioncreatewithkeys(allocator:metadatatype:keys:formatdescriptionout:)
 fn objc2_st_cm_metadata_format_description_create_with_keys(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   metadata_type : CMMetadataFormatType,
   keys : @CoreFoundation.CFArray?,
 ) -> @Objc2Runtime.CFRetained[CMMetadataFormatDescription]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_keys_raw = match keys {
     Some(v) => v
     None => @CoreFoundation.null_cfarray()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_metadata_format_description_create_with_keys(
-      allocator,
+      objc2_allocator_raw,
       @Objc2Runtime.enum_to_i32(metadata_type),
       objc2_keys_raw,
     ),
@@ -8164,14 +8321,15 @@ fn objc2_st_cm_metadata_format_description_create_with_keys(
 
 ///|
 /// Raw form of `cm_metadata_format_description_create_with_keys`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_metadata_format_description_create_with_keys_status(
-  allocator : S,
+pub fn cm_metadata_format_description_create_with_keys_status(
+  allocator? : @CoreFoundation.CFAllocator,
   metadata_type : CMMetadataFormatType,
   keys : @CoreFoundation.CFArray?,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMMetadataFormatDescription]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_metadata_format_description_create_with_keys(
-    allocator, metadata_type, keys,
+    allocator?,
+    metadata_type,
+    keys,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -8180,14 +8338,15 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_metadata_format_description_create_with_ke
 /// Docs: https://developer.apple.com/documentation/coremedia/cmmetadataformatdescriptioncreatewithkeys(allocator:metadatatype:keys:formatdescriptionout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_metadata_format_description_create_with_keys_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_metadata_format_description_create_with_keys(
-  allocator : S,
+pub fn cm_metadata_format_description_create_with_keys(
+  allocator? : @CoreFoundation.CFAllocator,
   metadata_type : CMMetadataFormatType,
   keys : @CoreFoundation.CFArray?,
 ) -> @Objc2Runtime.CFRetained[CMMetadataFormatDescription]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_metadata_format_description_create_with_keys_status(
-    allocator, metadata_type, keys,
+    allocator?,
+    metadata_type,
+    keys,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -8196,7 +8355,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_metadata_format_description_create_with_ke
 ///|
 #borrow(allocator, metadata_specifications)
 extern "C" fn objc2_ffi_cm_metadata_format_description_create_with_metadata_specifications(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   metadata_type : Int32,
   metadata_specifications : @CoreFoundation.CFArray,
 ) -> CMMetadataFormatDescription = "objc2_CMMetadataFormatDescriptionCreateWithMetadataSpecifications"
@@ -8204,13 +8363,17 @@ extern "C" fn objc2_ffi_cm_metadata_format_description_create_with_metadata_spec
 ///|
 /// Docs: https://developer.apple.com/documentation/coremedia/cmmetadataformatdescriptioncreatewithmetadataspecifications(allocator:metadatatype:metadataspecifications:formatdescriptionout:)
 fn objc2_st_cm_metadata_format_description_create_with_metadata_specifications(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   metadata_type : CMMetadataFormatType,
   metadata_specifications : @CoreFoundation.CFArray,
 ) -> @Objc2Runtime.CFRetained[CMMetadataFormatDescription]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_metadata_format_description_create_with_metadata_specifications(
-      allocator,
+      objc2_allocator_raw,
       @Objc2Runtime.enum_to_i32(metadata_type),
       metadata_specifications,
     ),
@@ -8219,15 +8382,16 @@ fn objc2_st_cm_metadata_format_description_create_with_metadata_specifications(
 
 ///|
 /// Raw form of `cm_metadata_format_description_create_with_metadata_specifications`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFArray] cm_metadata_format_description_create_with_metadata_specifications_status(
-  allocator : S,
+pub fn[S : @CoreFoundation.AsCFArray] cm_metadata_format_description_create_with_metadata_specifications_status(
+  allocator? : @CoreFoundation.CFAllocator,
   metadata_type : CMMetadataFormatType,
-  metadata_specifications : S2,
+  metadata_specifications : S,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMMetadataFormatDescription]?) {
-  let allocator = allocator.as_cftype()
   let metadata_specifications = metadata_specifications.as_cfarray()
   let objc2_v = objc2_st_cm_metadata_format_description_create_with_metadata_specifications(
-    allocator, metadata_type, metadata_specifications,
+    allocator?,
+    metadata_type,
+    metadata_specifications,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -8236,15 +8400,16 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFArray] cm_metadata_f
 /// Docs: https://developer.apple.com/documentation/coremedia/cmmetadataformatdescriptioncreatewithmetadataspecifications(allocator:metadatatype:metadataspecifications:formatdescriptionout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_metadata_format_description_create_with_metadata_specifications_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFArray] cm_metadata_format_description_create_with_metadata_specifications(
-  allocator : S,
+pub fn[S : @CoreFoundation.AsCFArray] cm_metadata_format_description_create_with_metadata_specifications(
+  allocator? : @CoreFoundation.CFAllocator,
   metadata_type : CMMetadataFormatType,
-  metadata_specifications : S2,
+  metadata_specifications : S,
 ) -> @Objc2Runtime.CFRetained[CMMetadataFormatDescription]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let metadata_specifications = metadata_specifications.as_cfarray()
   let (objc2_s, objc2_v) = cm_metadata_format_description_create_with_metadata_specifications_status(
-    allocator, metadata_type, metadata_specifications,
+    allocator?,
+    metadata_type,
+    metadata_specifications,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -8253,7 +8418,7 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFArray] cm_metadata_f
 ///|
 #borrow(allocator, source_description, metadata_specifications)
 extern "C" fn objc2_ffi_cm_metadata_format_description_create_with_metadata_format_description_and_metadata_specifications(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   source_description : CMMetadataFormatDescription,
   metadata_specifications : @CoreFoundation.CFArray,
 ) -> CMMetadataFormatDescription = "objc2_CMMetadataFormatDescriptionCreateWithMetadataFormatDescriptionAndMetadataSpecifications"
@@ -8261,28 +8426,33 @@ extern "C" fn objc2_ffi_cm_metadata_format_description_create_with_metadata_form
 ///|
 /// Docs: https://developer.apple.com/documentation/coremedia/cmmetadataformatdescriptioncreatewithmetadataformatdescriptionandmetadataspecifications(allocator:sourcedescription:metadataspecifications:formatdescriptionout:)
 fn objc2_st_cm_metadata_format_description_create_with_metadata_format_description_and_metadata_specifications(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   source_description : CMMetadataFormatDescription,
   metadata_specifications : @CoreFoundation.CFArray,
 ) -> @Objc2Runtime.CFRetained[CMMetadataFormatDescription]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_metadata_format_description_create_with_metadata_format_description_and_metadata_specifications(
-      allocator, source_description, metadata_specifications,
+      objc2_allocator_raw, source_description, metadata_specifications,
     ),
   )
 }
 
 ///|
 /// Raw form of `cm_metadata_format_description_create_with_metadata_format_description_and_metadata_specifications`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFArray] cm_metadata_format_description_create_with_metadata_format_description_and_metadata_specifications_status(
-  allocator : S,
+pub fn[S : @CoreFoundation.AsCFArray] cm_metadata_format_description_create_with_metadata_format_description_and_metadata_specifications_status(
+  allocator? : @CoreFoundation.CFAllocator,
   source_description : CMMetadataFormatDescription,
-  metadata_specifications : S2,
+  metadata_specifications : S,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMMetadataFormatDescription]?) {
-  let allocator = allocator.as_cftype()
   let metadata_specifications = metadata_specifications.as_cfarray()
   let objc2_v = objc2_st_cm_metadata_format_description_create_with_metadata_format_description_and_metadata_specifications(
-    allocator, source_description, metadata_specifications,
+    allocator?,
+    source_description,
+    metadata_specifications,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -8291,15 +8461,16 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFArray] cm_metadata_f
 /// Docs: https://developer.apple.com/documentation/coremedia/cmmetadataformatdescriptioncreatewithmetadataformatdescriptionandmetadataspecifications(allocator:sourcedescription:metadataspecifications:formatdescriptionout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_metadata_format_description_create_with_metadata_format_description_and_metadata_specifications_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFArray] cm_metadata_format_description_create_with_metadata_format_description_and_metadata_specifications(
-  allocator : S,
+pub fn[S : @CoreFoundation.AsCFArray] cm_metadata_format_description_create_with_metadata_format_description_and_metadata_specifications(
+  allocator? : @CoreFoundation.CFAllocator,
   source_description : CMMetadataFormatDescription,
-  metadata_specifications : S2,
+  metadata_specifications : S,
 ) -> @Objc2Runtime.CFRetained[CMMetadataFormatDescription]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let metadata_specifications = metadata_specifications.as_cfarray()
   let (objc2_s, objc2_v) = cm_metadata_format_description_create_with_metadata_format_description_and_metadata_specifications_status(
-    allocator, source_description, metadata_specifications,
+    allocator?,
+    source_description,
+    metadata_specifications,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -8308,7 +8479,7 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFArray] cm_metadata_f
 ///|
 #borrow(allocator, source_description, other_source_description)
 extern "C" fn objc2_ffi_cm_metadata_format_description_create_by_merging_metadata_format_descriptions(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   source_description : CMMetadataFormatDescription,
   other_source_description : CMMetadataFormatDescription,
 ) -> CMMetadataFormatDescription = "objc2_CMMetadataFormatDescriptionCreateByMergingMetadataFormatDescriptions"
@@ -8316,27 +8487,32 @@ extern "C" fn objc2_ffi_cm_metadata_format_description_create_by_merging_metadat
 ///|
 /// Docs: https://developer.apple.com/documentation/coremedia/cmmetadataformatdescriptioncreatebymergingmetadataformatdescriptions(allocator:sourcedescription:othersourcedescription:formatdescriptionout:)
 fn objc2_st_cm_metadata_format_description_create_by_merging_metadata_format_descriptions(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   source_description : CMMetadataFormatDescription,
   other_source_description : CMMetadataFormatDescription,
 ) -> @Objc2Runtime.CFRetained[CMMetadataFormatDescription]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_metadata_format_description_create_by_merging_metadata_format_descriptions(
-      allocator, source_description, other_source_description,
+      objc2_allocator_raw, source_description, other_source_description,
     ),
   )
 }
 
 ///|
 /// Raw form of `cm_metadata_format_description_create_by_merging_metadata_format_descriptions`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_metadata_format_description_create_by_merging_metadata_format_descriptions_status(
-  allocator : S,
+pub fn cm_metadata_format_description_create_by_merging_metadata_format_descriptions_status(
+  allocator? : @CoreFoundation.CFAllocator,
   source_description : CMMetadataFormatDescription,
   other_source_description : CMMetadataFormatDescription,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMMetadataFormatDescription]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_metadata_format_description_create_by_merging_metadata_format_descriptions(
-    allocator, source_description, other_source_description,
+    allocator?,
+    source_description,
+    other_source_description,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -8345,14 +8521,15 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_metadata_format_description_create_by_merg
 /// Docs: https://developer.apple.com/documentation/coremedia/cmmetadataformatdescriptioncreatebymergingmetadataformatdescriptions(allocator:sourcedescription:othersourcedescription:formatdescriptionout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_metadata_format_description_create_by_merging_metadata_format_descriptions_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_metadata_format_description_create_by_merging_metadata_format_descriptions(
-  allocator : S,
+pub fn cm_metadata_format_description_create_by_merging_metadata_format_descriptions(
+  allocator? : @CoreFoundation.CFAllocator,
   source_description : CMMetadataFormatDescription,
   other_source_description : CMMetadataFormatDescription,
 ) -> @Objc2Runtime.CFRetained[CMMetadataFormatDescription]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_metadata_format_description_create_by_merging_metadata_format_descriptions_status(
-    allocator, source_description, other_source_description,
+    allocator?,
+    source_description,
+    other_source_description,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -8404,7 +8581,7 @@ pub fn cm_metadata_format_description_get_identifiers(
 ///|
 #borrow(allocator, data_buffer, make_data_ready_callback, make_data_ready_refcon, format_description, sample_timing_array_d, sample_timing_array_i, sample_size_array)
 extern "C" fn objc2_ffi_cm_sample_buffer_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   data_buffer : CMBlockBuffer,
   data_ready : Bool,
   make_data_ready_callback : @Objc2Runtime.Ptr,
@@ -8464,7 +8641,7 @@ extern "C" fn objc2_ffi_cm_sample_buffer_create(
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmsamplebuffercreate(allocator:databuffer:dataready:makedatareadycallback:refcon:formatdescription:samplecount:sampletimingentrycount:sampletimingarray:samplesizeentrycount:samplesizearray:samplebufferout:)
 fn objc2_st_cm_sample_buffer_create(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   data_buffer : CMBlockBuffer?,
   data_ready : Bool,
   make_data_ready_callback : @Objc2Runtime.Ptr,
@@ -8490,6 +8667,10 @@ fn objc2_st_cm_sample_buffer_create(
   ],
   sample_size_array : Bytes,
 ) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_data_buffer_raw = match data_buffer {
     Some(v) => v
     None => null_cmblockbuffer()
@@ -8534,7 +8715,7 @@ fn objc2_st_cm_sample_buffer_create(
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_sample_buffer_create(
-      allocator,
+      objc2_allocator_raw,
       objc2_data_buffer_raw,
       data_ready,
       make_data_ready_callback,
@@ -8557,8 +8738,8 @@ fn objc2_st_cm_sample_buffer_create(
 
 ///|
 /// Raw form of `cm_sample_buffer_create`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_status(
-  allocator : S,
+pub fn cm_sample_buffer_create_status(
+  allocator? : @CoreFoundation.CFAllocator,
   data_buffer : CMBlockBuffer?,
   data_ready : Bool,
   make_data_ready_callback : @Objc2Runtime.Ptr,
@@ -8584,10 +8765,16 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_status(
   ],
   sample_size_array : Bytes,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMSampleBuffer]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_sample_buffer_create(
-    allocator, data_buffer, data_ready, make_data_ready_callback, make_data_ready_refcon,
-    format_description, num_samples, num_sample_timing_entries, sample_timing_array,
+    allocator?,
+    data_buffer,
+    data_ready,
+    make_data_ready_callback,
+    make_data_ready_refcon,
+    format_description,
+    num_samples,
+    num_sample_timing_entries,
+    sample_timing_array,
     sample_size_array,
   )
   (@Objc2Runtime.last_status(), objc2_v)
@@ -8639,8 +8826,8 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_status(
 /// Docs: https://developer.apple.com/documentation/coremedia/cmsamplebuffercreate(allocator:databuffer:dataready:makedatareadycallback:refcon:formatdescription:samplecount:sampletimingentrycount:sampletimingarray:samplesizeentrycount:samplesizearray:samplebufferout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_sample_buffer_create_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create(
-  allocator : S,
+pub fn cm_sample_buffer_create(
+  allocator? : @CoreFoundation.CFAllocator,
   data_buffer : CMBlockBuffer?,
   data_ready : Bool,
   make_data_ready_callback : @Objc2Runtime.Ptr,
@@ -8666,10 +8853,16 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create(
   ],
   sample_size_array : Bytes,
 ) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_sample_buffer_create_status(
-    allocator, data_buffer, data_ready, make_data_ready_callback, make_data_ready_refcon,
-    format_description, num_samples, num_sample_timing_entries, sample_timing_array,
+    allocator?,
+    data_buffer,
+    data_ready,
+    make_data_ready_callback,
+    make_data_ready_refcon,
+    format_description,
+    num_samples,
+    num_sample_timing_entries,
+    sample_timing_array,
     sample_size_array,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
@@ -8682,8 +8875,8 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create(
 /// See CMSampleBufferCreate; this variant allows for passing a block to make the data ready.
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmsamplebuffercreatewithmakedatareadyhandler(_:_:_:_:_:_:_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_with_make_data_ready_handler(
-  allocator : S,
+pub fn cm_sample_buffer_create_with_make_data_ready_handler(
+  allocator? : @CoreFoundation.CFAllocator,
   data_buffer : CMBlockBuffer?,
   data_ready : Bool,
   format_description : CMFormatDescription?,
@@ -8708,9 +8901,8 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_with_make_data_ready_
   sample_size_array : Bytes,
   make_data_ready_handler : (CMSampleBuffer) -> Int32,
 ) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   cm_sample_buffer_create_with_make_data_ready_handler_raw(
-    allocator,
+    allocator?,
     data_buffer,
     data_ready,
     format_description,
@@ -8725,7 +8917,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_with_make_data_ready_
 ///|
 #borrow(allocator, data_buffer, format_description, sample_timing_array_d, sample_timing_array_i, sample_size_array, make_data_ready_handler)
 extern "C" fn objc2_ffi_cm_sample_buffer_create_with_make_data_ready_handler(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   data_buffer : CMBlockBuffer,
   data_ready : Bool,
   format_description : CMFormatDescription,
@@ -8743,7 +8935,7 @@ extern "C" fn objc2_ffi_cm_sample_buffer_create_with_make_data_ready_handler(
 /// Raw form of `cm_sample_buffer_create_with_make_data_ready_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 fn objc2_st_cm_sample_buffer_create_with_make_data_ready_handler_raw(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   data_buffer : CMBlockBuffer?,
   data_ready : Bool,
   format_description : CMFormatDescription?,
@@ -8768,6 +8960,10 @@ fn objc2_st_cm_sample_buffer_create_with_make_data_ready_handler_raw(
   sample_size_array : Bytes,
   make_data_ready_handler : @Objc2Runtime.Block,
 ) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_data_buffer_raw = match data_buffer {
     Some(v) => v
     None => null_cmblockbuffer()
@@ -8812,7 +9008,7 @@ fn objc2_st_cm_sample_buffer_create_with_make_data_ready_handler_raw(
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_sample_buffer_create_with_make_data_ready_handler(
-      allocator,
+      objc2_allocator_raw,
       objc2_data_buffer_raw,
       data_ready,
       objc2_format_description_raw,
@@ -8834,8 +9030,8 @@ fn objc2_st_cm_sample_buffer_create_with_make_data_ready_handler_raw(
 
 ///|
 /// Raw form of `cm_sample_buffer_create_with_make_data_ready_handler_raw`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_with_make_data_ready_handler_raw_status(
-  allocator : S,
+pub fn cm_sample_buffer_create_with_make_data_ready_handler_raw_status(
+  allocator? : @CoreFoundation.CFAllocator,
   data_buffer : CMBlockBuffer?,
   data_ready : Bool,
   format_description : CMFormatDescription?,
@@ -8860,10 +9056,16 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_with_make_data_ready_
   sample_size_array : Bytes,
   make_data_ready_handler : @Objc2Runtime.Block,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMSampleBuffer]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_sample_buffer_create_with_make_data_ready_handler_raw(
-    allocator, data_buffer, data_ready, format_description, num_samples, num_sample_timing_entries,
-    sample_timing_array, sample_size_array, make_data_ready_handler,
+    allocator?,
+    data_buffer,
+    data_ready,
+    format_description,
+    num_samples,
+    num_sample_timing_entries,
+    sample_timing_array,
+    sample_size_array,
+    make_data_ready_handler,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -8873,8 +9075,8 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_with_make_data_ready_
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_sample_buffer_create_with_make_data_ready_handler_raw_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_with_make_data_ready_handler_raw(
-  allocator : S,
+pub fn cm_sample_buffer_create_with_make_data_ready_handler_raw(
+  allocator? : @CoreFoundation.CFAllocator,
   data_buffer : CMBlockBuffer?,
   data_ready : Bool,
   format_description : CMFormatDescription?,
@@ -8899,10 +9101,16 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_with_make_data_ready_
   sample_size_array : Bytes,
   make_data_ready_handler : @Objc2Runtime.Block,
 ) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_sample_buffer_create_with_make_data_ready_handler_raw_status(
-    allocator, data_buffer, data_ready, format_description, num_samples, num_sample_timing_entries,
-    sample_timing_array, sample_size_array, make_data_ready_handler,
+    allocator?,
+    data_buffer,
+    data_ready,
+    format_description,
+    num_samples,
+    num_sample_timing_entries,
+    sample_timing_array,
+    sample_size_array,
+    make_data_ready_handler,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -8911,7 +9119,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_with_make_data_ready_
 ///|
 #borrow(allocator, data_buffer, format_description, sample_timing_array_d, sample_timing_array_i, sample_size_array)
 extern "C" fn objc2_ffi_cm_sample_buffer_create_ready(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   data_buffer : CMBlockBuffer,
   format_description : CMFormatDescription,
   num_samples : Int64,
@@ -8968,7 +9176,7 @@ extern "C" fn objc2_ffi_cm_sample_buffer_create_ready(
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmsamplebuffercreateready(allocator:databuffer:formatdescription:samplecount:sampletimingentrycount:sampletimingarray:samplesizeentrycount:samplesizearray:samplebufferout:)
 fn objc2_st_cm_sample_buffer_create_ready(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   data_buffer : CMBlockBuffer?,
   format_description : CMFormatDescription?,
   num_samples : Int64,
@@ -8991,6 +9199,10 @@ fn objc2_st_cm_sample_buffer_create_ready(
   ],
   sample_size_array : Bytes,
 ) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_data_buffer_raw = match data_buffer {
     Some(v) => v
     None => null_cmblockbuffer()
@@ -9035,7 +9247,7 @@ fn objc2_st_cm_sample_buffer_create_ready(
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_sample_buffer_create_ready(
-      allocator,
+      objc2_allocator_raw,
       objc2_data_buffer_raw,
       objc2_format_description_raw,
       num_samples,
@@ -9055,8 +9267,8 @@ fn objc2_st_cm_sample_buffer_create_ready(
 
 ///|
 /// Raw form of `cm_sample_buffer_create_ready`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_ready_status(
-  allocator : S,
+pub fn cm_sample_buffer_create_ready_status(
+  allocator? : @CoreFoundation.CFAllocator,
   data_buffer : CMBlockBuffer?,
   format_description : CMFormatDescription?,
   num_samples : Int64,
@@ -9079,10 +9291,14 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_ready_status(
   ],
   sample_size_array : Bytes,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMSampleBuffer]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_sample_buffer_create_ready(
-    allocator, data_buffer, format_description, num_samples, num_sample_timing_entries,
-    sample_timing_array, sample_size_array,
+    allocator?,
+    data_buffer,
+    format_description,
+    num_samples,
+    num_sample_timing_entries,
+    sample_timing_array,
+    sample_size_array,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -9133,8 +9349,8 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_ready_status(
 /// Docs: https://developer.apple.com/documentation/coremedia/cmsamplebuffercreateready(allocator:databuffer:formatdescription:samplecount:sampletimingentrycount:sampletimingarray:samplesizeentrycount:samplesizearray:samplebufferout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_sample_buffer_create_ready_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_ready(
-  allocator : S,
+pub fn cm_sample_buffer_create_ready(
+  allocator? : @CoreFoundation.CFAllocator,
   data_buffer : CMBlockBuffer?,
   format_description : CMFormatDescription?,
   num_samples : Int64,
@@ -9157,10 +9373,14 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_ready(
   ],
   sample_size_array : Bytes,
 ) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_sample_buffer_create_ready_status(
-    allocator, data_buffer, format_description, num_samples, num_sample_timing_entries,
-    sample_timing_array, sample_size_array,
+    allocator?,
+    data_buffer,
+    format_description,
+    num_samples,
+    num_sample_timing_entries,
+    sample_timing_array,
+    sample_size_array,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -9169,7 +9389,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_ready(
 ///|
 #borrow(allocator, data_buffer, make_data_ready_callback, make_data_ready_refcon, format_description, packet_descriptions)
 extern "C" fn objc2_ffi_cm_audio_sample_buffer_create_with_packet_descriptions(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   data_buffer : CMBlockBuffer,
   data_ready : Bool,
   make_data_ready_callback : @Objc2Runtime.Ptr,
@@ -9192,7 +9412,7 @@ extern "C" fn objc2_ffi_cm_audio_sample_buffer_create_with_packet_descriptions(
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmaudiosamplebuffercreatewithpacketdescriptions(allocator:databuffer:dataready:makedatareadycallback:refcon:formatdescription:samplecount:presentationtimestamp:packetdescriptions:samplebufferout:)
 fn objc2_st_cm_audio_sample_buffer_create_with_packet_descriptions(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   data_buffer : CMBlockBuffer?,
   data_ready : Bool,
   make_data_ready_callback : @Objc2Runtime.Ptr,
@@ -9202,13 +9422,17 @@ fn objc2_st_cm_audio_sample_buffer_create_with_packet_descriptions(
   presentation_time_stamp : CMTime,
   packet_descriptions : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_data_buffer_raw = match data_buffer {
     Some(v) => v
     None => null_cmblockbuffer()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_audio_sample_buffer_create_with_packet_descriptions(
-      allocator,
+      objc2_allocator_raw,
       objc2_data_buffer_raw,
       data_ready,
       make_data_ready_callback,
@@ -9226,8 +9450,8 @@ fn objc2_st_cm_audio_sample_buffer_create_with_packet_descriptions(
 
 ///|
 /// Raw form of `cm_audio_sample_buffer_create_with_packet_descriptions`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_sample_buffer_create_with_packet_descriptions_status(
-  allocator : S,
+pub fn cm_audio_sample_buffer_create_with_packet_descriptions_status(
+  allocator? : @CoreFoundation.CFAllocator,
   data_buffer : CMBlockBuffer?,
   data_ready : Bool,
   make_data_ready_callback : @Objc2Runtime.Ptr,
@@ -9237,10 +9461,16 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_audio_sample_buffer_create_with_packet_des
   presentation_time_stamp : CMTime,
   packet_descriptions : @Objc2Runtime.Ptr,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMSampleBuffer]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_audio_sample_buffer_create_with_packet_descriptions(
-    allocator, data_buffer, data_ready, make_data_ready_callback, make_data_ready_refcon,
-    format_description, num_samples, presentation_time_stamp, packet_descriptions,
+    allocator?,
+    data_buffer,
+    data_ready,
+    make_data_ready_callback,
+    make_data_ready_refcon,
+    format_description,
+    num_samples,
+    presentation_time_stamp,
+    packet_descriptions,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -9255,8 +9485,8 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_audio_sample_buffer_create_with_packet_des
 /// Docs: https://developer.apple.com/documentation/coremedia/cmaudiosamplebuffercreatewithpacketdescriptions(allocator:databuffer:dataready:makedatareadycallback:refcon:formatdescription:samplecount:presentationtimestamp:packetdescriptions:samplebufferout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_audio_sample_buffer_create_with_packet_descriptions_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_sample_buffer_create_with_packet_descriptions(
-  allocator : S,
+pub fn cm_audio_sample_buffer_create_with_packet_descriptions(
+  allocator? : @CoreFoundation.CFAllocator,
   data_buffer : CMBlockBuffer?,
   data_ready : Bool,
   make_data_ready_callback : @Objc2Runtime.Ptr,
@@ -9266,10 +9496,16 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_audio_sample_buffer_create_with_packet_des
   presentation_time_stamp : CMTime,
   packet_descriptions : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_audio_sample_buffer_create_with_packet_descriptions_status(
-    allocator, data_buffer, data_ready, make_data_ready_callback, make_data_ready_refcon,
-    format_description, num_samples, presentation_time_stamp, packet_descriptions,
+    allocator?,
+    data_buffer,
+    data_ready,
+    make_data_ready_callback,
+    make_data_ready_refcon,
+    format_description,
+    num_samples,
+    presentation_time_stamp,
+    packet_descriptions,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -9281,8 +9517,8 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_audio_sample_buffer_create_with_packet_des
 /// See CMAudioSampleBufferCreateWithPacketDescriptions; this variant allows for passing a block to make the data ready.
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmaudiosamplebuffercreatewithpacketdescriptionsandmakedatareadyhandler(_:_:_:_:_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_sample_buffer_create_with_packet_descriptions_and_make_data_ready_handler(
-  allocator : S,
+pub fn cm_audio_sample_buffer_create_with_packet_descriptions_and_make_data_ready_handler(
+  allocator? : @CoreFoundation.CFAllocator,
   data_buffer : CMBlockBuffer?,
   data_ready : Bool,
   format_description : CMFormatDescription,
@@ -9291,9 +9527,8 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_audio_sample_buffer_create_with_packet_des
   packet_descriptions : @Objc2Runtime.Ptr,
   make_data_ready_handler : (CMSampleBuffer) -> Int32,
 ) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   cm_audio_sample_buffer_create_with_packet_descriptions_and_make_data_ready_handler_raw(
-    allocator,
+    allocator?,
     data_buffer,
     data_ready,
     format_description,
@@ -9307,7 +9542,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_audio_sample_buffer_create_with_packet_des
 ///|
 #borrow(allocator, data_buffer, format_description, packet_descriptions, make_data_ready_handler)
 extern "C" fn objc2_ffi_cm_audio_sample_buffer_create_with_packet_descriptions_and_make_data_ready_handler(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   data_buffer : CMBlockBuffer,
   data_ready : Bool,
   format_description : CMFormatDescription,
@@ -9324,7 +9559,7 @@ extern "C" fn objc2_ffi_cm_audio_sample_buffer_create_with_packet_descriptions_a
 /// Raw form of `cm_audio_sample_buffer_create_with_packet_descriptions_and_make_data_ready_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 fn objc2_st_cm_audio_sample_buffer_create_with_packet_descriptions_and_make_data_ready_handler_raw(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   data_buffer : CMBlockBuffer?,
   data_ready : Bool,
   format_description : CMFormatDescription,
@@ -9333,13 +9568,17 @@ fn objc2_st_cm_audio_sample_buffer_create_with_packet_descriptions_and_make_data
   packet_descriptions : @Objc2Runtime.Ptr,
   make_data_ready_handler : @Objc2Runtime.Block,
 ) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_data_buffer_raw = match data_buffer {
     Some(v) => v
     None => null_cmblockbuffer()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_audio_sample_buffer_create_with_packet_descriptions_and_make_data_ready_handler(
-      allocator,
+      objc2_allocator_raw,
       objc2_data_buffer_raw,
       data_ready,
       format_description,
@@ -9356,8 +9595,8 @@ fn objc2_st_cm_audio_sample_buffer_create_with_packet_descriptions_and_make_data
 
 ///|
 /// Raw form of `cm_audio_sample_buffer_create_with_packet_descriptions_and_make_data_ready_handler_raw`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_sample_buffer_create_with_packet_descriptions_and_make_data_ready_handler_raw_status(
-  allocator : S,
+pub fn cm_audio_sample_buffer_create_with_packet_descriptions_and_make_data_ready_handler_raw_status(
+  allocator? : @CoreFoundation.CFAllocator,
   data_buffer : CMBlockBuffer?,
   data_ready : Bool,
   format_description : CMFormatDescription,
@@ -9366,10 +9605,15 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_audio_sample_buffer_create_with_packet_des
   packet_descriptions : @Objc2Runtime.Ptr,
   make_data_ready_handler : @Objc2Runtime.Block,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMSampleBuffer]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_audio_sample_buffer_create_with_packet_descriptions_and_make_data_ready_handler_raw(
-    allocator, data_buffer, data_ready, format_description, num_samples, presentation_time_stamp,
-    packet_descriptions, make_data_ready_handler,
+    allocator?,
+    data_buffer,
+    data_ready,
+    format_description,
+    num_samples,
+    presentation_time_stamp,
+    packet_descriptions,
+    make_data_ready_handler,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -9379,8 +9623,8 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_audio_sample_buffer_create_with_packet_des
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_audio_sample_buffer_create_with_packet_descriptions_and_make_data_ready_handler_raw_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_sample_buffer_create_with_packet_descriptions_and_make_data_ready_handler_raw(
-  allocator : S,
+pub fn cm_audio_sample_buffer_create_with_packet_descriptions_and_make_data_ready_handler_raw(
+  allocator? : @CoreFoundation.CFAllocator,
   data_buffer : CMBlockBuffer?,
   data_ready : Bool,
   format_description : CMFormatDescription,
@@ -9389,10 +9633,15 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_audio_sample_buffer_create_with_packet_des
   packet_descriptions : @Objc2Runtime.Ptr,
   make_data_ready_handler : @Objc2Runtime.Block,
 ) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_audio_sample_buffer_create_with_packet_descriptions_and_make_data_ready_handler_raw_status(
-    allocator, data_buffer, data_ready, format_description, num_samples, presentation_time_stamp,
-    packet_descriptions, make_data_ready_handler,
+    allocator?,
+    data_buffer,
+    data_ready,
+    format_description,
+    num_samples,
+    presentation_time_stamp,
+    packet_descriptions,
+    make_data_ready_handler,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -9401,7 +9650,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_audio_sample_buffer_create_with_packet_des
 ///|
 #borrow(allocator, data_buffer, format_description, packet_descriptions)
 extern "C" fn objc2_ffi_cm_audio_sample_buffer_create_ready_with_packet_descriptions(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   data_buffer : CMBlockBuffer,
   format_description : CMFormatDescription,
   num_samples : Int64,
@@ -9423,16 +9672,20 @@ extern "C" fn objc2_ffi_cm_audio_sample_buffer_create_ready_with_packet_descript
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmaudiosamplebuffercreatereadywithpacketdescriptions(allocator:databuffer:formatdescription:samplecount:presentationtimestamp:packetdescriptions:samplebufferout:)
 fn objc2_st_cm_audio_sample_buffer_create_ready_with_packet_descriptions(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   data_buffer : CMBlockBuffer,
   format_description : CMFormatDescription,
   num_samples : Int64,
   presentation_time_stamp : CMTime,
   packet_descriptions : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_audio_sample_buffer_create_ready_with_packet_descriptions(
-      allocator,
+      objc2_allocator_raw,
       data_buffer,
       format_description,
       num_samples,
@@ -9447,17 +9700,20 @@ fn objc2_st_cm_audio_sample_buffer_create_ready_with_packet_descriptions(
 
 ///|
 /// Raw form of `cm_audio_sample_buffer_create_ready_with_packet_descriptions`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_sample_buffer_create_ready_with_packet_descriptions_status(
-  allocator : S,
+pub fn cm_audio_sample_buffer_create_ready_with_packet_descriptions_status(
+  allocator? : @CoreFoundation.CFAllocator,
   data_buffer : CMBlockBuffer,
   format_description : CMFormatDescription,
   num_samples : Int64,
   presentation_time_stamp : CMTime,
   packet_descriptions : @Objc2Runtime.Ptr,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMSampleBuffer]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_audio_sample_buffer_create_ready_with_packet_descriptions(
-    allocator, data_buffer, format_description, num_samples, presentation_time_stamp,
+    allocator?,
+    data_buffer,
+    format_description,
+    num_samples,
+    presentation_time_stamp,
     packet_descriptions,
   )
   (@Objc2Runtime.last_status(), objc2_v)
@@ -9475,17 +9731,20 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_audio_sample_buffer_create_ready_with_pack
 /// Docs: https://developer.apple.com/documentation/coremedia/cmaudiosamplebuffercreatereadywithpacketdescriptions(allocator:databuffer:formatdescription:samplecount:presentationtimestamp:packetdescriptions:samplebufferout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_audio_sample_buffer_create_ready_with_packet_descriptions_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_sample_buffer_create_ready_with_packet_descriptions(
-  allocator : S,
+pub fn cm_audio_sample_buffer_create_ready_with_packet_descriptions(
+  allocator? : @CoreFoundation.CFAllocator,
   data_buffer : CMBlockBuffer,
   format_description : CMFormatDescription,
   num_samples : Int64,
   presentation_time_stamp : CMTime,
   packet_descriptions : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_audio_sample_buffer_create_ready_with_packet_descriptions_status(
-    allocator, data_buffer, format_description, num_samples, presentation_time_stamp,
+    allocator?,
+    data_buffer,
+    format_description,
+    num_samples,
+    presentation_time_stamp,
     packet_descriptions,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
@@ -9495,7 +9754,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_audio_sample_buffer_create_ready_with_pack
 ///|
 #borrow(allocator, image_buffer, make_data_ready_callback, make_data_ready_refcon, format_description)
 extern "C" fn objc2_ffi_cm_sample_buffer_create_for_image_buffer(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   image_buffer : @CoreVideo.CVImageBuffer,
   data_ready : Bool,
   make_data_ready_callback : @Objc2Runtime.Ptr,
@@ -9540,7 +9799,7 @@ extern "C" fn objc2_ffi_cm_sample_buffer_create_for_image_buffer(
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmsamplebuffercreateforimagebuffer(allocator:imagebuffer:dataready:makedatareadycallback:refcon:formatdescription:sampletiming:samplebufferout:)
 fn objc2_st_cm_sample_buffer_create_for_image_buffer(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   image_buffer : @CoreVideo.CVImageBuffer,
   data_ready : Bool,
   make_data_ready_callback : @Objc2Runtime.Ptr,
@@ -9561,9 +9820,13 @@ fn objc2_st_cm_sample_buffer_create_for_image_buffer(
     Int64,
   ),
 ) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_sample_buffer_create_for_image_buffer(
-      allocator,
+      objc2_allocator_raw,
       image_buffer,
       data_ready,
       make_data_ready_callback,
@@ -9587,8 +9850,8 @@ fn objc2_st_cm_sample_buffer_create_for_image_buffer(
 
 ///|
 /// Raw form of `cm_sample_buffer_create_for_image_buffer`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_for_image_buffer_status(
-  allocator : S,
+pub fn cm_sample_buffer_create_for_image_buffer_status(
+  allocator? : @CoreFoundation.CFAllocator,
   image_buffer : @CoreVideo.CVImageBuffer,
   data_ready : Bool,
   make_data_ready_callback : @Objc2Runtime.Ptr,
@@ -9609,10 +9872,14 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_for_image_buffer_stat
     Int64,
   ),
 ) -> (Int32, @Objc2Runtime.CFRetained[CMSampleBuffer]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_sample_buffer_create_for_image_buffer(
-    allocator, image_buffer, data_ready, make_data_ready_callback, make_data_ready_refcon,
-    format_description, sample_timing,
+    allocator?,
+    image_buffer,
+    data_ready,
+    make_data_ready_callback,
+    make_data_ready_refcon,
+    format_description,
+    sample_timing,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -9643,8 +9910,8 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_for_image_buffer_stat
 /// Docs: https://developer.apple.com/documentation/coremedia/cmsamplebuffercreateforimagebuffer(allocator:imagebuffer:dataready:makedatareadycallback:refcon:formatdescription:sampletiming:samplebufferout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_sample_buffer_create_for_image_buffer_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_for_image_buffer(
-  allocator : S,
+pub fn cm_sample_buffer_create_for_image_buffer(
+  allocator? : @CoreFoundation.CFAllocator,
   image_buffer : @CoreVideo.CVImageBuffer,
   data_ready : Bool,
   make_data_ready_callback : @Objc2Runtime.Ptr,
@@ -9665,10 +9932,14 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_for_image_buffer(
     Int64,
   ),
 ) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_sample_buffer_create_for_image_buffer_status(
-    allocator, image_buffer, data_ready, make_data_ready_callback, make_data_ready_refcon,
-    format_description, sample_timing,
+    allocator?,
+    image_buffer,
+    data_ready,
+    make_data_ready_callback,
+    make_data_ready_refcon,
+    format_description,
+    sample_timing,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -9680,8 +9951,8 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_for_image_buffer(
 /// See CMSampleBufferCreateForImageBuffer; this variant allows for passing a block to make the data ready.
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmsamplebuffercreateforimagebufferwithmakedatareadyhandler(_:_:_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_for_image_buffer_with_make_data_ready_handler(
-  allocator : S,
+pub fn cm_sample_buffer_create_for_image_buffer_with_make_data_ready_handler(
+  allocator? : @CoreFoundation.CFAllocator,
   image_buffer : @CoreVideo.CVImageBuffer,
   data_ready : Bool,
   format_description : CMVideoFormatDescription,
@@ -9701,9 +9972,8 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_for_image_buffer_with
   ),
   make_data_ready_handler : (CMSampleBuffer) -> Int32,
 ) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   cm_sample_buffer_create_for_image_buffer_with_make_data_ready_handler_raw(
-    allocator,
+    allocator?,
     image_buffer,
     data_ready,
     format_description,
@@ -9715,7 +9985,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_for_image_buffer_with
 ///|
 #borrow(allocator, image_buffer, format_description, make_data_ready_handler)
 extern "C" fn objc2_ffi_cm_sample_buffer_create_for_image_buffer_with_make_data_ready_handler(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   image_buffer : @CoreVideo.CVImageBuffer,
   data_ready : Bool,
   format_description : CMVideoFormatDescription,
@@ -9738,7 +10008,7 @@ extern "C" fn objc2_ffi_cm_sample_buffer_create_for_image_buffer_with_make_data_
 /// Raw form of `cm_sample_buffer_create_for_image_buffer_with_make_data_ready_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 fn objc2_st_cm_sample_buffer_create_for_image_buffer_with_make_data_ready_handler_raw(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   image_buffer : @CoreVideo.CVImageBuffer,
   data_ready : Bool,
   format_description : CMVideoFormatDescription,
@@ -9758,9 +10028,13 @@ fn objc2_st_cm_sample_buffer_create_for_image_buffer_with_make_data_ready_handle
   ),
   make_data_ready_handler : @Objc2Runtime.Block,
 ) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_sample_buffer_create_for_image_buffer_with_make_data_ready_handler(
-      allocator,
+      objc2_allocator_raw,
       image_buffer,
       data_ready,
       format_description,
@@ -9783,8 +10057,8 @@ fn objc2_st_cm_sample_buffer_create_for_image_buffer_with_make_data_ready_handle
 
 ///|
 /// Raw form of `cm_sample_buffer_create_for_image_buffer_with_make_data_ready_handler_raw`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_for_image_buffer_with_make_data_ready_handler_raw_status(
-  allocator : S,
+pub fn cm_sample_buffer_create_for_image_buffer_with_make_data_ready_handler_raw_status(
+  allocator? : @CoreFoundation.CFAllocator,
   image_buffer : @CoreVideo.CVImageBuffer,
   data_ready : Bool,
   format_description : CMVideoFormatDescription,
@@ -9804,9 +10078,13 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_for_image_buffer_with
   ),
   make_data_ready_handler : @Objc2Runtime.Block,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMSampleBuffer]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_sample_buffer_create_for_image_buffer_with_make_data_ready_handler_raw(
-    allocator, image_buffer, data_ready, format_description, sample_timing, make_data_ready_handler,
+    allocator?,
+    image_buffer,
+    data_ready,
+    format_description,
+    sample_timing,
+    make_data_ready_handler,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -9816,8 +10094,8 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_for_image_buffer_with
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_sample_buffer_create_for_image_buffer_with_make_data_ready_handler_raw_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_for_image_buffer_with_make_data_ready_handler_raw(
-  allocator : S,
+pub fn cm_sample_buffer_create_for_image_buffer_with_make_data_ready_handler_raw(
+  allocator? : @CoreFoundation.CFAllocator,
   image_buffer : @CoreVideo.CVImageBuffer,
   data_ready : Bool,
   format_description : CMVideoFormatDescription,
@@ -9837,9 +10115,13 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_for_image_buffer_with
   ),
   make_data_ready_handler : @Objc2Runtime.Block,
 ) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_sample_buffer_create_for_image_buffer_with_make_data_ready_handler_raw_status(
-    allocator, image_buffer, data_ready, format_description, sample_timing, make_data_ready_handler,
+    allocator?,
+    image_buffer,
+    data_ready,
+    format_description,
+    sample_timing,
+    make_data_ready_handler,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -9848,7 +10130,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_for_image_buffer_with
 ///|
 #borrow(allocator, image_buffer, format_description)
 extern "C" fn objc2_ffi_cm_sample_buffer_create_ready_with_image_buffer(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   image_buffer : @CoreVideo.CVImageBuffer,
   format_description : CMVideoFormatDescription,
   sample_timing_f0 : Int64,
@@ -9893,7 +10175,7 @@ extern "C" fn objc2_ffi_cm_sample_buffer_create_ready_with_image_buffer(
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmsamplebuffercreatereadywithimagebuffer(allocator:imagebuffer:formatdescription:sampletiming:samplebufferout:)
 fn objc2_st_cm_sample_buffer_create_ready_with_image_buffer(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   image_buffer : @CoreVideo.CVImageBuffer,
   format_description : CMVideoFormatDescription,
   sample_timing : (
@@ -9911,9 +10193,13 @@ fn objc2_st_cm_sample_buffer_create_ready_with_image_buffer(
     Int64,
   ),
 ) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_sample_buffer_create_ready_with_image_buffer(
-      allocator,
+      objc2_allocator_raw,
       image_buffer,
       format_description,
       sample_timing.0,
@@ -9934,8 +10220,8 @@ fn objc2_st_cm_sample_buffer_create_ready_with_image_buffer(
 
 ///|
 /// Raw form of `cm_sample_buffer_create_ready_with_image_buffer`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_ready_with_image_buffer_status(
-  allocator : S,
+pub fn cm_sample_buffer_create_ready_with_image_buffer_status(
+  allocator? : @CoreFoundation.CFAllocator,
   image_buffer : @CoreVideo.CVImageBuffer,
   format_description : CMVideoFormatDescription,
   sample_timing : (
@@ -9953,9 +10239,11 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_ready_with_image_buff
     Int64,
   ),
 ) -> (Int32, @Objc2Runtime.CFRetained[CMSampleBuffer]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_sample_buffer_create_ready_with_image_buffer(
-    allocator, image_buffer, format_description, sample_timing,
+    allocator?,
+    image_buffer,
+    format_description,
+    sample_timing,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -9989,8 +10277,8 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_ready_with_image_buff
 /// Docs: https://developer.apple.com/documentation/coremedia/cmsamplebuffercreatereadywithimagebuffer(allocator:imagebuffer:formatdescription:sampletiming:samplebufferout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_sample_buffer_create_ready_with_image_buffer_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_ready_with_image_buffer(
-  allocator : S,
+pub fn cm_sample_buffer_create_ready_with_image_buffer(
+  allocator? : @CoreFoundation.CFAllocator,
   image_buffer : @CoreVideo.CVImageBuffer,
   format_description : CMVideoFormatDescription,
   sample_timing : (
@@ -10008,9 +10296,11 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_ready_with_image_buff
     Int64,
   ),
 ) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_sample_buffer_create_ready_with_image_buffer_status(
-    allocator, image_buffer, format_description, sample_timing,
+    allocator?,
+    image_buffer,
+    format_description,
+    sample_timing,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -10019,7 +10309,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_ready_with_image_buff
 ///|
 #borrow(allocator, sbuf)
 extern "C" fn objc2_ffi_cm_sample_buffer_create_copy(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   sbuf : CMSampleBuffer,
 ) -> CMSampleBuffer = "objc2_CMSampleBufferCreateCopy"
 
@@ -10033,22 +10323,25 @@ extern "C" fn objc2_ffi_cm_sample_buffer_create_copy(
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmsamplebuffercreatecopy(allocator:samplebuffer:samplebufferout:)
 fn objc2_st_cm_sample_buffer_create_copy(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   sbuf : CMSampleBuffer,
 ) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cm_sample_buffer_create_copy(allocator, sbuf),
+    objc2_ffi_cm_sample_buffer_create_copy(objc2_allocator_raw, sbuf),
   )
 }
 
 ///|
 /// Raw form of `cm_sample_buffer_create_copy`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_copy_status(
-  allocator : S,
+pub fn cm_sample_buffer_create_copy_status(
+  allocator? : @CoreFoundation.CFAllocator,
   sbuf : CMSampleBuffer,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMSampleBuffer]?) {
-  let allocator = allocator.as_cftype()
-  let objc2_v = objc2_st_cm_sample_buffer_create_copy(allocator, sbuf)
+  let objc2_v = objc2_st_cm_sample_buffer_create_copy(allocator?, sbuf)
   (@Objc2Runtime.last_status(), objc2_v)
 }
 
@@ -10063,12 +10356,11 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_copy_status(
 /// Docs: https://developer.apple.com/documentation/coremedia/cmsamplebuffercreatecopy(allocator:samplebuffer:samplebufferout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_sample_buffer_create_copy_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_copy(
-  allocator : S,
+pub fn cm_sample_buffer_create_copy(
+  allocator? : @CoreFoundation.CFAllocator,
   sbuf : CMSampleBuffer,
 ) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
-  let (objc2_s, objc2_v) = cm_sample_buffer_create_copy_status(allocator, sbuf)
+  let (objc2_s, objc2_v) = cm_sample_buffer_create_copy_status(allocator?, sbuf)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
 }
@@ -10076,7 +10368,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_copy(
 ///|
 #borrow(allocator, original_s_buf, sample_timing_array)
 extern "C" fn objc2_ffi_cm_sample_buffer_create_copy_with_new_timing(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   original_s_buf : CMSampleBuffer,
   num_sample_timing_entries : Int64,
   sample_timing_array : @Objc2Runtime.Ptr,
@@ -10094,29 +10386,35 @@ extern "C" fn objc2_ffi_cm_sample_buffer_create_copy_with_new_timing(
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmsamplebuffercreatecopywithnewtiming(allocator:samplebuffer:sampletimingentrycount:sampletimingarray:samplebufferout:)
 fn objc2_st_cm_sample_buffer_create_copy_with_new_timing(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   original_s_buf : CMSampleBuffer,
   num_sample_timing_entries : Int64,
   sample_timing_array : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_sample_buffer_create_copy_with_new_timing(
-      allocator, original_s_buf, num_sample_timing_entries, sample_timing_array,
+      objc2_allocator_raw, original_s_buf, num_sample_timing_entries, sample_timing_array,
     ),
   )
 }
 
 ///|
 /// Raw form of `cm_sample_buffer_create_copy_with_new_timing`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_copy_with_new_timing_status(
-  allocator : S,
+pub fn cm_sample_buffer_create_copy_with_new_timing_status(
+  allocator? : @CoreFoundation.CFAllocator,
   original_s_buf : CMSampleBuffer,
   num_sample_timing_entries : Int64,
   sample_timing_array : @Objc2Runtime.Ptr,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMSampleBuffer]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_sample_buffer_create_copy_with_new_timing(
-    allocator, original_s_buf, num_sample_timing_entries, sample_timing_array,
+    allocator?,
+    original_s_buf,
+    num_sample_timing_entries,
+    sample_timing_array,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -10134,15 +10432,17 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_copy_with_new_timing_
 /// Docs: https://developer.apple.com/documentation/coremedia/cmsamplebuffercreatecopywithnewtiming(allocator:samplebuffer:sampletimingentrycount:sampletimingarray:samplebufferout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_sample_buffer_create_copy_with_new_timing_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_copy_with_new_timing(
-  allocator : S,
+pub fn cm_sample_buffer_create_copy_with_new_timing(
+  allocator? : @CoreFoundation.CFAllocator,
   original_s_buf : CMSampleBuffer,
   num_sample_timing_entries : Int64,
   sample_timing_array : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_sample_buffer_create_copy_with_new_timing_status(
-    allocator, original_s_buf, num_sample_timing_entries, sample_timing_array,
+    allocator?,
+    original_s_buf,
+    num_sample_timing_entries,
+    sample_timing_array,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -10151,7 +10451,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_copy_with_new_timing(
 ///|
 #borrow(allocator, sbuf)
 extern "C" fn objc2_ffi_cm_sample_buffer_copy_sample_buffer_for_range(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   sbuf : CMSampleBuffer,
   sample_range_location : Int64,
   sample_range_length : Int64,
@@ -10164,13 +10464,17 @@ extern "C" fn objc2_ffi_cm_sample_buffer_copy_sample_buffer_for_range(
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmsamplebuffercopysamplebufferforrange(allocator:samplebuffer:samplerange:samplebufferout:)
 fn objc2_st_cm_sample_buffer_copy_sample_buffer_for_range(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   sbuf : CMSampleBuffer,
   sample_range : @CoreFoundation.CFRange,
 ) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_sample_buffer_copy_sample_buffer_for_range(
-      allocator,
+      objc2_allocator_raw,
       sbuf,
       sample_range.location,
       sample_range.length,
@@ -10180,14 +10484,15 @@ fn objc2_st_cm_sample_buffer_copy_sample_buffer_for_range(
 
 ///|
 /// Raw form of `cm_sample_buffer_copy_sample_buffer_for_range`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_copy_sample_buffer_for_range_status(
-  allocator : S,
+pub fn cm_sample_buffer_copy_sample_buffer_for_range_status(
+  allocator? : @CoreFoundation.CFAllocator,
   sbuf : CMSampleBuffer,
   sample_range : @CoreFoundation.CFRange,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMSampleBuffer]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_sample_buffer_copy_sample_buffer_for_range(
-    allocator, sbuf, sample_range,
+    allocator?,
+    sbuf,
+    sample_range,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -10200,14 +10505,15 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_copy_sample_buffer_for_range
 /// Docs: https://developer.apple.com/documentation/coremedia/cmsamplebuffercopysamplebufferforrange(allocator:samplebuffer:samplerange:samplebufferout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_sample_buffer_copy_sample_buffer_for_range_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_copy_sample_buffer_for_range(
-  allocator : S,
+pub fn cm_sample_buffer_copy_sample_buffer_for_range(
+  allocator? : @CoreFoundation.CFAllocator,
   sbuf : CMSampleBuffer,
   sample_range : @CoreFoundation.CFRange,
 ) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_sample_buffer_copy_sample_buffer_for_range_status(
-    allocator, sbuf, sample_range,
+    allocator?,
+    sbuf,
+    sample_range,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -10290,8 +10596,8 @@ pub extern "C" fn cm_sample_buffer_get_image_buffer(
 #borrow(sbuf, block_buffer_structure_allocator, block_buffer_block_allocator, buffer_list)
 extern "C" fn objc2_ffi_cm_sample_buffer_set_data_buffer_from_audio_buffer_list(
   sbuf : CMSampleBuffer,
-  block_buffer_structure_allocator : CFType,
-  block_buffer_block_allocator : CFType,
+  block_buffer_structure_allocator : @CoreFoundation.CFAllocator,
+  block_buffer_block_allocator : @CoreFoundation.CFAllocator,
   flags : Int32,
   buffer_list : @Objc2Runtime.Ptr,
 ) -> Int32 = "CMSampleBufferSetDataBufferFromAudioBufferList"
@@ -10303,19 +10609,27 @@ extern "C" fn objc2_ffi_cm_sample_buffer_set_data_buffer_from_audio_buffer_list(
 ///       kCMSampleBufferFlag_AudioBufferList_Assure16ByteAlignment is passed in.
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmsamplebuffersetdatabufferfromaudiobufferlist(_:blockbufferallocator:blockbuffermemoryallocator:flags:bufferlist:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cm_sample_buffer_set_data_buffer_from_audio_buffer_list_status(
+pub fn cm_sample_buffer_set_data_buffer_from_audio_buffer_list_status(
   sbuf : CMSampleBuffer,
-  block_buffer_structure_allocator : S,
-  block_buffer_block_allocator : S2,
+  block_buffer_structure_allocator? : @CoreFoundation.CFAllocator,
+  block_buffer_block_allocator? : @CoreFoundation.CFAllocator,
   flags : UInt32,
   buffer_list : @Objc2Runtime.Ptr,
 ) -> Int32 {
-  let block_buffer_structure_allocator = block_buffer_structure_allocator.as_cftype()
-  let block_buffer_block_allocator = block_buffer_block_allocator.as_cftype()
+  let objc2_block_buffer_structure_allocator_raw = match
+    block_buffer_structure_allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
+  let objc2_block_buffer_block_allocator_raw = match
+    block_buffer_block_allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   objc2_ffi_cm_sample_buffer_set_data_buffer_from_audio_buffer_list(
     sbuf,
-    block_buffer_structure_allocator,
-    block_buffer_block_allocator,
+    objc2_block_buffer_structure_allocator_raw,
+    objc2_block_buffer_block_allocator_raw,
     flags.reinterpret_as_int(),
     buffer_list,
   )
@@ -10330,19 +10644,20 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cm_sample_buffer
 /// Docs: https://developer.apple.com/documentation/coremedia/cmsamplebuffersetdatabufferfromaudiobufferlist(_:blockbufferallocator:blockbuffermemoryallocator:flags:bufferlist:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_sample_buffer_set_data_buffer_from_audio_buffer_list_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cm_sample_buffer_set_data_buffer_from_audio_buffer_list(
+pub fn cm_sample_buffer_set_data_buffer_from_audio_buffer_list(
   sbuf : CMSampleBuffer,
-  block_buffer_structure_allocator : S,
-  block_buffer_block_allocator : S2,
+  block_buffer_structure_allocator? : @CoreFoundation.CFAllocator,
+  block_buffer_block_allocator? : @CoreFoundation.CFAllocator,
   flags : UInt32,
   buffer_list : @Objc2Runtime.Ptr,
 ) -> Unit raise @Objc2Runtime.StatusError {
-  let block_buffer_structure_allocator = block_buffer_structure_allocator.as_cftype()
-  let block_buffer_block_allocator = block_buffer_block_allocator.as_cftype()
   @Objc2Runtime.check_status(
     @Objc2Runtime.StatusKind::OSStatus,
     cm_sample_buffer_set_data_buffer_from_audio_buffer_list_status(
-      sbuf, block_buffer_structure_allocator, block_buffer_block_allocator, flags,
+      sbuf,
+      block_buffer_structure_allocator?,
+      block_buffer_block_allocator?,
+      flags,
       buffer_list,
     ),
   )
@@ -10355,8 +10670,8 @@ extern "C" fn objc2_ffi_cm_sample_buffer_get_audio_buffer_list_with_retained_blo
   buffer_list_size_needed_out : Bytes,
   buffer_list_out : @Objc2Runtime.Ptr,
   buffer_list_size : Int64,
-  block_buffer_structure_allocator : CFType,
-  block_buffer_block_allocator : CFType,
+  block_buffer_structure_allocator : @CoreFoundation.CFAllocator,
+  block_buffer_block_allocator : @CoreFoundation.CFAllocator,
   flags : Int32,
 ) -> CMBlockBuffer = "objc2_CMSampleBufferGetAudioBufferListWithRetainedBlockBuffer"
 
@@ -10375,37 +10690,50 @@ fn objc2_st_cm_sample_buffer_get_audio_buffer_list_with_retained_block_buffer(
   buffer_list_size_needed_out : Bytes,
   buffer_list_out : @Objc2Runtime.Ptr,
   buffer_list_size : UInt64,
-  block_buffer_structure_allocator : CFType,
-  block_buffer_block_allocator : CFType,
+  block_buffer_structure_allocator? : @CoreFoundation.CFAllocator,
+  block_buffer_block_allocator? : @CoreFoundation.CFAllocator,
   flags : UInt32,
 ) -> CMBlockBuffer {
+  let objc2_block_buffer_structure_allocator_raw = match
+    block_buffer_structure_allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
+  let objc2_block_buffer_block_allocator_raw = match
+    block_buffer_block_allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   objc2_ffi_cm_sample_buffer_get_audio_buffer_list_with_retained_block_buffer(
     sbuf,
     buffer_list_size_needed_out,
     buffer_list_out,
     buffer_list_size.reinterpret_as_int64(),
-    block_buffer_structure_allocator,
-    block_buffer_block_allocator,
+    objc2_block_buffer_structure_allocator_raw,
+    objc2_block_buffer_block_allocator_raw,
     flags.reinterpret_as_int(),
   )
 }
 
 ///|
 /// Raw form of `cm_sample_buffer_get_audio_buffer_list_with_retained_block_buffer`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cm_sample_buffer_get_audio_buffer_list_with_retained_block_buffer_status(
+pub fn cm_sample_buffer_get_audio_buffer_list_with_retained_block_buffer_status(
   sbuf : CMSampleBuffer,
   buffer_list_size_needed_out : Bytes,
   buffer_list_out : @Objc2Runtime.Ptr,
   buffer_list_size : UInt64,
-  block_buffer_structure_allocator : S,
-  block_buffer_block_allocator : S2,
+  block_buffer_structure_allocator? : @CoreFoundation.CFAllocator,
+  block_buffer_block_allocator? : @CoreFoundation.CFAllocator,
   flags : UInt32,
 ) -> (Int32, CMBlockBuffer) {
-  let block_buffer_structure_allocator = block_buffer_structure_allocator.as_cftype()
-  let block_buffer_block_allocator = block_buffer_block_allocator.as_cftype()
   let objc2_v = objc2_st_cm_sample_buffer_get_audio_buffer_list_with_retained_block_buffer(
-    sbuf, buffer_list_size_needed_out, buffer_list_out, buffer_list_size, block_buffer_structure_allocator,
-    block_buffer_block_allocator, flags,
+    sbuf,
+    buffer_list_size_needed_out,
+    buffer_list_out,
+    buffer_list_size,
+    block_buffer_structure_allocator?,
+    block_buffer_block_allocator?,
+    flags,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -10422,20 +10750,23 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cm_sample_buffer
 /// Docs: https://developer.apple.com/documentation/coremedia/cmsamplebuffergetaudiobufferlistwithretainedblockbuffer(_:bufferlistsizeneededout:bufferlistout:bufferlistsize:blockbufferallocator:blockbuffermemoryallocator:flags:blockbufferout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_sample_buffer_get_audio_buffer_list_with_retained_block_buffer_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cm_sample_buffer_get_audio_buffer_list_with_retained_block_buffer(
+pub fn cm_sample_buffer_get_audio_buffer_list_with_retained_block_buffer(
   sbuf : CMSampleBuffer,
   buffer_list_size_needed_out : Bytes,
   buffer_list_out : @Objc2Runtime.Ptr,
   buffer_list_size : UInt64,
-  block_buffer_structure_allocator : S,
-  block_buffer_block_allocator : S2,
+  block_buffer_structure_allocator? : @CoreFoundation.CFAllocator,
+  block_buffer_block_allocator? : @CoreFoundation.CFAllocator,
   flags : UInt32,
 ) -> CMBlockBuffer raise @Objc2Runtime.StatusError {
-  let block_buffer_structure_allocator = block_buffer_structure_allocator.as_cftype()
-  let block_buffer_block_allocator = block_buffer_block_allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_sample_buffer_get_audio_buffer_list_with_retained_block_buffer_status(
-    sbuf, buffer_list_size_needed_out, buffer_list_out, buffer_list_size, block_buffer_structure_allocator,
-    block_buffer_block_allocator, flags,
+    sbuf,
+    buffer_list_size_needed_out,
+    buffer_list_out,
+    buffer_list_size,
+    block_buffer_structure_allocator?,
+    block_buffer_block_allocator?,
+    flags,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -12056,7 +12387,7 @@ pub fn cm_tag_hash(tag : (CMTagCategory, CMTagDataType, UInt64)) -> UInt64 {
 ///|
 #borrow(allocator)
 extern "C" fn objc2_ffi_cm_tag_copy_description(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   tag_f0 : Int32,
   tag_f1 : Int32,
   tag_f2 : Int64,
@@ -12074,14 +12405,17 @@ extern "C" fn objc2_ffi_cm_tag_copy_description(
 /// Returns: The created CFString description.
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtagcopydescription
-pub fn[S : @Objc2Runtime.IsCFType] cm_tag_copy_description(
-  allocator : S,
+pub fn cm_tag_copy_description(
+  allocator? : @CoreFoundation.CFAllocator,
   tag : (CMTagCategory, CMTagDataType, UInt64),
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_tag_copy_description(
-      allocator,
+      objc2_allocator_raw,
       @Objc2Runtime.enum_to_i64(tag.0).to_int(),
       @Objc2Runtime.enum_to_i64(tag.1).to_int(),
       tag.2.reinterpret_as_int64(),
@@ -12095,7 +12429,7 @@ extern "C" fn objc2_ffi_cm_tag_copy_as_dictionary(
   tag_f0 : Int32,
   tag_f1 : Int32,
   tag_f2 : Int64,
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
 ) -> @CoreFoundation.CFDictionary = "objc2_CMTagCopyAsDictionary"
 
 ///|
@@ -12110,17 +12444,20 @@ extern "C" fn objc2_ffi_cm_tag_copy_as_dictionary(
 /// Returns: A CFDictionary version of the CMTag.
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtagcopyasdictionary
-pub fn[S : @Objc2Runtime.IsCFType] cm_tag_copy_as_dictionary(
+pub fn cm_tag_copy_as_dictionary(
   tag : (CMTagCategory, CMTagDataType, UInt64),
-  allocator : S,
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_tag_copy_as_dictionary(
       @Objc2Runtime.enum_to_i64(tag.0).to_int(),
       @Objc2Runtime.enum_to_i64(tag.1).to_int(),
       tag.2.reinterpret_as_int64(),
-      allocator,
+      objc2_allocator_raw,
     ),
   )
 }
@@ -12181,7 +12518,7 @@ pub fn cm_tag_collection_get_type_id() -> UInt64 {
 ///|
 #borrow(allocator, tags_d, tags_i)
 extern "C" fn objc2_ffi_cm_tag_collection_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   tags_d : FixedArray[Double],
   tags_i : FixedArray[Int64],
   tags_n : Int64,
@@ -12203,9 +12540,13 @@ extern "C" fn objc2_ffi_cm_tag_collection_create(
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtagcollectioncreate
 fn objc2_st_cm_tag_collection_create(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   tags : ArrayView[(UInt32, UInt32, UInt64)],
 ) -> @Objc2Runtime.CFRetained[CMTagCollection]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_tags_d : FixedArray[Double] = FixedArray::make(
     tags.length() * 0,
     0.0,
@@ -12221,7 +12562,7 @@ fn objc2_st_cm_tag_collection_create(
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_tag_collection_create(
-      allocator,
+      objc2_allocator_raw,
       objc2_tags_d,
       objc2_tags_i,
       if tags.length() == 0 {
@@ -12236,12 +12577,11 @@ fn objc2_st_cm_tag_collection_create(
 
 ///|
 /// Raw form of `cm_tag_collection_create`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_create_status(
-  allocator : S,
+pub fn cm_tag_collection_create_status(
+  allocator? : @CoreFoundation.CFAllocator,
   tags : ArrayView[(UInt32, UInt32, UInt64)],
 ) -> (Int32, @Objc2Runtime.CFRetained[CMTagCollection]?) {
-  let allocator = allocator.as_cftype()
-  let objc2_v = objc2_st_cm_tag_collection_create(allocator, tags)
+  let objc2_v = objc2_st_cm_tag_collection_create(allocator?, tags)
   (@Objc2Runtime.last_status(), objc2_v)
 }
 
@@ -12261,12 +12601,11 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_create_status(
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtagcollectioncreate
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_tag_collection_create_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_create(
-  allocator : S,
+pub fn cm_tag_collection_create(
+  allocator? : @CoreFoundation.CFAllocator,
   tags : ArrayView[(UInt32, UInt32, UInt64)],
 ) -> @Objc2Runtime.CFRetained[CMTagCollection]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
-  let (objc2_s, objc2_v) = cm_tag_collection_create_status(allocator, tags)
+  let (objc2_s, objc2_v) = cm_tag_collection_create_status(allocator?, tags)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
 }
@@ -12274,7 +12613,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_create(
 ///|
 #borrow(allocator)
 extern "C" fn objc2_ffi_cm_tag_collection_create_mutable(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   capacity : Int64,
 ) -> CMMutableTagCollection = "objc2_CMTagCollectionCreateMutable"
 
@@ -12293,22 +12632,25 @@ extern "C" fn objc2_ffi_cm_tag_collection_create_mutable(
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtagcollectioncreatemutable
 fn objc2_st_cm_tag_collection_create_mutable(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   capacity : Int64,
 ) -> @Objc2Runtime.CFRetained[CMMutableTagCollection]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cm_tag_collection_create_mutable(allocator, capacity),
+    objc2_ffi_cm_tag_collection_create_mutable(objc2_allocator_raw, capacity),
   )
 }
 
 ///|
 /// Raw form of `cm_tag_collection_create_mutable`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_create_mutable_status(
-  allocator : S,
+pub fn cm_tag_collection_create_mutable_status(
+  allocator? : @CoreFoundation.CFAllocator,
   capacity : Int64,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMMutableTagCollection]?) {
-  let allocator = allocator.as_cftype()
-  let objc2_v = objc2_st_cm_tag_collection_create_mutable(allocator, capacity)
+  let objc2_v = objc2_st_cm_tag_collection_create_mutable(allocator?, capacity)
   (@Objc2Runtime.last_status(), objc2_v)
 }
 
@@ -12328,13 +12670,13 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_create_mutable_status(
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtagcollectioncreatemutable
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_tag_collection_create_mutable_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_create_mutable(
-  allocator : S,
+pub fn cm_tag_collection_create_mutable(
+  allocator? : @CoreFoundation.CFAllocator,
   capacity : Int64,
 ) -> @Objc2Runtime.CFRetained[CMMutableTagCollection]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_tag_collection_create_mutable_status(
-    allocator, capacity,
+    allocator?,
+    capacity,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -12344,7 +12686,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_create_mutable(
 #borrow(tag_collection, allocator)
 extern "C" fn objc2_ffi_cm_tag_collection_create_copy(
   tag_collection : CMTagCollection,
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
 ) -> CMTagCollection = "objc2_CMTagCollectionCreateCopy"
 
 ///|
@@ -12362,22 +12704,26 @@ extern "C" fn objc2_ffi_cm_tag_collection_create_copy(
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtagcollectioncreatecopy
 fn objc2_st_cm_tag_collection_create_copy(
   tag_collection : CMTagCollection,
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[CMTagCollection]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cm_tag_collection_create_copy(tag_collection, allocator),
+    objc2_ffi_cm_tag_collection_create_copy(tag_collection, objc2_allocator_raw),
   )
 }
 
 ///|
 /// Raw form of `cm_tag_collection_create_copy`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_create_copy_status(
+pub fn cm_tag_collection_create_copy_status(
   tag_collection : CMTagCollection,
-  allocator : S,
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMTagCollection]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_tag_collection_create_copy(
-    tag_collection, allocator,
+    tag_collection,
+    allocator?,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -12397,13 +12743,13 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_create_copy_status(
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtagcollectioncreatecopy
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_tag_collection_create_copy_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_create_copy(
+pub fn cm_tag_collection_create_copy(
   tag_collection : CMTagCollection,
-  allocator : S,
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[CMTagCollection]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_tag_collection_create_copy_status(
-    tag_collection, allocator,
+    tag_collection,
+    allocator?,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -12413,7 +12759,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_create_copy(
 #borrow(tag_collection, allocator)
 extern "C" fn objc2_ffi_cm_tag_collection_create_mutable_copy(
   tag_collection : CMTagCollection,
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
 ) -> CMMutableTagCollection = "objc2_CMTagCollectionCreateMutableCopy"
 
 ///|
@@ -12431,22 +12777,28 @@ extern "C" fn objc2_ffi_cm_tag_collection_create_mutable_copy(
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtagcollectioncreatemutablecopy
 fn objc2_st_cm_tag_collection_create_mutable_copy(
   tag_collection : CMTagCollection,
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[CMMutableTagCollection]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cm_tag_collection_create_mutable_copy(tag_collection, allocator),
+    objc2_ffi_cm_tag_collection_create_mutable_copy(
+      tag_collection, objc2_allocator_raw,
+    ),
   )
 }
 
 ///|
 /// Raw form of `cm_tag_collection_create_mutable_copy`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_create_mutable_copy_status(
+pub fn cm_tag_collection_create_mutable_copy_status(
   tag_collection : CMTagCollection,
-  allocator : S,
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMMutableTagCollection]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_tag_collection_create_mutable_copy(
-    tag_collection, allocator,
+    tag_collection,
+    allocator?,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -12466,13 +12818,13 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_create_mutable_copy_status(
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtagcollectioncreatemutablecopy
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_tag_collection_create_mutable_copy_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_create_mutable_copy(
+pub fn cm_tag_collection_create_mutable_copy(
   tag_collection : CMTagCollection,
-  allocator : S,
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[CMMutableTagCollection]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_tag_collection_create_mutable_copy_status(
-    tag_collection, allocator,
+    tag_collection,
+    allocator?,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -12481,7 +12833,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_create_mutable_copy(
 ///|
 #borrow(allocator, tag_collection)
 extern "C" fn objc2_ffi_cm_tag_collection_copy_description(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   tag_collection : CMTagCollection,
 ) -> @CoreFoundation.CFString = "CMTagCollectionCopyDescription"
 
@@ -12497,18 +12849,21 @@ extern "C" fn objc2_ffi_cm_tag_collection_copy_description(
 /// Returns: The created CFString description.
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtagcollectioncopydescription
-pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_copy_description(
-  allocator : S,
+pub fn cm_tag_collection_copy_description(
+  allocator? : @CoreFoundation.CFAllocator,
   tag_collection : CMTagCollection?,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_tag_collection_raw = match tag_collection {
     Some(v) => v
     None => null_cmtagcollection()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_tag_collection_copy_description(
-      allocator, objc2_tag_collection_raw,
+      objc2_allocator_raw, objc2_tag_collection_raw,
     ),
   )
 }
@@ -12938,7 +13293,7 @@ pub fn cm_tag_collection_get_tags_with_filter_function(
 ///|
 #borrow(allocator, tag_collection, categories_d, categories_i)
 extern "C" fn objc2_ffi_cm_tag_collection_copy_tags_of_categories(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   tag_collection : CMTagCollection,
   categories_d : FixedArray[Double],
   categories_i : FixedArray[Int64],
@@ -12962,10 +13317,14 @@ extern "C" fn objc2_ffi_cm_tag_collection_copy_tags_of_categories(
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtagcollectioncopytagsofcategories
 fn objc2_st_cm_tag_collection_copy_tags_of_categories(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   tag_collection : CMTagCollection,
   categories : ArrayView[UInt32],
 ) -> @Objc2Runtime.CFRetained[CMTagCollection]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_categories_d : FixedArray[Double] = FixedArray::make(
     categories.length() * 0,
     0.0,
@@ -12980,7 +13339,7 @@ fn objc2_st_cm_tag_collection_copy_tags_of_categories(
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_tag_collection_copy_tags_of_categories(
-      allocator,
+      objc2_allocator_raw,
       tag_collection,
       objc2_categories_d,
       objc2_categories_i,
@@ -12992,14 +13351,15 @@ fn objc2_st_cm_tag_collection_copy_tags_of_categories(
 
 ///|
 /// Raw form of `cm_tag_collection_copy_tags_of_categories`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_copy_tags_of_categories_status(
-  allocator : S,
+pub fn cm_tag_collection_copy_tags_of_categories_status(
+  allocator? : @CoreFoundation.CFAllocator,
   tag_collection : CMTagCollection,
   categories : ArrayView[UInt32],
 ) -> (Int32, @Objc2Runtime.CFRetained[CMTagCollection]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_tag_collection_copy_tags_of_categories(
-    allocator, tag_collection, categories,
+    allocator?,
+    tag_collection,
+    categories,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -13021,14 +13381,15 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_copy_tags_of_categories_sta
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtagcollectioncopytagsofcategories
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_tag_collection_copy_tags_of_categories_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_copy_tags_of_categories(
-  allocator : S,
+pub fn cm_tag_collection_copy_tags_of_categories(
+  allocator? : @CoreFoundation.CFAllocator,
   tag_collection : CMTagCollection,
   categories : ArrayView[UInt32],
 ) -> @Objc2Runtime.CFRetained[CMTagCollection]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_tag_collection_copy_tags_of_categories_status(
-    allocator, tag_collection, categories,
+    allocator?,
+    tag_collection,
+    categories,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -13684,7 +14045,7 @@ pub fn cm_tag_collection_add_tags_from_array(
 #borrow(tag_collection, allocator)
 extern "C" fn objc2_ffi_cm_tag_collection_copy_as_dictionary(
   tag_collection : CMTagCollection,
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
 ) -> @CoreFoundation.CFDictionary = "CMTagCollectionCopyAsDictionary"
 
 ///|
@@ -13699,13 +14060,18 @@ extern "C" fn objc2_ffi_cm_tag_collection_copy_as_dictionary(
 /// Returns: A CFDictionaryRef holding the serialized contents of the CMTagCollection.  The client is responsible for releasing the returned CFDictionary.
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtagcollectioncopyasdictionary
-pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_copy_as_dictionary(
+pub fn cm_tag_collection_copy_as_dictionary(
   tag_collection : CMTagCollection,
-  allocator : S,
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cm_tag_collection_copy_as_dictionary(tag_collection, allocator),
+    objc2_ffi_cm_tag_collection_copy_as_dictionary(
+      tag_collection, objc2_allocator_raw,
+    ),
   )
 }
 
@@ -13713,7 +14079,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_copy_as_dictionary(
 #borrow(dict, allocator)
 extern "C" fn objc2_ffi_cm_tag_collection_create_from_dictionary(
   dict : @CoreFoundation.CFDictionary,
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
 ) -> CMTagCollection = "objc2_CMTagCollectionCreateFromDictionary"
 
 ///|
@@ -13731,23 +14097,29 @@ extern "C" fn objc2_ffi_cm_tag_collection_create_from_dictionary(
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtagcollectioncreatefromdictionary
 fn objc2_st_cm_tag_collection_create_from_dictionary(
   dict : @CoreFoundation.CFDictionary,
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[CMTagCollection]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cm_tag_collection_create_from_dictionary(dict, allocator),
+    objc2_ffi_cm_tag_collection_create_from_dictionary(
+      dict, objc2_allocator_raw,
+    ),
   )
 }
 
 ///|
 /// Raw form of `cm_tag_collection_create_from_dictionary`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @CoreFoundation.AsCFDictionary, S2 : @Objc2Runtime.IsCFType] cm_tag_collection_create_from_dictionary_status(
+pub fn[S : @CoreFoundation.AsCFDictionary] cm_tag_collection_create_from_dictionary_status(
   dict : S,
-  allocator : S2,
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMTagCollection]?) {
   let dict = dict.as_cfdictionary()
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_tag_collection_create_from_dictionary(
-    dict, allocator,
+    dict,
+    allocator?,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -13767,14 +14139,14 @@ pub fn[S : @CoreFoundation.AsCFDictionary, S2 : @Objc2Runtime.IsCFType] cm_tag_c
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtagcollectioncreatefromdictionary
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_tag_collection_create_from_dictionary_status` returns the raw code.
-pub fn[S : @CoreFoundation.AsCFDictionary, S2 : @Objc2Runtime.IsCFType] cm_tag_collection_create_from_dictionary(
+pub fn[S : @CoreFoundation.AsCFDictionary] cm_tag_collection_create_from_dictionary(
   dict : S,
-  allocator : S2,
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[CMTagCollection]? raise @Objc2Runtime.StatusError {
   let dict = dict.as_cfdictionary()
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_tag_collection_create_from_dictionary_status(
-    dict, allocator,
+    dict,
+    allocator?,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -13784,7 +14156,7 @@ pub fn[S : @CoreFoundation.AsCFDictionary, S2 : @Objc2Runtime.IsCFType] cm_tag_c
 #borrow(tag_collection, allocator)
 extern "C" fn objc2_ffi_cm_tag_collection_copy_as_data(
   tag_collection : CMTagCollection,
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
 ) -> @CoreFoundation.CFData = "CMTagCollectionCopyAsData"
 
 ///|
@@ -13799,13 +14171,18 @@ extern "C" fn objc2_ffi_cm_tag_collection_copy_as_data(
 /// Returns: A CFDataRef holding the serialized contents of the CMTagCollection.  The client is responsible for releasing the returned CFData.
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtagcollectioncopyasdata
-pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_copy_as_data(
+pub fn cm_tag_collection_copy_as_data(
   tag_collection : CMTagCollection,
-  allocator : S,
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cm_tag_collection_copy_as_data(tag_collection, allocator),
+    objc2_ffi_cm_tag_collection_copy_as_data(
+      tag_collection, objc2_allocator_raw,
+    ),
   )
 }
 
@@ -13813,7 +14190,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_copy_as_data(
 #borrow(data, allocator)
 extern "C" fn objc2_ffi_cm_tag_collection_create_from_data(
   data : @CoreFoundation.CFData,
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
 ) -> CMTagCollection = "objc2_CMTagCollectionCreateFromData"
 
 ///|
@@ -13832,22 +14209,25 @@ extern "C" fn objc2_ffi_cm_tag_collection_create_from_data(
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtagcollectioncreatefromdata
 fn objc2_st_cm_tag_collection_create_from_data(
   data : @CoreFoundation.CFData,
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[CMTagCollection]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cm_tag_collection_create_from_data(data, allocator),
+    objc2_ffi_cm_tag_collection_create_from_data(data, objc2_allocator_raw),
   )
 }
 
 ///|
 /// Raw form of `cm_tag_collection_create_from_data`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @CoreFoundation.AsCFData, S2 : @Objc2Runtime.IsCFType] cm_tag_collection_create_from_data_status(
+pub fn[S : @CoreFoundation.AsCFData] cm_tag_collection_create_from_data_status(
   data : S,
-  allocator : S2,
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMTagCollection]?) {
   let data = data.as_cfdata()
-  let allocator = allocator.as_cftype()
-  let objc2_v = objc2_st_cm_tag_collection_create_from_data(data, allocator)
+  let objc2_v = objc2_st_cm_tag_collection_create_from_data(data, allocator?)
   (@Objc2Runtime.last_status(), objc2_v)
 }
 
@@ -13867,14 +14247,14 @@ pub fn[S : @CoreFoundation.AsCFData, S2 : @Objc2Runtime.IsCFType] cm_tag_collect
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtagcollectioncreatefromdata
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_tag_collection_create_from_data_status` returns the raw code.
-pub fn[S : @CoreFoundation.AsCFData, S2 : @Objc2Runtime.IsCFType] cm_tag_collection_create_from_data(
+pub fn[S : @CoreFoundation.AsCFData] cm_tag_collection_create_from_data(
   data : S,
-  allocator : S2,
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[CMTagCollection]? raise @Objc2Runtime.StatusError {
   let data = data.as_cfdata()
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_tag_collection_create_from_data_status(
-    data, allocator,
+    data,
+    allocator?,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -13892,7 +14272,7 @@ pub fn cm_tagged_buffer_group_get_type_id() -> UInt64 {
 ///|
 #borrow(allocator, tag_collections, buffers)
 extern "C" fn objc2_ffi_cm_tagged_buffer_group_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   tag_collections : @CoreFoundation.CFArray,
   buffers : @CoreFoundation.CFArray,
 ) -> CMTaggedBufferGroup = "objc2_CMTaggedBufferGroupCreate"
@@ -13911,31 +14291,34 @@ extern "C" fn objc2_ffi_cm_tagged_buffer_group_create(
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtaggedbuffergroupcreate
 fn objc2_st_cm_tagged_buffer_group_create(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   tag_collections : @CoreFoundation.CFArray,
   buffers : @CoreFoundation.CFArray,
 ) -> @Objc2Runtime.CFRetained[CMTaggedBufferGroup]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cm_tagged_buffer_group_create(allocator, tag_collections, buffers),
+    objc2_ffi_cm_tagged_buffer_group_create(
+      objc2_allocator_raw, tag_collections, buffers,
+    ),
   )
 }
 
 ///|
 /// Raw form of `cm_tagged_buffer_group_create`: the `OSStatus` (0 = success) and the result.
-pub fn[
-  S : @Objc2Runtime.IsCFType,
-  S2 : @CoreFoundation.AsCFArray,
-  S3 : @CoreFoundation.AsCFArray,
-] cm_tagged_buffer_group_create_status(
-  allocator : S,
-  tag_collections : S2,
-  buffers : S3,
+pub fn[S : @CoreFoundation.AsCFArray, S2 : @CoreFoundation.AsCFArray] cm_tagged_buffer_group_create_status(
+  allocator? : @CoreFoundation.CFAllocator,
+  tag_collections : S,
+  buffers : S2,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMTaggedBufferGroup]?) {
-  let allocator = allocator.as_cftype()
   let tag_collections = tag_collections.as_cfarray()
   let buffers = buffers.as_cfarray()
   let objc2_v = objc2_st_cm_tagged_buffer_group_create(
-    allocator, tag_collections, buffers,
+    allocator?,
+    tag_collections,
+    buffers,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -13955,20 +14338,17 @@ pub fn[
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtaggedbuffergroupcreate
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_tagged_buffer_group_create_status` returns the raw code.
-pub fn[
-  S : @Objc2Runtime.IsCFType,
-  S2 : @CoreFoundation.AsCFArray,
-  S3 : @CoreFoundation.AsCFArray,
-] cm_tagged_buffer_group_create(
-  allocator : S,
-  tag_collections : S2,
-  buffers : S3,
+pub fn[S : @CoreFoundation.AsCFArray, S2 : @CoreFoundation.AsCFArray] cm_tagged_buffer_group_create(
+  allocator? : @CoreFoundation.CFAllocator,
+  tag_collections : S,
+  buffers : S2,
 ) -> @Objc2Runtime.CFRetained[CMTaggedBufferGroup]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let tag_collections = tag_collections.as_cfarray()
   let buffers = buffers.as_cfarray()
   let (objc2_s, objc2_v) = cm_tagged_buffer_group_create_status(
-    allocator, tag_collections, buffers,
+    allocator?,
+    tag_collections,
+    buffers,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -13977,7 +14357,7 @@ pub fn[
 ///|
 #borrow(allocator, tagged_buffer_groups)
 extern "C" fn objc2_ffi_cm_tagged_buffer_group_create_combined(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   tagged_buffer_groups : @CoreFoundation.CFArray,
 ) -> CMTaggedBufferGroup = "objc2_CMTaggedBufferGroupCreateCombined"
 
@@ -13993,26 +14373,30 @@ extern "C" fn objc2_ffi_cm_tagged_buffer_group_create_combined(
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtaggedbuffergroupcreatecombined
 fn objc2_st_cm_tagged_buffer_group_create_combined(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   tagged_buffer_groups : @CoreFoundation.CFArray,
 ) -> @Objc2Runtime.CFRetained[CMTaggedBufferGroup]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_tagged_buffer_group_create_combined(
-      allocator, tagged_buffer_groups,
+      objc2_allocator_raw, tagged_buffer_groups,
     ),
   )
 }
 
 ///|
 /// Raw form of `cm_tagged_buffer_group_create_combined`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFArray] cm_tagged_buffer_group_create_combined_status(
-  allocator : S,
-  tagged_buffer_groups : S2,
+pub fn[S : @CoreFoundation.AsCFArray] cm_tagged_buffer_group_create_combined_status(
+  allocator? : @CoreFoundation.CFAllocator,
+  tagged_buffer_groups : S,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMTaggedBufferGroup]?) {
-  let allocator = allocator.as_cftype()
   let tagged_buffer_groups = tagged_buffer_groups.as_cfarray()
   let objc2_v = objc2_st_cm_tagged_buffer_group_create_combined(
-    allocator, tagged_buffer_groups,
+    allocator?,
+    tagged_buffer_groups,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -14030,14 +14414,14 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFArray] cm_tagged_buf
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtaggedbuffergroupcreatecombined
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_tagged_buffer_group_create_combined_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFArray] cm_tagged_buffer_group_create_combined(
-  allocator : S,
-  tagged_buffer_groups : S2,
+pub fn[S : @CoreFoundation.AsCFArray] cm_tagged_buffer_group_create_combined(
+  allocator? : @CoreFoundation.CFAllocator,
+  tagged_buffer_groups : S,
 ) -> @Objc2Runtime.CFRetained[CMTaggedBufferGroup]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let tagged_buffer_groups = tagged_buffer_groups.as_cfarray()
   let (objc2_s, objc2_v) = cm_tagged_buffer_group_create_combined_status(
-    allocator, tagged_buffer_groups,
+    allocator?,
+    tagged_buffer_groups,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -14262,7 +14646,7 @@ pub extern "C" fn cm_tagged_buffer_group_get_number_of_matches_for_tag_collectio
 ///|
 #borrow(allocator, tagged_buffer_group)
 extern "C" fn objc2_ffi_cm_tagged_buffer_group_format_description_create_for_tagged_buffer_group(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   tagged_buffer_group : CMTaggedBufferGroup,
 ) -> CMTaggedBufferGroupFormatDescription = "objc2_CMTaggedBufferGroupFormatDescriptionCreateForTaggedBufferGroup"
 
@@ -14286,25 +14670,29 @@ extern "C" fn objc2_ffi_cm_tagged_buffer_group_format_description_create_for_tag
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtaggedbuffergroupformatdescriptioncreatefortaggedbuffergroup
 fn objc2_st_cm_tagged_buffer_group_format_description_create_for_tagged_buffer_group(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   tagged_buffer_group : CMTaggedBufferGroup,
 ) -> @Objc2Runtime.CFRetained[CMTaggedBufferGroupFormatDescription]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_tagged_buffer_group_format_description_create_for_tagged_buffer_group(
-      allocator, tagged_buffer_group,
+      objc2_allocator_raw, tagged_buffer_group,
     ),
   )
 }
 
 ///|
 /// Raw form of `cm_tagged_buffer_group_format_description_create_for_tagged_buffer_group`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_tagged_buffer_group_format_description_create_for_tagged_buffer_group_status(
-  allocator : S,
+pub fn cm_tagged_buffer_group_format_description_create_for_tagged_buffer_group_status(
+  allocator? : @CoreFoundation.CFAllocator,
   tagged_buffer_group : CMTaggedBufferGroup,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMTaggedBufferGroupFormatDescription]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_tagged_buffer_group_format_description_create_for_tagged_buffer_group(
-    allocator, tagged_buffer_group,
+    allocator?,
+    tagged_buffer_group,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -14330,13 +14718,13 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_tagged_buffer_group_format_description_cre
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtaggedbuffergroupformatdescriptioncreatefortaggedbuffergroup
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_tagged_buffer_group_format_description_create_for_tagged_buffer_group_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_tagged_buffer_group_format_description_create_for_tagged_buffer_group(
-  allocator : S,
+pub fn cm_tagged_buffer_group_format_description_create_for_tagged_buffer_group(
+  allocator? : @CoreFoundation.CFAllocator,
   tagged_buffer_group : CMTaggedBufferGroup,
 ) -> @Objc2Runtime.CFRetained[CMTaggedBufferGroupFormatDescription]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_tagged_buffer_group_format_description_create_for_tagged_buffer_group_status(
-    allocator, tagged_buffer_group,
+    allocator?,
+    tagged_buffer_group,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -14345,7 +14733,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_tagged_buffer_group_format_description_cre
 ///|
 #borrow(allocator, tagged_buffer_group, extensions)
 extern "C" fn objc2_ffi_cm_tagged_buffer_group_format_description_create_for_tagged_buffer_group_with_extensions(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   tagged_buffer_group : CMTaggedBufferGroup,
   extensions : @CoreFoundation.CFDictionary,
 ) -> CMTaggedBufferGroupFormatDescription = "objc2_CMTaggedBufferGroupFormatDescriptionCreateForTaggedBufferGroupWithExtensions"
@@ -14375,29 +14763,32 @@ extern "C" fn objc2_ffi_cm_tagged_buffer_group_format_description_create_for_tag
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtaggedbuffergroupformatdescriptioncreatefortaggedbuffergroupwithextensions
 fn objc2_st_cm_tagged_buffer_group_format_description_create_for_tagged_buffer_group_with_extensions(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   tagged_buffer_group : CMTaggedBufferGroup,
   extensions : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[CMTaggedBufferGroupFormatDescription]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_extensions_raw = match extensions {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_tagged_buffer_group_format_description_create_for_tagged_buffer_group_with_extensions(
-      allocator, tagged_buffer_group, objc2_extensions_raw,
+      objc2_allocator_raw, tagged_buffer_group, objc2_extensions_raw,
     ),
   )
 }
 
 ///|
 /// Raw form of `cm_tagged_buffer_group_format_description_create_for_tagged_buffer_group_with_extensions`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_tagged_buffer_group_format_description_create_for_tagged_buffer_group_with_extensions_status(
-  allocator : S,
+pub fn cm_tagged_buffer_group_format_description_create_for_tagged_buffer_group_with_extensions_status(
+  allocator? : @CoreFoundation.CFAllocator,
   tagged_buffer_group : CMTaggedBufferGroup,
   extensions : @CoreFoundation.CFDictionary?,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMTaggedBufferGroupFormatDescription]?) raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cm_tagged_buffer_group_format_description_create_for_tagged_buffer_group_with_extensions_status",
     b"CMTaggedBufferGroupFormatDescriptionCreateForTaggedBufferGroupWithExtensions",
@@ -14407,7 +14798,9 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_tagged_buffer_group_format_description_cre
     260000, 260000, 260000, 260000, 260000, 260000,
   )
   let objc2_v = objc2_st_cm_tagged_buffer_group_format_description_create_for_tagged_buffer_group_with_extensions(
-    allocator, tagged_buffer_group, extensions,
+    allocator?,
+    tagged_buffer_group,
+    extensions,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -14438,12 +14831,11 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_tagged_buffer_group_format_description_cre
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtaggedbuffergroupformatdescriptioncreatefortaggedbuffergroupwithextensions
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_tagged_buffer_group_format_description_create_for_tagged_buffer_group_with_extensions_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_tagged_buffer_group_format_description_create_for_tagged_buffer_group_with_extensions(
-  allocator : S,
+pub fn cm_tagged_buffer_group_format_description_create_for_tagged_buffer_group_with_extensions(
+  allocator? : @CoreFoundation.CFAllocator,
   tagged_buffer_group : CMTaggedBufferGroup,
   extensions : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[CMTaggedBufferGroupFormatDescription]? raise {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cm_tagged_buffer_group_format_description_create_for_tagged_buffer_group_with_extensions",
     b"CMTaggedBufferGroupFormatDescriptionCreateForTaggedBufferGroupWithExtensions",
@@ -14453,7 +14845,9 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_tagged_buffer_group_format_description_cre
     260000, 260000, 260000, 260000, 260000, 260000,
   )
   let (objc2_s, objc2_v) = cm_tagged_buffer_group_format_description_create_for_tagged_buffer_group_with_extensions_status(
-    allocator, tagged_buffer_group, extensions,
+    allocator?,
+    tagged_buffer_group,
+    extensions,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -14481,7 +14875,7 @@ pub extern "C" fn cm_tagged_buffer_group_format_description_matches_tagged_buffe
 ///|
 #borrow(allocator, tagged_buffer_group, format_description)
 extern "C" fn objc2_ffi_cm_sample_buffer_create_for_tagged_buffer_group(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   tagged_buffer_group : CMTaggedBufferGroup,
   sbuf_pts_value : Int64,
   sbuf_pts_timescale : Int32,
@@ -14521,15 +14915,19 @@ extern "C" fn objc2_ffi_cm_sample_buffer_create_for_tagged_buffer_group(
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmsamplebuffercreatefortaggedbuffergroup
 fn objc2_st_cm_sample_buffer_create_for_tagged_buffer_group(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   tagged_buffer_group : CMTaggedBufferGroup,
   sbuf_pts : CMTime,
   sbuf_duration : CMTime,
   format_description : CMTaggedBufferGroupFormatDescription,
 ) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_sample_buffer_create_for_tagged_buffer_group(
-      allocator,
+      objc2_allocator_raw,
       tagged_buffer_group,
       sbuf_pts.value,
       sbuf_pts.timescale,
@@ -14546,16 +14944,19 @@ fn objc2_st_cm_sample_buffer_create_for_tagged_buffer_group(
 
 ///|
 /// Raw form of `cm_sample_buffer_create_for_tagged_buffer_group`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_for_tagged_buffer_group_status(
-  allocator : S,
+pub fn cm_sample_buffer_create_for_tagged_buffer_group_status(
+  allocator? : @CoreFoundation.CFAllocator,
   tagged_buffer_group : CMTaggedBufferGroup,
   sbuf_pts : CMTime,
   sbuf_duration : CMTime,
   format_description : CMTaggedBufferGroupFormatDescription,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMSampleBuffer]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_sample_buffer_create_for_tagged_buffer_group(
-    allocator, tagged_buffer_group, sbuf_pts, sbuf_duration, format_description,
+    allocator?,
+    tagged_buffer_group,
+    sbuf_pts,
+    sbuf_duration,
+    format_description,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -14588,16 +14989,19 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_for_tagged_buffer_gro
 /// Docs: https://developer.apple.com/documentation/coremedia/cmsamplebuffercreatefortaggedbuffergroup
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_sample_buffer_create_for_tagged_buffer_group_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_for_tagged_buffer_group(
-  allocator : S,
+pub fn cm_sample_buffer_create_for_tagged_buffer_group(
+  allocator? : @CoreFoundation.CFAllocator,
   tagged_buffer_group : CMTaggedBufferGroup,
   sbuf_pts : CMTime,
   sbuf_duration : CMTime,
   format_description : CMTaggedBufferGroupFormatDescription,
 ) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_sample_buffer_create_for_tagged_buffer_group_status(
-    allocator, tagged_buffer_group, sbuf_pts, sbuf_duration, format_description,
+    allocator?,
+    tagged_buffer_group,
+    sbuf_pts,
+    sbuf_duration,
+    format_description,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -14622,7 +15026,7 @@ pub extern "C" fn cm_sample_buffer_get_tagged_buffer_group(
 ///|
 #borrow(allocator, image_description_data, flavor)
 extern "C" fn objc2_ffi_cm_video_format_description_create_from_big_endian_image_description_data(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   image_description_data : Bytes,
   size : Int64,
   string_encoding : Int32,
@@ -14642,19 +15046,23 @@ extern "C" fn objc2_ffi_cm_video_format_description_create_from_big_endian_image
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmvideoformatdescriptioncreatefrombigendianimagedescriptiondata(allocator:bigendianimagedescriptiondata:size:stringencoding:flavor:formatdescriptionout:)
 fn objc2_st_cm_video_format_description_create_from_big_endian_image_description_data(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   image_description_data : Bytes,
   size : UInt64,
   string_encoding : UInt32,
   flavor : CMImageDescriptionFlavor?,
 ) -> @Objc2Runtime.CFRetained[CMVideoFormatDescription]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_flavor_raw = match flavor {
     Some(v) => v
     None => null_cmimagedescriptionflavor()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_video_format_description_create_from_big_endian_image_description_data(
-      allocator,
+      objc2_allocator_raw,
       image_description_data,
       size.reinterpret_as_int64(),
       string_encoding.reinterpret_as_int(),
@@ -14665,16 +15073,19 @@ fn objc2_st_cm_video_format_description_create_from_big_endian_image_description
 
 ///|
 /// Raw form of `cm_video_format_description_create_from_big_endian_image_description_data`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_video_format_description_create_from_big_endian_image_description_data_status(
-  allocator : S,
+pub fn cm_video_format_description_create_from_big_endian_image_description_data_status(
+  allocator? : @CoreFoundation.CFAllocator,
   image_description_data : Bytes,
   size : UInt64,
   string_encoding : UInt32,
   flavor : CMImageDescriptionFlavor?,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMVideoFormatDescription]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_video_format_description_create_from_big_endian_image_description_data(
-    allocator, image_description_data, size, string_encoding, flavor,
+    allocator?,
+    image_description_data,
+    size,
+    string_encoding,
+    flavor,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -14693,16 +15104,19 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_video_format_description_create_from_big_e
 /// Docs: https://developer.apple.com/documentation/coremedia/cmvideoformatdescriptioncreatefrombigendianimagedescriptiondata(allocator:bigendianimagedescriptiondata:size:stringencoding:flavor:formatdescriptionout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_video_format_description_create_from_big_endian_image_description_data_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_video_format_description_create_from_big_endian_image_description_data(
-  allocator : S,
+pub fn cm_video_format_description_create_from_big_endian_image_description_data(
+  allocator? : @CoreFoundation.CFAllocator,
   image_description_data : Bytes,
   size : UInt64,
   string_encoding : UInt32,
   flavor : CMImageDescriptionFlavor?,
 ) -> @Objc2Runtime.CFRetained[CMVideoFormatDescription]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_video_format_description_create_from_big_endian_image_description_data_status(
-    allocator, image_description_data, size, string_encoding, flavor,
+    allocator?,
+    image_description_data,
+    size,
+    string_encoding,
+    flavor,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -14711,7 +15125,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_video_format_description_create_from_big_e
 ///|
 #borrow(allocator, image_description_block_buffer, flavor)
 extern "C" fn objc2_ffi_cm_video_format_description_create_from_big_endian_image_description_block_buffer(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   image_description_block_buffer : CMBlockBuffer,
   string_encoding : Int32,
   flavor : CMImageDescriptionFlavor,
@@ -14729,18 +15143,22 @@ extern "C" fn objc2_ffi_cm_video_format_description_create_from_big_endian_image
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmvideoformatdescriptioncreatefrombigendianimagedescriptionblockbuffer(allocator:bigendianimagedescriptionblockbuffer:stringencoding:flavor:formatdescriptionout:)
 fn objc2_st_cm_video_format_description_create_from_big_endian_image_description_block_buffer(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   image_description_block_buffer : CMBlockBuffer,
   string_encoding : UInt32,
   flavor : CMImageDescriptionFlavor?,
 ) -> @Objc2Runtime.CFRetained[CMVideoFormatDescription]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_flavor_raw = match flavor {
     Some(v) => v
     None => null_cmimagedescriptionflavor()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_video_format_description_create_from_big_endian_image_description_block_buffer(
-      allocator,
+      objc2_allocator_raw,
       image_description_block_buffer,
       string_encoding.reinterpret_as_int(),
       objc2_flavor_raw,
@@ -14750,15 +15168,17 @@ fn objc2_st_cm_video_format_description_create_from_big_endian_image_description
 
 ///|
 /// Raw form of `cm_video_format_description_create_from_big_endian_image_description_block_buffer`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_video_format_description_create_from_big_endian_image_description_block_buffer_status(
-  allocator : S,
+pub fn cm_video_format_description_create_from_big_endian_image_description_block_buffer_status(
+  allocator? : @CoreFoundation.CFAllocator,
   image_description_block_buffer : CMBlockBuffer,
   string_encoding : UInt32,
   flavor : CMImageDescriptionFlavor?,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMVideoFormatDescription]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_video_format_description_create_from_big_endian_image_description_block_buffer(
-    allocator, image_description_block_buffer, string_encoding, flavor,
+    allocator?,
+    image_description_block_buffer,
+    string_encoding,
+    flavor,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -14776,15 +15196,17 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_video_format_description_create_from_big_e
 /// Docs: https://developer.apple.com/documentation/coremedia/cmvideoformatdescriptioncreatefrombigendianimagedescriptionblockbuffer(allocator:bigendianimagedescriptionblockbuffer:stringencoding:flavor:formatdescriptionout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_video_format_description_create_from_big_endian_image_description_block_buffer_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_video_format_description_create_from_big_endian_image_description_block_buffer(
-  allocator : S,
+pub fn cm_video_format_description_create_from_big_endian_image_description_block_buffer(
+  allocator? : @CoreFoundation.CFAllocator,
   image_description_block_buffer : CMBlockBuffer,
   string_encoding : UInt32,
   flavor : CMImageDescriptionFlavor?,
 ) -> @Objc2Runtime.CFRetained[CMVideoFormatDescription]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_video_format_description_create_from_big_endian_image_description_block_buffer_status(
-    allocator, image_description_block_buffer, string_encoding, flavor,
+    allocator?,
+    image_description_block_buffer,
+    string_encoding,
+    flavor,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -14793,7 +15215,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_video_format_description_create_from_big_e
 ///|
 #borrow(allocator, video_format_description, flavor)
 extern "C" fn objc2_ffi_cm_video_format_description_copy_as_big_endian_image_description_block_buffer(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   video_format_description : CMVideoFormatDescription,
   string_encoding : Int32,
   flavor : CMImageDescriptionFlavor,
@@ -14816,18 +15238,22 @@ extern "C" fn objc2_ffi_cm_video_format_description_copy_as_big_endian_image_des
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmvideoformatdescriptioncopyasbigendianimagedescriptionblockbuffer(allocator:videoformatdescription:stringencoding:flavor:blockbufferout:)
 fn objc2_st_cm_video_format_description_copy_as_big_endian_image_description_block_buffer(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   video_format_description : CMVideoFormatDescription,
   string_encoding : UInt32,
   flavor : CMImageDescriptionFlavor?,
 ) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_flavor_raw = match flavor {
     Some(v) => v
     None => null_cmimagedescriptionflavor()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_video_format_description_copy_as_big_endian_image_description_block_buffer(
-      allocator,
+      objc2_allocator_raw,
       video_format_description,
       string_encoding.reinterpret_as_int(),
       objc2_flavor_raw,
@@ -14837,15 +15263,17 @@ fn objc2_st_cm_video_format_description_copy_as_big_endian_image_description_blo
 
 ///|
 /// Raw form of `cm_video_format_description_copy_as_big_endian_image_description_block_buffer`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_video_format_description_copy_as_big_endian_image_description_block_buffer_status(
-  allocator : S,
+pub fn cm_video_format_description_copy_as_big_endian_image_description_block_buffer_status(
+  allocator? : @CoreFoundation.CFAllocator,
   video_format_description : CMVideoFormatDescription,
   string_encoding : UInt32,
   flavor : CMImageDescriptionFlavor?,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMBlockBuffer]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_video_format_description_copy_as_big_endian_image_description_block_buffer(
-    allocator, video_format_description, string_encoding, flavor,
+    allocator?,
+    video_format_description,
+    string_encoding,
+    flavor,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -14868,15 +15296,17 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_video_format_description_copy_as_big_endia
 /// Docs: https://developer.apple.com/documentation/coremedia/cmvideoformatdescriptioncopyasbigendianimagedescriptionblockbuffer(allocator:videoformatdescription:stringencoding:flavor:blockbufferout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_video_format_description_copy_as_big_endian_image_description_block_buffer_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_video_format_description_copy_as_big_endian_image_description_block_buffer(
-  allocator : S,
+pub fn cm_video_format_description_copy_as_big_endian_image_description_block_buffer(
+  allocator? : @CoreFoundation.CFAllocator,
   video_format_description : CMVideoFormatDescription,
   string_encoding : UInt32,
   flavor : CMImageDescriptionFlavor?,
 ) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_video_format_description_copy_as_big_endian_image_description_block_buffer_status(
-    allocator, video_format_description, string_encoding, flavor,
+    allocator?,
+    video_format_description,
+    string_encoding,
+    flavor,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -14979,7 +15409,7 @@ pub fn cm_swap_host_endian_image_description_to_big(
 ///|
 #borrow(allocator, sound_description_data, flavor)
 extern "C" fn objc2_ffi_cm_audio_format_description_create_from_big_endian_sound_description_data(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   sound_description_data : Bytes,
   size : Int64,
   flavor : CMSoundDescriptionFlavor,
@@ -14997,18 +15427,22 @@ extern "C" fn objc2_ffi_cm_audio_format_description_create_from_big_endian_sound
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmaudioformatdescriptioncreatefrombigendiansounddescriptiondata(allocator:bigendiansounddescriptiondata:size:flavor:formatdescriptionout:)
 fn objc2_st_cm_audio_format_description_create_from_big_endian_sound_description_data(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   sound_description_data : Bytes,
   size : UInt64,
   flavor : CMSoundDescriptionFlavor?,
 ) -> @Objc2Runtime.CFRetained[CMAudioFormatDescription]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_flavor_raw = match flavor {
     Some(v) => v
     None => null_cmsounddescriptionflavor()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_audio_format_description_create_from_big_endian_sound_description_data(
-      allocator,
+      objc2_allocator_raw,
       sound_description_data,
       size.reinterpret_as_int64(),
       objc2_flavor_raw,
@@ -15018,15 +15452,17 @@ fn objc2_st_cm_audio_format_description_create_from_big_endian_sound_description
 
 ///|
 /// Raw form of `cm_audio_format_description_create_from_big_endian_sound_description_data`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_format_description_create_from_big_endian_sound_description_data_status(
-  allocator : S,
+pub fn cm_audio_format_description_create_from_big_endian_sound_description_data_status(
+  allocator? : @CoreFoundation.CFAllocator,
   sound_description_data : Bytes,
   size : UInt64,
   flavor : CMSoundDescriptionFlavor?,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMAudioFormatDescription]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_audio_format_description_create_from_big_endian_sound_description_data(
-    allocator, sound_description_data, size, flavor,
+    allocator?,
+    sound_description_data,
+    size,
+    flavor,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -15044,15 +15480,17 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_audio_format_description_create_from_big_e
 /// Docs: https://developer.apple.com/documentation/coremedia/cmaudioformatdescriptioncreatefrombigendiansounddescriptiondata(allocator:bigendiansounddescriptiondata:size:flavor:formatdescriptionout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_audio_format_description_create_from_big_endian_sound_description_data_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_format_description_create_from_big_endian_sound_description_data(
-  allocator : S,
+pub fn cm_audio_format_description_create_from_big_endian_sound_description_data(
+  allocator? : @CoreFoundation.CFAllocator,
   sound_description_data : Bytes,
   size : UInt64,
   flavor : CMSoundDescriptionFlavor?,
 ) -> @Objc2Runtime.CFRetained[CMAudioFormatDescription]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_audio_format_description_create_from_big_endian_sound_description_data_status(
-    allocator, sound_description_data, size, flavor,
+    allocator?,
+    sound_description_data,
+    size,
+    flavor,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -15061,7 +15499,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_audio_format_description_create_from_big_e
 ///|
 #borrow(allocator, sound_description_block_buffer, flavor)
 extern "C" fn objc2_ffi_cm_audio_format_description_create_from_big_endian_sound_description_block_buffer(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   sound_description_block_buffer : CMBlockBuffer,
   flavor : CMSoundDescriptionFlavor,
 ) -> CMAudioFormatDescription = "objc2_CMAudioFormatDescriptionCreateFromBigEndianSoundDescriptionBlockBuffer"
@@ -15077,31 +15515,36 @@ extern "C" fn objc2_ffi_cm_audio_format_description_create_from_big_endian_sound
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmaudioformatdescriptioncreatefrombigendiansounddescriptionblockbuffer(allocator:bigendiansounddescriptionblockbuffer:flavor:formatdescriptionout:)
 fn objc2_st_cm_audio_format_description_create_from_big_endian_sound_description_block_buffer(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   sound_description_block_buffer : CMBlockBuffer,
   flavor : CMSoundDescriptionFlavor?,
 ) -> @Objc2Runtime.CFRetained[CMAudioFormatDescription]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_flavor_raw = match flavor {
     Some(v) => v
     None => null_cmsounddescriptionflavor()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_audio_format_description_create_from_big_endian_sound_description_block_buffer(
-      allocator, sound_description_block_buffer, objc2_flavor_raw,
+      objc2_allocator_raw, sound_description_block_buffer, objc2_flavor_raw,
     ),
   )
 }
 
 ///|
 /// Raw form of `cm_audio_format_description_create_from_big_endian_sound_description_block_buffer`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_format_description_create_from_big_endian_sound_description_block_buffer_status(
-  allocator : S,
+pub fn cm_audio_format_description_create_from_big_endian_sound_description_block_buffer_status(
+  allocator? : @CoreFoundation.CFAllocator,
   sound_description_block_buffer : CMBlockBuffer,
   flavor : CMSoundDescriptionFlavor?,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMAudioFormatDescription]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_audio_format_description_create_from_big_endian_sound_description_block_buffer(
-    allocator, sound_description_block_buffer, flavor,
+    allocator?,
+    sound_description_block_buffer,
+    flavor,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -15118,14 +15561,15 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_audio_format_description_create_from_big_e
 /// Docs: https://developer.apple.com/documentation/coremedia/cmaudioformatdescriptioncreatefrombigendiansounddescriptionblockbuffer(allocator:bigendiansounddescriptionblockbuffer:flavor:formatdescriptionout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_audio_format_description_create_from_big_endian_sound_description_block_buffer_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_format_description_create_from_big_endian_sound_description_block_buffer(
-  allocator : S,
+pub fn cm_audio_format_description_create_from_big_endian_sound_description_block_buffer(
+  allocator? : @CoreFoundation.CFAllocator,
   sound_description_block_buffer : CMBlockBuffer,
   flavor : CMSoundDescriptionFlavor?,
 ) -> @Objc2Runtime.CFRetained[CMAudioFormatDescription]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_audio_format_description_create_from_big_endian_sound_description_block_buffer_status(
-    allocator, sound_description_block_buffer, flavor,
+    allocator?,
+    sound_description_block_buffer,
+    flavor,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -15134,7 +15578,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_audio_format_description_create_from_big_e
 ///|
 #borrow(allocator, audio_format_description, flavor)
 extern "C" fn objc2_ffi_cm_audio_format_description_copy_as_big_endian_sound_description_block_buffer(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   audio_format_description : CMAudioFormatDescription,
   flavor : CMSoundDescriptionFlavor,
 ) -> CMBlockBuffer = "objc2_CMAudioFormatDescriptionCopyAsBigEndianSoundDescriptionBlockBuffer"
@@ -15155,31 +15599,36 @@ extern "C" fn objc2_ffi_cm_audio_format_description_copy_as_big_endian_sound_des
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmaudioformatdescriptioncopyasbigendiansounddescriptionblockbuffer(allocator:audioformatdescription:flavor:blockbufferout:)
 fn objc2_st_cm_audio_format_description_copy_as_big_endian_sound_description_block_buffer(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   audio_format_description : CMAudioFormatDescription,
   flavor : CMSoundDescriptionFlavor?,
 ) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_flavor_raw = match flavor {
     Some(v) => v
     None => null_cmsounddescriptionflavor()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_audio_format_description_copy_as_big_endian_sound_description_block_buffer(
-      allocator, audio_format_description, objc2_flavor_raw,
+      objc2_allocator_raw, audio_format_description, objc2_flavor_raw,
     ),
   )
 }
 
 ///|
 /// Raw form of `cm_audio_format_description_copy_as_big_endian_sound_description_block_buffer`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_format_description_copy_as_big_endian_sound_description_block_buffer_status(
-  allocator : S,
+pub fn cm_audio_format_description_copy_as_big_endian_sound_description_block_buffer_status(
+  allocator? : @CoreFoundation.CFAllocator,
   audio_format_description : CMAudioFormatDescription,
   flavor : CMSoundDescriptionFlavor?,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMBlockBuffer]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_audio_format_description_copy_as_big_endian_sound_description_block_buffer(
-    allocator, audio_format_description, flavor,
+    allocator?,
+    audio_format_description,
+    flavor,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -15201,14 +15650,15 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_audio_format_description_copy_as_big_endia
 /// Docs: https://developer.apple.com/documentation/coremedia/cmaudioformatdescriptioncopyasbigendiansounddescriptionblockbuffer(allocator:audioformatdescription:flavor:blockbufferout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_audio_format_description_copy_as_big_endian_sound_description_block_buffer_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_format_description_copy_as_big_endian_sound_description_block_buffer(
-  allocator : S,
+pub fn cm_audio_format_description_copy_as_big_endian_sound_description_block_buffer(
+  allocator? : @CoreFoundation.CFAllocator,
   audio_format_description : CMAudioFormatDescription,
   flavor : CMSoundDescriptionFlavor?,
 ) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_audio_format_description_copy_as_big_endian_sound_description_block_buffer_status(
-    allocator, audio_format_description, flavor,
+    allocator?,
+    audio_format_description,
+    flavor,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -15339,7 +15789,7 @@ pub fn cm_swap_host_endian_sound_description_to_big(
 ///|
 #borrow(allocator, text_description_data, flavor)
 extern "C" fn objc2_ffi_cm_text_format_description_create_from_big_endian_text_description_data(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   text_description_data : Bytes,
   size : Int64,
   flavor : CMTextDescriptionFlavor,
@@ -15359,19 +15809,23 @@ extern "C" fn objc2_ffi_cm_text_format_description_create_from_big_endian_text_d
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtextformatdescriptioncreatefrombigendiantextdescriptiondata(allocator:bigendiantextdescriptiondata:size:flavor:mediatype:formatdescriptionout:)
 fn objc2_st_cm_text_format_description_create_from_big_endian_text_description_data(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   text_description_data : Bytes,
   size : UInt64,
   flavor : CMTextDescriptionFlavor?,
   media_type : CMMediaType,
 ) -> @Objc2Runtime.CFRetained[CMTextFormatDescription]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_flavor_raw = match flavor {
     Some(v) => v
     None => null_cmtextdescriptionflavor()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_text_format_description_create_from_big_endian_text_description_data(
-      allocator,
+      objc2_allocator_raw,
       text_description_data,
       size.reinterpret_as_int64(),
       objc2_flavor_raw,
@@ -15382,16 +15836,19 @@ fn objc2_st_cm_text_format_description_create_from_big_endian_text_description_d
 
 ///|
 /// Raw form of `cm_text_format_description_create_from_big_endian_text_description_data`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_text_format_description_create_from_big_endian_text_description_data_status(
-  allocator : S,
+pub fn cm_text_format_description_create_from_big_endian_text_description_data_status(
+  allocator? : @CoreFoundation.CFAllocator,
   text_description_data : Bytes,
   size : UInt64,
   flavor : CMTextDescriptionFlavor?,
   media_type : CMMediaType,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMTextFormatDescription]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_text_format_description_create_from_big_endian_text_description_data(
-    allocator, text_description_data, size, flavor, media_type,
+    allocator?,
+    text_description_data,
+    size,
+    flavor,
+    media_type,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -15410,16 +15867,19 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_text_format_description_create_from_big_en
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtextformatdescriptioncreatefrombigendiantextdescriptiondata(allocator:bigendiantextdescriptiondata:size:flavor:mediatype:formatdescriptionout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_text_format_description_create_from_big_endian_text_description_data_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_text_format_description_create_from_big_endian_text_description_data(
-  allocator : S,
+pub fn cm_text_format_description_create_from_big_endian_text_description_data(
+  allocator? : @CoreFoundation.CFAllocator,
   text_description_data : Bytes,
   size : UInt64,
   flavor : CMTextDescriptionFlavor?,
   media_type : CMMediaType,
 ) -> @Objc2Runtime.CFRetained[CMTextFormatDescription]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_text_format_description_create_from_big_endian_text_description_data_status(
-    allocator, text_description_data, size, flavor, media_type,
+    allocator?,
+    text_description_data,
+    size,
+    flavor,
+    media_type,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -15428,7 +15888,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_text_format_description_create_from_big_en
 ///|
 #borrow(allocator, text_description_block_buffer, flavor)
 extern "C" fn objc2_ffi_cm_text_format_description_create_from_big_endian_text_description_block_buffer(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   text_description_block_buffer : CMBlockBuffer,
   flavor : CMTextDescriptionFlavor,
   media_type : Int32,
@@ -15446,18 +15906,22 @@ extern "C" fn objc2_ffi_cm_text_format_description_create_from_big_endian_text_d
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtextformatdescriptioncreatefrombigendiantextdescriptionblockbuffer(allocator:bigendiantextdescriptionblockbuffer:flavor:mediatype:formatdescriptionout:)
 fn objc2_st_cm_text_format_description_create_from_big_endian_text_description_block_buffer(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   text_description_block_buffer : CMBlockBuffer,
   flavor : CMTextDescriptionFlavor?,
   media_type : CMMediaType,
 ) -> @Objc2Runtime.CFRetained[CMTextFormatDescription]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_flavor_raw = match flavor {
     Some(v) => v
     None => null_cmtextdescriptionflavor()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_text_format_description_create_from_big_endian_text_description_block_buffer(
-      allocator,
+      objc2_allocator_raw,
       text_description_block_buffer,
       objc2_flavor_raw,
       @Objc2Runtime.enum_to_i32(media_type),
@@ -15467,15 +15931,17 @@ fn objc2_st_cm_text_format_description_create_from_big_endian_text_description_b
 
 ///|
 /// Raw form of `cm_text_format_description_create_from_big_endian_text_description_block_buffer`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_text_format_description_create_from_big_endian_text_description_block_buffer_status(
-  allocator : S,
+pub fn cm_text_format_description_create_from_big_endian_text_description_block_buffer_status(
+  allocator? : @CoreFoundation.CFAllocator,
   text_description_block_buffer : CMBlockBuffer,
   flavor : CMTextDescriptionFlavor?,
   media_type : CMMediaType,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMTextFormatDescription]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_text_format_description_create_from_big_endian_text_description_block_buffer(
-    allocator, text_description_block_buffer, flavor, media_type,
+    allocator?,
+    text_description_block_buffer,
+    flavor,
+    media_type,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -15493,15 +15959,17 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_text_format_description_create_from_big_en
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtextformatdescriptioncreatefrombigendiantextdescriptionblockbuffer(allocator:bigendiantextdescriptionblockbuffer:flavor:mediatype:formatdescriptionout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_text_format_description_create_from_big_endian_text_description_block_buffer_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_text_format_description_create_from_big_endian_text_description_block_buffer(
-  allocator : S,
+pub fn cm_text_format_description_create_from_big_endian_text_description_block_buffer(
+  allocator? : @CoreFoundation.CFAllocator,
   text_description_block_buffer : CMBlockBuffer,
   flavor : CMTextDescriptionFlavor?,
   media_type : CMMediaType,
 ) -> @Objc2Runtime.CFRetained[CMTextFormatDescription]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_text_format_description_create_from_big_endian_text_description_block_buffer_status(
-    allocator, text_description_block_buffer, flavor, media_type,
+    allocator?,
+    text_description_block_buffer,
+    flavor,
+    media_type,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -15510,7 +15978,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_text_format_description_create_from_big_en
 ///|
 #borrow(allocator, text_format_description, flavor)
 extern "C" fn objc2_ffi_cm_text_format_description_copy_as_big_endian_text_description_block_buffer(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   text_format_description : CMTextFormatDescription,
   flavor : CMTextDescriptionFlavor,
 ) -> CMBlockBuffer = "objc2_CMTextFormatDescriptionCopyAsBigEndianTextDescriptionBlockBuffer"
@@ -15531,31 +15999,36 @@ extern "C" fn objc2_ffi_cm_text_format_description_copy_as_big_endian_text_descr
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtextformatdescriptioncopyasbigendiantextdescriptionblockbuffer(allocator:textformatdescription:flavor:blockbufferout:)
 fn objc2_st_cm_text_format_description_copy_as_big_endian_text_description_block_buffer(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   text_format_description : CMTextFormatDescription,
   flavor : CMTextDescriptionFlavor?,
 ) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_flavor_raw = match flavor {
     Some(v) => v
     None => null_cmtextdescriptionflavor()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_text_format_description_copy_as_big_endian_text_description_block_buffer(
-      allocator, text_format_description, objc2_flavor_raw,
+      objc2_allocator_raw, text_format_description, objc2_flavor_raw,
     ),
   )
 }
 
 ///|
 /// Raw form of `cm_text_format_description_copy_as_big_endian_text_description_block_buffer`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_text_format_description_copy_as_big_endian_text_description_block_buffer_status(
-  allocator : S,
+pub fn cm_text_format_description_copy_as_big_endian_text_description_block_buffer_status(
+  allocator? : @CoreFoundation.CFAllocator,
   text_format_description : CMTextFormatDescription,
   flavor : CMTextDescriptionFlavor?,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMBlockBuffer]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_text_format_description_copy_as_big_endian_text_description_block_buffer(
-    allocator, text_format_description, flavor,
+    allocator?,
+    text_format_description,
+    flavor,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -15577,14 +16050,15 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_text_format_description_copy_as_big_endian
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtextformatdescriptioncopyasbigendiantextdescriptionblockbuffer(allocator:textformatdescription:flavor:blockbufferout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_text_format_description_copy_as_big_endian_text_description_block_buffer_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_text_format_description_copy_as_big_endian_text_description_block_buffer(
-  allocator : S,
+pub fn cm_text_format_description_copy_as_big_endian_text_description_block_buffer(
+  allocator? : @CoreFoundation.CFAllocator,
   text_format_description : CMTextFormatDescription,
   flavor : CMTextDescriptionFlavor?,
 ) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_text_format_description_copy_as_big_endian_text_description_block_buffer_status(
-    allocator, text_format_description, flavor,
+    allocator?,
+    text_format_description,
+    flavor,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -15687,7 +16161,7 @@ pub fn cm_swap_host_endian_text_description_to_big(
 ///|
 #borrow(allocator, closed_caption_description_data, flavor)
 extern "C" fn objc2_ffi_cm_closed_caption_format_description_create_from_big_endian_closed_caption_description_data(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   closed_caption_description_data : Bytes,
   size : Int64,
   flavor : CMClosedCaptionDescriptionFlavor,
@@ -15705,18 +16179,22 @@ extern "C" fn objc2_ffi_cm_closed_caption_format_description_create_from_big_end
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmclosedcaptionformatdescriptioncreatefrombigendianclosedcaptiondescriptiondata(allocator:bigendianclosedcaptiondescriptiondata:size:flavor:formatdescriptionout:)
 fn objc2_st_cm_closed_caption_format_description_create_from_big_endian_closed_caption_description_data(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   closed_caption_description_data : Bytes,
   size : UInt64,
   flavor : CMClosedCaptionDescriptionFlavor?,
 ) -> @Objc2Runtime.CFRetained[CMClosedCaptionFormatDescription]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_flavor_raw = match flavor {
     Some(v) => v
     None => null_cmclosedcaptiondescriptionflavor()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_closed_caption_format_description_create_from_big_endian_closed_caption_description_data(
-      allocator,
+      objc2_allocator_raw,
       closed_caption_description_data,
       size.reinterpret_as_int64(),
       objc2_flavor_raw,
@@ -15726,15 +16204,17 @@ fn objc2_st_cm_closed_caption_format_description_create_from_big_endian_closed_c
 
 ///|
 /// Raw form of `cm_closed_caption_format_description_create_from_big_endian_closed_caption_description_data`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_closed_caption_format_description_create_from_big_endian_closed_caption_description_data_status(
-  allocator : S,
+pub fn cm_closed_caption_format_description_create_from_big_endian_closed_caption_description_data_status(
+  allocator? : @CoreFoundation.CFAllocator,
   closed_caption_description_data : Bytes,
   size : UInt64,
   flavor : CMClosedCaptionDescriptionFlavor?,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMClosedCaptionFormatDescription]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_closed_caption_format_description_create_from_big_endian_closed_caption_description_data(
-    allocator, closed_caption_description_data, size, flavor,
+    allocator?,
+    closed_caption_description_data,
+    size,
+    flavor,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -15752,15 +16232,17 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_closed_caption_format_description_create_f
 /// Docs: https://developer.apple.com/documentation/coremedia/cmclosedcaptionformatdescriptioncreatefrombigendianclosedcaptiondescriptiondata(allocator:bigendianclosedcaptiondescriptiondata:size:flavor:formatdescriptionout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_closed_caption_format_description_create_from_big_endian_closed_caption_description_data_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_closed_caption_format_description_create_from_big_endian_closed_caption_description_data(
-  allocator : S,
+pub fn cm_closed_caption_format_description_create_from_big_endian_closed_caption_description_data(
+  allocator? : @CoreFoundation.CFAllocator,
   closed_caption_description_data : Bytes,
   size : UInt64,
   flavor : CMClosedCaptionDescriptionFlavor?,
 ) -> @Objc2Runtime.CFRetained[CMClosedCaptionFormatDescription]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_closed_caption_format_description_create_from_big_endian_closed_caption_description_data_status(
-    allocator, closed_caption_description_data, size, flavor,
+    allocator?,
+    closed_caption_description_data,
+    size,
+    flavor,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -15769,7 +16251,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_closed_caption_format_description_create_f
 ///|
 #borrow(allocator, closed_caption_description_block_buffer, flavor)
 extern "C" fn objc2_ffi_cm_closed_caption_format_description_create_from_big_endian_closed_caption_description_block_buffer(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   closed_caption_description_block_buffer : CMBlockBuffer,
   flavor : CMClosedCaptionDescriptionFlavor,
 ) -> CMClosedCaptionFormatDescription = "objc2_CMClosedCaptionFormatDescriptionCreateFromBigEndianClosedCaptionDescriptionBlockBuffer"
@@ -15785,31 +16267,36 @@ extern "C" fn objc2_ffi_cm_closed_caption_format_description_create_from_big_end
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmclosedcaptionformatdescriptioncreatefrombigendianclosedcaptiondescriptionblockbuffer(allocator:bigendianclosedcaptiondescriptionblockbuffer:flavor:formatdescriptionout:)
 fn objc2_st_cm_closed_caption_format_description_create_from_big_endian_closed_caption_description_block_buffer(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   closed_caption_description_block_buffer : CMBlockBuffer,
   flavor : CMClosedCaptionDescriptionFlavor?,
 ) -> @Objc2Runtime.CFRetained[CMClosedCaptionFormatDescription]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_flavor_raw = match flavor {
     Some(v) => v
     None => null_cmclosedcaptiondescriptionflavor()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_closed_caption_format_description_create_from_big_endian_closed_caption_description_block_buffer(
-      allocator, closed_caption_description_block_buffer, objc2_flavor_raw,
+      objc2_allocator_raw, closed_caption_description_block_buffer, objc2_flavor_raw,
     ),
   )
 }
 
 ///|
 /// Raw form of `cm_closed_caption_format_description_create_from_big_endian_closed_caption_description_block_buffer`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_closed_caption_format_description_create_from_big_endian_closed_caption_description_block_buffer_status(
-  allocator : S,
+pub fn cm_closed_caption_format_description_create_from_big_endian_closed_caption_description_block_buffer_status(
+  allocator? : @CoreFoundation.CFAllocator,
   closed_caption_description_block_buffer : CMBlockBuffer,
   flavor : CMClosedCaptionDescriptionFlavor?,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMClosedCaptionFormatDescription]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_closed_caption_format_description_create_from_big_endian_closed_caption_description_block_buffer(
-    allocator, closed_caption_description_block_buffer, flavor,
+    allocator?,
+    closed_caption_description_block_buffer,
+    flavor,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -15826,14 +16313,15 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_closed_caption_format_description_create_f
 /// Docs: https://developer.apple.com/documentation/coremedia/cmclosedcaptionformatdescriptioncreatefrombigendianclosedcaptiondescriptionblockbuffer(allocator:bigendianclosedcaptiondescriptionblockbuffer:flavor:formatdescriptionout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_closed_caption_format_description_create_from_big_endian_closed_caption_description_block_buffer_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_closed_caption_format_description_create_from_big_endian_closed_caption_description_block_buffer(
-  allocator : S,
+pub fn cm_closed_caption_format_description_create_from_big_endian_closed_caption_description_block_buffer(
+  allocator? : @CoreFoundation.CFAllocator,
   closed_caption_description_block_buffer : CMBlockBuffer,
   flavor : CMClosedCaptionDescriptionFlavor?,
 ) -> @Objc2Runtime.CFRetained[CMClosedCaptionFormatDescription]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_closed_caption_format_description_create_from_big_endian_closed_caption_description_block_buffer_status(
-    allocator, closed_caption_description_block_buffer, flavor,
+    allocator?,
+    closed_caption_description_block_buffer,
+    flavor,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -15842,7 +16330,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_closed_caption_format_description_create_f
 ///|
 #borrow(allocator, closed_caption_format_description, flavor)
 extern "C" fn objc2_ffi_cm_closed_caption_format_description_copy_as_big_endian_closed_caption_description_block_buffer(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   closed_caption_format_description : CMClosedCaptionFormatDescription,
   flavor : CMClosedCaptionDescriptionFlavor,
 ) -> CMBlockBuffer = "objc2_CMClosedCaptionFormatDescriptionCopyAsBigEndianClosedCaptionDescriptionBlockBuffer"
@@ -15863,31 +16351,36 @@ extern "C" fn objc2_ffi_cm_closed_caption_format_description_copy_as_big_endian_
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmclosedcaptionformatdescriptioncopyasbigendianclosedcaptiondescriptionblockbuffer(allocator:closedcaptionformatdescription:flavor:blockbufferout:)
 fn objc2_st_cm_closed_caption_format_description_copy_as_big_endian_closed_caption_description_block_buffer(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   closed_caption_format_description : CMClosedCaptionFormatDescription,
   flavor : CMClosedCaptionDescriptionFlavor?,
 ) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_flavor_raw = match flavor {
     Some(v) => v
     None => null_cmclosedcaptiondescriptionflavor()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_closed_caption_format_description_copy_as_big_endian_closed_caption_description_block_buffer(
-      allocator, closed_caption_format_description, objc2_flavor_raw,
+      objc2_allocator_raw, closed_caption_format_description, objc2_flavor_raw,
     ),
   )
 }
 
 ///|
 /// Raw form of `cm_closed_caption_format_description_copy_as_big_endian_closed_caption_description_block_buffer`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_closed_caption_format_description_copy_as_big_endian_closed_caption_description_block_buffer_status(
-  allocator : S,
+pub fn cm_closed_caption_format_description_copy_as_big_endian_closed_caption_description_block_buffer_status(
+  allocator? : @CoreFoundation.CFAllocator,
   closed_caption_format_description : CMClosedCaptionFormatDescription,
   flavor : CMClosedCaptionDescriptionFlavor?,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMBlockBuffer]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_closed_caption_format_description_copy_as_big_endian_closed_caption_description_block_buffer(
-    allocator, closed_caption_format_description, flavor,
+    allocator?,
+    closed_caption_format_description,
+    flavor,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -15909,14 +16402,15 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_closed_caption_format_description_copy_as_
 /// Docs: https://developer.apple.com/documentation/coremedia/cmclosedcaptionformatdescriptioncopyasbigendianclosedcaptiondescriptionblockbuffer(allocator:closedcaptionformatdescription:flavor:blockbufferout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_closed_caption_format_description_copy_as_big_endian_closed_caption_description_block_buffer_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_closed_caption_format_description_copy_as_big_endian_closed_caption_description_block_buffer(
-  allocator : S,
+pub fn cm_closed_caption_format_description_copy_as_big_endian_closed_caption_description_block_buffer(
+  allocator? : @CoreFoundation.CFAllocator,
   closed_caption_format_description : CMClosedCaptionFormatDescription,
   flavor : CMClosedCaptionDescriptionFlavor?,
 ) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_closed_caption_format_description_copy_as_big_endian_closed_caption_description_block_buffer_status(
-    allocator, closed_caption_format_description, flavor,
+    allocator?,
+    closed_caption_format_description,
+    flavor,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -16019,7 +16513,7 @@ pub fn cm_swap_host_endian_closed_caption_description_to_big(
 ///|
 #borrow(allocator, time_code_description_data, flavor)
 extern "C" fn objc2_ffi_cm_time_code_format_description_create_from_big_endian_time_code_description_data(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   time_code_description_data : Bytes,
   size : Int64,
   flavor : CMTimeCodeDescriptionFlavor,
@@ -16037,18 +16531,22 @@ extern "C" fn objc2_ffi_cm_time_code_format_description_create_from_big_endian_t
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtimecodeformatdescriptioncreatefrombigendiantimecodedescriptiondata(allocator:bigendiantimecodedescriptiondata:size:flavor:formatdescriptionout:)
 fn objc2_st_cm_time_code_format_description_create_from_big_endian_time_code_description_data(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   time_code_description_data : Bytes,
   size : UInt64,
   flavor : CMTimeCodeDescriptionFlavor?,
 ) -> @Objc2Runtime.CFRetained[CMTimeCodeFormatDescription]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_flavor_raw = match flavor {
     Some(v) => v
     None => null_cmtimecodedescriptionflavor()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_time_code_format_description_create_from_big_endian_time_code_description_data(
-      allocator,
+      objc2_allocator_raw,
       time_code_description_data,
       size.reinterpret_as_int64(),
       objc2_flavor_raw,
@@ -16058,15 +16556,17 @@ fn objc2_st_cm_time_code_format_description_create_from_big_endian_time_code_des
 
 ///|
 /// Raw form of `cm_time_code_format_description_create_from_big_endian_time_code_description_data`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_time_code_format_description_create_from_big_endian_time_code_description_data_status(
-  allocator : S,
+pub fn cm_time_code_format_description_create_from_big_endian_time_code_description_data_status(
+  allocator? : @CoreFoundation.CFAllocator,
   time_code_description_data : Bytes,
   size : UInt64,
   flavor : CMTimeCodeDescriptionFlavor?,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMTimeCodeFormatDescription]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_time_code_format_description_create_from_big_endian_time_code_description_data(
-    allocator, time_code_description_data, size, flavor,
+    allocator?,
+    time_code_description_data,
+    size,
+    flavor,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -16084,15 +16584,17 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_time_code_format_description_create_from_b
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtimecodeformatdescriptioncreatefrombigendiantimecodedescriptiondata(allocator:bigendiantimecodedescriptiondata:size:flavor:formatdescriptionout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_time_code_format_description_create_from_big_endian_time_code_description_data_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_time_code_format_description_create_from_big_endian_time_code_description_data(
-  allocator : S,
+pub fn cm_time_code_format_description_create_from_big_endian_time_code_description_data(
+  allocator? : @CoreFoundation.CFAllocator,
   time_code_description_data : Bytes,
   size : UInt64,
   flavor : CMTimeCodeDescriptionFlavor?,
 ) -> @Objc2Runtime.CFRetained[CMTimeCodeFormatDescription]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_time_code_format_description_create_from_big_endian_time_code_description_data_status(
-    allocator, time_code_description_data, size, flavor,
+    allocator?,
+    time_code_description_data,
+    size,
+    flavor,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -16101,7 +16603,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_time_code_format_description_create_from_b
 ///|
 #borrow(allocator, time_code_description_block_buffer, flavor)
 extern "C" fn objc2_ffi_cm_time_code_format_description_create_from_big_endian_time_code_description_block_buffer(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   time_code_description_block_buffer : CMBlockBuffer,
   flavor : CMTimeCodeDescriptionFlavor,
 ) -> CMTimeCodeFormatDescription = "objc2_CMTimeCodeFormatDescriptionCreateFromBigEndianTimeCodeDescriptionBlockBuffer"
@@ -16117,31 +16619,36 @@ extern "C" fn objc2_ffi_cm_time_code_format_description_create_from_big_endian_t
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtimecodeformatdescriptioncreatefrombigendiantimecodedescriptionblockbuffer(allocator:bigendiantimecodedescriptionblockbuffer:flavor:formatdescriptionout:)
 fn objc2_st_cm_time_code_format_description_create_from_big_endian_time_code_description_block_buffer(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   time_code_description_block_buffer : CMBlockBuffer,
   flavor : CMTimeCodeDescriptionFlavor?,
 ) -> @Objc2Runtime.CFRetained[CMTimeCodeFormatDescription]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_flavor_raw = match flavor {
     Some(v) => v
     None => null_cmtimecodedescriptionflavor()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_time_code_format_description_create_from_big_endian_time_code_description_block_buffer(
-      allocator, time_code_description_block_buffer, objc2_flavor_raw,
+      objc2_allocator_raw, time_code_description_block_buffer, objc2_flavor_raw,
     ),
   )
 }
 
 ///|
 /// Raw form of `cm_time_code_format_description_create_from_big_endian_time_code_description_block_buffer`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_time_code_format_description_create_from_big_endian_time_code_description_block_buffer_status(
-  allocator : S,
+pub fn cm_time_code_format_description_create_from_big_endian_time_code_description_block_buffer_status(
+  allocator? : @CoreFoundation.CFAllocator,
   time_code_description_block_buffer : CMBlockBuffer,
   flavor : CMTimeCodeDescriptionFlavor?,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMTimeCodeFormatDescription]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_time_code_format_description_create_from_big_endian_time_code_description_block_buffer(
-    allocator, time_code_description_block_buffer, flavor,
+    allocator?,
+    time_code_description_block_buffer,
+    flavor,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -16158,14 +16665,15 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_time_code_format_description_create_from_b
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtimecodeformatdescriptioncreatefrombigendiantimecodedescriptionblockbuffer(allocator:bigendiantimecodedescriptionblockbuffer:flavor:formatdescriptionout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_time_code_format_description_create_from_big_endian_time_code_description_block_buffer_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_time_code_format_description_create_from_big_endian_time_code_description_block_buffer(
-  allocator : S,
+pub fn cm_time_code_format_description_create_from_big_endian_time_code_description_block_buffer(
+  allocator? : @CoreFoundation.CFAllocator,
   time_code_description_block_buffer : CMBlockBuffer,
   flavor : CMTimeCodeDescriptionFlavor?,
 ) -> @Objc2Runtime.CFRetained[CMTimeCodeFormatDescription]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_time_code_format_description_create_from_big_endian_time_code_description_block_buffer_status(
-    allocator, time_code_description_block_buffer, flavor,
+    allocator?,
+    time_code_description_block_buffer,
+    flavor,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -16174,7 +16682,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_time_code_format_description_create_from_b
 ///|
 #borrow(allocator, time_code_format_description, flavor)
 extern "C" fn objc2_ffi_cm_time_code_format_description_copy_as_big_endian_time_code_description_block_buffer(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   time_code_format_description : CMTimeCodeFormatDescription,
   flavor : CMTimeCodeDescriptionFlavor,
 ) -> CMBlockBuffer = "objc2_CMTimeCodeFormatDescriptionCopyAsBigEndianTimeCodeDescriptionBlockBuffer"
@@ -16195,31 +16703,36 @@ extern "C" fn objc2_ffi_cm_time_code_format_description_copy_as_big_endian_time_
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtimecodeformatdescriptioncopyasbigendiantimecodedescriptionblockbuffer(allocator:timecodeformatdescription:flavor:blockbufferout:)
 fn objc2_st_cm_time_code_format_description_copy_as_big_endian_time_code_description_block_buffer(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   time_code_format_description : CMTimeCodeFormatDescription,
   flavor : CMTimeCodeDescriptionFlavor?,
 ) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_flavor_raw = match flavor {
     Some(v) => v
     None => null_cmtimecodedescriptionflavor()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_time_code_format_description_copy_as_big_endian_time_code_description_block_buffer(
-      allocator, time_code_format_description, objc2_flavor_raw,
+      objc2_allocator_raw, time_code_format_description, objc2_flavor_raw,
     ),
   )
 }
 
 ///|
 /// Raw form of `cm_time_code_format_description_copy_as_big_endian_time_code_description_block_buffer`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_time_code_format_description_copy_as_big_endian_time_code_description_block_buffer_status(
-  allocator : S,
+pub fn cm_time_code_format_description_copy_as_big_endian_time_code_description_block_buffer_status(
+  allocator? : @CoreFoundation.CFAllocator,
   time_code_format_description : CMTimeCodeFormatDescription,
   flavor : CMTimeCodeDescriptionFlavor?,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMBlockBuffer]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_time_code_format_description_copy_as_big_endian_time_code_description_block_buffer(
-    allocator, time_code_format_description, flavor,
+    allocator?,
+    time_code_format_description,
+    flavor,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -16241,14 +16754,15 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_time_code_format_description_copy_as_big_e
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtimecodeformatdescriptioncopyasbigendiantimecodedescriptionblockbuffer(allocator:timecodeformatdescription:flavor:blockbufferout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_time_code_format_description_copy_as_big_endian_time_code_description_block_buffer_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_time_code_format_description_copy_as_big_endian_time_code_description_block_buffer(
-  allocator : S,
+pub fn cm_time_code_format_description_copy_as_big_endian_time_code_description_block_buffer(
+  allocator? : @CoreFoundation.CFAllocator,
   time_code_format_description : CMTimeCodeFormatDescription,
   flavor : CMTimeCodeDescriptionFlavor?,
 ) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_time_code_format_description_copy_as_big_endian_time_code_description_block_buffer_status(
-    allocator, time_code_format_description, flavor,
+    allocator?,
+    time_code_format_description,
+    flavor,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -16351,7 +16865,7 @@ pub fn cm_swap_host_endian_time_code_description_to_big(
 ///|
 #borrow(allocator, metadata_description_data, flavor)
 extern "C" fn objc2_ffi_cm_metadata_format_description_create_from_big_endian_metadata_description_data(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   metadata_description_data : Bytes,
   size : Int64,
   flavor : CMMetadataDescriptionFlavor,
@@ -16369,18 +16883,22 @@ extern "C" fn objc2_ffi_cm_metadata_format_description_create_from_big_endian_me
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmmetadataformatdescriptioncreatefrombigendianmetadatadescriptiondata(allocator:bigendianmetadatadescriptiondata:size:flavor:formatdescriptionout:)
 fn objc2_st_cm_metadata_format_description_create_from_big_endian_metadata_description_data(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   metadata_description_data : Bytes,
   size : UInt64,
   flavor : CMMetadataDescriptionFlavor?,
 ) -> @Objc2Runtime.CFRetained[CMMetadataFormatDescription]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_flavor_raw = match flavor {
     Some(v) => v
     None => null_cmmetadatadescriptionflavor()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_metadata_format_description_create_from_big_endian_metadata_description_data(
-      allocator,
+      objc2_allocator_raw,
       metadata_description_data,
       size.reinterpret_as_int64(),
       objc2_flavor_raw,
@@ -16390,15 +16908,17 @@ fn objc2_st_cm_metadata_format_description_create_from_big_endian_metadata_descr
 
 ///|
 /// Raw form of `cm_metadata_format_description_create_from_big_endian_metadata_description_data`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_metadata_format_description_create_from_big_endian_metadata_description_data_status(
-  allocator : S,
+pub fn cm_metadata_format_description_create_from_big_endian_metadata_description_data_status(
+  allocator? : @CoreFoundation.CFAllocator,
   metadata_description_data : Bytes,
   size : UInt64,
   flavor : CMMetadataDescriptionFlavor?,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMMetadataFormatDescription]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_metadata_format_description_create_from_big_endian_metadata_description_data(
-    allocator, metadata_description_data, size, flavor,
+    allocator?,
+    metadata_description_data,
+    size,
+    flavor,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -16416,15 +16936,17 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_metadata_format_description_create_from_bi
 /// Docs: https://developer.apple.com/documentation/coremedia/cmmetadataformatdescriptioncreatefrombigendianmetadatadescriptiondata(allocator:bigendianmetadatadescriptiondata:size:flavor:formatdescriptionout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_metadata_format_description_create_from_big_endian_metadata_description_data_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_metadata_format_description_create_from_big_endian_metadata_description_data(
-  allocator : S,
+pub fn cm_metadata_format_description_create_from_big_endian_metadata_description_data(
+  allocator? : @CoreFoundation.CFAllocator,
   metadata_description_data : Bytes,
   size : UInt64,
   flavor : CMMetadataDescriptionFlavor?,
 ) -> @Objc2Runtime.CFRetained[CMMetadataFormatDescription]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_metadata_format_description_create_from_big_endian_metadata_description_data_status(
-    allocator, metadata_description_data, size, flavor,
+    allocator?,
+    metadata_description_data,
+    size,
+    flavor,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -16433,7 +16955,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_metadata_format_description_create_from_bi
 ///|
 #borrow(allocator, metadata_description_block_buffer, flavor)
 extern "C" fn objc2_ffi_cm_metadata_format_description_create_from_big_endian_metadata_description_block_buffer(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   metadata_description_block_buffer : CMBlockBuffer,
   flavor : CMMetadataDescriptionFlavor,
 ) -> CMMetadataFormatDescription = "objc2_CMMetadataFormatDescriptionCreateFromBigEndianMetadataDescriptionBlockBuffer"
@@ -16449,31 +16971,36 @@ extern "C" fn objc2_ffi_cm_metadata_format_description_create_from_big_endian_me
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmmetadataformatdescriptioncreatefrombigendianmetadatadescriptionblockbuffer(allocator:bigendianmetadatadescriptionblockbuffer:flavor:formatdescriptionout:)
 fn objc2_st_cm_metadata_format_description_create_from_big_endian_metadata_description_block_buffer(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   metadata_description_block_buffer : CMBlockBuffer,
   flavor : CMMetadataDescriptionFlavor?,
 ) -> @Objc2Runtime.CFRetained[CMMetadataFormatDescription]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_flavor_raw = match flavor {
     Some(v) => v
     None => null_cmmetadatadescriptionflavor()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_metadata_format_description_create_from_big_endian_metadata_description_block_buffer(
-      allocator, metadata_description_block_buffer, objc2_flavor_raw,
+      objc2_allocator_raw, metadata_description_block_buffer, objc2_flavor_raw,
     ),
   )
 }
 
 ///|
 /// Raw form of `cm_metadata_format_description_create_from_big_endian_metadata_description_block_buffer`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_metadata_format_description_create_from_big_endian_metadata_description_block_buffer_status(
-  allocator : S,
+pub fn cm_metadata_format_description_create_from_big_endian_metadata_description_block_buffer_status(
+  allocator? : @CoreFoundation.CFAllocator,
   metadata_description_block_buffer : CMBlockBuffer,
   flavor : CMMetadataDescriptionFlavor?,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMMetadataFormatDescription]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_metadata_format_description_create_from_big_endian_metadata_description_block_buffer(
-    allocator, metadata_description_block_buffer, flavor,
+    allocator?,
+    metadata_description_block_buffer,
+    flavor,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -16490,14 +17017,15 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_metadata_format_description_create_from_bi
 /// Docs: https://developer.apple.com/documentation/coremedia/cmmetadataformatdescriptioncreatefrombigendianmetadatadescriptionblockbuffer(allocator:bigendianmetadatadescriptionblockbuffer:flavor:formatdescriptionout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_metadata_format_description_create_from_big_endian_metadata_description_block_buffer_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_metadata_format_description_create_from_big_endian_metadata_description_block_buffer(
-  allocator : S,
+pub fn cm_metadata_format_description_create_from_big_endian_metadata_description_block_buffer(
+  allocator? : @CoreFoundation.CFAllocator,
   metadata_description_block_buffer : CMBlockBuffer,
   flavor : CMMetadataDescriptionFlavor?,
 ) -> @Objc2Runtime.CFRetained[CMMetadataFormatDescription]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_metadata_format_description_create_from_big_endian_metadata_description_block_buffer_status(
-    allocator, metadata_description_block_buffer, flavor,
+    allocator?,
+    metadata_description_block_buffer,
+    flavor,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -16506,7 +17034,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_metadata_format_description_create_from_bi
 ///|
 #borrow(allocator, metadata_format_description, flavor)
 extern "C" fn objc2_ffi_cm_metadata_format_description_copy_as_big_endian_metadata_description_block_buffer(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   metadata_format_description : CMMetadataFormatDescription,
   flavor : CMMetadataDescriptionFlavor,
 ) -> CMBlockBuffer = "objc2_CMMetadataFormatDescriptionCopyAsBigEndianMetadataDescriptionBlockBuffer"
@@ -16527,31 +17055,36 @@ extern "C" fn objc2_ffi_cm_metadata_format_description_copy_as_big_endian_metada
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmmetadataformatdescriptioncopyasbigendianmetadatadescriptionblockbuffer(allocator:metadataformatdescription:flavor:blockbufferout:)
 fn objc2_st_cm_metadata_format_description_copy_as_big_endian_metadata_description_block_buffer(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   metadata_format_description : CMMetadataFormatDescription,
   flavor : CMMetadataDescriptionFlavor?,
 ) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_flavor_raw = match flavor {
     Some(v) => v
     None => null_cmmetadatadescriptionflavor()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_metadata_format_description_copy_as_big_endian_metadata_description_block_buffer(
-      allocator, metadata_format_description, objc2_flavor_raw,
+      objc2_allocator_raw, metadata_format_description, objc2_flavor_raw,
     ),
   )
 }
 
 ///|
 /// Raw form of `cm_metadata_format_description_copy_as_big_endian_metadata_description_block_buffer`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_metadata_format_description_copy_as_big_endian_metadata_description_block_buffer_status(
-  allocator : S,
+pub fn cm_metadata_format_description_copy_as_big_endian_metadata_description_block_buffer_status(
+  allocator? : @CoreFoundation.CFAllocator,
   metadata_format_description : CMMetadataFormatDescription,
   flavor : CMMetadataDescriptionFlavor?,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMBlockBuffer]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_metadata_format_description_copy_as_big_endian_metadata_description_block_buffer(
-    allocator, metadata_format_description, flavor,
+    allocator?,
+    metadata_format_description,
+    flavor,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -16573,14 +17106,15 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_metadata_format_description_copy_as_big_en
 /// Docs: https://developer.apple.com/documentation/coremedia/cmmetadataformatdescriptioncopyasbigendianmetadatadescriptionblockbuffer(allocator:metadataformatdescription:flavor:blockbufferout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_metadata_format_description_copy_as_big_endian_metadata_description_block_buffer_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_metadata_format_description_copy_as_big_endian_metadata_description_block_buffer(
-  allocator : S,
+pub fn cm_metadata_format_description_copy_as_big_endian_metadata_description_block_buffer(
+  allocator? : @CoreFoundation.CFAllocator,
   metadata_format_description : CMMetadataFormatDescription,
   flavor : CMMetadataDescriptionFlavor?,
 ) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_metadata_format_description_copy_as_big_endian_metadata_description_block_buffer_status(
-    allocator, metadata_format_description, flavor,
+    allocator?,
+    metadata_format_description,
+    flavor,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -16695,7 +17229,7 @@ pub extern "C" fn cm_buffer_queue_get_callbacks_for_sample_buffers_sorted_by_out
 ///|
 #borrow(allocator, callbacks)
 extern "C" fn objc2_ffi_cm_buffer_queue_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   capacity : Int64,
   callbacks : @Objc2Runtime.Ptr,
 ) -> CMBufferQueue = "objc2_CMBufferQueueCreate"
@@ -16707,24 +17241,27 @@ extern "C" fn objc2_ffi_cm_buffer_queue_create(
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmbufferqueuecreate(allocator:capacity:callbacks:queueout:)
 fn objc2_st_cm_buffer_queue_create(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   capacity : Int64,
   callbacks : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[CMBufferQueue]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cm_buffer_queue_create(allocator, capacity, callbacks),
+    objc2_ffi_cm_buffer_queue_create(objc2_allocator_raw, capacity, callbacks),
   )
 }
 
 ///|
 /// Raw form of `cm_buffer_queue_create`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_buffer_queue_create_status(
-  allocator : S,
+pub fn cm_buffer_queue_create_status(
+  allocator? : @CoreFoundation.CFAllocator,
   capacity : Int64,
   callbacks : @Objc2Runtime.Ptr,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMBufferQueue]?) {
-  let allocator = allocator.as_cftype()
-  let objc2_v = objc2_st_cm_buffer_queue_create(allocator, capacity, callbacks)
+  let objc2_v = objc2_st_cm_buffer_queue_create(allocator?, capacity, callbacks)
   (@Objc2Runtime.last_status(), objc2_v)
 }
 
@@ -16736,14 +17273,15 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_buffer_queue_create_status(
 /// Docs: https://developer.apple.com/documentation/coremedia/cmbufferqueuecreate(allocator:capacity:callbacks:queueout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_buffer_queue_create_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_buffer_queue_create(
-  allocator : S,
+pub fn cm_buffer_queue_create(
+  allocator? : @CoreFoundation.CFAllocator,
   capacity : Int64,
   callbacks : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[CMBufferQueue]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_buffer_queue_create_status(
-    allocator, capacity, callbacks,
+    allocator?,
+    capacity,
+    callbacks,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -16752,7 +17290,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_buffer_queue_create(
 ///|
 #borrow(allocator, handlers)
 extern "C" fn objc2_ffi_cm_buffer_queue_create_with_handlers(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   capacity : Int64,
   handlers : @Objc2Runtime.Ptr,
 ) -> CMBufferQueue = "objc2_CMBufferQueueCreateWithHandlers"
@@ -16764,27 +17302,32 @@ extern "C" fn objc2_ffi_cm_buffer_queue_create_with_handlers(
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmbufferqueuecreatewithhandlers(_:_:_:_:)
 fn objc2_st_cm_buffer_queue_create_with_handlers(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   capacity : Int64,
   handlers : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[CMBufferQueue]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_buffer_queue_create_with_handlers(
-      allocator, capacity, handlers,
+      objc2_allocator_raw, capacity, handlers,
     ),
   )
 }
 
 ///|
 /// Raw form of `cm_buffer_queue_create_with_handlers`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_buffer_queue_create_with_handlers_status(
-  allocator : S,
+pub fn cm_buffer_queue_create_with_handlers_status(
+  allocator? : @CoreFoundation.CFAllocator,
   capacity : Int64,
   handlers : @Objc2Runtime.Ptr,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMBufferQueue]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_buffer_queue_create_with_handlers(
-    allocator, capacity, handlers,
+    allocator?,
+    capacity,
+    handlers,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -16797,14 +17340,15 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_buffer_queue_create_with_handlers_status(
 /// Docs: https://developer.apple.com/documentation/coremedia/cmbufferqueuecreatewithhandlers(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_buffer_queue_create_with_handlers_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_buffer_queue_create_with_handlers(
-  allocator : S,
+pub fn cm_buffer_queue_create_with_handlers(
+  allocator? : @CoreFoundation.CFAllocator,
   capacity : Int64,
   handlers : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[CMBufferQueue]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_buffer_queue_create_with_handlers_status(
-    allocator, capacity, handlers,
+    allocator?,
+    capacity,
+    handlers,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -17712,7 +18256,7 @@ pub fn cm_simple_queue_get_type_id() -> UInt64 {
 ///|
 #borrow(allocator)
 extern "C" fn objc2_ffi_cm_simple_queue_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   capacity : Int32,
 ) -> CMSimpleQueue = "objc2_CMSimpleQueueCreate"
 
@@ -17726,22 +18270,25 @@ extern "C" fn objc2_ffi_cm_simple_queue_create(
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmsimplequeuecreate(allocator:capacity:queueout:)
 fn objc2_st_cm_simple_queue_create(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   capacity : Int32,
 ) -> @Objc2Runtime.CFRetained[CMSimpleQueue]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cm_simple_queue_create(allocator, capacity),
+    objc2_ffi_cm_simple_queue_create(objc2_allocator_raw, capacity),
   )
 }
 
 ///|
 /// Raw form of `cm_simple_queue_create`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_simple_queue_create_status(
-  allocator : S,
+pub fn cm_simple_queue_create_status(
+  allocator? : @CoreFoundation.CFAllocator,
   capacity : Int32,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMSimpleQueue]?) {
-  let allocator = allocator.as_cftype()
-  let objc2_v = objc2_st_cm_simple_queue_create(allocator, capacity)
+  let objc2_v = objc2_st_cm_simple_queue_create(allocator?, capacity)
   (@Objc2Runtime.last_status(), objc2_v)
 }
 
@@ -17756,12 +18303,11 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_simple_queue_create_status(
 /// Docs: https://developer.apple.com/documentation/coremedia/cmsimplequeuecreate(allocator:capacity:queueout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_simple_queue_create_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_simple_queue_create(
-  allocator : S,
+pub fn cm_simple_queue_create(
+  allocator? : @CoreFoundation.CFAllocator,
   capacity : Int32,
 ) -> @Objc2Runtime.CFRetained[CMSimpleQueue]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
-  let (objc2_s, objc2_v) = cm_simple_queue_create_status(allocator, capacity)
+  let (objc2_s, objc2_v) = cm_simple_queue_create_status(allocator?, capacity)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
 }
@@ -17898,7 +18444,9 @@ pub fn cm_memory_pool_create(
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmmemorypoolgetallocator(_:)
 #borrow(pool)
-pub extern "C" fn cm_memory_pool_get_allocator(pool : CMMemoryPool) -> CFType = "CMMemoryPoolGetAllocator"
+pub extern "C" fn cm_memory_pool_get_allocator(
+  pool : CMMemoryPool,
+) -> @CoreFoundation.CFAllocator = "CMMemoryPoolGetAllocator"
 
 ///|
 /// Deallocates all memory the pool was holding for recycling.
@@ -18246,30 +18794,36 @@ pub fn cm_timebase_get_type_id() -> UInt64 {
 ///|
 #borrow(allocator, source_clock)
 extern "C" fn objc2_ffi_cm_timebase_create_with_source_clock(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   source_clock : CMClock,
 ) -> CMTimebase = "objc2_CMTimebaseCreateWithSourceClock"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtimebasecreatewithsourceclock(allocator:sourceclock:timebaseout:)
 fn objc2_st_cm_timebase_create_with_source_clock(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   source_clock : CMClock,
 ) -> @Objc2Runtime.CFRetained[CMTimebase]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cm_timebase_create_with_source_clock(allocator, source_clock),
+    objc2_ffi_cm_timebase_create_with_source_clock(
+      objc2_allocator_raw, source_clock,
+    ),
   )
 }
 
 ///|
 /// Raw form of `cm_timebase_create_with_source_clock`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_timebase_create_with_source_clock_status(
-  allocator : S,
+pub fn cm_timebase_create_with_source_clock_status(
+  allocator? : @CoreFoundation.CFAllocator,
   source_clock : CMClock,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMTimebase]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_timebase_create_with_source_clock(
-    allocator, source_clock,
+    allocator?,
+    source_clock,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -18278,13 +18832,13 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_timebase_create_with_source_clock_status(
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtimebasecreatewithsourceclock(allocator:sourceclock:timebaseout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_timebase_create_with_source_clock_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_timebase_create_with_source_clock(
-  allocator : S,
+pub fn cm_timebase_create_with_source_clock(
+  allocator? : @CoreFoundation.CFAllocator,
   source_clock : CMClock,
 ) -> @Objc2Runtime.CFRetained[CMTimebase]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_timebase_create_with_source_clock_status(
-    allocator, source_clock,
+    allocator?,
+    source_clock,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -18293,32 +18847,36 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_timebase_create_with_source_clock(
 ///|
 #borrow(allocator, source_timebase)
 extern "C" fn objc2_ffi_cm_timebase_create_with_source_timebase(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   source_timebase : CMTimebase,
 ) -> CMTimebase = "objc2_CMTimebaseCreateWithSourceTimebase"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtimebasecreatewithsourcetimebase(allocator:sourcetimebase:timebaseout:)
 fn objc2_st_cm_timebase_create_with_source_timebase(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   source_timebase : CMTimebase,
 ) -> @Objc2Runtime.CFRetained[CMTimebase]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_timebase_create_with_source_timebase(
-      allocator, source_timebase,
+      objc2_allocator_raw, source_timebase,
     ),
   )
 }
 
 ///|
 /// Raw form of `cm_timebase_create_with_source_timebase`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_timebase_create_with_source_timebase_status(
-  allocator : S,
+pub fn cm_timebase_create_with_source_timebase_status(
+  allocator? : @CoreFoundation.CFAllocator,
   source_timebase : CMTimebase,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMTimebase]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cm_timebase_create_with_source_timebase(
-    allocator, source_timebase,
+    allocator?,
+    source_timebase,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -18327,13 +18885,13 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_timebase_create_with_source_timebase_statu
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtimebasecreatewithsourcetimebase(allocator:sourcetimebase:timebaseout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_timebase_create_with_source_timebase_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_timebase_create_with_source_timebase(
-  allocator : S,
+pub fn cm_timebase_create_with_source_timebase(
+  allocator? : @CoreFoundation.CFAllocator,
   source_timebase : CMTimebase,
 ) -> @Objc2Runtime.CFRetained[CMTimebase]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cm_timebase_create_with_source_timebase_status(
-    allocator, source_timebase,
+    allocator?,
+    source_timebase,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -19463,7 +20021,7 @@ pub fn cm_timebase_notification_barrier(
 ///|
 #borrow(allocator, key, key_space)
 extern "C" fn objc2_ffi_cm_metadata_create_identifier_for_key_and_key_space(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   key : CFType,
   key_space : @CoreFoundation.CFString,
 ) -> @CoreFoundation.CFString = "objc2_CMMetadataCreateIdentifierForKeyAndKeySpace"
@@ -19513,33 +20071,34 @@ extern "C" fn objc2_ffi_cm_metadata_create_identifier_for_key_and_key_space(
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmmetadatacreateidentifierforkeyandkeyspace(allocator:key:keyspace:identifierout:)
 fn objc2_st_cm_metadata_create_identifier_for_key_and_key_space(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   key : CFType,
   key_space : @CoreFoundation.CFString,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_metadata_create_identifier_for_key_and_key_space(
-      allocator, key, key_space,
+      objc2_allocator_raw, key, key_space,
     ),
   )
 }
 
 ///|
 /// Raw form of `cm_metadata_create_identifier_for_key_and_key_space`: the `OSStatus` (0 = success) and the result.
-pub fn[
-  S : @Objc2Runtime.IsCFType,
-  S2 : @Objc2Runtime.IsCFType,
-  S3 : @CoreFoundation.AsCFString,
-] cm_metadata_create_identifier_for_key_and_key_space_status(
-  allocator : S,
-  key : S2,
-  key_space : S3,
+pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] cm_metadata_create_identifier_for_key_and_key_space_status(
+  allocator? : @CoreFoundation.CFAllocator,
+  key : S,
+  key_space : S2,
 ) -> (Int32, @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?) {
-  let allocator = allocator.as_cftype()
   let key = key.as_cftype()
   let key_space = key_space.as_cfstring()
   let objc2_v = objc2_st_cm_metadata_create_identifier_for_key_and_key_space(
-    allocator, key, key_space,
+    allocator?,
+    key,
+    key_space,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -19590,20 +20149,17 @@ pub fn[
 /// Docs: https://developer.apple.com/documentation/coremedia/cmmetadatacreateidentifierforkeyandkeyspace(allocator:key:keyspace:identifierout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_metadata_create_identifier_for_key_and_key_space_status` returns the raw code.
-pub fn[
-  S : @Objc2Runtime.IsCFType,
-  S2 : @Objc2Runtime.IsCFType,
-  S3 : @CoreFoundation.AsCFString,
-] cm_metadata_create_identifier_for_key_and_key_space(
-  allocator : S,
-  key : S2,
-  key_space : S3,
+pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] cm_metadata_create_identifier_for_key_and_key_space(
+  allocator? : @CoreFoundation.CFAllocator,
+  key : S,
+  key_space : S2,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let key = key.as_cftype()
   let key_space = key_space.as_cfstring()
   let (objc2_s, objc2_v) = cm_metadata_create_identifier_for_key_and_key_space_status(
-    allocator, key, key_space,
+    allocator?,
+    key,
+    key_space,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -19612,7 +20168,7 @@ pub fn[
 ///|
 #borrow(allocator, identifier)
 extern "C" fn objc2_ffi_cm_metadata_create_key_from_identifier(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   identifier : @CoreFoundation.CFString,
 ) -> CFType = "objc2_CMMetadataCreateKeyFromIdentifier"
 
@@ -19632,24 +20188,30 @@ extern "C" fn objc2_ffi_cm_metadata_create_key_from_identifier(
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmmetadatacreatekeyfromidentifier(allocator:identifier:keyout:)
 fn objc2_st_cm_metadata_create_key_from_identifier(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   identifier : @CoreFoundation.CFString,
 ) -> @Objc2Runtime.CFRetained[CFType]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cm_metadata_create_key_from_identifier(allocator, identifier),
+    objc2_ffi_cm_metadata_create_key_from_identifier(
+      objc2_allocator_raw, identifier,
+    ),
   )
 }
 
 ///|
 /// Raw form of `cm_metadata_create_key_from_identifier`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] cm_metadata_create_key_from_identifier_status(
-  allocator : S,
-  identifier : S2,
+pub fn[S : @CoreFoundation.AsCFString] cm_metadata_create_key_from_identifier_status(
+  allocator? : @CoreFoundation.CFAllocator,
+  identifier : S,
 ) -> (Int32, @Objc2Runtime.CFRetained[CFType]?) {
-  let allocator = allocator.as_cftype()
   let identifier = identifier.as_cfstring()
   let objc2_v = objc2_st_cm_metadata_create_key_from_identifier(
-    allocator, identifier,
+    allocator?,
+    identifier,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -19671,14 +20233,14 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] cm_metadata_
 /// Docs: https://developer.apple.com/documentation/coremedia/cmmetadatacreatekeyfromidentifier(allocator:identifier:keyout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_metadata_create_key_from_identifier_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] cm_metadata_create_key_from_identifier(
-  allocator : S,
-  identifier : S2,
+pub fn[S : @CoreFoundation.AsCFString] cm_metadata_create_key_from_identifier(
+  allocator? : @CoreFoundation.CFAllocator,
+  identifier : S,
 ) -> @Objc2Runtime.CFRetained[CFType]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let identifier = identifier.as_cfstring()
   let (objc2_s, objc2_v) = cm_metadata_create_key_from_identifier_status(
-    allocator, identifier,
+    allocator?,
+    identifier,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -19687,7 +20249,7 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] cm_metadata_
 ///|
 #borrow(allocator, identifier)
 extern "C" fn objc2_ffi_cm_metadata_create_key_from_identifier_as_cf_data(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   identifier : @CoreFoundation.CFString,
 ) -> @CoreFoundation.CFData = "objc2_CMMetadataCreateKeyFromIdentifierAsCFData"
 
@@ -19697,26 +20259,30 @@ extern "C" fn objc2_ffi_cm_metadata_create_key_from_identifier_as_cf_data(
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmmetadatacreatekeyfromidentifierascfdata(allocator:identifier:keyout:)
 fn objc2_st_cm_metadata_create_key_from_identifier_as_cf_data(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   identifier : @CoreFoundation.CFString,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_metadata_create_key_from_identifier_as_cf_data(
-      allocator, identifier,
+      objc2_allocator_raw, identifier,
     ),
   )
 }
 
 ///|
 /// Raw form of `cm_metadata_create_key_from_identifier_as_cf_data`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] cm_metadata_create_key_from_identifier_as_cf_data_status(
-  allocator : S,
-  identifier : S2,
+pub fn[S : @CoreFoundation.AsCFString] cm_metadata_create_key_from_identifier_as_cf_data_status(
+  allocator? : @CoreFoundation.CFAllocator,
+  identifier : S,
 ) -> (Int32, @Objc2Runtime.CFRetained[@CoreFoundation.CFData]?) {
-  let allocator = allocator.as_cftype()
   let identifier = identifier.as_cfstring()
   let objc2_v = objc2_st_cm_metadata_create_key_from_identifier_as_cf_data(
-    allocator, identifier,
+    allocator?,
+    identifier,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -19728,14 +20294,14 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] cm_metadata_
 /// Docs: https://developer.apple.com/documentation/coremedia/cmmetadatacreatekeyfromidentifierascfdata(allocator:identifier:keyout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_metadata_create_key_from_identifier_as_cf_data_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] cm_metadata_create_key_from_identifier_as_cf_data(
-  allocator : S,
-  identifier : S2,
+pub fn[S : @CoreFoundation.AsCFString] cm_metadata_create_key_from_identifier_as_cf_data(
+  allocator? : @CoreFoundation.CFAllocator,
+  identifier : S,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let identifier = identifier.as_cfstring()
   let (objc2_s, objc2_v) = cm_metadata_create_key_from_identifier_as_cf_data_status(
-    allocator, identifier,
+    allocator?,
+    identifier,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -19744,7 +20310,7 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] cm_metadata_
 ///|
 #borrow(allocator, identifier)
 extern "C" fn objc2_ffi_cm_metadata_create_key_space_from_identifier(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   identifier : @CoreFoundation.CFString,
 ) -> @CoreFoundation.CFString = "objc2_CMMetadataCreateKeySpaceFromIdentifier"
 
@@ -19753,26 +20319,30 @@ extern "C" fn objc2_ffi_cm_metadata_create_key_space_from_identifier(
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmmetadatacreatekeyspacefromidentifier(allocator:identifier:keyspaceout:)
 fn objc2_st_cm_metadata_create_key_space_from_identifier(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   identifier : @CoreFoundation.CFString,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_metadata_create_key_space_from_identifier(
-      allocator, identifier,
+      objc2_allocator_raw, identifier,
     ),
   )
 }
 
 ///|
 /// Raw form of `cm_metadata_create_key_space_from_identifier`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] cm_metadata_create_key_space_from_identifier_status(
-  allocator : S,
-  identifier : S2,
+pub fn[S : @CoreFoundation.AsCFString] cm_metadata_create_key_space_from_identifier_status(
+  allocator? : @CoreFoundation.CFAllocator,
+  identifier : S,
 ) -> (Int32, @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?) {
-  let allocator = allocator.as_cftype()
   let identifier = identifier.as_cfstring()
   let objc2_v = objc2_st_cm_metadata_create_key_space_from_identifier(
-    allocator, identifier,
+    allocator?,
+    identifier,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -19783,14 +20353,14 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] cm_metadata_
 /// Docs: https://developer.apple.com/documentation/coremedia/cmmetadatacreatekeyspacefromidentifier(allocator:identifier:keyspaceout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_metadata_create_key_space_from_identifier_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] cm_metadata_create_key_space_from_identifier(
-  allocator : S,
-  identifier : S2,
+pub fn[S : @CoreFoundation.AsCFString] cm_metadata_create_key_space_from_identifier(
+  allocator? : @CoreFoundation.CFAllocator,
+  identifier : S,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let identifier = identifier.as_cfstring()
   let (objc2_s, objc2_v) = cm_metadata_create_key_space_from_identifier_status(
-    allocator, identifier,
+    allocator?,
+    identifier,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -20010,7 +20580,9 @@ pub fn[S : @CoreFoundation.AsCFString] cm_metadata_data_type_registry_get_base_d
 
 ///|
 #borrow(allocator)
-extern "C" fn objc2_ffi_cm_audio_clock_create(allocator : CFType) -> CMClock = "objc2_CMAudioClockCreate"
+extern "C" fn objc2_ffi_cm_audio_clock_create(
+  allocator : @CoreFoundation.CFAllocator,
+) -> CMClock = "objc2_CMAudioClockCreate"
 
 ///|
 /// Creates a clock that advances at the same rate as audio output.
@@ -20031,18 +20603,23 @@ extern "C" fn objc2_ffi_cm_audio_clock_create(allocator : CFType) -> CMClock = "
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmaudioclockcreate(allocator:clockout:)
 fn objc2_st_cm_audio_clock_create(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[CMClock]? {
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cm_audio_clock_create(allocator))
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_cm_audio_clock_create(objc2_allocator_raw),
+  )
 }
 
 ///|
 /// Raw form of `cm_audio_clock_create`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_clock_create_status(
-  allocator : S,
+pub fn cm_audio_clock_create_status(
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMClock]?) {
-  let allocator = allocator.as_cftype()
-  let objc2_v = objc2_st_cm_audio_clock_create(allocator)
+  let objc2_v = objc2_st_cm_audio_clock_create(allocator?)
   (@Objc2Runtime.last_status(), objc2_v)
 }
 
@@ -20066,11 +20643,10 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_audio_clock_create_status(
 /// Docs: https://developer.apple.com/documentation/coremedia/cmaudioclockcreate(allocator:clockout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_audio_clock_create_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_clock_create(
-  allocator : S,
+pub fn cm_audio_clock_create(
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[CMClock]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
-  let (objc2_s, objc2_v) = cm_audio_clock_create_status(allocator)
+  let (objc2_s, objc2_v) = cm_audio_clock_create_status(allocator?)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
 }
@@ -20078,7 +20654,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_audio_clock_create(
 ///|
 #borrow(allocator, device_uid)
 extern "C" fn objc2_ffi_cm_audio_device_clock_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   device_uid : @CoreFoundation.CFString,
 ) -> CMClock = "objc2_CMAudioDeviceClockCreate"
 
@@ -20092,29 +20668,34 @@ extern "C" fn objc2_ffi_cm_audio_device_clock_create(
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmaudiodeviceclockcreate(allocator:deviceuid:clockout:)
 fn objc2_st_cm_audio_device_clock_create(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   device_uid : @CoreFoundation.CFString?,
 ) -> @Objc2Runtime.CFRetained[CMClock]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_device_uid_raw = match device_uid {
     Some(v) => v
     None => @CoreFoundation.null_cfstring()
   }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cm_audio_device_clock_create(allocator, objc2_device_uid_raw),
+    objc2_ffi_cm_audio_device_clock_create(
+      objc2_allocator_raw, objc2_device_uid_raw,
+    ),
   )
 }
 
 ///|
 /// Raw form of `cm_audio_device_clock_create`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_device_clock_create_status(
-  allocator : S,
+pub fn cm_audio_device_clock_create_status(
+  allocator? : @CoreFoundation.CFAllocator,
   device_uid : @CoreFoundation.CFString?,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMClock]?) raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cm_audio_device_clock_create_status", b"CMAudioDeviceClockCreate",
   )
-  let objc2_v = objc2_st_cm_audio_device_clock_create(allocator, device_uid)
+  let objc2_v = objc2_st_cm_audio_device_clock_create(allocator?, device_uid)
   (@Objc2Runtime.last_status(), objc2_v)
 }
 
@@ -20129,16 +20710,16 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_audio_device_clock_create_status(
 /// Docs: https://developer.apple.com/documentation/coremedia/cmaudiodeviceclockcreate(allocator:deviceuid:clockout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_audio_device_clock_create_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_device_clock_create(
-  allocator : S,
+pub fn cm_audio_device_clock_create(
+  allocator? : @CoreFoundation.CFAllocator,
   device_uid : @CoreFoundation.CFString?,
 ) -> @Objc2Runtime.CFRetained[CMClock]? raise {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cm_audio_device_clock_create", b"CMAudioDeviceClockCreate",
   )
   let (objc2_s, objc2_v) = cm_audio_device_clock_create_status(
-    allocator, device_uid,
+    allocator?,
+    device_uid,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -20147,7 +20728,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_audio_device_clock_create(
 ///|
 #borrow(allocator)
 extern "C" fn objc2_ffi_cm_audio_device_clock_create_from_audio_device_id(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   device_id : Int32,
 ) -> CMClock = "objc2_CMAudioDeviceClockCreateFromAudioDeviceID"
 
@@ -20156,12 +20737,16 @@ extern "C" fn objc2_ffi_cm_audio_device_clock_create_from_audio_device_id(
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmaudiodeviceclockcreatefromaudiodeviceid(allocator:deviceid:clockout:)
 fn objc2_st_cm_audio_device_clock_create_from_audio_device_id(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   device_id : UInt32,
 ) -> @Objc2Runtime.CFRetained[CMClock]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_audio_device_clock_create_from_audio_device_id(
-      allocator,
+      objc2_allocator_raw,
       device_id.reinterpret_as_int(),
     ),
   )
@@ -20169,16 +20754,16 @@ fn objc2_st_cm_audio_device_clock_create_from_audio_device_id(
 
 ///|
 /// Raw form of `cm_audio_device_clock_create_from_audio_device_id`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_device_clock_create_from_audio_device_id_status(
-  allocator : S,
+pub fn cm_audio_device_clock_create_from_audio_device_id_status(
+  allocator? : @CoreFoundation.CFAllocator,
   device_id : UInt32,
 ) -> (Int32, @Objc2Runtime.CFRetained[CMClock]?) raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cm_audio_device_clock_create_from_audio_device_id_status", b"CMAudioDeviceClockCreateFromAudioDeviceID",
   )
   let objc2_v = objc2_st_cm_audio_device_clock_create_from_audio_device_id(
-    allocator, device_id,
+    allocator?,
+    device_id,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -20189,16 +20774,16 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_audio_device_clock_create_from_audio_devic
 /// Docs: https://developer.apple.com/documentation/coremedia/cmaudiodeviceclockcreatefromaudiodeviceid(allocator:deviceid:clockout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_audio_device_clock_create_from_audio_device_id_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_device_clock_create_from_audio_device_id(
-  allocator : S,
+pub fn cm_audio_device_clock_create_from_audio_device_id(
+  allocator? : @CoreFoundation.CFAllocator,
   device_id : UInt32,
 ) -> @Objc2Runtime.CFRetained[CMClock]? raise {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cm_audio_device_clock_create_from_audio_device_id", b"CMAudioDeviceClockCreateFromAudioDeviceID",
   )
   let (objc2_s, objc2_v) = cm_audio_device_clock_create_from_audio_device_id_status(
-    allocator, device_id,
+    allocator?,
+    device_id,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -25090,20 +25675,25 @@ fn objc2_blk_i32_of_oCMBufferQueue_ptr(
 /// Docs: https://developer.apple.com/documentation/coremedia/cmblockbufferappendmemoryblock(_:memoryblock:length:blockallocator:customblocksource:offsettodata:datalength:flags:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_block_buffer_append_memory_block_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] CMBlockBuffer::append_memory_block(
+pub fn CMBlockBuffer::append_memory_block(
   self : CMBlockBuffer,
   memory_block : Bytes,
   block_length : UInt64,
-  block_allocator : S,
+  block_allocator? : @CoreFoundation.CFAllocator,
   custom_block_source : @Objc2Runtime.Ptr,
   offset_to_data : UInt64,
   data_length : UInt64,
   flags : UInt32,
 ) -> Unit raise @Objc2Runtime.StatusError {
-  let block_allocator = block_allocator.as_cftype()
   cm_block_buffer_append_memory_block(
-    self, memory_block, block_length, block_allocator, custom_block_source, offset_to_data,
-    data_length, flags,
+    self,
+    memory_block,
+    block_length,
+    block_allocator?,
+    custom_block_source,
+    offset_to_data,
+    data_length,
+    flags,
   )
 }
 
@@ -25667,17 +26257,18 @@ pub fn CMSampleBuffer::image_buffer(
 /// Docs: https://developer.apple.com/documentation/coremedia/cmsamplebuffersetdatabufferfromaudiobufferlist(_:blockbufferallocator:blockbuffermemoryallocator:flags:bufferlist:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_sample_buffer_set_data_buffer_from_audio_buffer_list_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] CMSampleBuffer::set_data_buffer_from_audio_buffer_list(
+pub fn CMSampleBuffer::set_data_buffer_from_audio_buffer_list(
   self : CMSampleBuffer,
-  block_buffer_structure_allocator : S,
-  block_buffer_block_allocator : S2,
+  block_buffer_structure_allocator? : @CoreFoundation.CFAllocator,
+  block_buffer_block_allocator? : @CoreFoundation.CFAllocator,
   flags : UInt32,
   buffer_list : @Objc2Runtime.Ptr,
 ) -> Unit raise @Objc2Runtime.StatusError {
-  let block_buffer_structure_allocator = block_buffer_structure_allocator.as_cftype()
-  let block_buffer_block_allocator = block_buffer_block_allocator.as_cftype()
   cm_sample_buffer_set_data_buffer_from_audio_buffer_list(
-    self, block_buffer_structure_allocator, block_buffer_block_allocator, flags,
+    self,
+    block_buffer_structure_allocator?,
+    block_buffer_block_allocator?,
+    flags,
     buffer_list,
   )
 }
@@ -25695,20 +26286,23 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] CMSampleBuffer::
 /// Docs: https://developer.apple.com/documentation/coremedia/cmsamplebuffergetaudiobufferlistwithretainedblockbuffer(_:bufferlistsizeneededout:bufferlistout:bufferlistsize:blockbufferallocator:blockbuffermemoryallocator:flags:blockbufferout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_sample_buffer_get_audio_buffer_list_with_retained_block_buffer_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] CMSampleBuffer::audio_buffer_list_with_retained_block_buffer(
+pub fn CMSampleBuffer::audio_buffer_list_with_retained_block_buffer(
   self : CMSampleBuffer,
   buffer_list_size_needed_out : Bytes,
   buffer_list_out : @Objc2Runtime.Ptr,
   buffer_list_size : UInt64,
-  block_buffer_structure_allocator : S,
-  block_buffer_block_allocator : S2,
+  block_buffer_structure_allocator? : @CoreFoundation.CFAllocator,
+  block_buffer_block_allocator? : @CoreFoundation.CFAllocator,
   flags : UInt32,
 ) -> CMBlockBuffer raise @Objc2Runtime.StatusError {
-  let block_buffer_structure_allocator = block_buffer_structure_allocator.as_cftype()
-  let block_buffer_block_allocator = block_buffer_block_allocator.as_cftype()
   cm_sample_buffer_get_audio_buffer_list_with_retained_block_buffer(
-    self, buffer_list_size_needed_out, buffer_list_out, buffer_list_size, block_buffer_structure_allocator,
-    block_buffer_block_allocator, flags,
+    self,
+    buffer_list_size_needed_out,
+    buffer_list_out,
+    buffer_list_size,
+    block_buffer_structure_allocator?,
+    block_buffer_block_allocator?,
+    flags,
   )
 }
 
@@ -26221,12 +26815,11 @@ pub fn CMSampleBuffer::call_block_for_each_sample_raw(
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtagcollectioncreatecopy
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_tag_collection_create_copy_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] CMTagCollection::create_copy(
+pub fn CMTagCollection::create_copy(
   self : CMTagCollection,
-  allocator : S,
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[CMTagCollection]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
-  cm_tag_collection_create_copy(self, allocator)
+  cm_tag_collection_create_copy(self, allocator?)
 }
 
 ///|
@@ -26245,12 +26838,11 @@ pub fn[S : @Objc2Runtime.IsCFType] CMTagCollection::create_copy(
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtagcollectioncreatemutablecopy
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_tag_collection_create_mutable_copy_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] CMTagCollection::create_mutable_copy(
+pub fn CMTagCollection::create_mutable_copy(
   self : CMTagCollection,
-  allocator : S,
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[CMMutableTagCollection]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
-  cm_tag_collection_create_mutable_copy(self, allocator)
+  cm_tag_collection_create_mutable_copy(self, allocator?)
 }
 
 ///|
@@ -26590,12 +27182,11 @@ pub fn CMTagCollection::create_exclusive_or(
 /// Returns: A CFDictionaryRef holding the serialized contents of the CMTagCollection.  The client is responsible for releasing the returned CFDictionary.
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtagcollectioncopyasdictionary
-pub fn[S : @Objc2Runtime.IsCFType] CMTagCollection::copy_as_dictionary(
+pub fn CMTagCollection::copy_as_dictionary(
   self : CMTagCollection,
-  allocator : S,
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
-  let allocator = allocator.as_cftype()
-  cm_tag_collection_copy_as_dictionary(self, allocator)
+  cm_tag_collection_copy_as_dictionary(self, allocator?)
 }
 
 ///|
@@ -26611,12 +27202,11 @@ pub fn[S : @Objc2Runtime.IsCFType] CMTagCollection::copy_as_dictionary(
 /// Returns: A CFDataRef holding the serialized contents of the CMTagCollection.  The client is responsible for releasing the returned CFData.
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtagcollectioncopyasdata
-pub fn[S : @Objc2Runtime.IsCFType] CMTagCollection::copy_as_data(
+pub fn CMTagCollection::copy_as_data(
   self : CMTagCollection,
-  allocator : S,
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? {
-  let allocator = allocator.as_cftype()
-  cm_tag_collection_copy_as_data(self, allocator)
+  cm_tag_collection_copy_as_data(self, allocator?)
 }
 
 ///|
@@ -27195,7 +27785,9 @@ pub fn CMSimpleQueue::count(self : CMSimpleQueue) -> Int32 {
 
 ///|
 /// Method form of `cm_memory_pool_get_allocator`.
-pub fn CMMemoryPool::allocator(self : CMMemoryPool) -> CFType {
+pub fn CMMemoryPool::allocator(
+  self : CMMemoryPool,
+) -> @CoreFoundation.CFAllocator {
   cm_memory_pool_get_allocator(self)
 }
 

@@ -13546,7 +13546,7 @@ pub fn ax_text_marker_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
 ///|
 #borrow(allocator, bytes)
 extern "C" fn objc2_ffi_ax_text_marker_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   bytes : Bytes,
   length : Int64,
 ) -> AXTextMarker = "objc2_AXTextMarkerCreate"
@@ -13559,15 +13559,18 @@ extern "C" fn objc2_ffi_ax_text_marker_create(
 /// - `length`: The length of the data
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/3882823-axtextmarkercreate
-pub fn[S : @Objc2Runtime.IsCFType] ax_text_marker_create(
-  allocator : S,
+pub fn ax_text_marker_create(
+  allocator? : @CoreFoundation.CFAllocator,
   bytes : Bytes,
   length : Int64,
 ) -> @Objc2Runtime.CFRetained[AXTextMarker]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol("ax_text_marker_create", b"AXTextMarkerCreate")
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ax_text_marker_create(allocator, bytes, length),
+    objc2_ffi_ax_text_marker_create(objc2_allocator_raw, bytes, length),
   )
 }
 
@@ -13616,7 +13619,7 @@ pub fn ax_text_marker_range_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaErr
 ///|
 #borrow(allocator, start_marker, end_marker)
 extern "C" fn objc2_ffi_ax_text_marker_range_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   start_marker : AXTextMarker,
   end_marker : AXTextMarker,
 ) -> AXTextMarkerRange = "objc2_AXTextMarkerRangeCreate"
@@ -13631,24 +13634,29 @@ extern "C" fn objc2_ffi_ax_text_marker_range_create(
 /// Returns: The text marker range object
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/3882829-axtextmarkerrangecreate
-pub fn[S : @Objc2Runtime.IsCFType] ax_text_marker_range_create(
-  allocator : S,
+pub fn ax_text_marker_range_create(
+  allocator? : @CoreFoundation.CFAllocator,
   start_marker : AXTextMarker,
   end_marker : AXTextMarker,
 ) -> @Objc2Runtime.CFRetained[AXTextMarkerRange]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "ax_text_marker_range_create", b"AXTextMarkerRangeCreate",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ax_text_marker_range_create(allocator, start_marker, end_marker),
+    objc2_ffi_ax_text_marker_range_create(
+      objc2_allocator_raw, start_marker, end_marker,
+    ),
   )
 }
 
 ///|
 #borrow(allocator, start_marker_bytes, end_marker_bytes)
 extern "C" fn objc2_ffi_ax_text_marker_range_create_with_bytes(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   start_marker_bytes : Bytes,
   start_marker_length : Int64,
   end_marker_bytes : Bytes,
@@ -13667,20 +13675,24 @@ extern "C" fn objc2_ffi_ax_text_marker_range_create_with_bytes(
 /// Returns: The text marker range object
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/3882830-axtextmarkerrangecreatewithbytes
-pub fn[S : @Objc2Runtime.IsCFType] ax_text_marker_range_create_with_bytes(
-  allocator : S,
+pub fn ax_text_marker_range_create_with_bytes(
+  allocator? : @CoreFoundation.CFAllocator,
   start_marker_bytes : Bytes,
   start_marker_length : Int64,
   end_marker_bytes : Bytes,
   end_marker_length : Int64,
 ) -> @Objc2Runtime.CFRetained[AXTextMarkerRange]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "ax_text_marker_range_create_with_bytes", b"AXTextMarkerRangeCreateWithBytes",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_ax_text_marker_range_create_with_bytes(
-      allocator, start_marker_bytes, start_marker_length, end_marker_bytes, end_marker_length,
+      objc2_allocator_raw, start_marker_bytes, start_marker_length, end_marker_bytes,
+      end_marker_length,
     ),
   )
 }

@@ -17830,7 +17830,7 @@ pub fn receive_next_event(
 ///|
 #borrow(in_allocator)
 extern "C" fn objc2_ffi_create_event(
-  in_allocator : CFType,
+  in_allocator : @CoreFoundation.CFAllocator,
   in_class_id : Int32,
   in_kind : Int32,
   in_when : Double,
@@ -17839,14 +17839,18 @@ extern "C" fn objc2_ffi_create_event(
 
 ///|
 fn objc2_st_create_event(
-  in_allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   in_class_id : UInt32,
   in_kind : UInt32,
   in_when : Double,
   in_attributes : UInt32,
 ) -> Event {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   objc2_ffi_create_event(
-    in_allocator,
+    objc2_allocator_raw,
     in_class_id.reinterpret_as_int(),
     in_kind.reinterpret_as_int(),
     in_when,
@@ -17856,34 +17860,40 @@ fn objc2_st_create_event(
 
 ///|
 /// Raw form of `create_event`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] create_event_status(
-  in_allocator : S,
+pub fn create_event_status(
+  allocator? : @CoreFoundation.CFAllocator,
   in_class_id : UInt32,
   in_kind : UInt32,
   in_when : Double,
   in_attributes : UInt32,
 ) -> (Int32, Event) raise @Objc2Runtime.CocoaError {
-  let in_allocator = in_allocator.as_cftype()
   @Objc2Runtime.require_symbol("create_event_status", b"CreateEvent")
   let objc2_v = objc2_st_create_event(
-    in_allocator, in_class_id, in_kind, in_when, in_attributes,
+    allocator?,
+    in_class_id,
+    in_kind,
+    in_when,
+    in_attributes,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `create_event_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] create_event(
-  in_allocator : S,
+pub fn create_event(
+  allocator? : @CoreFoundation.CFAllocator,
   in_class_id : UInt32,
   in_kind : UInt32,
   in_when : Double,
   in_attributes : UInt32,
 ) -> Event raise {
-  let in_allocator = in_allocator.as_cftype()
   @Objc2Runtime.require_symbol("create_event", b"CreateEvent")
   let (objc2_s, objc2_v) = create_event_status(
-    in_allocator, in_class_id, in_kind, in_when, in_attributes,
+    allocator?,
+    in_class_id,
+    in_kind,
+    in_when,
+    in_attributes,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -17896,23 +17906,26 @@ pub extern "C" fn copy_event(in_other : Event) -> Event = "objc2_CopyEvent"
 ///|
 #borrow(in_allocator, in_other)
 extern "C" fn objc2_ffi_copy_event_as(
-  in_allocator : CFType,
+  in_allocator : @CoreFoundation.CFAllocator,
   in_other : Event,
   in_event_class : Int32,
   in_event_kind : Int32,
 ) -> Event = "objc2_CopyEventAs"
 
 ///|
-pub fn[S : @Objc2Runtime.IsCFType] copy_event_as(
-  in_allocator : S,
+pub fn copy_event_as(
+  allocator? : @CoreFoundation.CFAllocator,
   in_other : Event,
   in_event_class : UInt32,
   in_event_kind : UInt32,
 ) -> Event raise @Objc2Runtime.CocoaError {
-  let in_allocator = in_allocator.as_cftype()
   @Objc2Runtime.require_symbol("copy_event_as", b"CopyEventAs")
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   objc2_ffi_copy_event_as(
-    in_allocator,
+    objc2_allocator_raw,
     in_other,
     in_event_class.reinterpret_as_int(),
     in_event_kind.reinterpret_as_int(),
@@ -18115,19 +18128,23 @@ pub fn set_event_time(in_event : Event, in_time : Double) -> Unit raise {
 ///|
 #borrow(in_allocator, in_event)
 extern "C" fn objc2_ffi_create_event_with_cg_event(
-  in_allocator : CFType,
+  in_allocator : @CoreFoundation.CFAllocator,
   in_event : @CoreGraphics.CGEvent,
   in_attributes : Int32,
 ) -> Event = "objc2_CreateEventWithCGEvent"
 
 ///|
 fn objc2_st_create_event_with_cg_event(
-  in_allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   in_event : @CoreGraphics.CGEvent,
   in_attributes : UInt32,
 ) -> Event {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   objc2_ffi_create_event_with_cg_event(
-    in_allocator,
+    objc2_allocator_raw,
     in_event,
     in_attributes.reinterpret_as_int(),
   )
@@ -18135,34 +18152,36 @@ fn objc2_st_create_event_with_cg_event(
 
 ///|
 /// Raw form of `create_event_with_cg_event`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] create_event_with_cg_event_status(
-  in_allocator : S,
+pub fn create_event_with_cg_event_status(
+  allocator? : @CoreFoundation.CFAllocator,
   in_event : @CoreGraphics.CGEvent,
   in_attributes : UInt32,
 ) -> (Int32, Event) raise @Objc2Runtime.CocoaError {
-  let in_allocator = in_allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "create_event_with_cg_event_status", b"CreateEventWithCGEvent",
   )
   let objc2_v = objc2_st_create_event_with_cg_event(
-    in_allocator, in_event, in_attributes,
+    allocator?,
+    in_event,
+    in_attributes,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `create_event_with_cg_event_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] create_event_with_cg_event(
-  in_allocator : S,
+pub fn create_event_with_cg_event(
+  allocator? : @CoreFoundation.CFAllocator,
   in_event : @CoreGraphics.CGEvent,
   in_attributes : UInt32,
 ) -> Event raise {
-  let in_allocator = in_allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "create_event_with_cg_event", b"CreateEventWithCGEvent",
   )
   let (objc2_s, objc2_v) = create_event_with_cg_event_status(
-    in_allocator, in_event, in_attributes,
+    allocator?,
+    in_event,
+    in_attributes,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v

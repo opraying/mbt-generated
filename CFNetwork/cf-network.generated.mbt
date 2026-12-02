@@ -1517,65 +1517,76 @@ pub fn cf_host_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
 ///|
 #borrow(allocator, hostname)
 extern "C" fn objc2_ffi_cf_host_create_with_name(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   hostname : @CoreFoundation.CFString,
 ) -> CFHost = "objc2_CFHostCreateWithName"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhostcreatewithname(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] cf_host_create_with_name(
-  allocator : S,
-  hostname : S2,
+pub fn[S : @CoreFoundation.AsCFString] cf_host_create_with_name(
+  allocator? : @CoreFoundation.CFAllocator,
+  hostname : S,
 ) -> @Objc2Runtime.CFRetained[CFHost]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let hostname = hostname.as_cfstring()
   @Objc2Runtime.require_symbol(
     "cf_host_create_with_name", b"CFHostCreateWithName",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_host_create_with_name(allocator, hostname),
+    objc2_ffi_cf_host_create_with_name(objc2_allocator_raw, hostname),
   )
 }
 
 ///|
 #borrow(allocator, addr)
 extern "C" fn objc2_ffi_cf_host_create_with_address(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   addr : @CoreFoundation.CFData,
 ) -> CFHost = "objc2_CFHostCreateWithAddress"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhostcreatewithaddress(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFData] cf_host_create_with_address(
-  allocator : S,
-  addr : S2,
+pub fn[S : @CoreFoundation.AsCFData] cf_host_create_with_address(
+  allocator? : @CoreFoundation.CFAllocator,
+  addr : S,
 ) -> @Objc2Runtime.CFRetained[CFHost]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let addr = addr.as_cfdata()
   @Objc2Runtime.require_symbol(
     "cf_host_create_with_address", b"CFHostCreateWithAddress",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_host_create_with_address(allocator, addr),
+    objc2_ffi_cf_host_create_with_address(objc2_allocator_raw, addr),
   )
 }
 
 ///|
 #borrow(alloc, host)
 extern "C" fn objc2_ffi_cf_host_create_copy(
-  alloc : CFType,
+  alloc : @CoreFoundation.CFAllocator,
   host : CFHost,
 ) -> CFHost = "objc2_CFHostCreateCopy"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhostcreatecopy(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_host_create_copy(
-  alloc : S,
+pub fn cf_host_create_copy(
+  allocator? : @CoreFoundation.CFAllocator,
   host : CFHost,
 ) -> @Objc2Runtime.CFRetained[CFHost]? raise @Objc2Runtime.CocoaError {
-  let alloc = alloc.as_cftype()
   @Objc2Runtime.require_symbol("cf_host_create_copy", b"CFHostCreateCopy")
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cf_host_create_copy(alloc, host))
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_cf_host_create_copy(objc2_allocator_raw, host),
+  )
 }
 
 ///|
@@ -1759,7 +1770,7 @@ pub fn cf_net_service_browser_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaE
 ///|
 #borrow(alloc, domain, service_type, name)
 extern "C" fn objc2_ffi_cf_net_service_create(
-  alloc : CFType,
+  alloc : @CoreFoundation.CFAllocator,
   domain : @CoreFoundation.CFString,
   service_type : @CoreFoundation.CFString,
   name : @CoreFoundation.CFString,
@@ -1769,46 +1780,53 @@ extern "C" fn objc2_ffi_cf_net_service_create(
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicecreate(_:_:_:_:_:)
 pub fn[
-  S : @Objc2Runtime.IsCFType,
+  S : @CoreFoundation.AsCFString,
   S2 : @CoreFoundation.AsCFString,
   S3 : @CoreFoundation.AsCFString,
-  S4 : @CoreFoundation.AsCFString,
 ] cf_net_service_create(
-  alloc : S,
-  domain : S2,
-  service_type : S3,
-  name : S4,
+  allocator? : @CoreFoundation.CFAllocator,
+  domain : S,
+  service_type : S2,
+  name : S3,
   port : Int32,
 ) -> @Objc2Runtime.CFRetained[CFNetService]? raise @Objc2Runtime.CocoaError {
-  let alloc = alloc.as_cftype()
   let domain = domain.as_cfstring()
   let service_type = service_type.as_cfstring()
   let name = name.as_cfstring()
   @Objc2Runtime.require_symbol("cf_net_service_create", b"CFNetServiceCreate")
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_net_service_create(alloc, domain, service_type, name, port),
+    objc2_ffi_cf_net_service_create(
+      objc2_allocator_raw, domain, service_type, name, port,
+    ),
   )
 }
 
 ///|
 #borrow(alloc, service)
 extern "C" fn objc2_ffi_cf_net_service_create_copy(
-  alloc : CFType,
+  alloc : @CoreFoundation.CFAllocator,
   service : CFNetService,
 ) -> CFNetService = "objc2_CFNetServiceCreateCopy"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicecreatecopy(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_net_service_create_copy(
-  alloc : S,
+pub fn cf_net_service_create_copy(
+  allocator? : @CoreFoundation.CFAllocator,
   service : CFNetService,
 ) -> @Objc2Runtime.CFRetained[CFNetService]? raise @Objc2Runtime.CocoaError {
-  let alloc = alloc.as_cftype()
   @Objc2Runtime.require_symbol(
     "cf_net_service_create_copy", b"CFNetServiceCreateCopy",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_net_service_create_copy(alloc, service),
+    objc2_ffi_cf_net_service_create_copy(objc2_allocator_raw, service),
   )
 }
 
@@ -1976,47 +1994,55 @@ pub fn[S : @CoreFoundation.AsCFData] cf_net_service_set_txt_data(
 ///|
 #borrow(alloc, txt_record)
 extern "C" fn objc2_ffi_cf_net_service_create_dictionary_with_txt_data(
-  alloc : CFType,
+  alloc : @CoreFoundation.CFAllocator,
   txt_record : @CoreFoundation.CFData,
 ) -> @CoreFoundation.CFDictionary = "objc2_CFNetServiceCreateDictionaryWithTXTData"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicecreatedictionarywithtxtdata(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFData] cf_net_service_create_dictionary_with_txt_data(
-  alloc : S,
-  txt_record : S2,
+pub fn[S : @CoreFoundation.AsCFData] cf_net_service_create_dictionary_with_txt_data(
+  allocator? : @CoreFoundation.CFAllocator,
+  txt_record : S,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
-  let alloc = alloc.as_cftype()
   let txt_record = txt_record.as_cfdata()
   @Objc2Runtime.require_symbol(
     "cf_net_service_create_dictionary_with_txt_data", b"CFNetServiceCreateDictionaryWithTXTData",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_net_service_create_dictionary_with_txt_data(alloc, txt_record),
+    objc2_ffi_cf_net_service_create_dictionary_with_txt_data(
+      objc2_allocator_raw, txt_record,
+    ),
   )
 }
 
 ///|
 #borrow(alloc, key_value_pairs)
 extern "C" fn objc2_ffi_cf_net_service_create_txt_data_with_dictionary(
-  alloc : CFType,
+  alloc : @CoreFoundation.CFAllocator,
   key_value_pairs : @CoreFoundation.CFDictionary,
 ) -> @CoreFoundation.CFData = "objc2_CFNetServiceCreateTXTDataWithDictionary"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicecreatetxtdatawithdictionary(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFDictionary] cf_net_service_create_txt_data_with_dictionary(
-  alloc : S,
-  key_value_pairs : S2,
+pub fn[S : @CoreFoundation.AsCFDictionary] cf_net_service_create_txt_data_with_dictionary(
+  allocator? : @CoreFoundation.CFAllocator,
+  key_value_pairs : S,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError {
-  let alloc = alloc.as_cftype()
   let key_value_pairs = key_value_pairs.as_cfdictionary()
   @Objc2Runtime.require_symbol(
     "cf_net_service_create_txt_data_with_dictionary", b"CFNetServiceCreateTXTDataWithDictionary",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_net_service_create_txt_data_with_dictionary(
-      alloc, key_value_pairs,
+      objc2_allocator_raw, key_value_pairs,
     ),
   )
 }
@@ -2075,7 +2101,7 @@ pub fn[S : @CoreFoundation.AsCFString] cf_net_service_unschedule_from_run_loop(
 ///|
 #borrow(alloc, the_service, client_cb, client_context)
 extern "C" fn objc2_ffi_cf_net_service_monitor_create(
-  alloc : CFType,
+  alloc : @CoreFoundation.CFAllocator,
   the_service : CFNetService,
   client_cb : @Objc2Runtime.Ptr,
   client_context : @Objc2Runtime.Ptr,
@@ -2083,19 +2109,22 @@ extern "C" fn objc2_ffi_cf_net_service_monitor_create(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicemonitorcreate(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_net_service_monitor_create(
-  alloc : S,
+pub fn cf_net_service_monitor_create(
+  allocator? : @CoreFoundation.CFAllocator,
   the_service : CFNetService,
   client_cb : @Objc2Runtime.Ptr,
   client_context : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[CFNetServiceMonitor]? raise @Objc2Runtime.CocoaError {
-  let alloc = alloc.as_cftype()
   @Objc2Runtime.require_symbol(
     "cf_net_service_monitor_create", b"CFNetServiceMonitorCreate",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_net_service_monitor_create(
-      alloc, the_service, client_cb, client_context,
+      objc2_allocator_raw, the_service, client_cb, client_context,
     ),
   )
 }
@@ -2193,24 +2222,29 @@ pub fn[S : @CoreFoundation.AsCFString] cf_net_service_monitor_unschedule_from_ru
 ///|
 #borrow(alloc, client_cb, client_context)
 extern "C" fn objc2_ffi_cf_net_service_browser_create(
-  alloc : CFType,
+  alloc : @CoreFoundation.CFAllocator,
   client_cb : @Objc2Runtime.Ptr,
   client_context : @Objc2Runtime.Ptr,
 ) -> CFNetServiceBrowser = "objc2_CFNetServiceBrowserCreate"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetservicebrowsercreate(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_net_service_browser_create(
-  alloc : S,
+pub fn cf_net_service_browser_create(
+  allocator? : @CoreFoundation.CFAllocator,
   client_cb : @Objc2Runtime.Ptr,
   client_context : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[CFNetServiceBrowser]? raise @Objc2Runtime.CocoaError {
-  let alloc = alloc.as_cftype()
   @Objc2Runtime.require_symbol(
     "cf_net_service_browser_create", b"CFNetServiceBrowserCreate",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_net_service_browser_create(alloc, client_cb, client_context),
+    objc2_ffi_cf_net_service_browser_create(
+      objc2_allocator_raw, client_cb, client_context,
+    ),
   )
 }
 
@@ -2370,7 +2404,7 @@ pub fn cf_net_service_resolve(
 ///|
 #borrow(alloc, host)
 extern "C" fn objc2_multi_cf_stream_create_pair_with_socket_to_cf_host(
-  alloc : CFType,
+  alloc : @CoreFoundation.CFAllocator,
   host : CFHost,
   port : Int32,
 ) -> @CoreFoundation.CFReadStream = "objc2_CFStreamCreatePairWithSocketToCFHost"
@@ -2382,20 +2416,23 @@ extern "C" fn objc2_lane_cf_stream_create_pair_with_socket_to_cf_host_1(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfstreamcreatepairwithsockettocfhost(_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_stream_create_pair_with_socket_to_cf_host(
-  alloc : S,
+pub fn cf_stream_create_pair_with_socket_to_cf_host(
+  allocator? : @CoreFoundation.CFAllocator,
   host : CFHost,
   port : Int32,
 ) -> (
   @Objc2Runtime.CFRetained[@CoreFoundation.CFReadStream]?,
   @Objc2Runtime.CFRetained[@CoreFoundation.CFWriteStream]?,
 ) raise @Objc2Runtime.CocoaError {
-  let alloc = alloc.as_cftype()
   @Objc2Runtime.require_symbol(
     "cf_stream_create_pair_with_socket_to_cf_host", b"CFStreamCreatePairWithSocketToCFHost",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let r0 = objc2_multi_cf_stream_create_pair_with_socket_to_cf_host(
-    alloc, host, port,
+    objc2_allocator_raw, host, port,
   )
   (
     @Objc2Runtime.CFRetained::adopt(r0),
@@ -2408,7 +2445,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_stream_create_pair_with_socket_to_cf_host(
 ///|
 #borrow(alloc, service)
 extern "C" fn objc2_multi_cf_stream_create_pair_with_socket_to_net_service(
-  alloc : CFType,
+  alloc : @CoreFoundation.CFAllocator,
   service : CFNetService,
 ) -> @CoreFoundation.CFReadStream = "objc2_CFStreamCreatePairWithSocketToNetService"
 
@@ -2419,19 +2456,22 @@ extern "C" fn objc2_lane_cf_stream_create_pair_with_socket_to_net_service_1(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfstreamcreatepairwithsockettonetservice(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_stream_create_pair_with_socket_to_net_service(
-  alloc : S,
+pub fn cf_stream_create_pair_with_socket_to_net_service(
+  allocator? : @CoreFoundation.CFAllocator,
   service : CFNetService,
 ) -> (
   @Objc2Runtime.CFRetained[@CoreFoundation.CFReadStream]?,
   @Objc2Runtime.CFRetained[@CoreFoundation.CFWriteStream]?,
 ) raise @Objc2Runtime.CocoaError {
-  let alloc = alloc.as_cftype()
   @Objc2Runtime.require_symbol(
     "cf_stream_create_pair_with_socket_to_net_service", b"CFStreamCreatePairWithSocketToNetService",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let r0 = objc2_multi_cf_stream_create_pair_with_socket_to_net_service(
-    alloc, service,
+    objc2_allocator_raw, service,
   )
   (
     @Objc2Runtime.CFRetained::adopt(r0),
@@ -2444,7 +2484,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_stream_create_pair_with_socket_to_net_serv
 ///|
 #borrow(alloc, ftp_url)
 extern "C" fn objc2_ffi_cf_read_stream_create_with_ftpurl(
-  alloc : CFType,
+  alloc : @CoreFoundation.CFAllocator,
   ftp_url : @CoreFoundation.CFURL,
 ) -> @CoreFoundation.CFReadStream = "objc2_CFReadStreamCreateWithFTPURL"
 
@@ -2452,23 +2492,26 @@ extern "C" fn objc2_ffi_cf_read_stream_create_with_ftpurl(
 /// Deprecated: macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfreadstreamcreatewithftpurl(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_read_stream_create_with_ftpurl(
-  alloc : S,
+pub fn cf_read_stream_create_with_ftpurl(
+  allocator? : @CoreFoundation.CFAllocator,
   ftp_url : @CoreFoundation.CFURL,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFReadStream]? raise @Objc2Runtime.CocoaError {
-  let alloc = alloc.as_cftype()
   @Objc2Runtime.require_symbol(
     "cf_read_stream_create_with_ftpurl", b"CFReadStreamCreateWithFTPURL",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_read_stream_create_with_ftpurl(alloc, ftp_url),
+    objc2_ffi_cf_read_stream_create_with_ftpurl(objc2_allocator_raw, ftp_url),
   )
 }
 
 ///|
 #borrow(alloc, buffer)
 extern "C" fn objc2_ffi_cfftp_create_parsed_resource_listing(
-  alloc : CFType,
+  alloc : @CoreFoundation.CFAllocator,
   buffer : Bytes,
   buffer_length : Int64,
 ) -> @CoreFoundation.CFDictionary = "objc2_CFFTPCreateParsedResourceListing"
@@ -2477,24 +2520,29 @@ extern "C" fn objc2_ffi_cfftp_create_parsed_resource_listing(
 /// Deprecated: macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfftpcreateparsedresourcelisting(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cfftp_create_parsed_resource_listing(
-  alloc : S,
+pub fn cfftp_create_parsed_resource_listing(
+  allocator? : @CoreFoundation.CFAllocator,
   buffer : Bytes,
   buffer_length : Int64,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
-  let alloc = alloc.as_cftype()
   @Objc2Runtime.require_symbol(
     "cfftp_create_parsed_resource_listing", b"CFFTPCreateParsedResourceListing",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cfftp_create_parsed_resource_listing(alloc, buffer, buffer_length),
+    objc2_ffi_cfftp_create_parsed_resource_listing(
+      objc2_allocator_raw, buffer, buffer_length,
+    ),
   )
 }
 
 ///|
 #borrow(alloc, ftp_url)
 extern "C" fn objc2_ffi_cf_write_stream_create_with_ftpurl(
-  alloc : CFType,
+  alloc : @CoreFoundation.CFAllocator,
   ftp_url : @CoreFoundation.CFURL,
 ) -> @CoreFoundation.CFWriteStream = "objc2_CFWriteStreamCreateWithFTPURL"
 
@@ -2502,16 +2550,19 @@ extern "C" fn objc2_ffi_cf_write_stream_create_with_ftpurl(
 /// Deprecated: macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfwritestreamcreatewithftpurl(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_write_stream_create_with_ftpurl(
-  alloc : S,
+pub fn cf_write_stream_create_with_ftpurl(
+  allocator? : @CoreFoundation.CFAllocator,
   ftp_url : @CoreFoundation.CFURL,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFWriteStream]? raise @Objc2Runtime.CocoaError {
-  let alloc = alloc.as_cftype()
   @Objc2Runtime.require_symbol(
     "cf_write_stream_create_with_ftpurl", b"CFWriteStreamCreateWithFTPURL",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_write_stream_create_with_ftpurl(alloc, ftp_url),
+    objc2_ffi_cf_write_stream_create_with_ftpurl(objc2_allocator_raw, ftp_url),
   )
 }
 
@@ -2530,7 +2581,7 @@ pub fn cfhttp_message_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
 ///|
 #borrow(alloc, request_method, url, http_version)
 extern "C" fn objc2_ffi_cfhttp_message_create_request(
-  alloc : CFType,
+  alloc : @CoreFoundation.CFAllocator,
   request_method : @CoreFoundation.CFString,
   url : @CoreFoundation.CFURL,
   http_version : @CoreFoundation.CFString,
@@ -2538,25 +2589,24 @@ extern "C" fn objc2_ffi_cfhttp_message_create_request(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpmessagecreaterequest(_:_:_:_:)
-pub fn[
-  S : @Objc2Runtime.IsCFType,
-  S2 : @CoreFoundation.AsCFString,
-  S3 : @CoreFoundation.AsCFString,
-] cfhttp_message_create_request(
-  alloc : S,
-  request_method : S2,
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] cfhttp_message_create_request(
+  allocator? : @CoreFoundation.CFAllocator,
+  request_method : S,
   url : @CoreFoundation.CFURL,
-  http_version : S3,
+  http_version : S2,
 ) -> @Objc2Runtime.CFRetained[CFHTTPMessage]? raise @Objc2Runtime.CocoaError {
-  let alloc = alloc.as_cftype()
   let request_method = request_method.as_cfstring()
   let http_version = http_version.as_cfstring()
   @Objc2Runtime.require_symbol(
     "cfhttp_message_create_request", b"CFHTTPMessageCreateRequest",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cfhttp_message_create_request(
-      alloc, request_method, url, http_version,
+      objc2_allocator_raw, request_method, url, http_version,
     ),
   )
 }
@@ -2564,7 +2614,7 @@ pub fn[
 ///|
 #borrow(alloc, status_description, http_version)
 extern "C" fn objc2_ffi_cfhttp_message_create_response(
-  alloc : CFType,
+  alloc : @CoreFoundation.CFAllocator,
   status_code : Int64,
   status_description : @CoreFoundation.CFString,
   http_version : @CoreFoundation.CFString,
@@ -2572,24 +2622,27 @@ extern "C" fn objc2_ffi_cfhttp_message_create_response(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpmessagecreateresponse(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] cfhttp_message_create_response(
-  alloc : S,
+pub fn[S : @CoreFoundation.AsCFString] cfhttp_message_create_response(
+  allocator? : @CoreFoundation.CFAllocator,
   status_code : Int64,
   status_description : @CoreFoundation.CFString?,
-  http_version : S2,
+  http_version : S,
 ) -> @Objc2Runtime.CFRetained[CFHTTPMessage]? raise @Objc2Runtime.CocoaError {
-  let alloc = alloc.as_cftype()
   let http_version = http_version.as_cfstring()
   @Objc2Runtime.require_symbol(
     "cfhttp_message_create_response", b"CFHTTPMessageCreateResponse",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_status_description_raw = match status_description {
     Some(v) => v
     None => @CoreFoundation.null_cfstring()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cfhttp_message_create_response(
-      alloc, status_code, objc2_status_description_raw, http_version,
+      objc2_allocator_raw, status_code, objc2_status_description_raw, http_version,
     ),
   )
 }
@@ -2597,44 +2650,50 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] cfhttp_messa
 ///|
 #borrow(alloc)
 extern "C" fn objc2_ffi_cfhttp_message_create_empty(
-  alloc : CFType,
+  alloc : @CoreFoundation.CFAllocator,
   is_request : Bool,
 ) -> CFHTTPMessage = "objc2_CFHTTPMessageCreateEmpty"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpmessagecreateempty(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cfhttp_message_create_empty(
-  alloc : S,
+pub fn cfhttp_message_create_empty(
+  allocator? : @CoreFoundation.CFAllocator,
   is_request : Bool,
 ) -> @Objc2Runtime.CFRetained[CFHTTPMessage]? raise @Objc2Runtime.CocoaError {
-  let alloc = alloc.as_cftype()
   @Objc2Runtime.require_symbol(
     "cfhttp_message_create_empty", b"CFHTTPMessageCreateEmpty",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cfhttp_message_create_empty(alloc, is_request),
+    objc2_ffi_cfhttp_message_create_empty(objc2_allocator_raw, is_request),
   )
 }
 
 ///|
 #borrow(alloc, message)
 extern "C" fn objc2_ffi_cfhttp_message_create_copy(
-  alloc : CFType,
+  alloc : @CoreFoundation.CFAllocator,
   message : CFHTTPMessage,
 ) -> CFHTTPMessage = "objc2_CFHTTPMessageCreateCopy"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpmessagecreatecopy(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cfhttp_message_create_copy(
-  alloc : S,
+pub fn cfhttp_message_create_copy(
+  allocator? : @CoreFoundation.CFAllocator,
   message : CFHTTPMessage,
 ) -> @Objc2Runtime.CFRetained[CFHTTPMessage]? raise @Objc2Runtime.CocoaError {
-  let alloc = alloc.as_cftype()
   @Objc2Runtime.require_symbol(
     "cfhttp_message_create_copy", b"CFHTTPMessageCreateCopy",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cfhttp_message_create_copy(alloc, message),
+    objc2_ffi_cfhttp_message_create_copy(objc2_allocator_raw, message),
   )
 }
 
@@ -2908,7 +2967,7 @@ pub fn cfhttp_message_copy_response_status_line(
 ///|
 #borrow(alloc, request)
 extern "C" fn objc2_ffi_cf_read_stream_create_for_http_request(
-  alloc : CFType,
+  alloc : @CoreFoundation.CFAllocator,
   request : CFHTTPMessage,
 ) -> @CoreFoundation.CFReadStream = "objc2_CFReadStreamCreateForHTTPRequest"
 
@@ -2916,23 +2975,28 @@ extern "C" fn objc2_ffi_cf_read_stream_create_for_http_request(
 /// Deprecated: macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfreadstreamcreateforhttprequest(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_read_stream_create_for_http_request(
-  alloc : S,
+pub fn cf_read_stream_create_for_http_request(
+  allocator? : @CoreFoundation.CFAllocator,
   request : CFHTTPMessage,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFReadStream]? raise @Objc2Runtime.CocoaError {
-  let alloc = alloc.as_cftype()
   @Objc2Runtime.require_symbol(
     "cf_read_stream_create_for_http_request", b"CFReadStreamCreateForHTTPRequest",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_read_stream_create_for_http_request(alloc, request),
+    objc2_ffi_cf_read_stream_create_for_http_request(
+      objc2_allocator_raw, request,
+    ),
   )
 }
 
 ///|
 #borrow(alloc, request_headers, request_body)
 extern "C" fn objc2_ffi_cf_read_stream_create_for_streamed_http_request(
-  alloc : CFType,
+  alloc : @CoreFoundation.CFAllocator,
   request_headers : CFHTTPMessage,
   request_body : @CoreFoundation.CFReadStream,
 ) -> @CoreFoundation.CFReadStream = "objc2_CFReadStreamCreateForStreamedHTTPRequest"
@@ -2941,18 +3005,21 @@ extern "C" fn objc2_ffi_cf_read_stream_create_for_streamed_http_request(
 /// Deprecated: macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfreadstreamcreateforstreamedhttprequest(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_read_stream_create_for_streamed_http_request(
-  alloc : S,
+pub fn cf_read_stream_create_for_streamed_http_request(
+  allocator? : @CoreFoundation.CFAllocator,
   request_headers : CFHTTPMessage,
   request_body : @CoreFoundation.CFReadStream,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFReadStream]? raise @Objc2Runtime.CocoaError {
-  let alloc = alloc.as_cftype()
   @Objc2Runtime.require_symbol(
     "cf_read_stream_create_for_streamed_http_request", b"CFReadStreamCreateForStreamedHTTPRequest",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_read_stream_create_for_streamed_http_request(
-      alloc, request_headers, request_body,
+      objc2_allocator_raw, request_headers, request_body,
     ),
   )
 }
@@ -2972,22 +3039,27 @@ pub fn cfhttp_authentication_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaEr
 ///|
 #borrow(alloc, response)
 extern "C" fn objc2_ffi_cfhttp_authentication_create_from_response(
-  alloc : CFType,
+  alloc : @CoreFoundation.CFAllocator,
   response : CFHTTPMessage,
 ) -> CFHTTPAuthentication = "objc2_CFHTTPAuthenticationCreateFromResponse"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfhttpauthenticationcreatefromresponse(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cfhttp_authentication_create_from_response(
-  alloc : S,
+pub fn cfhttp_authentication_create_from_response(
+  allocator? : @CoreFoundation.CFAllocator,
   response : CFHTTPMessage,
 ) -> @Objc2Runtime.CFRetained[CFHTTPAuthentication]? raise @Objc2Runtime.CocoaError {
-  let alloc = alloc.as_cftype()
   @Objc2Runtime.require_symbol(
     "cfhttp_authentication_create_from_response", b"CFHTTPAuthenticationCreateFromResponse",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cfhttp_authentication_create_from_response(alloc, response),
+    objc2_ffi_cfhttp_authentication_create_from_response(
+      objc2_allocator_raw, response,
+    ),
   )
 }
 
@@ -3157,7 +3229,7 @@ pub extern "C" fn cfhttp_authentication_requires_account_domain(
 ///|
 #borrow(alloc, read_stream, write_stream)
 extern "C" fn objc2_ffi_cf_net_diagnostic_create_with_streams(
-  alloc : CFType,
+  alloc : @CoreFoundation.CFAllocator,
   read_stream : @CoreFoundation.CFReadStream,
   write_stream : @CoreFoundation.CFWriteStream,
 ) -> CFNetDiagnostic = "objc2_CFNetDiagnosticCreateWithStreams"
@@ -3166,15 +3238,18 @@ extern "C" fn objc2_ffi_cf_net_diagnostic_create_with_streams(
 /// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetdiagnosticcreatewithstreams(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_net_diagnostic_create_with_streams(
-  alloc : S,
+pub fn cf_net_diagnostic_create_with_streams(
+  allocator? : @CoreFoundation.CFAllocator,
   read_stream : @CoreFoundation.CFReadStream?,
   write_stream : @CoreFoundation.CFWriteStream?,
 ) -> @Objc2Runtime.CFRetained[CFNetDiagnostic]? raise @Objc2Runtime.CocoaError {
-  let alloc = alloc.as_cftype()
   @Objc2Runtime.require_symbol(
     "cf_net_diagnostic_create_with_streams", b"CFNetDiagnosticCreateWithStreams",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_read_stream_raw = match read_stream {
     Some(v) => v
     None => @CoreFoundation.null_cfreadstream()
@@ -3185,7 +3260,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_net_diagnostic_create_with_streams(
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_net_diagnostic_create_with_streams(
-      alloc, objc2_read_stream_raw, objc2_write_stream_raw,
+      objc2_allocator_raw, objc2_read_stream_raw, objc2_write_stream_raw,
     ),
   )
 }
@@ -3193,7 +3268,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_net_diagnostic_create_with_streams(
 ///|
 #borrow(alloc, url)
 extern "C" fn objc2_ffi_cf_net_diagnostic_create_with_url(
-  alloc : CFType,
+  alloc : @CoreFoundation.CFAllocator,
   url : @CoreFoundation.CFURL,
 ) -> CFNetDiagnostic = "objc2_CFNetDiagnosticCreateWithURL"
 
@@ -3201,11 +3276,10 @@ extern "C" fn objc2_ffi_cf_net_diagnostic_create_with_url(
 /// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetdiagnosticcreatewithurl(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_net_diagnostic_create_with_url(
-  alloc : S,
+pub fn cf_net_diagnostic_create_with_url(
+  alloc : @CoreFoundation.CFAllocator,
   url : @CoreFoundation.CFURL,
 ) -> @Objc2Runtime.CFRetained[CFNetDiagnostic]? raise @Objc2Runtime.CocoaError {
-  let alloc = alloc.as_cftype()
   @Objc2Runtime.require_symbol(
     "cf_net_diagnostic_create_with_url", b"CFNetDiagnosticCreateWithURL",
   )
@@ -3339,7 +3413,7 @@ pub fn[S : @CoreFoundation.AsCFString] cf_network_copy_proxies_for_auto_configur
 
 ///|
 #borrow(proxy_auto_configuration_script, target_url, cb, client_context)
-extern "C" fn objc2_cfp_cf_network_execute_proxy_auto_configuration_script(
+extern "C" fn objc2_ffi_cf_network_execute_proxy_auto_configuration_script(
   proxy_auto_configuration_script : @CoreFoundation.CFString,
   target_url : @CoreFoundation.CFURL,
   cb : @Objc2Runtime.Ptr,
@@ -3353,22 +3427,44 @@ pub fn[S : @CoreFoundation.AsCFString] cf_network_execute_proxy_auto_configurati
   target_url : @CoreFoundation.CFURL,
   cb : @Objc2Runtime.Ptr,
   client_context : @Objc2Runtime.Ptr,
-) -> @CoreFoundation.CFRunLoopSource {
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFRunLoopSource]? raise @Objc2Runtime.CocoaError {
   let proxy_auto_configuration_script = proxy_auto_configuration_script.as_cfstring()
-  objc2_cfp_cf_network_execute_proxy_auto_configuration_script(
-    proxy_auto_configuration_script, target_url, cb, client_context,
+  @Objc2Runtime.require_symbol(
+    "cf_network_execute_proxy_auto_configuration_script", b"CFNetworkExecuteProxyAutoConfigurationScript",
+  )
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_cf_network_execute_proxy_auto_configuration_script(
+      proxy_auto_configuration_script, target_url, cb, client_context,
+    ),
   )
 }
 
 ///|
-/// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkexecuteproxyautoconfigurationurl(_:_:_:_:)
 #borrow(proxy_auto_config_url, target_url, cb, client_context)
-pub extern "C" fn cf_network_execute_proxy_auto_configuration_url(
+extern "C" fn objc2_ffi_cf_network_execute_proxy_auto_configuration_url(
   proxy_auto_config_url : @CoreFoundation.CFURL,
   target_url : @CoreFoundation.CFURL,
   cb : @Objc2Runtime.Ptr,
   client_context : @Objc2Runtime.Ptr,
 ) -> @CoreFoundation.CFRunLoopSource = "objc2_CFNetworkExecuteProxyAutoConfigurationURL"
+
+///|
+/// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetworkexecuteproxyautoconfigurationurl(_:_:_:_:)
+pub fn cf_network_execute_proxy_auto_configuration_url(
+  proxy_auto_config_url : @CoreFoundation.CFURL,
+  target_url : @CoreFoundation.CFURL,
+  cb : @Objc2Runtime.Ptr,
+  client_context : @Objc2Runtime.Ptr,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFRunLoopSource]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "cf_network_execute_proxy_auto_configuration_url", b"CFNetworkExecuteProxyAutoConfigurationURL",
+  )
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_cf_network_execute_proxy_auto_configuration_url(
+      proxy_auto_config_url, target_url, cb, client_context,
+    ),
+  )
+}
 
 ///|
 /// Docs: https://developer.apple.com/documentation/cfnetwork/kcferrordomaincfnetwork
@@ -5650,4 +5746,18 @@ pub fn cf_network_copy_proxies_for_auto_configuration_script_available() -> Bool
   @Objc2Runtime.symbol_available(
     b"CFNetworkCopyProxiesForAutoConfigurationScript",
   )
+}
+
+///|
+/// Whether `cf_network_execute_proxy_auto_configuration_script` is available on the running OS.
+pub fn cf_network_execute_proxy_auto_configuration_script_available() -> Bool {
+  @Objc2Runtime.symbol_available(
+    b"CFNetworkExecuteProxyAutoConfigurationScript",
+  )
+}
+
+///|
+/// Whether `cf_network_execute_proxy_auto_configuration_url` is available on the running OS.
+pub fn cf_network_execute_proxy_auto_configuration_url_available() -> Bool {
+  @Objc2Runtime.symbol_available(b"CFNetworkExecuteProxyAutoConfigurationURL")
 }

@@ -16278,7 +16278,7 @@ pub fn sec_certificate_get_type_id() -> UInt64 {
 ///|
 #borrow(allocator, data)
 extern "C" fn objc2_ffi_sec_certificate_create_with_data(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   data : @CoreFoundation.CFData,
 ) -> SecCertificate = "SecCertificateCreateWithData"
 
@@ -16293,14 +16293,17 @@ extern "C" fn objc2_ffi_sec_certificate_create_with_data(
 /// X.509 certificate, return a SecCertificateRef otherwise.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seccertificatecreatewithdata(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFData] sec_certificate_create_with_data(
-  allocator : S,
-  data : S2,
+pub fn[S : @CoreFoundation.AsCFData] sec_certificate_create_with_data(
+  allocator? : @CoreFoundation.CFAllocator,
+  data : S,
 ) -> @Objc2Runtime.CFRetained[SecCertificate]? {
-  let allocator = allocator.as_cftype()
   let data = data.as_cfdata()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sec_certificate_create_with_data(allocator, data),
+    objc2_ffi_sec_certificate_create_with_data(objc2_allocator_raw, data),
   )
 }
 
@@ -17446,7 +17449,7 @@ pub fn sec_certificate_copy_values(
 ///|
 #borrow(alloc, certificate)
 extern "C" fn objc2_ffi_sec_certificate_copy_long_description(
-  alloc : CFType,
+  alloc : @CoreFoundation.CFAllocator,
   certificate : SecCertificate,
 ) -> @CoreFoundation.CFString = "objc2_SecCertificateCopyLongDescription"
 
@@ -17471,11 +17474,17 @@ extern "C" fn objc2_ffi_sec_certificate_copy_long_description(
 ///
 /// Docs: https://developer.apple.com/documentation/security/seccertificatecopylongdescription(_:_:_:)
 fn objc2_ce_sec_certificate_copy_long_description(
-  alloc : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   certificate : SecCertificate,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sec_certificate_copy_long_description(alloc, certificate),
+    objc2_ffi_sec_certificate_copy_long_description(
+      objc2_allocator_raw, certificate,
+    ),
   )
 }
 
@@ -17501,16 +17510,16 @@ fn objc2_ce_sec_certificate_copy_long_description(
 /// Docs: https://developer.apple.com/documentation/security/seccertificatecopylongdescription(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @Objc2Runtime.IsCFType] sec_certificate_copy_long_description(
-  alloc : S,
+pub fn sec_certificate_copy_long_description(
+  allocator? : @CoreFoundation.CFAllocator,
   certificate : SecCertificate,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
-  let alloc = alloc.as_cftype()
   @Objc2Runtime.require_symbol(
     "sec_certificate_copy_long_description", b"SecCertificateCopyLongDescription",
   )
   let objc2_v = objc2_ce_sec_certificate_copy_long_description(
-    alloc, certificate,
+    allocator?,
+    certificate,
   )
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -17519,7 +17528,7 @@ pub fn[S : @Objc2Runtime.IsCFType] sec_certificate_copy_long_description(
 ///|
 #borrow(alloc, certificate)
 extern "C" fn objc2_ffi_sec_certificate_copy_short_description(
-  alloc : CFType,
+  alloc : @CoreFoundation.CFAllocator,
   certificate : SecCertificate,
 ) -> @CoreFoundation.CFString = "objc2_SecCertificateCopyShortDescription"
 
@@ -17544,11 +17553,17 @@ extern "C" fn objc2_ffi_sec_certificate_copy_short_description(
 ///
 /// Docs: https://developer.apple.com/documentation/security/seccertificatecopyshortdescription(_:_:_:)
 fn objc2_ce_sec_certificate_copy_short_description(
-  alloc : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   certificate : SecCertificate,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sec_certificate_copy_short_description(alloc, certificate),
+    objc2_ffi_sec_certificate_copy_short_description(
+      objc2_allocator_raw, certificate,
+    ),
   )
 }
 
@@ -17574,16 +17589,16 @@ fn objc2_ce_sec_certificate_copy_short_description(
 /// Docs: https://developer.apple.com/documentation/security/seccertificatecopyshortdescription(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @Objc2Runtime.IsCFType] sec_certificate_copy_short_description(
-  alloc : S,
+pub fn sec_certificate_copy_short_description(
+  allocator? : @CoreFoundation.CFAllocator,
   certificate : SecCertificate,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
-  let alloc = alloc.as_cftype()
   @Objc2Runtime.require_symbol(
     "sec_certificate_copy_short_description", b"SecCertificateCopyShortDescription",
   )
   let objc2_v = objc2_ce_sec_certificate_copy_short_description(
-    alloc, certificate,
+    allocator?,
+    certificate,
   )
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -17735,7 +17750,7 @@ pub fn sec_identity_get_type_id() -> UInt64 {
 ///|
 #borrow(allocator, certificate, private_key)
 extern "C" fn objc2_ffi_sec_identity_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   certificate : SecCertificate,
   private_key : SecKey,
 ) -> SecIdentity = "SecIdentityCreate"
@@ -17753,14 +17768,17 @@ extern "C" fn objc2_ffi_sec_identity_create(
 /// This interface returns null if the private does not key correspond to the public key in the certifcate.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secidentitycreate(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] sec_identity_create(
-  allocator : S,
+pub fn sec_identity_create(
+  allocator? : @CoreFoundation.CFAllocator,
   certificate : SecCertificate,
   private_key : SecKey,
 ) -> @Objc2Runtime.CFRetained[SecIdentity]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sec_identity_create(allocator, certificate, private_key),
+    objc2_ffi_sec_identity_create(objc2_allocator_raw, certificate, private_key),
   )
 }
 
@@ -18377,7 +18395,7 @@ pub fn sec_access_control_get_type_id() -> UInt64 {
 ///|
 #borrow(allocator, protection)
 extern "C" fn objc2_ffi_sec_access_control_create_with_flags(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   protection : CFType,
   flags : Int64,
 ) -> SecAccessControl = "objc2_SecAccessControlCreateWithFlags"
@@ -18402,13 +18420,17 @@ extern "C" fn objc2_ffi_sec_access_control_create_with_flags(
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaccesscontrolcreatewithflags(_:_:_:_:)
 fn objc2_ce_sec_access_control_create_with_flags(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   protection : CFType,
   flags : @Objc2Runtime.Bitflags[SecAccessControlCreateFlags],
 ) -> @Objc2Runtime.CFRetained[SecAccessControl]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_sec_access_control_create_with_flags(
-      allocator,
+      objc2_allocator_raw,
       protection,
       flags.bits(),
     ),
@@ -18436,15 +18458,16 @@ fn objc2_ce_sec_access_control_create_with_flags(
 /// Docs: https://developer.apple.com/documentation/security/secaccesscontrolcreatewithflags(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] sec_access_control_create_with_flags(
-  allocator : S,
-  protection : S2,
+pub fn[S : @Objc2Runtime.IsCFType] sec_access_control_create_with_flags(
+  allocator? : @CoreFoundation.CFAllocator,
+  protection : S,
   flags : @Objc2Runtime.Bitflags[SecAccessControlCreateFlags],
 ) -> @Objc2Runtime.CFRetained[SecAccessControl]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let protection = protection.as_cftype()
   let objc2_v = objc2_ce_sec_access_control_create_with_flags(
-    allocator, protection, flags,
+    allocator?,
+    protection,
+    flags,
   )
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -19671,6 +19694,12 @@ pub fn sec_key_get_credentials(
 }
 
 ///|
+#borrow(parameters)
+extern "C" fn objc2_ffi_sec_key_generate_symmetric(
+  parameters : @CoreFoundation.CFDictionary,
+) -> SecKey = "objc2_SecKeyGenerateSymmetric"
+
+///|
 /// Generates a random symmetric key with the specified length
 /// and algorithm type.
 ///
@@ -19715,16 +19744,64 @@ pub fn sec_key_get_credentials(
 /// Deprecated: macOS 12.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeygeneratesymmetric(_:_:)
-#borrow(parameters)
-extern "C" fn objc2_ce_sec_key_generate_symmetric(
+fn objc2_ce_sec_key_generate_symmetric(
   parameters : @CoreFoundation.CFDictionary,
-) -> SecKey = "objc2_SecKeyGenerateSymmetric"
+) -> @Objc2Runtime.CFRetained[SecKey]? {
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_sec_key_generate_symmetric(parameters),
+  )
+}
 
 ///|
+/// Generates a random symmetric key with the specified length
+/// and algorithm type.
+///
+/// Parameters:
+/// - `parameters`: A dictionary containing one or more key-value pairs.
+///   See the discussion sections below for a complete overview of options.
+/// - `error`: An optional pointer to a CFErrorRef. This value is set
+///   if an error occurred. If not NULL, the caller is responsible for
+///   releasing the CFErrorRef.
+///
+/// Returns: On return, a SecKeyRef reference to the symmetric key, or
+/// NULL if the key could not be created.
+///
+/// In order to generate a symmetric key, the parameters dictionary
+/// must at least contain the following keys:
+///
+/// kSecAttrKeyType with a value of kSecAttrKeyTypeAES or any other
+/// kSecAttrKeyType defined in SecItem.h
+/// kSecAttrKeySizeInBits with a value being a CFNumberRef containing
+/// the requested key size in bits.  Example sizes for AES keys are:
+/// 128, 192, 256, 512.
+///
+/// To store the generated symmetric key in a keychain, set these keys:
+/// kSecUseKeychain (value is a SecKeychainRef)
+/// kSecAttrLabel (a user-visible label whose value is a CFStringRef,
+/// e.g. "My App's Encryption Key")
+/// kSecAttrApplicationLabel (a label defined by your application, whose
+/// value is a CFDataRef and which can be used to find this key in a
+/// subsequent call to SecItemCopyMatching, e.g. "ID-1234567890-9876-0151")
+///
+/// To specify the generated key's access control settings, set this key:
+/// kSecAttrAccess (value is a SecAccessRef)
+///
+/// The keys below may be optionally set in the parameters dictionary
+/// (with a CFBooleanRef value) to override the default usage values:
+///
+/// kSecAttrCanEncrypt (defaults to true if not explicitly specified)
+/// kSecAttrCanDecrypt (defaults to true if not explicitly specified)
+/// kSecAttrCanWrap (defaults to true if not explicitly specified)
+/// kSecAttrCanUnwrap (defaults to true if not explicitly specified)
+///
+/// Deprecated: macOS 12.0 (at or below the minimum OS).
+///
+/// Docs: https://developer.apple.com/documentation/security/seckeygeneratesymmetric(_:_:)
+///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
 pub fn[S : @CoreFoundation.AsCFDictionary] sec_key_generate_symmetric(
   parameters : S,
-) -> SecKey raise @Objc2Runtime.CocoaError {
+) -> @Objc2Runtime.CFRetained[SecKey]? raise @Objc2Runtime.CocoaError {
   let parameters = parameters.as_cfdictionary()
   @Objc2Runtime.require_symbol(
     "sec_key_generate_symmetric", b"SecKeyGenerateSymmetric",
@@ -19821,6 +19898,13 @@ pub fn[S : @CoreFoundation.AsCFDictionary, S2 : @CoreFoundation.AsCFData] sec_ke
 }
 
 ///|
+#borrow(password, parameters)
+extern "C" fn objc2_ffi_sec_key_derive_from_password(
+  password : @CoreFoundation.CFString,
+  parameters : @CoreFoundation.CFDictionary,
+) -> SecKey = "objc2_SecKeyDeriveFromPassword"
+
+///|
 /// Derives a symmetric key from a password.
 ///
 /// Parameters:
@@ -19851,18 +19935,52 @@ pub fn[S : @CoreFoundation.AsCFDictionary, S2 : @CoreFoundation.AsCFData] sec_ke
 /// Deprecated: macOS 12.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeyderivefrompassword(_:_:_:)
-#borrow(password, parameters)
-extern "C" fn objc2_ce_sec_key_derive_from_password(
+fn objc2_ce_sec_key_derive_from_password(
   password : @CoreFoundation.CFString,
   parameters : @CoreFoundation.CFDictionary,
-) -> SecKey = "objc2_SecKeyDeriveFromPassword"
+) -> @Objc2Runtime.CFRetained[SecKey]? {
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_sec_key_derive_from_password(password, parameters),
+  )
+}
 
 ///|
+/// Derives a symmetric key from a password.
+///
+/// Parameters:
+/// - `password`: The password from which the keyis to be derived.
+/// - `parameters`: A dictionary containing one or more key-value pairs.
+/// - `error`: If the call fails this will contain the error code.
+///
+/// In order to derive a key the parameters dictionary must contain at least contain the following keys:
+/// kSecAttrSalt - a CFData for the salt value for mixing in the pseudo-random rounds.
+/// kSecAttrPRF - the algorithm to use for the pseudo-random-function.
+///   If 0, this defaults to kSecAttrPRFHmacAlgSHA1. Possible values are:
+///
+/// kSecAttrPRFHmacAlgSHA1
+/// kSecAttrPRFHmacAlgSHA224
+/// kSecAttrPRFHmacAlgSHA256
+/// kSecAttrPRFHmacAlgSHA384
+/// kSecAttrPRFHmacAlgSHA512
+///
+/// kSecAttrRounds - the number of rounds to call the pseudo random function.
+///   If 0, a count will be computed to average 1/10 of a second.
+/// kSecAttrKeySizeInBits with a value being a CFNumberRef
+///   containing the requested key size in bits.  Example sizes for RSA keys are:
+///   512, 768, 1024, 2048.
+///
+/// Returns: On success a SecKeyRef is returned.  On failure this result is NULL and the
+/// error parameter contains the reason.
+///
+/// Deprecated: macOS 12.0 (at or below the minimum OS).
+///
+/// Docs: https://developer.apple.com/documentation/security/seckeyderivefrompassword(_:_:_:)
+///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
 pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] sec_key_derive_from_password(
   password : S,
   parameters : S2,
-) -> SecKey raise @Objc2Runtime.CocoaError {
+) -> @Objc2Runtime.CFRetained[SecKey]? raise @Objc2Runtime.CocoaError {
   let password = password.as_cfstring()
   let parameters = parameters.as_cfdictionary()
   @Objc2Runtime.require_symbol(
@@ -36861,7 +36979,7 @@ pub fn sec_task_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
 ///|
 #borrow(allocator)
 extern "C" fn objc2_ffi_sec_task_create_from_self(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
 ) -> SecTask = "objc2_SecTaskCreateFromSelf"
 
 ///|
@@ -36871,15 +36989,18 @@ extern "C" fn objc2_ffi_sec_task_create_from_self(
 /// CFRelease the returned object.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectaskcreatefromself(_:)
-pub fn[S : @Objc2Runtime.IsCFType] sec_task_create_from_self(
-  allocator : S,
+pub fn sec_task_create_from_self(
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[SecTask]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "sec_task_create_from_self", b"SecTaskCreateFromSelf",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sec_task_create_from_self(allocator),
+    objc2_ffi_sec_task_create_from_self(objc2_allocator_raw),
   )
 }
 
@@ -39084,7 +39205,7 @@ pub fn ssl_context_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
 ///|
 #borrow(alloc)
 extern "C" fn objc2_ffi_ssl_create_context(
-  alloc : CFType,
+  alloc : @CoreFoundation.CFAllocator,
   protocol_side : Int32,
   connection_type : Int32,
 ) -> SSLContext = "objc2_SSLCreateContext"
@@ -39093,16 +39214,19 @@ extern "C" fn objc2_ffi_ssl_create_context(
 /// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslcreatecontext(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] ssl_create_context(
-  alloc : S,
+pub fn ssl_create_context(
+  allocator? : @CoreFoundation.CFAllocator,
   protocol_side : SSLProtocolSide,
   connection_type : SSLConnectionType,
 ) -> @Objc2Runtime.CFRetained[SSLContext]? raise @Objc2Runtime.CocoaError {
-  let alloc = alloc.as_cftype()
   @Objc2Runtime.require_symbol("ssl_create_context", b"SSLCreateContext")
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_ssl_create_context(
-      alloc,
+      objc2_allocator_raw,
       @Objc2Runtime.enum_to_i32(protocol_side),
       @Objc2Runtime.enum_to_i32(connection_type),
     ),
@@ -42230,6 +42354,12 @@ pub fn[S : @CoreFoundation.AsCFString] sec_transform_find_by_name(
 }
 
 ///|
+#borrow(transform_ref)
+extern "C" fn objc2_ffi_sec_transform_execute(
+  transform_ref : SecTransform,
+) -> CFType = "objc2_SecTransformExecute"
+
+///|
 /// Executes a Transform or transform group synchronously.
 ///
 /// Parameters:
@@ -42266,16 +42396,56 @@ pub fn[S : @CoreFoundation.AsCFString] sec_transform_find_by_name(
 /// Deprecated: macOS 12.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectransformexecute(_:_:)
-#borrow(transform_ref)
-extern "C" fn objc2_ce_sec_transform_execute(
+fn objc2_ce_sec_transform_execute(
   transform_ref : SecTransform,
-) -> CFType = "objc2_SecTransformExecute"
+) -> @Objc2Runtime.CFRetained[CFType]? {
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_sec_transform_execute(transform_ref),
+  )
+}
 
 ///|
+/// Executes a Transform or transform group synchronously.
+///
+/// Parameters:
+/// - `transformRef`: The transform to execute.
+///
+/// - `errorRef`: An optional pointer to a CFErrorRef.  This value
+///   will be set if an error occurred during
+///   initialization or execution of the transform or group.
+///   If not NULL the caller will be responsible for releasing
+///   the returned CFErrorRef.
+///
+/// Returns: This is the result of the transform. The specific value
+///           is determined by the transform being executed.
+///
+/// There are two phases that occur when executing a
+///           transform. The first phase checks to see if the tranforms
+///           have all of their required attributes set.
+///           If a GroupTransform is being executed, then a required
+///           attribute for a transform is valid if it is connected
+///           to another attribute that supplies the required value.
+///           If any of the required attributes are not set or connected
+///           then SecTransformExecute will not run the transform but will
+///           return NULL and the apporiate error is placed in the
+///           error parameter if it is not NULL.
+///
+///           The second phase is the actual execution of the transform.
+///           SecTransformExecute executes the transform or
+///           GroupTransform and when all of the processing is completed
+///           it returns the result.  If an error occurs during
+///           execution, then all processing will stop and NULL will be
+///           returned and the appropriate error will be placed in the
+///           error parameter if it is not NULL.
+///
+/// Deprecated: macOS 12.0 (at or below the minimum OS).
+///
+/// Docs: https://developer.apple.com/documentation/security/sectransformexecute(_:_:)
+///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
 pub fn sec_transform_execute(
   transform_ref : SecTransform,
-) -> CFType raise @Objc2Runtime.CocoaError {
+) -> @Objc2Runtime.CFRetained[CFType]? raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("sec_transform_execute", b"SecTransformExecute")
   let objc2_v = objc2_ce_sec_transform_execute(transform_ref)
   @Objc2Runtime.check_cferror()
@@ -54237,10 +54407,47 @@ pub fn[S : @CoreFoundation.AsCFString] SecTransform::attribute(
 
 ///|
 /// Method form of `sec_transform_execute`.
+/// Executes a Transform or transform group synchronously.
+///
+/// Parameters:
+/// - `transformRef`: The transform to execute.
+///
+/// - `errorRef`: An optional pointer to a CFErrorRef.  This value
+///   will be set if an error occurred during
+///   initialization or execution of the transform or group.
+///   If not NULL the caller will be responsible for releasing
+///   the returned CFErrorRef.
+///
+/// Returns: This is the result of the transform. The specific value
+///           is determined by the transform being executed.
+///
+/// There are two phases that occur when executing a
+///           transform. The first phase checks to see if the tranforms
+///           have all of their required attributes set.
+///           If a GroupTransform is being executed, then a required
+///           attribute for a transform is valid if it is connected
+///           to another attribute that supplies the required value.
+///           If any of the required attributes are not set or connected
+///           then SecTransformExecute will not run the transform but will
+///           return NULL and the apporiate error is placed in the
+///           error parameter if it is not NULL.
+///
+///           The second phase is the actual execution of the transform.
+///           SecTransformExecute executes the transform or
+///           GroupTransform and when all of the processing is completed
+///           it returns the result.  If an error occurs during
+///           execution, then all processing will stop and NULL will be
+///           returned and the appropriate error will be placed in the
+///           error parameter if it is not NULL.
+///
+/// Deprecated: macOS 12.0 (at or below the minimum OS).
+///
+/// Docs: https://developer.apple.com/documentation/security/sectransformexecute(_:_:)
+///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
 pub fn SecTransform::execute(
   self : SecTransform,
-) -> CFType raise @Objc2Runtime.CocoaError {
+) -> @Objc2Runtime.CFRetained[CFType]? raise @Objc2Runtime.CocoaError {
   sec_transform_execute(self)
 }
 

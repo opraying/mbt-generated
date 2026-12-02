@@ -5496,67 +5496,76 @@ pub fn cf_allocator_get_type_id() -> UInt64 {
 
 ///|
 #borrow(allocator)
-extern "C" fn objc2_cfp_cf_allocator_set_default(allocator : CFType) -> Unit = "CFAllocatorSetDefault"
+extern "C" fn objc2_ffi_cf_allocator_set_default(
+  allocator : CFAllocator,
+) -> Unit = "CFAllocatorSetDefault"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfallocatorsetdefault(_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_allocator_set_default(
-  allocator : S,
-) -> Unit {
-  let allocator = allocator.as_cftype()
-  objc2_cfp_cf_allocator_set_default(allocator)
+pub fn cf_allocator_set_default(allocator? : CFAllocator) -> Unit {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
+  objc2_ffi_cf_allocator_set_default(objc2_allocator_raw)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfallocatorgetdefault()
-pub extern "C" fn cf_allocator_get_default() -> CFType = "CFAllocatorGetDefault"
+pub extern "C" fn cf_allocator_get_default() -> CFAllocator = "CFAllocatorGetDefault"
 
 ///|
 #borrow(allocator, context)
 extern "C" fn objc2_ffi_cf_allocator_create(
-  allocator : CFType,
+  allocator : CFAllocator,
   context : @Objc2Runtime.Ptr,
-) -> CFType = "CFAllocatorCreate"
+) -> CFAllocator = "CFAllocatorCreate"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfallocatorcreate(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_allocator_create(
-  allocator : S,
+pub fn cf_allocator_create(
+  allocator? : CFAllocator,
   context : @Objc2Runtime.Ptr,
-) -> @Objc2Runtime.CFRetained[CFType]? {
-  let allocator = allocator.as_cftype()
+) -> @Objc2Runtime.CFRetained[CFAllocator]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_allocator_create(allocator, context),
+    objc2_ffi_cf_allocator_create(objc2_allocator_raw, context),
   )
 }
 
 ///|
 #borrow(allocator, zone)
 extern "C" fn objc2_ffi_cf_allocator_create_with_zone(
-  allocator : CFType,
+  allocator : CFAllocator,
   zone : CFType,
-) -> CFType = "objc2_CFAllocatorCreateWithZone"
+) -> CFAllocator = "objc2_CFAllocatorCreateWithZone"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfallocatorcreatewithzone
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_allocator_create_with_zone(
-  allocator : S,
-  zone : S2,
-) -> @Objc2Runtime.CFRetained[CFType]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
+pub fn[S : @Objc2Runtime.IsCFType] cf_allocator_create_with_zone(
+  allocator? : CFAllocator,
+  zone : S,
+) -> @Objc2Runtime.CFRetained[CFAllocator]? raise @Objc2Runtime.CocoaError {
   let zone = zone.as_cftype()
   @Objc2Runtime.require_symbol(
     "cf_allocator_create_with_zone", b"CFAllocatorCreateWithZone",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_allocator_create_with_zone(allocator, zone),
+    objc2_ffi_cf_allocator_create_with_zone(objc2_allocator_raw, zone),
   )
 }
 
 ///|
 #borrow(allocator)
 extern "C" fn objc2_ffi_cf_allocator_allocate_typed(
-  allocator : CFType,
+  allocator : CFAllocator,
   size : Int64,
   descriptor : Int64,
   hint : Int64,
@@ -5566,21 +5575,24 @@ extern "C" fn objc2_ffi_cf_allocator_allocate_typed(
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfallocatorallocatetyped(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_allocator_allocate_typed(
-  allocator : S,
+pub fn cf_allocator_allocate_typed(
+  allocator? : CFAllocator,
   size : Int64,
   descriptor : UInt64,
   hint : UInt64,
 ) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cf_allocator_allocate_typed", b"CFAllocatorAllocateTyped",
   )
   @Objc2Runtime.require_os(
     "cf_allocator_allocate_typed", 150000, 180000, 180000, 110000, 20000, 180000,
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   objc2_ffi_cf_allocator_allocate_typed(
-    allocator,
+    objc2_allocator_raw,
     size,
     descriptor.reinterpret_as_int64(),
     hint.reinterpret_as_int64(),
@@ -5590,7 +5602,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_allocator_allocate_typed(
 ///|
 #borrow(allocator, ptr)
 extern "C" fn objc2_ffi_cf_allocator_reallocate_typed(
-  allocator : CFType,
+  allocator : CFAllocator,
   ptr : Bytes,
   newsize : Int64,
   descriptor : Int64,
@@ -5601,22 +5613,25 @@ extern "C" fn objc2_ffi_cf_allocator_reallocate_typed(
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfallocatorreallocatetyped(_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_allocator_reallocate_typed(
-  allocator : S,
+pub fn cf_allocator_reallocate_typed(
+  allocator? : CFAllocator,
   ptr : Bytes,
   newsize : Int64,
   descriptor : UInt64,
   hint : UInt64,
 ) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cf_allocator_reallocate_typed", b"CFAllocatorReallocateTyped",
   )
   @Objc2Runtime.require_os(
     "cf_allocator_reallocate_typed", 150000, 180000, 180000, 110000, 20000, 180000,
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   objc2_ffi_cf_allocator_reallocate_typed(
-    allocator,
+    objc2_allocator_raw,
     ptr,
     newsize,
     descriptor.reinterpret_as_int64(),
@@ -5627,7 +5642,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_allocator_reallocate_typed(
 ///|
 #borrow(allocator)
 extern "C" fn objc2_ffi_cf_allocator_allocate_bytes(
-  allocator : CFType,
+  allocator : CFAllocator,
   size : Int64,
   hint : Int64,
 ) -> @Objc2Runtime.Ptr = "objc2_CFAllocatorAllocateBytes"
@@ -5636,20 +5651,23 @@ extern "C" fn objc2_ffi_cf_allocator_allocate_bytes(
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfallocatorallocatebytes(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_allocator_allocate_bytes(
-  allocator : S,
+pub fn cf_allocator_allocate_bytes(
+  allocator? : CFAllocator,
   size : Int64,
   hint : UInt64,
 ) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cf_allocator_allocate_bytes", b"CFAllocatorAllocateBytes",
   )
   @Objc2Runtime.require_os(
     "cf_allocator_allocate_bytes", 150000, 180000, 180000, 110000, 20000, 180000,
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   objc2_ffi_cf_allocator_allocate_bytes(
-    allocator,
+    objc2_allocator_raw,
     size,
     hint.reinterpret_as_int64(),
   )
@@ -5658,7 +5676,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_allocator_allocate_bytes(
 ///|
 #borrow(allocator, ptr)
 extern "C" fn objc2_ffi_cf_allocator_reallocate_bytes(
-  allocator : CFType,
+  allocator : CFAllocator,
   ptr : Bytes,
   newsize : Int64,
   hint : Int64,
@@ -5668,21 +5686,24 @@ extern "C" fn objc2_ffi_cf_allocator_reallocate_bytes(
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfallocatorreallocatebytes(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_allocator_reallocate_bytes(
-  allocator : S,
+pub fn cf_allocator_reallocate_bytes(
+  allocator? : CFAllocator,
   ptr : Bytes,
   newsize : Int64,
   hint : UInt64,
 ) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cf_allocator_reallocate_bytes", b"CFAllocatorReallocateBytes",
   )
   @Objc2Runtime.require_os(
     "cf_allocator_reallocate_bytes", 150000, 180000, 180000, 110000, 20000, 180000,
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   objc2_ffi_cf_allocator_reallocate_bytes(
-    allocator,
+    objc2_allocator_raw,
     ptr,
     newsize,
     hint.reinterpret_as_int64(),
@@ -5692,26 +5713,33 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_allocator_reallocate_bytes(
 ///|
 #borrow(allocator)
 extern "C" fn objc2_ffi_cf_allocator_allocate(
-  allocator : CFType,
+  allocator : CFAllocator,
   size : Int64,
   hint : Int64,
 ) -> @Objc2Runtime.Ptr = "CFAllocatorAllocate"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfallocatorallocate(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_allocator_allocate(
-  allocator : S,
+pub fn cf_allocator_allocate(
+  allocator? : CFAllocator,
   size : Int64,
   hint : UInt64,
 ) -> @Objc2Runtime.Ptr {
-  let allocator = allocator.as_cftype()
-  objc2_ffi_cf_allocator_allocate(allocator, size, hint.reinterpret_as_int64())
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
+  objc2_ffi_cf_allocator_allocate(
+    objc2_allocator_raw,
+    size,
+    hint.reinterpret_as_int64(),
+  )
 }
 
 ///|
 #borrow(allocator, ptr)
 extern "C" fn objc2_ffi_cf_allocator_reallocate(
-  allocator : CFType,
+  allocator : CFAllocator,
   ptr : Bytes,
   newsize : Int64,
   hint : Int64,
@@ -5719,15 +5747,18 @@ extern "C" fn objc2_ffi_cf_allocator_reallocate(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfallocatorreallocate(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_allocator_reallocate(
-  allocator : S,
+pub fn cf_allocator_reallocate(
+  allocator? : CFAllocator,
   ptr : Bytes,
   newsize : Int64,
   hint : UInt64,
 ) -> @Objc2Runtime.Ptr {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   objc2_ffi_cf_allocator_reallocate(
-    allocator,
+    objc2_allocator_raw,
     ptr,
     newsize,
     hint.reinterpret_as_int64(),
@@ -5736,39 +5767,42 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_allocator_reallocate(
 
 ///|
 #borrow(allocator, ptr)
-extern "C" fn objc2_cfp_cf_allocator_deallocate(
-  allocator : CFType,
+extern "C" fn objc2_ffi_cf_allocator_deallocate(
+  allocator : CFAllocator,
   ptr : Bytes,
 ) -> Unit = "CFAllocatorDeallocate"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfallocatordeallocate(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_allocator_deallocate(
-  allocator : S,
-  ptr : Bytes,
-) -> Unit {
-  let allocator = allocator.as_cftype()
-  objc2_cfp_cf_allocator_deallocate(allocator, ptr)
+pub fn cf_allocator_deallocate(allocator? : CFAllocator, ptr : Bytes) -> Unit {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
+  objc2_ffi_cf_allocator_deallocate(objc2_allocator_raw, ptr)
 }
 
 ///|
 #borrow(allocator)
 extern "C" fn objc2_ffi_cf_allocator_get_preferred_size_for_size(
-  allocator : CFType,
+  allocator : CFAllocator,
   size : Int64,
   hint : Int64,
 ) -> Int64 = "CFAllocatorGetPreferredSizeForSize"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfallocatorgetpreferredsizeforsize(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_allocator_get_preferred_size_for_size(
-  allocator : S,
+pub fn cf_allocator_get_preferred_size_for_size(
+  allocator? : CFAllocator,
   size : Int64,
   hint : UInt64,
 ) -> Int64 {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   objc2_ffi_cf_allocator_get_preferred_size_for_size(
-    allocator,
+    objc2_allocator_raw,
     size,
     hint.reinterpret_as_int64(),
   )
@@ -5776,19 +5810,22 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_allocator_get_preferred_size_for_size(
 
 ///|
 #borrow(allocator, context)
-extern "C" fn objc2_cfp_cf_allocator_get_context(
-  allocator : CFType,
+extern "C" fn objc2_ffi_cf_allocator_get_context(
+  allocator : CFAllocator,
   context : @Objc2Runtime.Ptr,
 ) -> Unit = "CFAllocatorGetContext"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfallocatorgetcontext(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_allocator_get_context(
-  allocator : S,
+pub fn cf_allocator_get_context(
+  allocator? : CFAllocator,
   context : @Objc2Runtime.Ptr,
 ) -> Unit {
-  let allocator = allocator.as_cftype()
-  objc2_cfp_cf_allocator_get_context(allocator, context)
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
+  objc2_ffi_cf_allocator_get_context(objc2_allocator_raw, context)
 }
 
 ///|
@@ -5891,11 +5928,11 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_copy_description(
 
 ///|
 #borrow(cf)
-extern "C" fn objc2_cfp_cf_get_allocator(cf : CFType) -> CFType = "CFGetAllocator"
+extern "C" fn objc2_cfp_cf_get_allocator(cf : CFType) -> CFAllocator = "CFGetAllocator"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfgetallocator(_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_get_allocator(cf : S) -> CFType {
+pub fn[S : @Objc2Runtime.IsCFType] cf_get_allocator(cf : S) -> CFAllocator {
   let cf = cf.as_cftype()
   objc2_cfp_cf_get_allocator(cf)
 }
@@ -5914,7 +5951,7 @@ pub fn cf_array_get_type_id() -> UInt64 {
 ///|
 #borrow(allocator, values, call_backs)
 extern "C" fn objc2_ffi_cf_array_create(
-  allocator : CFType,
+  allocator : CFAllocator,
   values : @Objc2Runtime.Ptr,
   num_values : Int64,
   call_backs : @Objc2Runtime.Ptr,
@@ -5964,22 +6001,27 @@ extern "C" fn objc2_ffi_cf_array_create(
 /// …
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfarraycreate(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_array_create(
-  allocator : S,
+pub fn cf_array_create(
+  allocator? : CFAllocator,
   values : @Objc2Runtime.Ptr,
   num_values : Int64,
   call_backs : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[CFArray]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_array_create(allocator, values, num_values, call_backs),
+    objc2_ffi_cf_array_create(
+      objc2_allocator_raw, values, num_values, call_backs,
+    ),
   )
 }
 
 ///|
 #borrow(allocator, the_array)
 extern "C" fn objc2_ffi_cf_array_create_copy(
-  allocator : CFType,
+  allocator : CFAllocator,
   the_array : CFArray,
 ) -> CFArray = "CFArrayCreateCopy"
 
@@ -6004,21 +6046,24 @@ extern "C" fn objc2_ffi_cf_array_create_copy(
 /// Returns: A reference to the new immutable CFArray.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfarraycreatecopy(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFArray] cf_array_create_copy(
-  allocator : S,
-  the_array : S2,
+pub fn[S : AsCFArray] cf_array_create_copy(
+  allocator? : CFAllocator,
+  the_array : S,
 ) -> @Objc2Runtime.CFRetained[CFArray]? {
-  let allocator = allocator.as_cftype()
   let the_array = the_array.as_cfarray()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_array_create_copy(allocator, the_array),
+    objc2_ffi_cf_array_create_copy(objc2_allocator_raw, the_array),
   )
 }
 
 ///|
 #borrow(allocator, call_backs)
 extern "C" fn objc2_ffi_cf_array_create_mutable(
-  allocator : CFType,
+  allocator : CFAllocator,
   capacity : Int64,
   call_backs : @Objc2Runtime.Ptr,
 ) -> CFMutableArray = "CFArrayCreateMutable"
@@ -6066,21 +6111,24 @@ extern "C" fn objc2_ffi_cf_array_create_mutable(
 /// …
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfarraycreatemutable(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_array_create_mutable(
-  allocator : S,
+pub fn cf_array_create_mutable(
+  allocator? : CFAllocator,
   capacity : Int64,
   call_backs : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[CFMutableArray]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_array_create_mutable(allocator, capacity, call_backs),
+    objc2_ffi_cf_array_create_mutable(objc2_allocator_raw, capacity, call_backs),
   )
 }
 
 ///|
 #borrow(allocator, the_array)
 extern "C" fn objc2_ffi_cf_array_create_mutable_copy(
-  allocator : CFType,
+  allocator : CFAllocator,
   capacity : Int64,
   the_array : CFArray,
 ) -> CFMutableArray = "CFArrayCreateMutableCopy"
@@ -6115,15 +6163,20 @@ extern "C" fn objc2_ffi_cf_array_create_mutable_copy(
 /// Returns: A reference to the new mutable CFArray.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfarraycreatemutablecopy(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFArray] cf_array_create_mutable_copy(
-  allocator : S,
+pub fn[S : AsCFArray] cf_array_create_mutable_copy(
+  allocator? : CFAllocator,
   capacity : Int64,
-  the_array : S2,
+  the_array : S,
 ) -> @Objc2Runtime.CFRetained[CFMutableArray]? {
-  let allocator = allocator.as_cftype()
   let the_array = the_array.as_cfarray()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_array_create_mutable_copy(allocator, capacity, the_array),
+    objc2_ffi_cf_array_create_mutable_copy(
+      objc2_allocator_raw, capacity, the_array,
+    ),
   )
 }
 
@@ -6860,7 +6913,7 @@ pub fn cf_bag_get_type_id() -> UInt64 {
 ///|
 #borrow(allocator, values, call_backs)
 extern "C" fn objc2_ffi_cf_bag_create(
-  allocator : CFType,
+  allocator : CFAllocator,
   values : @Objc2Runtime.Ptr,
   num_values : Int64,
   call_backs : @Objc2Runtime.Ptr,
@@ -6868,78 +6921,90 @@ extern "C" fn objc2_ffi_cf_bag_create(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfbagcreate(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_bag_create(
-  allocator : S,
+pub fn cf_bag_create(
+  allocator? : CFAllocator,
   values : @Objc2Runtime.Ptr,
   num_values : Int64,
   call_backs : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[CFBag]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_bag_create(allocator, values, num_values, call_backs),
+    objc2_ffi_cf_bag_create(objc2_allocator_raw, values, num_values, call_backs),
   )
 }
 
 ///|
 #borrow(allocator, the_bag)
 extern "C" fn objc2_ffi_cf_bag_create_copy(
-  allocator : CFType,
+  allocator : CFAllocator,
   the_bag : CFBag,
 ) -> CFBag = "CFBagCreateCopy"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfbagcreatecopy(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFBag] cf_bag_create_copy(
-  allocator : S,
-  the_bag : S2,
+pub fn[S : AsCFBag] cf_bag_create_copy(
+  allocator? : CFAllocator,
+  the_bag : S,
 ) -> @Objc2Runtime.CFRetained[CFBag]? {
-  let allocator = allocator.as_cftype()
   let the_bag = the_bag.as_cfbag()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_bag_create_copy(allocator, the_bag),
+    objc2_ffi_cf_bag_create_copy(objc2_allocator_raw, the_bag),
   )
 }
 
 ///|
 #borrow(allocator, call_backs)
 extern "C" fn objc2_ffi_cf_bag_create_mutable(
-  allocator : CFType,
+  allocator : CFAllocator,
   capacity : Int64,
   call_backs : @Objc2Runtime.Ptr,
 ) -> CFMutableBag = "CFBagCreateMutable"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfbagcreatemutable(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_bag_create_mutable(
-  allocator : S,
+pub fn cf_bag_create_mutable(
+  allocator? : CFAllocator,
   capacity : Int64,
   call_backs : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[CFMutableBag]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_bag_create_mutable(allocator, capacity, call_backs),
+    objc2_ffi_cf_bag_create_mutable(objc2_allocator_raw, capacity, call_backs),
   )
 }
 
 ///|
 #borrow(allocator, the_bag)
 extern "C" fn objc2_ffi_cf_bag_create_mutable_copy(
-  allocator : CFType,
+  allocator : CFAllocator,
   capacity : Int64,
   the_bag : CFBag,
 ) -> CFMutableBag = "CFBagCreateMutableCopy"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfbagcreatemutablecopy(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFBag] cf_bag_create_mutable_copy(
-  allocator : S,
+pub fn[S : AsCFBag] cf_bag_create_mutable_copy(
+  allocator? : CFAllocator,
   capacity : Int64,
-  the_bag : S2,
+  the_bag : S,
 ) -> @Objc2Runtime.CFRetained[CFMutableBag]? {
-  let allocator = allocator.as_cftype()
   let the_bag = the_bag.as_cfbag()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_bag_create_mutable_copy(allocator, capacity, the_bag),
+    objc2_ffi_cf_bag_create_mutable_copy(objc2_allocator_raw, capacity, the_bag),
   )
 }
 
@@ -7151,7 +7216,7 @@ pub fn cf_binary_heap_get_type_id() -> UInt64 {
 ///|
 #borrow(allocator, call_backs, compare_context)
 extern "C" fn objc2_ffi_cf_binary_heap_create(
-  allocator : CFType,
+  allocator : CFAllocator,
   capacity : Int64,
   call_backs : @Objc2Runtime.Ptr,
   compare_context : @Objc2Runtime.Ptr,
@@ -7201,16 +7266,19 @@ extern "C" fn objc2_ffi_cf_binary_heap_create(
 /// …
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfbinaryheapcreate(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_binary_heap_create(
-  allocator : S,
+pub fn cf_binary_heap_create(
+  allocator? : CFAllocator,
   capacity : Int64,
   call_backs : @Objc2Runtime.Ptr,
   compare_context : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[CFBinaryHeap]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_binary_heap_create(
-      allocator, capacity, call_backs, compare_context,
+      objc2_allocator_raw, capacity, call_backs, compare_context,
     ),
   )
 }
@@ -7218,7 +7286,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_binary_heap_create(
 ///|
 #borrow(allocator, heap)
 extern "C" fn objc2_ffi_cf_binary_heap_create_copy(
-  allocator : CFType,
+  allocator : CFAllocator,
   capacity : Int64,
   heap : CFBinaryHeap,
 ) -> CFBinaryHeap = "CFBinaryHeapCreateCopy"
@@ -7253,14 +7321,17 @@ extern "C" fn objc2_ffi_cf_binary_heap_create_copy(
 /// Returns: A reference to the new mutable binary heap.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfbinaryheapcreatecopy(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_binary_heap_create_copy(
-  allocator : S,
+pub fn cf_binary_heap_create_copy(
+  allocator? : CFAllocator,
   capacity : Int64,
   heap : CFBinaryHeap,
 ) -> @Objc2Runtime.CFRetained[CFBinaryHeap]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_binary_heap_create_copy(allocator, capacity, heap),
+    objc2_ffi_cf_binary_heap_create_copy(objc2_allocator_raw, capacity, heap),
   )
 }
 
@@ -7483,82 +7554,96 @@ pub fn cf_bit_vector_get_type_id() -> UInt64 {
 ///|
 #borrow(allocator, bytes)
 extern "C" fn objc2_ffi_cf_bit_vector_create(
-  allocator : CFType,
+  allocator : CFAllocator,
   bytes : Bytes,
   num_bits : Int64,
 ) -> CFBitVector = "CFBitVectorCreate"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfbitvectorcreate(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_bit_vector_create(
-  allocator : S,
+pub fn cf_bit_vector_create(
+  allocator? : CFAllocator,
   bytes : Bytes,
   num_bits : Int64,
 ) -> @Objc2Runtime.CFRetained[CFBitVector]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_bit_vector_create(allocator, bytes, num_bits),
+    objc2_ffi_cf_bit_vector_create(objc2_allocator_raw, bytes, num_bits),
   )
 }
 
 ///|
 #borrow(allocator, bv)
 extern "C" fn objc2_ffi_cf_bit_vector_create_copy(
-  allocator : CFType,
+  allocator : CFAllocator,
   bv : CFBitVector,
 ) -> CFBitVector = "CFBitVectorCreateCopy"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfbitvectorcreatecopy(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFBitVector] cf_bit_vector_create_copy(
-  allocator : S,
-  bv : S2,
+pub fn[S : AsCFBitVector] cf_bit_vector_create_copy(
+  allocator? : CFAllocator,
+  bv : S,
 ) -> @Objc2Runtime.CFRetained[CFBitVector]? {
-  let allocator = allocator.as_cftype()
   let bv = bv.as_cfbitvector()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_bit_vector_create_copy(allocator, bv),
+    objc2_ffi_cf_bit_vector_create_copy(objc2_allocator_raw, bv),
   )
 }
 
 ///|
 #borrow(allocator)
 extern "C" fn objc2_ffi_cf_bit_vector_create_mutable(
-  allocator : CFType,
+  allocator : CFAllocator,
   capacity : Int64,
 ) -> CFMutableBitVector = "CFBitVectorCreateMutable"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfbitvectorcreatemutable(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_bit_vector_create_mutable(
-  allocator : S,
+pub fn cf_bit_vector_create_mutable(
+  allocator? : CFAllocator,
   capacity : Int64,
 ) -> @Objc2Runtime.CFRetained[CFMutableBitVector]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_bit_vector_create_mutable(allocator, capacity),
+    objc2_ffi_cf_bit_vector_create_mutable(objc2_allocator_raw, capacity),
   )
 }
 
 ///|
 #borrow(allocator, bv)
 extern "C" fn objc2_ffi_cf_bit_vector_create_mutable_copy(
-  allocator : CFType,
+  allocator : CFAllocator,
   capacity : Int64,
   bv : CFBitVector,
 ) -> CFMutableBitVector = "CFBitVectorCreateMutableCopy"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfbitvectorcreatemutablecopy(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFBitVector] cf_bit_vector_create_mutable_copy(
-  allocator : S,
+pub fn[S : AsCFBitVector] cf_bit_vector_create_mutable_copy(
+  allocator? : CFAllocator,
   capacity : Int64,
-  bv : S2,
+  bv : S,
 ) -> @Objc2Runtime.CFRetained[CFMutableBitVector]? {
-  let allocator = allocator.as_cftype()
   let bv = bv.as_cfbitvector()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_bit_vector_create_mutable_copy(allocator, capacity, bv),
+    objc2_ffi_cf_bit_vector_create_mutable_copy(
+      objc2_allocator_raw, capacity, bv,
+    ),
   )
 }
 
@@ -7815,7 +7900,7 @@ pub fn cf_dictionary_get_type_id() -> UInt64 {
 ///|
 #borrow(allocator, keys, values, key_call_backs, value_call_backs)
 extern "C" fn objc2_ffi_cf_dictionary_create(
-  allocator : CFType,
+  allocator : CFAllocator,
   keys : @Objc2Runtime.Ptr,
   values : @Objc2Runtime.Ptr,
   num_values : Int64,
@@ -7867,18 +7952,21 @@ extern "C" fn objc2_ffi_cf_dictionary_create(
 /// …
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdictionarycreate(_:_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_dictionary_create(
-  allocator : S,
+pub fn cf_dictionary_create(
+  allocator? : CFAllocator,
   keys : @Objc2Runtime.Ptr,
   values : @Objc2Runtime.Ptr,
   num_values : Int64,
   key_call_backs : @Objc2Runtime.Ptr,
   value_call_backs : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[CFDictionary]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_dictionary_create(
-      allocator, keys, values, num_values, key_call_backs, value_call_backs,
+      objc2_allocator_raw, keys, values, num_values, key_call_backs, value_call_backs,
     ),
   )
 }
@@ -7886,7 +7974,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_dictionary_create(
 ///|
 #borrow(allocator, the_dict)
 extern "C" fn objc2_ffi_cf_dictionary_create_copy(
-  allocator : CFType,
+  allocator : CFAllocator,
   the_dict : CFDictionary,
 ) -> CFDictionary = "CFDictionaryCreateCopy"
 
@@ -7914,21 +8002,24 @@ extern "C" fn objc2_ffi_cf_dictionary_create_copy(
 /// Returns: A reference to the new immutable CFDictionary.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdictionarycreatecopy(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFDictionary] cf_dictionary_create_copy(
-  allocator : S,
-  the_dict : S2,
+pub fn[S : AsCFDictionary] cf_dictionary_create_copy(
+  allocator? : CFAllocator,
+  the_dict : S,
 ) -> @Objc2Runtime.CFRetained[CFDictionary]? {
-  let allocator = allocator.as_cftype()
   let the_dict = the_dict.as_cfdictionary()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_dictionary_create_copy(allocator, the_dict),
+    objc2_ffi_cf_dictionary_create_copy(objc2_allocator_raw, the_dict),
   )
 }
 
 ///|
 #borrow(allocator, key_call_backs, value_call_backs)
 extern "C" fn objc2_ffi_cf_dictionary_create_mutable(
-  allocator : CFType,
+  allocator : CFAllocator,
   capacity : Int64,
   key_call_backs : @Objc2Runtime.Ptr,
   value_call_backs : @Objc2Runtime.Ptr,
@@ -7978,16 +8069,19 @@ extern "C" fn objc2_ffi_cf_dictionary_create_mutable(
 /// …
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdictionarycreatemutable(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_dictionary_create_mutable(
-  allocator : S,
+pub fn cf_dictionary_create_mutable(
+  allocator? : CFAllocator,
   capacity : Int64,
   key_call_backs : @Objc2Runtime.Ptr,
   value_call_backs : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[CFMutableDictionary]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_dictionary_create_mutable(
-      allocator, capacity, key_call_backs, value_call_backs,
+      objc2_allocator_raw, capacity, key_call_backs, value_call_backs,
     ),
   )
 }
@@ -7995,7 +8089,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_dictionary_create_mutable(
 ///|
 #borrow(allocator, the_dict)
 extern "C" fn objc2_ffi_cf_dictionary_create_mutable_copy(
-  allocator : CFType,
+  allocator : CFAllocator,
   capacity : Int64,
   the_dict : CFDictionary,
 ) -> CFMutableDictionary = "CFDictionaryCreateMutableCopy"
@@ -8033,15 +8127,20 @@ extern "C" fn objc2_ffi_cf_dictionary_create_mutable_copy(
 /// Returns: A reference to the new mutable CFDictionary.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdictionarycreatemutablecopy(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFDictionary] cf_dictionary_create_mutable_copy(
-  allocator : S,
+pub fn[S : AsCFDictionary] cf_dictionary_create_mutable_copy(
+  allocator? : CFAllocator,
   capacity : Int64,
-  the_dict : S2,
+  the_dict : S,
 ) -> @Objc2Runtime.CFRetained[CFMutableDictionary]? {
-  let allocator = allocator.as_cftype()
   let the_dict = the_dict.as_cfdictionary()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_dictionary_create_mutable_copy(allocator, capacity, the_dict),
+    objc2_ffi_cf_dictionary_create_mutable_copy(
+      objc2_allocator_raw, capacity, the_dict,
+    ),
   )
 }
 
@@ -8739,21 +8838,24 @@ pub fn cf_locale_copy_preferred_languages() -> @Objc2Runtime.CFRetained[CFArray]
 ///|
 #borrow(allocator, locale_identifier)
 extern "C" fn objc2_ffi_cf_locale_create_canonical_language_identifier_from_string(
-  allocator : CFType,
+  allocator : CFAllocator,
   locale_identifier : CFString,
 ) -> CFType = "CFLocaleCreateCanonicalLanguageIdentifierFromString"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cflocalecreatecanonicallanguageidentifierfromstring(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_locale_create_canonical_language_identifier_from_string(
-  allocator : S,
-  locale_identifier : S2,
+pub fn[S : AsCFString] cf_locale_create_canonical_language_identifier_from_string(
+  allocator? : CFAllocator,
+  locale_identifier : S,
 ) -> @Objc2Runtime.CFRetained[CFType]? {
-  let allocator = allocator.as_cftype()
   let locale_identifier = locale_identifier.as_cfstring()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_locale_create_canonical_language_identifier_from_string(
-      allocator, locale_identifier,
+      objc2_allocator_raw, locale_identifier,
     ),
   )
 }
@@ -8761,21 +8863,24 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_locale_create_canonical_l
 ///|
 #borrow(allocator, locale_identifier)
 extern "C" fn objc2_ffi_cf_locale_create_canonical_locale_identifier_from_string(
-  allocator : CFType,
+  allocator : CFAllocator,
   locale_identifier : CFString,
 ) -> CFType = "CFLocaleCreateCanonicalLocaleIdentifierFromString"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cflocalecreatecanonicallocaleidentifierfromstring(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_locale_create_canonical_locale_identifier_from_string(
-  allocator : S,
-  locale_identifier : S2,
+pub fn[S : AsCFString] cf_locale_create_canonical_locale_identifier_from_string(
+  allocator? : CFAllocator,
+  locale_identifier : S,
 ) -> @Objc2Runtime.CFRetained[CFType]? {
-  let allocator = allocator.as_cftype()
   let locale_identifier = locale_identifier.as_cfstring()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_locale_create_canonical_locale_identifier_from_string(
-      allocator, locale_identifier,
+      objc2_allocator_raw, locale_identifier,
     ),
   )
 }
@@ -8783,22 +8888,25 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_locale_create_canonical_l
 ///|
 #borrow(allocator)
 extern "C" fn objc2_ffi_cf_locale_create_canonical_locale_identifier_from_script_manager_codes(
-  allocator : CFType,
+  allocator : CFAllocator,
   lcode : Int32,
   rcode : Int32,
 ) -> CFType = "CFLocaleCreateCanonicalLocaleIdentifierFromScriptManagerCodes"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cflocalecreatecanonicallocaleidentifierfromscriptmanagercodes(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_locale_create_canonical_locale_identifier_from_script_manager_codes(
-  allocator : S,
+pub fn cf_locale_create_canonical_locale_identifier_from_script_manager_codes(
+  allocator? : CFAllocator,
   lcode : Int32,
   rcode : Int32,
 ) -> @Objc2Runtime.CFRetained[CFType]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_locale_create_canonical_locale_identifier_from_script_manager_codes(
-      allocator, lcode, rcode,
+      objc2_allocator_raw, lcode, rcode,
     ),
   )
 }
@@ -8806,20 +8914,23 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_locale_create_canonical_locale_identifier_
 ///|
 #borrow(allocator)
 extern "C" fn objc2_ffi_cf_locale_create_locale_identifier_from_windows_locale_code(
-  allocator : CFType,
+  allocator : CFAllocator,
   lcid : Int32,
 ) -> CFType = "CFLocaleCreateLocaleIdentifierFromWindowsLocaleCode"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cflocalecreatelocaleidentifierfromwindowslocalecode(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_locale_create_locale_identifier_from_windows_locale_code(
-  allocator : S,
+pub fn cf_locale_create_locale_identifier_from_windows_locale_code(
+  allocator? : CFAllocator,
   lcid : UInt32,
 ) -> @Objc2Runtime.CFRetained[CFType]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_locale_create_locale_identifier_from_windows_locale_code(
-      allocator,
+      objc2_allocator_raw,
       lcid.reinterpret_as_int(),
     ),
   )
@@ -8881,21 +8992,24 @@ pub fn[S : AsCFString] cf_locale_get_language_line_direction(
 ///|
 #borrow(allocator, locale_id)
 extern "C" fn objc2_ffi_cf_locale_create_components_from_locale_identifier(
-  allocator : CFType,
+  allocator : CFAllocator,
   locale_id : CFType,
 ) -> CFDictionary = "CFLocaleCreateComponentsFromLocaleIdentifier"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cflocalecreatecomponentsfromlocaleidentifier(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_locale_create_components_from_locale_identifier(
-  allocator : S,
-  locale_id : S2,
+pub fn[S : @Objc2Runtime.IsCFType] cf_locale_create_components_from_locale_identifier(
+  allocator? : CFAllocator,
+  locale_id : S,
 ) -> @Objc2Runtime.CFRetained[CFDictionary]? {
-  let allocator = allocator.as_cftype()
   let locale_id = locale_id.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_locale_create_components_from_locale_identifier(
-      allocator, locale_id,
+      objc2_allocator_raw, locale_id,
     ),
   )
 }
@@ -8903,21 +9017,24 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_locale_create
 ///|
 #borrow(allocator, dictionary)
 extern "C" fn objc2_ffi_cf_locale_create_locale_identifier_from_components(
-  allocator : CFType,
+  allocator : CFAllocator,
   dictionary : CFDictionary,
 ) -> CFType = "CFLocaleCreateLocaleIdentifierFromComponents"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cflocalecreatelocaleidentifierfromcomponents(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFDictionary] cf_locale_create_locale_identifier_from_components(
-  allocator : S,
-  dictionary : S2,
+pub fn[S : AsCFDictionary] cf_locale_create_locale_identifier_from_components(
+  allocator? : CFAllocator,
+  dictionary : S,
 ) -> @Objc2Runtime.CFRetained[CFType]? {
-  let allocator = allocator.as_cftype()
   let dictionary = dictionary.as_cfdictionary()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_locale_create_locale_identifier_from_components(
-      allocator, dictionary,
+      objc2_allocator_raw, dictionary,
     ),
   )
 }
@@ -8925,39 +9042,45 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFDictionary] cf_locale_create_locale_
 ///|
 #borrow(allocator, locale_identifier)
 extern "C" fn objc2_ffi_cf_locale_create(
-  allocator : CFType,
+  allocator : CFAllocator,
   locale_identifier : CFType,
 ) -> CFLocale = "CFLocaleCreate"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cflocalecreate(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_locale_create(
-  allocator : S,
-  locale_identifier : S2,
+pub fn[S : @Objc2Runtime.IsCFType] cf_locale_create(
+  allocator? : CFAllocator,
+  locale_identifier : S,
 ) -> @Objc2Runtime.CFRetained[CFLocale]? {
-  let allocator = allocator.as_cftype()
   let locale_identifier = locale_identifier.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_locale_create(allocator, locale_identifier),
+    objc2_ffi_cf_locale_create(objc2_allocator_raw, locale_identifier),
   )
 }
 
 ///|
 #borrow(allocator, locale)
 extern "C" fn objc2_ffi_cf_locale_create_copy(
-  allocator : CFType,
+  allocator : CFAllocator,
   locale : CFLocale,
 ) -> CFLocale = "CFLocaleCreateCopy"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cflocalecreatecopy(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_locale_create_copy(
-  allocator : S,
+pub fn cf_locale_create_copy(
+  allocator? : CFAllocator,
   locale : CFLocale,
 ) -> @Objc2Runtime.CFRetained[CFLocale]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_locale_create_copy(allocator, locale),
+    objc2_ffi_cf_locale_create_copy(objc2_allocator_raw, locale),
   )
 }
 
@@ -9023,18 +9146,23 @@ pub fn cf_date_get_type_id() -> UInt64 {
 ///|
 #borrow(allocator)
 extern "C" fn objc2_ffi_cf_date_create(
-  allocator : CFType,
+  allocator : CFAllocator,
   at : Double,
 ) -> CFDate = "CFDateCreate"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdatecreate(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_date_create(
-  allocator : S,
+pub fn cf_date_create(
+  allocator? : CFAllocator,
   at : Double,
 ) -> @Objc2Runtime.CFRetained[CFDate]? {
-  let allocator = allocator.as_cftype()
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cf_date_create(allocator, at))
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_cf_date_create(objc2_allocator_raw, at),
+  )
 }
 
 ///|
@@ -9269,46 +9397,55 @@ pub fn cf_data_get_type_id() -> UInt64 {
 ///|
 #borrow(allocator, bytes)
 extern "C" fn objc2_ffi_cf_data_create(
-  allocator : CFType,
+  allocator : CFAllocator,
   bytes : Bytes,
   length : Int64,
 ) -> CFData = "CFDataCreate"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdatacreate(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_data_create(
-  allocator : S,
+pub fn cf_data_create(
+  allocator? : CFAllocator,
   bytes : Bytes,
   length : Int64,
 ) -> @Objc2Runtime.CFRetained[CFData]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_data_create(allocator, bytes, length),
+    objc2_ffi_cf_data_create(objc2_allocator_raw, bytes, length),
   )
 }
 
 ///|
 #borrow(allocator, bytes, bytes_deallocator)
 extern "C" fn objc2_ffi_cf_data_create_with_bytes_no_copy(
-  allocator : CFType,
+  allocator : CFAllocator,
   bytes : Bytes,
   length : Int64,
-  bytes_deallocator : CFType,
+  bytes_deallocator : CFAllocator,
 ) -> CFData = "CFDataCreateWithBytesNoCopy"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdatacreatewithbytesnocopy(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_data_create_with_bytes_no_copy(
-  allocator : S,
+pub fn cf_data_create_with_bytes_no_copy(
+  allocator? : CFAllocator,
   bytes : Bytes,
   length : Int64,
-  bytes_deallocator : S2,
+  bytes_deallocator? : CFAllocator,
 ) -> @Objc2Runtime.CFRetained[CFData]? {
-  let allocator = allocator.as_cftype()
-  let bytes_deallocator = bytes_deallocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
+  let objc2_bytes_deallocator_raw = match bytes_deallocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_data_create_with_bytes_no_copy(
-      allocator, bytes, length, bytes_deallocator,
+      objc2_allocator_raw, bytes, length, objc2_bytes_deallocator_raw,
     ),
   )
 }
@@ -9316,61 +9453,72 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_data_create_w
 ///|
 #borrow(allocator, the_data)
 extern "C" fn objc2_ffi_cf_data_create_copy(
-  allocator : CFType,
+  allocator : CFAllocator,
   the_data : CFData,
 ) -> CFData = "CFDataCreateCopy"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdatacreatecopy(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFData] cf_data_create_copy(
-  allocator : S,
-  the_data : S2,
+pub fn[S : AsCFData] cf_data_create_copy(
+  allocator? : CFAllocator,
+  the_data : S,
 ) -> @Objc2Runtime.CFRetained[CFData]? {
-  let allocator = allocator.as_cftype()
   let the_data = the_data.as_cfdata()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_data_create_copy(allocator, the_data),
+    objc2_ffi_cf_data_create_copy(objc2_allocator_raw, the_data),
   )
 }
 
 ///|
 #borrow(allocator)
 extern "C" fn objc2_ffi_cf_data_create_mutable(
-  allocator : CFType,
+  allocator : CFAllocator,
   capacity : Int64,
 ) -> CFMutableData = "CFDataCreateMutable"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdatacreatemutable(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_data_create_mutable(
-  allocator : S,
+pub fn cf_data_create_mutable(
+  allocator? : CFAllocator,
   capacity : Int64,
 ) -> @Objc2Runtime.CFRetained[CFMutableData]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_data_create_mutable(allocator, capacity),
+    objc2_ffi_cf_data_create_mutable(objc2_allocator_raw, capacity),
   )
 }
 
 ///|
 #borrow(allocator, the_data)
 extern "C" fn objc2_ffi_cf_data_create_mutable_copy(
-  allocator : CFType,
+  allocator : CFAllocator,
   capacity : Int64,
   the_data : CFData,
 ) -> CFMutableData = "CFDataCreateMutableCopy"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdatacreatemutablecopy(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFData] cf_data_create_mutable_copy(
-  allocator : S,
+pub fn[S : AsCFData] cf_data_create_mutable_copy(
+  allocator? : CFAllocator,
   capacity : Int64,
-  the_data : S2,
+  the_data : S,
 ) -> @Objc2Runtime.CFRetained[CFMutableData]? {
-  let allocator = allocator.as_cftype()
   let the_data = the_data.as_cfdata()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_data_create_mutable_copy(allocator, capacity, the_data),
+    objc2_ffi_cf_data_create_mutable_copy(
+      objc2_allocator_raw, capacity, the_data,
+    ),
   )
 }
 
@@ -9561,7 +9709,7 @@ pub fn cf_character_set_get_predefined(
 ///|
 #borrow(alloc)
 extern "C" fn objc2_ffi_cf_character_set_create_with_characters_in_range(
-  alloc : CFType,
+  alloc : CFAllocator,
   the_range_location : Int64,
   the_range_length : Int64,
 ) -> CFCharacterSet = "objc2_CFCharacterSetCreateWithCharactersInRange"
@@ -9585,14 +9733,17 @@ extern "C" fn objc2_ffi_cf_character_set_create_with_characters_in_range(
 /// Returns: A reference to the new immutable CFCharacterSet.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfcharactersetcreatewithcharactersinrange(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_character_set_create_with_characters_in_range(
-  alloc : S,
+pub fn cf_character_set_create_with_characters_in_range(
+  allocator? : CFAllocator,
   the_range : CFRange,
 ) -> @Objc2Runtime.CFRetained[CFCharacterSet]? {
-  let alloc = alloc.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_character_set_create_with_characters_in_range(
-      alloc,
+      objc2_allocator_raw,
       the_range.location,
       the_range.length,
     ),
@@ -9602,7 +9753,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_character_set_create_with_characters_in_ra
 ///|
 #borrow(alloc, the_string)
 extern "C" fn objc2_ffi_cf_character_set_create_with_characters_in_string(
-  alloc : CFType,
+  alloc : CFAllocator,
   the_string : CFString,
 ) -> CFCharacterSet = "CFCharacterSetCreateWithCharactersInString"
 
@@ -9623,15 +9774,18 @@ extern "C" fn objc2_ffi_cf_character_set_create_with_characters_in_string(
 /// Returns: A reference to the new immutable CFCharacterSet.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfcharactersetcreatewithcharactersinstring(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_character_set_create_with_characters_in_string(
-  alloc : S,
-  the_string : S2,
+pub fn[S : AsCFString] cf_character_set_create_with_characters_in_string(
+  allocator? : CFAllocator,
+  the_string : S,
 ) -> @Objc2Runtime.CFRetained[CFCharacterSet]? {
-  let alloc = alloc.as_cftype()
   let the_string = the_string.as_cfstring()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_character_set_create_with_characters_in_string(
-      alloc, the_string,
+      objc2_allocator_raw, the_string,
     ),
   )
 }
@@ -9639,7 +9793,7 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_character_set_create_with
 ///|
 #borrow(alloc, the_data)
 extern "C" fn objc2_ffi_cf_character_set_create_with_bitmap_representation(
-  alloc : CFType,
+  alloc : CFAllocator,
   the_data : CFData,
 ) -> CFCharacterSet = "CFCharacterSetCreateWithBitmapRepresentation"
 
@@ -9671,15 +9825,18 @@ extern "C" fn objc2_ffi_cf_character_set_create_with_bitmap_representation(
 /// Returns: A reference to the new immutable CFCharacterSet.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfcharactersetcreatewithbitmaprepresentation(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFData] cf_character_set_create_with_bitmap_representation(
-  alloc : S,
-  the_data : S2,
+pub fn[S : AsCFData] cf_character_set_create_with_bitmap_representation(
+  allocator? : CFAllocator,
+  the_data : S,
 ) -> @Objc2Runtime.CFRetained[CFCharacterSet]? {
-  let alloc = alloc.as_cftype()
   let the_data = the_data.as_cfdata()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_character_set_create_with_bitmap_representation(
-      alloc, the_data,
+      objc2_allocator_raw, the_data,
     ),
   )
 }
@@ -9687,7 +9844,7 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFData] cf_character_set_create_with_b
 ///|
 #borrow(alloc, the_set)
 extern "C" fn objc2_ffi_cf_character_set_create_inverted_set(
-  alloc : CFType,
+  alloc : CFAllocator,
   the_set : CFCharacterSet,
 ) -> CFCharacterSet = "CFCharacterSetCreateInvertedSet"
 
@@ -9707,14 +9864,17 @@ extern "C" fn objc2_ffi_cf_character_set_create_inverted_set(
 /// Returns: A reference to the new immutable CFCharacterSet.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfcharactersetcreateinvertedset(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFCharacterSet] cf_character_set_create_inverted_set(
-  alloc : S,
-  the_set : S2,
+pub fn[S : AsCFCharacterSet] cf_character_set_create_inverted_set(
+  allocator? : CFAllocator,
+  the_set : S,
 ) -> @Objc2Runtime.CFRetained[CFCharacterSet]? {
-  let alloc = alloc.as_cftype()
   let the_set = the_set.as_cfcharacterset()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_character_set_create_inverted_set(alloc, the_set),
+    objc2_ffi_cf_character_set_create_inverted_set(objc2_allocator_raw, the_set),
   )
 }
 
@@ -9773,7 +9933,7 @@ pub fn[S : AsCFCharacterSet] cf_character_set_has_member_in_plane(
 ///|
 #borrow(alloc)
 extern "C" fn objc2_ffi_cf_character_set_create_mutable(
-  alloc : CFType,
+  alloc : CFAllocator,
 ) -> CFMutableCharacterSet = "CFCharacterSetCreateMutable"
 
 ///|
@@ -9789,19 +9949,22 @@ extern "C" fn objc2_ffi_cf_character_set_create_mutable(
 /// Returns: A reference to the new mutable CFCharacterSet.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfcharactersetcreatemutable(_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_character_set_create_mutable(
-  alloc : S,
+pub fn cf_character_set_create_mutable(
+  allocator? : CFAllocator,
 ) -> @Objc2Runtime.CFRetained[CFMutableCharacterSet]? {
-  let alloc = alloc.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_character_set_create_mutable(alloc),
+    objc2_ffi_cf_character_set_create_mutable(objc2_allocator_raw),
   )
 }
 
 ///|
 #borrow(alloc, the_set)
 extern "C" fn objc2_ffi_cf_character_set_create_copy(
-  alloc : CFType,
+  alloc : CFAllocator,
   the_set : CFCharacterSet,
 ) -> CFCharacterSet = "CFCharacterSetCreateCopy"
 
@@ -9821,21 +9984,24 @@ extern "C" fn objc2_ffi_cf_character_set_create_copy(
 /// Returns: A reference to the new CFCharacterSet.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfcharactersetcreatecopy(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFCharacterSet] cf_character_set_create_copy(
-  alloc : S,
-  the_set : S2,
+pub fn[S : AsCFCharacterSet] cf_character_set_create_copy(
+  allocator? : CFAllocator,
+  the_set : S,
 ) -> @Objc2Runtime.CFRetained[CFCharacterSet]? {
-  let alloc = alloc.as_cftype()
   let the_set = the_set.as_cfcharacterset()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_character_set_create_copy(alloc, the_set),
+    objc2_ffi_cf_character_set_create_copy(objc2_allocator_raw, the_set),
   )
 }
 
 ///|
 #borrow(alloc, the_set)
 extern "C" fn objc2_ffi_cf_character_set_create_mutable_copy(
-  alloc : CFType,
+  alloc : CFAllocator,
   the_set : CFCharacterSet,
 ) -> CFMutableCharacterSet = "CFCharacterSetCreateMutableCopy"
 
@@ -9855,14 +10021,17 @@ extern "C" fn objc2_ffi_cf_character_set_create_mutable_copy(
 /// Returns: A reference to the new mutable CFCharacterSet.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfcharactersetcreatemutablecopy(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFCharacterSet] cf_character_set_create_mutable_copy(
-  alloc : S,
-  the_set : S2,
+pub fn[S : AsCFCharacterSet] cf_character_set_create_mutable_copy(
+  allocator? : CFAllocator,
+  the_set : S,
 ) -> @Objc2Runtime.CFRetained[CFMutableCharacterSet]? {
-  let alloc = alloc.as_cftype()
   let the_set = the_set.as_cfcharacterset()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_character_set_create_mutable_copy(alloc, the_set),
+    objc2_ffi_cf_character_set_create_mutable_copy(objc2_allocator_raw, the_set),
   )
 }
 
@@ -9928,7 +10097,7 @@ pub fn[S : AsCFCharacterSet] cf_character_set_is_long_character_member(
 ///|
 #borrow(alloc, the_set)
 extern "C" fn objc2_ffi_cf_character_set_create_bitmap_representation(
-  alloc : CFType,
+  alloc : CFAllocator,
   the_set : CFCharacterSet,
 ) -> CFData = "CFCharacterSetCreateBitmapRepresentation"
 
@@ -9951,14 +10120,19 @@ extern "C" fn objc2_ffi_cf_character_set_create_bitmap_representation(
 /// Returns: A reference to the new immutable CFData.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfcharactersetcreatebitmaprepresentation(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFCharacterSet] cf_character_set_create_bitmap_representation(
-  alloc : S,
-  the_set : S2,
+pub fn[S : AsCFCharacterSet] cf_character_set_create_bitmap_representation(
+  allocator? : CFAllocator,
+  the_set : S,
 ) -> @Objc2Runtime.CFRetained[CFData]? {
-  let alloc = alloc.as_cftype()
   let the_set = the_set.as_cfcharacterset()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_character_set_create_bitmap_representation(alloc, the_set),
+    objc2_ffi_cf_character_set_create_bitmap_representation(
+      objc2_allocator_raw, the_set,
+    ),
   )
 }
 
@@ -10166,7 +10340,7 @@ pub fn cf_error_get_type_id() -> UInt64 {
 ///|
 #borrow(allocator, domain, user_info)
 extern "C" fn objc2_ffi_cf_error_create(
-  allocator : CFType,
+  allocator : CFAllocator,
   domain : CFType,
   code : Int64,
   user_info : CFDictionary,
@@ -10186,28 +10360,27 @@ extern "C" fn objc2_ffi_cf_error_create(
 /// Returns: A reference to the new CFError.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cferrorcreate(_:_:_:_:)
-pub fn[
-  S : @Objc2Runtime.IsCFType,
-  S2 : @Objc2Runtime.IsCFType,
-  S3 : AsCFDictionary,
-] cf_error_create(
-  allocator : S,
-  domain : S2,
+pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFDictionary] cf_error_create(
+  allocator? : CFAllocator,
+  domain : S,
   code : Int64,
-  user_info : S3,
+  user_info : S2,
 ) -> @Objc2Runtime.CFRetained[CFError]? {
-  let allocator = allocator.as_cftype()
   let domain = domain.as_cftype()
   let user_info = user_info.as_cfdictionary()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_error_create(allocator, domain, code, user_info),
+    objc2_ffi_cf_error_create(objc2_allocator_raw, domain, code, user_info),
   )
 }
 
 ///|
 #borrow(allocator, domain, user_info_keys, user_info_values)
 extern "C" fn objc2_ffi_cf_error_create_with_user_info_keys_and_values(
-  allocator : CFType,
+  allocator : CFAllocator,
   domain : CFType,
   code : Int64,
   user_info_keys : @Objc2Runtime.Ptr,
@@ -10230,19 +10403,22 @@ extern "C" fn objc2_ffi_cf_error_create_with_user_info_keys_and_values(
 /// Returns: A reference to the new CFError. numUserInfoValues CF types are gathered from each of userInfoKeys and userInfoValues to create the userInfo dictionary.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cferrorcreatewithuserinfokeysandvalues(_:_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_error_create_with_user_info_keys_and_values(
-  allocator : S,
-  domain : S2,
+pub fn[S : @Objc2Runtime.IsCFType] cf_error_create_with_user_info_keys_and_values(
+  allocator? : CFAllocator,
+  domain : S,
   code : Int64,
   user_info_keys : @Objc2Runtime.Ptr,
   user_info_values : @Objc2Runtime.Ptr,
   num_user_info_values : Int64,
 ) -> @Objc2Runtime.CFRetained[CFError]? {
-  let allocator = allocator.as_cftype()
   let domain = domain.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_error_create_with_user_info_keys_and_values(
-      allocator, domain, code, user_info_keys, user_info_values, num_user_info_values,
+      objc2_allocator_raw, domain, code, user_info_keys, user_info_values, num_user_info_values,
     ),
   )
 }
@@ -10380,7 +10556,7 @@ pub fn cf_string_get_type_id() -> UInt64 {
 ///|
 #borrow(alloc, p_str)
 extern "C" fn objc2_ffi_cf_string_create_with_pascal_string(
-  alloc : CFType,
+  alloc : CFAllocator,
   p_str : Bytes,
   encoding : Int32,
 ) -> CFString = "CFStringCreateWithPascalString"
@@ -10389,15 +10565,18 @@ extern "C" fn objc2_ffi_cf_string_create_with_pascal_string(
 /// * Immutable string creation functions
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfstringcreatewithpascalstring(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_string_create_with_pascal_string(
-  alloc : S,
+pub fn cf_string_create_with_pascal_string(
+  allocator? : CFAllocator,
   p_str : Bytes,
   encoding : UInt32,
 ) -> @Objc2Runtime.CFRetained[CFString]? {
-  let alloc = alloc.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_string_create_with_pascal_string(
-      alloc,
+      objc2_allocator_raw,
       p_str,
       encoding.reinterpret_as_int(),
     ),
@@ -10407,22 +10586,25 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_string_create_with_pascal_string(
 ///|
 #borrow(alloc, c_str)
 extern "C" fn objc2_ffi_cf_string_create_with_c_string(
-  alloc : CFType,
+  alloc : CFAllocator,
   c_str : Bytes,
   encoding : Int32,
 ) -> CFString = "CFStringCreateWithCString"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfstringcreatewithcstring(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_string_create_with_c_string(
-  alloc : S,
+pub fn cf_string_create_with_c_string(
+  allocator? : CFAllocator,
   c_str : Bytes,
   encoding : UInt32,
 ) -> @Objc2Runtime.CFRetained[CFString]? {
-  let alloc = alloc.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_string_create_with_c_string(
-      alloc,
+      objc2_allocator_raw,
       c_str,
       encoding.reinterpret_as_int(),
     ),
@@ -10432,7 +10614,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_string_create_with_c_string(
 ///|
 #borrow(alloc, bytes)
 extern "C" fn objc2_ffi_cf_string_create_with_bytes(
-  alloc : CFType,
+  alloc : CFAllocator,
   bytes : Bytes,
   num_bytes : Int64,
   encoding : Int32,
@@ -10441,17 +10623,20 @@ extern "C" fn objc2_ffi_cf_string_create_with_bytes(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfstringcreatewithbytes(_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_string_create_with_bytes(
-  alloc : S,
+pub fn cf_string_create_with_bytes(
+  allocator? : CFAllocator,
   bytes : Bytes,
   num_bytes : Int64,
   encoding : UInt32,
   is_external_representation : Bool,
 ) -> @Objc2Runtime.CFRetained[CFString]? {
-  let alloc = alloc.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_string_create_with_bytes(
-      alloc,
+      objc2_allocator_raw,
       bytes,
       num_bytes,
       encoding.reinterpret_as_int(),
@@ -10463,7 +10648,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_string_create_with_bytes(
 ///|
 #borrow(alloc, chars_d, chars_i)
 extern "C" fn objc2_ffi_cf_string_create_with_characters(
-  alloc : CFType,
+  alloc : CFAllocator,
   chars_d : FixedArray[Double],
   chars_i : FixedArray[Int64],
   chars_n : Int64,
@@ -10472,11 +10657,14 @@ extern "C" fn objc2_ffi_cf_string_create_with_characters(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfstringcreatewithcharacters(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_string_create_with_characters(
-  alloc : S,
+pub fn cf_string_create_with_characters(
+  allocator? : CFAllocator,
   chars : ArrayView[Int32],
 ) -> @Objc2Runtime.CFRetained[CFString]? {
-  let alloc = alloc.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   let objc2_chars_d : FixedArray[Double] = FixedArray::make(
     chars.length() * 0,
     0.0,
@@ -10491,7 +10679,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_string_create_with_characters(
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_string_create_with_characters(
-      alloc,
+      objc2_allocator_raw,
       objc2_chars_d,
       objc2_chars_i,
       chars.length().to_int64(),
@@ -10503,28 +10691,34 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_string_create_with_characters(
 ///|
 #borrow(alloc, p_str, contents_deallocator)
 extern "C" fn objc2_ffi_cf_string_create_with_pascal_string_no_copy(
-  alloc : CFType,
+  alloc : CFAllocator,
   p_str : Bytes,
   encoding : Int32,
-  contents_deallocator : CFType,
+  contents_deallocator : CFAllocator,
 ) -> CFString = "CFStringCreateWithPascalStringNoCopy"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfstringcreatewithpascalstringnocopy(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_string_create_with_pascal_string_no_copy(
-  alloc : S,
+pub fn cf_string_create_with_pascal_string_no_copy(
+  allocator? : CFAllocator,
   p_str : Bytes,
   encoding : UInt32,
-  contents_deallocator : S2,
+  contents_deallocator? : CFAllocator,
 ) -> @Objc2Runtime.CFRetained[CFString]? {
-  let alloc = alloc.as_cftype()
-  let contents_deallocator = contents_deallocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
+  let objc2_contents_deallocator_raw = match contents_deallocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_string_create_with_pascal_string_no_copy(
-      alloc,
+      objc2_allocator_raw,
       p_str,
       encoding.reinterpret_as_int(),
-      contents_deallocator,
+      objc2_contents_deallocator_raw,
     ),
   )
 }
@@ -10532,28 +10726,34 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_string_create
 ///|
 #borrow(alloc, c_str, contents_deallocator)
 extern "C" fn objc2_ffi_cf_string_create_with_c_string_no_copy(
-  alloc : CFType,
+  alloc : CFAllocator,
   c_str : Bytes,
   encoding : Int32,
-  contents_deallocator : CFType,
+  contents_deallocator : CFAllocator,
 ) -> CFString = "CFStringCreateWithCStringNoCopy"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfstringcreatewithcstringnocopy(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_string_create_with_c_string_no_copy(
-  alloc : S,
+pub fn cf_string_create_with_c_string_no_copy(
+  allocator? : CFAllocator,
   c_str : Bytes,
   encoding : UInt32,
-  contents_deallocator : S2,
+  contents_deallocator? : CFAllocator,
 ) -> @Objc2Runtime.CFRetained[CFString]? {
-  let alloc = alloc.as_cftype()
-  let contents_deallocator = contents_deallocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
+  let objc2_contents_deallocator_raw = match contents_deallocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_string_create_with_c_string_no_copy(
-      alloc,
+      objc2_allocator_raw,
       c_str,
       encoding.reinterpret_as_int(),
-      contents_deallocator,
+      objc2_contents_deallocator_raw,
     ),
   )
 }
@@ -10561,34 +10761,40 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_string_create
 ///|
 #borrow(alloc, bytes, contents_deallocator)
 extern "C" fn objc2_ffi_cf_string_create_with_bytes_no_copy(
-  alloc : CFType,
+  alloc : CFAllocator,
   bytes : Bytes,
   num_bytes : Int64,
   encoding : Int32,
   is_external_representation : Bool,
-  contents_deallocator : CFType,
+  contents_deallocator : CFAllocator,
 ) -> CFString = "CFStringCreateWithBytesNoCopy"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfstringcreatewithbytesnocopy(_:_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_string_create_with_bytes_no_copy(
-  alloc : S,
+pub fn cf_string_create_with_bytes_no_copy(
+  allocator? : CFAllocator,
   bytes : Bytes,
   num_bytes : Int64,
   encoding : UInt32,
   is_external_representation : Bool,
-  contents_deallocator : S2,
+  contents_deallocator? : CFAllocator,
 ) -> @Objc2Runtime.CFRetained[CFString]? {
-  let alloc = alloc.as_cftype()
-  let contents_deallocator = contents_deallocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
+  let objc2_contents_deallocator_raw = match contents_deallocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_string_create_with_bytes_no_copy(
-      alloc,
+      objc2_allocator_raw,
       bytes,
       num_bytes,
       encoding.reinterpret_as_int(),
       is_external_representation,
-      contents_deallocator,
+      objc2_contents_deallocator_raw,
     ),
   )
 }
@@ -10596,23 +10802,25 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_string_create
 ///|
 #borrow(alloc, chars_d, chars_i, contents_deallocator)
 extern "C" fn objc2_ffi_cf_string_create_with_characters_no_copy(
-  alloc : CFType,
+  alloc : CFAllocator,
   chars_d : FixedArray[Double],
   chars_i : FixedArray[Int64],
   chars_n : Int64,
   num_chars : Int64,
-  contents_deallocator : CFType,
+  contents_deallocator : CFAllocator,
 ) -> CFString = "objc2_CFStringCreateWithCharactersNoCopy"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfstringcreatewithcharactersnocopy(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_string_create_with_characters_no_copy(
-  alloc : S,
+pub fn cf_string_create_with_characters_no_copy(
+  allocator? : CFAllocator,
   chars : ArrayView[Int32],
-  contents_deallocator : S2,
+  contents_deallocator? : CFAllocator,
 ) -> @Objc2Runtime.CFRetained[CFString]? {
-  let alloc = alloc.as_cftype()
-  let contents_deallocator = contents_deallocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   let objc2_chars_d : FixedArray[Double] = FixedArray::make(
     chars.length() * 0,
     0.0,
@@ -10625,14 +10833,18 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_string_create
     let objc2_e0 = objc2_el
     objc2_chars_i[objc2_k * 1 + 0] = objc2_e0.to_int64()
   }
+  let objc2_contents_deallocator_raw = match contents_deallocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_string_create_with_characters_no_copy(
-      alloc,
+      objc2_allocator_raw,
       objc2_chars_d,
       objc2_chars_i,
       chars.length().to_int64(),
       chars.length().to_int64(),
-      contents_deallocator,
+      objc2_contents_deallocator_raw,
     ),
   )
 }
@@ -10640,7 +10852,7 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_string_create
 ///|
 #borrow(alloc, str)
 extern "C" fn objc2_ffi_cf_string_create_with_substring(
-  alloc : CFType,
+  alloc : CFAllocator,
   str : CFString,
   range_location : Int64,
   range_length : Int64,
@@ -10648,16 +10860,19 @@ extern "C" fn objc2_ffi_cf_string_create_with_substring(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfstringcreatewithsubstring(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_string_create_with_substring(
-  alloc : S,
-  str : S2,
+pub fn[S : AsCFString] cf_string_create_with_substring(
+  allocator? : CFAllocator,
+  str : S,
   range : CFRange,
 ) -> @Objc2Runtime.CFRetained[CFString]? {
-  let alloc = alloc.as_cftype()
   let str = str.as_cfstring()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_string_create_with_substring(
-      alloc,
+      objc2_allocator_raw,
       str,
       range.location,
       range.length,
@@ -10668,88 +10883,106 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_string_create_with_substr
 ///|
 #borrow(alloc, the_string)
 extern "C" fn objc2_ffi_cf_string_create_copy(
-  alloc : CFType,
+  alloc : CFAllocator,
   the_string : CFString,
 ) -> CFString = "CFStringCreateCopy"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfstringcreatecopy(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_string_create_copy(
-  alloc : S,
-  the_string : S2,
+pub fn[S : AsCFString] cf_string_create_copy(
+  allocator? : CFAllocator,
+  the_string : S,
 ) -> @Objc2Runtime.CFRetained[CFString]? {
-  let alloc = alloc.as_cftype()
   let the_string = the_string.as_cfstring()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_string_create_copy(alloc, the_string),
+    objc2_ffi_cf_string_create_copy(objc2_allocator_raw, the_string),
   )
 }
 
 ///|
 #borrow(alloc)
 extern "C" fn objc2_ffi_cf_string_create_mutable(
-  alloc : CFType,
+  alloc : CFAllocator,
   max_length : Int64,
 ) -> CFMutableString = "CFStringCreateMutable"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfstringcreatemutable(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_string_create_mutable(
-  alloc : S,
+pub fn cf_string_create_mutable(
+  allocator? : CFAllocator,
   max_length : Int64,
 ) -> @Objc2Runtime.CFRetained[CFMutableString]? {
-  let alloc = alloc.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_string_create_mutable(alloc, max_length),
+    objc2_ffi_cf_string_create_mutable(objc2_allocator_raw, max_length),
   )
 }
 
 ///|
 #borrow(alloc, the_string)
 extern "C" fn objc2_ffi_cf_string_create_mutable_copy(
-  alloc : CFType,
+  alloc : CFAllocator,
   max_length : Int64,
   the_string : CFString,
 ) -> CFMutableString = "CFStringCreateMutableCopy"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfstringcreatemutablecopy(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_string_create_mutable_copy(
-  alloc : S,
+pub fn[S : AsCFString] cf_string_create_mutable_copy(
+  allocator? : CFAllocator,
   max_length : Int64,
-  the_string : S2,
+  the_string : S,
 ) -> @Objc2Runtime.CFRetained[CFMutableString]? {
-  let alloc = alloc.as_cftype()
   let the_string = the_string.as_cfstring()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_string_create_mutable_copy(alloc, max_length, the_string),
+    objc2_ffi_cf_string_create_mutable_copy(
+      objc2_allocator_raw, max_length, the_string,
+    ),
   )
 }
 
 ///|
 #borrow(alloc, chars, external_characters_allocator)
 extern "C" fn objc2_ffi_cf_string_create_mutable_with_external_characters_no_copy(
-  alloc : CFType,
+  alloc : CFAllocator,
   chars : Bytes,
   num_chars : Int64,
   capacity : Int64,
-  external_characters_allocator : CFType,
+  external_characters_allocator : CFAllocator,
 ) -> CFMutableString = "objc2_CFStringCreateMutableWithExternalCharactersNoCopy"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfstringcreatemutablewithexternalcharactersnocopy(_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_string_create_mutable_with_external_characters_no_copy(
-  alloc : S,
+pub fn cf_string_create_mutable_with_external_characters_no_copy(
+  allocator? : CFAllocator,
   chars : Bytes,
   num_chars : Int64,
   capacity : Int64,
-  external_characters_allocator : S2,
+  external_characters_allocator? : CFAllocator,
 ) -> @Objc2Runtime.CFRetained[CFMutableString]? {
-  let alloc = alloc.as_cftype()
-  let external_characters_allocator = external_characters_allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
+  let objc2_external_characters_allocator_raw = match
+    external_characters_allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_string_create_mutable_with_external_characters_no_copy(
-      alloc, chars, num_chars, capacity, external_characters_allocator,
+      objc2_allocator_raw, chars, num_chars, capacity, objc2_external_characters_allocator_raw,
     ),
   )
 }
@@ -10961,23 +11194,26 @@ pub fn[S : AsCFString] cf_string_get_bytes(
 ///|
 #borrow(alloc, data)
 extern "C" fn objc2_ffi_cf_string_create_from_external_representation(
-  alloc : CFType,
+  alloc : CFAllocator,
   data : CFData,
   encoding : Int32,
 ) -> CFString = "CFStringCreateFromExternalRepresentation"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfstringcreatefromexternalrepresentation(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFData] cf_string_create_from_external_representation(
-  alloc : S,
-  data : S2,
+pub fn[S : AsCFData] cf_string_create_from_external_representation(
+  allocator? : CFAllocator,
+  data : S,
   encoding : UInt32,
 ) -> @Objc2Runtime.CFRetained[CFString]? {
-  let alloc = alloc.as_cftype()
   let data = data.as_cfdata()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_string_create_from_external_representation(
-      alloc,
+      objc2_allocator_raw,
       data,
       encoding.reinterpret_as_int(),
     ),
@@ -10987,7 +11223,7 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFData] cf_string_create_from_external
 ///|
 #borrow(alloc, the_string)
 extern "C" fn objc2_ffi_cf_string_create_external_representation(
-  alloc : CFType,
+  alloc : CFAllocator,
   the_string : CFString,
   encoding : Int32,
   loss_byte : Int32,
@@ -10995,17 +11231,20 @@ extern "C" fn objc2_ffi_cf_string_create_external_representation(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfstringcreateexternalrepresentation(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_string_create_external_representation(
-  alloc : S,
-  the_string : S2,
+pub fn[S : AsCFString] cf_string_create_external_representation(
+  allocator? : CFAllocator,
+  the_string : S,
   encoding : UInt32,
   loss_byte : Int32,
 ) -> @Objc2Runtime.CFRetained[CFData]? {
-  let alloc = alloc.as_cftype()
   let the_string = the_string.as_cfstring()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_string_create_external_representation(
-      alloc,
+      objc2_allocator_raw,
       the_string,
       encoding.reinterpret_as_int(),
       loss_byte,
@@ -11109,20 +11348,23 @@ pub fn[S : AsCFString] cf_string_get_maximum_size_of_file_system_representation(
 ///|
 #borrow(alloc, buffer)
 extern "C" fn objc2_ffi_cf_string_create_with_file_system_representation(
-  alloc : CFType,
+  alloc : CFAllocator,
   buffer : Bytes,
 ) -> CFString = "CFStringCreateWithFileSystemRepresentation"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfstringcreatewithfilesystemrepresentation(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_string_create_with_file_system_representation(
-  alloc : S,
+pub fn cf_string_create_with_file_system_representation(
+  allocator? : CFAllocator,
   buffer : String,
 ) -> @Objc2Runtime.CFRetained[CFString]? {
-  let alloc = alloc.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_string_create_with_file_system_representation(
-      alloc,
+      objc2_allocator_raw,
       @Objc2Runtime.cstring(buffer),
     ),
   )
@@ -11302,7 +11544,7 @@ pub fn[S : AsCFString, S2 : AsCFString] cf_string_find_with_options(
 ///|
 #borrow(alloc, the_string, string_to_find)
 extern "C" fn objc2_ffi_cf_string_create_array_with_find_results(
-  alloc : CFType,
+  alloc : CFAllocator,
   the_string : CFString,
   string_to_find : CFString,
   range_to_search_location : Int64,
@@ -11312,19 +11554,22 @@ extern "C" fn objc2_ffi_cf_string_create_array_with_find_results(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfstringcreatearraywithfindresults(_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString, S3 : AsCFString] cf_string_create_array_with_find_results(
-  alloc : S,
-  the_string : S2,
-  string_to_find : S3,
+pub fn[S : AsCFString, S2 : AsCFString] cf_string_create_array_with_find_results(
+  allocator? : CFAllocator,
+  the_string : S,
+  string_to_find : S2,
   range_to_search : CFRange,
   compare_options : @Objc2Runtime.Bitflags[CFStringCompareFlags],
 ) -> @Objc2Runtime.CFRetained[CFArray]? {
-  let alloc = alloc.as_cftype()
   let the_string = the_string.as_cfstring()
   let string_to_find = string_to_find.as_cfstring()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_string_create_array_with_find_results(
-      alloc,
+      objc2_allocator_raw,
       the_string,
       string_to_find,
       range_to_search.location,
@@ -11614,7 +11859,7 @@ pub extern "C" fn cf_string_is_hyphenation_available_for_locale(
 ///|
 #borrow(alloc, the_array, separator_string)
 extern "C" fn objc2_ffi_cf_string_create_by_combining_strings(
-  alloc : CFType,
+  alloc : CFAllocator,
   the_array : CFArray,
   separator_string : CFString,
 ) -> CFString = "CFStringCreateByCombiningStrings"
@@ -11623,17 +11868,20 @@ extern "C" fn objc2_ffi_cf_string_create_by_combining_strings(
 /// * Exploding and joining strings with a separator string
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfstringcreatebycombiningstrings(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFArray, S3 : AsCFString] cf_string_create_by_combining_strings(
-  alloc : S,
-  the_array : S2,
-  separator_string : S3,
+pub fn[S : AsCFArray, S2 : AsCFString] cf_string_create_by_combining_strings(
+  allocator? : CFAllocator,
+  the_array : S,
+  separator_string : S2,
 ) -> @Objc2Runtime.CFRetained[CFString]? {
-  let alloc = alloc.as_cftype()
   let the_array = the_array.as_cfarray()
   let separator_string = separator_string.as_cfstring()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_string_create_by_combining_strings(
-      alloc, the_array, separator_string,
+      objc2_allocator_raw, the_array, separator_string,
     ),
   )
 }
@@ -11641,24 +11889,27 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFArray, S3 : AsCFString] cf_string_cr
 ///|
 #borrow(alloc, the_string, separator_string)
 extern "C" fn objc2_ffi_cf_string_create_array_by_separating_strings(
-  alloc : CFType,
+  alloc : CFAllocator,
   the_string : CFString,
   separator_string : CFString,
 ) -> CFArray = "CFStringCreateArrayBySeparatingStrings"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfstringcreatearraybyseparatingstrings(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString, S3 : AsCFString] cf_string_create_array_by_separating_strings(
-  alloc : S,
-  the_string : S2,
-  separator_string : S3,
+pub fn[S : AsCFString, S2 : AsCFString] cf_string_create_array_by_separating_strings(
+  allocator? : CFAllocator,
+  the_string : S,
+  separator_string : S2,
 ) -> @Objc2Runtime.CFRetained[CFArray]? {
-  let alloc = alloc.as_cftype()
   let the_string = the_string.as_cfstring()
   let separator_string = separator_string.as_cfstring()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_string_create_array_by_separating_strings(
-      alloc, the_string, separator_string,
+      objc2_allocator_raw, the_string, separator_string,
     ),
   )
 }
@@ -12299,64 +12550,77 @@ pub fn[S : AsCFDictionary] cf_time_zone_set_abbreviation_dictionary(
 ///|
 #borrow(allocator, name, data)
 extern "C" fn objc2_ffi_cf_time_zone_create(
-  allocator : CFType,
+  allocator : CFAllocator,
   name : CFString,
   data : CFData,
 ) -> CFTimeZone = "CFTimeZoneCreate"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cftimezonecreate(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString, S3 : AsCFData] cf_time_zone_create(
-  allocator : S,
-  name : S2,
-  data : S3,
+pub fn[S : AsCFString, S2 : AsCFData] cf_time_zone_create(
+  allocator? : CFAllocator,
+  name : S,
+  data : S2,
 ) -> @Objc2Runtime.CFRetained[CFTimeZone]? {
-  let allocator = allocator.as_cftype()
   let name = name.as_cfstring()
   let data = data.as_cfdata()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_time_zone_create(allocator, name, data),
+    objc2_ffi_cf_time_zone_create(objc2_allocator_raw, name, data),
   )
 }
 
 ///|
 #borrow(allocator)
 extern "C" fn objc2_ffi_cf_time_zone_create_with_time_interval_from_gmt(
-  allocator : CFType,
+  allocator : CFAllocator,
   ti : Double,
 ) -> CFTimeZone = "CFTimeZoneCreateWithTimeIntervalFromGMT"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cftimezonecreatewithtimeintervalfromgmt(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_time_zone_create_with_time_interval_from_gmt(
-  allocator : S,
+pub fn cf_time_zone_create_with_time_interval_from_gmt(
+  allocator? : CFAllocator,
   ti : Double,
 ) -> @Objc2Runtime.CFRetained[CFTimeZone]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_time_zone_create_with_time_interval_from_gmt(allocator, ti),
+    objc2_ffi_cf_time_zone_create_with_time_interval_from_gmt(
+      objc2_allocator_raw, ti,
+    ),
   )
 }
 
 ///|
 #borrow(allocator, name)
 extern "C" fn objc2_ffi_cf_time_zone_create_with_name(
-  allocator : CFType,
+  allocator : CFAllocator,
   name : CFString,
   try_abbrev : Bool,
 ) -> CFTimeZone = "CFTimeZoneCreateWithName"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cftimezonecreatewithname(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_time_zone_create_with_name(
-  allocator : S,
-  name : S2,
+pub fn[S : AsCFString] cf_time_zone_create_with_name(
+  allocator? : CFAllocator,
+  name : S,
   try_abbrev : Bool,
 ) -> @Objc2Runtime.CFRetained[CFTimeZone]? {
-  let allocator = allocator.as_cftype()
   let name = name.as_cfstring()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_time_zone_create_with_name(allocator, name, try_abbrev),
+    objc2_ffi_cf_time_zone_create_with_name(
+      objc2_allocator_raw, name, try_abbrev,
+    ),
   )
 }
 
@@ -12465,7 +12729,7 @@ pub fn cf_calendar_copy_current() -> @Objc2Runtime.CFRetained[CFCalendar]? {
 ///|
 #borrow(allocator, identifier)
 extern "C" fn objc2_ffi_cf_calendar_create_with_identifier(
-  allocator : CFType,
+  allocator : CFAllocator,
   identifier : CFType,
 ) -> CFCalendar = "CFCalendarCreateWithIdentifier"
 
@@ -12473,14 +12737,19 @@ extern "C" fn objc2_ffi_cf_calendar_create_with_identifier(
 /// Creates a calendar.  The identifiers are the `kCF*Calendar` constants in CFLocale.h.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfcalendarcreatewithidentifier(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_calendar_create_with_identifier(
-  allocator : S,
-  identifier : S2,
+pub fn[S : @Objc2Runtime.IsCFType] cf_calendar_create_with_identifier(
+  allocator? : CFAllocator,
+  identifier : S,
 ) -> @Objc2Runtime.CFRetained[CFCalendar]? {
-  let allocator = allocator.as_cftype()
   let identifier = identifier.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_calendar_create_with_identifier(allocator, identifier),
+    objc2_ffi_cf_calendar_create_with_identifier(
+      objc2_allocator_raw, identifier,
+    ),
   )
 }
 
@@ -12682,7 +12951,7 @@ pub fn cf_calendar_get_time_range_of_unit(
 ///|
 #borrow(allocator, tmplate, locale)
 extern "C" fn objc2_ffi_cf_date_formatter_create_date_format_from_template(
-  allocator : CFType,
+  allocator : CFAllocator,
   tmplate : CFString,
   options : Int64,
   locale : CFLocale,
@@ -12690,17 +12959,20 @@ extern "C" fn objc2_ffi_cf_date_formatter_create_date_format_from_template(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdateformattercreatedateformatfromtemplate(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_date_formatter_create_date_format_from_template(
-  allocator : S,
-  tmplate : S2,
+pub fn[S : AsCFString] cf_date_formatter_create_date_format_from_template(
+  allocator? : CFAllocator,
+  tmplate : S,
   options : UInt64,
   locale : CFLocale,
 ) -> @Objc2Runtime.CFRetained[CFString]? {
-  let allocator = allocator.as_cftype()
   let tmplate = tmplate.as_cfstring()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_date_formatter_create_date_format_from_template(
-      allocator,
+      objc2_allocator_raw,
       tmplate,
       options.reinterpret_as_int64(),
       locale,
@@ -12720,20 +12992,23 @@ pub fn cf_date_formatter_get_type_id() -> UInt64 {
 ///|
 #borrow(allocator)
 extern "C" fn objc2_ffi_cf_date_formatter_create_iso8601_formatter(
-  allocator : CFType,
+  allocator : CFAllocator,
   format_options : Int64,
 ) -> CFDateFormatter = "CFDateFormatterCreateISO8601Formatter"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdateformattercreateiso8601formatter(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_date_formatter_create_iso8601_formatter(
-  allocator : S,
+pub fn cf_date_formatter_create_iso8601_formatter(
+  allocator? : CFAllocator,
   format_options : @Objc2Runtime.Bitflags[CFISO8601DateFormatOptions],
 ) -> @Objc2Runtime.CFRetained[CFDateFormatter]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_date_formatter_create_iso8601_formatter(
-      allocator,
+      objc2_allocator_raw,
       format_options.bits(),
     ),
   )
@@ -12742,7 +13017,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_date_formatter_create_iso8601_formatter(
 ///|
 #borrow(allocator, locale)
 extern "C" fn objc2_ffi_cf_date_formatter_create(
-  allocator : CFType,
+  allocator : CFAllocator,
   locale : CFLocale,
   date_style : Int64,
   time_style : Int64,
@@ -12750,16 +13025,19 @@ extern "C" fn objc2_ffi_cf_date_formatter_create(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdateformattercreate(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_date_formatter_create(
-  allocator : S,
+pub fn cf_date_formatter_create(
+  allocator? : CFAllocator,
   locale : CFLocale,
   date_style : CFDateFormatterStyle,
   time_style : CFDateFormatterStyle,
 ) -> @Objc2Runtime.CFRetained[CFDateFormatter]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_date_formatter_create(
-      allocator,
+      objc2_allocator_raw,
       locale,
       @Objc2Runtime.enum_to_i64(date_style),
       @Objc2Runtime.enum_to_i64(time_style),
@@ -12835,22 +13113,25 @@ pub fn[S : AsCFString] cf_date_formatter_set_format(
 ///|
 #borrow(allocator, formatter, date)
 extern "C" fn objc2_ffi_cf_date_formatter_create_string_with_date(
-  allocator : CFType,
+  allocator : CFAllocator,
   formatter : CFDateFormatter,
   date : CFDate,
 ) -> CFString = "CFDateFormatterCreateStringWithDate"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdateformattercreatestringwithdate(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_date_formatter_create_string_with_date(
-  allocator : S,
+pub fn cf_date_formatter_create_string_with_date(
+  allocator? : CFAllocator,
   formatter : CFDateFormatter,
   date : CFDate,
 ) -> @Objc2Runtime.CFRetained[CFString]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_date_formatter_create_string_with_date(
-      allocator, formatter, date,
+      objc2_allocator_raw, formatter, date,
     ),
   )
 }
@@ -12858,22 +13139,25 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_date_formatter_create_string_with_date(
 ///|
 #borrow(allocator, formatter)
 extern "C" fn objc2_ffi_cf_date_formatter_create_string_with_absolute_time(
-  allocator : CFType,
+  allocator : CFAllocator,
   formatter : CFDateFormatter,
   at : Double,
 ) -> CFString = "CFDateFormatterCreateStringWithAbsoluteTime"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdateformattercreatestringwithabsolutetime(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_date_formatter_create_string_with_absolute_time(
-  allocator : S,
+pub fn cf_date_formatter_create_string_with_absolute_time(
+  allocator? : CFAllocator,
   formatter : CFDateFormatter,
   at : Double,
 ) -> @Objc2Runtime.CFRetained[CFString]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_date_formatter_create_string_with_absolute_time(
-      allocator, formatter, at,
+      objc2_allocator_raw, formatter, at,
     ),
   )
 }
@@ -12881,22 +13165,25 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_date_formatter_create_string_with_absolute
 ///|
 #borrow(allocator, formatter, string)
 extern "C" fn objc2_ffi_cf_date_formatter_create_date_from_string(
-  allocator : CFType,
+  allocator : CFAllocator,
   formatter : CFDateFormatter,
   string : CFString,
 ) -> CFDate = "objc2_CFDateFormatterCreateDateFromString"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfdateformattercreatedatefromstring(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_date_formatter_create_date_from_string(
-  allocator : S,
+pub fn[S : AsCFString] cf_date_formatter_create_date_from_string(
+  allocator? : CFAllocator,
   formatter : CFDateFormatter,
-  string : S2,
+  string : S,
 ) -> (CFDate, CFRange) {
-  let allocator = allocator.as_cftype()
   let string = string.as_cfstring()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   let objc2_r = objc2_ffi_cf_date_formatter_create_date_from_string(
-    allocator, formatter, string,
+    objc2_allocator_raw, formatter, string,
   )
   (
     objc2_r,
@@ -13004,22 +13291,25 @@ pub fn cf_number_get_type_id() -> UInt64 {
 ///|
 #borrow(allocator, value_ptr)
 extern "C" fn objc2_ffi_cf_number_create(
-  allocator : CFType,
+  allocator : CFAllocator,
   the_type : Int64,
   value_ptr : @Objc2Runtime.Ptr,
 ) -> CFNumber = "CFNumberCreate"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumbercreate(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_number_create(
-  allocator : S,
+pub fn cf_number_create(
+  allocator? : CFAllocator,
   the_type : CFNumberType,
   value_ptr : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[CFNumber]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_number_create(
-      allocator,
+      objc2_allocator_raw,
       @Objc2Runtime.enum_to_i64(the_type),
       value_ptr,
     ),
@@ -13103,22 +13393,25 @@ pub fn cf_number_formatter_get_type_id() -> UInt64 {
 ///|
 #borrow(allocator, locale)
 extern "C" fn objc2_ffi_cf_number_formatter_create(
-  allocator : CFType,
+  allocator : CFAllocator,
   locale : CFLocale,
   style : Int64,
 ) -> CFNumberFormatter = "CFNumberFormatterCreate"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformattercreate(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_number_formatter_create(
-  allocator : S,
+pub fn cf_number_formatter_create(
+  allocator? : CFAllocator,
   locale : CFLocale,
   style : CFNumberFormatterStyle,
 ) -> @Objc2Runtime.CFRetained[CFNumberFormatter]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_number_formatter_create(
-      allocator,
+      objc2_allocator_raw,
       locale,
       @Objc2Runtime.enum_to_i64(style),
     ),
@@ -13176,22 +13469,25 @@ pub fn[S : AsCFString] cf_number_formatter_set_format(
 ///|
 #borrow(allocator, formatter, number)
 extern "C" fn objc2_ffi_cf_number_formatter_create_string_with_number(
-  allocator : CFType,
+  allocator : CFAllocator,
   formatter : CFNumberFormatter,
   number : CFNumber,
 ) -> CFString = "CFNumberFormatterCreateStringWithNumber"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformattercreatestringwithnumber(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_number_formatter_create_string_with_number(
-  allocator : S,
+pub fn cf_number_formatter_create_string_with_number(
+  allocator? : CFAllocator,
   formatter : CFNumberFormatter,
   number : CFNumber,
 ) -> @Objc2Runtime.CFRetained[CFString]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_number_formatter_create_string_with_number(
-      allocator, formatter, number,
+      objc2_allocator_raw, formatter, number,
     ),
   )
 }
@@ -13199,7 +13495,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_number_formatter_create_string_with_number
 ///|
 #borrow(allocator, formatter, value_ptr)
 extern "C" fn objc2_ffi_cf_number_formatter_create_string_with_value(
-  allocator : CFType,
+  allocator : CFAllocator,
   formatter : CFNumberFormatter,
   number_type : Int64,
   value_ptr : @Objc2Runtime.Ptr,
@@ -13207,16 +13503,19 @@ extern "C" fn objc2_ffi_cf_number_formatter_create_string_with_value(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformattercreatestringwithvalue(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_number_formatter_create_string_with_value(
-  allocator : S,
+pub fn cf_number_formatter_create_string_with_value(
+  allocator? : CFAllocator,
   formatter : CFNumberFormatter,
   number_type : CFNumberType,
   value_ptr : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[CFString]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_number_formatter_create_string_with_value(
-      allocator,
+      objc2_allocator_raw,
       formatter,
       @Objc2Runtime.enum_to_i64(number_type),
       value_ptr,
@@ -13227,7 +13526,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_number_formatter_create_string_with_value(
 ///|
 #borrow(allocator, formatter, string)
 extern "C" fn objc2_ffi_cf_number_formatter_create_number_from_string(
-  allocator : CFType,
+  allocator : CFAllocator,
   formatter : CFNumberFormatter,
   string : CFString,
   options : Int64,
@@ -13235,16 +13534,19 @@ extern "C" fn objc2_ffi_cf_number_formatter_create_number_from_string(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfnumberformattercreatenumberfromstring(_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_number_formatter_create_number_from_string(
-  allocator : S,
+pub fn[S : AsCFString] cf_number_formatter_create_number_from_string(
+  allocator? : CFAllocator,
   formatter : CFNumberFormatter,
-  string : S2,
+  string : S,
   options : UInt64,
 ) -> (CFNumber, CFRange) {
-  let allocator = allocator.as_cftype()
   let string = string.as_cfstring()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   let objc2_r = objc2_ffi_cf_number_formatter_create_number_from_string(
-    allocator,
+    objc2_allocator_raw,
     formatter,
     string,
     options.reinterpret_as_int64(),
@@ -13717,7 +14019,7 @@ pub fn cfurl_get_type_id() -> UInt64 {
 ///|
 #borrow(allocator, url_bytes, base_url)
 extern "C" fn objc2_ffi_cfurl_create_with_bytes(
-  allocator : CFType,
+  allocator : CFAllocator,
   url_bytes : Bytes,
   length : Int64,
   encoding : Int32,
@@ -13726,17 +14028,20 @@ extern "C" fn objc2_ffi_cfurl_create_with_bytes(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlcreatewithbytes(_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cfurl_create_with_bytes(
-  allocator : S,
+pub fn cfurl_create_with_bytes(
+  allocator? : CFAllocator,
   url_bytes : Bytes,
   length : Int64,
   encoding : UInt32,
   base_url : CFURL,
 ) -> @Objc2Runtime.CFRetained[CFURL]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cfurl_create_with_bytes(
-      allocator,
+      objc2_allocator_raw,
       url_bytes,
       length,
       encoding.reinterpret_as_int(),
@@ -13748,7 +14053,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cfurl_create_with_bytes(
 ///|
 #borrow(allocator, url)
 extern "C" fn objc2_ffi_cfurl_create_data(
-  allocator : CFType,
+  allocator : CFAllocator,
   url : CFURL,
   encoding : Int32,
   escape_whitespace : Bool,
@@ -13756,16 +14061,19 @@ extern "C" fn objc2_ffi_cfurl_create_data(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlcreatedata(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cfurl_create_data(
-  allocator : S,
+pub fn cfurl_create_data(
+  allocator? : CFAllocator,
   url : CFURL,
   encoding : UInt32,
   escape_whitespace : Bool,
 ) -> @Objc2Runtime.CFRetained[CFData]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cfurl_create_data(
-      allocator,
+      objc2_allocator_raw,
       url,
       encoding.reinterpret_as_int(),
       escape_whitespace,
@@ -13776,29 +14084,34 @@ pub fn[S : @Objc2Runtime.IsCFType] cfurl_create_data(
 ///|
 #borrow(allocator, url_string, base_url)
 extern "C" fn objc2_ffi_cfurl_create_with_string(
-  allocator : CFType,
+  allocator : CFAllocator,
   url_string : CFString,
   base_url : CFURL,
 ) -> CFURL = "CFURLCreateWithString"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlcreatewithstring(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cfurl_create_with_string(
-  allocator : S,
-  url_string : S2,
+pub fn[S : AsCFString] cfurl_create_with_string(
+  allocator? : CFAllocator,
+  url_string : S,
   base_url : CFURL,
 ) -> @Objc2Runtime.CFRetained[CFURL]? {
-  let allocator = allocator.as_cftype()
   let url_string = url_string.as_cfstring()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cfurl_create_with_string(allocator, url_string, base_url),
+    objc2_ffi_cfurl_create_with_string(
+      objc2_allocator_raw, url_string, base_url,
+    ),
   )
 }
 
 ///|
 #borrow(alloc, relative_url_bytes, base_url)
 extern "C" fn objc2_ffi_cfurl_create_absolute_url_with_bytes(
-  alloc : CFType,
+  alloc : CFAllocator,
   relative_url_bytes : Bytes,
   length : Int64,
   encoding : Int32,
@@ -13808,18 +14121,21 @@ extern "C" fn objc2_ffi_cfurl_create_absolute_url_with_bytes(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlcreateabsoluteurlwithbytes(_:_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cfurl_create_absolute_url_with_bytes(
-  alloc : S,
+pub fn cfurl_create_absolute_url_with_bytes(
+  allocator? : CFAllocator,
   relative_url_bytes : Bytes,
   length : Int64,
   encoding : UInt32,
   base_url : CFURL,
   use_compatibility_mode : Bool,
 ) -> @Objc2Runtime.CFRetained[CFURL]? {
-  let alloc = alloc.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cfurl_create_absolute_url_with_bytes(
-      alloc,
+      objc2_allocator_raw,
       relative_url_bytes,
       length,
       encoding.reinterpret_as_int(),
@@ -13832,7 +14148,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cfurl_create_absolute_url_with_bytes(
 ///|
 #borrow(allocator, file_path)
 extern "C" fn objc2_ffi_cfurl_create_with_file_system_path(
-  allocator : CFType,
+  allocator : CFAllocator,
   file_path : CFString,
   path_style : Int64,
   is_directory : Bool,
@@ -13840,17 +14156,20 @@ extern "C" fn objc2_ffi_cfurl_create_with_file_system_path(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlcreatewithfilesystempath(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cfurl_create_with_file_system_path(
-  allocator : S,
-  file_path : S2,
+pub fn[S : AsCFString] cfurl_create_with_file_system_path(
+  allocator? : CFAllocator,
+  file_path : S,
   path_style : CFURLPathStyle,
   is_directory : Bool,
 ) -> @Objc2Runtime.CFRetained[CFURL]? {
-  let allocator = allocator.as_cftype()
   let file_path = file_path.as_cfstring()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cfurl_create_with_file_system_path(
-      allocator,
+      objc2_allocator_raw,
       file_path,
       @Objc2Runtime.enum_to_i64(path_style),
       is_directory,
@@ -13861,7 +14180,7 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cfurl_create_with_file_syste
 ///|
 #borrow(allocator, buffer)
 extern "C" fn objc2_ffi_cfurl_create_from_file_system_representation(
-  allocator : CFType,
+  allocator : CFAllocator,
   buffer : Bytes,
   buf_len : Int64,
   is_directory : Bool,
@@ -13869,16 +14188,19 @@ extern "C" fn objc2_ffi_cfurl_create_from_file_system_representation(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlcreatefromfilesystemrepresentation(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cfurl_create_from_file_system_representation(
-  allocator : S,
+pub fn cfurl_create_from_file_system_representation(
+  allocator? : CFAllocator,
   buffer : Bytes,
   buf_len : Int64,
   is_directory : Bool,
 ) -> @Objc2Runtime.CFRetained[CFURL]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cfurl_create_from_file_system_representation(
-      allocator, buffer, buf_len, is_directory,
+      objc2_allocator_raw, buffer, buf_len, is_directory,
     ),
   )
 }
@@ -13886,7 +14208,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cfurl_create_from_file_system_representation(
 ///|
 #borrow(allocator, file_path, base_url)
 extern "C" fn objc2_ffi_cfurl_create_with_file_system_path_relative_to_base(
-  allocator : CFType,
+  allocator : CFAllocator,
   file_path : CFString,
   path_style : Int64,
   is_directory : Bool,
@@ -13895,18 +14217,21 @@ extern "C" fn objc2_ffi_cfurl_create_with_file_system_path_relative_to_base(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlcreatewithfilesystempathrelativetobase(_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cfurl_create_with_file_system_path_relative_to_base(
-  allocator : S,
-  file_path : S2,
+pub fn[S : AsCFString] cfurl_create_with_file_system_path_relative_to_base(
+  allocator? : CFAllocator,
+  file_path : S,
   path_style : CFURLPathStyle,
   is_directory : Bool,
   base_url : CFURL,
 ) -> @Objc2Runtime.CFRetained[CFURL]? {
-  let allocator = allocator.as_cftype()
   let file_path = file_path.as_cfstring()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cfurl_create_with_file_system_path_relative_to_base(
-      allocator,
+      objc2_allocator_raw,
       file_path,
       @Objc2Runtime.enum_to_i64(path_style),
       is_directory,
@@ -13918,7 +14243,7 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cfurl_create_with_file_syste
 ///|
 #borrow(allocator, buffer, base_url)
 extern "C" fn objc2_ffi_cfurl_create_from_file_system_representation_relative_to_base(
-  allocator : CFType,
+  allocator : CFAllocator,
   buffer : Bytes,
   buf_len : Int64,
   is_directory : Bool,
@@ -13927,17 +14252,20 @@ extern "C" fn objc2_ffi_cfurl_create_from_file_system_representation_relative_to
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlcreatefromfilesystemrepresentationrelativetobase(_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cfurl_create_from_file_system_representation_relative_to_base(
-  allocator : S,
+pub fn cfurl_create_from_file_system_representation_relative_to_base(
+  allocator? : CFAllocator,
   buffer : Bytes,
   buf_len : Int64,
   is_directory : Bool,
   base_url : CFURL,
 ) -> @Objc2Runtime.CFRetained[CFURL]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cfurl_create_from_file_system_representation_relative_to_base(
-      allocator, buffer, buf_len, is_directory, base_url,
+      objc2_allocator_raw, buffer, buf_len, is_directory, base_url,
     ),
   )
 }
@@ -14193,7 +14521,7 @@ pub fn cfurl_copy_path_extension(
 ///|
 #borrow(allocator, url, path_component)
 extern "C" fn objc2_ffi_cfurl_create_copy_appending_path_component(
-  allocator : CFType,
+  allocator : CFAllocator,
   url : CFURL,
   path_component : CFString,
   is_directory : Bool,
@@ -14201,17 +14529,20 @@ extern "C" fn objc2_ffi_cfurl_create_copy_appending_path_component(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlcreatecopyappendingpathcomponent(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cfurl_create_copy_appending_path_component(
-  allocator : S,
+pub fn[S : AsCFString] cfurl_create_copy_appending_path_component(
+  allocator? : CFAllocator,
   url : CFURL,
-  path_component : S2,
+  path_component : S,
   is_directory : Bool,
 ) -> @Objc2Runtime.CFRetained[CFURL]? {
-  let allocator = allocator.as_cftype()
   let path_component = path_component.as_cfstring()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cfurl_create_copy_appending_path_component(
-      allocator, url, path_component, is_directory,
+      objc2_allocator_raw, url, path_component, is_directory,
     ),
   )
 }
@@ -14219,42 +14550,50 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cfurl_create_copy_appending_
 ///|
 #borrow(allocator, url)
 extern "C" fn objc2_ffi_cfurl_create_copy_deleting_last_path_component(
-  allocator : CFType,
+  allocator : CFAllocator,
   url : CFURL,
 ) -> CFURL = "CFURLCreateCopyDeletingLastPathComponent"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlcreatecopydeletinglastpathcomponent(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cfurl_create_copy_deleting_last_path_component(
-  allocator : S,
+pub fn cfurl_create_copy_deleting_last_path_component(
+  allocator? : CFAllocator,
   url : CFURL,
 ) -> @Objc2Runtime.CFRetained[CFURL]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cfurl_create_copy_deleting_last_path_component(allocator, url),
+    objc2_ffi_cfurl_create_copy_deleting_last_path_component(
+      objc2_allocator_raw, url,
+    ),
   )
 }
 
 ///|
 #borrow(allocator, url, extension)
 extern "C" fn objc2_ffi_cfurl_create_copy_appending_path_extension(
-  allocator : CFType,
+  allocator : CFAllocator,
   url : CFURL,
   extension : CFString,
 ) -> CFURL = "CFURLCreateCopyAppendingPathExtension"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlcreatecopyappendingpathextension(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cfurl_create_copy_appending_path_extension(
-  allocator : S,
+pub fn[S : AsCFString] cfurl_create_copy_appending_path_extension(
+  allocator? : CFAllocator,
   url : CFURL,
-  extension : S2,
+  extension : S,
 ) -> @Objc2Runtime.CFRetained[CFURL]? {
-  let allocator = allocator.as_cftype()
   let extension = extension.as_cfstring()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cfurl_create_copy_appending_path_extension(
-      allocator, url, extension,
+      objc2_allocator_raw, url, extension,
     ),
   )
 }
@@ -14262,19 +14601,24 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cfurl_create_copy_appending_
 ///|
 #borrow(allocator, url)
 extern "C" fn objc2_ffi_cfurl_create_copy_deleting_path_extension(
-  allocator : CFType,
+  allocator : CFAllocator,
   url : CFURL,
 ) -> CFURL = "CFURLCreateCopyDeletingPathExtension"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlcreatecopydeletingpathextension(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cfurl_create_copy_deleting_path_extension(
-  allocator : S,
+pub fn cfurl_create_copy_deleting_path_extension(
+  allocator? : CFAllocator,
   url : CFURL,
 ) -> @Objc2Runtime.CFRetained[CFURL]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cfurl_create_copy_deleting_path_extension(allocator, url),
+    objc2_ffi_cfurl_create_copy_deleting_path_extension(
+      objc2_allocator_raw, url,
+    ),
   )
 }
 
@@ -14313,24 +14657,27 @@ pub fn cfurl_get_byte_range_for_component(
 ///|
 #borrow(allocator, original_string, characters_to_leave_escaped)
 extern "C" fn objc2_ffi_cfurl_create_string_by_replacing_percent_escapes(
-  allocator : CFType,
+  allocator : CFAllocator,
   original_string : CFString,
   characters_to_leave_escaped : CFString,
 ) -> CFString = "CFURLCreateStringByReplacingPercentEscapes"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlcreatestringbyreplacingpercentescapes(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString, S3 : AsCFString] cfurl_create_string_by_replacing_percent_escapes(
-  allocator : S,
-  original_string : S2,
-  characters_to_leave_escaped : S3,
+pub fn[S : AsCFString, S2 : AsCFString] cfurl_create_string_by_replacing_percent_escapes(
+  allocator? : CFAllocator,
+  original_string : S,
+  characters_to_leave_escaped : S2,
 ) -> @Objc2Runtime.CFRetained[CFString]? {
-  let allocator = allocator.as_cftype()
   let original_string = original_string.as_cfstring()
   let characters_to_leave_escaped = characters_to_leave_escaped.as_cfstring()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cfurl_create_string_by_replacing_percent_escapes(
-      allocator, original_string, characters_to_leave_escaped,
+      objc2_allocator_raw, original_string, characters_to_leave_escaped,
     ),
   )
 }
@@ -14338,7 +14685,7 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString, S3 : AsCFString] cfurl_creat
 ///|
 #borrow(allocator, orig_string, chars_to_leave_escaped)
 extern "C" fn objc2_ffi_cfurl_create_string_by_replacing_percent_escapes_using_encoding(
-  allocator : CFType,
+  allocator : CFAllocator,
   orig_string : CFString,
   chars_to_leave_escaped : CFString,
   encoding : Int32,
@@ -14348,18 +14695,21 @@ extern "C" fn objc2_ffi_cfurl_create_string_by_replacing_percent_escapes_using_e
 /// Deprecated: macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlcreatestringbyreplacingpercentescapesusingencoding(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString, S3 : AsCFString] cfurl_create_string_by_replacing_percent_escapes_using_encoding(
-  allocator : S,
-  orig_string : S2,
-  chars_to_leave_escaped : S3,
+pub fn[S : AsCFString, S2 : AsCFString] cfurl_create_string_by_replacing_percent_escapes_using_encoding(
+  allocator? : CFAllocator,
+  orig_string : S,
+  chars_to_leave_escaped : S2,
   encoding : UInt32,
 ) -> @Objc2Runtime.CFRetained[CFString]? {
-  let allocator = allocator.as_cftype()
   let orig_string = orig_string.as_cfstring()
   let chars_to_leave_escaped = chars_to_leave_escaped.as_cfstring()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cfurl_create_string_by_replacing_percent_escapes_using_encoding(
-      allocator,
+      objc2_allocator_raw,
       orig_string,
       chars_to_leave_escaped,
       encoding.reinterpret_as_int(),
@@ -14370,7 +14720,7 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString, S3 : AsCFString] cfurl_creat
 ///|
 #borrow(allocator, original_string, characters_to_leave_unescaped, legal_url_characters_to_be_escaped)
 extern "C" fn objc2_ffi_cfurl_create_string_by_adding_percent_escapes(
-  allocator : CFType,
+  allocator : CFAllocator,
   original_string : CFString,
   characters_to_leave_unescaped : CFString,
   legal_url_characters_to_be_escaped : CFString,
@@ -14381,25 +14731,23 @@ extern "C" fn objc2_ffi_cfurl_create_string_by_adding_percent_escapes(
 /// Deprecated: macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlcreatestringbyaddingpercentescapes(_:_:_:_:_:)
-pub fn[
-  S : @Objc2Runtime.IsCFType,
-  S2 : AsCFString,
-  S3 : AsCFString,
-  S4 : AsCFString,
-] cfurl_create_string_by_adding_percent_escapes(
-  allocator : S,
-  original_string : S2,
-  characters_to_leave_unescaped : S3,
-  legal_url_characters_to_be_escaped : S4,
+pub fn[S : AsCFString, S2 : AsCFString, S3 : AsCFString] cfurl_create_string_by_adding_percent_escapes(
+  allocator? : CFAllocator,
+  original_string : S,
+  characters_to_leave_unescaped : S2,
+  legal_url_characters_to_be_escaped : S3,
   encoding : UInt32,
 ) -> @Objc2Runtime.CFRetained[CFString]? {
-  let allocator = allocator.as_cftype()
   let original_string = original_string.as_cfstring()
   let characters_to_leave_unescaped = characters_to_leave_unescaped.as_cfstring()
   let legal_url_characters_to_be_escaped = legal_url_characters_to_be_escaped.as_cfstring()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cfurl_create_string_by_adding_percent_escapes(
-      allocator,
+      objc2_allocator_raw,
       original_string,
       characters_to_leave_unescaped,
       legal_url_characters_to_be_escaped,
@@ -14416,18 +14764,22 @@ pub extern "C" fn cfurl_is_file_reference_url(url : CFURL) -> Bool = "CFURLIsFil
 ///|
 #borrow(allocator, url)
 extern "C" fn objc2_ffi_cfurl_create_file_reference_url(
-  allocator : CFType,
+  allocator : CFAllocator,
   url : CFURL,
 ) -> CFURL = "objc2_CFURLCreateFileReferenceURL"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlcreatefilereferenceurl(_:_:_:)
 fn objc2_ce_cfurl_create_file_reference_url(
-  allocator : CFType,
+  allocator? : CFAllocator,
   url : CFURL,
 ) -> @Objc2Runtime.CFRetained[CFURL]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cfurl_create_file_reference_url(allocator, url),
+    objc2_ffi_cfurl_create_file_reference_url(objc2_allocator_raw, url),
   )
 }
 
@@ -14435,12 +14787,11 @@ fn objc2_ce_cfurl_create_file_reference_url(
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlcreatefilereferenceurl(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @Objc2Runtime.IsCFType] cfurl_create_file_reference_url(
-  allocator : S,
+pub fn cfurl_create_file_reference_url(
+  allocator? : CFAllocator,
   url : CFURL,
 ) -> @Objc2Runtime.CFRetained[CFURL]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
-  let objc2_v = objc2_ce_cfurl_create_file_reference_url(allocator, url)
+  let objc2_v = objc2_ce_cfurl_create_file_reference_url(allocator?, url)
   @Objc2Runtime.check_cferror()
   objc2_v
 }
@@ -14448,18 +14799,22 @@ pub fn[S : @Objc2Runtime.IsCFType] cfurl_create_file_reference_url(
 ///|
 #borrow(allocator, url)
 extern "C" fn objc2_ffi_cfurl_create_file_path_url(
-  allocator : CFType,
+  allocator : CFAllocator,
   url : CFURL,
 ) -> CFURL = "objc2_CFURLCreateFilePathURL"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlcreatefilepathurl(_:_:_:)
 fn objc2_ce_cfurl_create_file_path_url(
-  allocator : CFType,
+  allocator? : CFAllocator,
   url : CFURL,
 ) -> @Objc2Runtime.CFRetained[CFURL]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cfurl_create_file_path_url(allocator, url),
+    objc2_ffi_cfurl_create_file_path_url(objc2_allocator_raw, url),
   )
 }
 
@@ -14467,12 +14822,11 @@ fn objc2_ce_cfurl_create_file_path_url(
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlcreatefilepathurl(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @Objc2Runtime.IsCFType] cfurl_create_file_path_url(
-  allocator : S,
+pub fn cfurl_create_file_path_url(
+  allocator? : CFAllocator,
   url : CFURL,
 ) -> @Objc2Runtime.CFRetained[CFURL]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
-  let objc2_v = objc2_ce_cfurl_create_file_path_url(allocator, url)
+  let objc2_v = objc2_ce_cfurl_create_file_path_url(allocator?, url)
   @Objc2Runtime.check_cferror()
   objc2_v
 }
@@ -14642,7 +14996,7 @@ pub fn cfurl_resource_is_reachable(
 ///|
 #borrow(allocator, url, resource_properties_to_include, relative_to_url)
 extern "C" fn objc2_ffi_cfurl_create_bookmark_data(
-  allocator : CFType,
+  allocator : CFAllocator,
   url : CFURL,
   options : Int64,
   resource_properties_to_include : CFArray,
@@ -14652,15 +15006,19 @@ extern "C" fn objc2_ffi_cfurl_create_bookmark_data(
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlcreatebookmarkdata(_:_:_:_:_:_:)
 fn objc2_ce_cfurl_create_bookmark_data(
-  allocator : CFType,
+  allocator? : CFAllocator,
   url : CFURL,
   options : @Objc2Runtime.Bitflags[CFURLBookmarkCreationOptions],
   resource_properties_to_include : CFArray,
   relative_to_url : CFURL,
 ) -> @Objc2Runtime.CFRetained[CFData]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cfurl_create_bookmark_data(
-      allocator,
+      objc2_allocator_raw,
       url,
       options.bits(),
       resource_properties_to_include,
@@ -14673,17 +15031,20 @@ fn objc2_ce_cfurl_create_bookmark_data(
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlcreatebookmarkdata(_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFArray] cfurl_create_bookmark_data(
-  allocator : S,
+pub fn[S : AsCFArray] cfurl_create_bookmark_data(
+  allocator? : CFAllocator,
   url : CFURL,
   options : @Objc2Runtime.Bitflags[CFURLBookmarkCreationOptions],
-  resource_properties_to_include : S2,
+  resource_properties_to_include : S,
   relative_to_url : CFURL,
 ) -> @Objc2Runtime.CFRetained[CFData]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let resource_properties_to_include = resource_properties_to_include.as_cfarray()
   let objc2_v = objc2_ce_cfurl_create_bookmark_data(
-    allocator, url, options, resource_properties_to_include, relative_to_url,
+    allocator?,
+    url,
+    options,
+    resource_properties_to_include,
+    relative_to_url,
   )
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -14692,7 +15053,7 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFArray] cfurl_create_bookmark_data(
 ///|
 #borrow(allocator, bookmark, relative_to_url, resource_properties_to_include)
 extern "C" fn objc2_ffi_cfurl_create_by_resolving_bookmark_data(
-  allocator : CFType,
+  allocator : CFAllocator,
   bookmark : CFData,
   options : Int64,
   relative_to_url : CFURL,
@@ -14702,14 +15063,18 @@ extern "C" fn objc2_ffi_cfurl_create_by_resolving_bookmark_data(
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlcreatebyresolvingbookmarkdata(_:_:_:_:_:_:_:)
 fn objc2_ce_cfurl_create_by_resolving_bookmark_data(
-  allocator : CFType,
+  allocator? : CFAllocator,
   bookmark : CFData,
   options : @Objc2Runtime.Bitflags[CFURLBookmarkResolutionOptions],
   relative_to_url : CFURL,
   resource_properties_to_include : CFArray,
 ) -> (CFURL, Bool) {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   let objc2_r = objc2_ffi_cfurl_create_by_resolving_bookmark_data(
-    allocator,
+    objc2_allocator_raw,
     bookmark,
     options.bits(),
     relative_to_url,
@@ -14722,18 +15087,21 @@ fn objc2_ce_cfurl_create_by_resolving_bookmark_data(
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlcreatebyresolvingbookmarkdata(_:_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFData, S3 : AsCFArray] cfurl_create_by_resolving_bookmark_data(
-  allocator : S,
-  bookmark : S2,
+pub fn[S : AsCFData, S2 : AsCFArray] cfurl_create_by_resolving_bookmark_data(
+  allocator? : CFAllocator,
+  bookmark : S,
   options : @Objc2Runtime.Bitflags[CFURLBookmarkResolutionOptions],
   relative_to_url : CFURL,
-  resource_properties_to_include : S3,
+  resource_properties_to_include : S2,
 ) -> (CFURL, Bool) raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let bookmark = bookmark.as_cfdata()
   let resource_properties_to_include = resource_properties_to_include.as_cfarray()
   let objc2_v = objc2_ce_cfurl_create_by_resolving_bookmark_data(
-    allocator, bookmark, options, relative_to_url, resource_properties_to_include,
+    allocator?,
+    bookmark,
+    options,
+    relative_to_url,
+    resource_properties_to_include,
   )
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -14742,24 +15110,27 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFData, S3 : AsCFArray] cfurl_create_b
 ///|
 #borrow(allocator, resource_properties_to_return, bookmark)
 extern "C" fn objc2_ffi_cfurl_create_resource_properties_for_keys_from_bookmark_data(
-  allocator : CFType,
+  allocator : CFAllocator,
   resource_properties_to_return : CFArray,
   bookmark : CFData,
 ) -> CFDictionary = "CFURLCreateResourcePropertiesForKeysFromBookmarkData"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlcreateresourcepropertiesforkeysfrombookmarkdata(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFArray, S3 : AsCFData] cfurl_create_resource_properties_for_keys_from_bookmark_data(
-  allocator : S,
-  resource_properties_to_return : S2,
-  bookmark : S3,
+pub fn[S : AsCFArray, S2 : AsCFData] cfurl_create_resource_properties_for_keys_from_bookmark_data(
+  allocator? : CFAllocator,
+  resource_properties_to_return : S,
+  bookmark : S2,
 ) -> @Objc2Runtime.CFRetained[CFDictionary]? {
-  let allocator = allocator.as_cftype()
   let resource_properties_to_return = resource_properties_to_return.as_cfarray()
   let bookmark = bookmark.as_cfdata()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cfurl_create_resource_properties_for_keys_from_bookmark_data(
-      allocator, resource_properties_to_return, bookmark,
+      objc2_allocator_raw, resource_properties_to_return, bookmark,
     ),
   )
 }
@@ -14767,24 +15138,27 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFArray, S3 : AsCFData] cfurl_create_r
 ///|
 #borrow(allocator, resource_property_key, bookmark)
 extern "C" fn objc2_ffi_cfurl_create_resource_property_for_key_from_bookmark_data(
-  allocator : CFType,
+  allocator : CFAllocator,
   resource_property_key : CFString,
   bookmark : CFData,
 ) -> CFType = "CFURLCreateResourcePropertyForKeyFromBookmarkData"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlcreateresourcepropertyforkeyfrombookmarkdata(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString, S3 : AsCFData] cfurl_create_resource_property_for_key_from_bookmark_data(
-  allocator : S,
-  resource_property_key : S2,
-  bookmark : S3,
+pub fn[S : AsCFString, S2 : AsCFData] cfurl_create_resource_property_for_key_from_bookmark_data(
+  allocator? : CFAllocator,
+  resource_property_key : S,
+  bookmark : S2,
 ) -> @Objc2Runtime.CFRetained[CFType]? {
-  let allocator = allocator.as_cftype()
   let resource_property_key = resource_property_key.as_cfstring()
   let bookmark = bookmark.as_cfdata()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cfurl_create_resource_property_for_key_from_bookmark_data(
-      allocator, resource_property_key, bookmark,
+      objc2_allocator_raw, resource_property_key, bookmark,
     ),
   )
 }
@@ -14792,18 +15166,24 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString, S3 : AsCFData] cfurl_create_
 ///|
 #borrow(allocator, file_url)
 extern "C" fn objc2_ffi_cfurl_create_bookmark_data_from_file(
-  allocator : CFType,
+  allocator : CFAllocator,
   file_url : CFURL,
 ) -> CFData = "objc2_CFURLCreateBookmarkDataFromFile"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlcreatebookmarkdatafromfile(_:_:_:)
 fn objc2_ce_cfurl_create_bookmark_data_from_file(
-  allocator : CFType,
+  allocator? : CFAllocator,
   file_url : CFURL,
 ) -> @Objc2Runtime.CFRetained[CFData]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cfurl_create_bookmark_data_from_file(allocator, file_url),
+    objc2_ffi_cfurl_create_bookmark_data_from_file(
+      objc2_allocator_raw, file_url,
+    ),
   )
 }
 
@@ -14811,13 +15191,13 @@ fn objc2_ce_cfurl_create_bookmark_data_from_file(
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlcreatebookmarkdatafromfile(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @Objc2Runtime.IsCFType] cfurl_create_bookmark_data_from_file(
-  allocator : S,
+pub fn cfurl_create_bookmark_data_from_file(
+  allocator? : CFAllocator,
   file_url : CFURL,
 ) -> @Objc2Runtime.CFRetained[CFData]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_ce_cfurl_create_bookmark_data_from_file(
-    allocator, file_url,
+    allocator?,
+    file_url,
   )
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -14865,7 +15245,7 @@ pub fn[S : AsCFData] cfurl_write_bookmark_data_to_file(
 ///|
 #borrow(allocator_ref, alias_record_data_ref)
 extern "C" fn objc2_ffi_cfurl_create_bookmark_data_from_alias_record(
-  allocator_ref : CFType,
+  allocator_ref : CFAllocator,
   alias_record_data_ref : CFData,
 ) -> CFData = "objc2_CFURLCreateBookmarkDataFromAliasRecord"
 
@@ -14873,18 +15253,21 @@ extern "C" fn objc2_ffi_cfurl_create_bookmark_data_from_alias_record(
 /// Deprecated: macOS 11.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlcreatebookmarkdatafromaliasrecord(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFData] cfurl_create_bookmark_data_from_alias_record(
-  allocator_ref : S,
-  alias_record_data_ref : S2,
+pub fn[S : AsCFData] cfurl_create_bookmark_data_from_alias_record(
+  allocator_ref? : CFAllocator,
+  alias_record_data_ref : S,
 ) -> @Objc2Runtime.CFRetained[CFData]? raise @Objc2Runtime.CocoaError {
-  let allocator_ref = allocator_ref.as_cftype()
   let alias_record_data_ref = alias_record_data_ref.as_cfdata()
   @Objc2Runtime.require_symbol(
     "cfurl_create_bookmark_data_from_alias_record", b"CFURLCreateBookmarkDataFromAliasRecord",
   )
+  let objc2_allocator_ref_raw = match allocator_ref {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cfurl_create_bookmark_data_from_alias_record(
-      allocator_ref, alias_record_data_ref,
+      objc2_allocator_ref_raw, alias_record_data_ref,
     ),
   )
 }
@@ -15239,21 +15622,24 @@ pub fn cf_run_loop_source_get_type_id() -> UInt64 {
 ///|
 #borrow(allocator, context)
 extern "C" fn objc2_ffi_cf_run_loop_source_create(
-  allocator : CFType,
+  allocator : CFAllocator,
   order : Int64,
   context : @Objc2Runtime.Ptr,
 ) -> CFRunLoopSource = "CFRunLoopSourceCreate"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfrunloopsourcecreate(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_source_create(
-  allocator : S,
+pub fn cf_run_loop_source_create(
+  allocator? : CFAllocator,
   order : Int64,
   context : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[CFRunLoopSource]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_run_loop_source_create(allocator, order, context),
+    objc2_ffi_cf_run_loop_source_create(objc2_allocator_raw, order, context),
   )
 }
 
@@ -15301,7 +15687,7 @@ pub fn cf_run_loop_observer_get_type_id() -> UInt64 {
 ///|
 #borrow(allocator, callout, context)
 extern "C" fn objc2_ffi_cf_run_loop_observer_create(
-  allocator : CFType,
+  allocator : CFAllocator,
   activities : Int64,
   repeats : Bool,
   order : Int64,
@@ -15311,18 +15697,21 @@ extern "C" fn objc2_ffi_cf_run_loop_observer_create(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfrunloopobservercreate(_:_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_observer_create(
-  allocator : S,
+pub fn cf_run_loop_observer_create(
+  allocator? : CFAllocator,
   activities : UInt64,
   repeats : Bool,
   order : Int64,
   callout : @Objc2Runtime.Ptr,
   context : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[CFRunLoopObserver]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_run_loop_observer_create(
-      allocator,
+      objc2_allocator_raw,
       activities.reinterpret_as_int64(),
       repeats,
       order,
@@ -15334,16 +15723,15 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_observer_create(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfrunloopobservercreatewithhandler(_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_observer_create_with_handler(
-  allocator : S,
+pub fn cf_run_loop_observer_create_with_handler(
+  allocator? : CFAllocator,
   activities : UInt64,
   repeats : Bool,
   order : Int64,
   block : (CFRunLoopObserver, @Objc2Runtime.Bitflags[CFRunLoopActivity]) -> Unit,
 ) -> @Objc2Runtime.CFRetained[CFRunLoopObserver]? {
-  let allocator = allocator.as_cftype()
   cf_run_loop_observer_create_with_handler_raw(
-    allocator,
+    allocator?,
     activities,
     repeats,
     order,
@@ -15356,7 +15744,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_observer_create_with_handler(
 ///|
 #borrow(allocator, block)
 extern "C" fn objc2_ffi_cf_run_loop_observer_create_with_handler(
-  allocator : CFType,
+  allocator : CFAllocator,
   activities : Int64,
   repeats : Bool,
   order : Int64,
@@ -15366,17 +15754,20 @@ extern "C" fn objc2_ffi_cf_run_loop_observer_create_with_handler(
 ///|
 /// Raw form of `cf_run_loop_observer_create_with_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_observer_create_with_handler_raw(
-  allocator : S,
+pub fn cf_run_loop_observer_create_with_handler_raw(
+  allocator? : CFAllocator,
   activities : UInt64,
   repeats : Bool,
   order : Int64,
   block : @Objc2Runtime.Block,
 ) -> @Objc2Runtime.CFRetained[CFRunLoopObserver]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_run_loop_observer_create_with_handler(
-      allocator,
+      objc2_allocator_raw,
       activities.reinterpret_as_int64(),
       repeats,
       order,
@@ -15447,7 +15838,7 @@ pub fn cf_run_loop_timer_get_type_id() -> UInt64 {
 ///|
 #borrow(allocator, callout, context)
 extern "C" fn objc2_ffi_cf_run_loop_timer_create(
-  allocator : CFType,
+  allocator : CFAllocator,
   fire_date : Double,
   interval : Double,
   flags : Int64,
@@ -15458,8 +15849,8 @@ extern "C" fn objc2_ffi_cf_run_loop_timer_create(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfrunlooptimercreate(_:_:_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_timer_create(
-  allocator : S,
+pub fn cf_run_loop_timer_create(
+  allocator? : CFAllocator,
   fire_date : Double,
   interval : Double,
   flags : UInt64,
@@ -15467,10 +15858,13 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_timer_create(
   callout : @Objc2Runtime.Ptr,
   context : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[CFRunLoopTimer]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_run_loop_timer_create(
-      allocator,
+      objc2_allocator_raw,
       fire_date,
       interval,
       flags.reinterpret_as_int64(),
@@ -15483,17 +15877,16 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_timer_create(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfrunlooptimercreatewithhandler(_:_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_timer_create_with_handler(
-  allocator : S,
+pub fn cf_run_loop_timer_create_with_handler(
+  allocator? : CFAllocator,
   fire_date : Double,
   interval : Double,
   flags : UInt64,
   order : Int64,
   block : (CFRunLoopTimer) -> Unit,
 ) -> @Objc2Runtime.CFRetained[CFRunLoopTimer]? {
-  let allocator = allocator.as_cftype()
   cf_run_loop_timer_create_with_handler_raw(
-    allocator,
+    allocator?,
     fire_date,
     interval,
     flags,
@@ -15505,7 +15898,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_timer_create_with_handler(
 ///|
 #borrow(allocator, block)
 extern "C" fn objc2_ffi_cf_run_loop_timer_create_with_handler(
-  allocator : CFType,
+  allocator : CFAllocator,
   fire_date : Double,
   interval : Double,
   flags : Int64,
@@ -15516,18 +15909,21 @@ extern "C" fn objc2_ffi_cf_run_loop_timer_create_with_handler(
 ///|
 /// Raw form of `cf_run_loop_timer_create_with_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_timer_create_with_handler_raw(
-  allocator : S,
+pub fn cf_run_loop_timer_create_with_handler_raw(
+  allocator? : CFAllocator,
   fire_date : Double,
   interval : Double,
   flags : UInt64,
   order : Int64,
   block : @Objc2Runtime.Block,
 ) -> @Objc2Runtime.CFRetained[CFRunLoopTimer]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_run_loop_timer_create_with_handler(
-      allocator,
+      objc2_allocator_raw,
       fire_date,
       interval,
       flags.reinterpret_as_int64(),
@@ -15614,7 +16010,7 @@ pub fn cf_socket_get_type_id() -> UInt64 {
 ///|
 #borrow(allocator, callout, context)
 extern "C" fn objc2_ffi_cf_socket_create(
-  allocator : CFType,
+  allocator : CFAllocator,
   protocol_family : Int32,
   socket_type : Int32,
   protocol : Int32,
@@ -15625,8 +16021,8 @@ extern "C" fn objc2_ffi_cf_socket_create(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfsocketcreate(_:_:_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_socket_create(
-  allocator : S,
+pub fn cf_socket_create(
+  allocator? : CFAllocator,
   protocol_family : Int32,
   socket_type : Int32,
   protocol : Int32,
@@ -15634,10 +16030,13 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_socket_create(
   callout : @Objc2Runtime.Ptr,
   context : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[CFSocket]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_socket_create(
-      allocator,
+      objc2_allocator_raw,
       protocol_family,
       socket_type,
       protocol,
@@ -15651,7 +16050,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_socket_create(
 ///|
 #borrow(allocator, callout, context)
 extern "C" fn objc2_ffi_cf_socket_create_with_native(
-  allocator : CFType,
+  allocator : CFAllocator,
   sock : Int32,
   call_back_types : Int64,
   callout : @Objc2Runtime.Ptr,
@@ -15660,17 +16059,20 @@ extern "C" fn objc2_ffi_cf_socket_create_with_native(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfsocketcreatewithnative(_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_socket_create_with_native(
-  allocator : S,
+pub fn cf_socket_create_with_native(
+  allocator? : CFAllocator,
   sock : Int32,
   call_back_types : UInt64,
   callout : @Objc2Runtime.Ptr,
   context : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[CFSocket]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_socket_create_with_native(
-      allocator,
+      objc2_allocator_raw,
       sock,
       call_back_types.reinterpret_as_int64(),
       callout,
@@ -15682,7 +16084,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_socket_create_with_native(
 ///|
 #borrow(allocator, signature, callout, context)
 extern "C" fn objc2_ffi_cf_socket_create_with_socket_signature(
-  allocator : CFType,
+  allocator : CFAllocator,
   signature : @Objc2Runtime.Ptr,
   call_back_types : Int64,
   callout : @Objc2Runtime.Ptr,
@@ -15691,17 +16093,20 @@ extern "C" fn objc2_ffi_cf_socket_create_with_socket_signature(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfsocketcreatewithsocketsignature(_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_socket_create_with_socket_signature(
-  allocator : S,
+pub fn cf_socket_create_with_socket_signature(
+  allocator? : CFAllocator,
   signature : @Objc2Runtime.Ptr,
   call_back_types : UInt64,
   callout : @Objc2Runtime.Ptr,
   context : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[CFSocket]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_socket_create_with_socket_signature(
-      allocator,
+      objc2_allocator_raw,
       signature,
       call_back_types.reinterpret_as_int64(),
       callout,
@@ -15713,7 +16118,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_socket_create_with_socket_signature(
 ///|
 #borrow(allocator, signature, callout, context)
 extern "C" fn objc2_ffi_cf_socket_create_connected_to_socket_signature(
-  allocator : CFType,
+  allocator : CFAllocator,
   signature : @Objc2Runtime.Ptr,
   call_back_types : Int64,
   callout : @Objc2Runtime.Ptr,
@@ -15723,18 +16128,21 @@ extern "C" fn objc2_ffi_cf_socket_create_connected_to_socket_signature(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfsocketcreateconnectedtosocketsignature(_:_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_socket_create_connected_to_socket_signature(
-  allocator : S,
+pub fn cf_socket_create_connected_to_socket_signature(
+  allocator? : CFAllocator,
   signature : @Objc2Runtime.Ptr,
   call_back_types : UInt64,
   callout : @Objc2Runtime.Ptr,
   context : @Objc2Runtime.Ptr,
   timeout : Double,
 ) -> @Objc2Runtime.CFRetained[CFSocket]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_socket_create_connected_to_socket_signature(
-      allocator,
+      objc2_allocator_raw,
       signature,
       call_back_types.reinterpret_as_int64(),
       callout,
@@ -15835,21 +16243,24 @@ pub extern "C" fn cf_socket_get_native(s : CFSocket) -> Int32 = "CFSocketGetNati
 ///|
 #borrow(allocator, s)
 extern "C" fn objc2_ffi_cf_socket_create_run_loop_source(
-  allocator : CFType,
+  allocator : CFAllocator,
   s : CFSocket,
   order : Int64,
 ) -> CFRunLoopSource = "CFSocketCreateRunLoopSource"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfsocketcreaterunloopsource(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_socket_create_run_loop_source(
-  allocator : S,
+pub fn cf_socket_create_run_loop_source(
+  allocator? : CFAllocator,
   s : CFSocket,
   order : Int64,
 ) -> @Objc2Runtime.CFRetained[CFRunLoopSource]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_socket_create_run_loop_source(allocator, s, order),
+    objc2_ffi_cf_socket_create_run_loop_source(objc2_allocator_raw, s, order),
   )
 }
 
@@ -16104,25 +16515,31 @@ pub fn cf_write_stream_get_type_id() -> UInt64 {
 ///|
 #borrow(alloc, bytes, bytes_deallocator)
 extern "C" fn objc2_ffi_cf_read_stream_create_with_bytes_no_copy(
-  alloc : CFType,
+  alloc : CFAllocator,
   bytes : Bytes,
   length : Int64,
-  bytes_deallocator : CFType,
+  bytes_deallocator : CFAllocator,
 ) -> CFReadStream = "CFReadStreamCreateWithBytesNoCopy"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfreadstreamcreatewithbytesnocopy(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_read_stream_create_with_bytes_no_copy(
-  alloc : S,
+pub fn cf_read_stream_create_with_bytes_no_copy(
+  allocator? : CFAllocator,
   bytes : Bytes,
   length : Int64,
-  bytes_deallocator : S2,
+  bytes_deallocator? : CFAllocator,
 ) -> @Objc2Runtime.CFRetained[CFReadStream]? {
-  let alloc = alloc.as_cftype()
-  let bytes_deallocator = bytes_deallocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
+  let objc2_bytes_deallocator_raw = match bytes_deallocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_read_stream_create_with_bytes_no_copy(
-      alloc, bytes, length, bytes_deallocator,
+      objc2_allocator_raw, bytes, length, objc2_bytes_deallocator_raw,
     ),
   )
 }
@@ -16130,42 +16547,53 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_read_stream_c
 ///|
 #borrow(alloc, buffer)
 extern "C" fn objc2_ffi_cf_write_stream_create_with_buffer(
-  alloc : CFType,
+  alloc : CFAllocator,
   buffer : Bytes,
   buffer_capacity : Int64,
 ) -> CFWriteStream = "CFWriteStreamCreateWithBuffer"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfwritestreamcreatewithbuffer(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_write_stream_create_with_buffer(
-  alloc : S,
+pub fn cf_write_stream_create_with_buffer(
+  allocator? : CFAllocator,
   buffer : Bytes,
   buffer_capacity : Int64,
 ) -> @Objc2Runtime.CFRetained[CFWriteStream]? {
-  let alloc = alloc.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_write_stream_create_with_buffer(alloc, buffer, buffer_capacity),
+    objc2_ffi_cf_write_stream_create_with_buffer(
+      objc2_allocator_raw, buffer, buffer_capacity,
+    ),
   )
 }
 
 ///|
 #borrow(alloc, buffer_allocator)
 extern "C" fn objc2_ffi_cf_write_stream_create_with_allocated_buffers(
-  alloc : CFType,
-  buffer_allocator : CFType,
+  alloc : CFAllocator,
+  buffer_allocator : CFAllocator,
 ) -> CFWriteStream = "CFWriteStreamCreateWithAllocatedBuffers"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfwritestreamcreatewithallocatedbuffers(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_write_stream_create_with_allocated_buffers(
-  alloc : S,
-  buffer_allocator : S2,
+pub fn cf_write_stream_create_with_allocated_buffers(
+  allocator? : CFAllocator,
+  buffer_allocator? : CFAllocator,
 ) -> @Objc2Runtime.CFRetained[CFWriteStream]? {
-  let alloc = alloc.as_cftype()
-  let buffer_allocator = buffer_allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
+  let objc2_buffer_allocator_raw = match buffer_allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_write_stream_create_with_allocated_buffers(
-      alloc, buffer_allocator,
+      objc2_allocator_raw, objc2_buffer_allocator_raw,
     ),
   )
 }
@@ -16173,45 +16601,51 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_write_stream_
 ///|
 #borrow(alloc, file_url)
 extern "C" fn objc2_ffi_cf_read_stream_create_with_file(
-  alloc : CFType,
+  alloc : CFAllocator,
   file_url : CFURL,
 ) -> CFReadStream = "CFReadStreamCreateWithFile"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfreadstreamcreatewithfile(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_read_stream_create_with_file(
-  alloc : S,
+pub fn cf_read_stream_create_with_file(
+  allocator? : CFAllocator,
   file_url : CFURL,
 ) -> @Objc2Runtime.CFRetained[CFReadStream]? {
-  let alloc = alloc.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_read_stream_create_with_file(alloc, file_url),
+    objc2_ffi_cf_read_stream_create_with_file(objc2_allocator_raw, file_url),
   )
 }
 
 ///|
 #borrow(alloc, file_url)
 extern "C" fn objc2_ffi_cf_write_stream_create_with_file(
-  alloc : CFType,
+  alloc : CFAllocator,
   file_url : CFURL,
 ) -> CFWriteStream = "CFWriteStreamCreateWithFile"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfwritestreamcreatewithfile(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_write_stream_create_with_file(
-  alloc : S,
+pub fn cf_write_stream_create_with_file(
+  allocator? : CFAllocator,
   file_url : CFURL,
 ) -> @Objc2Runtime.CFRetained[CFWriteStream]? {
-  let alloc = alloc.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_write_stream_create_with_file(alloc, file_url),
+    objc2_ffi_cf_write_stream_create_with_file(objc2_allocator_raw, file_url),
   )
 }
 
 ///|
 #borrow(alloc)
 extern "C" fn objc2_multi_cf_stream_create_bound_pair(
-  alloc : CFType,
+  alloc : CFAllocator,
   transfer_buffer_size : Int64,
 ) -> CFReadStream = "objc2_CFStreamCreateBoundPair"
 
@@ -16222,15 +16656,20 @@ extern "C" fn objc2_lane_cf_stream_create_bound_pair_1(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfstreamcreateboundpair(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_stream_create_bound_pair(
-  alloc : S,
+pub fn cf_stream_create_bound_pair(
+  allocator? : CFAllocator,
   transfer_buffer_size : Int64,
 ) -> (
   @Objc2Runtime.CFRetained[CFReadStream]?,
   @Objc2Runtime.CFRetained[CFWriteStream]?,
 ) {
-  let alloc = alloc.as_cftype()
-  let r0 = objc2_multi_cf_stream_create_bound_pair(alloc, transfer_buffer_size)
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
+  let r0 = objc2_multi_cf_stream_create_bound_pair(
+    objc2_allocator_raw, transfer_buffer_size,
+  )
   (
     @Objc2Runtime.CFRetained::adopt(r0),
     @Objc2Runtime.CFRetained::adopt(objc2_lane_cf_stream_create_bound_pair_1(1)),
@@ -16240,7 +16679,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_stream_create_bound_pair(
 ///|
 #borrow(alloc)
 extern "C" fn objc2_multi_cf_stream_create_pair_with_socket(
-  alloc : CFType,
+  alloc : CFAllocator,
   sock : Int32,
 ) -> CFReadStream = "objc2_CFStreamCreatePairWithSocket"
 
@@ -16251,15 +16690,20 @@ extern "C" fn objc2_lane_cf_stream_create_pair_with_socket_1(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfstreamcreatepairwithsocket(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_stream_create_pair_with_socket(
-  alloc : S,
+pub fn cf_stream_create_pair_with_socket(
+  allocator? : CFAllocator,
   sock : Int32,
 ) -> (
   @Objc2Runtime.CFRetained[CFReadStream]?,
   @Objc2Runtime.CFRetained[CFWriteStream]?,
 ) {
-  let alloc = alloc.as_cftype()
-  let r0 = objc2_multi_cf_stream_create_pair_with_socket(alloc, sock)
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
+  let r0 = objc2_multi_cf_stream_create_pair_with_socket(
+    objc2_allocator_raw, sock,
+  )
   (
     @Objc2Runtime.CFRetained::adopt(r0),
     @Objc2Runtime.CFRetained::adopt(
@@ -16271,7 +16715,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_stream_create_pair_with_socket(
 ///|
 #borrow(alloc, host)
 extern "C" fn objc2_multi_cf_stream_create_pair_with_socket_to_host(
-  alloc : CFType,
+  alloc : CFAllocator,
   host : CFString,
   port : Int32,
 ) -> CFReadStream = "objc2_CFStreamCreatePairWithSocketToHost"
@@ -16283,18 +16727,21 @@ extern "C" fn objc2_lane_cf_stream_create_pair_with_socket_to_host_1(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfstreamcreatepairwithsockettohost(_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_stream_create_pair_with_socket_to_host(
-  alloc : S,
-  host : S2,
+pub fn[S : AsCFString] cf_stream_create_pair_with_socket_to_host(
+  allocator? : CFAllocator,
+  host : S,
   port : UInt32,
 ) -> (
   @Objc2Runtime.CFRetained[CFReadStream]?,
   @Objc2Runtime.CFRetained[CFWriteStream]?,
 ) {
-  let alloc = alloc.as_cftype()
   let host = host.as_cfstring()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   let r0 = objc2_multi_cf_stream_create_pair_with_socket_to_host(
-    alloc,
+    objc2_allocator_raw,
     host,
     port.reinterpret_as_int(),
   )
@@ -16309,7 +16756,7 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_stream_create_pair_with_s
 ///|
 #borrow(alloc, signature)
 extern "C" fn objc2_multi_cf_stream_create_pair_with_peer_socket_signature(
-  alloc : CFType,
+  alloc : CFAllocator,
   signature : @Objc2Runtime.Ptr,
 ) -> CFReadStream = "objc2_CFStreamCreatePairWithPeerSocketSignature"
 
@@ -16320,16 +16767,19 @@ extern "C" fn objc2_lane_cf_stream_create_pair_with_peer_socket_signature_1(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfstreamcreatepairwithpeersocketsignature(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_stream_create_pair_with_peer_socket_signature(
-  alloc : S,
+pub fn cf_stream_create_pair_with_peer_socket_signature(
+  allocator? : CFAllocator,
   signature : @Objc2Runtime.Ptr,
 ) -> (
   @Objc2Runtime.CFRetained[CFReadStream]?,
   @Objc2Runtime.CFRetained[CFWriteStream]?,
 ) {
-  let alloc = alloc.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   let r0 = objc2_multi_cf_stream_create_pair_with_peer_socket_signature(
-    alloc, signature,
+    objc2_allocator_raw, signature,
   )
   (
     @Objc2Runtime.CFRetained::adopt(r0),
@@ -16774,7 +17224,7 @@ pub fn cf_write_stream_get_error(stream : CFWriteStream) -> (Int64, Int32) {
 ///|
 #borrow(allocator, xml_data)
 extern "C" fn objc2_ffi_cf_property_list_create_from_xml_data(
-  allocator : CFType,
+  allocator : CFAllocator,
   xml_data : CFData,
   mutability_option : Int64,
 ) -> CFType = "objc2_CFPropertyListCreateFromXMLData"
@@ -16783,16 +17233,19 @@ extern "C" fn objc2_ffi_cf_property_list_create_from_xml_data(
 /// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfpropertylistcreatefromxmldata(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFData] cf_property_list_create_from_xml_data(
-  allocator : S,
-  xml_data : S2,
+pub fn[S : AsCFData] cf_property_list_create_from_xml_data(
+  allocator? : CFAllocator,
+  xml_data : S,
   mutability_option : UInt64,
 ) -> @Objc2Runtime.CFRetained[CFType]? {
-  let allocator = allocator.as_cftype()
   let xml_data = xml_data.as_cfdata()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_property_list_create_from_xml_data(
-      allocator,
+      objc2_allocator_raw,
       xml_data,
       mutability_option.reinterpret_as_int64(),
     ),
@@ -16802,7 +17255,7 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFData] cf_property_list_create_from_x
 ///|
 #borrow(allocator, property_list)
 extern "C" fn objc2_ffi_cf_property_list_create_xml_data(
-  allocator : CFType,
+  allocator : CFAllocator,
   property_list : CFType,
 ) -> CFData = "CFPropertyListCreateXMLData"
 
@@ -16810,37 +17263,45 @@ extern "C" fn objc2_ffi_cf_property_list_create_xml_data(
 /// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfpropertylistcreatexmldata(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_property_list_create_xml_data(
-  allocator : S,
-  property_list : S2,
+pub fn[S : @Objc2Runtime.IsCFType] cf_property_list_create_xml_data(
+  allocator? : CFAllocator,
+  property_list : S,
 ) -> @Objc2Runtime.CFRetained[CFData]? {
-  let allocator = allocator.as_cftype()
   let property_list = property_list.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_property_list_create_xml_data(allocator, property_list),
+    objc2_ffi_cf_property_list_create_xml_data(
+      objc2_allocator_raw, property_list,
+    ),
   )
 }
 
 ///|
 #borrow(allocator, property_list)
 extern "C" fn objc2_ffi_cf_property_list_create_deep_copy(
-  allocator : CFType,
+  allocator : CFAllocator,
   property_list : CFType,
   mutability_option : Int64,
 ) -> CFType = "CFPropertyListCreateDeepCopy"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfpropertylistcreatedeepcopy(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_property_list_create_deep_copy(
-  allocator : S,
-  property_list : S2,
+pub fn[S : @Objc2Runtime.IsCFType] cf_property_list_create_deep_copy(
+  allocator? : CFAllocator,
+  property_list : S,
   mutability_option : UInt64,
 ) -> @Objc2Runtime.CFRetained[CFType]? {
-  let allocator = allocator.as_cftype()
   let property_list = property_list.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_property_list_create_deep_copy(
-      allocator,
+      objc2_allocator_raw,
       property_list,
       mutability_option.reinterpret_as_int64(),
     ),
@@ -16892,7 +17353,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_property_list_write_to_stream(
 ///|
 #borrow(allocator, stream, format)
 extern "C" fn objc2_ffi_cf_property_list_create_from_stream(
-  allocator : CFType,
+  allocator : CFAllocator,
   stream : CFReadStream,
   stream_length : Int64,
   mutability_option : Int64,
@@ -16903,14 +17364,17 @@ extern "C" fn objc2_ffi_cf_property_list_create_from_stream(
 /// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfpropertylistcreatefromstream(_:_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_property_list_create_from_stream(
-  allocator : S,
+pub fn cf_property_list_create_from_stream(
+  allocator? : CFAllocator,
   stream : CFReadStream,
   stream_length : Int64,
   mutability_option : UInt64,
   format : Ref[CFPropertyListFormat],
 ) -> @Objc2Runtime.CFRetained[CFType]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   let objc2_format_raw = Ref(@Objc2Runtime.enum_to_i64(format.val))
   let objc2_format_buf = @Objc2Runtime.ref_i64_buf(objc2_format_raw)
   defer {
@@ -16920,7 +17384,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_property_list_create_from_stream(
   defer @Objc2Runtime.ref_i64_back(objc2_format_buf, objc2_format_raw)
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_property_list_create_from_stream(
-      allocator,
+      objc2_allocator_raw,
       stream,
       stream_length,
       mutability_option.reinterpret_as_int64(),
@@ -16932,7 +17396,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_property_list_create_from_stream(
 ///|
 #borrow(allocator, data, format)
 extern "C" fn objc2_ffi_cf_property_list_create_with_data(
-  allocator : CFType,
+  allocator : CFAllocator,
   data : CFData,
   options : Int64,
   format : Bytes,
@@ -16941,11 +17405,15 @@ extern "C" fn objc2_ffi_cf_property_list_create_with_data(
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfpropertylistcreatewithdata(_:_:_:_:_:)
 fn objc2_ce_cf_property_list_create_with_data(
-  allocator : CFType,
+  allocator? : CFAllocator,
   data : CFData,
   options : UInt64,
   format : Ref[CFPropertyListFormat],
 ) -> @Objc2Runtime.CFRetained[CFType]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   let objc2_format_raw = Ref(@Objc2Runtime.enum_to_i64(format.val))
   let objc2_format_buf = @Objc2Runtime.ref_i64_buf(objc2_format_raw)
   defer {
@@ -16955,7 +17423,7 @@ fn objc2_ce_cf_property_list_create_with_data(
   defer @Objc2Runtime.ref_i64_back(objc2_format_buf, objc2_format_raw)
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_property_list_create_with_data(
-      allocator,
+      objc2_allocator_raw,
       data,
       options.reinterpret_as_int64(),
       objc2_format_buf,
@@ -16967,16 +17435,18 @@ fn objc2_ce_cf_property_list_create_with_data(
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfpropertylistcreatewithdata(_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFData] cf_property_list_create_with_data(
-  allocator : S,
-  data : S2,
+pub fn[S : AsCFData] cf_property_list_create_with_data(
+  allocator? : CFAllocator,
+  data : S,
   options : UInt64,
   format : Ref[CFPropertyListFormat],
 ) -> @Objc2Runtime.CFRetained[CFType]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let data = data.as_cfdata()
   let objc2_v = objc2_ce_cf_property_list_create_with_data(
-    allocator, data, options, format,
+    allocator?,
+    data,
+    options,
+    format,
   )
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -16985,7 +17455,7 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFData] cf_property_list_create_with_d
 ///|
 #borrow(allocator, stream, format)
 extern "C" fn objc2_ffi_cf_property_list_create_with_stream(
-  allocator : CFType,
+  allocator : CFAllocator,
   stream : CFReadStream,
   stream_length : Int64,
   options : Int64,
@@ -16995,12 +17465,16 @@ extern "C" fn objc2_ffi_cf_property_list_create_with_stream(
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfpropertylistcreatewithstream(_:_:_:_:_:_:)
 fn objc2_ce_cf_property_list_create_with_stream(
-  allocator : CFType,
+  allocator? : CFAllocator,
   stream : CFReadStream,
   stream_length : Int64,
   options : UInt64,
   format : Ref[CFPropertyListFormat],
 ) -> @Objc2Runtime.CFRetained[CFType]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   let objc2_format_raw = Ref(@Objc2Runtime.enum_to_i64(format.val))
   let objc2_format_buf = @Objc2Runtime.ref_i64_buf(objc2_format_raw)
   defer {
@@ -17010,7 +17484,7 @@ fn objc2_ce_cf_property_list_create_with_stream(
   defer @Objc2Runtime.ref_i64_back(objc2_format_buf, objc2_format_raw)
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_property_list_create_with_stream(
-      allocator,
+      objc2_allocator_raw,
       stream,
       stream_length,
       options.reinterpret_as_int64(),
@@ -17023,16 +17497,19 @@ fn objc2_ce_cf_property_list_create_with_stream(
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfpropertylistcreatewithstream(_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @Objc2Runtime.IsCFType] cf_property_list_create_with_stream(
-  allocator : S,
+pub fn cf_property_list_create_with_stream(
+  allocator? : CFAllocator,
   stream : CFReadStream,
   stream_length : Int64,
   options : UInt64,
   format : Ref[CFPropertyListFormat],
 ) -> @Objc2Runtime.CFRetained[CFType]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_ce_cf_property_list_create_with_stream(
-    allocator, stream, stream_length, options, format,
+    allocator?,
+    stream,
+    stream_length,
+    options,
+    format,
   )
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -17084,7 +17561,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_property_list_write(
 ///|
 #borrow(allocator, property_list)
 extern "C" fn objc2_ffi_cf_property_list_create_data(
-  allocator : CFType,
+  allocator : CFAllocator,
   property_list : CFType,
   format : Int64,
   options : Int64,
@@ -17093,14 +17570,18 @@ extern "C" fn objc2_ffi_cf_property_list_create_data(
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfpropertylistcreatedata(_:_:_:_:_:)
 fn objc2_ce_cf_property_list_create_data(
-  allocator : CFType,
+  allocator? : CFAllocator,
   property_list : CFType,
   format : CFPropertyListFormat,
   options : UInt64,
 ) -> @Objc2Runtime.CFRetained[CFData]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_property_list_create_data(
-      allocator,
+      objc2_allocator_raw,
       property_list,
       @Objc2Runtime.enum_to_i64(format),
       options.reinterpret_as_int64(),
@@ -17112,16 +17593,18 @@ fn objc2_ce_cf_property_list_create_data(
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfpropertylistcreatedata(_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_property_list_create_data(
-  allocator : S,
-  property_list : S2,
+pub fn[S : @Objc2Runtime.IsCFType] cf_property_list_create_data(
+  allocator? : CFAllocator,
+  property_list : S,
   format : CFPropertyListFormat,
   options : UInt64,
 ) -> @Objc2Runtime.CFRetained[CFData]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let property_list = property_list.as_cftype()
   let objc2_v = objc2_ce_cf_property_list_create_data(
-    allocator, property_list, format, options,
+    allocator?,
+    property_list,
+    format,
+    options,
   )
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -17141,7 +17624,7 @@ pub fn cf_set_get_type_id() -> UInt64 {
 ///|
 #borrow(allocator, values, call_backs)
 extern "C" fn objc2_ffi_cf_set_create(
-  allocator : CFType,
+  allocator : CFAllocator,
   values : @Objc2Runtime.Ptr,
   num_values : Int64,
   call_backs : @Objc2Runtime.Ptr,
@@ -17191,22 +17674,25 @@ extern "C" fn objc2_ffi_cf_set_create(
 /// …
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfsetcreate(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_set_create(
-  allocator : S,
+pub fn cf_set_create(
+  allocator? : CFAllocator,
   values : @Objc2Runtime.Ptr,
   num_values : Int64,
   call_backs : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[CFSet]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_set_create(allocator, values, num_values, call_backs),
+    objc2_ffi_cf_set_create(objc2_allocator_raw, values, num_values, call_backs),
   )
 }
 
 ///|
 #borrow(allocator, the_set)
 extern "C" fn objc2_ffi_cf_set_create_copy(
-  allocator : CFType,
+  allocator : CFAllocator,
   the_set : CFSet,
 ) -> CFSet = "CFSetCreateCopy"
 
@@ -17231,21 +17717,24 @@ extern "C" fn objc2_ffi_cf_set_create_copy(
 /// Returns: A reference to the new immutable CFSet.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfsetcreatecopy(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFSet] cf_set_create_copy(
-  allocator : S,
-  the_set : S2,
+pub fn[S : AsCFSet] cf_set_create_copy(
+  allocator? : CFAllocator,
+  the_set : S,
 ) -> @Objc2Runtime.CFRetained[CFSet]? {
-  let allocator = allocator.as_cftype()
   let the_set = the_set.as_cfset()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_set_create_copy(allocator, the_set),
+    objc2_ffi_cf_set_create_copy(objc2_allocator_raw, the_set),
   )
 }
 
 ///|
 #borrow(allocator, call_backs)
 extern "C" fn objc2_ffi_cf_set_create_mutable(
-  allocator : CFType,
+  allocator : CFAllocator,
   capacity : Int64,
   call_backs : @Objc2Runtime.Ptr,
 ) -> CFMutableSet = "CFSetCreateMutable"
@@ -17294,21 +17783,24 @@ extern "C" fn objc2_ffi_cf_set_create_mutable(
 /// …
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfsetcreatemutable(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_set_create_mutable(
-  allocator : S,
+pub fn cf_set_create_mutable(
+  allocator? : CFAllocator,
   capacity : Int64,
   call_backs : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[CFMutableSet]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_set_create_mutable(allocator, capacity, call_backs),
+    objc2_ffi_cf_set_create_mutable(objc2_allocator_raw, capacity, call_backs),
   )
 }
 
 ///|
 #borrow(allocator, the_set)
 extern "C" fn objc2_ffi_cf_set_create_mutable_copy(
-  allocator : CFType,
+  allocator : CFAllocator,
   capacity : Int64,
   the_set : CFSet,
 ) -> CFMutableSet = "CFSetCreateMutableCopy"
@@ -17343,15 +17835,18 @@ extern "C" fn objc2_ffi_cf_set_create_mutable_copy(
 /// Returns: A reference to the new mutable CFSet.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfsetcreatemutablecopy(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFSet] cf_set_create_mutable_copy(
-  allocator : S,
+pub fn[S : AsCFSet] cf_set_create_mutable_copy(
+  allocator? : CFAllocator,
   capacity : Int64,
-  the_set : S2,
+  the_set : S,
 ) -> @Objc2Runtime.CFRetained[CFMutableSet]? {
-  let allocator = allocator.as_cftype()
   let the_set = the_set.as_cfset()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_set_create_mutable_copy(allocator, capacity, the_set),
+    objc2_ffi_cf_set_create_mutable_copy(objc2_allocator_raw, capacity, the_set),
   )
 }
 
@@ -17728,7 +18223,7 @@ pub fn cf_tree_get_type_id() -> UInt64 {
 ///|
 #borrow(allocator, context)
 extern "C" fn objc2_ffi_cf_tree_create(
-  allocator : CFType,
+  allocator : CFAllocator,
   context : @Objc2Runtime.Ptr,
 ) -> CFTree = "CFTreeCreate"
 
@@ -17752,12 +18247,17 @@ extern "C" fn objc2_ffi_cf_tree_create(
 /// Returns: A reference to the new CFTree.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cftreecreate(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_tree_create(
-  allocator : S,
+pub fn cf_tree_create(
+  allocator? : CFAllocator,
   context : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[CFTree]? {
-  let allocator = allocator.as_cftype()
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cf_tree_create(allocator, context))
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_cf_tree_create(objc2_allocator_raw, context),
+  )
 }
 
 ///|
@@ -18033,7 +18533,7 @@ pub extern "C" fn cf_tree_sort_children(
 ///|
 #borrow(alloc, url, desired_properties, error_code)
 extern "C" fn objc2_multi_cfurl_create_data_and_properties_from_resource(
-  alloc : CFType,
+  alloc : CFAllocator,
   url : CFURL,
   desired_properties : CFArray,
   error_code : Bytes,
@@ -18048,21 +18548,24 @@ extern "C" fn objc2_lane_cfurl_create_data_and_properties_from_resource_1(
 /// Deprecated: macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlcreatedataandpropertiesfromresource(_:_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFArray] cfurl_create_data_and_properties_from_resource(
-  alloc : S,
+pub fn[S : AsCFArray] cfurl_create_data_and_properties_from_resource(
+  allocator? : CFAllocator,
   url : CFURL,
-  desired_properties : S2,
+  desired_properties : S,
   error_code : Ref[Int32],
 ) -> (
   @Objc2Runtime.CFRetained[CFData]?,
   @Objc2Runtime.CFRetained[CFDictionary]?,
 ) {
-  let alloc = alloc.as_cftype()
   let desired_properties = desired_properties.as_cfarray()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   let objc2_error_code_buf = @Objc2Runtime.ref_i32_buf(error_code)
   defer @Objc2Runtime.ref_i32_back(objc2_error_code_buf, error_code)
   let r0 = objc2_multi_cfurl_create_data_and_properties_from_resource(
-    alloc, url, desired_properties, objc2_error_code_buf,
+    objc2_allocator_raw, url, desired_properties, objc2_error_code_buf,
   )
   (
     @Objc2Runtime.CFRetained::adopt(r0),
@@ -18120,7 +18623,7 @@ pub fn cfurl_destroy_resource(url : CFURL, error_code : Ref[Int32]) -> Bool {
 ///|
 #borrow(alloc, url, property, error_code)
 extern "C" fn objc2_ffi_cfurl_create_property_from_resource(
-  alloc : CFType,
+  alloc : CFAllocator,
   url : CFURL,
   property : CFString,
   error_code : Bytes,
@@ -18130,19 +18633,22 @@ extern "C" fn objc2_ffi_cfurl_create_property_from_resource(
 /// Deprecated: macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlcreatepropertyfromresource(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cfurl_create_property_from_resource(
-  alloc : S,
+pub fn[S : AsCFString] cfurl_create_property_from_resource(
+  allocator? : CFAllocator,
   url : CFURL,
-  property : S2,
+  property : S,
   error_code : Ref[Int32],
 ) -> @Objc2Runtime.CFRetained[CFType]? {
-  let alloc = alloc.as_cftype()
   let property = property.as_cfstring()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   let objc2_error_code_buf = @Objc2Runtime.ref_i32_buf(error_code)
   defer @Objc2Runtime.ref_i32_back(objc2_error_code_buf, error_code)
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cfurl_create_property_from_resource(
-      alloc, url, property, objc2_error_code_buf,
+      objc2_allocator_raw, url, property, objc2_error_code_buf,
     ),
   )
 }
@@ -18158,21 +18664,24 @@ pub fn cfuuid_get_type_id() -> UInt64 {
 
 ///|
 #borrow(alloc)
-extern "C" fn objc2_ffi_cfuuid_create(alloc : CFType) -> CFUUID = "CFUUIDCreate"
+extern "C" fn objc2_ffi_cfuuid_create(alloc : CFAllocator) -> CFUUID = "CFUUIDCreate"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfuuidcreate(_:)
-pub fn[S : @Objc2Runtime.IsCFType] cfuuid_create(
-  alloc : S,
+pub fn cfuuid_create(
+  allocator? : CFAllocator,
 ) -> @Objc2Runtime.CFRetained[CFUUID]? {
-  let alloc = alloc.as_cftype()
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cfuuid_create(alloc))
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cfuuid_create(objc2_allocator_raw))
 }
 
 ///|
 #borrow(alloc)
 extern "C" fn objc2_ffi_cfuuid_create_with_bytes(
-  alloc : CFType,
+  alloc : CFAllocator,
   byte0 : Int32,
   byte1 : Int32,
   byte2 : Int32,
@@ -18193,8 +18702,8 @@ extern "C" fn objc2_ffi_cfuuid_create_with_bytes(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfuuidcreatewithbytes(_:_:_:_:_:_:_:_:_:_:_:_:_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cfuuid_create_with_bytes(
-  alloc : S,
+pub fn cfuuid_create_with_bytes(
+  allocator? : CFAllocator,
   byte0 : Int32,
   byte1 : Int32,
   byte2 : Int32,
@@ -18212,11 +18721,14 @@ pub fn[S : @Objc2Runtime.IsCFType] cfuuid_create_with_bytes(
   byte14 : Int32,
   byte15 : Int32,
 ) -> @Objc2Runtime.CFRetained[CFUUID]? {
-  let alloc = alloc.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cfuuid_create_with_bytes(
-      alloc, byte0, byte1, byte2, byte3, byte4, byte5, byte6, byte7, byte8, byte9,
-      byte10, byte11, byte12, byte13, byte14, byte15,
+      objc2_allocator_raw, byte0, byte1, byte2, byte3, byte4, byte5, byte6, byte7,
+      byte8, byte9, byte10, byte11, byte12, byte13, byte14, byte15,
     ),
   )
 }
@@ -18224,44 +18736,52 @@ pub fn[S : @Objc2Runtime.IsCFType] cfuuid_create_with_bytes(
 ///|
 #borrow(alloc, uuid_str)
 extern "C" fn objc2_ffi_cfuuid_create_from_string(
-  alloc : CFType,
+  alloc : CFAllocator,
   uuid_str : CFString,
 ) -> CFUUID = "CFUUIDCreateFromString"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfuuidcreatefromstring(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cfuuid_create_from_string(
-  alloc : S,
-  uuid_str : S2,
+pub fn[S : AsCFString] cfuuid_create_from_string(
+  allocator? : CFAllocator,
+  uuid_str : S,
 ) -> @Objc2Runtime.CFRetained[CFUUID]? {
-  let alloc = alloc.as_cftype()
   let uuid_str = uuid_str.as_cfstring()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cfuuid_create_from_string(alloc, uuid_str),
+    objc2_ffi_cfuuid_create_from_string(objc2_allocator_raw, uuid_str),
   )
 }
 
 ///|
 #borrow(alloc, uuid)
 extern "C" fn objc2_ffi_cfuuid_create_string(
-  alloc : CFType,
+  alloc : CFAllocator,
   uuid : CFUUID,
 ) -> CFString = "CFUUIDCreateString"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfuuidcreatestring(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cfuuid_create_string(
-  alloc : S,
+pub fn cfuuid_create_string(
+  allocator? : CFAllocator,
   uuid : CFUUID,
 ) -> @Objc2Runtime.CFRetained[CFString]? {
-  let alloc = alloc.as_cftype()
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cfuuid_create_string(alloc, uuid))
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_cfuuid_create_string(objc2_allocator_raw, uuid),
+  )
 }
 
 ///|
 #borrow(alloc)
-extern "C" fn objc2_cfp_cfuuid_get_constant_uuid_with_bytes(
-  alloc : CFType,
+extern "C" fn objc2_ffi_cfuuid_get_constant_uuid_with_bytes(
+  alloc : CFAllocator,
   byte0 : Int32,
   byte1 : Int32,
   byte2 : Int32,
@@ -18282,8 +18802,8 @@ extern "C" fn objc2_cfp_cfuuid_get_constant_uuid_with_bytes(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfuuidgetconstantuuidwithbytes(_:_:_:_:_:_:_:_:_:_:_:_:_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cfuuid_get_constant_uuid_with_bytes(
-  alloc : S,
+pub fn cfuuid_get_constant_uuid_with_bytes(
+  allocator? : CFAllocator,
   byte0 : Int32,
   byte1 : Int32,
   byte2 : Int32,
@@ -18301,10 +18821,13 @@ pub fn[S : @Objc2Runtime.IsCFType] cfuuid_get_constant_uuid_with_bytes(
   byte14 : Int32,
   byte15 : Int32,
 ) -> CFUUID {
-  let alloc = alloc.as_cftype()
-  objc2_cfp_cfuuid_get_constant_uuid_with_bytes(
-    alloc, byte0, byte1, byte2, byte3, byte4, byte5, byte6, byte7, byte8, byte9,
-    byte10, byte11, byte12, byte13, byte14, byte15,
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
+  objc2_ffi_cfuuid_get_constant_uuid_with_bytes(
+    objc2_allocator_raw, byte0, byte1, byte2, byte3, byte4, byte5, byte6, byte7,
+    byte8, byte9, byte10, byte11, byte12, byte13, byte14, byte15,
   )
 }
 
@@ -18358,7 +18881,7 @@ pub fn cfuuid_get_uuid_bytes(
 ///|
 #borrow(alloc)
 extern "C" fn objc2_ffi_cfuuid_create_from_uuid_bytes(
-  alloc : CFType,
+  alloc : CFAllocator,
   bytes_f0 : Int32,
   bytes_f1 : Int32,
   bytes_f2 : Int32,
@@ -18379,8 +18902,8 @@ extern "C" fn objc2_ffi_cfuuid_create_from_uuid_bytes(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfuuidcreatefromuuidbytes(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cfuuid_create_from_uuid_bytes(
-  alloc : S,
+pub fn cfuuid_create_from_uuid_bytes(
+  allocator? : CFAllocator,
   bytes : (
     Byte,
     Byte,
@@ -18400,10 +18923,13 @@ pub fn[S : @Objc2Runtime.IsCFType] cfuuid_create_from_uuid_bytes(
     Byte,
   ),
 ) -> @Objc2Runtime.CFRetained[CFUUID]? {
-  let alloc = alloc.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cfuuid_create_from_uuid_bytes(
-      alloc,
+      objc2_allocator_raw,
       bytes.0.to_int(),
       bytes.1.to_int(),
       bytes.2.to_int(),
@@ -18468,42 +18994,48 @@ pub fn cf_bundle_get_type_id() -> UInt64 {
 ///|
 #borrow(allocator, bundle_url)
 extern "C" fn objc2_ffi_cf_bundle_create(
-  allocator : CFType,
+  allocator : CFAllocator,
   bundle_url : CFURL,
 ) -> CFBundle = "CFBundleCreate"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfbundlecreate(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_bundle_create(
-  allocator : S,
+pub fn cf_bundle_create(
+  allocator? : CFAllocator,
   bundle_url : CFURL,
 ) -> @Objc2Runtime.CFRetained[CFBundle]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_bundle_create(allocator, bundle_url),
+    objc2_ffi_cf_bundle_create(objc2_allocator_raw, bundle_url),
   )
 }
 
 ///|
 #borrow(allocator, directory_url, bundle_type)
 extern "C" fn objc2_ffi_cf_bundle_create_bundles_from_directory(
-  allocator : CFType,
+  allocator : CFAllocator,
   directory_url : CFURL,
   bundle_type : CFString,
 ) -> CFArray = "CFBundleCreateBundlesFromDirectory"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfbundlecreatebundlesfromdirectory(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_bundle_create_bundles_from_directory(
-  allocator : S,
+pub fn[S : AsCFString] cf_bundle_create_bundles_from_directory(
+  allocator? : CFAllocator,
   directory_url : CFURL,
-  bundle_type : S2,
+  bundle_type : S,
 ) -> @Objc2Runtime.CFRetained[CFArray]? {
-  let allocator = allocator.as_cftype()
   let bundle_type = bundle_type.as_cfstring()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_bundle_create_bundles_from_directory(
-      allocator, directory_url, bundle_type,
+      objc2_allocator_raw, directory_url, bundle_type,
     ),
   )
 }
@@ -19293,7 +19825,7 @@ pub fn cf_message_port_get_type_id() -> UInt64 {
 ///|
 #borrow(allocator, name, callout, context)
 extern "C" fn objc2_ffi_cf_message_port_create_local(
-  allocator : CFType,
+  allocator : CFAllocator,
   name : CFString,
   callout : @Objc2Runtime.Ptr,
   context : @Objc2Runtime.Ptr,
@@ -19301,16 +19833,19 @@ extern "C" fn objc2_ffi_cf_message_port_create_local(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfmessageportcreatelocal(_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_message_port_create_local(
-  allocator : S,
-  name : S2,
+pub fn[S : AsCFString] cf_message_port_create_local(
+  allocator? : CFAllocator,
+  name : S,
   callout : @Objc2Runtime.Ptr,
   context : @Objc2Runtime.Ptr,
 ) -> (CFMessagePort, Bool) {
-  let allocator = allocator.as_cftype()
   let name = name.as_cfstring()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   let objc2_r = objc2_ffi_cf_message_port_create_local(
-    allocator, name, callout, context,
+    objc2_allocator_raw, name, callout, context,
   )
   (objc2_r, @Objc2Runtime.lane_bool(0))
 }
@@ -19318,20 +19853,23 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_message_port_create_local
 ///|
 #borrow(allocator, name)
 extern "C" fn objc2_ffi_cf_message_port_create_remote(
-  allocator : CFType,
+  allocator : CFAllocator,
   name : CFString,
 ) -> CFMessagePort = "CFMessagePortCreateRemote"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfmessageportcreateremote(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_message_port_create_remote(
-  allocator : S,
-  name : S2,
+pub fn[S : AsCFString] cf_message_port_create_remote(
+  allocator? : CFAllocator,
+  name : S,
 ) -> @Objc2Runtime.CFRetained[CFMessagePort]? {
-  let allocator = allocator.as_cftype()
   let name = name.as_cfstring()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_message_port_create_remote(allocator, name),
+    objc2_ffi_cf_message_port_create_remote(objc2_allocator_raw, name),
   )
 }
 
@@ -19426,21 +19964,26 @@ pub fn[S : AsCFData, S2 : AsCFString] cf_message_port_send_request(
 ///|
 #borrow(allocator, local_)
 extern "C" fn objc2_ffi_cf_message_port_create_run_loop_source(
-  allocator : CFType,
+  allocator : CFAllocator,
   local_ : CFMessagePort,
   order : Int64,
 ) -> CFRunLoopSource = "CFMessagePortCreateRunLoopSource"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfmessageportcreaterunloopsource(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_message_port_create_run_loop_source(
-  allocator : S,
+pub fn cf_message_port_create_run_loop_source(
+  allocator? : CFAllocator,
   local_ : CFMessagePort,
   order : Int64,
 ) -> @Objc2Runtime.CFRetained[CFRunLoopSource]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_message_port_create_run_loop_source(allocator, local_, order),
+    objc2_ffi_cf_message_port_create_run_loop_source(
+      objc2_allocator_raw, local_, order,
+    ),
   )
 }
 
@@ -19472,19 +20015,22 @@ pub fn cf_plug_in_get_type_id() -> UInt64 {
 ///|
 #borrow(allocator, plug_in_url)
 extern "C" fn objc2_ffi_cf_plug_in_create(
-  allocator : CFType,
+  allocator : CFAllocator,
   plug_in_url : CFURL,
 ) -> CFPlugIn = "CFPlugInCreate"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfplugincreate(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_plug_in_create(
-  allocator : S,
+pub fn cf_plug_in_create(
+  allocator? : CFAllocator,
   plug_in_url : CFURL,
 ) -> @Objc2Runtime.CFRetained[CFPlugIn]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_plug_in_create(allocator, plug_in_url),
+    objc2_ffi_cf_plug_in_create(objc2_allocator_raw, plug_in_url),
   )
 }
 
@@ -19507,37 +20053,63 @@ pub extern "C" fn cf_plug_in_set_load_on_demand(
 pub extern "C" fn cf_plug_in_is_load_on_demand(plug_in : CFPlugIn) -> Bool = "CFPlugInIsLoadOnDemand"
 
 ///|
-/// Docs: https://developer.apple.com/documentation/corefoundation/cfpluginfindfactoriesforplugintype(_:)
 #borrow(type_uuid)
-pub extern "C" fn cf_plug_in_find_factories_for_plug_in_type(
+extern "C" fn objc2_ffi_cf_plug_in_find_factories_for_plug_in_type(
   type_uuid : CFUUID,
 ) -> CFArray = "CFPlugInFindFactoriesForPlugInType"
 
 ///|
-/// Docs: https://developer.apple.com/documentation/corefoundation/cfpluginfindfactoriesforplugintypeinplugin(_:_:)
+/// Docs: https://developer.apple.com/documentation/corefoundation/cfpluginfindfactoriesforplugintype(_:)
+pub fn cf_plug_in_find_factories_for_plug_in_type(
+  type_uuid : CFUUID,
+) -> @Objc2Runtime.CFRetained[CFArray]? {
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_cf_plug_in_find_factories_for_plug_in_type(type_uuid),
+  )
+}
+
+///|
 #borrow(type_uuid, plug_in)
-pub extern "C" fn cf_plug_in_find_factories_for_plug_in_type_in_plug_in(
+extern "C" fn objc2_ffi_cf_plug_in_find_factories_for_plug_in_type_in_plug_in(
   type_uuid : CFUUID,
   plug_in : CFPlugIn,
 ) -> CFArray = "CFPlugInFindFactoriesForPlugInTypeInPlugIn"
 
 ///|
+/// Docs: https://developer.apple.com/documentation/corefoundation/cfpluginfindfactoriesforplugintypeinplugin(_:_:)
+pub fn cf_plug_in_find_factories_for_plug_in_type_in_plug_in(
+  type_uuid : CFUUID,
+  plug_in : CFPlugIn,
+) -> @Objc2Runtime.CFRetained[CFArray]? {
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_cf_plug_in_find_factories_for_plug_in_type_in_plug_in(
+      type_uuid, plug_in,
+    ),
+  )
+}
+
+///|
 #borrow(allocator, factory_uuid, type_uuid)
-extern "C" fn objc2_cfp_cf_plug_in_instance_create(
-  allocator : CFType,
+extern "C" fn objc2_ffi_cf_plug_in_instance_create(
+  allocator : CFAllocator,
   factory_uuid : CFUUID,
   type_uuid : CFUUID,
 ) -> @Objc2Runtime.Ptr = "CFPlugInInstanceCreate"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfplugininstancecreate(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_plug_in_instance_create(
-  allocator : S,
+pub fn cf_plug_in_instance_create(
+  allocator? : CFAllocator,
   factory_uuid : CFUUID,
   type_uuid : CFUUID,
 ) -> @Objc2Runtime.Ptr {
-  let allocator = allocator.as_cftype()
-  objc2_cfp_cf_plug_in_instance_create(allocator, factory_uuid, type_uuid)
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
+  objc2_ffi_cf_plug_in_instance_create(
+    objc2_allocator_raw, factory_uuid, type_uuid,
+  )
 }
 
 ///|
@@ -19624,11 +20196,20 @@ pub fn[S : AsCFString] cf_plug_in_instance_get_interface_function_table(
 }
 
 ///|
-/// Docs: https://developer.apple.com/documentation/corefoundation/cfplugininstancegetfactoryname(_:)
 #borrow(instance)
-pub extern "C" fn cf_plug_in_instance_get_factory_name(
+extern "C" fn objc2_ffi_cf_plug_in_instance_get_factory_name(
   instance : CFPlugInInstance,
 ) -> CFString = "CFPlugInInstanceGetFactoryName"
+
+///|
+/// Docs: https://developer.apple.com/documentation/corefoundation/cfplugininstancegetfactoryname(_:)
+pub fn cf_plug_in_instance_get_factory_name(
+  instance : CFPlugInInstance,
+) -> @Objc2Runtime.CFRetained[CFString]? {
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_cf_plug_in_instance_get_factory_name(instance),
+  )
+}
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfplugininstancegetinstancedata(_:)
@@ -19649,7 +20230,7 @@ pub fn cf_plug_in_instance_get_type_id() -> UInt64 {
 ///|
 #borrow(allocator, deallocate_instance_function, factory_name, get_interface_function)
 extern "C" fn objc2_ffi_cf_plug_in_instance_create_with_instance_data_size(
-  allocator : CFType,
+  allocator : CFAllocator,
   instance_data_size : Int64,
   deallocate_instance_function : @Objc2Runtime.Ptr,
   factory_name : CFString,
@@ -19658,18 +20239,21 @@ extern "C" fn objc2_ffi_cf_plug_in_instance_create_with_instance_data_size(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfplugininstancecreatewithinstancedatasize(_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_plug_in_instance_create_with_instance_data_size(
-  allocator : S,
+pub fn[S : AsCFString] cf_plug_in_instance_create_with_instance_data_size(
+  allocator? : CFAllocator,
   instance_data_size : Int64,
   deallocate_instance_function : @Objc2Runtime.Ptr,
-  factory_name : S2,
+  factory_name : S,
   get_interface_function : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[CFPlugInInstance]? {
-  let allocator = allocator.as_cftype()
   let factory_name = factory_name.as_cfstring()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_plug_in_instance_create_with_instance_data_size(
-      allocator, instance_data_size, deallocate_instance_function, factory_name,
+      objc2_allocator_raw, instance_data_size, deallocate_instance_function, factory_name,
       get_interface_function,
     ),
   )
@@ -19687,27 +20271,32 @@ pub fn cf_mach_port_get_type_id() -> UInt64 {
 ///|
 #borrow(allocator, callout, context)
 extern "C" fn objc2_ffi_cf_mach_port_create(
-  allocator : CFType,
+  allocator : CFAllocator,
   callout : @Objc2Runtime.Ptr,
   context : @Objc2Runtime.Ptr,
 ) -> CFMachPort = "objc2_CFMachPortCreate"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfmachportcreate(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_mach_port_create(
-  allocator : S,
+pub fn cf_mach_port_create(
+  allocator? : CFAllocator,
   callout : @Objc2Runtime.Ptr,
   context : @Objc2Runtime.Ptr,
 ) -> (CFMachPort, Bool) {
-  let allocator = allocator.as_cftype()
-  let objc2_r = objc2_ffi_cf_mach_port_create(allocator, callout, context)
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
+  let objc2_r = objc2_ffi_cf_mach_port_create(
+    objc2_allocator_raw, callout, context,
+  )
   (objc2_r, @Objc2Runtime.lane_bool(0))
 }
 
 ///|
 #borrow(allocator, callout, context)
 extern "C" fn objc2_ffi_cf_mach_port_create_with_port(
-  allocator : CFType,
+  allocator : CFAllocator,
   port_num : Int32,
   callout : @Objc2Runtime.Ptr,
   context : @Objc2Runtime.Ptr,
@@ -19715,15 +20304,18 @@ extern "C" fn objc2_ffi_cf_mach_port_create_with_port(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfmachportcreatewithport(_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_mach_port_create_with_port(
-  allocator : S,
+pub fn cf_mach_port_create_with_port(
+  allocator? : CFAllocator,
   port_num : UInt32,
   callout : @Objc2Runtime.Ptr,
   context : @Objc2Runtime.Ptr,
 ) -> (CFMachPort, Bool) {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   let objc2_r = objc2_ffi_cf_mach_port_create_with_port(
-    allocator,
+    objc2_allocator_raw,
     port_num.reinterpret_as_int(),
     callout,
     context,
@@ -19777,21 +20369,26 @@ pub extern "C" fn cf_mach_port_set_invalidation_call_back(
 ///|
 #borrow(allocator, port)
 extern "C" fn objc2_ffi_cf_mach_port_create_run_loop_source(
-  allocator : CFType,
+  allocator : CFAllocator,
   port : CFMachPort,
   order : Int64,
 ) -> CFRunLoopSource = "CFMachPortCreateRunLoopSource"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfmachportcreaterunloopsource(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_mach_port_create_run_loop_source(
-  allocator : S,
+pub fn cf_mach_port_create_run_loop_source(
+  allocator? : CFAllocator,
   port : CFMachPort,
   order : Int64,
 ) -> @Objc2Runtime.CFRetained[CFRunLoopSource]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_mach_port_create_run_loop_source(allocator, port, order),
+    objc2_ffi_cf_mach_port_create_run_loop_source(
+      objc2_allocator_raw, port, order,
+    ),
   )
 }
 
@@ -19809,7 +20406,7 @@ pub fn cf_attributed_string_get_type_id() -> UInt64 {
 ///|
 #borrow(alloc, str, attributes)
 extern "C" fn objc2_ffi_cf_attributed_string_create(
-  alloc : CFType,
+  alloc : CFAllocator,
   str : CFString,
   attributes : CFDictionary,
 ) -> CFAttributedString = "CFAttributedStringCreate"
@@ -19818,23 +20415,26 @@ extern "C" fn objc2_ffi_cf_attributed_string_create(
 /// Creates an attributed string with the specified string and attributes (both copied).
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfattributedstringcreate(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString, S3 : AsCFDictionary] cf_attributed_string_create(
-  alloc : S,
-  str : S2,
-  attributes : S3,
+pub fn[S : AsCFString, S2 : AsCFDictionary] cf_attributed_string_create(
+  allocator? : CFAllocator,
+  str : S,
+  attributes : S2,
 ) -> @Objc2Runtime.CFRetained[CFAttributedString]? {
-  let alloc = alloc.as_cftype()
   let str = str.as_cfstring()
   let attributes = attributes.as_cfdictionary()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_attributed_string_create(alloc, str, attributes),
+    objc2_ffi_cf_attributed_string_create(objc2_allocator_raw, str, attributes),
   )
 }
 
 ///|
 #borrow(alloc, a_str)
 extern "C" fn objc2_ffi_cf_attributed_string_create_with_substring(
-  alloc : CFType,
+  alloc : CFAllocator,
   a_str : CFAttributedString,
   range_location : Int64,
   range_length : Int64,
@@ -19844,16 +20444,19 @@ extern "C" fn objc2_ffi_cf_attributed_string_create_with_substring(
 /// Creates a sub-attributed string from the specified range. It's a programming error for range to specify characters outside the bounds of aStr.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfattributedstringcreatewithsubstring(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFAttributedString] cf_attributed_string_create_with_substring(
-  alloc : S,
-  a_str : S2,
+pub fn[S : AsCFAttributedString] cf_attributed_string_create_with_substring(
+  allocator? : CFAllocator,
+  a_str : S,
   range : CFRange,
 ) -> @Objc2Runtime.CFRetained[CFAttributedString]? {
-  let alloc = alloc.as_cftype()
   let a_str = a_str.as_cfattributedstring()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_attributed_string_create_with_substring(
-      alloc,
+      objc2_allocator_raw,
       a_str,
       range.location,
       range.length,
@@ -19864,7 +20467,7 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFAttributedString] cf_attributed_stri
 ///|
 #borrow(alloc, a_str)
 extern "C" fn objc2_ffi_cf_attributed_string_create_copy(
-  alloc : CFType,
+  alloc : CFAllocator,
   a_str : CFAttributedString,
 ) -> CFAttributedString = "CFAttributedStringCreateCopy"
 
@@ -19872,14 +20475,17 @@ extern "C" fn objc2_ffi_cf_attributed_string_create_copy(
 /// Creates an immutable attributed string copy.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfattributedstringcreatecopy(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFAttributedString] cf_attributed_string_create_copy(
-  alloc : S,
-  a_str : S2,
+pub fn[S : AsCFAttributedString] cf_attributed_string_create_copy(
+  allocator? : CFAllocator,
+  a_str : S,
 ) -> @Objc2Runtime.CFRetained[CFAttributedString]? {
-  let alloc = alloc.as_cftype()
   let a_str = a_str.as_cfattributedstring()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_attributed_string_create_copy(alloc, a_str),
+    objc2_ffi_cf_attributed_string_create_copy(objc2_allocator_raw, a_str),
   )
 }
 
@@ -20055,7 +20661,7 @@ pub fn[S : AsCFAttributedString, S2 : AsCFString] cf_attributed_string_get_attri
 ///|
 #borrow(alloc, a_str)
 extern "C" fn objc2_ffi_cf_attributed_string_create_mutable_copy(
-  alloc : CFType,
+  alloc : CFAllocator,
   max_length : Int64,
   a_str : CFAttributedString,
 ) -> CFMutableAttributedString = "CFAttributedStringCreateMutableCopy"
@@ -20064,22 +20670,27 @@ extern "C" fn objc2_ffi_cf_attributed_string_create_mutable_copy(
 /// Creates a mutable attributed string copy. maxLength, if not 0, is a hard bound on the length of the attributed string; exceeding this size limit during any editing operation is a programming error. If 0, there is no limit on the length.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfattributedstringcreatemutablecopy(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFAttributedString] cf_attributed_string_create_mutable_copy(
-  alloc : S,
+pub fn[S : AsCFAttributedString] cf_attributed_string_create_mutable_copy(
+  allocator? : CFAllocator,
   max_length : Int64,
-  a_str : S2,
+  a_str : S,
 ) -> @Objc2Runtime.CFRetained[CFMutableAttributedString]? {
-  let alloc = alloc.as_cftype()
   let a_str = a_str.as_cfattributedstring()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_attributed_string_create_mutable_copy(alloc, max_length, a_str),
+    objc2_ffi_cf_attributed_string_create_mutable_copy(
+      objc2_allocator_raw, max_length, a_str,
+    ),
   )
 }
 
 ///|
 #borrow(alloc)
 extern "C" fn objc2_ffi_cf_attributed_string_create_mutable(
-  alloc : CFType,
+  alloc : CFAllocator,
   max_length : Int64,
 ) -> CFMutableAttributedString = "CFAttributedStringCreateMutable"
 
@@ -20087,13 +20698,18 @@ extern "C" fn objc2_ffi_cf_attributed_string_create_mutable(
 /// Creates a mutable empty attributed string. maxLength, if not 0, is a hard bound on the length of the attributed string; exceeding this size limit during any editing operation is a programming error. If 0, there is no limit on the length.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfattributedstringcreatemutable(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_attributed_string_create_mutable(
-  alloc : S,
+pub fn cf_attributed_string_create_mutable(
+  allocator? : CFAllocator,
   max_length : Int64,
 ) -> @Objc2Runtime.CFRetained[CFMutableAttributedString]? {
-  let alloc = alloc.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_attributed_string_create_mutable(alloc, max_length),
+    objc2_ffi_cf_attributed_string_create_mutable(
+      objc2_allocator_raw, max_length,
+    ),
   )
 }
 
@@ -20357,7 +20973,7 @@ pub fn cfurl_enumerator_get_type_id() -> UInt64 {
 ///|
 #borrow(alloc, directory_url, property_keys)
 extern "C" fn objc2_ffi_cfurl_enumerator_create_for_directory_url(
-  alloc : CFType,
+  alloc : CFAllocator,
   directory_url : CFURL,
   option : Int64,
   property_keys : CFArray,
@@ -20365,17 +20981,20 @@ extern "C" fn objc2_ffi_cfurl_enumerator_create_for_directory_url(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlenumeratorcreatefordirectoryurl(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFArray] cfurl_enumerator_create_for_directory_url(
-  alloc : S,
+pub fn[S : AsCFArray] cfurl_enumerator_create_for_directory_url(
+  allocator? : CFAllocator,
   directory_url : CFURL,
   option : @Objc2Runtime.Bitflags[CFURLEnumeratorOptions],
-  property_keys : S2,
+  property_keys : S,
 ) -> @Objc2Runtime.CFRetained[CFURLEnumerator]? {
-  let alloc = alloc.as_cftype()
   let property_keys = property_keys.as_cfarray()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cfurl_enumerator_create_for_directory_url(
-      alloc,
+      objc2_allocator_raw,
       directory_url,
       option.bits(),
       property_keys,
@@ -20386,23 +21005,26 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFArray] cfurl_enumerator_create_for_d
 ///|
 #borrow(alloc, property_keys)
 extern "C" fn objc2_ffi_cfurl_enumerator_create_for_mounted_volumes(
-  alloc : CFType,
+  alloc : CFAllocator,
   option : Int64,
   property_keys : CFArray,
 ) -> CFURLEnumerator = "CFURLEnumeratorCreateForMountedVolumes"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlenumeratorcreateformountedvolumes(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFArray] cfurl_enumerator_create_for_mounted_volumes(
-  alloc : S,
+pub fn[S : AsCFArray] cfurl_enumerator_create_for_mounted_volumes(
+  allocator? : CFAllocator,
   option : @Objc2Runtime.Bitflags[CFURLEnumeratorOptions],
-  property_keys : S2,
+  property_keys : S,
 ) -> @Objc2Runtime.CFRetained[CFURLEnumerator]? {
-  let alloc = alloc.as_cftype()
   let property_keys = property_keys.as_cfarray()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cfurl_enumerator_create_for_mounted_volumes(
-      alloc,
+      objc2_allocator_raw,
       option.bits(),
       property_keys,
     ),
@@ -20461,34 +21083,42 @@ pub fn cf_file_security_get_type_id() -> UInt64 {
 ///|
 #borrow(allocator)
 extern "C" fn objc2_ffi_cf_file_security_create(
-  allocator : CFType,
+  allocator : CFAllocator,
 ) -> CFFileSecurity = "CFFileSecurityCreate"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cffilesecuritycreate(_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_file_security_create(
-  allocator : S,
+pub fn cf_file_security_create(
+  allocator? : CFAllocator,
 ) -> @Objc2Runtime.CFRetained[CFFileSecurity]? {
-  let allocator = allocator.as_cftype()
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cf_file_security_create(allocator))
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_cf_file_security_create(objc2_allocator_raw),
+  )
 }
 
 ///|
 #borrow(allocator, file_sec)
 extern "C" fn objc2_ffi_cf_file_security_create_copy(
-  allocator : CFType,
+  allocator : CFAllocator,
   file_sec : CFFileSecurity,
 ) -> CFFileSecurity = "CFFileSecurityCreateCopy"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cffilesecuritycreatecopy(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_file_security_create_copy(
-  allocator : S,
+pub fn cf_file_security_create_copy(
+  allocator? : CFAllocator,
   file_sec : CFFileSecurity,
 ) -> @Objc2Runtime.CFRetained[CFFileSecurity]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_file_security_create_copy(allocator, file_sec),
+    objc2_ffi_cf_file_security_create_copy(objc2_allocator_raw, file_sec),
   )
 }
 
@@ -20716,7 +21346,7 @@ pub fn cf_string_tokenizer_get_type_id() -> UInt64 {
 ///|
 #borrow(alloc, string, locale)
 extern "C" fn objc2_ffi_cf_string_tokenizer_create(
-  alloc : CFType,
+  alloc : CFAllocator,
   string : CFString,
   range_location : Int64,
   range_length : Int64,
@@ -20744,18 +21374,21 @@ extern "C" fn objc2_ffi_cf_string_tokenizer_create(
 /// Returns: A reference to the new CFStringTokenizer.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfstringtokenizercreate(_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_string_tokenizer_create(
-  alloc : S,
-  string : S2,
+pub fn[S : AsCFString] cf_string_tokenizer_create(
+  allocator? : CFAllocator,
+  string : S,
   range : CFRange,
   options : UInt64,
   locale : CFLocale,
 ) -> @Objc2Runtime.CFRetained[CFStringTokenizer]? {
-  let alloc = alloc.as_cftype()
   let string = string.as_cfstring()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_string_tokenizer_create(
-      alloc,
+      objc2_allocator_raw,
       string,
       range.location,
       range.length,
@@ -20975,7 +21608,7 @@ pub fn cf_file_descriptor_get_type_id() -> UInt64 {
 ///|
 #borrow(allocator, callout, context)
 extern "C" fn objc2_ffi_cf_file_descriptor_create(
-  allocator : CFType,
+  allocator : CFAllocator,
   fd : Int32,
   close_on_invalidate : Bool,
   callout : @Objc2Runtime.Ptr,
@@ -20984,17 +21617,20 @@ extern "C" fn objc2_ffi_cf_file_descriptor_create(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cffiledescriptorcreate(_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_file_descriptor_create(
-  allocator : S,
+pub fn cf_file_descriptor_create(
+  allocator? : CFAllocator,
   fd : Int32,
   close_on_invalidate : Bool,
   callout : @Objc2Runtime.Ptr,
   context : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[CFFileDescriptor]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_file_descriptor_create(
-      allocator, fd, close_on_invalidate, callout, context,
+      objc2_allocator_raw, fd, close_on_invalidate, callout, context,
     ),
   )
 }
@@ -21065,21 +21701,26 @@ pub extern "C" fn cf_file_descriptor_is_valid(f : CFFileDescriptor) -> Bool = "C
 ///|
 #borrow(allocator, f)
 extern "C" fn objc2_ffi_cf_file_descriptor_create_run_loop_source(
-  allocator : CFType,
+  allocator : CFAllocator,
   f : CFFileDescriptor,
   order : Int64,
 ) -> CFRunLoopSource = "CFFileDescriptorCreateRunLoopSource"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cffiledescriptorcreaterunloopsource(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_file_descriptor_create_run_loop_source(
-  allocator : S,
+pub fn cf_file_descriptor_create_run_loop_source(
+  allocator? : CFAllocator,
   f : CFFileDescriptor,
   order : Int64,
 ) -> @Objc2Runtime.CFRetained[CFRunLoopSource]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cf_file_descriptor_create_run_loop_source(allocator, f, order),
+    objc2_ffi_cf_file_descriptor_create_run_loop_source(
+      objc2_allocator_raw, f, order,
+    ),
   )
 }
 
@@ -21098,7 +21739,7 @@ pub fn cf_user_notification_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaErr
 ///|
 #borrow(allocator, error, dictionary)
 extern "C" fn objc2_ffi_cf_user_notification_create(
-  allocator : CFType,
+  allocator : CFAllocator,
   timeout : Double,
   flags : Int64,
   error : Bytes,
@@ -21107,23 +21748,26 @@ extern "C" fn objc2_ffi_cf_user_notification_create(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfusernotificationcreate(_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFDictionary] cf_user_notification_create(
-  allocator : S,
+pub fn[S : AsCFDictionary] cf_user_notification_create(
+  allocator? : CFAllocator,
   timeout : Double,
   flags : UInt64,
   error : Ref[Int32],
-  dictionary : S2,
+  dictionary : S,
 ) -> @Objc2Runtime.CFRetained[CFUserNotification]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let dictionary = dictionary.as_cfdictionary()
   @Objc2Runtime.require_symbol(
     "cf_user_notification_create", b"CFUserNotificationCreate",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   let objc2_error_buf = @Objc2Runtime.ref_i32_buf(error)
   defer @Objc2Runtime.ref_i32_back(objc2_error_buf, error)
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_user_notification_create(
-      allocator,
+      objc2_allocator_raw,
       timeout,
       flags.reinterpret_as_int64(),
       objc2_error_buf,
@@ -21206,7 +21850,7 @@ pub extern "C" fn cf_user_notification_cancel(
 ///|
 #borrow(allocator, user_notification, callout)
 extern "C" fn objc2_ffi_cf_user_notification_create_run_loop_source(
-  allocator : CFType,
+  allocator : CFAllocator,
   user_notification : CFUserNotification,
   callout : @Objc2Runtime.Ptr,
   order : Int64,
@@ -21214,19 +21858,22 @@ extern "C" fn objc2_ffi_cf_user_notification_create_run_loop_source(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfusernotificationcreaterunloopsource(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cf_user_notification_create_run_loop_source(
-  allocator : S,
+pub fn cf_user_notification_create_run_loop_source(
+  allocator? : CFAllocator,
   user_notification : CFUserNotification,
   callout : @Objc2Runtime.Ptr,
   order : Int64,
 ) -> @Objc2Runtime.CFRetained[CFRunLoopSource]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cf_user_notification_create_run_loop_source", b"CFUserNotificationCreateRunLoopSource",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cf_user_notification_create_run_loop_source(
-      allocator, user_notification, callout, order,
+      objc2_allocator_raw, user_notification, callout, order,
     ),
   )
 }
@@ -21349,7 +21996,7 @@ pub fn cfxml_node_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
 ///|
 #borrow(alloc, data_string, additional_info_ptr)
 extern "C" fn objc2_ffi_cfxml_node_create(
-  alloc : CFType,
+  alloc : CFAllocator,
   xml_type : Int64,
   data_string : CFString,
   additional_info_ptr : @Objc2Runtime.Ptr,
@@ -21360,19 +22007,22 @@ extern "C" fn objc2_ffi_cfxml_node_create(
 /// Deprecated: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfxmlnodecreate
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cfxml_node_create(
-  alloc : S,
+pub fn[S : AsCFString] cfxml_node_create(
+  allocator? : CFAllocator,
   xml_type : CFXMLNodeTypeCode,
-  data_string : S2,
+  data_string : S,
   additional_info_ptr : @Objc2Runtime.Ptr,
   version : Int64,
 ) -> @Objc2Runtime.CFRetained[CFXMLNode]? raise @Objc2Runtime.CocoaError {
-  let alloc = alloc.as_cftype()
   let data_string = data_string.as_cfstring()
   @Objc2Runtime.require_symbol("cfxml_node_create", b"CFXMLNodeCreate")
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cfxml_node_create(
-      alloc,
+      objc2_allocator_raw,
       @Objc2Runtime.enum_to_i64(xml_type),
       data_string,
       additional_info_ptr,
@@ -21384,7 +22034,7 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cfxml_node_create(
 ///|
 #borrow(alloc, orig_node)
 extern "C" fn objc2_ffi_cfxml_node_create_copy(
-  alloc : CFType,
+  alloc : CFAllocator,
   orig_node : CFXMLNode,
 ) -> CFXMLNode = "objc2_CFXMLNodeCreateCopy"
 
@@ -21392,14 +22042,17 @@ extern "C" fn objc2_ffi_cfxml_node_create_copy(
 /// Deprecated: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfxmlnodecreatecopy
-pub fn[S : @Objc2Runtime.IsCFType] cfxml_node_create_copy(
-  alloc : S,
+pub fn cfxml_node_create_copy(
+  allocator? : CFAllocator,
   orig_node : CFXMLNode,
 ) -> @Objc2Runtime.CFRetained[CFXMLNode]? raise @Objc2Runtime.CocoaError {
-  let alloc = alloc.as_cftype()
   @Objc2Runtime.require_symbol("cfxml_node_create_copy", b"CFXMLNodeCreateCopy")
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cfxml_node_create_copy(alloc, orig_node),
+    objc2_ffi_cfxml_node_create_copy(objc2_allocator_raw, orig_node),
   )
 }
 
@@ -21448,7 +22101,7 @@ pub extern "C" fn cfxml_node_get_version(node : CFXMLNode) -> Int64 = "objc2_CFX
 ///|
 #borrow(allocator, node)
 extern "C" fn objc2_ffi_cfxml_tree_create_with_node(
-  allocator : CFType,
+  allocator : CFAllocator,
   node : CFXMLNode,
 ) -> CFXMLTree = "objc2_CFXMLTreeCreateWithNode"
 
@@ -21456,16 +22109,19 @@ extern "C" fn objc2_ffi_cfxml_tree_create_with_node(
 /// Deprecated: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfxmltreecreatewithnode
-pub fn[S : @Objc2Runtime.IsCFType] cfxml_tree_create_with_node(
-  allocator : S,
+pub fn cfxml_tree_create_with_node(
+  allocator? : CFAllocator,
   node : CFXMLNode,
 ) -> @Objc2Runtime.CFRetained[CFXMLTree]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cfxml_tree_create_with_node", b"CFXMLTreeCreateWithNode",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cfxml_tree_create_with_node(allocator, node),
+    objc2_ffi_cfxml_tree_create_with_node(objc2_allocator_raw, node),
   )
 }
 
@@ -21493,7 +22149,7 @@ pub fn cfxml_parser_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
 ///|
 #borrow(allocator, xml_data, data_source, call_backs, context)
 extern "C" fn objc2_ffi_cfxml_parser_create(
-  allocator : CFType,
+  allocator : CFAllocator,
   xml_data : CFData,
   data_source : CFURL,
   parse_options : Int64,
@@ -21506,21 +22162,24 @@ extern "C" fn objc2_ffi_cfxml_parser_create(
 /// Deprecated: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfxmlparsercreate
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFData] cfxml_parser_create(
-  allocator : S,
-  xml_data : S2,
+pub fn[S : AsCFData] cfxml_parser_create(
+  allocator? : CFAllocator,
+  xml_data : S,
   data_source : CFURL,
   parse_options : UInt64,
   version_of_nodes : Int64,
   call_backs : @Objc2Runtime.Ptr,
   context : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[CFXMLParser]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let xml_data = xml_data.as_cfdata()
   @Objc2Runtime.require_symbol("cfxml_parser_create", b"CFXMLParserCreate")
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cfxml_parser_create(
-      allocator,
+      objc2_allocator_raw,
       xml_data,
       data_source,
       parse_options.reinterpret_as_int64(),
@@ -21534,7 +22193,7 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFData] cfxml_parser_create(
 ///|
 #borrow(allocator, data_source, call_backs, context)
 extern "C" fn objc2_ffi_cfxml_parser_create_with_data_from_url(
-  allocator : CFType,
+  allocator : CFAllocator,
   data_source : CFURL,
   parse_options : Int64,
   version_of_nodes : Int64,
@@ -21546,21 +22205,24 @@ extern "C" fn objc2_ffi_cfxml_parser_create_with_data_from_url(
 /// Deprecated: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfxmlparsercreatewithdatafromurl
-pub fn[S : @Objc2Runtime.IsCFType] cfxml_parser_create_with_data_from_url(
-  allocator : S,
+pub fn cfxml_parser_create_with_data_from_url(
+  allocator? : CFAllocator,
   data_source : CFURL,
   parse_options : UInt64,
   version_of_nodes : Int64,
   call_backs : @Objc2Runtime.Ptr,
   context : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[CFXMLParser]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cfxml_parser_create_with_data_from_url", b"CFXMLParserCreateWithDataFromURL",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cfxml_parser_create_with_data_from_url(
-      allocator,
+      objc2_allocator_raw,
       data_source,
       parse_options.reinterpret_as_int64(),
       version_of_nodes,
@@ -21680,7 +22342,7 @@ pub extern "C" fn cfxml_parser_parse(parser : CFXMLParser) -> Bool = "objc2_CFXM
 ///|
 #borrow(allocator, xml_data, data_source)
 extern "C" fn objc2_ffi_cfxml_tree_create_from_data(
-  allocator : CFType,
+  allocator : CFAllocator,
   xml_data : CFData,
   data_source : CFURL,
   parse_options : Int64,
@@ -21691,21 +22353,24 @@ extern "C" fn objc2_ffi_cfxml_tree_create_from_data(
 /// Deprecated: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfxmltreecreatefromdata
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFData] cfxml_tree_create_from_data(
-  allocator : S,
-  xml_data : S2,
+pub fn[S : AsCFData] cfxml_tree_create_from_data(
+  allocator? : CFAllocator,
+  xml_data : S,
   data_source : CFURL,
   parse_options : UInt64,
   version_of_nodes : Int64,
 ) -> @Objc2Runtime.CFRetained[CFXMLTree]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let xml_data = xml_data.as_cfdata()
   @Objc2Runtime.require_symbol(
     "cfxml_tree_create_from_data", b"CFXMLTreeCreateFromData",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cfxml_tree_create_from_data(
-      allocator,
+      objc2_allocator_raw,
       xml_data,
       data_source,
       parse_options.reinterpret_as_int64(),
@@ -21717,7 +22382,7 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFData] cfxml_tree_create_from_data(
 ///|
 #borrow(allocator, xml_data, data_source)
 extern "C" fn objc2_ffi_cfxml_tree_create_from_data_with_error(
-  allocator : CFType,
+  allocator : CFAllocator,
   xml_data : CFData,
   data_source : CFURL,
   parse_options : Int64,
@@ -21728,21 +22393,24 @@ extern "C" fn objc2_ffi_cfxml_tree_create_from_data_with_error(
 /// Deprecated: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfxmltreecreatefromdatawitherror
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFData] cfxml_tree_create_from_data_with_error(
-  allocator : S,
-  xml_data : S2,
+pub fn[S : AsCFData] cfxml_tree_create_from_data_with_error(
+  allocator? : CFAllocator,
+  xml_data : S,
   data_source : CFURL,
   parse_options : UInt64,
   version_of_nodes : Int64,
 ) -> @Objc2Runtime.CFRetained[CFXMLTree]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let xml_data = xml_data.as_cfdata()
   @Objc2Runtime.require_symbol(
     "cfxml_tree_create_from_data_with_error", b"CFXMLTreeCreateFromDataWithError",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cfxml_tree_create_from_data_with_error(
-      allocator,
+      objc2_allocator_raw,
       xml_data,
       data_source,
       parse_options.reinterpret_as_int64(),
@@ -21754,7 +22422,7 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFData] cfxml_tree_create_from_data_wi
 ///|
 #borrow(allocator, data_source)
 extern "C" fn objc2_ffi_cfxml_tree_create_with_data_from_url(
-  allocator : CFType,
+  allocator : CFAllocator,
   data_source : CFURL,
   parse_options : Int64,
   version_of_nodes : Int64,
@@ -21764,19 +22432,22 @@ extern "C" fn objc2_ffi_cfxml_tree_create_with_data_from_url(
 /// Deprecated: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfxmltreecreatewithdatafromurl
-pub fn[S : @Objc2Runtime.IsCFType] cfxml_tree_create_with_data_from_url(
-  allocator : S,
+pub fn cfxml_tree_create_with_data_from_url(
+  allocator? : CFAllocator,
   data_source : CFURL,
   parse_options : UInt64,
   version_of_nodes : Int64,
 ) -> @Objc2Runtime.CFRetained[CFXMLTree]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cfxml_tree_create_with_data_from_url", b"CFXMLTreeCreateWithDataFromURL",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cfxml_tree_create_with_data_from_url(
-      allocator,
+      objc2_allocator_raw,
       data_source,
       parse_options.reinterpret_as_int64(),
       version_of_nodes,
@@ -21787,7 +22458,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cfxml_tree_create_with_data_from_url(
 ///|
 #borrow(allocator, xml_tree)
 extern "C" fn objc2_ffi_cfxml_tree_create_xml_data(
-  allocator : CFType,
+  allocator : CFAllocator,
   xml_tree : CFXMLTree,
 ) -> CFData = "objc2_CFXMLTreeCreateXMLData"
 
@@ -21795,43 +22466,49 @@ extern "C" fn objc2_ffi_cfxml_tree_create_xml_data(
 /// Deprecated: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfxmltreecreatexmldata
-pub fn[S : @Objc2Runtime.IsCFType] cfxml_tree_create_xml_data(
-  allocator : S,
+pub fn cfxml_tree_create_xml_data(
+  allocator? : CFAllocator,
   xml_tree : CFXMLTree,
 ) -> @Objc2Runtime.CFRetained[CFData]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cfxml_tree_create_xml_data", b"CFXMLTreeCreateXMLData",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cfxml_tree_create_xml_data(allocator, xml_tree),
+    objc2_ffi_cfxml_tree_create_xml_data(objc2_allocator_raw, xml_tree),
   )
 }
 
 ///|
 #borrow(allocator, string, entities_dictionary)
 extern "C" fn objc2_ffi_cfxml_create_string_by_escaping_entities(
-  allocator : CFType,
+  allocator : CFAllocator,
   string : CFString,
   entities_dictionary : CFDictionary,
 ) -> CFString = "objc2_CFXMLCreateStringByEscapingEntities"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfxmlcreatestringbyescapingentities(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString, S3 : AsCFDictionary] cfxml_create_string_by_escaping_entities(
-  allocator : S,
-  string : S2,
-  entities_dictionary : S3,
+pub fn[S : AsCFString, S2 : AsCFDictionary] cfxml_create_string_by_escaping_entities(
+  allocator? : CFAllocator,
+  string : S,
+  entities_dictionary : S2,
 ) -> @Objc2Runtime.CFRetained[CFString]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let string = string.as_cfstring()
   let entities_dictionary = entities_dictionary.as_cfdictionary()
   @Objc2Runtime.require_symbol(
     "cfxml_create_string_by_escaping_entities", b"CFXMLCreateStringByEscapingEntities",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cfxml_create_string_by_escaping_entities(
-      allocator, string, entities_dictionary,
+      objc2_allocator_raw, string, entities_dictionary,
     ),
   )
 }
@@ -21839,27 +22516,30 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString, S3 : AsCFDictionary] cfxml_c
 ///|
 #borrow(allocator, string, entities_dictionary)
 extern "C" fn objc2_ffi_cfxml_create_string_by_unescaping_entities(
-  allocator : CFType,
+  allocator : CFAllocator,
   string : CFString,
   entities_dictionary : CFDictionary,
 ) -> CFString = "objc2_CFXMLCreateStringByUnescapingEntities"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfxmlcreatestringbyunescapingentities(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString, S3 : AsCFDictionary] cfxml_create_string_by_unescaping_entities(
-  allocator : S,
-  string : S2,
-  entities_dictionary : S3,
+pub fn[S : AsCFString, S2 : AsCFDictionary] cfxml_create_string_by_unescaping_entities(
+  allocator? : CFAllocator,
+  string : S,
+  entities_dictionary : S2,
 ) -> @Objc2Runtime.CFRetained[CFString]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let string = string.as_cfstring()
   let entities_dictionary = entities_dictionary.as_cfdictionary()
   @Objc2Runtime.require_symbol(
     "cfxml_create_string_by_unescaping_entities", b"CFXMLCreateStringByUnescapingEntities",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cfxml_create_string_by_unescaping_entities(
-      allocator, string, entities_dictionary,
+      objc2_allocator_raw, string, entities_dictionary,
     ),
   )
 }
@@ -21878,40 +22558,60 @@ pub fn k_cf_null() -> CFNull? {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/kcfallocatordefault
-pub fn k_cf_allocator_default() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(@Objc2Runtime.symbol_cf(b"kCFAllocatorDefault"))
+pub fn k_cf_allocator_default() -> CFAllocator? {
+  adopt_cfallocator(
+    CFAllocator::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFAllocatorDefault").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/kcfallocatorsystemdefault
-pub fn k_cf_allocator_system_default() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(
-    @Objc2Runtime.symbol_cf(b"kCFAllocatorSystemDefault"),
+pub fn k_cf_allocator_system_default() -> CFAllocator? {
+  adopt_cfallocator(
+    CFAllocator::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFAllocatorSystemDefault").as_ptr(),
+    ),
   )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/kcfallocatormalloc
-pub fn k_cf_allocator_malloc() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(@Objc2Runtime.symbol_cf(b"kCFAllocatorMalloc"))
+pub fn k_cf_allocator_malloc() -> CFAllocator? {
+  adopt_cfallocator(
+    CFAllocator::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFAllocatorMalloc").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/kcfallocatormalloczone
-pub fn k_cf_allocator_malloc_zone() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(@Objc2Runtime.symbol_cf(b"kCFAllocatorMallocZone"))
+pub fn k_cf_allocator_malloc_zone() -> CFAllocator? {
+  adopt_cfallocator(
+    CFAllocator::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFAllocatorMallocZone").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/kcfallocatornull
-pub fn k_cf_allocator_null() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(@Objc2Runtime.symbol_cf(b"kCFAllocatorNull"))
+pub fn k_cf_allocator_null() -> CFAllocator? {
+  adopt_cfallocator(
+    CFAllocator::from_ptr(@Objc2Runtime.symbol_cf(b"kCFAllocatorNull").as_ptr()),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corefoundation/kcfallocatorusecontext
-pub fn k_cf_allocator_use_context() -> @Objc2Runtime.CFType? {
-  @Objc2Runtime.adopt_cftype(@Objc2Runtime.symbol_cf(b"kCFAllocatorUseContext"))
+pub fn k_cf_allocator_use_context() -> CFAllocator? {
+  adopt_cfallocator(
+    CFAllocator::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kCFAllocatorUseContext").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -25210,6 +25910,141 @@ fn objc2_blk_v_of_oCFRunLoopTimer(
   @Objc2Runtime.adopt_block(
     objc2_blk_v_of_oCFRunLoopTimer_ffi(fn(g, x0) { g(x0) }, f),
   )
+}
+
+///|
+/// Method form of `cf_allocator_set_default`.
+/// Docs: https://developer.apple.com/documentation/corefoundation/cfallocatorsetdefault(_:)
+pub fn CFAllocator::set_default(self : CFAllocator) -> Unit {
+  cf_allocator_set_default(allocator=self)
+}
+
+///|
+/// Method form of `cf_allocator_create`.
+/// Docs: https://developer.apple.com/documentation/corefoundation/cfallocatorcreate(_:_:)
+pub fn CFAllocator::create(
+  self : CFAllocator,
+  context : @Objc2Runtime.Ptr,
+) -> @Objc2Runtime.CFRetained[CFAllocator]? {
+  cf_allocator_create(allocator=self, context)
+}
+
+///|
+/// Method form of `cf_allocator_create_with_zone`.
+/// Docs: https://developer.apple.com/documentation/corefoundation/cfallocatorcreatewithzone
+pub fn[S : @Objc2Runtime.IsCFType] CFAllocator::create_with_zone(
+  self : CFAllocator,
+  zone : S,
+) -> @Objc2Runtime.CFRetained[CFAllocator]? raise @Objc2Runtime.CocoaError {
+  let zone = zone.as_cftype()
+  cf_allocator_create_with_zone(allocator=self, zone)
+}
+
+///|
+/// Method form of `cf_allocator_allocate_typed`.
+/// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
+///
+/// Docs: https://developer.apple.com/documentation/corefoundation/cfallocatorallocatetyped(_:_:_:_:)
+pub fn CFAllocator::allocate_typed(
+  self : CFAllocator,
+  size : Int64,
+  descriptor : UInt64,
+  hint : UInt64,
+) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError {
+  cf_allocator_allocate_typed(allocator=self, size, descriptor, hint)
+}
+
+///|
+/// Method form of `cf_allocator_reallocate_typed`.
+/// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
+///
+/// Docs: https://developer.apple.com/documentation/corefoundation/cfallocatorreallocatetyped(_:_:_:_:_:)
+pub fn CFAllocator::reallocate_typed(
+  self : CFAllocator,
+  ptr : Bytes,
+  newsize : Int64,
+  descriptor : UInt64,
+  hint : UInt64,
+) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError {
+  cf_allocator_reallocate_typed(allocator=self, ptr, newsize, descriptor, hint)
+}
+
+///|
+/// Method form of `cf_allocator_allocate_bytes`.
+/// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
+///
+/// Docs: https://developer.apple.com/documentation/corefoundation/cfallocatorallocatebytes(_:_:_:)
+pub fn CFAllocator::allocate_bytes(
+  self : CFAllocator,
+  size : Int64,
+  hint : UInt64,
+) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError {
+  cf_allocator_allocate_bytes(allocator=self, size, hint)
+}
+
+///|
+/// Method form of `cf_allocator_reallocate_bytes`.
+/// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
+///
+/// Docs: https://developer.apple.com/documentation/corefoundation/cfallocatorreallocatebytes(_:_:_:_:)
+pub fn CFAllocator::reallocate_bytes(
+  self : CFAllocator,
+  ptr : Bytes,
+  newsize : Int64,
+  hint : UInt64,
+) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError {
+  cf_allocator_reallocate_bytes(allocator=self, ptr, newsize, hint)
+}
+
+///|
+/// Method form of `cf_allocator_allocate`.
+/// Docs: https://developer.apple.com/documentation/corefoundation/cfallocatorallocate(_:_:_:)
+pub fn CFAllocator::allocate(
+  self : CFAllocator,
+  size : Int64,
+  hint : UInt64,
+) -> @Objc2Runtime.Ptr {
+  cf_allocator_allocate(allocator=self, size, hint)
+}
+
+///|
+/// Method form of `cf_allocator_reallocate`.
+/// Docs: https://developer.apple.com/documentation/corefoundation/cfallocatorreallocate(_:_:_:_:)
+pub fn CFAllocator::reallocate(
+  self : CFAllocator,
+  ptr : Bytes,
+  newsize : Int64,
+  hint : UInt64,
+) -> @Objc2Runtime.Ptr {
+  cf_allocator_reallocate(allocator=self, ptr, newsize, hint)
+}
+
+///|
+/// Method form of `cf_allocator_deallocate`.
+/// Docs: https://developer.apple.com/documentation/corefoundation/cfallocatordeallocate(_:_:)
+pub fn CFAllocator::deallocate(self : CFAllocator, ptr : Bytes) -> Unit {
+  cf_allocator_deallocate(allocator=self, ptr)
+}
+
+///|
+/// Method form of `cf_allocator_get_preferred_size_for_size`.
+/// Docs: https://developer.apple.com/documentation/corefoundation/cfallocatorgetpreferredsizeforsize(_:_:_:)
+pub fn CFAllocator::preferred_size_for_size(
+  self : CFAllocator,
+  size : Int64,
+  hint : UInt64,
+) -> Int64 {
+  cf_allocator_get_preferred_size_for_size(allocator=self, size, hint)
+}
+
+///|
+/// Method form of `cf_allocator_get_context`.
+/// Docs: https://developer.apple.com/documentation/corefoundation/cfallocatorgetcontext(_:_:)
+pub fn CFAllocator::context(
+  self : CFAllocator,
+  context : @Objc2Runtime.Ptr,
+) -> Unit {
+  cf_allocator_get_context(allocator=self, context)
 }
 
 ///|
@@ -28565,7 +29400,10 @@ pub fn[S : AsCFString] CFPlugInInstance::interface_function_table(
 
 ///|
 /// Method form of `cf_plug_in_instance_get_factory_name`.
-pub fn CFPlugInInstance::factory_name(self : CFPlugInInstance) -> CFString {
+/// Docs: https://developer.apple.com/documentation/corefoundation/cfplugininstancegetfactoryname(_:)
+pub fn CFPlugInInstance::factory_name(
+  self : CFPlugInInstance,
+) -> @Objc2Runtime.CFRetained[CFString]? {
   cf_plug_in_instance_get_factory_name(self)
 }
 

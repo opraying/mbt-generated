@@ -4355,13 +4355,13 @@ void *objc2_MTLCreateSystemDefaultDevice(void) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MTLCopyAllDevices(void) {
-  return objc2_wrap_returned(MTLCopyAllDevices(), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(MTLCopyAllDevices(), OBJC2_FAMILY_NEW);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_MTLCopyAllDevicesWithObserver(void *observer, void *handler) {
-  return objc2_wrap_returned(MTLCopyAllDevicesWithObserver(observer, objc2_unwrap(handler)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(MTLCopyAllDevicesWithObserver(observer, objc2_unwrap(handler)), OBJC2_FAMILY_NEW);
 }
 
 ///|

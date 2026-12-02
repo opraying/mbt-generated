@@ -26312,7 +26312,7 @@ pub fn io_registry_entry_get_registry_entry_id(
 #borrow(allocator)
 extern "C" fn objc2_ffi_io_registry_entry_create_cf_properties(
   entry : Int32,
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   options : Int32,
 ) -> @CoreFoundation.CFMutableDictionary = "objc2_IORegistryEntryCreateCFProperties"
 
@@ -26332,13 +26332,17 @@ extern "C" fn objc2_ffi_io_registry_entry_create_cf_properties(
 /// Docs: https://developer.apple.com/documentation/iokit/1514310-ioregistryentrycreatecfpropertie
 fn objc2_st_io_registry_entry_create_cf_properties(
   entry : UInt32,
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   options : UInt32,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFMutableDictionary]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_io_registry_entry_create_cf_properties(
       entry.reinterpret_as_int(),
-      allocator,
+      objc2_allocator_raw,
       options.reinterpret_as_int(),
     ),
   )
@@ -26346,14 +26350,15 @@ fn objc2_st_io_registry_entry_create_cf_properties(
 
 ///|
 /// Raw form of `io_registry_entry_create_cf_properties`: the `kern_return_t` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] io_registry_entry_create_cf_properties_status(
+pub fn io_registry_entry_create_cf_properties_status(
   entry : UInt32,
-  allocator : S,
+  allocator? : @CoreFoundation.CFAllocator,
   options : UInt32,
 ) -> (Int32, @Objc2Runtime.CFRetained[@CoreFoundation.CFMutableDictionary]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_io_registry_entry_create_cf_properties(
-    entry, allocator, options,
+    entry,
+    allocator?,
+    options,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -26374,14 +26379,15 @@ pub fn[S : @Objc2Runtime.IsCFType] io_registry_entry_create_cf_properties_status
 /// Docs: https://developer.apple.com/documentation/iokit/1514310-ioregistryentrycreatecfpropertie
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `kern_return_t`; `io_registry_entry_create_cf_properties_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] io_registry_entry_create_cf_properties(
+pub fn io_registry_entry_create_cf_properties(
   entry : UInt32,
-  allocator : S,
+  allocator? : @CoreFoundation.CFAllocator,
   options : UInt32,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFMutableDictionary]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = io_registry_entry_create_cf_properties_status(
-    entry, allocator, options,
+    entry,
+    allocator?,
+    options,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::KernReturn, objc2_s)
   objc2_v
@@ -26392,7 +26398,7 @@ pub fn[S : @Objc2Runtime.IsCFType] io_registry_entry_create_cf_properties(
 extern "C" fn objc2_ffi_io_registry_entry_create_cf_property(
   entry : Int32,
   key : @CoreFoundation.CFString,
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   options : Int32,
 ) -> CFType = "IORegistryEntryCreateCFProperty"
 
@@ -26410,19 +26416,22 @@ extern "C" fn objc2_ffi_io_registry_entry_create_cf_property(
 /// Returns: A CF container is created and returned the caller on success. The caller should release with CFRelease.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1514293-ioregistryentrycreatecfproperty
-pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] io_registry_entry_create_cf_property(
+pub fn[S : @CoreFoundation.AsCFString] io_registry_entry_create_cf_property(
   entry : UInt32,
   key : S,
-  allocator : S2,
+  allocator? : @CoreFoundation.CFAllocator,
   options : UInt32,
 ) -> @Objc2Runtime.CFRetained[CFType]? {
   let key = key.as_cfstring()
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_io_registry_entry_create_cf_property(
       entry.reinterpret_as_int(),
       key,
-      allocator,
+      objc2_allocator_raw,
       options.reinterpret_as_int(),
     ),
   )
@@ -26434,7 +26443,7 @@ extern "C" fn objc2_ffi_io_registry_entry_search_cf_property(
   entry : Int32,
   plane : Bytes,
   key : @CoreFoundation.CFString,
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   options : Int32,
 ) -> CFType = "objc2_IORegistryEntrySearchCFProperty"
 
@@ -26454,21 +26463,26 @@ extern "C" fn objc2_ffi_io_registry_entry_search_cf_property(
 /// Returns: A CF container is created and returned the caller on success. The caller should release with CFRelease.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1514537-ioregistryentrysearchcfproperty
-pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] io_registry_entry_search_cf_property(
+pub fn[S : @CoreFoundation.AsCFString] io_registry_entry_search_cf_property(
   entry : UInt32,
   plane : Bytes,
   key : S,
-  allocator : S2,
+  allocator? : @CoreFoundation.CFAllocator,
   options : UInt32,
-) -> CFType {
+) -> @Objc2Runtime.CFRetained[CFType]? {
   let key = key.as_cfstring()
-  let allocator = allocator.as_cftype()
-  objc2_ffi_io_registry_entry_search_cf_property(
-    entry.reinterpret_as_int(),
-    plane,
-    key,
-    allocator,
-    options.reinterpret_as_int(),
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_io_registry_entry_search_cf_property(
+      entry.reinterpret_as_int(),
+      plane,
+      key,
+      objc2_allocator_raw,
+      options.reinterpret_as_int(),
+    ),
   )
 }
 
@@ -26937,8 +26951,10 @@ extern "C" fn objc2_ffi_io_service_matching(
 /// Docs: https://developer.apple.com/documentation/iokit/1514687-ioservicematching
 pub fn io_service_matching(
   name : String,
-) -> @CoreFoundation.CFMutableDictionary {
-  objc2_ffi_io_service_matching(@Objc2Runtime.cstring(name))
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFMutableDictionary]? {
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_io_service_matching(@Objc2Runtime.cstring(name)),
+  )
 }
 
 ///|
@@ -26960,8 +26976,10 @@ extern "C" fn objc2_ffi_io_service_name_matching(
 /// Docs: https://developer.apple.com/documentation/iokit/1514416-ioservicenamematching
 pub fn io_service_name_matching(
   name : String,
-) -> @CoreFoundation.CFMutableDictionary {
-  objc2_ffi_io_service_name_matching(@Objc2Runtime.cstring(name))
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFMutableDictionary]? {
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_io_service_name_matching(@Objc2Runtime.cstring(name)),
+  )
 }
 
 ///|
@@ -26989,11 +27007,13 @@ pub fn iobsd_name_matching(
   main_port : UInt32,
   options : UInt32,
   bsd_name : String,
-) -> @CoreFoundation.CFMutableDictionary {
-  objc2_ffi_iobsd_name_matching(
-    main_port.reinterpret_as_int(),
-    options.reinterpret_as_int(),
-    @Objc2Runtime.cstring(bsd_name),
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFMutableDictionary]? {
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_iobsd_name_matching(
+      main_port.reinterpret_as_int(),
+      options.reinterpret_as_int(),
+      @Objc2Runtime.cstring(bsd_name),
+    ),
   )
 }
 
@@ -27040,8 +27060,10 @@ extern "C" fn objc2_ffi_io_registry_entry_id_matching(
 /// Docs: https://developer.apple.com/documentation/iokit/1514880-ioregistryentryidmatching
 pub fn io_registry_entry_id_matching(
   entry_id : UInt64,
-) -> @CoreFoundation.CFMutableDictionary {
-  objc2_ffi_io_registry_entry_id_matching(entry_id.reinterpret_as_int64())
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFMutableDictionary]? {
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_io_registry_entry_id_matching(entry_id.reinterpret_as_int64()),
+  )
 }
 
 ///|
@@ -27394,15 +27416,17 @@ extern "C" fn objc2_ffi_iocf_serialize(
 pub fn[S : @Objc2Runtime.IsCFType] iocf_serialize(
   object : S,
   options : UInt64,
-) -> @CoreFoundation.CFData {
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? {
   let object = object.as_cftype()
-  objc2_ffi_iocf_serialize(object, options.reinterpret_as_int64())
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_iocf_serialize(object, options.reinterpret_as_int64()),
+  )
 }
 
 ///|
 #borrow(alloc, url, property, error_code)
 extern "C" fn objc2_ffi_iourl_create_property_from_resource(
-  alloc : CFType,
+  alloc : @CoreFoundation.CFAllocator,
   url : @CoreFoundation.CFURL,
   property : @CoreFoundation.CFString,
   error_code : Bytes,
@@ -27410,22 +27434,25 @@ extern "C" fn objc2_ffi_iourl_create_property_from_resource(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iokit/1390322-iourlcreatepropertyfromresource
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] iourl_create_property_from_resource(
-  alloc : S,
+pub fn[S : @CoreFoundation.AsCFString] iourl_create_property_from_resource(
+  allocator? : @CoreFoundation.CFAllocator,
   url : @CoreFoundation.CFURL,
-  property : S2,
+  property : S,
   error_code : Ref[Int32],
 ) -> @Objc2Runtime.CFRetained[CFType]? raise @Objc2Runtime.CocoaError {
-  let alloc = alloc.as_cftype()
   let property = property.as_cfstring()
   @Objc2Runtime.require_symbol(
     "iourl_create_property_from_resource", b"IOURLCreatePropertyFromResource",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_error_code_buf = @Objc2Runtime.ref_i32_buf(error_code)
   defer @Objc2Runtime.ref_i32_back(objc2_error_code_buf, error_code)
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_iourl_create_property_from_resource(
-      alloc, url, property, objc2_error_code_buf,
+      objc2_allocator_raw, url, property, objc2_error_code_buf,
     ),
   )
 }
@@ -27433,7 +27460,7 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] iourl_create
 ///|
 #borrow(alloc, url, desired_properties, error_code)
 extern "C" fn objc2_multi_iourl_create_data_and_properties_from_resource(
-  alloc : CFType,
+  alloc : @CoreFoundation.CFAllocator,
   url : @CoreFoundation.CFURL,
   desired_properties : @CoreFoundation.CFArray,
   error_code : Bytes,
@@ -27446,24 +27473,27 @@ extern "C" fn objc2_lane_iourl_create_data_and_properties_from_resource_1(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iokit/1390335-iourlcreatedataandpropertiesfrom
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFArray] iourl_create_data_and_properties_from_resource(
-  alloc : S,
+pub fn[S : @CoreFoundation.AsCFArray] iourl_create_data_and_properties_from_resource(
+  allocator? : @CoreFoundation.CFAllocator,
   url : @CoreFoundation.CFURL,
-  desired_properties : S2,
+  desired_properties : S,
   error_code : Ref[Int32],
 ) -> (
   @Objc2Runtime.CFRetained[@CoreFoundation.CFData]?,
   @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?,
 ) raise @Objc2Runtime.CocoaError {
-  let alloc = alloc.as_cftype()
   let desired_properties = desired_properties.as_cfarray()
   @Objc2Runtime.require_symbol(
     "iourl_create_data_and_properties_from_resource", b"IOURLCreateDataAndPropertiesFromResource",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_error_code_buf = @Objc2Runtime.ref_i32_buf(error_code)
   defer @Objc2Runtime.ref_i32_back(objc2_error_code_buf, error_code)
   let r0 = objc2_multi_iourl_create_data_and_properties_from_resource(
-    alloc, url, desired_properties, objc2_error_code_buf,
+    objc2_allocator_raw, url, desired_properties, objc2_error_code_buf,
   )
   (
     @Objc2Runtime.CFRetained::adopt(r0),
@@ -27506,22 +27536,27 @@ pub fn[S : @CoreFoundation.AsCFData, S2 : @CoreFoundation.AsCFDictionary] iourl_
 #borrow(buffer, allocator)
 extern "C" fn objc2_ffi_iocf_unserialize(
   buffer : Bytes,
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   options : Int64,
 ) -> CFType = "objc2_IOCFUnserialize"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iokit/1514265-iocfunserialize
-pub fn[S : @Objc2Runtime.IsCFType] iocf_unserialize(
+pub fn iocf_unserialize(
   buffer : String,
-  allocator : S,
+  allocator? : @CoreFoundation.CFAllocator,
   options : UInt64,
-) -> CFType {
-  let allocator = allocator.as_cftype()
-  objc2_ffi_iocf_unserialize(
-    @Objc2Runtime.cstring(buffer),
-    allocator,
-    options.reinterpret_as_int64(),
+) -> @Objc2Runtime.CFRetained[CFType]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_iocf_unserialize(
+      @Objc2Runtime.cstring(buffer),
+      objc2_allocator_raw,
+      options.reinterpret_as_int64(),
+    ),
   )
 }
 
@@ -27530,24 +27565,29 @@ pub fn[S : @Objc2Runtime.IsCFType] iocf_unserialize(
 extern "C" fn objc2_ffi_iocf_unserialize_binary(
   buffer : Bytes,
   buffer_size : Int64,
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   options : Int64,
 ) -> CFType = "objc2_IOCFUnserializeBinary"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iokit/1514876-iocfunserializebinary
-pub fn[S : @Objc2Runtime.IsCFType] iocf_unserialize_binary(
+pub fn iocf_unserialize_binary(
   buffer : Bytes,
   buffer_size : UInt64,
-  allocator : S,
+  allocator? : @CoreFoundation.CFAllocator,
   options : UInt64,
-) -> CFType {
-  let allocator = allocator.as_cftype()
-  objc2_ffi_iocf_unserialize_binary(
-    buffer,
-    buffer_size.reinterpret_as_int64(),
-    allocator,
-    options.reinterpret_as_int64(),
+) -> @Objc2Runtime.CFRetained[CFType]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_iocf_unserialize_binary(
+      buffer,
+      buffer_size.reinterpret_as_int64(),
+      objc2_allocator_raw,
+      options.reinterpret_as_int64(),
+    ),
   )
 }
 
@@ -27556,24 +27596,29 @@ pub fn[S : @Objc2Runtime.IsCFType] iocf_unserialize_binary(
 extern "C" fn objc2_ffi_iocf_unserialize_with_size(
   buffer : Bytes,
   buffer_size : Int64,
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   options : Int64,
 ) -> CFType = "objc2_IOCFUnserializeWithSize"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iokit/1514745-iocfunserializewithsize
-pub fn[S : @Objc2Runtime.IsCFType] iocf_unserialize_with_size(
+pub fn iocf_unserialize_with_size(
   buffer : Bytes,
   buffer_size : UInt64,
-  allocator : S,
+  allocator? : @CoreFoundation.CFAllocator,
   options : UInt64,
-) -> CFType {
-  let allocator = allocator.as_cftype()
-  objc2_ffi_iocf_unserialize_with_size(
-    buffer,
-    buffer_size.reinterpret_as_int64(),
-    allocator,
-    options.reinterpret_as_int64(),
+) -> @Objc2Runtime.CFRetained[CFType]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_iocf_unserialize_with_size(
+      buffer,
+      buffer_size.reinterpret_as_int64(),
+      objc2_allocator_raw,
+      options.reinterpret_as_int64(),
+    ),
   )
 }
 
@@ -28516,7 +28561,7 @@ pub fn iohid_device_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
 ///|
 #borrow(allocator)
 extern "C" fn objc2_ffi_iohid_device_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   service : Int32,
 ) -> IOHIDDevice = "objc2_IOHIDDeviceCreate"
 
@@ -28533,14 +28578,20 @@ extern "C" fn objc2_ffi_iohid_device_create(
 /// Returns: Returns a new IOHIDDeviceRef.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1588663-iohiddevicecreate
-pub fn[S : @Objc2Runtime.IsCFType] iohid_device_create(
-  allocator : S,
+pub fn iohid_device_create(
+  allocator? : @CoreFoundation.CFAllocator,
   service : UInt32,
 ) -> @Objc2Runtime.CFRetained[IOHIDDevice]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol("iohid_device_create", b"IOHIDDeviceCreate")
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_iohid_device_create(allocator, service.reinterpret_as_int()),
+    objc2_ffi_iohid_device_create(
+      objc2_allocator_raw,
+      service.reinterpret_as_int(),
+    ),
   )
 }
 
@@ -30210,7 +30261,7 @@ pub fn iohid_element_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
 ///|
 #borrow(allocator, dictionary)
 extern "C" fn objc2_ffi_iohid_element_create_with_dictionary(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   dictionary : @CoreFoundation.CFDictionary,
 ) -> IOHIDElement = "objc2_IOHIDElementCreateWithDictionary"
 
@@ -30226,17 +30277,22 @@ extern "C" fn objc2_ffi_iohid_element_create_with_dictionary(
 /// Returns: Returns a new IOHIDElementRef.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1564115-iohidelementcreatewithdictionary
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFDictionary] iohid_element_create_with_dictionary(
-  allocator : S,
-  dictionary : S2,
+pub fn[S : @CoreFoundation.AsCFDictionary] iohid_element_create_with_dictionary(
+  allocator? : @CoreFoundation.CFAllocator,
+  dictionary : S,
 ) -> @Objc2Runtime.CFRetained[IOHIDElement]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let dictionary = dictionary.as_cfdictionary()
   @Objc2Runtime.require_symbol(
     "iohid_element_create_with_dictionary", b"IOHIDElementCreateWithDictionary",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_iohid_element_create_with_dictionary(allocator, dictionary),
+    objc2_ffi_iohid_element_create_with_dictionary(
+      objc2_allocator_raw, dictionary,
+    ),
   )
 }
 
@@ -30886,7 +30942,7 @@ pub fn iohid_manager_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
 ///|
 #borrow(allocator)
 extern "C" fn objc2_ffi_iohid_manager_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   options : Int32,
 ) -> IOHIDManager = "objc2_IOHIDManagerCreate"
 
@@ -30905,14 +30961,20 @@ extern "C" fn objc2_ffi_iohid_manager_create(
 /// Returns: Returns a new IOHIDManagerRef.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1438383-iohidmanagercreate
-pub fn[S : @Objc2Runtime.IsCFType] iohid_manager_create(
-  allocator : S,
+pub fn iohid_manager_create(
+  allocator? : @CoreFoundation.CFAllocator,
   options : UInt32,
 ) -> @Objc2Runtime.CFRetained[IOHIDManager]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol("iohid_manager_create", b"IOHIDManagerCreate")
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_iohid_manager_create(allocator, options.reinterpret_as_int()),
+    objc2_ffi_iohid_manager_create(
+      objc2_allocator_raw,
+      options.reinterpret_as_int(),
+    ),
   )
 }
 
@@ -31661,7 +31723,7 @@ pub fn iohid_queue_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
 ///|
 #borrow(allocator, device)
 extern "C" fn objc2_ffi_iohid_queue_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   device : IOHIDDevice,
   depth : Int64,
   options : Int32,
@@ -31682,17 +31744,20 @@ extern "C" fn objc2_ffi_iohid_queue_create(
 /// Returns: Returns a new IOHIDQueueRef.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1545840-iohidqueuecreate
-pub fn[S : @Objc2Runtime.IsCFType] iohid_queue_create(
-  allocator : S,
+pub fn iohid_queue_create(
+  allocator? : @CoreFoundation.CFAllocator,
   device : IOHIDDevice,
   depth : Int64,
   options : UInt32,
 ) -> @Objc2Runtime.CFRetained[IOHIDQueue]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol("iohid_queue_create", b"IOHIDQueueCreate")
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_iohid_queue_create(
-      allocator,
+      objc2_allocator_raw,
       device,
       depth,
       options.reinterpret_as_int(),
@@ -32124,7 +32189,7 @@ pub fn iohid_value_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
 ///|
 #borrow(allocator, element)
 extern "C" fn objc2_ffi_iohid_value_create_with_integer_value(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   element : IOHIDElement,
   time_stamp : Int64,
   value : Int64,
@@ -32147,19 +32212,22 @@ extern "C" fn objc2_ffi_iohid_value_create_with_integer_value(
 /// Returns: Returns a reference to a new IOHIDValueRef.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1433294-iohidvaluecreatewithintegervalue
-pub fn[S : @Objc2Runtime.IsCFType] iohid_value_create_with_integer_value(
-  allocator : S,
+pub fn iohid_value_create_with_integer_value(
+  allocator? : @CoreFoundation.CFAllocator,
   element : IOHIDElement,
   time_stamp : UInt64,
   value : Int64,
 ) -> @Objc2Runtime.CFRetained[IOHIDValue]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "iohid_value_create_with_integer_value", b"IOHIDValueCreateWithIntegerValue",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_iohid_value_create_with_integer_value(
-      allocator,
+      objc2_allocator_raw,
       element,
       time_stamp.reinterpret_as_int64(),
       value,
@@ -32170,7 +32238,7 @@ pub fn[S : @Objc2Runtime.IsCFType] iohid_value_create_with_integer_value(
 ///|
 #borrow(allocator, element, bytes)
 extern "C" fn objc2_ffi_iohid_value_create_with_bytes(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   element : IOHIDElement,
   time_stamp : Int64,
   bytes : Bytes,
@@ -32195,20 +32263,23 @@ extern "C" fn objc2_ffi_iohid_value_create_with_bytes(
 /// Returns: Returns a reference to a new IOHIDValueRef.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1433290-iohidvaluecreatewithbytes
-pub fn[S : @Objc2Runtime.IsCFType] iohid_value_create_with_bytes(
-  allocator : S,
+pub fn iohid_value_create_with_bytes(
+  allocator? : @CoreFoundation.CFAllocator,
   element : IOHIDElement,
   time_stamp : UInt64,
   bytes : Bytes,
   length : Int64,
 ) -> @Objc2Runtime.CFRetained[IOHIDValue]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "iohid_value_create_with_bytes", b"IOHIDValueCreateWithBytes",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_iohid_value_create_with_bytes(
-      allocator,
+      objc2_allocator_raw,
       element,
       time_stamp.reinterpret_as_int64(),
       bytes,
@@ -32220,7 +32291,7 @@ pub fn[S : @Objc2Runtime.IsCFType] iohid_value_create_with_bytes(
 ///|
 #borrow(allocator, element, bytes)
 extern "C" fn objc2_ffi_iohid_value_create_with_bytes_no_copy(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   element : IOHIDElement,
   time_stamp : Int64,
   bytes : Bytes,
@@ -32245,20 +32316,23 @@ extern "C" fn objc2_ffi_iohid_value_create_with_bytes_no_copy(
 /// Returns: Returns a reference to a new IOHIDValueRef.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1433287-iohidvaluecreatewithbytesnocopy
-pub fn[S : @Objc2Runtime.IsCFType] iohid_value_create_with_bytes_no_copy(
-  allocator : S,
+pub fn iohid_value_create_with_bytes_no_copy(
+  allocator? : @CoreFoundation.CFAllocator,
   element : IOHIDElement,
   time_stamp : UInt64,
   bytes : Bytes,
   length : Int64,
 ) -> @Objc2Runtime.CFRetained[IOHIDValue]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "iohid_value_create_with_bytes_no_copy", b"IOHIDValueCreateWithBytesNoCopy",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_iohid_value_create_with_bytes_no_copy(
-      allocator,
+      objc2_allocator_raw,
       element,
       time_stamp.reinterpret_as_int64(),
       bytes,
@@ -32402,7 +32476,7 @@ pub fn iohid_transaction_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError 
 ///|
 #borrow(allocator, device)
 extern "C" fn objc2_ffi_iohid_transaction_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   device : IOHIDDevice,
   direction : Int32,
   options : Int32,
@@ -32424,19 +32498,22 @@ extern "C" fn objc2_ffi_iohid_transaction_create(
 /// Returns: Returns a new IOHIDTransactionRef.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1561689-iohidtransactioncreate
-pub fn[S : @Objc2Runtime.IsCFType] iohid_transaction_create(
-  allocator : S,
+pub fn iohid_transaction_create(
+  allocator? : @CoreFoundation.CFAllocator,
   device : IOHIDDevice,
   direction : IOHIDTransactionDirectionType,
   options : UInt32,
 ) -> @Objc2Runtime.CFRetained[IOHIDTransaction]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "iohid_transaction_create", b"IOHIDTransactionCreate",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_iohid_transaction_create(
-      allocator,
+      objc2_allocator_raw,
       device,
       @Objc2Runtime.enum_to_i32(direction),
       options.reinterpret_as_int(),
@@ -32812,7 +32889,7 @@ pub extern "C" fn iohid_transaction_clear(
 ///|
 #borrow(allocator)
 extern "C" fn objc2_ffi_iohid_event_system_client_create_simple_client(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
 ) -> IOHIDEventSystemClient = "objc2_IOHIDEventSystemClientCreateSimpleClient"
 
 ///|
@@ -32830,15 +32907,20 @@ extern "C" fn objc2_ffi_iohid_event_system_client_create_simple_client(
 ///              reference to the client if multiple properties need to be set/read.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/2269514-iohideventsystemclientcreatesimp
-pub fn[S : @Objc2Runtime.IsCFType] iohid_event_system_client_create_simple_client(
-  allocator : S,
+pub fn iohid_event_system_client_create_simple_client(
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[IOHIDEventSystemClient]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "iohid_event_system_client_create_simple_client", b"IOHIDEventSystemClientCreateSimpleClient",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_iohid_event_system_client_create_simple_client(allocator),
+    objc2_ffi_iohid_event_system_client_create_simple_client(
+      objc2_allocator_raw,
+    ),
   )
 }
 
@@ -34291,7 +34373,7 @@ pub fn iohid_user_device_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError 
 ///|
 #borrow(allocator, properties)
 extern "C" fn objc2_ffi_iohid_user_device_create_with_properties(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   properties : @CoreFoundation.CFDictionary,
   options : Int32,
 ) -> IOHIDUserDevice = "objc2_IOHIDUserDeviceCreateWithProperties"
@@ -34320,19 +34402,22 @@ extern "C" fn objc2_ffi_iohid_user_device_create_with_properties(
 /// Returns a IOHIDUserDeviceRef on success.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/3334952-iohiduserdevicecreatewithpropert
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFDictionary] iohid_user_device_create_with_properties(
-  allocator : S,
-  properties : S2,
+pub fn[S : @CoreFoundation.AsCFDictionary] iohid_user_device_create_with_properties(
+  allocator? : @CoreFoundation.CFAllocator,
+  properties : S,
   options : UInt32,
 ) -> @Objc2Runtime.CFRetained[IOHIDUserDevice]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let properties = properties.as_cfdictionary()
   @Objc2Runtime.require_symbol(
     "iohid_user_device_create_with_properties", b"IOHIDUserDeviceCreateWithProperties",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_iohid_user_device_create_with_properties(
-      allocator,
+      objc2_allocator_raw,
       properties,
       options.reinterpret_as_int(),
     ),

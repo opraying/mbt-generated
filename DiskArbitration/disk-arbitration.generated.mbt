@@ -56,7 +56,9 @@ pub fn da_session_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
 
 ///|
 #borrow(allocator)
-extern "C" fn objc2_ffi_da_session_create(allocator : CFType) -> DASession = "objc2_DASessionCreate"
+extern "C" fn objc2_ffi_da_session_create(
+  allocator : @CoreFoundation.CFAllocator,
+) -> DASession = "objc2_DASessionCreate"
 
 ///|
 /// Creates a new session.
@@ -67,12 +69,17 @@ extern "C" fn objc2_ffi_da_session_create(allocator : CFType) -> DASession = "ob
 /// caller also implicitly retains the object and is responsible for releasing it.
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/dasessioncreate(_:)
-pub fn[S : @Objc2Runtime.IsCFType] da_session_create(
-  allocator : S,
+pub fn da_session_create(
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[DASession]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol("da_session_create", b"DASessionCreate")
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_da_session_create(allocator))
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_da_session_create(objc2_allocator_raw),
+  )
 }
 
 ///|
@@ -172,20 +179,23 @@ pub fn da_approval_session_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaErro
 ///|
 #borrow(allocator)
 extern "C" fn objc2_ffi_da_approval_session_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
 ) -> DAApprovalSession = "objc2_DAApprovalSessionCreate"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/daapprovalsessioncreate
-pub fn[S : @Objc2Runtime.IsCFType] da_approval_session_create(
-  allocator : S,
+pub fn da_approval_session_create(
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[DAApprovalSession]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "da_approval_session_create", b"DAApprovalSessionCreate",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_da_approval_session_create(allocator),
+    objc2_ffi_da_approval_session_create(objc2_allocator_raw),
   )
 }
 
@@ -246,7 +256,7 @@ pub fn da_disk_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
 ///|
 #borrow(allocator, session, name)
 extern "C" fn objc2_ffi_da_disk_create_from_bsd_name(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   session : DASession,
   name : Bytes,
 ) -> DADisk = "objc2_DADiskCreateFromBSDName"
@@ -266,18 +276,21 @@ extern "C" fn objc2_ffi_da_disk_create_from_bsd_name(
 /// with CFRelease().
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/dadiskcreatefrombsdname(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] da_disk_create_from_bsd_name(
-  allocator : S,
+pub fn da_disk_create_from_bsd_name(
+  allocator? : @CoreFoundation.CFAllocator,
   session : DASession,
   name : String,
 ) -> @Objc2Runtime.CFRetained[DADisk]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "da_disk_create_from_bsd_name", b"DADiskCreateFromBSDName",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_da_disk_create_from_bsd_name(
-      allocator,
+      objc2_allocator_raw,
       session,
       @Objc2Runtime.cstring(name),
     ),
@@ -287,7 +300,7 @@ pub fn[S : @Objc2Runtime.IsCFType] da_disk_create_from_bsd_name(
 ///|
 #borrow(allocator, session, path)
 extern "C" fn objc2_ffi_da_disk_create_from_volume_path(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   session : DASession,
   path : @CoreFoundation.CFURL,
 ) -> DADisk = "objc2_DADiskCreateFromVolumePath"
@@ -307,17 +320,22 @@ extern "C" fn objc2_ffi_da_disk_create_from_volume_path(
 /// with CFRelease().
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/dadiskcreatefromvolumepath(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] da_disk_create_from_volume_path(
-  allocator : S,
+pub fn da_disk_create_from_volume_path(
+  allocator? : @CoreFoundation.CFAllocator,
   session : DASession,
   path : @CoreFoundation.CFURL,
 ) -> @Objc2Runtime.CFRetained[DADisk]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "da_disk_create_from_volume_path", b"DADiskCreateFromVolumePath",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_da_disk_create_from_volume_path(allocator, session, path),
+    objc2_ffi_da_disk_create_from_volume_path(
+      objc2_allocator_raw, session, path,
+    ),
   )
 }
 
@@ -397,7 +415,7 @@ pub fn da_disk_copy_whole_disk(
 ///|
 #borrow(allocator, string)
 extern "C" fn objc2_ffi_da_dissenter_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   status : Int32,
   string : @CoreFoundation.CFString,
 ) -> DADissenter = "objc2_DADissenterCreate"
@@ -413,18 +431,21 @@ extern "C" fn objc2_ffi_da_dissenter_create(
 /// Returns: A reference to a new DADissenter.
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/dadissentercreate(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] da_dissenter_create(
-  allocator : S,
+pub fn da_dissenter_create(
+  allocator? : @CoreFoundation.CFAllocator,
   status : Int32,
   string : @CoreFoundation.CFString?,
 ) -> DADissenter raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol("da_dissenter_create", b"DADissenterCreate")
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_string_raw = match string {
     Some(v) => v
     None => @CoreFoundation.null_cfstring()
   }
-  objc2_ffi_da_dissenter_create(allocator, status, objc2_string_raw)
+  objc2_ffi_da_dissenter_create(objc2_allocator_raw, status, objc2_string_raw)
 }
 
 ///|

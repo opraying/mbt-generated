@@ -24335,16 +24335,13 @@ extern "C" fn objc2_ffi_cg_window_server_cf_mach_port() -> @CoreFoundation.CFMac
 /// Deprecated: macOS 10.8 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgwindowservercfmachport()
-pub fn cg_window_server_cf_mach_port() -> @CoreFoundation.CFMachPort? raise @Objc2Runtime.CocoaError {
+pub fn cg_window_server_cf_mach_port() -> @Objc2Runtime.CFRetained[
+  @CoreFoundation.CFMachPort,
+]? raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "cg_window_server_cf_mach_port", b"CGWindowServerCFMachPort",
   )
-  let objc2_r = objc2_ffi_cg_window_server_cf_mach_port()
-  if @Objc2Runtime.cftype_is_null(objc2_r) {
-    None
-  } else {
-    Some(objc2_r)
-  }
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cg_window_server_cf_mach_port())
 }
 
 ///|
@@ -24377,50 +24374,56 @@ pub fn cg_event_create(
 ///|
 #borrow(allocator, event)
 extern "C" fn objc2_ffi_cg_event_create_data(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   event : CGEvent,
 ) -> @CoreFoundation.CFData = "objc2_CGEventCreateData"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgeventcreatedata
-pub fn[S : @Objc2Runtime.IsCFType] cg_event_create_data(
-  allocator : S,
+pub fn cg_event_create_data(
+  allocator? : @CoreFoundation.CFAllocator,
   event : CGEvent?,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol("cg_event_create_data", b"CGEventCreateData")
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_event_raw = match event {
     Some(v) => v
     None => null_cgevent()
   }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cg_event_create_data(allocator, objc2_event_raw),
+    objc2_ffi_cg_event_create_data(objc2_allocator_raw, objc2_event_raw),
   )
 }
 
 ///|
 #borrow(allocator, data)
 extern "C" fn objc2_ffi_cg_event_create_from_data(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   data : @CoreFoundation.CFData,
 ) -> CGEvent = "objc2_CGEventCreateFromData"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgevent/init(withdataallocator:data:)
-pub fn[S : @Objc2Runtime.IsCFType] cg_event_create_from_data(
-  allocator : S,
+pub fn cg_event_create_from_data(
+  allocator? : @CoreFoundation.CFAllocator,
   data : @CoreFoundation.CFData?,
 ) -> @Objc2Runtime.CFRetained[CGEvent]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cg_event_create_from_data", b"CGEventCreateFromData",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_data_raw = match data {
     Some(v) => v
     None => @CoreFoundation.null_cfdata()
   }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cg_event_create_from_data(allocator, objc2_data_raw),
+    objc2_ffi_cg_event_create_from_data(objc2_allocator_raw, objc2_data_raw),
   )
 }
 

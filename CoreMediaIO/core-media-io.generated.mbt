@@ -12184,7 +12184,7 @@ pub fn cmio_stream_deck_cue_to(
 ///|
 #borrow(allocator, clock_name, source_identifier)
 extern "C" fn objc2_ffi_cmio_stream_clock_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   clock_name : @CoreFoundation.CFString,
   source_identifier : @Objc2Runtime.Ptr,
   get_time_call_minimum_interval_value : Int64,
@@ -12220,16 +12220,20 @@ extern "C" fn objc2_ffi_cmio_stream_clock_create(
 ///
 /// Docs: https://developer.apple.com/documentation/coremediaio/cmiostreamclockcreate(_:_:_:_:_:_:_:)
 fn objc2_st_cmio_stream_clock_create(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   clock_name : @CoreFoundation.CFString,
   source_identifier : @Objc2Runtime.Ptr,
   get_time_call_minimum_interval : @CoreMedia.CMTime,
   number_of_events_for_rate_smoothing : UInt32,
   number_of_averages_for_rate_smoothing : UInt32,
 ) -> @Objc2Runtime.CFRetained[CFType]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cmio_stream_clock_create(
-      allocator,
+      objc2_allocator_raw,
       clock_name,
       source_identifier,
       get_time_call_minimum_interval.value,
@@ -12244,21 +12248,24 @@ fn objc2_st_cmio_stream_clock_create(
 
 ///|
 /// Raw form of `cmio_stream_clock_create`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] cmio_stream_clock_create_status(
-  allocator : S,
-  clock_name : S2,
+pub fn[S : @CoreFoundation.AsCFString] cmio_stream_clock_create_status(
+  allocator? : @CoreFoundation.CFAllocator,
+  clock_name : S,
   source_identifier : @Objc2Runtime.Ptr,
   get_time_call_minimum_interval : @CoreMedia.CMTime,
   number_of_events_for_rate_smoothing : UInt32,
   number_of_averages_for_rate_smoothing : UInt32,
 ) -> (Int32, @Objc2Runtime.CFRetained[CFType]?) raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let clock_name = clock_name.as_cfstring()
   @Objc2Runtime.require_symbol(
     "cmio_stream_clock_create_status", b"CMIOStreamClockCreate",
   )
   let objc2_v = objc2_st_cmio_stream_clock_create(
-    allocator, clock_name, source_identifier, get_time_call_minimum_interval, number_of_events_for_rate_smoothing,
+    allocator?,
+    clock_name,
+    source_identifier,
+    get_time_call_minimum_interval,
+    number_of_events_for_rate_smoothing,
     number_of_averages_for_rate_smoothing,
   )
   (@Objc2Runtime.last_status(), objc2_v)
@@ -12290,21 +12297,24 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] cmio_stream_
 /// Docs: https://developer.apple.com/documentation/coremediaio/cmiostreamclockcreate(_:_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cmio_stream_clock_create_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] cmio_stream_clock_create(
-  allocator : S,
-  clock_name : S2,
+pub fn[S : @CoreFoundation.AsCFString] cmio_stream_clock_create(
+  allocator? : @CoreFoundation.CFAllocator,
+  clock_name : S,
   source_identifier : @Objc2Runtime.Ptr,
   get_time_call_minimum_interval : @CoreMedia.CMTime,
   number_of_events_for_rate_smoothing : UInt32,
   number_of_averages_for_rate_smoothing : UInt32,
 ) -> @Objc2Runtime.CFRetained[CFType]? raise {
-  let allocator = allocator.as_cftype()
   let clock_name = clock_name.as_cfstring()
   @Objc2Runtime.require_symbol(
     "cmio_stream_clock_create", b"CMIOStreamClockCreate",
   )
   let (objc2_s, objc2_v) = cmio_stream_clock_create_status(
-    allocator, clock_name, source_identifier, get_time_call_minimum_interval, number_of_events_for_rate_smoothing,
+    allocator?,
+    clock_name,
+    source_identifier,
+    get_time_call_minimum_interval,
+    number_of_events_for_rate_smoothing,
     number_of_averages_for_rate_smoothing,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)

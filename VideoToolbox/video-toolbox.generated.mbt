@@ -17206,7 +17206,7 @@ pub fn[S : @CoreFoundation.AsCFString] vt_session_set_property(
 extern "C" fn objc2_ffi_vt_session_copy_property(
   session : VTSession,
   property_key : @CoreFoundation.CFString,
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
 ) -> CFType = "objc2_VTSessionCopyProperty"
 
 ///|
@@ -17237,24 +17237,31 @@ extern "C" fn objc2_ffi_vt_session_copy_property(
 fn objc2_st_vt_session_copy_property(
   session : VTSession,
   property_key : @CoreFoundation.CFString,
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[CFType]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_vt_session_copy_property(session, property_key, allocator),
+    objc2_ffi_vt_session_copy_property(
+      session, property_key, objc2_allocator_raw,
+    ),
   )
 }
 
 ///|
 /// Raw form of `vt_session_copy_property`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] vt_session_copy_property_status(
+pub fn[S : @CoreFoundation.AsCFString] vt_session_copy_property_status(
   session : VTSession,
   property_key : S,
-  allocator : S2,
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> (Int32, @Objc2Runtime.CFRetained[CFType]?) {
   let property_key = property_key.as_cfstring()
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_vt_session_copy_property(
-    session, property_key, allocator,
+    session,
+    property_key,
+    allocator?,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -17286,15 +17293,16 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] vt_session_c
 /// Docs: https://developer.apple.com/documentation/videotoolbox/vtsessioncopyproperty(_:key:allocator:valueout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `vt_session_copy_property_status` returns the raw code.
-pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] vt_session_copy_property(
+pub fn[S : @CoreFoundation.AsCFString] vt_session_copy_property(
   session : VTSession,
   property_key : S,
-  allocator : S2,
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[CFType]? raise @Objc2Runtime.StatusError {
   let property_key = property_key.as_cfstring()
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = vt_session_copy_property_status(
-    session, property_key, allocator,
+    session,
+    property_key,
+    allocator?,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -17338,7 +17346,7 @@ pub fn[S : @CoreFoundation.AsCFDictionary] vt_session_set_properties(
 #borrow(session, allocator)
 extern "C" fn objc2_ffi_vt_session_copy_serializable_properties(
   session : VTSession,
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
 ) -> @CoreFoundation.CFDictionary = "objc2_VTSessionCopySerializableProperties"
 
 ///|
@@ -17350,22 +17358,28 @@ extern "C" fn objc2_ffi_vt_session_copy_serializable_properties(
 /// Docs: https://developer.apple.com/documentation/videotoolbox/vtsessioncopyserializableproperties(_:allocator:dictionaryout:)
 fn objc2_st_vt_session_copy_serializable_properties(
   session : VTSession,
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_vt_session_copy_serializable_properties(session, allocator),
+    objc2_ffi_vt_session_copy_serializable_properties(
+      session, objc2_allocator_raw,
+    ),
   )
 }
 
 ///|
 /// Raw form of `vt_session_copy_serializable_properties`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] vt_session_copy_serializable_properties_status(
+pub fn vt_session_copy_serializable_properties_status(
   session : VTSession,
-  allocator : S,
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> (Int32, @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_vt_session_copy_serializable_properties(
-    session, allocator,
+    session,
+    allocator?,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -17379,13 +17393,13 @@ pub fn[S : @Objc2Runtime.IsCFType] vt_session_copy_serializable_properties_statu
 /// Docs: https://developer.apple.com/documentation/videotoolbox/vtsessioncopyserializableproperties(_:allocator:dictionaryout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `vt_session_copy_serializable_properties_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] vt_session_copy_serializable_properties(
+pub fn vt_session_copy_serializable_properties(
   session : VTSession,
-  allocator : S,
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = vt_session_copy_serializable_properties_status(
-    session, allocator,
+    session,
+    allocator?,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -17394,13 +17408,13 @@ pub fn[S : @Objc2Runtime.IsCFType] vt_session_copy_serializable_properties(
 ///|
 #borrow(allocator, encoder_specification, source_image_buffer_attributes, compressed_data_allocator, output_callback, output_callback_ref_con)
 extern "C" fn objc2_ffi_vt_compression_session_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   width : Int32,
   height : Int32,
   codec_type : Int32,
   encoder_specification : @CoreFoundation.CFDictionary,
   source_image_buffer_attributes : @CoreFoundation.CFDictionary,
-  compressed_data_allocator : CFType,
+  compressed_data_allocator : @CoreFoundation.CFAllocator,
   output_callback : @Objc2Runtime.Ptr,
   output_callback_ref_con : @Objc2Runtime.Ptr,
 ) -> VTCompressionSession = "objc2_VTCompressionSessionCreate"
@@ -17442,16 +17456,20 @@ extern "C" fn objc2_ffi_vt_compression_session_create(
 ///
 /// Docs: https://developer.apple.com/documentation/videotoolbox/vtcompressionsessioncreate(allocator:width:height:codectype:encoderspecification:imagebufferattributes:compresseddataallocator:outputcallback:refcon:compressionsessionout:)
 fn objc2_st_vt_compression_session_create(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   width : Int32,
   height : Int32,
   codec_type : @CoreMedia.CMVideoCodecType,
   encoder_specification : @CoreFoundation.CFDictionary?,
   source_image_buffer_attributes : @CoreFoundation.CFDictionary?,
-  compressed_data_allocator : CFType,
+  compressed_data_allocator? : @CoreFoundation.CFAllocator,
   output_callback : @Objc2Runtime.Ptr,
   output_callback_ref_con : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[VTCompressionSession]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_encoder_specification_raw = match encoder_specification {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
@@ -17461,15 +17479,19 @@ fn objc2_st_vt_compression_session_create(
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
+  let objc2_compressed_data_allocator_raw = match compressed_data_allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_vt_compression_session_create(
-      allocator,
+      objc2_allocator_raw,
       width,
       height,
       @Objc2Runtime.enum_to_i32(codec_type),
       objc2_encoder_specification_raw,
       objc2_source_image_buffer_attributes_raw,
-      compressed_data_allocator,
+      objc2_compressed_data_allocator_raw,
       output_callback,
       output_callback_ref_con,
     ),
@@ -17478,22 +17500,27 @@ fn objc2_st_vt_compression_session_create(
 
 ///|
 /// Raw form of `vt_compression_session_create`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] vt_compression_session_create_status(
-  allocator : S,
+pub fn vt_compression_session_create_status(
+  allocator? : @CoreFoundation.CFAllocator,
   width : Int32,
   height : Int32,
   codec_type : @CoreMedia.CMVideoCodecType,
   encoder_specification : @CoreFoundation.CFDictionary?,
   source_image_buffer_attributes : @CoreFoundation.CFDictionary?,
-  compressed_data_allocator : S2,
+  compressed_data_allocator? : @CoreFoundation.CFAllocator,
   output_callback : @Objc2Runtime.Ptr,
   output_callback_ref_con : @Objc2Runtime.Ptr,
 ) -> (Int32, @Objc2Runtime.CFRetained[VTCompressionSession]?) {
-  let allocator = allocator.as_cftype()
-  let compressed_data_allocator = compressed_data_allocator.as_cftype()
   let objc2_v = objc2_st_vt_compression_session_create(
-    allocator, width, height, codec_type, encoder_specification, source_image_buffer_attributes,
-    compressed_data_allocator, output_callback, output_callback_ref_con,
+    allocator?,
+    width,
+    height,
+    codec_type,
+    encoder_specification,
+    source_image_buffer_attributes,
+    compressed_data_allocator?,
+    output_callback,
+    output_callback_ref_con,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -17536,22 +17563,27 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] vt_compression_s
 /// Docs: https://developer.apple.com/documentation/videotoolbox/vtcompressionsessioncreate(allocator:width:height:codectype:encoderspecification:imagebufferattributes:compresseddataallocator:outputcallback:refcon:compressionsessionout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `vt_compression_session_create_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] vt_compression_session_create(
-  allocator : S,
+pub fn vt_compression_session_create(
+  allocator? : @CoreFoundation.CFAllocator,
   width : Int32,
   height : Int32,
   codec_type : @CoreMedia.CMVideoCodecType,
   encoder_specification : @CoreFoundation.CFDictionary?,
   source_image_buffer_attributes : @CoreFoundation.CFDictionary?,
-  compressed_data_allocator : S2,
+  compressed_data_allocator? : @CoreFoundation.CFAllocator,
   output_callback : @Objc2Runtime.Ptr,
   output_callback_ref_con : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[VTCompressionSession]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
-  let compressed_data_allocator = compressed_data_allocator.as_cftype()
   let (objc2_s, objc2_v) = vt_compression_session_create_status(
-    allocator, width, height, codec_type, encoder_specification, source_image_buffer_attributes,
-    compressed_data_allocator, output_callback, output_callback_ref_con,
+    allocator?,
+    width,
+    height,
+    codec_type,
+    encoder_specification,
+    source_image_buffer_attributes,
+    compressed_data_allocator?,
+    output_callback,
+    output_callback_ref_con,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -18526,7 +18558,7 @@ pub fn vt_compression_session_get_time_ranges_for_next_pass(
 ///|
 #borrow(allocator, video_format_description, video_decoder_specification, destination_image_buffer_attributes, output_callback)
 extern "C" fn objc2_ffi_vt_decompression_session_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   video_format_description : @CoreMedia.CMVideoFormatDescription,
   video_decoder_specification : @CoreFoundation.CFDictionary,
   destination_image_buffer_attributes : @CoreFoundation.CFDictionary,
@@ -18557,12 +18589,16 @@ extern "C" fn objc2_ffi_vt_decompression_session_create(
 ///
 /// Docs: https://developer.apple.com/documentation/videotoolbox/vtdecompressionsessioncreate(allocator:formatdescription:decoderspecification:imagebufferattributes:outputcallback:decompressionsessionout:)
 fn objc2_st_vt_decompression_session_create(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   video_format_description : @CoreMedia.CMVideoFormatDescription,
   video_decoder_specification : @CoreFoundation.CFDictionary?,
   destination_image_buffer_attributes : @CoreFoundation.CFDictionary?,
   output_callback : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[VTDecompressionSession]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_video_decoder_specification_raw = match
     video_decoder_specification {
     Some(v) => v
@@ -18575,7 +18611,7 @@ fn objc2_st_vt_decompression_session_create(
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_vt_decompression_session_create(
-      allocator, video_format_description, objc2_video_decoder_specification_raw,
+      objc2_allocator_raw, video_format_description, objc2_video_decoder_specification_raw,
       objc2_destination_image_buffer_attributes_raw, output_callback,
     ),
   )
@@ -18583,16 +18619,18 @@ fn objc2_st_vt_decompression_session_create(
 
 ///|
 /// Raw form of `vt_decompression_session_create`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] vt_decompression_session_create_status(
-  allocator : S,
+pub fn vt_decompression_session_create_status(
+  allocator? : @CoreFoundation.CFAllocator,
   video_format_description : @CoreMedia.CMVideoFormatDescription,
   video_decoder_specification : @CoreFoundation.CFDictionary?,
   destination_image_buffer_attributes : @CoreFoundation.CFDictionary?,
   output_callback : @Objc2Runtime.Ptr,
 ) -> (Int32, @Objc2Runtime.CFRetained[VTDecompressionSession]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_vt_decompression_session_create(
-    allocator, video_format_description, video_decoder_specification, destination_image_buffer_attributes,
+    allocator?,
+    video_format_description,
+    video_decoder_specification,
+    destination_image_buffer_attributes,
     output_callback,
   )
   (@Objc2Runtime.last_status(), objc2_v)
@@ -18623,16 +18661,18 @@ pub fn[S : @Objc2Runtime.IsCFType] vt_decompression_session_create_status(
 /// Docs: https://developer.apple.com/documentation/videotoolbox/vtdecompressionsessioncreate(allocator:formatdescription:decoderspecification:imagebufferattributes:outputcallback:decompressionsessionout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `vt_decompression_session_create_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] vt_decompression_session_create(
-  allocator : S,
+pub fn vt_decompression_session_create(
+  allocator? : @CoreFoundation.CFAllocator,
   video_format_description : @CoreMedia.CMVideoFormatDescription,
   video_decoder_specification : @CoreFoundation.CFDictionary?,
   destination_image_buffer_attributes : @CoreFoundation.CFDictionary?,
   output_callback : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[VTDecompressionSession]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = vt_decompression_session_create_status(
-    allocator, video_format_description, video_decoder_specification, destination_image_buffer_attributes,
+    allocator?,
+    video_format_description,
+    video_decoder_specification,
+    destination_image_buffer_attributes,
     output_callback,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
@@ -19596,7 +19636,7 @@ pub fn vt_decompression_session_decode_frame_with_options_and_output_handler_raw
 ///|
 #borrow(allocator)
 extern "C" fn objc2_ffi_vt_pixel_transfer_session_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
 ) -> VTPixelTransferSession = "objc2_VTPixelTransferSessionCreate"
 
 ///|
@@ -19612,20 +19652,23 @@ extern "C" fn objc2_ffi_vt_pixel_transfer_session_create(
 ///
 /// Docs: https://developer.apple.com/documentation/videotoolbox/vtpixeltransfersessioncreate(allocator:pixeltransfersessionout:)
 fn objc2_st_vt_pixel_transfer_session_create(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[VTPixelTransferSession]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_vt_pixel_transfer_session_create(allocator),
+    objc2_ffi_vt_pixel_transfer_session_create(objc2_allocator_raw),
   )
 }
 
 ///|
 /// Raw form of `vt_pixel_transfer_session_create`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] vt_pixel_transfer_session_create_status(
-  allocator : S,
+pub fn vt_pixel_transfer_session_create_status(
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> (Int32, @Objc2Runtime.CFRetained[VTPixelTransferSession]?) {
-  let allocator = allocator.as_cftype()
-  let objc2_v = objc2_st_vt_pixel_transfer_session_create(allocator)
+  let objc2_v = objc2_st_vt_pixel_transfer_session_create(allocator?)
   (@Objc2Runtime.last_status(), objc2_v)
 }
 
@@ -19643,11 +19686,10 @@ pub fn[S : @Objc2Runtime.IsCFType] vt_pixel_transfer_session_create_status(
 /// Docs: https://developer.apple.com/documentation/videotoolbox/vtpixeltransfersessioncreate(allocator:pixeltransfersessionout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `vt_pixel_transfer_session_create_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] vt_pixel_transfer_session_create(
-  allocator : S,
+pub fn vt_pixel_transfer_session_create(
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[VTPixelTransferSession]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
-  let (objc2_s, objc2_v) = vt_pixel_transfer_session_create_status(allocator)
+  let (objc2_s, objc2_v) = vt_pixel_transfer_session_create_status(allocator?)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
 }
@@ -19821,7 +19863,7 @@ pub fn vt_copy_supported_property_dictionary_for_encoder(
 ///|
 #borrow(allocator)
 extern "C" fn objc2_ffi_vt_pixel_rotation_session_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
 ) -> VTPixelRotationSession = "objc2_VTPixelRotationSessionCreate"
 
 ///|
@@ -19835,20 +19877,23 @@ extern "C" fn objc2_ffi_vt_pixel_rotation_session_create(
 ///
 /// Docs: https://developer.apple.com/documentation/videotoolbox/vtpixelrotationsessioncreate(_:_:)
 fn objc2_st_vt_pixel_rotation_session_create(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[VTPixelRotationSession]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_vt_pixel_rotation_session_create(allocator),
+    objc2_ffi_vt_pixel_rotation_session_create(objc2_allocator_raw),
   )
 }
 
 ///|
 /// Raw form of `vt_pixel_rotation_session_create`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] vt_pixel_rotation_session_create_status(
-  allocator : S,
+pub fn vt_pixel_rotation_session_create_status(
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> (Int32, @Objc2Runtime.CFRetained[VTPixelRotationSession]?) {
-  let allocator = allocator.as_cftype()
-  let objc2_v = objc2_st_vt_pixel_rotation_session_create(allocator)
+  let objc2_v = objc2_st_vt_pixel_rotation_session_create(allocator?)
   (@Objc2Runtime.last_status(), objc2_v)
 }
 
@@ -19864,11 +19909,10 @@ pub fn[S : @Objc2Runtime.IsCFType] vt_pixel_rotation_session_create_status(
 /// Docs: https://developer.apple.com/documentation/videotoolbox/vtpixelrotationsessioncreate(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `vt_pixel_rotation_session_create_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] vt_pixel_rotation_session_create(
-  allocator : S,
+pub fn vt_pixel_rotation_session_create(
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[VTPixelRotationSession]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
-  let (objc2_s, objc2_v) = vt_pixel_rotation_session_create_status(allocator)
+  let (objc2_s, objc2_v) = vt_pixel_rotation_session_create_status(allocator?)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
 }
@@ -19957,7 +20001,7 @@ pub fn vt_frame_silo_get_type_id() -> UInt64 {
 ///|
 #borrow(allocator, file_url, options)
 extern "C" fn objc2_ffi_vt_frame_silo_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   file_url : @CoreFoundation.CFURL,
   time_range_start_value : Int64,
   time_range_start_timescale : Int32,
@@ -19989,11 +20033,15 @@ extern "C" fn objc2_ffi_vt_frame_silo_create(
 ///
 /// Docs: https://developer.apple.com/documentation/videotoolbox/vtframesilocreate(allocator:fileurl:timerange:options:framesiloout:)
 fn objc2_st_vt_frame_silo_create(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   file_url : @CoreFoundation.CFURL?,
   time_range : @CoreMedia.CMTimeRange,
   options : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[VTFrameSilo]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_file_url_raw = match file_url {
     Some(v) => v
     None => @CoreFoundation.null_cfurl()
@@ -20004,7 +20052,7 @@ fn objc2_st_vt_frame_silo_create(
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_vt_frame_silo_create(
-      allocator,
+      objc2_allocator_raw,
       objc2_file_url_raw,
       time_range.start.value,
       time_range.start.timescale,
@@ -20021,15 +20069,17 @@ fn objc2_st_vt_frame_silo_create(
 
 ///|
 /// Raw form of `vt_frame_silo_create`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] vt_frame_silo_create_status(
-  allocator : S,
+pub fn vt_frame_silo_create_status(
+  allocator? : @CoreFoundation.CFAllocator,
   file_url : @CoreFoundation.CFURL?,
   time_range : @CoreMedia.CMTimeRange,
   options : @CoreFoundation.CFDictionary?,
 ) -> (Int32, @Objc2Runtime.CFRetained[VTFrameSilo]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_vt_frame_silo_create(
-    allocator, file_url, time_range, options,
+    allocator?,
+    file_url,
+    time_range,
+    options,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -20054,15 +20104,17 @@ pub fn[S : @Objc2Runtime.IsCFType] vt_frame_silo_create_status(
 /// Docs: https://developer.apple.com/documentation/videotoolbox/vtframesilocreate(allocator:fileurl:timerange:options:framesiloout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `vt_frame_silo_create_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] vt_frame_silo_create(
-  allocator : S,
+pub fn vt_frame_silo_create(
+  allocator? : @CoreFoundation.CFAllocator,
   file_url : @CoreFoundation.CFURL?,
   time_range : @CoreMedia.CMTimeRange,
   options : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[VTFrameSilo]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = vt_frame_silo_create_status(
-    allocator, file_url, time_range, options,
+    allocator?,
+    file_url,
+    time_range,
+    options,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -20371,7 +20423,7 @@ pub fn vt_multi_pass_storage_get_type_id() -> UInt64 {
 ///|
 #borrow(allocator, file_url, options)
 extern "C" fn objc2_ffi_vt_multi_pass_storage_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   file_url : @CoreFoundation.CFURL,
   time_range_start_value : Int64,
   time_range_start_timescale : Int32,
@@ -20401,11 +20453,15 @@ extern "C" fn objc2_ffi_vt_multi_pass_storage_create(
 ///
 /// Docs: https://developer.apple.com/documentation/videotoolbox/vtmultipassstoragecreate(allocator:fileurl:timerange:options:multipassstorageout:)
 fn objc2_st_vt_multi_pass_storage_create(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   file_url : @CoreFoundation.CFURL?,
   time_range : @CoreMedia.CMTimeRange,
   options : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[VTMultiPassStorage]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_file_url_raw = match file_url {
     Some(v) => v
     None => @CoreFoundation.null_cfurl()
@@ -20416,7 +20472,7 @@ fn objc2_st_vt_multi_pass_storage_create(
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_vt_multi_pass_storage_create(
-      allocator,
+      objc2_allocator_raw,
       objc2_file_url_raw,
       time_range.start.value,
       time_range.start.timescale,
@@ -20433,15 +20489,17 @@ fn objc2_st_vt_multi_pass_storage_create(
 
 ///|
 /// Raw form of `vt_multi_pass_storage_create`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] vt_multi_pass_storage_create_status(
-  allocator : S,
+pub fn vt_multi_pass_storage_create_status(
+  allocator? : @CoreFoundation.CFAllocator,
   file_url : @CoreFoundation.CFURL?,
   time_range : @CoreMedia.CMTimeRange,
   options : @CoreFoundation.CFDictionary?,
 ) -> (Int32, @Objc2Runtime.CFRetained[VTMultiPassStorage]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_vt_multi_pass_storage_create(
-    allocator, file_url, time_range, options,
+    allocator?,
+    file_url,
+    time_range,
+    options,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -20464,15 +20522,17 @@ pub fn[S : @Objc2Runtime.IsCFType] vt_multi_pass_storage_create_status(
 /// Docs: https://developer.apple.com/documentation/videotoolbox/vtmultipassstoragecreate(allocator:fileurl:timerange:options:multipassstorageout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `vt_multi_pass_storage_create_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] vt_multi_pass_storage_create(
-  allocator : S,
+pub fn vt_multi_pass_storage_create(
+  allocator? : @CoreFoundation.CFAllocator,
   file_url : @CoreFoundation.CFURL?,
   time_range : @CoreMedia.CMTimeRange,
   options : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[VTMultiPassStorage]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = vt_multi_pass_storage_create_status(
-    allocator, file_url, time_range, options,
+    allocator?,
+    file_url,
+    time_range,
+    options,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -20783,7 +20843,7 @@ pub fn vt_copy_raw_processor_extension_properties(
 ///|
 #borrow(allocator, format_description, output_pixel_buffer_attributes, processing_session_options)
 extern "C" fn objc2_ffi_vtraw_processing_session_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   format_description : @CoreMedia.CMVideoFormatDescription,
   output_pixel_buffer_attributes : @CoreFoundation.CFDictionary,
   processing_session_options : @CoreFoundation.CFDictionary,
@@ -20813,11 +20873,15 @@ extern "C" fn objc2_ffi_vtraw_processing_session_create(
 ///
 /// Docs: https://developer.apple.com/documentation/videotoolbox/vtrawprocessingsessioncreate
 fn objc2_st_vtraw_processing_session_create(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   format_description : @CoreMedia.CMVideoFormatDescription,
   output_pixel_buffer_attributes : @CoreFoundation.CFDictionary?,
   processing_session_options : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[VTRAWProcessingSession]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_output_pixel_buffer_attributes_raw = match
     output_pixel_buffer_attributes {
     Some(v) => v
@@ -20829,20 +20893,20 @@ fn objc2_st_vtraw_processing_session_create(
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_vtraw_processing_session_create(
-      allocator, format_description, objc2_output_pixel_buffer_attributes_raw, objc2_processing_session_options_raw,
+      objc2_allocator_raw, format_description, objc2_output_pixel_buffer_attributes_raw,
+      objc2_processing_session_options_raw,
     ),
   )
 }
 
 ///|
 /// Raw form of `vtraw_processing_session_create`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] vtraw_processing_session_create_status(
-  allocator : S,
+pub fn vtraw_processing_session_create_status(
+  allocator? : @CoreFoundation.CFAllocator,
   format_description : @CoreMedia.CMVideoFormatDescription,
   output_pixel_buffer_attributes : @CoreFoundation.CFDictionary?,
   processing_session_options : @CoreFoundation.CFDictionary?,
 ) -> (Int32, @Objc2Runtime.CFRetained[VTRAWProcessingSession]?) raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "vtraw_processing_session_create_status", b"VTRAWProcessingSessionCreate",
   )
@@ -20850,7 +20914,10 @@ pub fn[S : @Objc2Runtime.IsCFType] vtraw_processing_session_create_status(
     "vtraw_processing_session_create_status", 150000, 0, 0, 0, 0, 0,
   )
   let objc2_v = objc2_st_vtraw_processing_session_create(
-    allocator, format_description, output_pixel_buffer_attributes, processing_session_options,
+    allocator?,
+    format_description,
+    output_pixel_buffer_attributes,
+    processing_session_options,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -20880,13 +20947,12 @@ pub fn[S : @Objc2Runtime.IsCFType] vtraw_processing_session_create_status(
 /// Docs: https://developer.apple.com/documentation/videotoolbox/vtrawprocessingsessioncreate
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `vtraw_processing_session_create_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] vtraw_processing_session_create(
-  allocator : S,
+pub fn vtraw_processing_session_create(
+  allocator? : @CoreFoundation.CFAllocator,
   format_description : @CoreMedia.CMVideoFormatDescription,
   output_pixel_buffer_attributes : @CoreFoundation.CFDictionary?,
   processing_session_options : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[VTRAWProcessingSession]? raise {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "vtraw_processing_session_create", b"VTRAWProcessingSessionCreate",
   )
@@ -20894,7 +20960,10 @@ pub fn[S : @Objc2Runtime.IsCFType] vtraw_processing_session_create(
     "vtraw_processing_session_create", 150000, 0, 0, 0, 0, 0,
   )
   let (objc2_s, objc2_v) = vtraw_processing_session_create_status(
-    allocator, format_description, output_pixel_buffer_attributes, processing_session_options,
+    allocator?,
+    format_description,
+    output_pixel_buffer_attributes,
+    processing_session_options,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -21444,7 +21513,7 @@ pub fn vthdr_per_frame_metadata_generation_session_get_type_id() -> UInt64 raise
 ///|
 #borrow(allocator, options)
 extern "C" fn objc2_ffi_vthdr_per_frame_metadata_generation_session_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   frames_per_second : Double,
   options : @CoreFoundation.CFDictionary,
 ) -> VTHDRPerFrameMetadataGenerationSession = "objc2_VTHDRPerFrameMetadataGenerationSessionCreate"
@@ -21465,29 +21534,32 @@ extern "C" fn objc2_ffi_vthdr_per_frame_metadata_generation_session_create(
 ///
 /// Docs: https://developer.apple.com/documentation/videotoolbox/vthdrperframemetadatagenerationsessioncreate
 fn objc2_st_vthdr_per_frame_metadata_generation_session_create(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   frames_per_second : Double,
   options : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[VTHDRPerFrameMetadataGenerationSession]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_options_raw = match options {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_vthdr_per_frame_metadata_generation_session_create(
-      allocator, frames_per_second, objc2_options_raw,
+      objc2_allocator_raw, frames_per_second, objc2_options_raw,
     ),
   )
 }
 
 ///|
 /// Raw form of `vthdr_per_frame_metadata_generation_session_create`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] vthdr_per_frame_metadata_generation_session_create_status(
-  allocator : S,
+pub fn vthdr_per_frame_metadata_generation_session_create_status(
+  allocator? : @CoreFoundation.CFAllocator,
   frames_per_second : Double,
   options : @CoreFoundation.CFDictionary?,
 ) -> (Int32, @Objc2Runtime.CFRetained[VTHDRPerFrameMetadataGenerationSession]?) raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "vthdr_per_frame_metadata_generation_session_create_status", b"VTHDRPerFrameMetadataGenerationSessionCreate",
   )
@@ -21496,7 +21568,9 @@ pub fn[S : @Objc2Runtime.IsCFType] vthdr_per_frame_metadata_generation_session_c
     180000, 0, 20000, 180000,
   )
   let objc2_v = objc2_st_vthdr_per_frame_metadata_generation_session_create(
-    allocator, frames_per_second, options,
+    allocator?,
+    frames_per_second,
+    options,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -21518,12 +21592,11 @@ pub fn[S : @Objc2Runtime.IsCFType] vthdr_per_frame_metadata_generation_session_c
 /// Docs: https://developer.apple.com/documentation/videotoolbox/vthdrperframemetadatagenerationsessioncreate
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `vthdr_per_frame_metadata_generation_session_create_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] vthdr_per_frame_metadata_generation_session_create(
-  allocator : S,
+pub fn vthdr_per_frame_metadata_generation_session_create(
+  allocator? : @CoreFoundation.CFAllocator,
   frames_per_second : Double,
   options : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[VTHDRPerFrameMetadataGenerationSession]? raise {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "vthdr_per_frame_metadata_generation_session_create", b"VTHDRPerFrameMetadataGenerationSessionCreate",
   )
@@ -21532,7 +21605,9 @@ pub fn[S : @Objc2Runtime.IsCFType] vthdr_per_frame_metadata_generation_session_c
     0, 20000, 180000,
   )
   let (objc2_s, objc2_v) = vthdr_per_frame_metadata_generation_session_create_status(
-    allocator, frames_per_second, options,
+    allocator?,
+    frames_per_second,
+    options,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -21623,7 +21698,7 @@ pub fn vt_motion_estimation_session_get_type_id() -> UInt64 raise @Objc2Runtime.
 ///|
 #borrow(allocator, motion_vector_processor_selection_options)
 extern "C" fn objc2_ffi_vt_motion_estimation_session_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   motion_vector_processor_selection_options : @CoreFoundation.CFDictionary,
   width : Int32,
   height : Int32,
@@ -21648,11 +21723,15 @@ extern "C" fn objc2_ffi_vt_motion_estimation_session_create(
 ///
 /// Docs: https://developer.apple.com/documentation/videotoolbox/vtmotionestimationsessioncreate
 fn objc2_st_vt_motion_estimation_session_create(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   motion_vector_processor_selection_options : @CoreFoundation.CFDictionary?,
   width : UInt32,
   height : UInt32,
 ) -> @Objc2Runtime.CFRetained[VTMotionEstimationSession]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_motion_vector_processor_selection_options_raw = match
     motion_vector_processor_selection_options {
     Some(v) => v
@@ -21660,7 +21739,7 @@ fn objc2_st_vt_motion_estimation_session_create(
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_vt_motion_estimation_session_create(
-      allocator,
+      objc2_allocator_raw,
       objc2_motion_vector_processor_selection_options_raw,
       width.reinterpret_as_int(),
       height.reinterpret_as_int(),
@@ -21670,13 +21749,12 @@ fn objc2_st_vt_motion_estimation_session_create(
 
 ///|
 /// Raw form of `vt_motion_estimation_session_create`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] vt_motion_estimation_session_create_status(
-  allocator : S,
+pub fn vt_motion_estimation_session_create_status(
+  allocator? : @CoreFoundation.CFAllocator,
   motion_vector_processor_selection_options : @CoreFoundation.CFDictionary?,
   width : UInt32,
   height : UInt32,
 ) -> (Int32, @Objc2Runtime.CFRetained[VTMotionEstimationSession]?) raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "vt_motion_estimation_session_create_status", b"VTMotionEstimationSessionCreate",
   )
@@ -21685,7 +21763,10 @@ pub fn[S : @Objc2Runtime.IsCFType] vt_motion_estimation_session_create_status(
     260000,
   )
   let objc2_v = objc2_st_vt_motion_estimation_session_create(
-    allocator, motion_vector_processor_selection_options, width, height,
+    allocator?,
+    motion_vector_processor_selection_options,
+    width,
+    height,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -21710,13 +21791,12 @@ pub fn[S : @Objc2Runtime.IsCFType] vt_motion_estimation_session_create_status(
 /// Docs: https://developer.apple.com/documentation/videotoolbox/vtmotionestimationsessioncreate
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `vt_motion_estimation_session_create_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] vt_motion_estimation_session_create(
-  allocator : S,
+pub fn vt_motion_estimation_session_create(
+  allocator? : @CoreFoundation.CFAllocator,
   motion_vector_processor_selection_options : @CoreFoundation.CFDictionary?,
   width : UInt32,
   height : UInt32,
 ) -> @Objc2Runtime.CFRetained[VTMotionEstimationSession]? raise {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "vt_motion_estimation_session_create", b"VTMotionEstimationSessionCreate",
   )
@@ -21724,7 +21804,10 @@ pub fn[S : @Objc2Runtime.IsCFType] vt_motion_estimation_session_create(
     "vt_motion_estimation_session_create", 260000, 260000, 260000, 0, 260000, 260000,
   )
   let (objc2_s, objc2_v) = vt_motion_estimation_session_create_status(
-    allocator, motion_vector_processor_selection_options, width, height,
+    allocator?,
+    motion_vector_processor_selection_options,
+    width,
+    height,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -27221,14 +27304,13 @@ pub fn[S : @CoreFoundation.AsCFString] VTSession::set_property(
 /// Docs: https://developer.apple.com/documentation/videotoolbox/vtsessioncopyproperty(_:key:allocator:valueout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `vt_session_copy_property_status` returns the raw code.
-pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] VTSession::copy_property(
+pub fn[S : @CoreFoundation.AsCFString] VTSession::copy_property(
   self : VTSession,
   property_key : S,
-  allocator : S2,
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[CFType]? raise @Objc2Runtime.StatusError {
   let property_key = property_key.as_cfstring()
-  let allocator = allocator.as_cftype()
-  vt_session_copy_property(self, property_key, allocator)
+  vt_session_copy_property(self, property_key, allocator?)
 }
 
 ///|
@@ -27252,12 +27334,11 @@ pub fn[S : @CoreFoundation.AsCFDictionary] VTSession::set_properties(
 /// Docs: https://developer.apple.com/documentation/videotoolbox/vtsessioncopyserializableproperties(_:allocator:dictionaryout:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `vt_session_copy_serializable_properties_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] VTSession::copy_serializable_properties(
+pub fn VTSession::copy_serializable_properties(
   self : VTSession,
-  allocator : S,
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
-  vt_session_copy_serializable_properties(self, allocator)
+  vt_session_copy_serializable_properties(self, allocator?)
 }
 
 ///|

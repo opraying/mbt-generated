@@ -7066,7 +7066,7 @@ pub extern "C" fn ql_preview_request_flush_context(
 ///|
 #borrow(allocator, url, options)
 extern "C" fn objc2_ffi_ql_thumbnail_image_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   url : @CoreFoundation.CFURL,
   max_thumbnail_size_f0 : Double,
   max_thumbnail_size_f1 : Double,
@@ -7088,20 +7088,23 @@ extern "C" fn objc2_ffi_ql_thumbnail_image_create(
 ///             Also QLThumbnailImageCreate() will block until the thumbnail is generated so you should consider calling it in a thread.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailimagecreate(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFDictionary] ql_thumbnail_image_create(
-  allocator : S,
+pub fn[S : @CoreFoundation.AsCFDictionary] ql_thumbnail_image_create(
+  allocator? : @CoreFoundation.CFAllocator,
   url : @CoreFoundation.CFURL,
   max_thumbnail_size : @CoreFoundation.CGSize,
-  options : S2,
+  options : S,
 ) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGImage]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let options = options.as_cfdictionary()
   @Objc2Runtime.require_symbol(
     "ql_thumbnail_image_create", b"QLThumbnailImageCreate",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_ql_thumbnail_image_create(
-      allocator,
+      objc2_allocator_raw,
       url,
       max_thumbnail_size.width,
       max_thumbnail_size.height,
@@ -7125,7 +7128,7 @@ pub fn ql_thumbnail_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
 ///|
 #borrow(allocator, url, options)
 extern "C" fn objc2_ffi_ql_thumbnail_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   url : @CoreFoundation.CFURL,
   max_thumbnail_size_f0 : Double,
   max_thumbnail_size_f1 : Double,
@@ -7134,18 +7137,21 @@ extern "C" fn objc2_ffi_ql_thumbnail_create(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailcreate(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFDictionary] ql_thumbnail_create(
-  allocator : S,
+pub fn[S : @CoreFoundation.AsCFDictionary] ql_thumbnail_create(
+  allocator? : @CoreFoundation.CFAllocator,
   url : @CoreFoundation.CFURL,
   max_thumbnail_size : @CoreFoundation.CGSize,
-  options : S2,
+  options : S,
 ) -> @Objc2Runtime.CFRetained[QLThumbnail]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let options = options.as_cfdictionary()
   @Objc2Runtime.require_symbol("ql_thumbnail_create", b"QLThumbnailCreate")
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_ql_thumbnail_create(
-      allocator,
+      objc2_allocator_raw,
       url,
       max_thumbnail_size.width,
       max_thumbnail_size.height,

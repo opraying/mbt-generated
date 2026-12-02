@@ -2059,7 +2059,7 @@ pub fn cv_pixel_buffer_retain(texture : CVPixelBuffer?) -> CVPixelBuffer {
 ///|
 #borrow(allocator, attributes)
 extern "C" fn objc2_ffi_cv_pixel_buffer_create_resolved_attributes_dictionary(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   attributes : @CoreFoundation.CFArray,
 ) -> @CoreFoundation.CFDictionary = "objc2_CVPixelBufferCreateResolvedAttributesDictionary"
 
@@ -2077,29 +2077,33 @@ extern "C" fn objc2_ffi_cv_pixel_buffer_create_resolved_attributes_dictionary(
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbuffercreateresolvedattributesdictionary(_:_:_:)
 fn objc2_st_cv_pixel_buffer_create_resolved_attributes_dictionary(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   attributes : @CoreFoundation.CFArray?,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_attributes_raw = match attributes {
     Some(v) => v
     None => @CoreFoundation.null_cfarray()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cv_pixel_buffer_create_resolved_attributes_dictionary(
-      allocator, objc2_attributes_raw,
+      objc2_allocator_raw, objc2_attributes_raw,
     ),
   )
 }
 
 ///|
 /// Raw form of `cv_pixel_buffer_create_resolved_attributes_dictionary`: the `CVReturn` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_create_resolved_attributes_dictionary_status(
-  allocator : S,
+pub fn cv_pixel_buffer_create_resolved_attributes_dictionary_status(
+  allocator? : @CoreFoundation.CFAllocator,
   attributes : @CoreFoundation.CFArray?,
 ) -> (Int32, @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cv_pixel_buffer_create_resolved_attributes_dictionary(
-    allocator, attributes,
+    allocator?,
+    attributes,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -2119,13 +2123,13 @@ pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_create_resolved_attributes_di
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbuffercreateresolvedattributesdictionary(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_pixel_buffer_create_resolved_attributes_dictionary_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_create_resolved_attributes_dictionary(
-  allocator : S,
+pub fn cv_pixel_buffer_create_resolved_attributes_dictionary(
+  allocator? : @CoreFoundation.CFAllocator,
   attributes : @CoreFoundation.CFArray?,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cv_pixel_buffer_create_resolved_attributes_dictionary_status(
-    allocator, attributes,
+    allocator?,
+    attributes,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, objc2_s)
   objc2_v
@@ -2134,7 +2138,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_create_resolved_attributes_di
 ///|
 #borrow(allocator, pixel_buffer_attributes)
 extern "C" fn objc2_ffi_cv_pixel_buffer_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   width : Int64,
   height : Int64,
   pixel_format_type : Int32,
@@ -2157,19 +2161,23 @@ extern "C" fn objc2_ffi_cv_pixel_buffer_create(
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbuffercreate(_:_:_:_:_:_:)
 fn objc2_st_cv_pixel_buffer_create(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   width : UInt64,
   height : UInt64,
   pixel_format_type : UInt32,
   pixel_buffer_attributes : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_pixel_buffer_attributes_raw = match pixel_buffer_attributes {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cv_pixel_buffer_create(
-      allocator,
+      objc2_allocator_raw,
       width.reinterpret_as_int64(),
       height.reinterpret_as_int64(),
       pixel_format_type.reinterpret_as_int(),
@@ -2180,16 +2188,19 @@ fn objc2_st_cv_pixel_buffer_create(
 
 ///|
 /// Raw form of `cv_pixel_buffer_create`: the `CVReturn` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_create_status(
-  allocator : S,
+pub fn cv_pixel_buffer_create_status(
+  allocator? : @CoreFoundation.CFAllocator,
   width : UInt64,
   height : UInt64,
   pixel_format_type : UInt32,
   pixel_buffer_attributes : @CoreFoundation.CFDictionary?,
 ) -> (Int32, @Objc2Runtime.CFRetained[CVPixelBuffer]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cv_pixel_buffer_create(
-    allocator, width, height, pixel_format_type, pixel_buffer_attributes,
+    allocator?,
+    width,
+    height,
+    pixel_format_type,
+    pixel_buffer_attributes,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -2211,16 +2222,19 @@ pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_create_status(
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbuffercreate(_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_pixel_buffer_create_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_create(
-  allocator : S,
+pub fn cv_pixel_buffer_create(
+  allocator? : @CoreFoundation.CFAllocator,
   width : UInt64,
   height : UInt64,
   pixel_format_type : UInt32,
   pixel_buffer_attributes : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cv_pixel_buffer_create_status(
-    allocator, width, height, pixel_format_type, pixel_buffer_attributes,
+    allocator?,
+    width,
+    height,
+    pixel_format_type,
+    pixel_buffer_attributes,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, objc2_s)
   objc2_v
@@ -2229,7 +2243,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_create(
 ///|
 #borrow(allocator, base_address, release_callback, release_ref_con, pixel_buffer_attributes)
 extern "C" fn objc2_ffi_cv_pixel_buffer_create_with_bytes(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   width : Int64,
   height : Int64,
   pixel_format_type : Int32,
@@ -2260,7 +2274,7 @@ extern "C" fn objc2_ffi_cv_pixel_buffer_create_with_bytes(
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbuffercreatewithbytes(_:_:_:_:_:_:_:_:_:_:)
 fn objc2_st_cv_pixel_buffer_create_with_bytes(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   width : UInt64,
   height : UInt64,
   pixel_format_type : UInt32,
@@ -2270,13 +2284,17 @@ fn objc2_st_cv_pixel_buffer_create_with_bytes(
   release_ref_con : @Objc2Runtime.Ptr,
   pixel_buffer_attributes : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_pixel_buffer_attributes_raw = match pixel_buffer_attributes {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cv_pixel_buffer_create_with_bytes(
-      allocator,
+      objc2_allocator_raw,
       width.reinterpret_as_int64(),
       height.reinterpret_as_int64(),
       pixel_format_type.reinterpret_as_int(),
@@ -2291,8 +2309,8 @@ fn objc2_st_cv_pixel_buffer_create_with_bytes(
 
 ///|
 /// Raw form of `cv_pixel_buffer_create_with_bytes`: the `CVReturn` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_create_with_bytes_status(
-  allocator : S,
+pub fn cv_pixel_buffer_create_with_bytes_status(
+  allocator? : @CoreFoundation.CFAllocator,
   width : UInt64,
   height : UInt64,
   pixel_format_type : UInt32,
@@ -2302,10 +2320,16 @@ pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_create_with_bytes_status(
   release_ref_con : @Objc2Runtime.Ptr,
   pixel_buffer_attributes : @CoreFoundation.CFDictionary?,
 ) -> (Int32, @Objc2Runtime.CFRetained[CVPixelBuffer]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cv_pixel_buffer_create_with_bytes(
-    allocator, width, height, pixel_format_type, base_address, bytes_per_row, release_callback,
-    release_ref_con, pixel_buffer_attributes,
+    allocator?,
+    width,
+    height,
+    pixel_format_type,
+    base_address,
+    bytes_per_row,
+    release_callback,
+    release_ref_con,
+    pixel_buffer_attributes,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -2331,8 +2355,8 @@ pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_create_with_bytes_status(
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbuffercreatewithbytes(_:_:_:_:_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_pixel_buffer_create_with_bytes_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_create_with_bytes(
-  allocator : S,
+pub fn cv_pixel_buffer_create_with_bytes(
+  allocator? : @CoreFoundation.CFAllocator,
   width : UInt64,
   height : UInt64,
   pixel_format_type : UInt32,
@@ -2342,10 +2366,16 @@ pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_create_with_bytes(
   release_ref_con : @Objc2Runtime.Ptr,
   pixel_buffer_attributes : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cv_pixel_buffer_create_with_bytes_status(
-    allocator, width, height, pixel_format_type, base_address, bytes_per_row, release_callback,
-    release_ref_con, pixel_buffer_attributes,
+    allocator?,
+    width,
+    height,
+    pixel_format_type,
+    base_address,
+    bytes_per_row,
+    release_callback,
+    release_ref_con,
+    pixel_buffer_attributes,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, objc2_s)
   objc2_v
@@ -2354,7 +2384,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_create_with_bytes(
 ///|
 #borrow(allocator, data_ptr, plane_width, plane_height, plane_bytes_per_row, release_callback, release_ref_con, pixel_buffer_attributes)
 extern "C" fn objc2_multi_cv_pixel_buffer_create_with_planar_bytes(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   width : Int64,
   height : Int64,
   pixel_format_type : Int32,
@@ -2398,8 +2428,8 @@ extern "C" fn objc2_lane_cv_pixel_buffer_create_with_planar_bytes_1(
 /// Returns: returns kCVReturnSuccess on success.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbuffercreatewithplanarbytes(_:_:_:_:_:_:_:_:_:_:_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_create_with_planar_bytes(
-  allocator : S,
+pub fn cv_pixel_buffer_create_with_planar_bytes(
+  allocator? : @CoreFoundation.CFAllocator,
   width : UInt64,
   height : UInt64,
   pixel_format_type : UInt32,
@@ -2413,13 +2443,16 @@ pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_create_with_planar_bytes(
   release_ref_con : @Objc2Runtime.Ptr,
   pixel_buffer_attributes : @CoreFoundation.CFDictionary?,
 ) -> (@Objc2Runtime.Ptr, @Objc2Runtime.CFRetained[CVPixelBuffer]?) {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_pixel_buffer_attributes_raw = match pixel_buffer_attributes {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
   let r0 = objc2_multi_cv_pixel_buffer_create_with_planar_bytes(
-    allocator,
+    objc2_allocator_raw,
     width.reinterpret_as_int64(),
     height.reinterpret_as_int64(),
     pixel_format_type.reinterpret_as_int(),
@@ -2948,7 +2981,7 @@ pub fn cv_pixel_buffer_get_io_surface(
 ///|
 #borrow(allocator, surface, pixel_buffer_attributes)
 extern "C" fn objc2_ffi_cv_pixel_buffer_create_with_io_surface(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   surface : @IOSurface.IOSurface,
   pixel_buffer_attributes : @CoreFoundation.CFDictionary,
 ) -> CVPixelBuffer = "objc2_CVPixelBufferCreateWithIOSurface"
@@ -2973,34 +3006,39 @@ extern "C" fn objc2_ffi_cv_pixel_buffer_create_with_io_surface(
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbuffercreatewithiosurface(_:_:_:_:)
 fn objc2_st_cv_pixel_buffer_create_with_io_surface(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   surface : @IOSurface.IOSurface,
   pixel_buffer_attributes : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_pixel_buffer_attributes_raw = match pixel_buffer_attributes {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cv_pixel_buffer_create_with_io_surface(
-      allocator, surface, objc2_pixel_buffer_attributes_raw,
+      objc2_allocator_raw, surface, objc2_pixel_buffer_attributes_raw,
     ),
   )
 }
 
 ///|
 /// Raw form of `cv_pixel_buffer_create_with_io_surface`: the `CVReturn` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_create_with_io_surface_status(
-  allocator : S,
+pub fn cv_pixel_buffer_create_with_io_surface_status(
+  allocator? : @CoreFoundation.CFAllocator,
   surface : @IOSurface.IOSurface,
   pixel_buffer_attributes : @CoreFoundation.CFDictionary?,
 ) -> (Int32, @Objc2Runtime.CFRetained[CVPixelBuffer]?) raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cv_pixel_buffer_create_with_io_surface_status", b"CVPixelBufferCreateWithIOSurface",
   )
   let objc2_v = objc2_st_cv_pixel_buffer_create_with_io_surface(
-    allocator, surface, pixel_buffer_attributes,
+    allocator?,
+    surface,
+    pixel_buffer_attributes,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -3026,17 +3064,18 @@ pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_create_with_io_surface_status
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbuffercreatewithiosurface(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_pixel_buffer_create_with_io_surface_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_create_with_io_surface(
-  allocator : S,
+pub fn cv_pixel_buffer_create_with_io_surface(
+  allocator? : @CoreFoundation.CFAllocator,
   surface : @IOSurface.IOSurface,
   pixel_buffer_attributes : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? raise {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cv_pixel_buffer_create_with_io_surface", b"CVPixelBufferCreateWithIOSurface",
   )
   let (objc2_s, objc2_v) = cv_pixel_buffer_create_with_io_surface_status(
-    allocator, surface, pixel_buffer_attributes,
+    allocator?,
+    surface,
+    pixel_buffer_attributes,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, objc2_s)
   objc2_v
@@ -3081,7 +3120,7 @@ pub fn cv_pixel_buffer_pool_retain(
 ///|
 #borrow(allocator, pool_attributes, pixel_buffer_attributes)
 extern "C" fn objc2_ffi_cv_pixel_buffer_pool_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   pool_attributes : @CoreFoundation.CFDictionary,
   pixel_buffer_attributes : @CoreFoundation.CFDictionary,
 ) -> CVPixelBufferPool = "objc2_CVPixelBufferPoolCreate"
@@ -3098,10 +3137,14 @@ extern "C" fn objc2_ffi_cv_pixel_buffer_pool_create(
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbufferpoolcreate(_:_:_:_:)
 fn objc2_st_cv_pixel_buffer_pool_create(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   pool_attributes : @CoreFoundation.CFDictionary?,
   pixel_buffer_attributes : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[CVPixelBufferPool]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_pool_attributes_raw = match pool_attributes {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
@@ -3112,21 +3155,22 @@ fn objc2_st_cv_pixel_buffer_pool_create(
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cv_pixel_buffer_pool_create(
-      allocator, objc2_pool_attributes_raw, objc2_pixel_buffer_attributes_raw,
+      objc2_allocator_raw, objc2_pool_attributes_raw, objc2_pixel_buffer_attributes_raw,
     ),
   )
 }
 
 ///|
 /// Raw form of `cv_pixel_buffer_pool_create`: the `CVReturn` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_pool_create_status(
-  allocator : S,
+pub fn cv_pixel_buffer_pool_create_status(
+  allocator? : @CoreFoundation.CFAllocator,
   pool_attributes : @CoreFoundation.CFDictionary?,
   pixel_buffer_attributes : @CoreFoundation.CFDictionary?,
 ) -> (Int32, @Objc2Runtime.CFRetained[CVPixelBufferPool]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cv_pixel_buffer_pool_create(
-    allocator, pool_attributes, pixel_buffer_attributes,
+    allocator?,
+    pool_attributes,
+    pixel_buffer_attributes,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -3144,14 +3188,15 @@ pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_pool_create_status(
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbufferpoolcreate(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_pixel_buffer_pool_create_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_pool_create(
-  allocator : S,
+pub fn cv_pixel_buffer_pool_create(
+  allocator? : @CoreFoundation.CFAllocator,
   pool_attributes : @CoreFoundation.CFDictionary?,
   pixel_buffer_attributes : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[CVPixelBufferPool]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cv_pixel_buffer_pool_create_status(
-    allocator, pool_attributes, pixel_buffer_attributes,
+    allocator?,
+    pool_attributes,
+    pixel_buffer_attributes,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, objc2_s)
   objc2_v
@@ -3215,7 +3260,7 @@ pub fn cv_pixel_buffer_pool_get_pixel_buffer_attributes(
 ///|
 #borrow(allocator, pixel_buffer_pool)
 extern "C" fn objc2_ffi_cv_pixel_buffer_pool_create_pixel_buffer(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   pixel_buffer_pool : CVPixelBufferPool,
 ) -> CVPixelBuffer = "objc2_CVPixelBufferPoolCreatePixelBuffer"
 
@@ -3233,25 +3278,29 @@ extern "C" fn objc2_ffi_cv_pixel_buffer_pool_create_pixel_buffer(
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbufferpoolcreatepixelbuffer(_:_:_:)
 fn objc2_st_cv_pixel_buffer_pool_create_pixel_buffer(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   pixel_buffer_pool : CVPixelBufferPool,
 ) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cv_pixel_buffer_pool_create_pixel_buffer(
-      allocator, pixel_buffer_pool,
+      objc2_allocator_raw, pixel_buffer_pool,
     ),
   )
 }
 
 ///|
 /// Raw form of `cv_pixel_buffer_pool_create_pixel_buffer`: the `CVReturn` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_pool_create_pixel_buffer_status(
-  allocator : S,
+pub fn cv_pixel_buffer_pool_create_pixel_buffer_status(
+  allocator? : @CoreFoundation.CFAllocator,
   pixel_buffer_pool : CVPixelBufferPool,
 ) -> (Int32, @Objc2Runtime.CFRetained[CVPixelBuffer]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cv_pixel_buffer_pool_create_pixel_buffer(
-    allocator, pixel_buffer_pool,
+    allocator?,
+    pixel_buffer_pool,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -3271,13 +3320,13 @@ pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_pool_create_pixel_buffer_stat
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbufferpoolcreatepixelbuffer(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_pixel_buffer_pool_create_pixel_buffer_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_pool_create_pixel_buffer(
-  allocator : S,
+pub fn cv_pixel_buffer_pool_create_pixel_buffer(
+  allocator? : @CoreFoundation.CFAllocator,
   pixel_buffer_pool : CVPixelBufferPool,
 ) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cv_pixel_buffer_pool_create_pixel_buffer_status(
-    allocator, pixel_buffer_pool,
+    allocator?,
+    pixel_buffer_pool,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, objc2_s)
   objc2_v
@@ -3286,7 +3335,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_pool_create_pixel_buffer(
 ///|
 #borrow(allocator, pixel_buffer_pool, aux_attributes)
 extern "C" fn objc2_ffi_cv_pixel_buffer_pool_create_pixel_buffer_with_aux_attributes(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   pixel_buffer_pool : CVPixelBufferPool,
   aux_attributes : @CoreFoundation.CFDictionary,
 ) -> CVPixelBuffer = "objc2_CVPixelBufferPoolCreatePixelBufferWithAuxAttributes"
@@ -3294,31 +3343,36 @@ extern "C" fn objc2_ffi_cv_pixel_buffer_pool_create_pixel_buffer_with_aux_attrib
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbufferpoolcreatepixelbufferwithauxattributes(_:_:_:_:)
 fn objc2_st_cv_pixel_buffer_pool_create_pixel_buffer_with_aux_attributes(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   pixel_buffer_pool : CVPixelBufferPool,
   aux_attributes : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_aux_attributes_raw = match aux_attributes {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cv_pixel_buffer_pool_create_pixel_buffer_with_aux_attributes(
-      allocator, pixel_buffer_pool, objc2_aux_attributes_raw,
+      objc2_allocator_raw, pixel_buffer_pool, objc2_aux_attributes_raw,
     ),
   )
 }
 
 ///|
 /// Raw form of `cv_pixel_buffer_pool_create_pixel_buffer_with_aux_attributes`: the `CVReturn` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_pool_create_pixel_buffer_with_aux_attributes_status(
-  allocator : S,
+pub fn cv_pixel_buffer_pool_create_pixel_buffer_with_aux_attributes_status(
+  allocator? : @CoreFoundation.CFAllocator,
   pixel_buffer_pool : CVPixelBufferPool,
   aux_attributes : @CoreFoundation.CFDictionary?,
 ) -> (Int32, @Objc2Runtime.CFRetained[CVPixelBuffer]?) {
-  let allocator = allocator.as_cftype()
   let objc2_v = objc2_st_cv_pixel_buffer_pool_create_pixel_buffer_with_aux_attributes(
-    allocator, pixel_buffer_pool, aux_attributes,
+    allocator?,
+    pixel_buffer_pool,
+    aux_attributes,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -3327,14 +3381,15 @@ pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_pool_create_pixel_buffer_with
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbufferpoolcreatepixelbufferwithauxattributes(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_pixel_buffer_pool_create_pixel_buffer_with_aux_attributes_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_pool_create_pixel_buffer_with_aux_attributes(
-  allocator : S,
+pub fn cv_pixel_buffer_pool_create_pixel_buffer_with_aux_attributes(
+  allocator? : @CoreFoundation.CFAllocator,
   pixel_buffer_pool : CVPixelBufferPool,
   aux_attributes : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? raise @Objc2Runtime.StatusError {
-  let allocator = allocator.as_cftype()
   let (objc2_s, objc2_v) = cv_pixel_buffer_pool_create_pixel_buffer_with_aux_attributes_status(
-    allocator, pixel_buffer_pool, aux_attributes,
+    allocator?,
+    pixel_buffer_pool,
+    aux_attributes,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, objc2_s)
   objc2_v
@@ -3416,7 +3471,7 @@ pub fn cv_open_gl_buffer_retain(
 ///|
 #borrow(allocator, attributes)
 extern "C" fn objc2_ffi_cv_open_gl_buffer_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   width : Int64,
   height : Int64,
   attributes : @CoreFoundation.CFDictionary,
@@ -3439,18 +3494,22 @@ extern "C" fn objc2_ffi_cv_open_gl_buffer_create(
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbuffercreate(_:_:_:_:_:)
 fn objc2_st_cv_open_gl_buffer_create(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   width : UInt64,
   height : UInt64,
   attributes : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[CVOpenGLBuffer]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_attributes_raw = match attributes {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cv_open_gl_buffer_create(
-      allocator,
+      objc2_allocator_raw,
       width.reinterpret_as_int64(),
       height.reinterpret_as_int64(),
       objc2_attributes_raw,
@@ -3460,18 +3519,20 @@ fn objc2_st_cv_open_gl_buffer_create(
 
 ///|
 /// Raw form of `cv_open_gl_buffer_create`: the `CVReturn` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cv_open_gl_buffer_create_status(
-  allocator : S,
+pub fn cv_open_gl_buffer_create_status(
+  allocator? : @CoreFoundation.CFAllocator,
   width : UInt64,
   height : UInt64,
   attributes : @CoreFoundation.CFDictionary?,
 ) -> (Int32, @Objc2Runtime.CFRetained[CVOpenGLBuffer]?) raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cv_open_gl_buffer_create_status", b"CVOpenGLBufferCreate",
   )
   let objc2_v = objc2_st_cv_open_gl_buffer_create(
-    allocator, width, height, attributes,
+    allocator?,
+    width,
+    height,
+    attributes,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -3494,18 +3555,20 @@ pub fn[S : @Objc2Runtime.IsCFType] cv_open_gl_buffer_create_status(
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbuffercreate(_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_open_gl_buffer_create_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cv_open_gl_buffer_create(
-  allocator : S,
+pub fn cv_open_gl_buffer_create(
+  allocator? : @CoreFoundation.CFAllocator,
   width : UInt64,
   height : UInt64,
   attributes : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[CVOpenGLBuffer]? raise {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cv_open_gl_buffer_create", b"CVOpenGLBufferCreate",
   )
   let (objc2_s, objc2_v) = cv_open_gl_buffer_create_status(
-    allocator, width, height, attributes,
+    allocator?,
+    width,
+    height,
+    attributes,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, objc2_s)
   objc2_v
@@ -3664,7 +3727,7 @@ pub fn cv_open_gl_buffer_pool_retain(
 ///|
 #borrow(allocator, pool_attributes, open_gl_buffer_attributes)
 extern "C" fn objc2_ffi_cv_open_gl_buffer_pool_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   pool_attributes : @CoreFoundation.CFDictionary,
   open_gl_buffer_attributes : @CoreFoundation.CFDictionary,
 ) -> CVOpenGLBufferPool = "objc2_CVOpenGLBufferPoolCreate"
@@ -3686,10 +3749,14 @@ extern "C" fn objc2_ffi_cv_open_gl_buffer_pool_create(
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbufferpoolcreate(_:_:_:_:)
 fn objc2_st_cv_open_gl_buffer_pool_create(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   pool_attributes : @CoreFoundation.CFDictionary?,
   open_gl_buffer_attributes : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[CVOpenGLBufferPool]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_pool_attributes_raw = match pool_attributes {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
@@ -3700,24 +3767,25 @@ fn objc2_st_cv_open_gl_buffer_pool_create(
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cv_open_gl_buffer_pool_create(
-      allocator, objc2_pool_attributes_raw, objc2_open_gl_buffer_attributes_raw,
+      objc2_allocator_raw, objc2_pool_attributes_raw, objc2_open_gl_buffer_attributes_raw,
     ),
   )
 }
 
 ///|
 /// Raw form of `cv_open_gl_buffer_pool_create`: the `CVReturn` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cv_open_gl_buffer_pool_create_status(
-  allocator : S,
+pub fn cv_open_gl_buffer_pool_create_status(
+  allocator? : @CoreFoundation.CFAllocator,
   pool_attributes : @CoreFoundation.CFDictionary?,
   open_gl_buffer_attributes : @CoreFoundation.CFDictionary?,
 ) -> (Int32, @Objc2Runtime.CFRetained[CVOpenGLBufferPool]?) raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cv_open_gl_buffer_pool_create_status", b"CVOpenGLBufferPoolCreate",
   )
   let objc2_v = objc2_st_cv_open_gl_buffer_pool_create(
-    allocator, pool_attributes, open_gl_buffer_attributes,
+    allocator?,
+    pool_attributes,
+    open_gl_buffer_attributes,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -3740,17 +3808,18 @@ pub fn[S : @Objc2Runtime.IsCFType] cv_open_gl_buffer_pool_create_status(
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbufferpoolcreate(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_open_gl_buffer_pool_create_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cv_open_gl_buffer_pool_create(
-  allocator : S,
+pub fn cv_open_gl_buffer_pool_create(
+  allocator? : @CoreFoundation.CFAllocator,
   pool_attributes : @CoreFoundation.CFDictionary?,
   open_gl_buffer_attributes : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[CVOpenGLBufferPool]? raise {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cv_open_gl_buffer_pool_create", b"CVOpenGLBufferPoolCreate",
   )
   let (objc2_s, objc2_v) = cv_open_gl_buffer_pool_create_status(
-    allocator, pool_attributes, open_gl_buffer_attributes,
+    allocator?,
+    pool_attributes,
+    open_gl_buffer_attributes,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, objc2_s)
   objc2_v
@@ -3826,7 +3895,7 @@ pub fn cv_open_gl_buffer_pool_get_open_gl_buffer_attributes(
 ///|
 #borrow(allocator, open_gl_buffer_pool)
 extern "C" fn objc2_ffi_cv_open_gl_buffer_pool_create_open_gl_buffer(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   open_gl_buffer_pool : CVOpenGLBufferPool,
 ) -> CVOpenGLBuffer = "objc2_CVOpenGLBufferPoolCreateOpenGLBuffer"
 
@@ -3846,28 +3915,32 @@ extern "C" fn objc2_ffi_cv_open_gl_buffer_pool_create_open_gl_buffer(
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbufferpoolcreateopenglbuffer(_:_:_:)
 fn objc2_st_cv_open_gl_buffer_pool_create_open_gl_buffer(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   open_gl_buffer_pool : CVOpenGLBufferPool,
 ) -> @Objc2Runtime.CFRetained[CVOpenGLBuffer]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cv_open_gl_buffer_pool_create_open_gl_buffer(
-      allocator, open_gl_buffer_pool,
+      objc2_allocator_raw, open_gl_buffer_pool,
     ),
   )
 }
 
 ///|
 /// Raw form of `cv_open_gl_buffer_pool_create_open_gl_buffer`: the `CVReturn` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cv_open_gl_buffer_pool_create_open_gl_buffer_status(
-  allocator : S,
+pub fn cv_open_gl_buffer_pool_create_open_gl_buffer_status(
+  allocator? : @CoreFoundation.CFAllocator,
   open_gl_buffer_pool : CVOpenGLBufferPool,
 ) -> (Int32, @Objc2Runtime.CFRetained[CVOpenGLBuffer]?) raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cv_open_gl_buffer_pool_create_open_gl_buffer_status", b"CVOpenGLBufferPoolCreateOpenGLBuffer",
   )
   let objc2_v = objc2_st_cv_open_gl_buffer_pool_create_open_gl_buffer(
-    allocator, open_gl_buffer_pool,
+    allocator?,
+    open_gl_buffer_pool,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -3889,16 +3962,16 @@ pub fn[S : @Objc2Runtime.IsCFType] cv_open_gl_buffer_pool_create_open_gl_buffer_
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbufferpoolcreateopenglbuffer(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_open_gl_buffer_pool_create_open_gl_buffer_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cv_open_gl_buffer_pool_create_open_gl_buffer(
-  allocator : S,
+pub fn cv_open_gl_buffer_pool_create_open_gl_buffer(
+  allocator? : @CoreFoundation.CFAllocator,
   open_gl_buffer_pool : CVOpenGLBufferPool,
 ) -> @Objc2Runtime.CFRetained[CVOpenGLBuffer]? raise {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cv_open_gl_buffer_pool_create_open_gl_buffer", b"CVOpenGLBufferPoolCreateOpenGLBuffer",
   )
   let (objc2_s, objc2_v) = cv_open_gl_buffer_pool_create_open_gl_buffer_status(
-    allocator, open_gl_buffer_pool,
+    allocator?,
+    open_gl_buffer_pool,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, objc2_s)
   objc2_v
@@ -4067,7 +4140,7 @@ pub fn cv_open_gl_texture_cache_retain(
 ///|
 #borrow(allocator, cache_attributes, cgl_context, cgl_pixel_format, texture_attributes)
 extern "C" fn objc2_ffi_cv_open_gl_texture_cache_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   cache_attributes : @CoreFoundation.CFDictionary,
   cgl_context : @OpenGL.CGLContextObj,
   cgl_pixel_format : @OpenGL.CGLPixelFormatObj,
@@ -4091,12 +4164,16 @@ extern "C" fn objc2_ffi_cv_open_gl_texture_cache_create(
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopengltexturecachecreate(_:_:_:_:_:_:)
 fn objc2_st_cv_open_gl_texture_cache_create(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   cache_attributes : @CoreFoundation.CFDictionary?,
   cgl_context : @OpenGL.CGLContextObj,
   cgl_pixel_format : @OpenGL.CGLPixelFormatObj,
   texture_attributes : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[CVOpenGLTextureCache]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_cache_attributes_raw = match cache_attributes {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
@@ -4107,26 +4184,30 @@ fn objc2_st_cv_open_gl_texture_cache_create(
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cv_open_gl_texture_cache_create(
-      allocator, objc2_cache_attributes_raw, cgl_context, cgl_pixel_format, objc2_texture_attributes_raw,
+      objc2_allocator_raw, objc2_cache_attributes_raw, cgl_context, cgl_pixel_format,
+      objc2_texture_attributes_raw,
     ),
   )
 }
 
 ///|
 /// Raw form of `cv_open_gl_texture_cache_create`: the `CVReturn` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cv_open_gl_texture_cache_create_status(
-  allocator : S,
+pub fn cv_open_gl_texture_cache_create_status(
+  allocator? : @CoreFoundation.CFAllocator,
   cache_attributes : @CoreFoundation.CFDictionary?,
   cgl_context : @OpenGL.CGLContextObj,
   cgl_pixel_format : @OpenGL.CGLPixelFormatObj,
   texture_attributes : @CoreFoundation.CFDictionary?,
 ) -> (Int32, @Objc2Runtime.CFRetained[CVOpenGLTextureCache]?) raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cv_open_gl_texture_cache_create_status", b"CVOpenGLTextureCacheCreate",
   )
   let objc2_v = objc2_st_cv_open_gl_texture_cache_create(
-    allocator, cache_attributes, cgl_context, cgl_pixel_format, texture_attributes,
+    allocator?,
+    cache_attributes,
+    cgl_context,
+    cgl_pixel_format,
+    texture_attributes,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -4149,19 +4230,22 @@ pub fn[S : @Objc2Runtime.IsCFType] cv_open_gl_texture_cache_create_status(
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopengltexturecachecreate(_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_open_gl_texture_cache_create_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cv_open_gl_texture_cache_create(
-  allocator : S,
+pub fn cv_open_gl_texture_cache_create(
+  allocator? : @CoreFoundation.CFAllocator,
   cache_attributes : @CoreFoundation.CFDictionary?,
   cgl_context : @OpenGL.CGLContextObj,
   cgl_pixel_format : @OpenGL.CGLPixelFormatObj,
   texture_attributes : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[CVOpenGLTextureCache]? raise {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cv_open_gl_texture_cache_create", b"CVOpenGLTextureCacheCreate",
   )
   let (objc2_s, objc2_v) = cv_open_gl_texture_cache_create_status(
-    allocator, cache_attributes, cgl_context, cgl_pixel_format, texture_attributes,
+    allocator?,
+    cache_attributes,
+    cgl_context,
+    cgl_pixel_format,
+    texture_attributes,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, objc2_s)
   objc2_v
@@ -4170,7 +4254,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cv_open_gl_texture_cache_create(
 ///|
 #borrow(allocator, texture_cache, source_image, attributes)
 extern "C" fn objc2_ffi_cv_open_gl_texture_cache_create_texture_from_image(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   texture_cache : CVOpenGLTextureCache,
   source_image : CVImageBuffer,
   attributes : @CoreFoundation.CFDictionary,
@@ -4192,36 +4276,42 @@ extern "C" fn objc2_ffi_cv_open_gl_texture_cache_create_texture_from_image(
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopengltexturecachecreatetexturefromimage(_:_:_:_:_:)
 fn objc2_st_cv_open_gl_texture_cache_create_texture_from_image(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   texture_cache : CVOpenGLTextureCache,
   source_image : CVImageBuffer,
   attributes : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[CVOpenGLTexture]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_attributes_raw = match attributes {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cv_open_gl_texture_cache_create_texture_from_image(
-      allocator, texture_cache, source_image, objc2_attributes_raw,
+      objc2_allocator_raw, texture_cache, source_image, objc2_attributes_raw,
     ),
   )
 }
 
 ///|
 /// Raw form of `cv_open_gl_texture_cache_create_texture_from_image`: the `CVReturn` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cv_open_gl_texture_cache_create_texture_from_image_status(
-  allocator : S,
+pub fn cv_open_gl_texture_cache_create_texture_from_image_status(
+  allocator? : @CoreFoundation.CFAllocator,
   texture_cache : CVOpenGLTextureCache,
   source_image : CVImageBuffer,
   attributes : @CoreFoundation.CFDictionary?,
 ) -> (Int32, @Objc2Runtime.CFRetained[CVOpenGLTexture]?) raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cv_open_gl_texture_cache_create_texture_from_image_status", b"CVOpenGLTextureCacheCreateTextureFromImage",
   )
   let objc2_v = objc2_st_cv_open_gl_texture_cache_create_texture_from_image(
-    allocator, texture_cache, source_image, attributes,
+    allocator?,
+    texture_cache,
+    source_image,
+    attributes,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -4243,18 +4333,20 @@ pub fn[S : @Objc2Runtime.IsCFType] cv_open_gl_texture_cache_create_texture_from_
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopengltexturecachecreatetexturefromimage(_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_open_gl_texture_cache_create_texture_from_image_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cv_open_gl_texture_cache_create_texture_from_image(
-  allocator : S,
+pub fn cv_open_gl_texture_cache_create_texture_from_image(
+  allocator? : @CoreFoundation.CFAllocator,
   texture_cache : CVOpenGLTextureCache,
   source_image : CVImageBuffer,
   attributes : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[CVOpenGLTexture]? raise {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cv_open_gl_texture_cache_create_texture_from_image", b"CVOpenGLTextureCacheCreateTextureFromImage",
   )
   let (objc2_s, objc2_v) = cv_open_gl_texture_cache_create_texture_from_image_status(
-    allocator, texture_cache, source_image, attributes,
+    allocator?,
+    texture_cache,
+    source_image,
+    attributes,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, objc2_s)
   objc2_v
@@ -4298,20 +4390,23 @@ pub fn cv_open_gl_texture_cache_flush(
 ///|
 #borrow(allocator)
 extern "C" fn objc2_ffi_cv_pixel_format_description_create_with_pixel_format_type(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   pixel_format : Int32,
 ) -> @CoreFoundation.CFDictionary = "CVPixelFormatDescriptionCreateWithPixelFormatType"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelformatdescriptioncreatewithpixelformattype(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_format_description_create_with_pixel_format_type(
-  allocator : S,
+pub fn cv_pixel_format_description_create_with_pixel_format_type(
+  allocator? : @CoreFoundation.CFAllocator,
   pixel_format : UInt32,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cv_pixel_format_description_create_with_pixel_format_type(
-      allocator,
+      objc2_allocator_raw,
       pixel_format.reinterpret_as_int(),
     ),
   )
@@ -4320,18 +4415,21 @@ pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_format_description_create_with_pixel
 ///|
 #borrow(allocator)
 extern "C" fn objc2_ffi_cv_pixel_format_description_array_create_with_all_pixel_format_types(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
 ) -> @CoreFoundation.CFArray = "CVPixelFormatDescriptionArrayCreateWithAllPixelFormatTypes"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelformatdescriptionarraycreatewithallpixelformattypes(_:)
-pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_format_description_array_create_with_all_pixel_format_types(
-  allocator : S,
+pub fn cv_pixel_format_description_array_create_with_all_pixel_format_types(
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cv_pixel_format_description_array_create_with_all_pixel_format_types(
-      allocator,
+      objc2_allocator_raw,
     ),
   )
 }
@@ -4474,7 +4572,7 @@ pub fn cv_metal_texture_cache_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaE
 ///|
 #borrow(allocator, cache_attributes, metal_device, texture_attributes)
 extern "C" fn objc2_ffi_cv_metal_texture_cache_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   cache_attributes : @CoreFoundation.CFDictionary,
   metal_device : Object,
   texture_attributes : @CoreFoundation.CFDictionary,
@@ -4494,11 +4592,15 @@ extern "C" fn objc2_ffi_cv_metal_texture_cache_create(
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvmetaltexturecachecreate(_:_:_:_:_:)
 fn objc2_st_cv_metal_texture_cache_create(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   cache_attributes : @CoreFoundation.CFDictionary?,
   metal_device : @Metal.MTLDevice,
   texture_attributes : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[CVMetalTextureCache]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_cache_attributes_raw = match cache_attributes {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
@@ -4509,7 +4611,7 @@ fn objc2_st_cv_metal_texture_cache_create(
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cv_metal_texture_cache_create(
-      allocator,
+      objc2_allocator_raw,
       objc2_cache_attributes_raw,
       metal_device.as_object(),
       objc2_texture_attributes_raw,
@@ -4519,18 +4621,20 @@ fn objc2_st_cv_metal_texture_cache_create(
 
 ///|
 /// Raw form of `cv_metal_texture_cache_create`: the `CVReturn` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cv_metal_texture_cache_create_status(
-  allocator : S,
+pub fn cv_metal_texture_cache_create_status(
+  allocator? : @CoreFoundation.CFAllocator,
   cache_attributes : @CoreFoundation.CFDictionary?,
   metal_device : @Metal.MTLDevice,
   texture_attributes : @CoreFoundation.CFDictionary?,
 ) -> (Int32, @Objc2Runtime.CFRetained[CVMetalTextureCache]?) raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cv_metal_texture_cache_create_status", b"CVMetalTextureCacheCreate",
   )
   let objc2_v = objc2_st_cv_metal_texture_cache_create(
-    allocator, cache_attributes, metal_device, texture_attributes,
+    allocator?,
+    cache_attributes,
+    metal_device,
+    texture_attributes,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -4550,18 +4654,20 @@ pub fn[S : @Objc2Runtime.IsCFType] cv_metal_texture_cache_create_status(
 /// Docs: https://developer.apple.com/documentation/corevideo/cvmetaltexturecachecreate(_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_metal_texture_cache_create_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cv_metal_texture_cache_create(
-  allocator : S,
+pub fn cv_metal_texture_cache_create(
+  allocator? : @CoreFoundation.CFAllocator,
   cache_attributes : @CoreFoundation.CFDictionary?,
   metal_device : @Metal.MTLDevice,
   texture_attributes : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[CVMetalTextureCache]? raise {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cv_metal_texture_cache_create", b"CVMetalTextureCacheCreate",
   )
   let (objc2_s, objc2_v) = cv_metal_texture_cache_create_status(
-    allocator, cache_attributes, metal_device, texture_attributes,
+    allocator?,
+    cache_attributes,
+    metal_device,
+    texture_attributes,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, objc2_s)
   objc2_v
@@ -4570,7 +4676,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cv_metal_texture_cache_create(
 ///|
 #borrow(allocator, texture_cache, source_image, texture_attributes)
 extern "C" fn objc2_ffi_cv_metal_texture_cache_create_texture_from_image(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   texture_cache : CVMetalTextureCache,
   source_image : CVImageBuffer,
   texture_attributes : @CoreFoundation.CFDictionary,
@@ -4624,7 +4730,7 @@ extern "C" fn objc2_ffi_cv_metal_texture_cache_create_texture_from_image(
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvmetaltexturecachecreatetexturefromimage(_:_:_:_:_:_:_:_:_:)
 fn objc2_st_cv_metal_texture_cache_create_texture_from_image(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   texture_cache : CVMetalTextureCache,
   source_image : CVImageBuffer,
   texture_attributes : @CoreFoundation.CFDictionary?,
@@ -4633,13 +4739,17 @@ fn objc2_st_cv_metal_texture_cache_create_texture_from_image(
   height : UInt64,
   plane_index : UInt64,
 ) -> @Objc2Runtime.CFRetained[CVMetalTexture]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_texture_attributes_raw = match texture_attributes {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cv_metal_texture_cache_create_texture_from_image(
-      allocator,
+      objc2_allocator_raw,
       texture_cache,
       source_image,
       objc2_texture_attributes_raw,
@@ -4653,8 +4763,8 @@ fn objc2_st_cv_metal_texture_cache_create_texture_from_image(
 
 ///|
 /// Raw form of `cv_metal_texture_cache_create_texture_from_image`: the `CVReturn` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cv_metal_texture_cache_create_texture_from_image_status(
-  allocator : S,
+pub fn cv_metal_texture_cache_create_texture_from_image_status(
+  allocator? : @CoreFoundation.CFAllocator,
   texture_cache : CVMetalTextureCache,
   source_image : CVImageBuffer,
   texture_attributes : @CoreFoundation.CFDictionary?,
@@ -4663,13 +4773,18 @@ pub fn[S : @Objc2Runtime.IsCFType] cv_metal_texture_cache_create_texture_from_im
   height : UInt64,
   plane_index : UInt64,
 ) -> (Int32, @Objc2Runtime.CFRetained[CVMetalTexture]?) raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cv_metal_texture_cache_create_texture_from_image_status", b"CVMetalTextureCacheCreateTextureFromImage",
   )
   let objc2_v = objc2_st_cv_metal_texture_cache_create_texture_from_image(
-    allocator, texture_cache, source_image, texture_attributes, pixel_format, width,
-    height, plane_index,
+    allocator?,
+    texture_cache,
+    source_image,
+    texture_attributes,
+    pixel_format,
+    width,
+    height,
+    plane_index,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -4719,8 +4834,8 @@ pub fn[S : @Objc2Runtime.IsCFType] cv_metal_texture_cache_create_texture_from_im
 /// Docs: https://developer.apple.com/documentation/corevideo/cvmetaltexturecachecreatetexturefromimage(_:_:_:_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_metal_texture_cache_create_texture_from_image_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cv_metal_texture_cache_create_texture_from_image(
-  allocator : S,
+pub fn cv_metal_texture_cache_create_texture_from_image(
+  allocator? : @CoreFoundation.CFAllocator,
   texture_cache : CVMetalTextureCache,
   source_image : CVImageBuffer,
   texture_attributes : @CoreFoundation.CFDictionary?,
@@ -4729,13 +4844,18 @@ pub fn[S : @Objc2Runtime.IsCFType] cv_metal_texture_cache_create_texture_from_im
   height : UInt64,
   plane_index : UInt64,
 ) -> @Objc2Runtime.CFRetained[CVMetalTexture]? raise {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cv_metal_texture_cache_create_texture_from_image", b"CVMetalTextureCacheCreateTextureFromImage",
   )
   let (objc2_s, objc2_v) = cv_metal_texture_cache_create_texture_from_image_status(
-    allocator, texture_cache, source_image, texture_attributes, pixel_format, width,
-    height, plane_index,
+    allocator?,
+    texture_cache,
+    source_image,
+    texture_attributes,
+    pixel_format,
+    width,
+    height,
+    plane_index,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, objc2_s)
   objc2_v
@@ -4837,7 +4957,7 @@ pub fn cv_metal_buffer_cache_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaEr
 ///|
 #borrow(allocator, cache_attributes, metal_device)
 extern "C" fn objc2_ffi_cv_metal_buffer_cache_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   cache_attributes : @CoreFoundation.CFDictionary,
   metal_device : Object,
 ) -> CVMetalBufferCache = "objc2_CVMetalBufferCacheCreate"
@@ -4857,17 +4977,21 @@ extern "C" fn objc2_ffi_cv_metal_buffer_cache_create(
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvmetalbuffercachecreate(_:_:_:_:)
 fn objc2_st_cv_metal_buffer_cache_create(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   cache_attributes : @CoreFoundation.CFDictionary?,
   metal_device : @Metal.MTLDevice,
 ) -> @Objc2Runtime.CFRetained[CVMetalBufferCache]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_cache_attributes_raw = match cache_attributes {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cv_metal_buffer_cache_create(
-      allocator,
+      objc2_allocator_raw,
       objc2_cache_attributes_raw,
       metal_device.as_object(),
     ),
@@ -4876,12 +5000,11 @@ fn objc2_st_cv_metal_buffer_cache_create(
 
 ///|
 /// Raw form of `cv_metal_buffer_cache_create`: the `CVReturn` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cv_metal_buffer_cache_create_status(
-  allocator : S,
+pub fn cv_metal_buffer_cache_create_status(
+  allocator? : @CoreFoundation.CFAllocator,
   cache_attributes : @CoreFoundation.CFDictionary?,
   metal_device : @Metal.MTLDevice,
 ) -> (Int32, @Objc2Runtime.CFRetained[CVMetalBufferCache]?) raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cv_metal_buffer_cache_create_status", b"CVMetalBufferCacheCreate",
   )
@@ -4889,7 +5012,9 @@ pub fn[S : @Objc2Runtime.IsCFType] cv_metal_buffer_cache_create_status(
     "cv_metal_buffer_cache_create_status", 150000, 180000, 180000, 0, 20000, 180000,
   )
   let objc2_v = objc2_st_cv_metal_buffer_cache_create(
-    allocator, cache_attributes, metal_device,
+    allocator?,
+    cache_attributes,
+    metal_device,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -4910,12 +5035,11 @@ pub fn[S : @Objc2Runtime.IsCFType] cv_metal_buffer_cache_create_status(
 /// Docs: https://developer.apple.com/documentation/corevideo/cvmetalbuffercachecreate(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_metal_buffer_cache_create_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cv_metal_buffer_cache_create(
-  allocator : S,
+pub fn cv_metal_buffer_cache_create(
+  allocator? : @CoreFoundation.CFAllocator,
   cache_attributes : @CoreFoundation.CFDictionary?,
   metal_device : @Metal.MTLDevice,
 ) -> @Objc2Runtime.CFRetained[CVMetalBufferCache]? raise {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cv_metal_buffer_cache_create", b"CVMetalBufferCacheCreate",
   )
@@ -4923,7 +5047,9 @@ pub fn[S : @Objc2Runtime.IsCFType] cv_metal_buffer_cache_create(
     "cv_metal_buffer_cache_create", 150000, 180000, 180000, 0, 20000, 180000,
   )
   let (objc2_s, objc2_v) = cv_metal_buffer_cache_create_status(
-    allocator, cache_attributes, metal_device,
+    allocator?,
+    cache_attributes,
+    metal_device,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, objc2_s)
   objc2_v
@@ -4932,7 +5058,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cv_metal_buffer_cache_create(
 ///|
 #borrow(allocator, buffer_cache, image_buffer)
 extern "C" fn objc2_ffi_cv_metal_buffer_cache_create_buffer_from_image(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   buffer_cache : CVMetalBufferCache,
   image_buffer : CVImageBuffer,
 ) -> CVMetalBuffer = "objc2_CVMetalBufferCacheCreateBufferFromImage"
@@ -4958,25 +5084,28 @@ extern "C" fn objc2_ffi_cv_metal_buffer_cache_create_buffer_from_image(
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvmetalbuffercachecreatebufferfromimage(_:_:_:_:)
 fn objc2_st_cv_metal_buffer_cache_create_buffer_from_image(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   buffer_cache : CVMetalBufferCache,
   image_buffer : CVImageBuffer,
 ) -> @Objc2Runtime.CFRetained[CVMetalBuffer]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cv_metal_buffer_cache_create_buffer_from_image(
-      allocator, buffer_cache, image_buffer,
+      objc2_allocator_raw, buffer_cache, image_buffer,
     ),
   )
 }
 
 ///|
 /// Raw form of `cv_metal_buffer_cache_create_buffer_from_image`: the `CVReturn` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cv_metal_buffer_cache_create_buffer_from_image_status(
-  allocator : S,
+pub fn cv_metal_buffer_cache_create_buffer_from_image_status(
+  allocator? : @CoreFoundation.CFAllocator,
   buffer_cache : CVMetalBufferCache,
   image_buffer : CVImageBuffer,
 ) -> (Int32, @Objc2Runtime.CFRetained[CVMetalBuffer]?) raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cv_metal_buffer_cache_create_buffer_from_image_status", b"CVMetalBufferCacheCreateBufferFromImage",
   )
@@ -4985,7 +5114,9 @@ pub fn[S : @Objc2Runtime.IsCFType] cv_metal_buffer_cache_create_buffer_from_imag
     0, 20000, 180000,
   )
   let objc2_v = objc2_st_cv_metal_buffer_cache_create_buffer_from_image(
-    allocator, buffer_cache, image_buffer,
+    allocator?,
+    buffer_cache,
+    image_buffer,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -5012,12 +5143,11 @@ pub fn[S : @Objc2Runtime.IsCFType] cv_metal_buffer_cache_create_buffer_from_imag
 /// Docs: https://developer.apple.com/documentation/corevideo/cvmetalbuffercachecreatebufferfromimage(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_metal_buffer_cache_create_buffer_from_image_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cv_metal_buffer_cache_create_buffer_from_image(
-  allocator : S,
+pub fn cv_metal_buffer_cache_create_buffer_from_image(
+  allocator? : @CoreFoundation.CFAllocator,
   buffer_cache : CVMetalBufferCache,
   image_buffer : CVImageBuffer,
 ) -> @Objc2Runtime.CFRetained[CVMetalBuffer]? raise {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cv_metal_buffer_cache_create_buffer_from_image", b"CVMetalBufferCacheCreateBufferFromImage",
   )
@@ -5026,7 +5156,9 @@ pub fn[S : @Objc2Runtime.IsCFType] cv_metal_buffer_cache_create_buffer_from_imag
     20000, 180000,
   )
   let (objc2_s, objc2_v) = cv_metal_buffer_cache_create_buffer_from_image_status(
-    allocator, buffer_cache, image_buffer,
+    allocator?,
+    buffer_cache,
+    image_buffer,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, objc2_s)
   objc2_v
@@ -5166,7 +5298,7 @@ pub fn cv_open_gles_texture_cache_get_type_id() -> UInt64 raise @Objc2Runtime.Co
 ///|
 #borrow(allocator, cache_attributes, eagl_context, texture_attributes)
 extern "C" fn objc2_ffi_cv_open_gles_texture_cache_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   cache_attributes : @CoreFoundation.CFDictionary,
   eagl_context : Object,
   texture_attributes : @CoreFoundation.CFDictionary,
@@ -5188,11 +5320,15 @@ extern "C" fn objc2_ffi_cv_open_gles_texture_cache_create(
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglestexturecachecreate(_:_:_:_:_:)
 fn objc2_st_cv_open_gles_texture_cache_create(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   cache_attributes : @CoreFoundation.CFDictionary?,
   eagl_context : @OpenGLES.EAGLContext,
   texture_attributes : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[CVOpenGLESTextureCache]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_cache_attributes_raw = match cache_attributes {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
@@ -5203,7 +5339,7 @@ fn objc2_st_cv_open_gles_texture_cache_create(
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cv_open_gles_texture_cache_create(
-      allocator,
+      objc2_allocator_raw,
       objc2_cache_attributes_raw,
       eagl_context.as_object(),
       objc2_texture_attributes_raw,
@@ -5213,18 +5349,20 @@ fn objc2_st_cv_open_gles_texture_cache_create(
 
 ///|
 /// Raw form of `cv_open_gles_texture_cache_create`: the `CVReturn` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cv_open_gles_texture_cache_create_status(
-  allocator : S,
+pub fn cv_open_gles_texture_cache_create_status(
+  allocator? : @CoreFoundation.CFAllocator,
   cache_attributes : @CoreFoundation.CFDictionary?,
   eagl_context : @OpenGLES.EAGLContext,
   texture_attributes : @CoreFoundation.CFDictionary?,
 ) -> (Int32, @Objc2Runtime.CFRetained[CVOpenGLESTextureCache]?) raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cv_open_gles_texture_cache_create_status", b"CVOpenGLESTextureCacheCreate",
   )
   let objc2_v = objc2_st_cv_open_gles_texture_cache_create(
-    allocator, cache_attributes, eagl_context, texture_attributes,
+    allocator?,
+    cache_attributes,
+    eagl_context,
+    texture_attributes,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -5246,18 +5384,20 @@ pub fn[S : @Objc2Runtime.IsCFType] cv_open_gles_texture_cache_create_status(
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglestexturecachecreate(_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_open_gles_texture_cache_create_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cv_open_gles_texture_cache_create(
-  allocator : S,
+pub fn cv_open_gles_texture_cache_create(
+  allocator? : @CoreFoundation.CFAllocator,
   cache_attributes : @CoreFoundation.CFDictionary?,
   eagl_context : @OpenGLES.EAGLContext,
   texture_attributes : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[CVOpenGLESTextureCache]? raise {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cv_open_gles_texture_cache_create", b"CVOpenGLESTextureCacheCreate",
   )
   let (objc2_s, objc2_v) = cv_open_gles_texture_cache_create_status(
-    allocator, cache_attributes, eagl_context, texture_attributes,
+    allocator?,
+    cache_attributes,
+    eagl_context,
+    texture_attributes,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, objc2_s)
   objc2_v
@@ -5266,7 +5406,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cv_open_gles_texture_cache_create(
 ///|
 #borrow(allocator, texture_cache, source_image, texture_attributes)
 extern "C" fn objc2_ffi_cv_open_gles_texture_cache_create_texture_from_image(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   texture_cache : CVOpenGLESTextureCache,
   source_image : CVImageBuffer,
   texture_attributes : @CoreFoundation.CFDictionary,
@@ -5326,7 +5466,7 @@ extern "C" fn objc2_ffi_cv_open_gles_texture_cache_create_texture_from_image(
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglestexturecachecreatetexturefromimage(_:_:_:_:_:_:_:_:_:_:_:_:)
 fn objc2_st_cv_open_gles_texture_cache_create_texture_from_image(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   texture_cache : CVOpenGLESTextureCache,
   source_image : CVImageBuffer,
   texture_attributes : @CoreFoundation.CFDictionary?,
@@ -5338,13 +5478,17 @@ fn objc2_st_cv_open_gles_texture_cache_create_texture_from_image(
   type_ : UInt32,
   plane_index : UInt64,
 ) -> @Objc2Runtime.CFRetained[CVOpenGLESTexture]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_texture_attributes_raw = match texture_attributes {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cv_open_gles_texture_cache_create_texture_from_image(
-      allocator,
+      objc2_allocator_raw,
       texture_cache,
       source_image,
       objc2_texture_attributes_raw,
@@ -5361,8 +5505,8 @@ fn objc2_st_cv_open_gles_texture_cache_create_texture_from_image(
 
 ///|
 /// Raw form of `cv_open_gles_texture_cache_create_texture_from_image`: the `CVReturn` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cv_open_gles_texture_cache_create_texture_from_image_status(
-  allocator : S,
+pub fn cv_open_gles_texture_cache_create_texture_from_image_status(
+  allocator? : @CoreFoundation.CFAllocator,
   texture_cache : CVOpenGLESTextureCache,
   source_image : CVImageBuffer,
   texture_attributes : @CoreFoundation.CFDictionary?,
@@ -5374,13 +5518,21 @@ pub fn[S : @Objc2Runtime.IsCFType] cv_open_gles_texture_cache_create_texture_fro
   type_ : UInt32,
   plane_index : UInt64,
 ) -> (Int32, @Objc2Runtime.CFRetained[CVOpenGLESTexture]?) raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cv_open_gles_texture_cache_create_texture_from_image_status", b"CVOpenGLESTextureCacheCreateTextureFromImage",
   )
   let objc2_v = objc2_st_cv_open_gles_texture_cache_create_texture_from_image(
-    allocator, texture_cache, source_image, texture_attributes, target, internal_format,
-    width, height, format, type_, plane_index,
+    allocator?,
+    texture_cache,
+    source_image,
+    texture_attributes,
+    target,
+    internal_format,
+    width,
+    height,
+    format,
+    type_,
+    plane_index,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -5433,8 +5585,8 @@ pub fn[S : @Objc2Runtime.IsCFType] cv_open_gles_texture_cache_create_texture_fro
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglestexturecachecreatetexturefromimage(_:_:_:_:_:_:_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_open_gles_texture_cache_create_texture_from_image_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cv_open_gles_texture_cache_create_texture_from_image(
-  allocator : S,
+pub fn cv_open_gles_texture_cache_create_texture_from_image(
+  allocator? : @CoreFoundation.CFAllocator,
   texture_cache : CVOpenGLESTextureCache,
   source_image : CVImageBuffer,
   texture_attributes : @CoreFoundation.CFDictionary?,
@@ -5446,13 +5598,21 @@ pub fn[S : @Objc2Runtime.IsCFType] cv_open_gles_texture_cache_create_texture_fro
   type_ : UInt32,
   plane_index : UInt64,
 ) -> @Objc2Runtime.CFRetained[CVOpenGLESTexture]? raise {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cv_open_gles_texture_cache_create_texture_from_image", b"CVOpenGLESTextureCacheCreateTextureFromImage",
   )
   let (objc2_s, objc2_v) = cv_open_gles_texture_cache_create_texture_from_image_status(
-    allocator, texture_cache, source_image, texture_attributes, target, internal_format,
-    width, height, format, type_, plane_index,
+    allocator?,
+    texture_cache,
+    source_image,
+    texture_attributes,
+    target,
+    internal_format,
+    width,
+    height,
+    format,
+    type_,
+    plane_index,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, objc2_s)
   objc2_v

@@ -41418,21 +41418,26 @@ pub fn fs_file_operation_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError 
 ///|
 #borrow(alloc)
 extern "C" fn objc2_ffi_fs_file_operation_create(
-  alloc : CFType,
+  alloc : @CoreFoundation.CFAllocator,
 ) -> FSFileOperation = "objc2_FSFileOperationCreate"
 
 ///|
 /// Deprecated: macOS 10.8 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566666-fsfileoperationcreate
-pub fn[S : @Objc2Runtime.IsCFType] fs_file_operation_create(
-  alloc : S,
+pub fn fs_file_operation_create(
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[FSFileOperation]? raise @Objc2Runtime.CocoaError {
-  let alloc = alloc.as_cftype()
   @Objc2Runtime.require_symbol(
     "fs_file_operation_create", b"FSFileOperationCreate",
   )
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_fs_file_operation_create(alloc))
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_fs_file_operation_create(objc2_allocator_raw),
+  )
 }
 
 ///|
@@ -42023,7 +42028,7 @@ pub fn fs_path_file_operation_copy_status(
 ///|
 #borrow(alloc, uni_str)
 extern "C" fn objc2_ffi_fs_create_string_from_hfs_uni_str(
-  alloc : CFType,
+  alloc : @CoreFoundation.CFAllocator,
   uni_str : @Objc2Runtime.Ptr,
 ) -> @CoreFoundation.CFString = "objc2_FSCreateStringFromHFSUniStr"
 
@@ -42031,16 +42036,19 @@ extern "C" fn objc2_ffi_fs_create_string_from_hfs_uni_str(
 /// Deprecated: macOS 10.8 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566957-fscreatestringfromhfsunistr
-pub fn[S : @Objc2Runtime.IsCFType] fs_create_string_from_hfs_uni_str(
-  alloc : S,
+pub fn fs_create_string_from_hfs_uni_str(
+  allocator? : @CoreFoundation.CFAllocator,
   uni_str : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
-  let alloc = alloc.as_cftype()
   @Objc2Runtime.require_symbol(
     "fs_create_string_from_hfs_uni_str", b"FSCreateStringFromHFSUniStr",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_fs_create_string_from_hfs_uni_str(alloc, uni_str),
+    objc2_ffi_fs_create_string_from_hfs_uni_str(objc2_allocator_raw, uni_str),
   )
 }
 
@@ -42096,27 +42104,32 @@ pub fn fs_file_security_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
 ///|
 #borrow(alloc)
 extern "C" fn objc2_ffi_fs_file_security_create(
-  alloc : CFType,
+  alloc : @CoreFoundation.CFAllocator,
 ) -> FSFileSecurity = "objc2_FSFileSecurityCreate"
 
 ///|
 /// Deprecated: macOS 10.8 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565742-fsfilesecuritycreate
-pub fn[S : @Objc2Runtime.IsCFType] fs_file_security_create(
-  alloc : S,
+pub fn fs_file_security_create(
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[FSFileSecurity]? raise @Objc2Runtime.CocoaError {
-  let alloc = alloc.as_cftype()
   @Objc2Runtime.require_symbol(
     "fs_file_security_create", b"FSFileSecurityCreate",
   )
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_fs_file_security_create(alloc))
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_fs_file_security_create(objc2_allocator_raw),
+  )
 }
 
 ///|
 #borrow(alloc, permissions)
 extern "C" fn objc2_ffi_fs_file_security_create_with_fs_permission_info(
-  alloc : CFType,
+  alloc : @CoreFoundation.CFAllocator,
   permissions : @Objc2Runtime.Ptr,
 ) -> FSFileSecurity = "objc2_FSFileSecurityCreateWithFSPermissionInfo"
 
@@ -42124,17 +42137,20 @@ extern "C" fn objc2_ffi_fs_file_security_create_with_fs_permission_info(
 /// Deprecated: macOS 10.8 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566954-fsfilesecuritycreatewithfspermis
-pub fn[S : @Objc2Runtime.IsCFType] fs_file_security_create_with_fs_permission_info(
-  alloc : S,
+pub fn fs_file_security_create_with_fs_permission_info(
+  allocator? : @CoreFoundation.CFAllocator,
   permissions : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[FSFileSecurity]? raise @Objc2Runtime.CocoaError {
-  let alloc = alloc.as_cftype()
   @Objc2Runtime.require_symbol(
     "fs_file_security_create_with_fs_permission_info", b"FSFileSecurityCreateWithFSPermissionInfo",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_fs_file_security_create_with_fs_permission_info(
-      alloc, permissions,
+      objc2_allocator_raw, permissions,
     ),
   )
 }
@@ -42142,7 +42158,7 @@ pub fn[S : @Objc2Runtime.IsCFType] fs_file_security_create_with_fs_permission_in
 ///|
 #borrow(alloc, file_sec)
 extern "C" fn objc2_ffi_fs_file_security_ref_create_copy(
-  alloc : CFType,
+  alloc : @CoreFoundation.CFAllocator,
   file_sec : FSFileSecurity,
 ) -> FSFileSecurity = "objc2_FSFileSecurityRefCreateCopy"
 
@@ -42150,16 +42166,19 @@ extern "C" fn objc2_ffi_fs_file_security_ref_create_copy(
 /// Deprecated: macOS 10.8 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566223-fsfilesecurityrefcreatecopy
-pub fn[S : @Objc2Runtime.IsCFType] fs_file_security_ref_create_copy(
-  alloc : S,
+pub fn fs_file_security_ref_create_copy(
+  allocator? : @CoreFoundation.CFAllocator,
   file_sec : FSFileSecurity,
 ) -> @Objc2Runtime.CFRetained[FSFileSecurity]? raise @Objc2Runtime.CocoaError {
-  let alloc = alloc.as_cftype()
   @Objc2Runtime.require_symbol(
     "fs_file_security_ref_create_copy", b"FSFileSecurityRefCreateCopy",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_fs_file_security_ref_create_copy(alloc, file_sec),
+    objc2_ffi_fs_file_security_ref_create_copy(objc2_allocator_raw, file_sec),
   )
 }
 
@@ -59560,8 +59579,8 @@ pub fn ae_manager_info(key_word : UInt32, result : Ref[Int64]) -> Unit raise {
 
 ///|
 #borrow(allocator, url)
-extern "C" fn objc2_cfp_ae_create_remote_process_resolver(
-  allocator : CFType,
+extern "C" fn objc2_ffi_ae_create_remote_process_resolver(
+  allocator : @CoreFoundation.CFAllocator,
   url : @CoreFoundation.CFURL,
 ) -> AERemoteProcessResolver = "objc2_AECreateRemoteProcessResolver"
 
@@ -59579,12 +59598,18 @@ extern "C" fn objc2_cfp_ae_create_remote_process_resolver(
 /// - Returns: a AECreateRemoteProcessResolverRef, which must be disposed of with AEDisposeRemoteProcessResolver.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1445692-aecreateremoteprocessresolver
-pub fn[S : @Objc2Runtime.IsCFType] ae_create_remote_process_resolver(
-  allocator : S,
+pub fn ae_create_remote_process_resolver(
+  allocator? : @CoreFoundation.CFAllocator,
   url : @CoreFoundation.CFURL,
-) -> AERemoteProcessResolver {
-  let allocator = allocator.as_cftype()
-  objc2_cfp_ae_create_remote_process_resolver(allocator, url)
+) -> AERemoteProcessResolver raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "ae_create_remote_process_resolver", b"AECreateRemoteProcessResolver",
+  )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
+  objc2_ffi_ae_create_remote_process_resolver(objc2_allocator_raw, url)
 }
 
 ///|
@@ -62083,7 +62108,7 @@ pub fn cs_identity_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
 ///|
 #borrow(allocator, full_name, posix_name, authority)
 extern "C" fn objc2_ffi_cs_identity_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   identity_class : Int64,
   full_name : @CoreFoundation.CFString,
   posix_name : @CoreFoundation.CFString,
@@ -62093,25 +62118,24 @@ extern "C" fn objc2_ffi_cs_identity_create(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreservices/1447616-csidentitycreate
-pub fn[
-  S : @Objc2Runtime.IsCFType,
-  S2 : @CoreFoundation.AsCFString,
-  S3 : @CoreFoundation.AsCFString,
-] cs_identity_create(
-  allocator : S,
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] cs_identity_create(
+  allocator? : @CoreFoundation.CFAllocator,
   identity_class : Int64,
-  full_name : S2,
-  posix_name : S3,
+  full_name : S,
+  posix_name : S2,
   flags : UInt64,
   authority : CSIdentityAuthority,
 ) -> @Objc2Runtime.CFRetained[CSIdentity]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let full_name = full_name.as_cfstring()
   let posix_name = posix_name.as_cfstring()
   @Objc2Runtime.require_symbol("cs_identity_create", b"CSIdentityCreate")
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cs_identity_create(
-      allocator,
+      objc2_allocator_raw,
       identity_class,
       full_name,
       posix_name,
@@ -62124,22 +62148,25 @@ pub fn[
 ///|
 #borrow(allocator, identity)
 extern "C" fn objc2_ffi_cs_identity_create_copy(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   identity : CSIdentity,
 ) -> CSIdentity = "objc2_CSIdentityCreateCopy"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreservices/1443553-csidentitycreatecopy
-pub fn[S : @Objc2Runtime.IsCFType] cs_identity_create_copy(
-  allocator : S,
+pub fn cs_identity_create_copy(
+  allocator? : @CoreFoundation.CFAllocator,
   identity : CSIdentity,
 ) -> @Objc2Runtime.CFRetained[CSIdentity]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cs_identity_create_copy", b"CSIdentityCreateCopy",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cs_identity_create_copy(allocator, identity),
+    objc2_ffi_cs_identity_create_copy(objc2_allocator_raw, identity),
   )
 }
 
@@ -62244,22 +62271,27 @@ pub extern "C" fn cs_identity_is_hidden(identity : CSIdentity) -> Bool = "objc2_
 ///|
 #borrow(allocator, identity)
 extern "C" fn objc2_ffi_cs_identity_create_persistent_reference(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   identity : CSIdentity,
 ) -> @CoreFoundation.CFData = "objc2_CSIdentityCreatePersistentReference"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreservices/1444037-csidentitycreatepersistentrefere
-pub fn[S : @Objc2Runtime.IsCFType] cs_identity_create_persistent_reference(
-  allocator : S,
+pub fn cs_identity_create_persistent_reference(
+  allocator? : @CoreFoundation.CFAllocator,
   identity : CSIdentity,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cs_identity_create_persistent_reference", b"CSIdentityCreatePersistentReference",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cs_identity_create_persistent_reference(allocator, identity),
+    objc2_ffi_cs_identity_create_persistent_reference(
+      objc2_allocator_raw, identity,
+    ),
   )
 }
 
@@ -62295,22 +62327,27 @@ pub extern "C" fn cs_identity_get_certificate(
 ///|
 #borrow(allocator, group)
 extern "C" fn objc2_ffi_cs_identity_create_group_membership_query(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   group : CSIdentity,
 ) -> CSIdentityQuery = "objc2_CSIdentityCreateGroupMembershipQuery"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreservices/1448605-csidentitycreategroupmembershipq
-pub fn[S : @Objc2Runtime.IsCFType] cs_identity_create_group_membership_query(
-  allocator : S,
+pub fn cs_identity_create_group_membership_query(
+  allocator? : @CoreFoundation.CFAllocator,
   group : CSIdentity,
 ) -> @Objc2Runtime.CFRetained[CSIdentityQuery]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cs_identity_create_group_membership_query", b"CSIdentityCreateGroupMembershipQuery",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cs_identity_create_group_membership_query(allocator, group),
+    objc2_ffi_cs_identity_create_group_membership_query(
+      objc2_allocator_raw, group,
+    ),
   )
 }
 
@@ -62534,31 +62571,36 @@ pub fn cs_identity_query_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError 
 ///|
 #borrow(allocator, authority)
 extern "C" fn objc2_ffi_cs_identity_query_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   identity_class : Int64,
   authority : CSIdentityAuthority,
 ) -> CSIdentityQuery = "objc2_CSIdentityQueryCreate"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreservices/1429003-csidentityquerycreate
-pub fn[S : @Objc2Runtime.IsCFType] cs_identity_query_create(
-  allocator : S,
+pub fn cs_identity_query_create(
+  allocator? : @CoreFoundation.CFAllocator,
   identity_class : Int64,
   authority : CSIdentityAuthority,
 ) -> @Objc2Runtime.CFRetained[CSIdentityQuery]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cs_identity_query_create", b"CSIdentityQueryCreate",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cs_identity_query_create(allocator, identity_class, authority),
+    objc2_ffi_cs_identity_query_create(
+      objc2_allocator_raw, identity_class, authority,
+    ),
   )
 }
 
 ///|
 #borrow(allocator, name, authority)
 extern "C" fn objc2_ffi_cs_identity_query_create_for_name(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   name : @CoreFoundation.CFString,
   comparison_method : Int64,
   identity_class : Int64,
@@ -62567,21 +62609,24 @@ extern "C" fn objc2_ffi_cs_identity_query_create_for_name(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreservices/1428997-csidentityquerycreateforname
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] cs_identity_query_create_for_name(
-  allocator : S,
-  name : S2,
+pub fn[S : @CoreFoundation.AsCFString] cs_identity_query_create_for_name(
+  allocator? : @CoreFoundation.CFAllocator,
+  name : S,
   comparison_method : Int64,
   identity_class : Int64,
   authority : CSIdentityAuthority,
 ) -> @Objc2Runtime.CFRetained[CSIdentityQuery]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let name = name.as_cfstring()
   @Objc2Runtime.require_symbol(
     "cs_identity_query_create_for_name", b"CSIdentityQueryCreateForName",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cs_identity_query_create_for_name(
-      allocator, name, comparison_method, identity_class, authority,
+      objc2_allocator_raw, name, comparison_method, identity_class, authority,
     ),
   )
 }
@@ -62589,31 +62634,36 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] cs_identity_
 ///|
 #borrow(allocator, uuid, authority)
 extern "C" fn objc2_ffi_cs_identity_query_create_for_uuid(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   uuid : @CoreFoundation.CFUUID,
   authority : CSIdentityAuthority,
 ) -> CSIdentityQuery = "objc2_CSIdentityQueryCreateForUUID"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreservices/1429007-csidentityquerycreateforuuid
-pub fn[S : @Objc2Runtime.IsCFType] cs_identity_query_create_for_uuid(
-  allocator : S,
+pub fn cs_identity_query_create_for_uuid(
+  allocator? : @CoreFoundation.CFAllocator,
   uuid : @CoreFoundation.CFUUID,
   authority : CSIdentityAuthority,
 ) -> @Objc2Runtime.CFRetained[CSIdentityQuery]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cs_identity_query_create_for_uuid", b"CSIdentityQueryCreateForUUID",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cs_identity_query_create_for_uuid(allocator, uuid, authority),
+    objc2_ffi_cs_identity_query_create_for_uuid(
+      objc2_allocator_raw, uuid, authority,
+    ),
   )
 }
 
 ///|
 #borrow(allocator, authority)
 extern "C" fn objc2_ffi_cs_identity_query_create_for_posix_id(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   posix_id : Int32,
   identity_class : Int64,
   authority : CSIdentityAuthority,
@@ -62621,19 +62671,22 @@ extern "C" fn objc2_ffi_cs_identity_query_create_for_posix_id(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreservices/1428990-csidentityquerycreateforposixid
-pub fn[S : @Objc2Runtime.IsCFType] cs_identity_query_create_for_posix_id(
-  allocator : S,
+pub fn cs_identity_query_create_for_posix_id(
+  allocator? : @CoreFoundation.CFAllocator,
   posix_id : UInt32,
   identity_class : Int64,
   authority : CSIdentityAuthority,
 ) -> @Objc2Runtime.CFRetained[CSIdentityQuery]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cs_identity_query_create_for_posix_id", b"CSIdentityQueryCreateForPosixID",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cs_identity_query_create_for_posix_id(
-      allocator,
+      objc2_allocator_raw,
       posix_id.reinterpret_as_int(),
       identity_class,
       authority,
@@ -62644,24 +62697,27 @@ pub fn[S : @Objc2Runtime.IsCFType] cs_identity_query_create_for_posix_id(
 ///|
 #borrow(allocator, reference_data)
 extern "C" fn objc2_ffi_cs_identity_query_create_for_persistent_reference(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   reference_data : @CoreFoundation.CFData,
 ) -> CSIdentityQuery = "objc2_CSIdentityQueryCreateForPersistentReference"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreservices/1428991-csidentityquerycreateforpersiste
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFData] cs_identity_query_create_for_persistent_reference(
-  allocator : S,
-  reference_data : S2,
+pub fn[S : @CoreFoundation.AsCFData] cs_identity_query_create_for_persistent_reference(
+  allocator? : @CoreFoundation.CFAllocator,
+  reference_data : S,
 ) -> @Objc2Runtime.CFRetained[CSIdentityQuery]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let reference_data = reference_data.as_cfdata()
   @Objc2Runtime.require_symbol(
     "cs_identity_query_create_for_persistent_reference", b"CSIdentityQueryCreateForPersistentReference",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cs_identity_query_create_for_persistent_reference(
-      allocator, reference_data,
+      objc2_allocator_raw, reference_data,
     ),
   )
 }
@@ -62669,20 +62725,23 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFData] cs_identity_qu
 ///|
 #borrow(allocator)
 extern "C" fn objc2_ffi_cs_identity_query_create_for_current_user(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
 ) -> CSIdentityQuery = "objc2_CSIdentityQueryCreateForCurrentUser"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreservices/1429037-csidentityquerycreateforcurrentu
-pub fn[S : @Objc2Runtime.IsCFType] cs_identity_query_create_for_current_user(
-  allocator : S,
+pub fn cs_identity_query_create_for_current_user(
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[CSIdentityQuery]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cs_identity_query_create_for_current_user", b"CSIdentityQueryCreateForCurrentUser",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cs_identity_query_create_for_current_user(allocator),
+    objc2_ffi_cs_identity_query_create_for_current_user(objc2_allocator_raw),
   )
 }
 
@@ -64699,13 +64758,25 @@ pub fn[S : @CoreFoundation.AsCFString] ws_method_invocation_copy_property(
 }
 
 ///|
+#borrow(invocation)
+extern "C" fn objc2_ffi_ws_method_invocation_invoke(
+  invocation : WSMethodInvocation,
+) -> @CoreFoundation.CFDictionary = "objc2_WSMethodInvocationInvoke"
+
+///|
 /// Deprecated: macOS 10.8 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1576428-wsmethodinvocationinvoke
-#borrow(invocation)
-pub extern "C" fn ws_method_invocation_invoke(
+pub fn ws_method_invocation_invoke(
   invocation : WSMethodInvocation,
-) -> @CoreFoundation.CFDictionary = "objc2_WSMethodInvocationInvoke"
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "ws_method_invocation_invoke", b"WSMethodInvocationInvoke",
+  )
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_ws_method_invocation_invoke(invocation),
+  )
+}
 
 ///|
 /// Deprecated: macOS 10.8 (at or below the minimum OS).
@@ -64855,8 +64926,8 @@ pub fn ws_protocol_handler_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaErro
 
 ///|
 #borrow(allocator, protocol)
-extern "C" fn objc2_cfp_ws_protocol_handler_create(
-  allocator : CFType,
+extern "C" fn objc2_ffi_ws_protocol_handler_create(
+  allocator : @CoreFoundation.CFAllocator,
   protocol : @CoreFoundation.CFString,
 ) -> WSProtocolHandler = "objc2_WSProtocolHandlerCreate"
 
@@ -64864,13 +64935,19 @@ extern "C" fn objc2_cfp_ws_protocol_handler_create(
 /// Deprecated: macOS 10.8 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1423434-wsprotocolhandlercreate
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] ws_protocol_handler_create(
-  allocator : S,
-  protocol : S2,
-) -> WSProtocolHandler {
-  let allocator = allocator.as_cftype()
+pub fn[S : @CoreFoundation.AsCFString] ws_protocol_handler_create(
+  allocator? : @CoreFoundation.CFAllocator,
+  protocol : S,
+) -> WSProtocolHandler raise @Objc2Runtime.CocoaError {
   let protocol = protocol.as_cfstring()
-  objc2_cfp_ws_protocol_handler_create(allocator, protocol)
+  @Objc2Runtime.require_symbol(
+    "ws_protocol_handler_create", b"WSProtocolHandlerCreate",
+  )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
+  objc2_ffi_ws_protocol_handler_create(objc2_allocator_raw, protocol)
 }
 
 ///|
@@ -68333,7 +68410,7 @@ pub fn md_item_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
 ///|
 #borrow(allocator, path)
 extern "C" fn objc2_ffi_md_item_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   path : @CoreFoundation.CFString,
 ) -> MDItem = "objc2_MDItemCreate"
 
@@ -68352,20 +68429,25 @@ extern "C" fn objc2_ffi_md_item_create(
 /// Returns: An MDItemRef, or NULL on failure.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1426917-mditemcreate
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] md_item_create(
-  allocator : S,
-  path : S2,
+pub fn[S : @CoreFoundation.AsCFString] md_item_create(
+  allocator? : @CoreFoundation.CFAllocator,
+  path : S,
 ) -> @Objc2Runtime.CFRetained[MDItem]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let path = path.as_cfstring()
   @Objc2Runtime.require_symbol("md_item_create", b"MDItemCreate")
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_md_item_create(allocator, path))
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_md_item_create(objc2_allocator_raw, path),
+  )
 }
 
 ///|
 #borrow(allocator, url)
 extern "C" fn objc2_ffi_md_item_create_with_url(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   url : @CoreFoundation.CFURL,
 ) -> MDItem = "objc2_MDItemCreateWithURL"
 
@@ -68384,23 +68466,26 @@ extern "C" fn objc2_ffi_md_item_create_with_url(
 /// Returns: An MDItemRef, or NULL on failure.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1427034-mditemcreatewithurl
-pub fn[S : @Objc2Runtime.IsCFType] md_item_create_with_url(
-  allocator : S,
+pub fn md_item_create_with_url(
+  allocator? : @CoreFoundation.CFAllocator,
   url : @CoreFoundation.CFURL,
 ) -> @Objc2Runtime.CFRetained[MDItem]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "md_item_create_with_url", b"MDItemCreateWithURL",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_md_item_create_with_url(allocator, url),
+    objc2_ffi_md_item_create_with_url(objc2_allocator_raw, url),
   )
 }
 
 ///|
 #borrow(allocator, urls)
 extern "C" fn objc2_ffi_md_items_create_with_urls(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   urls : @CoreFoundation.CFArray,
 ) -> @CoreFoundation.CFArray = "objc2_MDItemsCreateWithURLs"
 
@@ -68416,17 +68501,20 @@ extern "C" fn objc2_ffi_md_items_create_with_urls(
 /// Returns: A CFArrayRef of MDItemRefs, or NULL on failure. Missing items will have kCFNull entries in the result array.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1427086-mditemscreatewithurls
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFArray] md_items_create_with_urls(
-  allocator : S,
-  urls : S2,
+pub fn[S : @CoreFoundation.AsCFArray] md_items_create_with_urls(
+  allocator? : @CoreFoundation.CFAllocator,
+  urls : S,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let urls = urls.as_cfarray()
   @Objc2Runtime.require_symbol(
     "md_items_create_with_urls", b"MDItemsCreateWithURLs",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_md_items_create_with_urls(allocator, urls),
+    objc2_ffi_md_items_create_with_urls(objc2_allocator_raw, urls),
   )
 }
 
@@ -68612,7 +68700,7 @@ pub fn md_query_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
 ///|
 #borrow(allocator, query_string, value_list_attrs, sorting_attrs)
 extern "C" fn objc2_ffi_md_query_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   query_string : @CoreFoundation.CFString,
   value_list_attrs : @CoreFoundation.CFArray,
   sorting_attrs : @CoreFoundation.CFArray,
@@ -68656,24 +68744,26 @@ extern "C" fn objc2_ffi_md_query_create(
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1413029-mdquerycreate
 pub fn[
-  S : @Objc2Runtime.IsCFType,
-  S2 : @CoreFoundation.AsCFString,
+  S : @CoreFoundation.AsCFString,
+  S2 : @CoreFoundation.AsCFArray,
   S3 : @CoreFoundation.AsCFArray,
-  S4 : @CoreFoundation.AsCFArray,
 ] md_query_create(
-  allocator : S,
-  query_string : S2,
-  value_list_attrs : S3,
-  sorting_attrs : S4,
+  allocator? : @CoreFoundation.CFAllocator,
+  query_string : S,
+  value_list_attrs : S2,
+  sorting_attrs : S3,
 ) -> @Objc2Runtime.CFRetained[MDQuery]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let query_string = query_string.as_cfstring()
   let value_list_attrs = value_list_attrs.as_cfarray()
   let sorting_attrs = sorting_attrs.as_cfarray()
   @Objc2Runtime.require_symbol("md_query_create", b"MDQueryCreate")
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_md_query_create(
-      allocator, query_string, value_list_attrs, sorting_attrs,
+      objc2_allocator_raw, query_string, value_list_attrs, sorting_attrs,
     ),
   )
 }
@@ -68681,7 +68771,7 @@ pub fn[
 ///|
 #borrow(allocator, query, query_string, value_list_attrs, sorting_attrs)
 extern "C" fn objc2_ffi_md_query_create_subset(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   query : MDQuery,
   query_string : @CoreFoundation.CFString,
   value_list_attrs : @CoreFoundation.CFArray,
@@ -68730,25 +68820,27 @@ extern "C" fn objc2_ffi_md_query_create_subset(
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1413027-mdquerycreatesubset
 pub fn[
-  S : @Objc2Runtime.IsCFType,
-  S2 : @CoreFoundation.AsCFString,
+  S : @CoreFoundation.AsCFString,
+  S2 : @CoreFoundation.AsCFArray,
   S3 : @CoreFoundation.AsCFArray,
-  S4 : @CoreFoundation.AsCFArray,
 ] md_query_create_subset(
-  allocator : S,
+  allocator? : @CoreFoundation.CFAllocator,
   query : MDQuery,
-  query_string : S2,
-  value_list_attrs : S3,
-  sorting_attrs : S4,
+  query_string : S,
+  value_list_attrs : S2,
+  sorting_attrs : S3,
 ) -> @Objc2Runtime.CFRetained[MDQuery]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let query_string = query_string.as_cfstring()
   let value_list_attrs = value_list_attrs.as_cfarray()
   let sorting_attrs = sorting_attrs.as_cfarray()
   @Objc2Runtime.require_symbol("md_query_create_subset", b"MDQueryCreateSubset")
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_md_query_create_subset(
-      allocator, query, query_string, value_list_attrs, sorting_attrs,
+      objc2_allocator_raw, query, query_string, value_list_attrs, sorting_attrs,
     ),
   )
 }
@@ -68756,7 +68848,7 @@ pub fn[
 ///|
 #borrow(allocator, query_string, value_list_attrs, sorting_attrs, items)
 extern "C" fn objc2_ffi_md_query_create_for_items(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   query_string : @CoreFoundation.CFString,
   value_list_attrs : @CoreFoundation.CFArray,
   sorting_attrs : @CoreFoundation.CFArray,
@@ -68803,19 +68895,17 @@ extern "C" fn objc2_ffi_md_query_create_for_items(
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1413031-mdquerycreateforitems
 pub fn[
-  S : @Objc2Runtime.IsCFType,
-  S2 : @CoreFoundation.AsCFString,
+  S : @CoreFoundation.AsCFString,
+  S2 : @CoreFoundation.AsCFArray,
   S3 : @CoreFoundation.AsCFArray,
   S4 : @CoreFoundation.AsCFArray,
-  S5 : @CoreFoundation.AsCFArray,
 ] md_query_create_for_items(
-  allocator : S,
-  query_string : S2,
-  value_list_attrs : S3,
-  sorting_attrs : S4,
-  items : S5,
+  allocator? : @CoreFoundation.CFAllocator,
+  query_string : S,
+  value_list_attrs : S2,
+  sorting_attrs : S3,
+  items : S4,
 ) -> @Objc2Runtime.CFRetained[MDQuery]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let query_string = query_string.as_cfstring()
   let value_list_attrs = value_list_attrs.as_cfarray()
   let sorting_attrs = sorting_attrs.as_cfarray()
@@ -68823,9 +68913,13 @@ pub fn[
   @Objc2Runtime.require_symbol(
     "md_query_create_for_items", b"MDQueryCreateForItems",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_md_query_create_for_items(
-      allocator, query_string, value_list_attrs, sorting_attrs, items,
+      objc2_allocator_raw, query_string, value_list_attrs, sorting_attrs, items,
     ),
   )
 }
@@ -69665,7 +69759,7 @@ pub extern "C" fn md_item_remove_label(item : MDItem, label : MDLabel) -> Bool =
 ///|
 #borrow(allocator, display_name, kind)
 extern "C" fn objc2_ffi_md_label_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   display_name : @CoreFoundation.CFString,
   kind : @CoreFoundation.CFString,
   domain : Int32,
@@ -69683,23 +69777,22 @@ extern "C" fn objc2_ffi_md_label_create(
 /// Returns: An MDLabelRef, or NULL on failure.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1442614-mdlabelcreate
-pub fn[
-  S : @Objc2Runtime.IsCFType,
-  S2 : @CoreFoundation.AsCFString,
-  S3 : @CoreFoundation.AsCFString,
-] md_label_create(
-  allocator : S,
-  display_name : S2,
-  kind : S3,
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] md_label_create(
+  allocator? : @CoreFoundation.CFAllocator,
+  display_name : S,
+  kind : S2,
   domain : MDLabelDomain,
 ) -> @Objc2Runtime.CFRetained[MDLabel]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let display_name = display_name.as_cfstring()
   let kind = kind.as_cfstring()
   @Objc2Runtime.require_symbol("md_label_create", b"MDLabelCreate")
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_md_label_create(
-      allocator,
+      objc2_allocator_raw,
       display_name,
       kind,
       @Objc2Runtime.enum_to_i32(domain),
@@ -71143,7 +71236,7 @@ pub extern "C" fn sk_summary_get_paragraph_summary_info(
 ///|
 #borrow(allocator, callback, context, paths_to_watch)
 extern "C" fn objc2_ffi_fs_event_stream_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   callback : @Objc2Runtime.Ptr,
   context : @Objc2Runtime.Ptr,
   paths_to_watch : @CoreFoundation.CFArray,
@@ -71154,20 +71247,23 @@ extern "C" fn objc2_ffi_fs_event_stream_create(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreservices/1443980-fseventstreamcreate
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFArray] fs_event_stream_create(
-  allocator : S,
+pub fn[S : @CoreFoundation.AsCFArray] fs_event_stream_create(
+  allocator? : @CoreFoundation.CFAllocator,
   callback : @Objc2Runtime.Ptr,
   context : @Objc2Runtime.Ptr,
-  paths_to_watch : S2,
+  paths_to_watch : S,
   since_when : UInt64,
   latency : Double,
   flags : UInt32,
 ) -> FSEventStream raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let paths_to_watch = paths_to_watch.as_cfarray()
   @Objc2Runtime.require_symbol("fs_event_stream_create", b"FSEventStreamCreate")
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   objc2_ffi_fs_event_stream_create(
-    allocator,
+    objc2_allocator_raw,
     callback,
     context,
     paths_to_watch,
@@ -71180,7 +71276,7 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFArray] fs_event_stre
 ///|
 #borrow(allocator, callback, context, paths_to_watch_relative_to_device)
 extern "C" fn objc2_ffi_fs_event_stream_create_relative_to_device(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   callback : @Objc2Runtime.Ptr,
   context : @Objc2Runtime.Ptr,
   device_to_watch : Int32,
@@ -71192,23 +71288,26 @@ extern "C" fn objc2_ffi_fs_event_stream_create_relative_to_device(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreservices/1447341-fseventstreamcreaterelativetodev
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFArray] fs_event_stream_create_relative_to_device(
-  allocator : S,
+pub fn[S : @CoreFoundation.AsCFArray] fs_event_stream_create_relative_to_device(
+  allocator? : @CoreFoundation.CFAllocator,
   callback : @Objc2Runtime.Ptr,
   context : @Objc2Runtime.Ptr,
   device_to_watch : Int32,
-  paths_to_watch_relative_to_device : S2,
+  paths_to_watch_relative_to_device : S,
   since_when : UInt64,
   latency : Double,
   flags : UInt32,
 ) -> FSEventStream raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let paths_to_watch_relative_to_device = paths_to_watch_relative_to_device.as_cfarray()
   @Objc2Runtime.require_symbol(
     "fs_event_stream_create_relative_to_device", b"FSEventStreamCreateRelativeToDevice",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   objc2_ffi_fs_event_stream_create_relative_to_device(
-    allocator,
+    objc2_allocator_raw,
     callback,
     context,
     device_to_watch,
@@ -71520,7 +71619,7 @@ pub fn ls_shared_file_list_item_get_type_id() -> UInt64 raise @Objc2Runtime.Coco
 ///|
 #borrow(in_allocator, in_list_type, list_options)
 extern "C" fn objc2_ffi_ls_shared_file_list_create(
-  in_allocator : CFType,
+  in_allocator : @CoreFoundation.CFAllocator,
   in_list_type : @CoreFoundation.CFString,
   list_options : CFType,
 ) -> LSSharedFileList = "objc2_LSSharedFileListCreate"
@@ -71529,23 +71628,26 @@ extern "C" fn objc2_ffi_ls_shared_file_list_create(
 /// Deprecated: macOS 10.11 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1443926-lssharedfilelistcreate
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] ls_shared_file_list_create(
-  in_allocator : S,
-  in_list_type : S2,
+pub fn[S : @CoreFoundation.AsCFString] ls_shared_file_list_create(
+  allocator? : @CoreFoundation.CFAllocator,
+  in_list_type : S,
   list_options : CFType?,
 ) -> @Objc2Runtime.CFRetained[LSSharedFileList]? raise @Objc2Runtime.CocoaError {
-  let in_allocator = in_allocator.as_cftype()
   let in_list_type = in_list_type.as_cfstring()
   @Objc2Runtime.require_symbol(
     "ls_shared_file_list_create", b"LSSharedFileListCreate",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_list_options_raw = match list_options {
     Some(v) => v
     None => @Objc2Runtime.null_cftype()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_ls_shared_file_list_create(
-      in_allocator, in_list_type, objc2_list_options_raw,
+      objc2_allocator_raw, in_list_type, objc2_list_options_raw,
     ),
   )
 }
@@ -71776,7 +71878,7 @@ pub fn ls_shared_file_list_insert_item_url(
   in_url : @CoreFoundation.CFURL,
   in_properties_to_set : @CoreFoundation.CFDictionary?,
   in_properties_to_clear : @CoreFoundation.CFArray?,
-) -> LSSharedFileListItem raise @Objc2Runtime.CocoaError {
+) -> @Objc2Runtime.CFRetained[LSSharedFileListItem]? raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ls_shared_file_list_insert_item_url", b"LSSharedFileListInsertItemURL",
   )
@@ -71796,9 +71898,11 @@ pub fn ls_shared_file_list_insert_item_url(
     Some(v) => v
     None => @CoreFoundation.null_cfarray()
   }
-  objc2_ffi_ls_shared_file_list_insert_item_url(
-    in_list, insert_after_this_item, objc2_in_display_name_raw, objc2_in_icon_ref_raw,
-    in_url, objc2_in_properties_to_set_raw, objc2_in_properties_to_clear_raw,
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_ls_shared_file_list_insert_item_url(
+      in_list, insert_after_this_item, objc2_in_display_name_raw, objc2_in_icon_ref_raw,
+      in_url, objc2_in_properties_to_set_raw, objc2_in_properties_to_clear_raw,
+    ),
   )
 }
 
@@ -71826,7 +71930,7 @@ pub fn ls_shared_file_list_insert_item_fs_ref(
   in_fs_ref : @Objc2Runtime.Ptr,
   in_properties_to_set : @CoreFoundation.CFDictionary?,
   in_properties_to_clear : @CoreFoundation.CFArray?,
-) -> LSSharedFileListItem raise @Objc2Runtime.CocoaError {
+) -> @Objc2Runtime.CFRetained[LSSharedFileListItem]? raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ls_shared_file_list_insert_item_fs_ref", b"LSSharedFileListInsertItemFSRef",
   )
@@ -71846,9 +71950,11 @@ pub fn ls_shared_file_list_insert_item_fs_ref(
     Some(v) => v
     None => @CoreFoundation.null_cfarray()
   }
-  objc2_ffi_ls_shared_file_list_insert_item_fs_ref(
-    in_list, insert_after_this_item, objc2_in_display_name_raw, objc2_in_icon_ref_raw,
-    in_fs_ref, objc2_in_properties_to_set_raw, objc2_in_properties_to_clear_raw,
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_ls_shared_file_list_insert_item_fs_ref(
+      in_list, insert_after_this_item, objc2_in_display_name_raw, objc2_in_icon_ref_raw,
+      in_fs_ref, objc2_in_properties_to_set_raw, objc2_in_properties_to_clear_raw,
+    ),
   )
 }
 
@@ -77974,9 +78080,12 @@ pub fn[S : @CoreFoundation.AsCFString] WSMethodInvocation::copy_property(
 
 ///|
 /// Method form of `ws_method_invocation_invoke`.
+/// Deprecated: macOS 10.8 (at or below the minimum OS).
+///
+/// Docs: https://developer.apple.com/documentation/coreservices/1576428-wsmethodinvocationinvoke
 pub fn WSMethodInvocation::invoke(
   self : WSMethodInvocation,
-) -> @CoreFoundation.CFDictionary {
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
   ws_method_invocation_invoke(self)
 }
 
@@ -79331,7 +79440,7 @@ pub fn LSSharedFileList::insert_item_url(
   in_url : @CoreFoundation.CFURL,
   in_properties_to_set : @CoreFoundation.CFDictionary?,
   in_properties_to_clear : @CoreFoundation.CFArray?,
-) -> LSSharedFileListItem raise @Objc2Runtime.CocoaError {
+) -> @Objc2Runtime.CFRetained[LSSharedFileListItem]? raise @Objc2Runtime.CocoaError {
   ls_shared_file_list_insert_item_url(
     self, insert_after_this_item, in_display_name, in_icon_ref, in_url, in_properties_to_set,
     in_properties_to_clear,
@@ -79351,7 +79460,7 @@ pub fn LSSharedFileList::insert_item_fs_ref(
   in_fs_ref : @Objc2Runtime.Ptr,
   in_properties_to_set : @CoreFoundation.CFDictionary?,
   in_properties_to_clear : @CoreFoundation.CFArray?,
-) -> LSSharedFileListItem raise @Objc2Runtime.CocoaError {
+) -> @Objc2Runtime.CFRetained[LSSharedFileListItem]? raise @Objc2Runtime.CocoaError {
   ls_shared_file_list_insert_item_fs_ref(
     self, insert_after_this_item, in_display_name, in_icon_ref, in_fs_ref, in_properties_to_set,
     in_properties_to_clear,
@@ -84973,6 +85082,12 @@ pub fn ae_manager_info_available() -> Bool {
 }
 
 ///|
+/// Whether `ae_create_remote_process_resolver` is available on the running OS.
+pub fn ae_create_remote_process_resolver_available() -> Bool {
+  @Objc2Runtime.symbol_available(b"AECreateRemoteProcessResolver")
+}
+
+///|
 /// Whether `ae_remote_process_resolver_get_processes` is available on the running OS.
 pub fn ae_remote_process_resolver_get_processes_available() -> Bool {
   @Objc2Runtime.symbol_available(b"AERemoteProcessResolverGetProcesses")
@@ -85909,6 +86024,12 @@ pub fn ws_method_invocation_copy_property_available() -> Bool {
 }
 
 ///|
+/// Whether `ws_method_invocation_invoke` is available on the running OS.
+pub fn ws_method_invocation_invoke_available() -> Bool {
+  @Objc2Runtime.symbol_available(b"WSMethodInvocationInvoke")
+}
+
+///|
 /// Whether `ws_method_invocation_add_serialization_override` is available on the running OS.
 pub fn ws_method_invocation_add_serialization_override_available() -> Bool {
   @Objc2Runtime.symbol_available(b"WSMethodInvocationAddSerializationOverride")
@@ -85918,6 +86039,12 @@ pub fn ws_method_invocation_add_serialization_override_available() -> Bool {
 /// Whether `ws_protocol_handler_get_type_id` is available on the running OS.
 pub fn ws_protocol_handler_get_type_id_available() -> Bool {
   @Objc2Runtime.symbol_available(b"WSProtocolHandlerGetTypeID")
+}
+
+///|
+/// Whether `ws_protocol_handler_create` is available on the running OS.
+pub fn ws_protocol_handler_create_available() -> Bool {
+  @Objc2Runtime.symbol_available(b"WSProtocolHandlerCreate")
 }
 
 ///|

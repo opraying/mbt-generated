@@ -77227,13 +77227,13 @@ pub fn[S : @Foundation.ToNSString] AVPlannedVideoSegmentWritingRequest::resumabl
 #borrow(obj, allocator, encoder_specification, source_image_buffer_attributes, compressed_data_allocator, output_callback, output_callback_ref_con)
 extern "C" fn avplannedvideosegmentwritingrequest_createResumableCompressionSessionWithAllocator_width_height_codecType_encoderSpecification_sourceImageBufferAttributes_compressedDataAllocator_outputCallback_outputCallbackRefCon_returningError_(
   obj : Object,
-  allocator : @Objc2Runtime.CFType,
+  allocator : @CoreFoundation.CFAllocator,
   width : Int32,
   height : Int32,
   codec_type : Int32,
   encoder_specification : Object,
   source_image_buffer_attributes : Object,
-  compressed_data_allocator : @Objc2Runtime.CFType,
+  compressed_data_allocator : @CoreFoundation.CFAllocator,
   output_callback : @Objc2Runtime.Ptr,
   output_callback_ref_con : Bytes,
 ) -> @VideoToolbox.VTCompressionSession = "objc2_AVPlannedVideoSegmentWritingRequest_createResumableCompressionSessionWithAllocator_width_height_codecType_encoderSpecification_sourceImageBufferAttributes_compressedDataAllocator_outputCallback_outputCallbackRefCon_returningError_"
@@ -77267,13 +77267,13 @@ extern "C" fn avplannedvideosegmentwritingrequest_createResumableCompressionSess
 /// Docs: https://developer.apple.com/documentation/avfoundation/avplannedvideosegmentwritingrequest/createresumablecompressionsessionwithallocator:width:height:codectype:encoderspecification:sourceimagebufferattributes:compresseddataallocator:outputcallback:outputcallbackrefcon:returningerror:
 pub fn AVPlannedVideoSegmentWritingRequest::create_resumable_compression_session_with_allocator_width_height_codec_type_encoder_specification_source_image_buffer_attributes_compressed_data_allocator_output_callback_output_callback_ref_con_returning(
   self : AVPlannedVideoSegmentWritingRequest,
-  allocator : @Objc2Runtime.CFType?,
+  allocator : @CoreFoundation.CFAllocator?,
   width : Int32,
   height : Int32,
   codec_type : @CoreMedia.CMVideoCodecType,
   encoder_specification : @Foundation.NSDictionary?,
   source_image_buffer_attributes : @Foundation.NSDictionary?,
-  compressed_data_allocator : @Objc2Runtime.CFType?,
+  compressed_data_allocator : @CoreFoundation.CFAllocator?,
   output_callback : @Objc2Runtime.Ptr,
   output_callback_ref_con : Bytes,
 ) -> @VideoToolbox.VTCompressionSession raise @Objc2Runtime.CocoaError {
@@ -77283,11 +77283,11 @@ pub fn AVPlannedVideoSegmentWritingRequest::create_resumable_compression_session
   )
   let objc2_allocator_raw = match allocator {
     Some(v) => v
-    None => @Objc2Runtime.null_cftype()
+    None => @CoreFoundation.null_cfallocator()
   }
   let objc2_compressed_data_allocator_raw = match compressed_data_allocator {
     Some(v) => v
-    None => @Objc2Runtime.null_cftype()
+    None => @CoreFoundation.null_cfallocator()
   }
   let value = avplannedvideosegmentwritingrequest_createResumableCompressionSessionWithAllocator_width_height_codecType_encoderSpecification_sourceImageBufferAttributes_compressedDataAllocator_outputCallback_outputCallbackRefCon_returningError_(
     self.as_object(),
@@ -252842,7 +252842,7 @@ pub fn av_playback_coordinator_suspension_reasons_did_change_notification() -> S
 ///|
 #borrow(allocator)
 extern "C" fn objc2_ffi_cm_tag_collection_create_with_video_output_preset(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   preset : Int32,
 ) -> @CoreMedia.CMTagCollection = "objc2_CMTagCollectionCreateWithVideoOutputPreset"
 
@@ -252865,12 +252865,16 @@ extern "C" fn objc2_ffi_cm_tag_collection_create_with_video_output_preset(
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/cmtagcollectioncreatewithvideooutputpreset
 fn objc2_st_cm_tag_collection_create_with_video_output_preset(
-  allocator : CFType,
+  allocator? : @CoreFoundation.CFAllocator,
   preset : CMTagCollectionVideoOutputPreset,
 ) -> @Objc2Runtime.CFRetained[@CoreMedia.CMTagCollection]? {
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cm_tag_collection_create_with_video_output_preset(
-      allocator,
+      objc2_allocator_raw,
       @Objc2Runtime.enum_to_i32(preset),
     ),
   )
@@ -252878,11 +252882,10 @@ fn objc2_st_cm_tag_collection_create_with_video_output_preset(
 
 ///|
 /// Raw form of `cm_tag_collection_create_with_video_output_preset`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_create_with_video_output_preset_status(
-  allocator : S,
+pub fn cm_tag_collection_create_with_video_output_preset_status(
+  allocator? : @CoreFoundation.CFAllocator,
   preset : CMTagCollectionVideoOutputPreset,
 ) -> (Int32, @Objc2Runtime.CFRetained[@CoreMedia.CMTagCollection]?) raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cm_tag_collection_create_with_video_output_preset_status", b"CMTagCollectionCreateWithVideoOutputPreset",
   )
@@ -252891,7 +252894,8 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_create_with_video_output_pr
     100200, 10100, 170200,
   )
   let objc2_v = objc2_st_cm_tag_collection_create_with_video_output_preset(
-    allocator, preset,
+    allocator?,
+    preset,
   )
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -252916,11 +252920,10 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_create_with_video_output_pr
 /// Docs: https://developer.apple.com/documentation/avfoundation/cmtagcollectioncreatewithvideooutputpreset
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cm_tag_collection_create_with_video_output_preset_status` returns the raw code.
-pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_create_with_video_output_preset(
-  allocator : S,
+pub fn cm_tag_collection_create_with_video_output_preset(
+  allocator? : @CoreFoundation.CFAllocator,
   preset : CMTagCollectionVideoOutputPreset,
 ) -> @Objc2Runtime.CFRetained[@CoreMedia.CMTagCollection]? raise {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "cm_tag_collection_create_with_video_output_preset", b"CMTagCollectionCreateWithVideoOutputPreset",
   )
@@ -252929,7 +252932,8 @@ pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_create_with_video_output_pr
     100200, 10100, 170200,
   )
   let (objc2_s, objc2_v) = cm_tag_collection_create_with_video_output_preset_status(
-    allocator, preset,
+    allocator?,
+    preset,
   )
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v

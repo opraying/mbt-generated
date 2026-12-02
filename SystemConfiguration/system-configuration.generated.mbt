@@ -543,7 +543,7 @@ pub fn sc_dynamic_store_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
 ///|
 #borrow(allocator, name, callout, context)
 extern "C" fn objc2_ffi_sc_dynamic_store_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   name : @CoreFoundation.CFString,
   callout : @Objc2Runtime.Ptr,
   context : @Objc2Runtime.Ptr,
@@ -571,26 +571,31 @@ extern "C" fn objc2_ffi_sc_dynamic_store_create(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorecreate(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] sc_dynamic_store_create(
-  allocator : S,
-  name : S2,
+pub fn[S : @CoreFoundation.AsCFString] sc_dynamic_store_create(
+  allocator? : @CoreFoundation.CFAllocator,
+  name : S,
   callout : @Objc2Runtime.Ptr,
   context : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[SCDynamicStore]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let name = name.as_cfstring()
   @Objc2Runtime.require_symbol(
     "sc_dynamic_store_create", b"SCDynamicStoreCreate",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_dynamic_store_create(allocator, name, callout, context),
+    objc2_ffi_sc_dynamic_store_create(
+      objc2_allocator_raw, name, callout, context,
+    ),
   )
 }
 
 ///|
 #borrow(allocator, name, store_options, callout, context)
 extern "C" fn objc2_ffi_sc_dynamic_store_create_with_options(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   name : @CoreFoundation.CFString,
   store_options : @CoreFoundation.CFDictionary,
   callout : @Objc2Runtime.Ptr,
@@ -639,25 +644,28 @@ extern "C" fn objc2_ffi_sc_dynamic_store_create_with_options(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorecreatewithoptions(_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] sc_dynamic_store_create_with_options(
-  allocator : S,
-  name : S2,
+pub fn[S : @CoreFoundation.AsCFString] sc_dynamic_store_create_with_options(
+  allocator? : @CoreFoundation.CFAllocator,
+  name : S,
   store_options : @CoreFoundation.CFDictionary?,
   callout : @Objc2Runtime.Ptr,
   context : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[SCDynamicStore]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let name = name.as_cfstring()
   @Objc2Runtime.require_symbol(
     "sc_dynamic_store_create_with_options", b"SCDynamicStoreCreateWithOptions",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_store_options_raw = match store_options {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_sc_dynamic_store_create_with_options(
-      allocator, name, objc2_store_options_raw, callout, context,
+      objc2_allocator_raw, name, objc2_store_options_raw, callout, context,
     ),
   )
 }
@@ -665,7 +673,7 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] sc_dynamic_s
 ///|
 #borrow(allocator, store)
 extern "C" fn objc2_ffi_sc_dynamic_store_create_run_loop_source(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   store : SCDynamicStore,
   order : Int64,
 ) -> @CoreFoundation.CFRunLoopSource = "objc2_SCDynamicStoreCreateRunLoopSource"
@@ -695,17 +703,22 @@ extern "C" fn objc2_ffi_sc_dynamic_store_create_run_loop_source(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorecreaterunloopsource(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] sc_dynamic_store_create_run_loop_source(
-  allocator : S,
+pub fn sc_dynamic_store_create_run_loop_source(
+  allocator? : @CoreFoundation.CFAllocator,
   store : SCDynamicStore,
   order : Int64,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFRunLoopSource]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "sc_dynamic_store_create_run_loop_source", b"SCDynamicStoreCreateRunLoopSource",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_dynamic_store_create_run_loop_source(allocator, store, order),
+    objc2_ffi_sc_dynamic_store_create_run_loop_source(
+      objc2_allocator_raw, store, order,
+    ),
   )
 }
 
@@ -1173,7 +1186,7 @@ pub fn sc_dynamic_store_copy_notified_keys(
 ///|
 #borrow(allocator, domain, entity)
 extern "C" fn objc2_ffi_sc_dynamic_store_key_create_network_global_entity(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   domain : @CoreFoundation.CFString,
   entity : @CoreFoundation.CFString,
 ) -> @CoreFoundation.CFString = "objc2_SCDynamicStoreKeyCreateNetworkGlobalEntity"
@@ -1198,24 +1211,23 @@ extern "C" fn objc2_ffi_sc_dynamic_store_key_create_network_global_entity(
 /// Returns: Returns a string containing the formatted key.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorekeycreatenetworkglobalentity(_:_:_:)
-pub fn[
-  S : @Objc2Runtime.IsCFType,
-  S2 : @CoreFoundation.AsCFString,
-  S3 : @CoreFoundation.AsCFString,
-] sc_dynamic_store_key_create_network_global_entity(
-  allocator : S,
-  domain : S2,
-  entity : S3,
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] sc_dynamic_store_key_create_network_global_entity(
+  allocator? : @CoreFoundation.CFAllocator,
+  domain : S,
+  entity : S2,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let domain = domain.as_cfstring()
   let entity = entity.as_cfstring()
   @Objc2Runtime.require_symbol(
     "sc_dynamic_store_key_create_network_global_entity", b"SCDynamicStoreKeyCreateNetworkGlobalEntity",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_sc_dynamic_store_key_create_network_global_entity(
-      allocator, domain, entity,
+      objc2_allocator_raw, domain, entity,
     ),
   )
 }
@@ -1223,7 +1235,7 @@ pub fn[
 ///|
 #borrow(allocator, domain)
 extern "C" fn objc2_ffi_sc_dynamic_store_key_create_network_interface(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   domain : @CoreFoundation.CFString,
 ) -> @CoreFoundation.CFString = "objc2_SCDynamicStoreKeyCreateNetworkInterface"
 
@@ -1245,24 +1257,29 @@ extern "C" fn objc2_ffi_sc_dynamic_store_key_create_network_interface(
 /// Returns: Returns a string containing the formatted key.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorekeycreatenetworkinterface(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] sc_dynamic_store_key_create_network_interface(
-  allocator : S,
-  domain : S2,
+pub fn[S : @CoreFoundation.AsCFString] sc_dynamic_store_key_create_network_interface(
+  allocator? : @CoreFoundation.CFAllocator,
+  domain : S,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let domain = domain.as_cfstring()
   @Objc2Runtime.require_symbol(
     "sc_dynamic_store_key_create_network_interface", b"SCDynamicStoreKeyCreateNetworkInterface",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_dynamic_store_key_create_network_interface(allocator, domain),
+    objc2_ffi_sc_dynamic_store_key_create_network_interface(
+      objc2_allocator_raw, domain,
+    ),
   )
 }
 
 ///|
 #borrow(allocator, domain, ifname, entity)
 extern "C" fn objc2_ffi_sc_dynamic_store_key_create_network_interface_entity(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   domain : @CoreFoundation.CFString,
   ifname : @CoreFoundation.CFString,
   entity : @CoreFoundation.CFString,
@@ -1290,29 +1307,28 @@ extern "C" fn objc2_ffi_sc_dynamic_store_key_create_network_interface_entity(
 /// Returns: Returns a string containing the formatted key.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorekeycreatenetworkinterfaceentity(_:_:_:_:)
-pub fn[
-  S : @Objc2Runtime.IsCFType,
-  S2 : @CoreFoundation.AsCFString,
-  S3 : @CoreFoundation.AsCFString,
-] sc_dynamic_store_key_create_network_interface_entity(
-  allocator : S,
-  domain : S2,
-  ifname : S3,
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] sc_dynamic_store_key_create_network_interface_entity(
+  allocator? : @CoreFoundation.CFAllocator,
+  domain : S,
+  ifname : S2,
   entity : @CoreFoundation.CFString?,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let domain = domain.as_cfstring()
   let ifname = ifname.as_cfstring()
   @Objc2Runtime.require_symbol(
     "sc_dynamic_store_key_create_network_interface_entity", b"SCDynamicStoreKeyCreateNetworkInterfaceEntity",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_entity_raw = match entity {
     Some(v) => v
     None => @CoreFoundation.null_cfstring()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_sc_dynamic_store_key_create_network_interface_entity(
-      allocator, domain, ifname, objc2_entity_raw,
+      objc2_allocator_raw, domain, ifname, objc2_entity_raw,
     ),
   )
 }
@@ -1320,7 +1336,7 @@ pub fn[
 ///|
 #borrow(allocator, domain, service_id, entity)
 extern "C" fn objc2_ffi_sc_dynamic_store_key_create_network_service_entity(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   domain : @CoreFoundation.CFString,
   service_id : @CoreFoundation.CFString,
   entity : @CoreFoundation.CFString,
@@ -1348,29 +1364,28 @@ extern "C" fn objc2_ffi_sc_dynamic_store_key_create_network_service_entity(
 /// Returns: Returns a string containing the formatted key.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorekeycreatenetworkserviceentity(_:_:_:_:)
-pub fn[
-  S : @Objc2Runtime.IsCFType,
-  S2 : @CoreFoundation.AsCFString,
-  S3 : @CoreFoundation.AsCFString,
-] sc_dynamic_store_key_create_network_service_entity(
-  allocator : S,
-  domain : S2,
-  service_id : S3,
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] sc_dynamic_store_key_create_network_service_entity(
+  allocator? : @CoreFoundation.CFAllocator,
+  domain : S,
+  service_id : S2,
   entity : @CoreFoundation.CFString?,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let domain = domain.as_cfstring()
   let service_id = service_id.as_cfstring()
   @Objc2Runtime.require_symbol(
     "sc_dynamic_store_key_create_network_service_entity", b"SCDynamicStoreKeyCreateNetworkServiceEntity",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_entity_raw = match entity {
     Some(v) => v
     None => @CoreFoundation.null_cfstring()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_sc_dynamic_store_key_create_network_service_entity(
-      allocator, domain, service_id, objc2_entity_raw,
+      objc2_allocator_raw, domain, service_id, objc2_entity_raw,
     ),
   )
 }
@@ -1378,7 +1393,7 @@ pub fn[
 ///|
 #borrow(allocator)
 extern "C" fn objc2_ffi_sc_dynamic_store_key_create_computer_name(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
 ) -> @CoreFoundation.CFString = "objc2_SCDynamicStoreKeyCreateComputerName"
 
 ///|
@@ -1397,22 +1412,25 @@ extern "C" fn objc2_ffi_sc_dynamic_store_key_create_computer_name(
 ///   host name.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorekeycreatecomputername(_:)
-pub fn[S : @Objc2Runtime.IsCFType] sc_dynamic_store_key_create_computer_name(
-  allocator : S,
+pub fn sc_dynamic_store_key_create_computer_name(
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "sc_dynamic_store_key_create_computer_name", b"SCDynamicStoreKeyCreateComputerName",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_dynamic_store_key_create_computer_name(allocator),
+    objc2_ffi_sc_dynamic_store_key_create_computer_name(objc2_allocator_raw),
   )
 }
 
 ///|
 #borrow(allocator)
 extern "C" fn objc2_ffi_sc_dynamic_store_key_create_console_user(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
 ) -> @CoreFoundation.CFString = "objc2_SCDynamicStoreKeyCreateConsoleUser"
 
 ///|
@@ -1430,22 +1448,25 @@ extern "C" fn objc2_ffi_sc_dynamic_store_key_create_console_user(
 /// Returns: Returns a notification string for the current console user.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorekeycreateconsoleuser(_:)
-pub fn[S : @Objc2Runtime.IsCFType] sc_dynamic_store_key_create_console_user(
-  allocator : S,
+pub fn sc_dynamic_store_key_create_console_user(
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "sc_dynamic_store_key_create_console_user", b"SCDynamicStoreKeyCreateConsoleUser",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_dynamic_store_key_create_console_user(allocator),
+    objc2_ffi_sc_dynamic_store_key_create_console_user(objc2_allocator_raw),
   )
 }
 
 ///|
 #borrow(allocator)
 extern "C" fn objc2_ffi_sc_dynamic_store_key_create_host_names(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
 ) -> @CoreFoundation.CFString = "objc2_SCDynamicStoreKeyCreateHostNames"
 
 ///|
@@ -1464,22 +1485,25 @@ extern "C" fn objc2_ffi_sc_dynamic_store_key_create_host_names(
 /// Returns: Returns a notification string for the HostNames entity.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorekeycreatehostnames(_:)
-pub fn[S : @Objc2Runtime.IsCFType] sc_dynamic_store_key_create_host_names(
-  allocator : S,
+pub fn sc_dynamic_store_key_create_host_names(
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "sc_dynamic_store_key_create_host_names", b"SCDynamicStoreKeyCreateHostNames",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_dynamic_store_key_create_host_names(allocator),
+    objc2_ffi_sc_dynamic_store_key_create_host_names(objc2_allocator_raw),
   )
 }
 
 ///|
 #borrow(allocator)
 extern "C" fn objc2_ffi_sc_dynamic_store_key_create_location(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
 ) -> @CoreFoundation.CFString = "objc2_SCDynamicStoreKeyCreateLocation"
 
 ///|
@@ -1498,22 +1522,25 @@ extern "C" fn objc2_ffi_sc_dynamic_store_key_create_location(
 ///   identifier.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorekeycreatelocation(_:)
-pub fn[S : @Objc2Runtime.IsCFType] sc_dynamic_store_key_create_location(
-  allocator : S,
+pub fn sc_dynamic_store_key_create_location(
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "sc_dynamic_store_key_create_location", b"SCDynamicStoreKeyCreateLocation",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_dynamic_store_key_create_location(allocator),
+    objc2_ffi_sc_dynamic_store_key_create_location(objc2_allocator_raw),
   )
 }
 
 ///|
 #borrow(allocator)
 extern "C" fn objc2_ffi_sc_dynamic_store_key_create_proxies(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
 ) -> @CoreFoundation.CFString = "objc2_SCDynamicStoreKeyCreateProxies"
 
 ///|
@@ -1532,15 +1559,18 @@ extern "C" fn objc2_ffi_sc_dynamic_store_key_create_proxies(
 /// Returns: Returns a notification string for the current proxy settings.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scdynamicstorekeycreateproxies(_:)
-pub fn[S : @Objc2Runtime.IsCFType] sc_dynamic_store_key_create_proxies(
-  allocator : S,
+pub fn sc_dynamic_store_key_create_proxies(
+  allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   @Objc2Runtime.require_symbol(
     "sc_dynamic_store_key_create_proxies", b"SCDynamicStoreKeyCreateProxies",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_dynamic_store_key_create_proxies(allocator),
+    objc2_ffi_sc_dynamic_store_key_create_proxies(objc2_allocator_raw),
   )
 }
 
@@ -1787,7 +1817,7 @@ pub fn sc_preferences_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
 ///|
 #borrow(allocator, name, prefs_id)
 extern "C" fn objc2_ffi_sc_preferences_create(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   name : @CoreFoundation.CFString,
   prefs_id : @CoreFoundation.CFString,
 ) -> SCPreferences = "objc2_SCPreferencesCreate"
@@ -1812,27 +1842,32 @@ extern "C" fn objc2_ffi_sc_preferences_create(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scpreferencescreate(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] sc_preferences_create(
-  allocator : S,
-  name : S2,
+pub fn[S : @CoreFoundation.AsCFString] sc_preferences_create(
+  allocator? : @CoreFoundation.CFAllocator,
+  name : S,
   prefs_id : @CoreFoundation.CFString?,
 ) -> @Objc2Runtime.CFRetained[SCPreferences]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let name = name.as_cfstring()
   @Objc2Runtime.require_symbol("sc_preferences_create", b"SCPreferencesCreate")
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_prefs_id_raw = match prefs_id {
     Some(v) => v
     None => @CoreFoundation.null_cfstring()
   }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sc_preferences_create(allocator, name, objc2_prefs_id_raw),
+    objc2_ffi_sc_preferences_create(
+      objc2_allocator_raw, name, objc2_prefs_id_raw,
+    ),
   )
 }
 
 ///|
 #borrow(allocator, name, prefs_id, authorization)
 extern "C" fn objc2_ffi_sc_preferences_create_with_authorization(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   name : @CoreFoundation.CFString,
   prefs_id : @CoreFoundation.CFString,
   authorization : @Security.Authorization,
@@ -1861,17 +1896,20 @@ extern "C" fn objc2_ffi_sc_preferences_create_with_authorization(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scpreferencescreatewithauthorization(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] sc_preferences_create_with_authorization(
-  allocator : S,
-  name : S2,
+pub fn[S : @CoreFoundation.AsCFString] sc_preferences_create_with_authorization(
+  allocator? : @CoreFoundation.CFAllocator,
+  name : S,
   prefs_id : @CoreFoundation.CFString?,
   authorization : @Security.Authorization?,
 ) -> @Objc2Runtime.CFRetained[SCPreferences]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let name = name.as_cfstring()
   @Objc2Runtime.require_symbol(
     "sc_preferences_create_with_authorization", b"SCPreferencesCreateWithAuthorization",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_prefs_id_raw = match prefs_id {
     Some(v) => v
     None => @CoreFoundation.null_cfstring()
@@ -1882,7 +1920,7 @@ pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] sc_preferenc
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_sc_preferences_create_with_authorization(
-      allocator, name, objc2_prefs_id_raw, objc2_authorization_raw,
+      objc2_allocator_raw, name, objc2_prefs_id_raw, objc2_authorization_raw,
     ),
   )
 }
@@ -4888,7 +4926,7 @@ pub fn[S : @CoreFoundation.AsCFString] sc_network_interface_refresh_configuratio
 ///|
 #borrow(allocator)
 extern "C" fn objc2_ffi_sc_network_reachability_create_with_address(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   address_f0 : Int32,
   address_f1 : Int32,
   address_f2 : Int32,
@@ -4920,8 +4958,8 @@ extern "C" fn objc2_ffi_sc_network_reachability_create_with_address(
 ///    You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkreachabilitycreatewithaddress(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] sc_network_reachability_create_with_address(
-  allocator : S,
+pub fn sc_network_reachability_create_with_address(
+  allocator? : @CoreFoundation.CFAllocator,
   address : (
     Byte,
     Byte,
@@ -4941,10 +4979,13 @@ pub fn[S : @Objc2Runtime.IsCFType] sc_network_reachability_create_with_address(
     Int32,
   ),
 ) -> @Objc2Runtime.CFRetained[SCNetworkReachability]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_sc_network_reachability_create_with_address(
-      allocator,
+      objc2_allocator_raw,
       address.0.to_int(),
       address.1.to_int(),
       address.2,
@@ -4968,7 +5009,7 @@ pub fn[S : @Objc2Runtime.IsCFType] sc_network_reachability_create_with_address(
 ///|
 #borrow(allocator)
 extern "C" fn objc2_ffi_sc_network_reachability_create_with_address_pair(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   local_address_some : Bool,
   local_address_f0 : Int32,
   local_address_f1 : Int32,
@@ -5021,8 +5062,8 @@ extern "C" fn objc2_ffi_sc_network_reachability_create_with_address_pair(
 ///    You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkreachabilitycreatewithaddresspair(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] sc_network_reachability_create_with_address_pair(
-  allocator : S,
+pub fn sc_network_reachability_create_with_address_pair(
+  allocator? : @CoreFoundation.CFAllocator,
   local_address : (
     Byte,
     Byte,
@@ -5060,7 +5101,10 @@ pub fn[S : @Objc2Runtime.IsCFType] sc_network_reachability_create_with_address_p
     Int32,
   )?,
 ) -> @Objc2Runtime.CFRetained[SCNetworkReachability]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let (
     objc2_local_address_some,
     local_address_f0,
@@ -5145,14 +5189,15 @@ pub fn[S : @Objc2Runtime.IsCFType] sc_network_reachability_create_with_address_p
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_sc_network_reachability_create_with_address_pair(
-      allocator, objc2_local_address_some, local_address_f0, local_address_f1, local_address_f2,
-      local_address_f3, local_address_f4, local_address_f5, local_address_f6, local_address_f7,
-      local_address_f8, local_address_f9, local_address_f10, local_address_f11, local_address_f12,
-      local_address_f13, local_address_f14, local_address_f15, objc2_remote_address_some,
-      remote_address_f0, remote_address_f1, remote_address_f2, remote_address_f3,
-      remote_address_f4, remote_address_f5, remote_address_f6, remote_address_f7,
-      remote_address_f8, remote_address_f9, remote_address_f10, remote_address_f11,
-      remote_address_f12, remote_address_f13, remote_address_f14, remote_address_f15,
+      objc2_allocator_raw, objc2_local_address_some, local_address_f0, local_address_f1,
+      local_address_f2, local_address_f3, local_address_f4, local_address_f5, local_address_f6,
+      local_address_f7, local_address_f8, local_address_f9, local_address_f10, local_address_f11,
+      local_address_f12, local_address_f13, local_address_f14, local_address_f15,
+      objc2_remote_address_some, remote_address_f0, remote_address_f1, remote_address_f2,
+      remote_address_f3, remote_address_f4, remote_address_f5, remote_address_f6,
+      remote_address_f7, remote_address_f8, remote_address_f9, remote_address_f10,
+      remote_address_f11, remote_address_f12, remote_address_f13, remote_address_f14,
+      remote_address_f15,
     ),
   )
 }
@@ -5160,7 +5205,7 @@ pub fn[S : @Objc2Runtime.IsCFType] sc_network_reachability_create_with_address_p
 ///|
 #borrow(allocator, nodename)
 extern "C" fn objc2_ffi_sc_network_reachability_create_with_name(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   nodename : Bytes,
 ) -> SCNetworkReachability = "SCNetworkReachabilityCreateWithName"
 
@@ -5179,14 +5224,17 @@ extern "C" fn objc2_ffi_sc_network_reachability_create_with_name(
 ///   You must release the returned value.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkreachabilitycreatewithname(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] sc_network_reachability_create_with_name(
-  allocator : S,
+pub fn sc_network_reachability_create_with_name(
+  allocator? : @CoreFoundation.CFAllocator,
   nodename : String,
 ) -> @Objc2Runtime.CFRetained[SCNetworkReachability]? {
-  let allocator = allocator.as_cftype()
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_sc_network_reachability_create_with_name(
-      allocator,
+      objc2_allocator_raw,
       @Objc2Runtime.cstring(nodename),
     ),
   )
@@ -5419,7 +5467,7 @@ pub fn sc_network_connection_copy_user_preferences(
 ///|
 #borrow(allocator, service_id, callout, context)
 extern "C" fn objc2_ffi_sc_network_connection_create_with_service_id(
-  allocator : CFType,
+  allocator : @CoreFoundation.CFAllocator,
   service_id : @CoreFoundation.CFString,
   callout : @Objc2Runtime.Ptr,
   context : @Objc2Runtime.Ptr,
@@ -5449,20 +5497,23 @@ extern "C" fn objc2_ffi_sc_network_connection_create_with_service_id(
 /// Returns: Returns a reference to the new SCNetworkConnection.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkconnectioncreatewithserviceid(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] sc_network_connection_create_with_service_id(
-  allocator : S,
-  service_id : S2,
+pub fn[S : @CoreFoundation.AsCFString] sc_network_connection_create_with_service_id(
+  allocator? : @CoreFoundation.CFAllocator,
+  service_id : S,
   callout : @Objc2Runtime.Ptr,
   context : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[SCNetworkConnection]? raise @Objc2Runtime.CocoaError {
-  let allocator = allocator.as_cftype()
   let service_id = service_id.as_cfstring()
   @Objc2Runtime.require_symbol(
     "sc_network_connection_create_with_service_id", b"SCNetworkConnectionCreateWithServiceID",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_sc_network_connection_create_with_service_id(
-      allocator, service_id, callout, context,
+      objc2_allocator_raw, service_id, callout, context,
     ),
   )
 }

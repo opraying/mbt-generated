@@ -38442,6 +38442,925 @@ pub fn ARCoachingGoal::geo_tracking() -> ARCoachingGoal {
 pub const ARCoachingGoalGeoTracking : Int64 = 4L
 
 ///|
+/// Status of an authorization for ARKit data.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_authorization_status_t/ar_authorization_status_not_determined
+pub let ar_authorization_status_not_determined : Int64 = 0L
+
+///|
+/// Status of an authorization for ARKit data.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_authorization_status_t/ar_authorization_status_allowed
+pub let ar_authorization_status_allowed : Int64 = 1L
+
+///|
+/// Status of an authorization for ARKit data.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_authorization_status_t/ar_authorization_status_denied
+pub let ar_authorization_status_denied : Int64 = 2L
+
+///|
+/// Types of authorization for ARKit data.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_authorization_type_t/ar_authorization_type_none
+pub let ar_authorization_type_none : UInt64 = 0UL
+
+///|
+/// Authorization type used when requesting hand tracking.
+/// `ar_hand_tracking_provider_t`
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_authorization_type_t/ar_authorization_type_hand_tracking
+pub let ar_authorization_type_hand_tracking : UInt64 = 1UL
+
+///|
+/// Authorization type used when requesting:
+/// - Image tracking
+/// `ar_image_tracking_provider_t`
+/// - Plane detection
+/// `ar_plane_detection_provider_t`
+/// - Scene reconstruction
+/// `ar_scene_reconstruction_provider_t`
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_authorization_type_t/ar_authorization_type_world_sensing
+pub let ar_authorization_type_world_sensing : UInt64 = 2UL
+
+///|
+/// Authorization type used when requesting:
+/// - Camera access
+/// `ar_camera_frame_provider_t`
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_authorization_type_t/ar_authorization_type_camera_access
+pub let ar_authorization_type_camera_access : UInt64 = 8UL
+
+///|
+/// Authorization type used when requesting:
+/// - Accessory tracking
+/// `ar_accessory_tracking_provider_t`
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_authorization_type_t/ar_authorization_type_accessory_tracking
+pub let ar_authorization_type_accessory_tracking : UInt64 = 32UL
+
+///|
+/// State of a data provider.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_data_provider_state_t/ar_data_provider_state_initialized
+pub let ar_data_provider_state_initialized : Int64 = 0L
+
+///|
+/// State of a data provider.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_data_provider_state_t/ar_data_provider_state_running
+pub let ar_data_provider_state_running : Int64 = 1L
+
+///|
+/// State of a data provider.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_data_provider_state_t/ar_data_provider_state_paused
+pub let ar_data_provider_state_paused : Int64 = 2L
+
+///|
+/// State of a data provider.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_data_provider_state_t/ar_data_provider_state_stopped
+pub let ar_data_provider_state_stopped : Int64 = 3L
+
+///|
+/// Error code indicating that a data provider requires an authorization that has not been granted by the user.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_session_error_code_t/ar_session_error_code_data_provider_not_authorized
+pub let ar_session_error_code_data_provider_not_authorized : Int64 = 100L
+
+///|
+/// Error code indicating a data provider has failed to run.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_session_error_code_t/ar_session_error_code_data_provider_failed_to_run
+pub let ar_session_error_code_data_provider_failed_to_run : Int64 = 101L
+
+///|
+/// Transforms are unaltered and represent actual locations.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_transform_correction_t/ar_transform_correction_none
+pub let ar_transform_correction_none : Int64 = 0L
+
+///|
+/// Transforms are corrected to render over physical objects in passthrough displays.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_transform_correction_t/ar_transform_correction_rendered
+pub let ar_transform_correction_rendered : Int64 = 1L
+
+///|
+/// Unspecified (non-handed accessory, not associated with a hand).
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_chirality_t/ar_accessory_chirality_unspecified
+pub let ar_accessory_chirality_unspecified : Int64 = 0L
+
+///|
+/// Left-handed accessory, or non-handed accessory held in left hand.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_chirality_t/ar_accessory_chirality_left
+pub let ar_accessory_chirality_left : Int64 = 1L
+
+///|
+/// Right-handed accessory, or non-handed accessory held in right hand.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_chirality_t/ar_accessory_chirality_right
+pub let ar_accessory_chirality_right : Int64 = 2L
+
+///|
+/// Error code indicating that an accessory failed to load.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_tracking_error_code_t/ar_accessory_tracking_error_code_accessory_loading_failed
+pub let ar_accessory_tracking_error_code_accessory_loading_failed : Int64 = 1200L
+
+///|
+/// Error code indicating that updating accessories failed.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_tracking_error_code_t/ar_accessory_tracking_error_code_update_accessories_failed
+pub let ar_accessory_tracking_error_code_update_accessories_failed : Int64 = 1201L
+
+///|
+/// Tracking status for accessory anchors.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_anchor_tracking_state_t/ar_accessory_anchor_tracking_state_untracked
+pub let ar_accessory_anchor_tracking_state_untracked : Int64 = 0L
+
+///|
+/// Tracking status for accessory anchors.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_anchor_tracking_state_t/ar_accessory_anchor_tracking_state_orientation_tracked
+pub let ar_accessory_anchor_tracking_state_orientation_tracked : Int64 = 1L
+
+///|
+/// Tracking status for accessory anchors.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_anchor_tracking_state_t/ar_accessory_anchor_tracking_state_position_orientation_tracked
+pub let ar_accessory_anchor_tracking_state_position_orientation_tracked : Int64 = 2L
+
+///|
+/// Tracking status for accessory anchors.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_anchor_tracking_state_t/ar_accessory_anchor_tracking_state_position_orientation_tracked_low_accuracy
+pub let ar_accessory_anchor_tracking_state_position_orientation_tracked_low_accuracy : Int64 = 3L
+
+///|
+/// Accessory was initialized from a `GCDevice`.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_source_type_t/ar_accessory_source_type_device
+pub let ar_accessory_source_type_device : Int64 = 1L
+
+///|
+/// Option set describing possible symbologies of a detected barcode.
+///
+/// - Note: An `ar_barcode_anchor_t` has exactly one symbology. Multiple bits may be set to configure the `ar_barcode_detection_provider_t` to detect multiple symbologies.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_none
+pub let ar_barcode_detection_symbology_none : UInt64 = 0UL
+
+///|
+/// Aztec symbology. Decodable at 40 cm distance when greater than 2.0 cm wide.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_aztec
+pub let ar_barcode_detection_symbology_aztec : UInt64 = 1UL
+
+///|
+/// Codabar symbology. Decodable at 40 cm distance when greater than 5.5 cm wide.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_codabar
+pub let ar_barcode_detection_symbology_codabar : UInt64 = 2UL
+
+///|
+/// Code 39 symbology. Decodable at 40 cm distance when greater than 6.5 cm wide.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_code_39
+pub let ar_barcode_detection_symbology_code_39 : UInt64 = 4UL
+
+///|
+/// Code 39 Checksum symbology. Decodable at 40 cm distance when greater than 6.5 cm wide.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_code_39_checksum
+pub let ar_barcode_detection_symbology_code_39_checksum : UInt64 = 8UL
+
+///|
+/// Code 39 Full ASCII symbology. Decodable at 40 cm distance when greater than 3.0 cm wide.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_code_39_full_ascii
+pub let ar_barcode_detection_symbology_code_39_full_ascii : UInt64 = 16UL
+
+///|
+/// Code 39 Full ASCII Checksum symbology. Decodable at 40 cm distance when greater than 4.5 cm wide.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_code_39_full_ascii_checksum
+pub let ar_barcode_detection_symbology_code_39_full_ascii_checksum : UInt64 = 32UL
+
+///|
+/// Code 93 symbology. Decodable at 40 cm distance when greater than 5.0 cm wide.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_code_93
+pub let ar_barcode_detection_symbology_code_93 : UInt64 = 64UL
+
+///|
+/// Code 93i symbology. Decodable at 40 cm distance when greater than 5.0 cm wide.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_code_93i
+pub let ar_barcode_detection_symbology_code_93i : UInt64 = 128UL
+
+///|
+/// Code 128 symbology. Decodable at 40 cm distance when greater than 2.5 cm wide.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_code_128
+pub let ar_barcode_detection_symbology_code_128 : UInt64 = 256UL
+
+///|
+/// Data Matrix symbology. Decodable at 40 cm distance when greater than 1.0 cm wide.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_data_matrix
+pub let ar_barcode_detection_symbology_data_matrix : UInt64 = 512UL
+
+///|
+/// EAN-8 symbology. Decodable at 40 cm distance when greater than 3.0 cm wide.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_ean_8
+pub let ar_barcode_detection_symbology_ean_8 : UInt64 = 1024UL
+
+///|
+/// EAN-13 symbology. Decodable at 40 cm distance when greater than 4.0 cm wide.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_ean_13
+pub let ar_barcode_detection_symbology_ean_13 : UInt64 = 2048UL
+
+///|
+/// GS1 Databar symbology. Decodable at 40 cm distance when greater than 3.0 cm wide.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_gs1_databar
+pub let ar_barcode_detection_symbology_gs1_databar : UInt64 = 4096UL
+
+///|
+/// GS1 Databar Expanded symbology. Decodable at 40 cm distance when greater than 6.5 cm wide.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_gs1_databar_expanded
+pub let ar_barcode_detection_symbology_gs1_databar_expanded : UInt64 = 8192UL
+
+///|
+/// GS1 Databar Limited symbology. Decodable at 40 cm distance when greater than 3.0 cm wide.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_gs1_databar_limited
+pub let ar_barcode_detection_symbology_gs1_databar_limited : UInt64 = 16384UL
+
+///|
+/// ITF symbology. Decodable at 40 cm distance when greater than 3.5 cm wide.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_itf
+pub let ar_barcode_detection_symbology_itf : UInt64 = 32768UL
+
+///|
+/// ITF-14 symbology. Decodable at 40 cm distance when greater than 5.0 cm wide.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_itf_14
+pub let ar_barcode_detection_symbology_itf_14 : UInt64 = 65536UL
+
+///|
+/// ITF Checksum symbology. Decodable at 40 cm distance when greater than 3.5 cm wide.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_itf_checksum
+pub let ar_barcode_detection_symbology_itf_checksum : UInt64 = 131072UL
+
+///|
+/// MicroPDF417 symbology. Decodable at 40 cm distance when greater than 6.5 cm wide.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_micropdf417
+pub let ar_barcode_detection_symbology_micropdf417 : UInt64 = 262144UL
+
+///|
+/// MicroQR symbology. Decodable at 40 cm distance when greater than 2.0 cm wide.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_microqr
+pub let ar_barcode_detection_symbology_microqr : UInt64 = 524288UL
+
+///|
+/// MSIPlessey symbology. Decodable at 40 cm distance when greater than 4.5 cm wide.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_msi_plessey
+pub let ar_barcode_detection_symbology_msi_plessey : UInt64 = 1048576UL
+
+///|
+/// PDF417 symbology. Decodable at 40 cm distance when greater than 6.0 cm wide.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_pdf417
+pub let ar_barcode_detection_symbology_pdf417 : UInt64 = 2097152UL
+
+///|
+/// QR symbology. Decodable at 40 cm distance when greater than 1.5 cm wide.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_qr
+pub let ar_barcode_detection_symbology_qr : UInt64 = 4194304UL
+
+///|
+/// UPC-E symbology. Decodable at 40 cm distance when greater than 2.5 cm wide.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_upce
+pub let ar_barcode_detection_symbology_upce : UInt64 = 8388608UL
+
+///|
+/// Camera position on the left side of the device.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_camera_position_t/ar_camera_position_left
+pub let ar_camera_position_left : UInt16 = 1
+
+///|
+/// Camera position on the right side of the device.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_camera_position_t/ar_camera_position_right
+pub let ar_camera_position_right : UInt16 = 2
+
+///|
+/// The main camera.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_camera_type_t/ar_camera_type_main
+pub let ar_camera_type_main : Int64 = 0L
+
+///|
+/// Mono camera rectification.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_camera_rectification_type_t/ar_camera_rectification_type_mono
+pub let ar_camera_rectification_type_mono : Int64 = 0L
+
+///|
+/// Stereo corrected camera rectification.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_camera_rectification_type_t/ar_camera_rectification_type_stereo_corrected
+pub let ar_camera_rectification_type_stereo_corrected : Int64 = 1L
+
+///|
+/// Error code indicating that a camera region anchor failed to be added.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_camera_region_error_code_t/ar_camera_region_error_code_add_anchor_failed
+pub let ar_camera_region_error_code_add_anchor_failed : Int64 = 1300L
+
+///|
+/// Error code indicating that the maximum amount of camera region anchors for its respective camera enhancement have been added.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_camera_region_error_code_t/ar_camera_region_error_code_anchor_max_limit_reached
+pub let ar_camera_region_error_code_anchor_max_limit_reached : Int64 = 1301L
+
+///|
+/// Error code indicating that a camera region anchor failed to be removed.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_camera_region_error_code_t/ar_camera_region_error_code_remove_anchor_failed
+pub let ar_camera_region_error_code_remove_anchor_failed : Int64 = 1302L
+
+///|
+/// Solely camera stabilization. Implicitly included in other enhancements.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_camera_region_camera_enhancement_t/ar_camera_region_stabilization
+pub let ar_camera_region_stabilization : Int64 = 0L
+
+///|
+/// Contrast & Vibrancy enhancement.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_camera_region_camera_enhancement_t/ar_camera_region_contrast_and_vibrancy
+pub let ar_camera_region_contrast_and_vibrancy : Int64 = 1L
+
+///|
+/// Joint names in the hand skeleton.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_wrist
+pub let ar_hand_skeleton_joint_name_wrist : UInt64 = 0UL
+
+///|
+/// Joint names in the hand skeleton.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_thumb_knuckle
+pub let ar_hand_skeleton_joint_name_thumb_knuckle : UInt64 = 1UL
+
+///|
+/// Joint names in the hand skeleton.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_thumb_intermediate_base
+pub let ar_hand_skeleton_joint_name_thumb_intermediate_base : UInt64 = 2UL
+
+///|
+/// Joint names in the hand skeleton.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_thumb_intermediate_tip
+pub let ar_hand_skeleton_joint_name_thumb_intermediate_tip : UInt64 = 3UL
+
+///|
+/// Joint names in the hand skeleton.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_thumb_tip
+pub let ar_hand_skeleton_joint_name_thumb_tip : UInt64 = 4UL
+
+///|
+/// Joint names in the hand skeleton.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_index_finger_metacarpal
+pub let ar_hand_skeleton_joint_name_index_finger_metacarpal : UInt64 = 5UL
+
+///|
+/// Joint names in the hand skeleton.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_index_finger_knuckle
+pub let ar_hand_skeleton_joint_name_index_finger_knuckle : UInt64 = 6UL
+
+///|
+/// Joint names in the hand skeleton.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_index_finger_intermediate_base
+pub let ar_hand_skeleton_joint_name_index_finger_intermediate_base : UInt64 = 7UL
+
+///|
+/// Joint names in the hand skeleton.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_index_finger_intermediate_tip
+pub let ar_hand_skeleton_joint_name_index_finger_intermediate_tip : UInt64 = 8UL
+
+///|
+/// Joint names in the hand skeleton.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_index_finger_tip
+pub let ar_hand_skeleton_joint_name_index_finger_tip : UInt64 = 9UL
+
+///|
+/// Joint names in the hand skeleton.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_middle_finger_metacarpal
+pub let ar_hand_skeleton_joint_name_middle_finger_metacarpal : UInt64 = 10UL
+
+///|
+/// Joint names in the hand skeleton.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_middle_finger_knuckle
+pub let ar_hand_skeleton_joint_name_middle_finger_knuckle : UInt64 = 11UL
+
+///|
+/// Joint names in the hand skeleton.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_middle_finger_intermediate_base
+pub let ar_hand_skeleton_joint_name_middle_finger_intermediate_base : UInt64 = 12UL
+
+///|
+/// Joint names in the hand skeleton.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_middle_finger_intermediate_tip
+pub let ar_hand_skeleton_joint_name_middle_finger_intermediate_tip : UInt64 = 13UL
+
+///|
+/// Joint names in the hand skeleton.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_middle_finger_tip
+pub let ar_hand_skeleton_joint_name_middle_finger_tip : UInt64 = 14UL
+
+///|
+/// Joint names in the hand skeleton.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_ring_finger_metacarpal
+pub let ar_hand_skeleton_joint_name_ring_finger_metacarpal : UInt64 = 15UL
+
+///|
+/// Joint names in the hand skeleton.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_ring_finger_knuckle
+pub let ar_hand_skeleton_joint_name_ring_finger_knuckle : UInt64 = 16UL
+
+///|
+/// Joint names in the hand skeleton.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_ring_finger_intermediate_base
+pub let ar_hand_skeleton_joint_name_ring_finger_intermediate_base : UInt64 = 17UL
+
+///|
+/// Joint names in the hand skeleton.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_ring_finger_intermediate_tip
+pub let ar_hand_skeleton_joint_name_ring_finger_intermediate_tip : UInt64 = 18UL
+
+///|
+/// Joint names in the hand skeleton.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_ring_finger_tip
+pub let ar_hand_skeleton_joint_name_ring_finger_tip : UInt64 = 19UL
+
+///|
+/// Joint names in the hand skeleton.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_little_finger_metacarpal
+pub let ar_hand_skeleton_joint_name_little_finger_metacarpal : UInt64 = 20UL
+
+///|
+/// Joint names in the hand skeleton.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_little_finger_knuckle
+pub let ar_hand_skeleton_joint_name_little_finger_knuckle : UInt64 = 21UL
+
+///|
+/// Joint names in the hand skeleton.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_little_finger_intermediate_base
+pub let ar_hand_skeleton_joint_name_little_finger_intermediate_base : UInt64 = 22UL
+
+///|
+/// Joint names in the hand skeleton.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_little_finger_intermediate_tip
+pub let ar_hand_skeleton_joint_name_little_finger_intermediate_tip : UInt64 = 23UL
+
+///|
+/// Joint names in the hand skeleton.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_little_finger_tip
+pub let ar_hand_skeleton_joint_name_little_finger_tip : UInt64 = 24UL
+
+///|
+/// Joint names in the hand skeleton.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_forearm_wrist
+pub let ar_hand_skeleton_joint_name_forearm_wrist : UInt64 = 25UL
+
+///|
+/// Joint names in the hand skeleton.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_forearm_arm
+pub let ar_hand_skeleton_joint_name_forearm_arm : UInt64 = 26UL
+
+///|
+/// Status enum values for the hand anchor at a specified timestamp from the provider.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_hand_anchor_query_status_t/ar_hand_anchor_query_status_success
+pub let ar_hand_anchor_query_status_success : Int64 = 0L
+
+///|
+/// Status enum values for the hand anchor at a specified timestamp from the provider.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_hand_anchor_query_status_t/ar_hand_anchor_query_status_failure
+pub let ar_hand_anchor_query_status_failure : Int64 = 1L
+
+///|
+/// Enum for the chirality of a hand.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_hand_chirality_t/ar_hand_chirality_right
+pub let ar_hand_chirality_right : Int64 = 0L
+
+///|
+/// Enum for the chirality of a hand.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_hand_chirality_t/ar_hand_chirality_left
+pub let ar_hand_chirality_left : Int64 = 1L
+
+///|
+/// Enum for hand fidelity.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_hand_fidelity_t/ar_hand_fidelity_nominal
+pub let ar_hand_fidelity_nominal : Int64 = 0L
+
+///|
+/// Enum for hand fidelity.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_hand_fidelity_t/ar_hand_fidelity_high
+pub let ar_hand_fidelity_high : Int64 = 1L
+
+///|
+/// Error code indicating that a reference object failed to load.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_object_tracking_error_code_t/ar_object_tracking_error_code_reference_object_loading_failed
+pub let ar_object_tracking_error_code_reference_object_loading_failed : Int64 = 1101L
+
+///|
+/// A primitive type representing a line.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_geometry_primitive_type_t/ar_geometry_primitive_type_line
+pub let ar_geometry_primitive_type_line : Int64 = 0L
+
+///|
+/// A primitive type representing a triangle.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_geometry_primitive_type_t/ar_geometry_primitive_type_triangle
+pub let ar_geometry_primitive_type_triangle : Int64 = 1L
+
+///|
+/// A value describing the classification of a mesh face of an `ar_mesh_geometry_t`.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_classification_t/ar_mesh_classification_none
+pub let ar_mesh_classification_none : Int64 = 0L
+
+///|
+/// A value describing the classification of a mesh face of an `ar_mesh_geometry_t`.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_classification_t/ar_mesh_classification_wall
+pub let ar_mesh_classification_wall : Int64 = 1L
+
+///|
+/// A value describing the classification of a mesh face of an `ar_mesh_geometry_t`.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_classification_t/ar_mesh_classification_floor
+pub let ar_mesh_classification_floor : Int64 = 2L
+
+///|
+/// A value describing the classification of a mesh face of an `ar_mesh_geometry_t`.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_classification_t/ar_mesh_classification_ceiling
+pub let ar_mesh_classification_ceiling : Int64 = 3L
+
+///|
+/// A value describing the classification of a mesh face of an `ar_mesh_geometry_t`.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_classification_t/ar_mesh_classification_table
+pub let ar_mesh_classification_table : Int64 = 4L
+
+///|
+/// A value describing the classification of a mesh face of an `ar_mesh_geometry_t`.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_classification_t/ar_mesh_classification_seat
+pub let ar_mesh_classification_seat : Int64 = 5L
+
+///|
+/// A value describing the classification of a mesh face of an `ar_mesh_geometry_t`.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_classification_t/ar_mesh_classification_window
+pub let ar_mesh_classification_window : Int64 = 6L
+
+///|
+/// A value describing the classification of a mesh face of an `ar_mesh_geometry_t`.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_classification_t/ar_mesh_classification_door
+pub let ar_mesh_classification_door : Int64 = 7L
+
+///|
+/// A value describing the classification of a mesh face of an `ar_mesh_geometry_t`.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_classification_t/ar_mesh_classification_stairs
+pub let ar_mesh_classification_stairs : Int64 = 8L
+
+///|
+/// A value describing the classification of a mesh face of an `ar_mesh_geometry_t`.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_classification_t/ar_mesh_classification_bed
+pub let ar_mesh_classification_bed : Int64 = 9L
+
+///|
+/// A value describing the classification of a mesh face of an `ar_mesh_geometry_t`.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_classification_t/ar_mesh_classification_cabinet
+pub let ar_mesh_classification_cabinet : Int64 = 10L
+
+///|
+/// A value describing the classification of a mesh face of an `ar_mesh_geometry_t`.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_classification_t/ar_mesh_classification_home_appliance
+pub let ar_mesh_classification_home_appliance : Int64 = 11L
+
+///|
+/// A value describing the classification of a mesh face of an `ar_mesh_geometry_t`.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_classification_t/ar_mesh_classification_tv
+pub let ar_mesh_classification_tv : Int64 = 12L
+
+///|
+/// A value describing the classification of a mesh face of an `ar_mesh_geometry_t`.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_classification_t/ar_mesh_classification_plant
+pub let ar_mesh_classification_plant : Int64 = 13L
+
+///|
+/// A value describing the classification of a surface.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_surface_classification_t/ar_surface_classification_none
+pub let ar_surface_classification_none : Int64 = 0L
+
+///|
+/// A value describing the classification of a surface.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_surface_classification_t/ar_surface_classification_wall
+pub let ar_surface_classification_wall : Int64 = 1L
+
+///|
+/// A value describing the classification of a surface.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_surface_classification_t/ar_surface_classification_floor
+pub let ar_surface_classification_floor : Int64 = 2L
+
+///|
+/// A value describing the classification of a surface.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_surface_classification_t/ar_surface_classification_ceiling
+pub let ar_surface_classification_ceiling : Int64 = 3L
+
+///|
+/// A value describing the classification of a surface.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_surface_classification_t/ar_surface_classification_table
+pub let ar_surface_classification_table : Int64 = 4L
+
+///|
+/// A value describing the classification of a surface.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_surface_classification_t/ar_surface_classification_seat
+pub let ar_surface_classification_seat : Int64 = 5L
+
+///|
+/// A value describing the classification of a surface.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_surface_classification_t/ar_surface_classification_window
+pub let ar_surface_classification_window : Int64 = 6L
+
+///|
+/// A value describing the classification of a surface.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_surface_classification_t/ar_surface_classification_door
+pub let ar_surface_classification_door : Int64 = 7L
+
+///|
+/// A value describing the classification of a surface.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_surface_classification_t/ar_surface_classification_stairs
+pub let ar_surface_classification_stairs : Int64 = 8L
+
+///|
+/// A value describing the classification of a surface.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_surface_classification_t/ar_surface_classification_bed
+pub let ar_surface_classification_bed : Int64 = 9L
+
+///|
+/// A value describing the classification of a surface.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_surface_classification_t/ar_surface_classification_cabinet
+pub let ar_surface_classification_cabinet : Int64 = 10L
+
+///|
+/// A value describing the classification of a surface.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_surface_classification_t/ar_surface_classification_home_appliance
+pub let ar_surface_classification_home_appliance : Int64 = 11L
+
+///|
+/// A value describing the classification of a surface.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_surface_classification_t/ar_surface_classification_tv
+pub let ar_surface_classification_tv : Int64 = 12L
+
+///|
+/// A value describing the classification of a surface.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_surface_classification_t/ar_surface_classification_plant
+pub let ar_surface_classification_plant : Int64 = 13L
+
+///|
+/// Scene reconstruction default mode. Generates a mesh of the world.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_scene_reconstruction_mode_t/ar_scene_reconstruction_mode_default
+pub let ar_scene_reconstruction_mode_default : UInt64 = 0UL
+
+///|
+/// Scene reconstruction classification mode. Generates a mesh of the world, along with a classification for each face.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_scene_reconstruction_mode_t/ar_scene_reconstruction_mode_classification
+pub let ar_scene_reconstruction_mode_classification : UInt64 = 1UL
+
+///|
+/// No plane alignment.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_plane_alignment_t/ar_plane_alignment_none
+pub let ar_plane_alignment_none : Int64 = 0L
+
+///|
+/// Planes orthogonal to the gravity vector.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_plane_alignment_t/ar_plane_alignment_horizontal
+pub let ar_plane_alignment_horizontal : Int64 = 1L
+
+///|
+/// Planes parallel to the gravity vector.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_plane_alignment_t/ar_plane_alignment_vertical
+pub let ar_plane_alignment_vertical : Int64 = 2L
+
+///|
+/// Planes that are neither horizontal nor vertical.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_plane_alignment_t/ar_plane_alignment_slanted
+pub let ar_plane_alignment_slanted : Int64 = 4L
+
+///|
+/// The plane classification is currently unavailable.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_plane_classification_t/ar_plane_classification_status_not_available
+pub let ar_plane_classification_status_not_available : Int64 = 0L
+
+///|
+/// The classification of the plane has not yet been determined.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_plane_classification_t/ar_plane_classification_status_undetermined
+pub let ar_plane_classification_status_undetermined : Int64 = 1L
+
+///|
+/// The plane classification is not any of the known classes.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_plane_classification_t/ar_plane_classification_status_unknown
+pub let ar_plane_classification_status_unknown : Int64 = 2L
+
+///|
+/// The classification is of type wall.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_plane_classification_t/ar_plane_classification_wall
+pub let ar_plane_classification_wall : Int64 = 3L
+
+///|
+/// The classification is of type floor.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_plane_classification_t/ar_plane_classification_floor
+pub let ar_plane_classification_floor : Int64 = 4L
+
+///|
+/// The classification is of type ceiling.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_plane_classification_t/ar_plane_classification_ceiling
+pub let ar_plane_classification_ceiling : Int64 = 5L
+
+///|
+/// The classification is of type table.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_plane_classification_t/ar_plane_classification_table
+pub let ar_plane_classification_table : Int64 = 6L
+
+///|
+/// The classification is of type seat.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_plane_classification_t/ar_plane_classification_seat
+pub let ar_plane_classification_seat : Int64 = 7L
+
+///|
+/// The classification is of type window.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_plane_classification_t/ar_plane_classification_window
+pub let ar_plane_classification_window : Int64 = 8L
+
+///|
+/// The classification is of type door.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_plane_classification_t/ar_plane_classification_door
+pub let ar_plane_classification_door : Int64 = 9L
+
+///|
+/// Error code indicating that a world anchor failed to be added.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_world_tracking_error_code_t/ar_world_tracking_error_code_add_anchor_failed
+pub let ar_world_tracking_error_code_add_anchor_failed : Int64 = 200L
+
+///|
+/// Error code indicating that the maximum amount of world anchors have been added.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_world_tracking_error_code_t/ar_world_tracking_error_code_anchor_max_limit_reached
+pub let ar_world_tracking_error_code_anchor_max_limit_reached : Int64 = 201L
+
+///|
+/// Error code indicating that a world anchor failed to be removed.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_world_tracking_error_code_t/ar_world_tracking_error_code_remove_anchor_failed
+pub let ar_world_tracking_error_code_remove_anchor_failed : Int64 = 202L
+
+///|
+/// Enumeration indicating the availability of world anchor sharing.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_world_anchor_sharing_availability_t/ar_world_anchor_sharing_availability_available
+pub let ar_world_anchor_sharing_availability_available : Int64 = 0L
+
+///|
+/// Enumeration indicating the availability of world anchor sharing.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_world_anchor_sharing_availability_t/ar_world_anchor_sharing_availability_unavailable
+pub let ar_world_anchor_sharing_availability_unavailable : Int64 = 1L
+
+///|
+/// Return status enum values for getting the device anchor at a specified timestamp from the world tracking provider.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_device_anchor_query_status_t/ar_device_anchor_query_status_success
+pub let ar_device_anchor_query_status_success : Int64 = 0L
+
+///|
+/// Return status enum values for getting the device anchor at a specified timestamp from the world tracking provider.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_device_anchor_query_status_t/ar_device_anchor_query_status_failure
+pub let ar_device_anchor_query_status_failure : Int64 = 1L
+
+///|
+/// Tracking states of a device anchor.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_device_anchor_tracking_state_t/ar_device_anchor_tracking_state_untracked
+pub let ar_device_anchor_tracking_state_untracked : Int64 = 0L
+
+///|
+/// Tracking states of a device anchor.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_device_anchor_tracking_state_t/ar_device_anchor_tracking_state_orientation_tracked
+pub let ar_device_anchor_tracking_state_orientation_tracked : Int64 = 1L
+
+///|
+/// Tracking states of a device anchor.
+///
+/// Docs: https://developer.apple.com/documentation/arkit/ar_device_anchor_tracking_state_t/ar_device_anchor_tracking_state_tracked
+pub let ar_device_anchor_tracking_state_tracked : Int64 = 2L
+
+///|
 /// Device fit status is unknown.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_device_fit_status_t/ar_device_fit_status_unknown

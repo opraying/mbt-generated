@@ -120,20 +120,26 @@ pub fn lsm_result_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
 
 ///|
 #borrow(alloc)
-extern "C" fn objc2_ffi_lsm_map_create(alloc : CFType, flags : Int64) -> LSMMap = "objc2_LSMMapCreate"
+extern "C" fn objc2_ffi_lsm_map_create(
+  alloc : @CoreFoundation.CFAllocator,
+  flags : Int64,
+) -> LSMMap = "objc2_LSMMapCreate"
 
 ///|
 /// Creates a new LSM map. Call CFRelease to dispose.
 ///
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmmapcreate(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] lsm_map_create(
-  alloc : S,
+pub fn lsm_map_create(
+  allocator? : @CoreFoundation.CFAllocator,
   flags : UInt64,
 ) -> @Objc2Runtime.CFRetained[LSMMap]? raise @Objc2Runtime.CocoaError {
-  let alloc = alloc.as_cftype()
   @Objc2Runtime.require_symbol("lsm_map_create", b"LSMMapCreate")
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_lsm_map_create(alloc, flags.reinterpret_as_int64()),
+    objc2_ffi_lsm_map_create(objc2_allocator_raw, flags.reinterpret_as_int64()),
   )
 }
 
@@ -348,7 +354,7 @@ pub fn lsm_map_compile(mapref : LSMMap) -> Unit raise {
 ///|
 #borrow(alloc, mapref, subset)
 extern "C" fn objc2_ffi_lsm_map_create_clusters(
-  alloc : CFType,
+  alloc : @CoreFoundation.CFAllocator,
   mapref : LSMMap,
   subset : @CoreFoundation.CFArray,
   num_clusters : Int64,
@@ -361,24 +367,27 @@ extern "C" fn objc2_ffi_lsm_map_create_clusters(
 /// or words listed.
 ///
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmmapcreateclusters(_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] lsm_map_create_clusters(
-  alloc : S,
+pub fn lsm_map_create_clusters(
+  allocator? : @CoreFoundation.CFAllocator,
   mapref : LSMMap,
   subset : @CoreFoundation.CFArray?,
   num_clusters : Int64,
   flags : UInt64,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
-  let alloc = alloc.as_cftype()
   @Objc2Runtime.require_symbol(
     "lsm_map_create_clusters", b"LSMMapCreateClusters",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   let objc2_subset_raw = match subset {
     Some(v) => v
     None => @CoreFoundation.null_cfarray()
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_lsm_map_create_clusters(
-      alloc,
+      objc2_allocator_raw,
       mapref,
       objc2_subset_raw,
       num_clusters,
@@ -423,7 +432,7 @@ pub fn[S : @CoreFoundation.AsCFArray] lsm_map_apply_clusters(
 ///|
 #borrow(alloc, mapref, textref)
 extern "C" fn objc2_ffi_lsm_result_create(
-  alloc : CFType,
+  alloc : @CoreFoundation.CFAllocator,
   mapref : LSMMap,
   textref : LSMText,
   num_results : Int64,
@@ -435,18 +444,21 @@ extern "C" fn objc2_ffi_lsm_result_create(
 /// that best match when a text is mapped into a map.
 ///
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmresultcreate(_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] lsm_result_create(
-  alloc : S,
+pub fn lsm_result_create(
+  allocator? : @CoreFoundation.CFAllocator,
   mapref : LSMMap,
   textref : LSMText,
   num_results : Int64,
   flags : UInt64,
 ) -> @Objc2Runtime.CFRetained[LSMResult]? raise @Objc2Runtime.CocoaError {
-  let alloc = alloc.as_cftype()
   @Objc2Runtime.require_symbol("lsm_result_create", b"LSMResultCreate")
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_lsm_result_create(
-      alloc,
+      objc2_allocator_raw,
       mapref,
       textref,
       num_results,
@@ -620,7 +632,7 @@ pub fn lsm_map_write_to_url(
 ///|
 #borrow(alloc, file)
 extern "C" fn objc2_ffi_lsm_map_create_from_url(
-  alloc : CFType,
+  alloc : @CoreFoundation.CFAllocator,
   file : @CoreFoundation.CFURL,
   flags : Int64,
 ) -> LSMMap = "objc2_LSMMapCreateFromURL"
@@ -629,17 +641,24 @@ extern "C" fn objc2_ffi_lsm_map_create_from_url(
 /// Loads a map from a given file.
 ///
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmmapcreatefromurl(_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] lsm_map_create_from_url(
-  alloc : S,
+pub fn lsm_map_create_from_url(
+  allocator? : @CoreFoundation.CFAllocator,
   file : @CoreFoundation.CFURL,
   flags : UInt64,
 ) -> @Objc2Runtime.CFRetained[LSMMap]? raise @Objc2Runtime.CocoaError {
-  let alloc = alloc.as_cftype()
   @Objc2Runtime.require_symbol(
     "lsm_map_create_from_url", b"LSMMapCreateFromURL",
   )
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_lsm_map_create_from_url(alloc, file, flags.reinterpret_as_int64()),
+    objc2_ffi_lsm_map_create_from_url(
+      objc2_allocator_raw,
+      file,
+      flags.reinterpret_as_int64(),
+    ),
   )
 }
 
@@ -701,7 +720,7 @@ pub fn lsm_map_write_to_stream(
 ///|
 #borrow(alloc, mapref)
 extern "C" fn objc2_ffi_lsm_text_create(
-  alloc : CFType,
+  alloc : @CoreFoundation.CFAllocator,
   mapref : LSMMap,
 ) -> LSMText = "objc2_LSMTextCreate"
 
@@ -709,13 +728,18 @@ extern "C" fn objc2_ffi_lsm_text_create(
 /// Creates a new text.
 ///
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmtextcreate(_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] lsm_text_create(
-  alloc : S,
+pub fn lsm_text_create(
+  allocator? : @CoreFoundation.CFAllocator,
   mapref : LSMMap,
 ) -> @Objc2Runtime.CFRetained[LSMText]? raise @Objc2Runtime.CocoaError {
-  let alloc = alloc.as_cftype()
   @Objc2Runtime.require_symbol("lsm_text_create", b"LSMTextCreate")
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_lsm_text_create(alloc, mapref))
+  let objc2_allocator_raw = match allocator {
+    Some(v) => v
+    None => @CoreFoundation.null_cfallocator()
+  }
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_lsm_text_create(objc2_allocator_raw, mapref),
+  )
 }
 
 ///|

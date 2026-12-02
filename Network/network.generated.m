@@ -1085,7 +1085,7 @@ void *objc2_nw_txt_record_create_dictionary(void) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_txt_record_copy(void *txt_record) {
-  return objc2_wrap_returned(nw_txt_record_copy(objc2_unwrap(txt_record)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_txt_record_copy(objc2_unwrap(txt_record)), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -1176,7 +1176,7 @@ void objc2_nw_advertise_descriptor_set_txt_record_object(void *advertise_descrip
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_advertise_descriptor_copy_txt_record_object(void *advertise_descriptor) {
-  return objc2_wrap_returned(nw_advertise_descriptor_copy_txt_record_object(objc2_unwrap(advertise_descriptor)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_advertise_descriptor_copy_txt_record_object(objc2_unwrap(advertise_descriptor)), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -1200,13 +1200,13 @@ int32_t objc2_nw_protocol_definition_is_equal(void *definition1, void *definitio
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_protocol_options_copy_definition(void *options) {
-  return objc2_wrap_returned(nw_protocol_options_copy_definition(objc2_unwrap(options)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_protocol_options_copy_definition(objc2_unwrap(options)), OBJC2_FAMILY_NEW);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_protocol_metadata_copy_definition(void *metadata) {
-  return objc2_wrap_returned(nw_protocol_metadata_copy_definition(objc2_unwrap(metadata)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_protocol_metadata_copy_definition(objc2_unwrap(metadata)), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -1331,7 +1331,7 @@ void *objc2_nw_endpoint_get_url(void *endpoint) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_endpoint_copy_txt_record(void *endpoint) {
-  return objc2_wrap_returned(nw_endpoint_copy_txt_record(objc2_unwrap(endpoint)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_endpoint_copy_txt_record(objc2_unwrap(endpoint)), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -1523,7 +1523,7 @@ void *objc2_nw_parameters_create(void) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_parameters_copy(void *parameters) {
-  return objc2_wrap_returned(nw_parameters_copy(objc2_unwrap(parameters)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_parameters_copy(objc2_unwrap(parameters)), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -1553,7 +1553,7 @@ void objc2_nw_parameters_require_interface(void *parameters, void *interface) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_parameters_copy_required_interface(void *parameters) {
-  return objc2_wrap_returned(nw_parameters_copy_required_interface(objc2_unwrap(parameters)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_parameters_copy_required_interface(objc2_unwrap(parameters)), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -1661,7 +1661,7 @@ void objc2_nw_parameters_set_local_endpoint(void *parameters, void *local_endpoi
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_parameters_copy_local_endpoint(void *parameters) {
-  return objc2_wrap_returned(nw_parameters_copy_local_endpoint(objc2_unwrap(parameters)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_parameters_copy_local_endpoint(objc2_unwrap(parameters)), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -1715,7 +1715,7 @@ int32_t objc2_nw_parameters_get_multipath_service(void *parameters) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_parameters_copy_default_protocol_stack(void *parameters) {
-  return objc2_wrap_returned(nw_parameters_copy_default_protocol_stack(objc2_unwrap(parameters)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_parameters_copy_default_protocol_stack(objc2_unwrap(parameters)), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -1739,7 +1739,7 @@ void objc2_nw_protocol_stack_iterate_application_protocols(void *stack, void *it
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_protocol_stack_copy_transport_protocol(void *stack) {
-  return objc2_wrap_returned(nw_protocol_stack_copy_transport_protocol(objc2_unwrap(stack)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_protocol_stack_copy_transport_protocol(objc2_unwrap(stack)), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -1751,7 +1751,7 @@ void objc2_nw_protocol_stack_set_transport_protocol(void *stack, void *protocol)
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_protocol_stack_copy_internet_protocol(void *stack) {
-  return objc2_wrap_returned(nw_protocol_stack_copy_internet_protocol(objc2_unwrap(stack)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_protocol_stack_copy_internet_protocol(objc2_unwrap(stack)), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -1847,7 +1847,7 @@ void *objc2_nw_browse_descriptor_get_application_service_name(void *descriptor) 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_browse_result_copy_endpoint(void *result) {
-  return objc2_wrap_returned(nw_browse_result_copy_endpoint(objc2_unwrap(result)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_browse_result_copy_endpoint(objc2_unwrap(result)), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -1865,7 +1865,7 @@ int64_t objc2_nw_browse_result_get_interfaces_count(void *result) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_browse_result_copy_txt_record_object(void *result) {
-  return objc2_wrap_returned(nw_browse_result_copy_txt_record_object(objc2_unwrap(result)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_browse_result_copy_txt_record_object(objc2_unwrap(result)), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -1931,13 +1931,13 @@ void objc2_nw_browser_cancel(void *browser) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_browser_copy_parameters(void *browser) {
-  return objc2_wrap_returned(nw_browser_copy_parameters(objc2_unwrap(browser)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_browser_copy_parameters(objc2_unwrap(browser)), OBJC2_FAMILY_NEW);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_browser_copy_browse_descriptor(void *browser) {
-  return objc2_wrap_returned(nw_browser_copy_browse_descriptor(objc2_unwrap(browser)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_browser_copy_browse_descriptor(objc2_unwrap(browser)), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -2009,13 +2009,13 @@ int32_t objc2_nw_path_uses_interface_type(void *path, int32_t interface_type) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_path_copy_effective_local_endpoint(void *path) {
-  return objc2_wrap_returned(nw_path_copy_effective_local_endpoint(objc2_unwrap(path)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_path_copy_effective_local_endpoint(objc2_unwrap(path)), OBJC2_FAMILY_NEW);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_path_copy_effective_remote_endpoint(void *path) {
-  return objc2_wrap_returned(nw_path_copy_effective_remote_endpoint(objc2_unwrap(path)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_path_copy_effective_remote_endpoint(objc2_unwrap(path)), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -2087,7 +2087,7 @@ void objc2_nw_content_context_set_antecedent(void *context, void *antecedent_con
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_content_context_copy_antecedent(void *context) {
-  return objc2_wrap_returned(nw_content_context_copy_antecedent(objc2_unwrap(context)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_content_context_copy_antecedent(objc2_unwrap(context)), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -2099,7 +2099,7 @@ void objc2_nw_content_context_set_metadata_for_protocol(void *context, void *pro
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_content_context_copy_protocol_metadata(void *context, void *protocol) {
-  return objc2_wrap_returned(nw_content_context_copy_protocol_metadata(objc2_unwrap(context), objc2_unwrap(protocol)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_content_context_copy_protocol_metadata(objc2_unwrap(context), objc2_unwrap(protocol)), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -2117,13 +2117,13 @@ void *objc2_nw_connection_create(void *endpoint, void *parameters) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_connection_copy_endpoint(void *connection) {
-  return objc2_wrap_returned(nw_connection_copy_endpoint(objc2_unwrap(connection)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_connection_copy_endpoint(objc2_unwrap(connection)), OBJC2_FAMILY_NEW);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_connection_copy_parameters(void *connection) {
-  return objc2_wrap_returned(nw_connection_copy_parameters(objc2_unwrap(connection)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_connection_copy_parameters(objc2_unwrap(connection)), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -2219,13 +2219,13 @@ void *objc2_nw_connection_copy_description(void *connection) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_connection_copy_current_path(void *connection) {
-  return objc2_wrap_returned(nw_connection_copy_current_path(objc2_unwrap(connection)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_connection_copy_current_path(objc2_unwrap(connection)), OBJC2_FAMILY_NEW);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_connection_copy_protocol_metadata(void *connection, void *definition) {
-  return objc2_wrap_returned(nw_connection_copy_protocol_metadata(objc2_unwrap(connection), objc2_unwrap(definition)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_connection_copy_protocol_metadata(objc2_unwrap(connection), objc2_unwrap(definition)), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -2285,13 +2285,13 @@ void *objc2_nw_connection_group_create(void *group_descriptor, void *parameters)
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_connection_group_copy_descriptor(void *group) {
-  return objc2_wrap_returned(nw_connection_group_copy_descriptor(objc2_unwrap(group)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_connection_group_copy_descriptor(objc2_unwrap(group)), OBJC2_FAMILY_NEW);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_connection_group_copy_parameters(void *group) {
-  return objc2_wrap_returned(nw_connection_group_copy_parameters(objc2_unwrap(group)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_connection_group_copy_parameters(objc2_unwrap(group)), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -2327,19 +2327,19 @@ void objc2_nw_connection_group_cancel(void *group) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_connection_group_copy_remote_endpoint_for_message(void *group, void *context) {
-  return objc2_wrap_returned(nw_connection_group_copy_remote_endpoint_for_message(objc2_unwrap(group), objc2_unwrap(context)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_connection_group_copy_remote_endpoint_for_message(objc2_unwrap(group), objc2_unwrap(context)), OBJC2_FAMILY_NEW);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_connection_group_copy_local_endpoint_for_message(void *group, void *context) {
-  return objc2_wrap_returned(nw_connection_group_copy_local_endpoint_for_message(objc2_unwrap(group), objc2_unwrap(context)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_connection_group_copy_local_endpoint_for_message(objc2_unwrap(group), objc2_unwrap(context)), OBJC2_FAMILY_NEW);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_connection_group_copy_path_for_message(void *group, void *context) {
-  return objc2_wrap_returned(nw_connection_group_copy_path_for_message(objc2_unwrap(group), objc2_unwrap(context)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_connection_group_copy_path_for_message(objc2_unwrap(group), objc2_unwrap(context)), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -2351,7 +2351,7 @@ void *objc2_nw_connection_group_copy_protocol_metadata_for_message(void *group, 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_connection_group_extract_connection_for_message(void *group, void *context) {
-  return objc2_wrap_returned(nw_connection_group_extract_connection_for_message(objc2_unwrap(group), objc2_unwrap(context)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_returned(nw_connection_group_extract_connection_for_message(objc2_unwrap(group), objc2_unwrap(context)), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -2363,7 +2363,7 @@ void objc2_nw_connection_group_reply(void *group, void *inbound_message, void *o
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_connection_group_extract_connection(void *group, void *endpoint, void *protocol_options) {
-  return objc2_wrap_returned(nw_connection_group_extract_connection(objc2_unwrap(group), objc2_unwrap(endpoint), objc2_unwrap(protocol_options)), OBJC2_FAMILY_OTHER);
+  return objc2_wrap_returned(nw_connection_group_extract_connection(objc2_unwrap(group), objc2_unwrap(endpoint), objc2_unwrap(protocol_options)), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -2429,7 +2429,7 @@ int32_t objc2_nw_establishment_report_get_proxy_configured(void *report) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_establishment_report_copy_proxy_endpoint(void *report) {
-  return objc2_wrap_returned(nw_establishment_report_copy_proxy_endpoint(objc2_unwrap(report)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_establishment_report_copy_proxy_endpoint(objc2_unwrap(report)), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -2453,13 +2453,13 @@ int32_t objc2_nw_resolution_report_get_endpoint_count(void *resolution_report) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_resolution_report_copy_successful_endpoint(void *resolution_report) {
-  return objc2_wrap_returned(nw_resolution_report_copy_successful_endpoint(objc2_unwrap(resolution_report)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_resolution_report_copy_successful_endpoint(objc2_unwrap(resolution_report)), OBJC2_FAMILY_NEW);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_resolution_report_copy_preferred_endpoint(void *resolution_report) {
-  return objc2_wrap_returned(nw_resolution_report_copy_preferred_endpoint(objc2_unwrap(resolution_report)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_resolution_report_copy_preferred_endpoint(objc2_unwrap(resolution_report)), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -2591,7 +2591,7 @@ int64_t objc2_nw_data_transfer_report_get_sent_application_byte_count(void *repo
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_data_transfer_report_copy_path_interface(void *report, int32_t path_index) {
-  return objc2_wrap_returned(nw_data_transfer_report_copy_path_interface(objc2_unwrap(report), path_index), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_data_transfer_report_copy_path_interface(objc2_unwrap(report), path_index), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -2693,7 +2693,7 @@ void objc2_nw_framer_message_set_object_value(void *message, void *key, void *va
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_framer_message_copy_object_value(void *message, void *key) {
-  return objc2_wrap_returned(nw_framer_message_copy_object_value(objc2_unwrap(message), key), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_framer_message_copy_object_value(objc2_unwrap(message), key), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -2717,7 +2717,7 @@ void objc2_nw_framer_options_set_object_value(void *options, void *key, void *va
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_framer_options_copy_object_value(void *options, void *key) {
-  return objc2_wrap_returned(nw_framer_options_copy_object_value(objc2_unwrap(options), key), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_framer_options_copy_object_value(objc2_unwrap(options), key), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -2837,31 +2837,31 @@ void objc2_nw_framer_async(void *framer, void *async_block) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_framer_copy_remote_endpoint(void *framer) {
-  return objc2_wrap_returned(nw_framer_copy_remote_endpoint(objc2_unwrap(framer)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_framer_copy_remote_endpoint(objc2_unwrap(framer)), OBJC2_FAMILY_NEW);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_framer_copy_local_endpoint(void *framer) {
-  return objc2_wrap_returned(nw_framer_copy_local_endpoint(objc2_unwrap(framer)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_framer_copy_local_endpoint(objc2_unwrap(framer)), OBJC2_FAMILY_NEW);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_framer_copy_parameters(void *framer) {
-  return objc2_wrap_returned(nw_framer_copy_parameters(objc2_unwrap(framer)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_framer_copy_parameters(objc2_unwrap(framer)), OBJC2_FAMILY_NEW);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_framer_copy_options(void *framer) {
-  return objc2_wrap_returned(nw_framer_copy_options(objc2_unwrap(framer)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_framer_copy_options(objc2_unwrap(framer)), OBJC2_FAMILY_NEW);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_protocol_copy_ip_definition(void) {
-  return objc2_wrap_returned(nw_protocol_copy_ip_definition(), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_protocol_copy_ip_definition(), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -3095,7 +3095,7 @@ void objc2_nw_path_monitor_cancel(void *monitor) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_protocol_copy_quic_definition(void) {
-  return objc2_wrap_returned(nw_protocol_copy_quic_definition(), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_protocol_copy_quic_definition(), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -3359,7 +3359,7 @@ int64_t objc2_nw_quic_get_remote_idle_timeout(void *metadata) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_protocol_copy_tcp_definition(void) {
-  return objc2_wrap_returned(nw_protocol_copy_tcp_definition(), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_protocol_copy_tcp_definition(), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -3491,7 +3491,7 @@ int32_t objc2_nw_tcp_set_max_pacing_rate(void *metadata, int64_t max_pacing_rate
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_protocol_copy_tls_definition(void) {
-  return objc2_wrap_returned(nw_protocol_copy_tls_definition(), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_protocol_copy_tls_definition(), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -3509,7 +3509,7 @@ int32_t objc2_nw_protocol_metadata_is_tls(void *metadata) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_protocol_copy_udp_definition(void) {
-  return objc2_wrap_returned(nw_protocol_copy_udp_definition(), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_protocol_copy_udp_definition(), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -3539,7 +3539,7 @@ int32_t objc2_nw_protocol_metadata_is_udp(void *metadata) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_protocol_copy_ws_definition(void) {
-  return objc2_wrap_returned(nw_protocol_copy_ws_definition(), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_protocol_copy_ws_definition(), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -3653,7 +3653,7 @@ void objc2_nw_ws_response_add_additional_header(void *response, void *name, void
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_ws_metadata_copy_server_response(void *metadata) {
-  return objc2_wrap_returned(nw_ws_metadata_copy_server_response(objc2_unwrap(metadata)), OBJC2_FAMILY_COPY);
+  return objc2_wrap_returned(nw_ws_metadata_copy_server_response(objc2_unwrap(metadata)), OBJC2_FAMILY_NEW);
 }
 
 ///|
