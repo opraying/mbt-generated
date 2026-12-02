@@ -124,13 +124,7 @@ pub fn[T : @AndroidView.IsView] TableLayout::add_view(self : TableLayout, child 
 let m_table_layout__add_view_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/TableLayout", b"addView", b"(Landroid/view/View;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/TableLayout#addView(android.view.View,%20int)>
 pub fn[T : @AndroidView.IsView] TableLayout::add_view_int(self : TableLayout, child : T, index : Int) -> Unit {
-  let args = m_table_layout__add_view_int.borrow_args(2)
-  let held0 = child.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, index)
-  m_table_layout__add_view_int.invoke_void(self.0, args)
-  m_table_layout__add_view_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_table_layout__add_view_int.invoke_void_obj_i32(self.0, child.as_view().as_jobject(), index)
 }
 
 let m_table_layout__add_view_int_layout_params : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/TableLayout", b"addView", b"(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V", false)
@@ -151,15 +145,7 @@ pub fn[T0 : @AndroidView.IsView, T2 : @AndroidView.IsViewGroup_LayoutParams] Tab
 let m_table_layout__add_view_layout_params : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/TableLayout", b"addView", b"(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/TableLayout#addView(android.view.View,%20android.view.ViewGroup.LayoutParams)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsViewGroup_LayoutParams] TableLayout::add_view_layout_params(self : TableLayout, child : T0, params : T1) -> Unit {
-  let args = m_table_layout__add_view_layout_params.borrow_args(2)
-  let held0 = child.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = params.as_view_group_layout_params().as_jobject()
-  args.set_obj(1, held1)
-  m_table_layout__add_view_layout_params.invoke_void(self.0, args)
-  m_table_layout__add_view_layout_params.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_table_layout__add_view_layout_params.invoke_void_obj_obj(self.0, child.as_view().as_jobject(), params.as_view_group_layout_params().as_jobject())
 }
 
 let m_table_layout__check_layout_params : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/TableLayout", b"checkLayoutParams", b"(Landroid/view/ViewGroup$LayoutParams;)Z", false)
@@ -292,11 +278,7 @@ pub fn TableLayout::on_layout(self : TableLayout, changed : Bool, l : Int, t : I
 let m_table_layout__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/TableLayout", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/TableLayout#onMeasure(int,%20int)>
 pub fn TableLayout::on_measure(self : TableLayout, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_table_layout__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_table_layout__on_measure.invoke_void(self.0, args)
-  m_table_layout__on_measure.release_args()
+  m_table_layout__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_table_layout__request_layout : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/TableLayout", b"requestLayout", b"()V", false)

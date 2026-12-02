@@ -286,11 +286,7 @@ pub fn InputConnection::get_surrounding_text_available() -> Bool {
 let m_input_connection__get_text_after_cursor : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/inputmethod/InputConnection", b"getTextAfterCursor", b"(II)Ljava/lang/CharSequence;", false)
 /// Docs: <https://developer.android.com/reference/android/view/inputmethod/InputConnection#getTextAfterCursor(int,%20int)>
 pub fn InputConnection::get_text_after_cursor(self : InputConnection, n : Int, flags : Int) -> @JavaLang.CharSequence? {
-  let args = m_input_connection__get_text_after_cursor.borrow_args(2)
-  args.set_i32(0, n)
-  args.set_i32(1, flags)
-  let value = m_input_connection__get_text_after_cursor.invoke_obj(self.0, args)
-  m_input_connection__get_text_after_cursor.release_args()
+  let value = m_input_connection__get_text_after_cursor.invoke_obj_i32_i32(self.0, n, flags)
   match value {
     None => None
     Some(obj) => Some(@JavaLang.CharSequence::from_jobject(obj))
@@ -300,11 +296,7 @@ pub fn InputConnection::get_text_after_cursor(self : InputConnection, n : Int, f
 let m_input_connection__get_text_before_cursor : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/inputmethod/InputConnection", b"getTextBeforeCursor", b"(II)Ljava/lang/CharSequence;", false)
 /// Docs: <https://developer.android.com/reference/android/view/inputmethod/InputConnection#getTextBeforeCursor(int,%20int)>
 pub fn InputConnection::get_text_before_cursor(self : InputConnection, n : Int, flags : Int) -> @JavaLang.CharSequence? {
-  let args = m_input_connection__get_text_before_cursor.borrow_args(2)
-  args.set_i32(0, n)
-  args.set_i32(1, flags)
-  let value = m_input_connection__get_text_before_cursor.invoke_obj(self.0, args)
-  m_input_connection__get_text_before_cursor.release_args()
+  let value = m_input_connection__get_text_before_cursor.invoke_obj_i32_i32(self.0, n, flags)
   match value {
     None => None
     Some(obj) => Some(@JavaLang.CharSequence::from_jobject(obj))

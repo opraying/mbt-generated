@@ -79,15 +79,7 @@ let m_state_list_drawable__add_state : @JniRuntime.MemberCell = @JniRuntime.Memb
 /// Add a new image/string ID to the set of images.
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/StateListDrawable#addState(int[],%20android.graphics.drawable.Drawable)>
 pub fn[T : IsDrawable] StateListDrawable::add_state(self : StateListDrawable, state_set : @JniRuntime.JIntArray, drawable : T) -> Unit {
-  let args = m_state_list_drawable__add_state.borrow_args(2)
-  let held0 = state_set.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = drawable.as_drawable().as_jobject()
-  args.set_obj(1, held1)
-  m_state_list_drawable__add_state.invoke_void(self.0, args)
-  m_state_list_drawable__add_state.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_state_list_drawable__add_state.invoke_void_obj_obj(self.0, state_set.as_jobject(), drawable.as_drawable().as_jobject())
 }
 
 let m_state_list_drawable__apply_theme : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/StateListDrawable", b"applyTheme", b"(Landroid/content/res/Resources$Theme;)V", false)

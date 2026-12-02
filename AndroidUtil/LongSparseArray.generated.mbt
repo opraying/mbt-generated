@@ -222,13 +222,7 @@ let m_long_sparse_array__set_value_at : @JniRuntime.MemberCell = @JniRuntime.Mem
 /// signature: (ITE;)V
 /// Docs: <https://developer.android.com/reference/android/util/LongSparseArray#setValueAt(int,%20java.lang.Object)>
 pub fn[E : @JniRuntime.JavaObject] LongSparseArray::set_value_at(self : LongSparseArray[E], index : Int, value : E) -> Unit {
-  let args = m_long_sparse_array__set_value_at.borrow_args(2)
-  args.set_i32(0, index)
-  let held1 = value.as_jobject()
-  args.set_obj(1, held1)
-  m_long_sparse_array__set_value_at.invoke_void(self.0, args)
-  m_long_sparse_array__set_value_at.release_args()
-  @JniRuntime.keepalive(held1)
+  m_long_sparse_array__set_value_at.invoke_void_i32_obj(self.0, index, value.as_jobject())
 }
 
 let m_long_sparse_array__size : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/util/LongSparseArray", b"size", b"()I", false)

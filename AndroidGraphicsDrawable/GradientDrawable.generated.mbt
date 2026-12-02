@@ -455,21 +455,15 @@ let m_gradient_drawable__set_colors_array_float : @JniRuntime.MemberCell = @JniR
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/GradientDrawable#setColors(int[],%20float[])>
 pub fn GradientDrawable::set_colors_array_float(self : GradientDrawable, colors : @JniRuntime.JIntArray?, offsets : @JniRuntime.JFloatArray?) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_gradient_drawable__set_colors_array_float.borrow_args(2)
   let held0 = match colors {
     None => @JniRuntime.null_object()
     Some(arr) => arr.as_jobject()
   }
-  args.set_obj(0, held0)
   let held1 = match offsets {
     None => @JniRuntime.null_object()
     Some(arr) => arr.as_jobject()
   }
-  args.set_obj(1, held1)
-  m_gradient_drawable__set_colors_array_float.invoke_void(self.0, args)
-  m_gradient_drawable__set_colors_array_float.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_gradient_drawable__set_colors_array_float.invoke_void_obj_obj(self.0, held0, held1)
 }
 pub fn GradientDrawable::set_colors_array_float_available() -> Bool {
   @JniRuntime.api_available(29)
@@ -503,11 +497,7 @@ let m_gradient_drawable__set_gradient_center : @JniRuntime.MemberCell = @JniRunt
 /// Sets the position of the center of the gradient as a fraction of the width and height.
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/GradientDrawable#setGradientCenter(float,%20float)>
 pub fn GradientDrawable::set_gradient_center(self : GradientDrawable, x : Float, y : Float) -> Unit {
-  let args = m_gradient_drawable__set_gradient_center.borrow_args(2)
-  args.set_f32(0, x)
-  args.set_f32(1, y)
-  m_gradient_drawable__set_gradient_center.invoke_void(self.0, args)
-  m_gradient_drawable__set_gradient_center.release_args()
+  m_gradient_drawable__set_gradient_center.invoke_void_f32_f32(self.0, x, y)
 }
 
 let m_gradient_drawable__set_gradient_radius : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/GradientDrawable", b"setGradientRadius", b"(F)V", false)
@@ -561,13 +551,7 @@ let m_gradient_drawable__set_padding : @JniRuntime.MemberCell = @JniRuntime.Memb
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/GradientDrawable#setPadding(int,%20int,%20int,%20int)>
 pub fn GradientDrawable::set_padding(self : GradientDrawable, left : Int, top : Int, right : Int, bottom : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_gradient_drawable__set_padding.borrow_args(4)
-  args.set_i32(0, left)
-  args.set_i32(1, top)
-  args.set_i32(2, right)
-  args.set_i32(3, bottom)
-  m_gradient_drawable__set_padding.invoke_void(self.0, args)
-  m_gradient_drawable__set_padding.release_args()
+  m_gradient_drawable__set_padding.invoke_void_i32_i32_i32_i32(self.0, left, top, right, bottom)
 }
 pub fn GradientDrawable::set_padding_available() -> Bool {
   @JniRuntime.api_available(29)
@@ -584,35 +568,21 @@ let m_gradient_drawable__set_size : @JniRuntime.MemberCell = @JniRuntime.MemberC
 /// Sets the size of the shape drawn by this drawable.
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/GradientDrawable#setSize(int,%20int)>
 pub fn GradientDrawable::set_size(self : GradientDrawable, width : Int, height : Int) -> Unit {
-  let args = m_gradient_drawable__set_size.borrow_args(2)
-  args.set_i32(0, width)
-  args.set_i32(1, height)
-  m_gradient_drawable__set_size.invoke_void(self.0, args)
-  m_gradient_drawable__set_size.release_args()
+  m_gradient_drawable__set_size.invoke_void_i32_i32(self.0, width, height)
 }
 
 let m_gradient_drawable__set_stroke : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/GradientDrawable", b"setStroke", b"(II)V", false)
 /// Set the stroke width and color for the drawable.
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/GradientDrawable#setStroke(int,%20int)>
 pub fn GradientDrawable::set_stroke(self : GradientDrawable, width : Int, color : Int) -> Unit {
-  let args = m_gradient_drawable__set_stroke.borrow_args(2)
-  args.set_i32(0, width)
-  args.set_i32(1, color)
-  m_gradient_drawable__set_stroke.invoke_void(self.0, args)
-  m_gradient_drawable__set_stroke.release_args()
+  m_gradient_drawable__set_stroke.invoke_void_i32_i32(self.0, width, color)
 }
 
 let m_gradient_drawable__set_stroke_color_state_list : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/GradientDrawable", b"setStroke", b"(ILandroid/content/res/ColorStateList;)V", false)
 /// Set the stroke width and color state list for the drawable.
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/GradientDrawable#setStroke(int,%20android.content.res.ColorStateList)>
 pub fn[T : @AndroidContentRes.IsColorStateList] GradientDrawable::set_stroke_color_state_list(self : GradientDrawable, width : Int, color_state_list : T) -> Unit {
-  let args = m_gradient_drawable__set_stroke_color_state_list.borrow_args(2)
-  args.set_i32(0, width)
-  let held1 = color_state_list.as_color_state_list().as_jobject()
-  args.set_obj(1, held1)
-  m_gradient_drawable__set_stroke_color_state_list.invoke_void(self.0, args)
-  m_gradient_drawable__set_stroke_color_state_list.release_args()
-  @JniRuntime.keepalive(held1)
+  m_gradient_drawable__set_stroke_color_state_list.invoke_void_i32_obj(self.0, width, color_state_list.as_color_state_list().as_jobject())
 }
 
 let m_gradient_drawable__set_stroke_color_state_list_float_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/GradientDrawable", b"setStroke", b"(ILandroid/content/res/ColorStateList;FF)V", false)

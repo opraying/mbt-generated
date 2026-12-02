@@ -113,18 +113,11 @@ let m_power_manager_wake_lock__set_state_listener : @JniRuntime.MemberCell = @Jn
 /// Docs: <https://developer.android.com/reference/android/os/PowerManager.WakeLock#setStateListener(java.util.concurrent.Executor,%20android.os.PowerManager.WakeLockStateListener)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsPowerManager_WakeLockStateListener] PowerManager_WakeLock::set_state_listener(self : PowerManager_WakeLock, executor : T0, listener : T1?) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_power_manager_wake_lock__set_state_listener.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match listener {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_power_manager_wake_lock_state_listener().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_power_manager_wake_lock__set_state_listener.invoke_void(self.0, args)
-  m_power_manager_wake_lock__set_state_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_power_manager_wake_lock__set_state_listener.invoke_void_obj_obj(self.0, executor.as_executor().as_jobject(), held1)
 }
 pub fn PowerManager_WakeLock::set_state_listener_available() -> Bool {
   @JniRuntime.api_available(33)

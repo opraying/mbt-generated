@@ -78,40 +78,21 @@ let m_jet_player_on_jet_event_listener__on_jet_num_queued_segment_update : @JniR
 /// Callback for when JET's number of queued segments is updated.
 /// Docs: <https://developer.android.com/reference/android/media/JetPlayer.OnJetEventListener#onJetNumQueuedSegmentUpdate(android.media.JetPlayer,%20int)>
 pub fn[T : IsJetPlayer] JetPlayer_OnJetEventListener::on_jet_num_queued_segment_update(self : JetPlayer_OnJetEventListener, player : T, nb_segments : Int) -> Unit {
-  let args = m_jet_player_on_jet_event_listener__on_jet_num_queued_segment_update.borrow_args(2)
-  let held0 = player.as_jet_player().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, nb_segments)
-  m_jet_player_on_jet_event_listener__on_jet_num_queued_segment_update.invoke_void(self.0, args)
-  m_jet_player_on_jet_event_listener__on_jet_num_queued_segment_update.release_args()
-  @JniRuntime.keepalive(held0)
+  m_jet_player_on_jet_event_listener__on_jet_num_queued_segment_update.invoke_void_obj_i32(self.0, player.as_jet_player().as_jobject(), nb_segments)
 }
 
 let m_jet_player_on_jet_event_listener__on_jet_pause_update : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/JetPlayer$OnJetEventListener", b"onJetPauseUpdate", b"(Landroid/media/JetPlayer;I)V", false)
 /// Callback for when JET pause state is updated.
 /// Docs: <https://developer.android.com/reference/android/media/JetPlayer.OnJetEventListener#onJetPauseUpdate(android.media.JetPlayer,%20int)>
 pub fn[T : IsJetPlayer] JetPlayer_OnJetEventListener::on_jet_pause_update(self : JetPlayer_OnJetEventListener, player : T, paused : Int) -> Unit {
-  let args = m_jet_player_on_jet_event_listener__on_jet_pause_update.borrow_args(2)
-  let held0 = player.as_jet_player().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, paused)
-  m_jet_player_on_jet_event_listener__on_jet_pause_update.invoke_void(self.0, args)
-  m_jet_player_on_jet_event_listener__on_jet_pause_update.release_args()
-  @JniRuntime.keepalive(held0)
+  m_jet_player_on_jet_event_listener__on_jet_pause_update.invoke_void_obj_i32(self.0, player.as_jet_player().as_jobject(), paused)
 }
 
 let m_jet_player_on_jet_event_listener__on_jet_user_id_update : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/JetPlayer$OnJetEventListener", b"onJetUserIdUpdate", b"(Landroid/media/JetPlayer;II)V", false)
 /// Callback for when JET's currently playing segment's userID is updated.
 /// Docs: <https://developer.android.com/reference/android/media/JetPlayer.OnJetEventListener#onJetUserIdUpdate(android.media.JetPlayer,%20int,%20int)>
 pub fn[T : IsJetPlayer] JetPlayer_OnJetEventListener::on_jet_user_id_update(self : JetPlayer_OnJetEventListener, player : T, user_id : Int, repeat_count : Int) -> Unit {
-  let args = m_jet_player_on_jet_event_listener__on_jet_user_id_update.borrow_args(3)
-  let held0 = player.as_jet_player().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, user_id)
-  args.set_i32(2, repeat_count)
-  m_jet_player_on_jet_event_listener__on_jet_user_id_update.invoke_void(self.0, args)
-  m_jet_player_on_jet_event_listener__on_jet_user_id_update.release_args()
-  @JniRuntime.keepalive(held0)
+  m_jet_player_on_jet_event_listener__on_jet_user_id_update.invoke_void_obj_i32_i32(self.0, player.as_jet_player().as_jobject(), user_id, repeat_count)
 }
 
 pub fn[T : @JniRuntime.JavaObject] JetPlayer_OnJetEventListener::cast(obj : T) -> JetPlayer_OnJetEventListener? {

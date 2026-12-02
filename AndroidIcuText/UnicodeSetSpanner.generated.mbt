@@ -106,15 +106,7 @@ pub fn[T : @JavaLang.ToCharSequence] UnicodeSetSpanner::delete_from(self : Unico
 let m_unicode_set_spanner__delete_from_span_condition : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/UnicodeSetSpanner", b"deleteFrom", b"(Ljava/lang/CharSequence;Landroid/icu/text/UnicodeSet$SpanCondition;)Ljava/lang/String;", false)
 /// Docs: <https://developer.android.com/reference/android/icu/text/UnicodeSetSpanner#deleteFrom(java.lang.CharSequence,%20android.icu.text.UnicodeSet.SpanCondition)>
 pub fn[T0 : @JavaLang.ToCharSequence, T1 : IsUnicodeSet_SpanCondition] UnicodeSetSpanner::delete_from_span_condition(self : UnicodeSetSpanner, sequence : T0, span_condition : T1) -> String? {
-  let args = m_unicode_set_spanner__delete_from_span_condition.borrow_args(2)
-  let held0 = sequence.to_char_sequence()
-  args.set_obj(0, held0)
-  let held1 = span_condition.as_unicode_set_span_condition().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_unicode_set_spanner__delete_from_span_condition.invoke_string(self.0, args)
-  m_unicode_set_spanner__delete_from_span_condition.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_unicode_set_spanner__delete_from_span_condition.invoke_string_obj_obj(self.0, sequence.to_char_sequence(), span_condition.as_unicode_set_span_condition().as_jobject())
   value
 }
 
@@ -148,15 +140,7 @@ pub fn[T : IsUnicodeSet] UnicodeSetSpanner::new(source : T) -> UnicodeSetSpanner
 let m_unicode_set_spanner__replace_from : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/UnicodeSetSpanner", b"replaceFrom", b"(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;", false)
 /// Docs: <https://developer.android.com/reference/android/icu/text/UnicodeSetSpanner#replaceFrom(java.lang.CharSequence,%20java.lang.CharSequence)>
 pub fn[T0 : @JavaLang.ToCharSequence, T1 : @JavaLang.ToCharSequence] UnicodeSetSpanner::replace_from(self : UnicodeSetSpanner, sequence : T0, replacement : T1) -> String? {
-  let args = m_unicode_set_spanner__replace_from.borrow_args(2)
-  let held0 = sequence.to_char_sequence()
-  args.set_obj(0, held0)
-  let held1 = replacement.to_char_sequence()
-  args.set_obj(1, held1)
-  let value = m_unicode_set_spanner__replace_from.invoke_string(self.0, args)
-  m_unicode_set_spanner__replace_from.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_unicode_set_spanner__replace_from.invoke_string_obj_obj(self.0, sequence.to_char_sequence(), replacement.to_char_sequence())
   value
 }
 
@@ -212,15 +196,7 @@ pub fn[T : @JavaLang.ToCharSequence] UnicodeSetSpanner::trim(self : UnicodeSetSp
 let m_unicode_set_spanner__trim_trim_option : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/UnicodeSetSpanner", b"trim", b"(Ljava/lang/CharSequence;Landroid/icu/text/UnicodeSetSpanner$TrimOption;)Ljava/lang/CharSequence;", false)
 /// Docs: <https://developer.android.com/reference/android/icu/text/UnicodeSetSpanner#trim(java.lang.CharSequence,%20android.icu.text.UnicodeSetSpanner.TrimOption)>
 pub fn[T0 : @JavaLang.ToCharSequence, T1 : IsUnicodeSetSpanner_TrimOption] UnicodeSetSpanner::trim_trim_option(self : UnicodeSetSpanner, sequence : T0, trim_option : T1) -> @JavaLang.CharSequence? {
-  let args = m_unicode_set_spanner__trim_trim_option.borrow_args(2)
-  let held0 = sequence.to_char_sequence()
-  args.set_obj(0, held0)
-  let held1 = trim_option.as_unicode_set_spanner_trim_option().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_unicode_set_spanner__trim_trim_option.invoke_obj(self.0, args)
-  m_unicode_set_spanner__trim_trim_option.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_unicode_set_spanner__trim_trim_option.invoke_obj_obj_obj(self.0, sequence.to_char_sequence(), trim_option.as_unicode_set_spanner_trim_option().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@JavaLang.CharSequence::from_jobject(obj))

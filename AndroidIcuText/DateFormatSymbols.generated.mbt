@@ -166,11 +166,7 @@ pub fn[T : @JavaUtil.IsLocale] DateFormatSymbols::get_instance_locale(locale : T
 let m_date_format_symbols__get_months : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/DateFormatSymbols", b"getMonths", b"(II)[Ljava/lang/String;", false)
 /// Docs: <https://developer.android.com/reference/android/icu/text/DateFormatSymbols#getMonths(int,%20int)>
 pub fn DateFormatSymbols::get_months(self : DateFormatSymbols, context : Int, width : Int) -> @JniRuntime.JObjectArray[@JavaLang.JString]? {
-  let args = m_date_format_symbols__get_months.borrow_args(2)
-  args.set_i32(0, context)
-  args.set_i32(1, width)
-  let value = m_date_format_symbols__get_months.invoke_obj(self.0, args)
-  m_date_format_symbols__get_months.release_args()
+  let value = m_date_format_symbols__get_months.invoke_obj_i32_i32(self.0, context, width)
   match value {
     None => None
     Some(obj) => Some(@JniRuntime.JObjectArray::from_jobject(obj))
@@ -180,11 +176,7 @@ pub fn DateFormatSymbols::get_months(self : DateFormatSymbols, context : Int, wi
 let m_date_format_symbols__get_quarters : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/DateFormatSymbols", b"getQuarters", b"(II)[Ljava/lang/String;", false)
 /// Docs: <https://developer.android.com/reference/android/icu/text/DateFormatSymbols#getQuarters(int,%20int)>
 pub fn DateFormatSymbols::get_quarters(self : DateFormatSymbols, context : Int, width : Int) -> @JniRuntime.JObjectArray[@JavaLang.JString]? {
-  let args = m_date_format_symbols__get_quarters.borrow_args(2)
-  args.set_i32(0, context)
-  args.set_i32(1, width)
-  let value = m_date_format_symbols__get_quarters.invoke_obj(self.0, args)
-  m_date_format_symbols__get_quarters.release_args()
+  let value = m_date_format_symbols__get_quarters.invoke_obj_i32_i32(self.0, context, width)
   match value {
     None => None
     Some(obj) => Some(@JniRuntime.JObjectArray::from_jobject(obj))
@@ -194,11 +186,7 @@ pub fn DateFormatSymbols::get_quarters(self : DateFormatSymbols, context : Int, 
 let m_date_format_symbols__get_weekdays : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/DateFormatSymbols", b"getWeekdays", b"(II)[Ljava/lang/String;", false)
 /// Docs: <https://developer.android.com/reference/android/icu/text/DateFormatSymbols#getWeekdays(int,%20int)>
 pub fn DateFormatSymbols::get_weekdays(self : DateFormatSymbols, context : Int, width : Int) -> @JniRuntime.JObjectArray[@JavaLang.JString]? {
-  let args = m_date_format_symbols__get_weekdays.borrow_args(2)
-  args.set_i32(0, context)
-  args.set_i32(1, width)
-  let value = m_date_format_symbols__get_weekdays.invoke_obj(self.0, args)
-  m_date_format_symbols__get_weekdays.release_args()
+  let value = m_date_format_symbols__get_weekdays.invoke_obj_i32_i32(self.0, context, width)
   match value {
     None => None
     Some(obj) => Some(@JniRuntime.JObjectArray::from_jobject(obj))
@@ -208,11 +196,7 @@ pub fn DateFormatSymbols::get_weekdays(self : DateFormatSymbols, context : Int, 
 let m_date_format_symbols__get_year_names : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/DateFormatSymbols", b"getYearNames", b"(II)[Ljava/lang/String;", false)
 /// Docs: <https://developer.android.com/reference/android/icu/text/DateFormatSymbols#getYearNames(int,%20int)>
 pub fn DateFormatSymbols::get_year_names(self : DateFormatSymbols, context : Int, width : Int) -> @JniRuntime.JObjectArray[@JavaLang.JString]? {
-  let args = m_date_format_symbols__get_year_names.borrow_args(2)
-  args.set_i32(0, context)
-  args.set_i32(1, width)
-  let value = m_date_format_symbols__get_year_names.invoke_obj(self.0, args)
-  m_date_format_symbols__get_year_names.release_args()
+  let value = m_date_format_symbols__get_year_names.invoke_obj_i32_i32(self.0, context, width)
   match value {
     None => None
     Some(obj) => Some(@JniRuntime.JObjectArray::from_jobject(obj))
@@ -222,11 +206,7 @@ pub fn DateFormatSymbols::get_year_names(self : DateFormatSymbols, context : Int
 let m_date_format_symbols__get_zodiac_names : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/DateFormatSymbols", b"getZodiacNames", b"(II)[Ljava/lang/String;", false)
 /// Docs: <https://developer.android.com/reference/android/icu/text/DateFormatSymbols#getZodiacNames(int,%20int)>
 pub fn DateFormatSymbols::get_zodiac_names(self : DateFormatSymbols, context : Int, width : Int) -> @JniRuntime.JObjectArray[@JavaLang.JString]? {
-  let args = m_date_format_symbols__get_zodiac_names.borrow_args(2)
-  args.set_i32(0, context)
-  args.set_i32(1, width)
-  let value = m_date_format_symbols__get_zodiac_names.invoke_obj(self.0, args)
-  m_date_format_symbols__get_zodiac_names.release_args()
+  let value = m_date_format_symbols__get_zodiac_names.invoke_obj_i32_i32(self.0, context, width)
   match value {
     None => None
     Some(obj) => Some(@JniRuntime.JObjectArray::from_jobject(obj))
@@ -499,14 +479,7 @@ pub fn DateFormatSymbols::set_months(self : DateFormatSymbols, new_months : @Jni
 let m_date_format_symbols__set_months_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/DateFormatSymbols", b"setMonths", b"([Ljava/lang/String;II)V", false)
 /// Docs: <https://developer.android.com/reference/android/icu/text/DateFormatSymbols#setMonths(java.lang.String[],%20int,%20int)>
 pub fn DateFormatSymbols::set_months_int_int(self : DateFormatSymbols, new_months : @JniRuntime.JObjectArray[@JavaLang.JString], context : Int, width : Int) -> Unit {
-  let args = m_date_format_symbols__set_months_int_int.borrow_args(3)
-  let held0 = new_months.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, context)
-  args.set_i32(2, width)
-  m_date_format_symbols__set_months_int_int.invoke_void(self.0, args)
-  m_date_format_symbols__set_months_int_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_date_format_symbols__set_months_int_int.invoke_void_obj_i32_i32(self.0, new_months.as_jobject(), context, width)
 }
 
 let m_date_format_symbols__set_narrow_eras : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/DateFormatSymbols", b"setNarrowEras", b"([Ljava/lang/String;)V", false)
@@ -523,14 +496,7 @@ pub fn DateFormatSymbols::set_narrow_eras_available() -> Bool {
 let m_date_format_symbols__set_quarters : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/DateFormatSymbols", b"setQuarters", b"([Ljava/lang/String;II)V", false)
 /// Docs: <https://developer.android.com/reference/android/icu/text/DateFormatSymbols#setQuarters(java.lang.String[],%20int,%20int)>
 pub fn DateFormatSymbols::set_quarters(self : DateFormatSymbols, new_quarters : @JniRuntime.JObjectArray[@JavaLang.JString], context : Int, width : Int) -> Unit {
-  let args = m_date_format_symbols__set_quarters.borrow_args(3)
-  let held0 = new_quarters.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, context)
-  args.set_i32(2, width)
-  m_date_format_symbols__set_quarters.invoke_void(self.0, args)
-  m_date_format_symbols__set_quarters.release_args()
-  @JniRuntime.keepalive(held0)
+  m_date_format_symbols__set_quarters.invoke_void_obj_i32_i32(self.0, new_quarters.as_jobject(), context, width)
 }
 
 let m_date_format_symbols__set_short_months : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/DateFormatSymbols", b"setShortMonths", b"([Ljava/lang/String;)V", false)
@@ -554,40 +520,19 @@ pub fn DateFormatSymbols::set_weekdays(self : DateFormatSymbols, new_weekdays : 
 let m_date_format_symbols__set_weekdays_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/DateFormatSymbols", b"setWeekdays", b"([Ljava/lang/String;II)V", false)
 /// Docs: <https://developer.android.com/reference/android/icu/text/DateFormatSymbols#setWeekdays(java.lang.String[],%20int,%20int)>
 pub fn DateFormatSymbols::set_weekdays_int_int(self : DateFormatSymbols, new_weekdays : @JniRuntime.JObjectArray[@JavaLang.JString], context : Int, width : Int) -> Unit {
-  let args = m_date_format_symbols__set_weekdays_int_int.borrow_args(3)
-  let held0 = new_weekdays.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, context)
-  args.set_i32(2, width)
-  m_date_format_symbols__set_weekdays_int_int.invoke_void(self.0, args)
-  m_date_format_symbols__set_weekdays_int_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_date_format_symbols__set_weekdays_int_int.invoke_void_obj_i32_i32(self.0, new_weekdays.as_jobject(), context, width)
 }
 
 let m_date_format_symbols__set_year_names : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/DateFormatSymbols", b"setYearNames", b"([Ljava/lang/String;II)V", false)
 /// Docs: <https://developer.android.com/reference/android/icu/text/DateFormatSymbols#setYearNames(java.lang.String[],%20int,%20int)>
 pub fn DateFormatSymbols::set_year_names(self : DateFormatSymbols, year_names : @JniRuntime.JObjectArray[@JavaLang.JString], context : Int, width : Int) -> Unit {
-  let args = m_date_format_symbols__set_year_names.borrow_args(3)
-  let held0 = year_names.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, context)
-  args.set_i32(2, width)
-  m_date_format_symbols__set_year_names.invoke_void(self.0, args)
-  m_date_format_symbols__set_year_names.release_args()
-  @JniRuntime.keepalive(held0)
+  m_date_format_symbols__set_year_names.invoke_void_obj_i32_i32(self.0, year_names.as_jobject(), context, width)
 }
 
 let m_date_format_symbols__set_zodiac_names : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/DateFormatSymbols", b"setZodiacNames", b"([Ljava/lang/String;II)V", false)
 /// Docs: <https://developer.android.com/reference/android/icu/text/DateFormatSymbols#setZodiacNames(java.lang.String[],%20int,%20int)>
 pub fn DateFormatSymbols::set_zodiac_names(self : DateFormatSymbols, zodiac_names : @JniRuntime.JObjectArray[@JavaLang.JString], context : Int, width : Int) -> Unit {
-  let args = m_date_format_symbols__set_zodiac_names.borrow_args(3)
-  let held0 = zodiac_names.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, context)
-  args.set_i32(2, width)
-  m_date_format_symbols__set_zodiac_names.invoke_void(self.0, args)
-  m_date_format_symbols__set_zodiac_names.release_args()
-  @JniRuntime.keepalive(held0)
+  m_date_format_symbols__set_zodiac_names.invoke_void_obj_i32_i32(self.0, zodiac_names.as_jobject(), context, width)
 }
 
 let m_date_format_symbols__set_zone_strings : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/DateFormatSymbols", b"setZoneStrings", b"([[Ljava/lang/String;)V", false)

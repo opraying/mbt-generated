@@ -105,18 +105,11 @@ pub fn[I, O] ActivityResultCallerLauncher::contract(self : ActivityResultCallerL
 let m_activity_result_caller_launcher__launch_unit_activity_options_compat : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/activity/result/ActivityResultCallerLauncher", b"launch", b"(Lkotlin/Unit;Landroidx/core/app/ActivityOptionsCompat;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/activity/result/ActivityResultCallerLauncher#launch(kotlin.Unit,%20androidx.core.app.ActivityOptionsCompat)>
 pub fn[I, O, T0 : @Kotlin.IsJUnit, T1 : @AndroidxCoreApp.IsActivityOptionsCompat] ActivityResultCallerLauncher::launch_unit_activity_options_compat(self : ActivityResultCallerLauncher[I, O], input : T0, options : T1?) -> Unit {
-  let args = m_activity_result_caller_launcher__launch_unit_activity_options_compat.borrow_args(2)
-  let held0 = input.as_j_unit().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match options {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_activity_options_compat().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_activity_result_caller_launcher__launch_unit_activity_options_compat.invoke_void(self.0, args)
-  m_activity_result_caller_launcher__launch_unit_activity_options_compat.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_activity_result_caller_launcher__launch_unit_activity_options_compat.invoke_void_obj_obj(self.0, input.as_j_unit().as_jobject(), held1)
 }
 
 let m_activity_result_caller_launcher__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/activity/result/ActivityResultCallerLauncher", b"<init>", b"(Landroidx/activity/result/ActivityResultLauncher;Landroidx/activity/result/contract/ActivityResultContract;Ljava/lang/Object;)V", false)

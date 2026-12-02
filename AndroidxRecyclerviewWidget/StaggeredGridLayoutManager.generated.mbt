@@ -258,15 +258,7 @@ pub fn[T : @AndroidView.IsViewGroup_LayoutParams] StaggeredGridLayoutManager::ge
 let m_staggered_grid_layout_manager__generate_layout_params_context_attribute_set : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/StaggeredGridLayoutManager", b"generateLayoutParams", b"(Landroid/content/Context;Landroid/util/AttributeSet;)Landroidx/recyclerview/widget/RecyclerView$LayoutParams;", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/StaggeredGridLayoutManager#generateLayoutParams(android.content.Context,%20android.util.AttributeSet)>
 pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] StaggeredGridLayoutManager::generate_layout_params_context_attribute_set(self : StaggeredGridLayoutManager, c : T0, attrs : T1) -> RecyclerView_LayoutParams? {
-  let args = m_staggered_grid_layout_manager__generate_layout_params_context_attribute_set.borrow_args(2)
-  let held0 = c.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = attrs.as_attribute_set().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_staggered_grid_layout_manager__generate_layout_params_context_attribute_set.invoke_obj(self.0, args)
-  m_staggered_grid_layout_manager__generate_layout_params_context_attribute_set.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_staggered_grid_layout_manager__generate_layout_params_context_attribute_set.invoke_obj_obj_obj(self.0, c.as_context().as_jobject(), attrs.as_attribute_set().as_jobject())
   match value {
     None => None
     Some(obj) => Some(RecyclerView_LayoutParams::from_jobject(obj))
@@ -381,35 +373,21 @@ pub fn StaggeredGridLayoutManager::offset_children_vertical(self : StaggeredGrid
 let m_staggered_grid_layout_manager__on_adapter_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/StaggeredGridLayoutManager", b"onAdapterChanged", b"(Landroidx/recyclerview/widget/RecyclerView$Adapter;Landroidx/recyclerview/widget/RecyclerView$Adapter;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/StaggeredGridLayoutManager#onAdapterChanged(androidx.recyclerview.widget.RecyclerView.Adapter,%20androidx.recyclerview.widget.RecyclerView.Adapter)>
 pub fn[T0 : IsRecyclerView_Adapter, T1 : IsRecyclerView_Adapter] StaggeredGridLayoutManager::on_adapter_changed(self : StaggeredGridLayoutManager, old_adapter : T0?, new_adapter : T1?) -> Unit {
-  let args = m_staggered_grid_layout_manager__on_adapter_changed.borrow_args(2)
   let held0 = match old_adapter {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_recycler_view_adapter().as_jobject()
   }
-  args.set_obj(0, held0)
   let held1 = match new_adapter {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_recycler_view_adapter().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_staggered_grid_layout_manager__on_adapter_changed.invoke_void(self.0, args)
-  m_staggered_grid_layout_manager__on_adapter_changed.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_staggered_grid_layout_manager__on_adapter_changed.invoke_void_obj_obj(self.0, held0, held1)
 }
 
 let m_staggered_grid_layout_manager__on_detached_from_window_recycler : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/StaggeredGridLayoutManager", b"onDetachedFromWindow", b"(Landroidx/recyclerview/widget/RecyclerView;Landroidx/recyclerview/widget/RecyclerView$Recycler;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/StaggeredGridLayoutManager#onDetachedFromWindow(androidx.recyclerview.widget.RecyclerView,%20androidx.recyclerview.widget.RecyclerView.Recycler)>
 pub fn[T0 : IsRecyclerView, T1 : IsRecyclerView_Recycler] StaggeredGridLayoutManager::on_detached_from_window_recycler(self : StaggeredGridLayoutManager, view : T0, recycler : T1) -> Unit {
-  let args = m_staggered_grid_layout_manager__on_detached_from_window_recycler.borrow_args(2)
-  let held0 = view.as_recycler_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = recycler.as_recycler_view_recycler().as_jobject()
-  args.set_obj(1, held1)
-  m_staggered_grid_layout_manager__on_detached_from_window_recycler.invoke_void(self.0, args)
-  m_staggered_grid_layout_manager__on_detached_from_window_recycler.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_staggered_grid_layout_manager__on_detached_from_window_recycler.invoke_void_obj_obj(self.0, view.as_recycler_view().as_jobject(), recycler.as_recycler_view_recycler().as_jobject())
 }
 
 let m_staggered_grid_layout_manager__on_focus_search_failed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/StaggeredGridLayoutManager", b"onFocusSearchFailed", b"(Landroid/view/View;ILandroidx/recyclerview/widget/RecyclerView$Recycler;Landroidx/recyclerview/widget/RecyclerView$State;)Landroid/view/View;", false)
@@ -480,14 +458,7 @@ pub fn[T0 : IsRecyclerView_Recycler, T1 : IsRecyclerView_State, T2 : @AndroidVie
 let m_staggered_grid_layout_manager__on_items_added : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/StaggeredGridLayoutManager", b"onItemsAdded", b"(Landroidx/recyclerview/widget/RecyclerView;II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/StaggeredGridLayoutManager#onItemsAdded(androidx.recyclerview.widget.RecyclerView,%20int,%20int)>
 pub fn[T : IsRecyclerView] StaggeredGridLayoutManager::on_items_added(self : StaggeredGridLayoutManager, recycler_view : T, position_start : Int, item_count : Int) -> Unit {
-  let args = m_staggered_grid_layout_manager__on_items_added.borrow_args(3)
-  let held0 = recycler_view.as_recycler_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, position_start)
-  args.set_i32(2, item_count)
-  m_staggered_grid_layout_manager__on_items_added.invoke_void(self.0, args)
-  m_staggered_grid_layout_manager__on_items_added.release_args()
-  @JniRuntime.keepalive(held0)
+  m_staggered_grid_layout_manager__on_items_added.invoke_void_obj_i32_i32(self.0, recycler_view.as_recycler_view().as_jobject(), position_start, item_count)
 }
 
 let m_staggered_grid_layout_manager__on_items_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/StaggeredGridLayoutManager", b"onItemsChanged", b"(Landroidx/recyclerview/widget/RecyclerView;)V", false)
@@ -513,14 +484,7 @@ pub fn[T : IsRecyclerView] StaggeredGridLayoutManager::on_items_moved(self : Sta
 let m_staggered_grid_layout_manager__on_items_removed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/StaggeredGridLayoutManager", b"onItemsRemoved", b"(Landroidx/recyclerview/widget/RecyclerView;II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/StaggeredGridLayoutManager#onItemsRemoved(androidx.recyclerview.widget.RecyclerView,%20int,%20int)>
 pub fn[T : IsRecyclerView] StaggeredGridLayoutManager::on_items_removed(self : StaggeredGridLayoutManager, recycler_view : T, position_start : Int, item_count : Int) -> Unit {
-  let args = m_staggered_grid_layout_manager__on_items_removed.borrow_args(3)
-  let held0 = recycler_view.as_recycler_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, position_start)
-  args.set_i32(2, item_count)
-  m_staggered_grid_layout_manager__on_items_removed.invoke_void(self.0, args)
-  m_staggered_grid_layout_manager__on_items_removed.release_args()
-  @JniRuntime.keepalive(held0)
+  m_staggered_grid_layout_manager__on_items_removed.invoke_void_obj_i32_i32(self.0, recycler_view.as_recycler_view().as_jobject(), position_start, item_count)
 }
 
 let m_staggered_grid_layout_manager__on_items_updated_object : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/StaggeredGridLayoutManager", b"onItemsUpdated", b"(Landroidx/recyclerview/widget/RecyclerView;IILjava/lang/Object;)V", false)
@@ -542,15 +506,7 @@ pub fn[T0 : IsRecyclerView, T3 : @JavaLang.IsObject] StaggeredGridLayoutManager:
 let m_staggered_grid_layout_manager__on_layout_children : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/StaggeredGridLayoutManager", b"onLayoutChildren", b"(Landroidx/recyclerview/widget/RecyclerView$Recycler;Landroidx/recyclerview/widget/RecyclerView$State;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/StaggeredGridLayoutManager#onLayoutChildren(androidx.recyclerview.widget.RecyclerView.Recycler,%20androidx.recyclerview.widget.RecyclerView.State)>
 pub fn[T0 : IsRecyclerView_Recycler, T1 : IsRecyclerView_State] StaggeredGridLayoutManager::on_layout_children(self : StaggeredGridLayoutManager, recycler : T0, state : T1) -> Unit {
-  let args = m_staggered_grid_layout_manager__on_layout_children.borrow_args(2)
-  let held0 = recycler.as_recycler_view_recycler().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = state.as_recycler_view_state().as_jobject()
-  args.set_obj(1, held1)
-  m_staggered_grid_layout_manager__on_layout_children.invoke_void(self.0, args)
-  m_staggered_grid_layout_manager__on_layout_children.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_staggered_grid_layout_manager__on_layout_children.invoke_void_obj_obj(self.0, recycler.as_recycler_view_recycler().as_jobject(), state.as_recycler_view_state().as_jobject())
 }
 
 let m_staggered_grid_layout_manager__on_layout_completed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/StaggeredGridLayoutManager", b"onLayoutCompleted", b"(Landroidx/recyclerview/widget/RecyclerView$State;)V", false)
@@ -622,11 +578,7 @@ let m_staggered_grid_layout_manager__scroll_to_position_with_offset : @JniRuntim
 /// Scroll to the specified adapter position with the given offset from layout start.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/StaggeredGridLayoutManager#scrollToPositionWithOffset(int,%20int)>
 pub fn StaggeredGridLayoutManager::scroll_to_position_with_offset(self : StaggeredGridLayoutManager, position : Int, offset : Int) -> Unit {
-  let args = m_staggered_grid_layout_manager__scroll_to_position_with_offset.borrow_args(2)
-  args.set_i32(0, position)
-  args.set_i32(1, offset)
-  m_staggered_grid_layout_manager__scroll_to_position_with_offset.invoke_void(self.0, args)
-  m_staggered_grid_layout_manager__scroll_to_position_with_offset.release_args()
+  m_staggered_grid_layout_manager__scroll_to_position_with_offset.invoke_void_i32_i32(self.0, position, offset)
 }
 
 let m_staggered_grid_layout_manager__scroll_vertically_by : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/StaggeredGridLayoutManager", b"scrollVerticallyBy", b"(ILandroidx/recyclerview/widget/RecyclerView$Recycler;Landroidx/recyclerview/widget/RecyclerView$State;)I", false)
@@ -655,14 +607,7 @@ pub fn StaggeredGridLayoutManager::set_gap_strategy(self : StaggeredGridLayoutMa
 let m_staggered_grid_layout_manager__set_measured_dimension_rect_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/StaggeredGridLayoutManager", b"setMeasuredDimension", b"(Landroid/graphics/Rect;II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/StaggeredGridLayoutManager#setMeasuredDimension(android.graphics.Rect,%20int,%20int)>
 pub fn[T : @AndroidGraphics.IsRect] StaggeredGridLayoutManager::set_measured_dimension_rect_int_int(self : StaggeredGridLayoutManager, children_bounds : T, w_spec : Int, h_spec : Int) -> Unit {
-  let args = m_staggered_grid_layout_manager__set_measured_dimension_rect_int_int.borrow_args(3)
-  let held0 = children_bounds.as_rect().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, w_spec)
-  args.set_i32(2, h_spec)
-  m_staggered_grid_layout_manager__set_measured_dimension_rect_int_int.invoke_void(self.0, args)
-  m_staggered_grid_layout_manager__set_measured_dimension_rect_int_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_staggered_grid_layout_manager__set_measured_dimension_rect_int_int.invoke_void_obj_i32_i32(self.0, children_bounds.as_rect().as_jobject(), w_spec, h_spec)
 }
 
 let m_staggered_grid_layout_manager__set_orientation : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/StaggeredGridLayoutManager", b"setOrientation", b"(I)V", false)

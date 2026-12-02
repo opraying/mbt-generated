@@ -126,15 +126,7 @@ let m_client_cert_request__proceed : @JniRuntime.MemberCell = @JniRuntime.Member
 /// Proceed with the specified private key and client certificate chain.
 /// Docs: <https://developer.android.com/reference/android/webkit/ClientCertRequest#proceed(java.security.PrivateKey,%20java.security.cert.X509Certificate[])>
 pub fn[T : @JavaSecurity.IsPrivateKey] ClientCertRequest::proceed(self : ClientCertRequest, private_key : T, chain : @JniRuntime.JObjectArray[@JavaSecurityCert.X509Certificate]) -> Unit {
-  let args = m_client_cert_request__proceed.borrow_args(2)
-  let held0 = private_key.as_private_key().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = chain.as_jobject()
-  args.set_obj(1, held1)
-  m_client_cert_request__proceed.invoke_void(self.0, args)
-  m_client_cert_request__proceed.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_client_cert_request__proceed.invoke_void_obj_obj(self.0, private_key.as_private_key().as_jobject(), chain.as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] ClientCertRequest::cast(obj : T) -> ClientCertRequest? {

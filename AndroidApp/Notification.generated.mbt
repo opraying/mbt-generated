@@ -1017,13 +1017,7 @@ let m_notification__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.Membe
 /// Flatten this notification into a parcel.
 /// Docs: <https://developer.android.com/reference/android/app/Notification#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] Notification::write_to_parcel(self : Notification, parcel : T, flags : Int) -> Unit {
-  let args = m_notification__write_to_parcel.borrow_args(2)
-  let held0 = parcel.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_notification__write_to_parcel.invoke_void(self.0, args)
-  m_notification__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_notification__write_to_parcel.invoke_void_obj_i32(self.0, parcel.as_parcel().as_jobject(), flags)
 }
 
 pub fn[T : @JniRuntime.JavaObject] Notification::cast(obj : T) -> Notification? {

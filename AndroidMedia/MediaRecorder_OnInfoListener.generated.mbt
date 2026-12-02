@@ -61,14 +61,7 @@ let m_media_recorder_on_info_listener__on_info : @JniRuntime.MemberCell = @JniRu
 /// Called to indicate an info or a warning during recording.
 /// Docs: <https://developer.android.com/reference/android/media/MediaRecorder.OnInfoListener#onInfo(android.media.MediaRecorder,%20int,%20int)>
 pub fn[T : IsMediaRecorder] MediaRecorder_OnInfoListener::on_info(self : MediaRecorder_OnInfoListener, mr : T, what : Int, extra : Int) -> Unit {
-  let args = m_media_recorder_on_info_listener__on_info.borrow_args(3)
-  let held0 = mr.as_media_recorder().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, what)
-  args.set_i32(2, extra)
-  m_media_recorder_on_info_listener__on_info.invoke_void(self.0, args)
-  m_media_recorder_on_info_listener__on_info.release_args()
-  @JniRuntime.keepalive(held0)
+  m_media_recorder_on_info_listener__on_info.invoke_void_obj_i32_i32(self.0, mr.as_media_recorder().as_jobject(), what, extra)
 }
 
 pub fn[T : @JniRuntime.JavaObject] MediaRecorder_OnInfoListener::cast(obj : T) -> MediaRecorder_OnInfoListener? {

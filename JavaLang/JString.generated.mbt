@@ -137,11 +137,7 @@ let m_j_string__code_point_count : @JniRuntime.MemberCell = @JniRuntime.MemberCe
 /// Returns the number of Unicode code points in the specified text range of this `String`.
 /// Docs: <https://developer.android.com/reference/java/lang/String#codePointCount(int,%20int)>
 pub fn JString::code_point_count(self : JString, begin_index : Int, end_index : Int) -> Int {
-  let args = m_j_string__code_point_count.borrow_args(2)
-  args.set_i32(0, begin_index)
-  args.set_i32(1, end_index)
-  let value = m_j_string__code_point_count.invoke_i32(self.0, args)
-  m_j_string__code_point_count.release_args()
+  let value = m_j_string__code_point_count.invoke_i32_i32_i32(self.0, begin_index, end_index)
   value
 }
 
@@ -468,11 +464,7 @@ let m_j_string__index_of_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCe
 /// Returns the index within this string of the first occurrence of the specified character, starting the search at the specified index.
 /// Docs: <https://developer.android.com/reference/java/lang/String#indexOf(int,%20int)>
 pub fn JString::index_of_int_int(self : JString, ch : Int, from_index : Int) -> Int {
-  let args = m_j_string__index_of_int_int.borrow_args(2)
-  args.set_i32(0, ch)
-  args.set_i32(1, from_index)
-  let value = m_j_string__index_of_int_int.invoke_i32(self.0, args)
-  m_j_string__index_of_int_int.release_args()
+  let value = m_j_string__index_of_int_int.invoke_i32_i32_i32(self.0, ch, from_index)
   value
 }
 
@@ -596,11 +588,7 @@ let m_j_string__last_index_of_int_int : @JniRuntime.MemberCell = @JniRuntime.Mem
 /// Returns the index within this string of the last occurrence of the specified character, searching backward starting at the specified index.
 /// Docs: <https://developer.android.com/reference/java/lang/String#lastIndexOf(int,%20int)>
 pub fn JString::last_index_of_int_int(self : JString, ch : Int, from_index : Int) -> Int {
-  let args = m_j_string__last_index_of_int_int.borrow_args(2)
-  args.set_i32(0, ch)
-  args.set_i32(1, from_index)
-  let value = m_j_string__last_index_of_int_int.invoke_i32(self.0, args)
-  m_j_string__last_index_of_int_int.release_args()
+  let value = m_j_string__last_index_of_int_int.invoke_i32_i32_i32(self.0, ch, from_index)
   value
 }
 
@@ -939,11 +927,7 @@ let m_j_string__offset_by_code_points : @JniRuntime.MemberCell = @JniRuntime.Mem
 /// Returns the index within this `String` that is offset from the given `index` by `codePointOffset` code points.
 /// Docs: <https://developer.android.com/reference/java/lang/String#offsetByCodePoints(int,%20int)>
 pub fn JString::offset_by_code_points(self : JString, index : Int, code_point_offset : Int) -> Int {
-  let args = m_j_string__offset_by_code_points.borrow_args(2)
-  args.set_i32(0, index)
-  args.set_i32(1, code_point_offset)
-  let value = m_j_string__offset_by_code_points.invoke_i32(self.0, args)
-  m_j_string__offset_by_code_points.release_args()
+  let value = m_j_string__offset_by_code_points.invoke_i32_i32_i32(self.0, index, code_point_offset)
   value
 }
 
@@ -1001,15 +985,7 @@ let m_j_string__replace : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
 /// Replaces each substring of this string that matches the literal target sequence with the specified literal replacement sequence.
 /// Docs: <https://developer.android.com/reference/java/lang/String#replace(java.lang.CharSequence,%20java.lang.CharSequence)>
 pub fn[T0 : ToCharSequence, T1 : ToCharSequence] JString::replace(self : JString, target : T0, replacement : T1) -> String {
-  let args = m_j_string__replace.borrow_args(2)
-  let held0 = target.to_char_sequence()
-  args.set_obj(0, held0)
-  let held1 = replacement.to_char_sequence()
-  args.set_obj(1, held1)
-  let value = m_j_string__replace.invoke_string(self.0, args)
-  m_j_string__replace.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_j_string__replace.invoke_string_obj_obj(self.0, target.to_char_sequence(), replacement.to_char_sequence())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -1217,11 +1193,7 @@ let m_j_string__sub_sequence : @JniRuntime.MemberCell = @JniRuntime.MemberCell::
 /// Returns a character sequence that is a subsequence of this sequence.
 /// Docs: <https://developer.android.com/reference/java/lang/String#subSequence(int,%20int)>
 pub fn JString::sub_sequence(self : JString, begin_index : Int, end_index : Int) -> CharSequence {
-  let args = m_j_string__sub_sequence.borrow_args(2)
-  args.set_i32(0, begin_index)
-  args.set_i32(1, end_index)
-  let value = m_j_string__sub_sequence.invoke_obj(self.0, args)
-  m_j_string__sub_sequence.release_args()
+  let value = m_j_string__sub_sequence.invoke_obj_i32_i32(self.0, begin_index, end_index)
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -1249,11 +1221,7 @@ let m_j_string__substring_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell:
 /// Returns a string that is a substring of this string.
 /// Docs: <https://developer.android.com/reference/java/lang/String#substring(int,%20int)>
 pub fn JString::substring_int(self : JString, begin_index : Int, end_index : Int) -> String {
-  let args = m_j_string__substring_int.borrow_args(2)
-  args.set_i32(0, begin_index)
-  args.set_i32(1, end_index)
-  let value = m_j_string__substring_int.invoke_string(self.0, args)
-  m_j_string__substring_int.release_args()
+  let value = m_j_string__substring_int.invoke_string_i32_i32(self.0, begin_index, end_index)
   match value {
     None => {
       @JniRuntime.abort_null()

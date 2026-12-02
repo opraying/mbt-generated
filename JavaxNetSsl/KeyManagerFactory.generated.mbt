@@ -129,15 +129,7 @@ pub fn[T : IsManagerFactoryParameters] KeyManagerFactory::init(self : KeyManager
 let m_key_manager_factory__init_key_store_array_char : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"javax/net/ssl/KeyManagerFactory", b"init", b"(Ljava/security/KeyStore;[C)V", false)
 /// Docs: <https://developer.android.com/reference/javax/net/ssl/KeyManagerFactory#init(java.security.KeyStore,%20char[])>
 pub fn[T : @JavaSecurity.IsKeyStore] KeyManagerFactory::init_key_store_array_char(self : KeyManagerFactory, ks : T, password : @JniRuntime.JCharArray) -> Unit raise @JniRuntime.JniError {
-  let args = m_key_manager_factory__init_key_store_array_char.borrow_args(2)
-  let held0 = ks.as_key_store().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = password.as_jobject()
-  args.set_obj(1, held1)
-  m_key_manager_factory__init_key_store_array_char.invoke_void(self.0, args)
-  m_key_manager_factory__init_key_store_array_char.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_key_manager_factory__init_key_store_array_char.invoke_void_obj_obj(self.0, ks.as_key_store().as_jobject(), password.as_jobject())
   @JniRuntime.check_jni()
 }
 

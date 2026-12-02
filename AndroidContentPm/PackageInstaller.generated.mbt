@@ -373,15 +373,7 @@ pub fn[T : IsPackageInstaller_SessionCallback] PackageInstaller::register_sessio
 let m_package_installer__register_session_callback_handler : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/pm/PackageInstaller", b"registerSessionCallback", b"(Landroid/content/pm/PackageInstaller$SessionCallback;Landroid/os/Handler;)V", false)
 /// Docs: <https://developer.android.com/reference/android/content/pm/PackageInstaller#registerSessionCallback(android.content.pm.PackageInstaller.SessionCallback,%20android.os.Handler)>
 pub fn[T0 : IsPackageInstaller_SessionCallback, T1 : @AndroidOs.IsHandler] PackageInstaller::register_session_callback_handler(self : PackageInstaller, callback : T0, handler : T1) -> Unit {
-  let args = m_package_installer__register_session_callback_handler.borrow_args(2)
-  let held0 = callback.as_package_installer_session_callback().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = handler.as_handler().as_jobject()
-  args.set_obj(1, held1)
-  m_package_installer__register_session_callback_handler.invoke_void(self.0, args)
-  m_package_installer__register_session_callback_handler.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_package_installer__register_session_callback_handler.invoke_void_obj_obj(self.0, callback.as_package_installer_session_callback().as_jobject(), handler.as_handler().as_jobject())
 }
 
 let m_package_installer__report_unarchival_state : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/pm/PackageInstaller", b"reportUnarchivalState", b"(Landroid/content/pm/PackageInstaller$UnarchivalState;)V", false)
@@ -533,15 +525,7 @@ pub fn PackageInstaller::uninstall_versioned_package_int_intent_sender_available
 let m_package_installer__uninstall_versioned_package_intent_sender : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/pm/PackageInstaller", b"uninstall", b"(Landroid/content/pm/VersionedPackage;Landroid/content/IntentSender;)V", false)
 /// Docs: <https://developer.android.com/reference/android/content/pm/PackageInstaller#uninstall(android.content.pm.VersionedPackage,%20android.content.IntentSender)>
 pub fn[T0 : IsVersionedPackage, T1 : @AndroidContent.IsIntentSender] PackageInstaller::uninstall_versioned_package_intent_sender(self : PackageInstaller, versioned_package : T0, status_receiver : T1) -> Unit {
-  let args = m_package_installer__uninstall_versioned_package_intent_sender.borrow_args(2)
-  let held0 = versioned_package.as_versioned_package().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = status_receiver.as_intent_sender().as_jobject()
-  args.set_obj(1, held1)
-  m_package_installer__uninstall_versioned_package_intent_sender.invoke_void(self.0, args)
-  m_package_installer__uninstall_versioned_package_intent_sender.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_package_installer__uninstall_versioned_package_intent_sender.invoke_void_obj_obj(self.0, versioned_package.as_versioned_package().as_jobject(), status_receiver.as_intent_sender().as_jobject())
 }
 
 let m_package_installer__unregister_session_callback : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/pm/PackageInstaller", b"unregisterSessionCallback", b"(Landroid/content/pm/PackageInstaller$SessionCallback;)V", false)
@@ -553,28 +537,17 @@ pub fn[T : IsPackageInstaller_SessionCallback] PackageInstaller::unregister_sess
 let m_package_installer__update_session_app_icon : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/pm/PackageInstaller", b"updateSessionAppIcon", b"(ILandroid/graphics/Bitmap;)V", false)
 /// Docs: <https://developer.android.com/reference/android/content/pm/PackageInstaller#updateSessionAppIcon(int,%20android.graphics.Bitmap)>
 pub fn[T : @AndroidGraphics.IsBitmap] PackageInstaller::update_session_app_icon(self : PackageInstaller, session_id : Int, app_icon : T?) -> Unit {
-  let args = m_package_installer__update_session_app_icon.borrow_args(2)
-  args.set_i32(0, session_id)
   let held1 = match app_icon {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_bitmap().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_package_installer__update_session_app_icon.invoke_void(self.0, args)
-  m_package_installer__update_session_app_icon.release_args()
-  @JniRuntime.keepalive(held1)
+  m_package_installer__update_session_app_icon.invoke_void_i32_obj(self.0, session_id, held1)
 }
 
 let m_package_installer__update_session_app_label : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/pm/PackageInstaller", b"updateSessionAppLabel", b"(ILjava/lang/CharSequence;)V", false)
 /// Docs: <https://developer.android.com/reference/android/content/pm/PackageInstaller#updateSessionAppLabel(int,%20java.lang.CharSequence)>
 pub fn[T : @JavaLang.ToCharSequence] PackageInstaller::update_session_app_label(self : PackageInstaller, session_id : Int, app_label : T) -> Unit {
-  let args = m_package_installer__update_session_app_label.borrow_args(2)
-  args.set_i32(0, session_id)
-  let held1 = app_label.to_char_sequence()
-  args.set_obj(1, held1)
-  m_package_installer__update_session_app_label.invoke_void(self.0, args)
-  m_package_installer__update_session_app_label.release_args()
-  @JniRuntime.keepalive(held1)
+  m_package_installer__update_session_app_label.invoke_void_i32_obj(self.0, session_id, app_label.to_char_sequence())
 }
 
 let m_package_installer__wait_for_install_constraints : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/pm/PackageInstaller", b"waitForInstallConstraints", b"(Ljava/util/List;Landroid/content/pm/PackageInstaller$InstallConstraints;Landroid/content/IntentSender;J)V", false)

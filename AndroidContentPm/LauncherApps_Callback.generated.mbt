@@ -145,15 +145,7 @@ pub fn[T : @AndroidOs.IsUserHandle] LauncherApps_Callback::on_packages_available
 let m_launcher_apps_callback__on_packages_suspended : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/pm/LauncherApps$Callback", b"onPackagesSuspended", b"([Ljava/lang/String;Landroid/os/UserHandle;)V", false)
 /// Docs: <https://developer.android.com/reference/android/content/pm/LauncherApps.Callback#onPackagesSuspended(java.lang.String[],%20android.os.UserHandle)>
 pub fn[T : @AndroidOs.IsUserHandle] LauncherApps_Callback::on_packages_suspended(self : LauncherApps_Callback, package_names : @JniRuntime.JObjectArray[@JavaLang.JString], user : T) -> Unit {
-  let args = m_launcher_apps_callback__on_packages_suspended.borrow_args(2)
-  let held0 = package_names.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = user.as_user_handle().as_jobject()
-  args.set_obj(1, held1)
-  m_launcher_apps_callback__on_packages_suspended.invoke_void(self.0, args)
-  m_launcher_apps_callback__on_packages_suspended.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_launcher_apps_callback__on_packages_suspended.invoke_void_obj_obj(self.0, package_names.as_jobject(), user.as_user_handle().as_jobject())
 }
 
 let m_launcher_apps_callback__on_packages_suspended_bundle : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/pm/LauncherApps$Callback", b"onPackagesSuspended", b"([Ljava/lang/String;Landroid/os/UserHandle;Landroid/os/Bundle;)V", false)
@@ -199,15 +191,7 @@ pub fn[T : @AndroidOs.IsUserHandle] LauncherApps_Callback::on_packages_unavailab
 let m_launcher_apps_callback__on_packages_unsuspended : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/pm/LauncherApps$Callback", b"onPackagesUnsuspended", b"([Ljava/lang/String;Landroid/os/UserHandle;)V", false)
 /// Docs: <https://developer.android.com/reference/android/content/pm/LauncherApps.Callback#onPackagesUnsuspended(java.lang.String[],%20android.os.UserHandle)>
 pub fn[T : @AndroidOs.IsUserHandle] LauncherApps_Callback::on_packages_unsuspended(self : LauncherApps_Callback, package_names : @JniRuntime.JObjectArray[@JavaLang.JString], user : T) -> Unit {
-  let args = m_launcher_apps_callback__on_packages_unsuspended.borrow_args(2)
-  let held0 = package_names.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = user.as_user_handle().as_jobject()
-  args.set_obj(1, held1)
-  m_launcher_apps_callback__on_packages_unsuspended.invoke_void(self.0, args)
-  m_launcher_apps_callback__on_packages_unsuspended.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_launcher_apps_callback__on_packages_unsuspended.invoke_void_obj_obj(self.0, package_names.as_jobject(), user.as_user_handle().as_jobject())
 }
 
 let m_launcher_apps_callback__on_shortcuts_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/pm/LauncherApps$Callback", b"onShortcutsChanged", b"(Ljava/lang/String;Ljava/util/List;Landroid/os/UserHandle;)V", false)

@@ -112,13 +112,7 @@ let m_action_bar__add_tab_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell:
 /// Add a tab for use in tabbed navigation mode.
 /// Docs: <https://developer.android.com/reference/android/app/ActionBar#addTab(android.app.ActionBar.Tab,%20int)>
 pub fn[T : IsActionBar_Tab] ActionBar::add_tab_int(self : ActionBar, tab : T, position : Int) -> Unit {
-  let args = m_action_bar__add_tab_int.borrow_args(2)
-  let held0 = tab.as_action_bar_tab().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, position)
-  m_action_bar__add_tab_int.invoke_void(self.0, args)
-  m_action_bar__add_tab_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_action_bar__add_tab_int.invoke_void_obj_i32(self.0, tab.as_action_bar_tab().as_jobject(), position)
 }
 
 let m_action_bar__add_tab_int_bool : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"addTab", b"(Landroid/app/ActionBar$Tab;IZ)V", false)
@@ -332,15 +326,7 @@ let m_action_bar__set_custom_view_layout_params : @JniRuntime.MemberCell = @JniR
 /// Set the action bar into custom navigation mode, supplying a view for custom navigation.
 /// Docs: <https://developer.android.com/reference/android/app/ActionBar#setCustomView(android.view.View,%20android.app.ActionBar.LayoutParams)>
 pub fn[T0 : @AndroidView.IsView, T1 : IsActionBar_LayoutParams] ActionBar::set_custom_view_layout_params(self : ActionBar, view : T0, layout_params : T1) -> Unit {
-  let args = m_action_bar__set_custom_view_layout_params.borrow_args(2)
-  let held0 = view.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = layout_params.as_action_bar_layout_params().as_jobject()
-  args.set_obj(1, held1)
-  m_action_bar__set_custom_view_layout_params.invoke_void(self.0, args)
-  m_action_bar__set_custom_view_layout_params.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_action_bar__set_custom_view_layout_params.invoke_void_obj_obj(self.0, view.as_view().as_jobject(), layout_params.as_action_bar_layout_params().as_jobject())
 }
 
 let m_action_bar__set_display_home_as_up_enabled : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"setDisplayHomeAsUpEnabled", b"(Z)V", false)
@@ -361,11 +347,7 @@ let m_action_bar__set_display_options_int : @JniRuntime.MemberCell = @JniRuntime
 /// Set selected display options.
 /// Docs: <https://developer.android.com/reference/android/app/ActionBar#setDisplayOptions(int,%20int)>
 pub fn ActionBar::set_display_options_int(self : ActionBar, options : Int, mask : Int) -> Unit {
-  let args = m_action_bar__set_display_options_int.borrow_args(2)
-  args.set_i32(0, options)
-  args.set_i32(1, mask)
-  m_action_bar__set_display_options_int.invoke_void(self.0, args)
-  m_action_bar__set_display_options_int.release_args()
+  m_action_bar__set_display_options_int.invoke_void_i32_i32(self.0, options, mask)
 }
 
 let m_action_bar__set_display_show_custom_enabled : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"setDisplayShowCustomEnabled", b"(Z)V", false)
@@ -470,15 +452,7 @@ let m_action_bar__set_list_navigation_callbacks : @JniRuntime.MemberCell = @JniR
 /// Set the adapter and navigation callback for list navigation mode.
 /// Docs: <https://developer.android.com/reference/android/app/ActionBar#setListNavigationCallbacks(android.widget.SpinnerAdapter,%20android.app.ActionBar.OnNavigationListener)>
 pub fn[T0 : @AndroidWidget.IsSpinnerAdapter, T1 : IsActionBar_OnNavigationListener] ActionBar::set_list_navigation_callbacks(self : ActionBar, adapter : T0, callback : T1) -> Unit {
-  let args = m_action_bar__set_list_navigation_callbacks.borrow_args(2)
-  let held0 = adapter.as_spinner_adapter().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = callback.as_action_bar_on_navigation_listener().as_jobject()
-  args.set_obj(1, held1)
-  m_action_bar__set_list_navigation_callbacks.invoke_void(self.0, args)
-  m_action_bar__set_list_navigation_callbacks.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_action_bar__set_list_navigation_callbacks.invoke_void_obj_obj(self.0, adapter.as_spinner_adapter().as_jobject(), callback.as_action_bar_on_navigation_listener().as_jobject())
 }
 
 let m_action_bar__set_logo : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar", b"setLogo", b"(Landroid/graphics/drawable/Drawable;)V", false)

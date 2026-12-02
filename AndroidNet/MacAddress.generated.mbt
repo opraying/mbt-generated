@@ -312,13 +312,7 @@ let m_mac_address__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.Member
 /// Docs: <https://developer.android.com/reference/android/net/MacAddress#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] MacAddress::write_to_parcel(self : MacAddress, out : T, flags : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(28)
-  let args = m_mac_address__write_to_parcel.borrow_args(2)
-  let held0 = out.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_mac_address__write_to_parcel.invoke_void(self.0, args)
-  m_mac_address__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_mac_address__write_to_parcel.invoke_void_obj_i32(self.0, out.as_parcel().as_jobject(), flags)
 }
 pub fn MacAddress::write_to_parcel_available() -> Bool {
   @JniRuntime.api_available(28)

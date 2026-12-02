@@ -143,15 +143,7 @@ let m_linked_hash_map__get_or_default : @JniRuntime.MemberCell = @JniRuntime.Mem
 /// signature: (Ljava/lang/Object;TV;)TV;
 /// Docs: <https://developer.android.com/reference/java/util/LinkedHashMap#getOrDefault(java.lang.Object,%20java.lang.Object)>
 pub fn[K, V : @JniRuntime.JavaObject, T : @JavaLang.IsObject] LinkedHashMap::get_or_default(self : LinkedHashMap[K, V], key : T, default_value : V) -> V? {
-  let args = m_linked_hash_map__get_or_default.borrow_args(2)
-  let held0 = key.as_object().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = default_value.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_linked_hash_map__get_or_default.invoke_obj(self.0, args)
-  m_linked_hash_map__get_or_default.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_linked_hash_map__get_or_default.invoke_obj_obj_obj(self.0, key.as_object().as_jobject(), default_value.as_jobject())
   match value {
     None => None
     Some(obj) => Some(V::from_jobject(obj))
@@ -274,15 +266,7 @@ let m_linked_hash_map__put_first : @JniRuntime.MemberCell = @JniRuntime.MemberCe
 /// Docs: <https://developer.android.com/reference/java/util/LinkedHashMap#putFirst(java.lang.Object,%20java.lang.Object)>
 pub fn[K : @JniRuntime.JavaObject, V : @JniRuntime.JavaObject] LinkedHashMap::put_first(self : LinkedHashMap[K, V], k : K, v : V) -> V? raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_linked_hash_map__put_first.borrow_args(2)
-  let held0 = k.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = v.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_linked_hash_map__put_first.invoke_obj(self.0, args)
-  m_linked_hash_map__put_first.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_linked_hash_map__put_first.invoke_obj_obj_obj(self.0, k.as_jobject(), v.as_jobject())
   match value {
     None => None
     Some(obj) => Some(V::from_jobject(obj))
@@ -299,15 +283,7 @@ let m_linked_hash_map__put_last : @JniRuntime.MemberCell = @JniRuntime.MemberCel
 /// Docs: <https://developer.android.com/reference/java/util/LinkedHashMap#putLast(java.lang.Object,%20java.lang.Object)>
 pub fn[K : @JniRuntime.JavaObject, V : @JniRuntime.JavaObject] LinkedHashMap::put_last(self : LinkedHashMap[K, V], k : K, v : V) -> V? raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_linked_hash_map__put_last.borrow_args(2)
-  let held0 = k.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = v.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_linked_hash_map__put_last.invoke_obj(self.0, args)
-  m_linked_hash_map__put_last.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_linked_hash_map__put_last.invoke_obj_obj_obj(self.0, k.as_jobject(), v.as_jobject())
   match value {
     None => None
     Some(obj) => Some(V::from_jobject(obj))

@@ -228,15 +228,7 @@ let m_web_view_client__on_received_client_cert_request : @JniRuntime.MemberCell 
 /// Notify the host application to handle a SSL client certificate request.
 /// Docs: <https://developer.android.com/reference/android/webkit/WebViewClient#onReceivedClientCertRequest(android.webkit.WebView,%20android.webkit.ClientCertRequest)>
 pub fn[T0 : IsWebView, T1 : IsClientCertRequest] WebViewClient::on_received_client_cert_request(self : WebViewClient, view : T0, request : T1) -> Unit {
-  let args = m_web_view_client__on_received_client_cert_request.borrow_args(2)
-  let held0 = view.as_web_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = request.as_client_cert_request().as_jobject()
-  args.set_obj(1, held1)
-  m_web_view_client__on_received_client_cert_request.invoke_void(self.0, args)
-  m_web_view_client__on_received_client_cert_request.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_web_view_client__on_received_client_cert_request.invoke_void_obj_obj(self.0, view.as_web_view().as_jobject(), request.as_client_cert_request().as_jobject())
 }
 
 let m_web_view_client__on_received_error : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/webkit/WebViewClient", b"onReceivedError", b"(Landroid/webkit/WebView;ILjava/lang/String;Ljava/lang/String;)V", false)
@@ -419,15 +411,7 @@ let m_web_view_client__on_unhandled_key_event : @JniRuntime.MemberCell = @JniRun
 /// Notify the host application that a key was not handled by the WebView.
 /// Docs: <https://developer.android.com/reference/android/webkit/WebViewClient#onUnhandledKeyEvent(android.webkit.WebView,%20android.view.KeyEvent)>
 pub fn[T0 : IsWebView, T1 : @AndroidView.IsKeyEvent] WebViewClient::on_unhandled_key_event(self : WebViewClient, view : T0, event : T1) -> Unit {
-  let args = m_web_view_client__on_unhandled_key_event.borrow_args(2)
-  let held0 = view.as_web_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = event.as_key_event().as_jobject()
-  args.set_obj(1, held1)
-  m_web_view_client__on_unhandled_key_event.invoke_void(self.0, args)
-  m_web_view_client__on_unhandled_key_event.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_web_view_client__on_unhandled_key_event.invoke_void_obj_obj(self.0, view.as_web_view().as_jobject(), event.as_key_event().as_jobject())
 }
 
 let m_web_view_client__should_intercept_request : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/webkit/WebViewClient", b"shouldInterceptRequest", b"(Landroid/webkit/WebView;Ljava/lang/String;)Landroid/webkit/WebResourceResponse;", false)
@@ -452,15 +436,7 @@ let m_web_view_client__should_intercept_request_web_resource_request : @JniRunti
 /// Notify the host application of a resource request and allow the application to return the data.
 /// Docs: <https://developer.android.com/reference/android/webkit/WebViewClient#shouldInterceptRequest(android.webkit.WebView,%20android.webkit.WebResourceRequest)>
 pub fn[T0 : IsWebView, T1 : IsWebResourceRequest] WebViewClient::should_intercept_request_web_resource_request(self : WebViewClient, view : T0, request : T1) -> WebResourceResponse? {
-  let args = m_web_view_client__should_intercept_request_web_resource_request.borrow_args(2)
-  let held0 = view.as_web_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = request.as_web_resource_request().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_web_view_client__should_intercept_request_web_resource_request.invoke_obj(self.0, args)
-  m_web_view_client__should_intercept_request_web_resource_request.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_web_view_client__should_intercept_request_web_resource_request.invoke_obj_obj_obj(self.0, view.as_web_view().as_jobject(), request.as_web_resource_request().as_jobject())
   match value {
     None => None
     Some(obj) => Some(WebResourceResponse::from_jobject(obj))

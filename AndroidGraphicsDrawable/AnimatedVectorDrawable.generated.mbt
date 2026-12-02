@@ -291,23 +291,13 @@ pub fn[T : @AndroidGraphics.IsColorFilter] AnimatedVectorDrawable::set_color_fil
 let m_animated_vector_drawable__set_hotspot : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/AnimatedVectorDrawable", b"setHotspot", b"(FF)V", false)
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/AnimatedVectorDrawable#setHotspot(float,%20float)>
 pub fn AnimatedVectorDrawable::set_hotspot(self : AnimatedVectorDrawable, x : Float, y : Float) -> Unit {
-  let args = m_animated_vector_drawable__set_hotspot.borrow_args(2)
-  args.set_f32(0, x)
-  args.set_f32(1, y)
-  m_animated_vector_drawable__set_hotspot.invoke_void(self.0, args)
-  m_animated_vector_drawable__set_hotspot.release_args()
+  m_animated_vector_drawable__set_hotspot.invoke_void_f32_f32(self.0, x, y)
 }
 
 let m_animated_vector_drawable__set_hotspot_bounds : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/AnimatedVectorDrawable", b"setHotspotBounds", b"(IIII)V", false)
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/AnimatedVectorDrawable#setHotspotBounds(int,%20int,%20int,%20int)>
 pub fn AnimatedVectorDrawable::set_hotspot_bounds(self : AnimatedVectorDrawable, left : Int, top : Int, right : Int, bottom : Int) -> Unit {
-  let args = m_animated_vector_drawable__set_hotspot_bounds.borrow_args(4)
-  args.set_i32(0, left)
-  args.set_i32(1, top)
-  args.set_i32(2, right)
-  args.set_i32(3, bottom)
-  m_animated_vector_drawable__set_hotspot_bounds.invoke_void(self.0, args)
-  m_animated_vector_drawable__set_hotspot_bounds.release_args()
+  m_animated_vector_drawable__set_hotspot_bounds.invoke_void_i32_i32_i32_i32(self.0, left, top, right, bottom)
 }
 
 let m_animated_vector_drawable__set_tint_blend_mode : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/AnimatedVectorDrawable", b"setTintBlendMode", b"(Landroid/graphics/BlendMode;)V", false)

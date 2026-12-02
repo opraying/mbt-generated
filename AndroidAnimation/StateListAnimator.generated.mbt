@@ -65,15 +65,7 @@ pub extend StateListAnimator with @JavaLang.IsObject::{as_object}
 let m_state_list_animator__add_state : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/animation/StateListAnimator", b"addState", b"([ILandroid/animation/Animator;)V", false)
 /// Docs: <https://developer.android.com/reference/android/animation/StateListAnimator#addState(int[],%20android.animation.Animator)>
 pub fn[T : IsAnimator] StateListAnimator::add_state(self : StateListAnimator, specs : @JniRuntime.JIntArray, animator : T) -> Unit {
-  let args = m_state_list_animator__add_state.borrow_args(2)
-  let held0 = specs.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = animator.as_animator().as_jobject()
-  args.set_obj(1, held1)
-  m_state_list_animator__add_state.invoke_void(self.0, args)
-  m_state_list_animator__add_state.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_state_list_animator__add_state.invoke_void_obj_obj(self.0, specs.as_jobject(), animator.as_animator().as_jobject())
 }
 
 let m_state_list_animator__clone : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/animation/StateListAnimator", b"clone", b"()Landroid/animation/StateListAnimator;", false)

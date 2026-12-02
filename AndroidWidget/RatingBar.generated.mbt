@@ -200,11 +200,7 @@ pub fn RatingBar::num_stars(self : RatingBar) -> Int {
 let m_rating_bar__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/RatingBar", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/RatingBar#onMeasure(int,%20int)>
 pub fn RatingBar::on_measure(self : RatingBar, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_rating_bar__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_rating_bar__on_measure.invoke_void(self.0, args)
-  m_rating_bar__on_measure.release_args()
+  m_rating_bar__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_rating_bar__on_rating_bar_change_listener : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/RatingBar", b"getOnRatingBarChangeListener", b"()Landroid/widget/RatingBar$OnRatingBarChangeListener;", false)

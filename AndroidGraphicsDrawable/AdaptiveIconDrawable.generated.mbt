@@ -415,23 +415,13 @@ pub fn AdaptiveIconDrawable::set_dither(self : AdaptiveIconDrawable, dither : Bo
 let m_adaptive_icon_drawable__set_hotspot : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/AdaptiveIconDrawable", b"setHotspot", b"(FF)V", false)
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/AdaptiveIconDrawable#setHotspot(float,%20float)>
 pub fn AdaptiveIconDrawable::set_hotspot(self : AdaptiveIconDrawable, x : Float, y : Float) -> Unit {
-  let args = m_adaptive_icon_drawable__set_hotspot.borrow_args(2)
-  args.set_f32(0, x)
-  args.set_f32(1, y)
-  m_adaptive_icon_drawable__set_hotspot.invoke_void(self.0, args)
-  m_adaptive_icon_drawable__set_hotspot.release_args()
+  m_adaptive_icon_drawable__set_hotspot.invoke_void_f32_f32(self.0, x, y)
 }
 
 let m_adaptive_icon_drawable__set_hotspot_bounds : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/AdaptiveIconDrawable", b"setHotspotBounds", b"(IIII)V", false)
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/AdaptiveIconDrawable#setHotspotBounds(int,%20int,%20int,%20int)>
 pub fn AdaptiveIconDrawable::set_hotspot_bounds(self : AdaptiveIconDrawable, left : Int, top : Int, right : Int, bottom : Int) -> Unit {
-  let args = m_adaptive_icon_drawable__set_hotspot_bounds.borrow_args(4)
-  args.set_i32(0, left)
-  args.set_i32(1, top)
-  args.set_i32(2, right)
-  args.set_i32(3, bottom)
-  m_adaptive_icon_drawable__set_hotspot_bounds.invoke_void(self.0, args)
-  m_adaptive_icon_drawable__set_hotspot_bounds.release_args()
+  m_adaptive_icon_drawable__set_hotspot_bounds.invoke_void_i32_i32_i32_i32(self.0, left, top, right, bottom)
 }
 
 let m_adaptive_icon_drawable__set_opacity : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/AdaptiveIconDrawable", b"setOpacity", b"(I)V", false)
@@ -481,15 +471,7 @@ pub fn AdaptiveIconDrawable::transparent_region(self : AdaptiveIconDrawable) -> 
 let m_adaptive_icon_drawable__unschedule_drawable : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/AdaptiveIconDrawable", b"unscheduleDrawable", b"(Landroid/graphics/drawable/Drawable;Ljava/lang/Runnable;)V", false)
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/AdaptiveIconDrawable#unscheduleDrawable(android.graphics.drawable.Drawable,%20java.lang.Runnable)>
 pub fn[T0 : IsDrawable, T1 : @JavaLang.IsRunnable] AdaptiveIconDrawable::unschedule_drawable(self : AdaptiveIconDrawable, who : T0, what : T1) -> Unit {
-  let args = m_adaptive_icon_drawable__unschedule_drawable.borrow_args(2)
-  let held0 = who.as_drawable().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = what.as_runnable().as_jobject()
-  args.set_obj(1, held1)
-  m_adaptive_icon_drawable__unschedule_drawable.invoke_void(self.0, args)
-  m_adaptive_icon_drawable__unschedule_drawable.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_adaptive_icon_drawable__unschedule_drawable.invoke_void_obj_obj(self.0, who.as_drawable().as_jobject(), what.as_runnable().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] AdaptiveIconDrawable::cast(obj : T) -> AdaptiveIconDrawable? {

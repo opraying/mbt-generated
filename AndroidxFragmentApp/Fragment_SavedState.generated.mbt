@@ -83,13 +83,7 @@ pub fn Fragment_SavedState::describe_contents(self : Fragment_SavedState) -> Int
 let m_fragment_saved_state__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/fragment/app/Fragment$SavedState", b"writeToParcel", b"(Landroid/os/Parcel;I)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/fragment/app/Fragment.SavedState#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] Fragment_SavedState::write_to_parcel(self : Fragment_SavedState, dest : T, flags : Int) -> Unit {
-  let args = m_fragment_saved_state__write_to_parcel.borrow_args(2)
-  let held0 = dest.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_fragment_saved_state__write_to_parcel.invoke_void(self.0, args)
-  m_fragment_saved_state__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_fragment_saved_state__write_to_parcel.invoke_void_obj_i32(self.0, dest.as_parcel().as_jobject(), flags)
 }
 
 pub fn[T : @JniRuntime.JavaObject] Fragment_SavedState::cast(obj : T) -> Fragment_SavedState? {

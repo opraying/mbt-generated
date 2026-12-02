@@ -128,45 +128,21 @@ let m_fragment_manager_fragment_lifecycle_callbacks__on_fragment_destroyed : @Jn
 /// Called after the fragment has returned from the FragmentManager's call to `Fragment#onDestroy()`.
 /// Docs: <https://developer.android.com/reference/androidx/fragment/app/FragmentManager.FragmentLifecycleCallbacks#onFragmentDestroyed(androidx.fragment.app.FragmentManager,%20androidx.fragment.app.Fragment)>
 pub fn[T0 : IsFragmentManager, T1 : IsFragment] FragmentManager_FragmentLifecycleCallbacks::on_fragment_destroyed(self : FragmentManager_FragmentLifecycleCallbacks, fm : T0, f : T1) -> Unit {
-  let args = m_fragment_manager_fragment_lifecycle_callbacks__on_fragment_destroyed.borrow_args(2)
-  let held0 = fm.as_fragment_manager().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = f.as_fragment().as_jobject()
-  args.set_obj(1, held1)
-  m_fragment_manager_fragment_lifecycle_callbacks__on_fragment_destroyed.invoke_void(self.0, args)
-  m_fragment_manager_fragment_lifecycle_callbacks__on_fragment_destroyed.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_fragment_manager_fragment_lifecycle_callbacks__on_fragment_destroyed.invoke_void_obj_obj(self.0, fm.as_fragment_manager().as_jobject(), f.as_fragment().as_jobject())
 }
 
 let m_fragment_manager_fragment_lifecycle_callbacks__on_fragment_detached : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/fragment/app/FragmentManager$FragmentLifecycleCallbacks", b"onFragmentDetached", b"(Landroidx/fragment/app/FragmentManager;Landroidx/fragment/app/Fragment;)V", false)
 /// Called after the fragment has returned from the FragmentManager's call to `Fragment#onDetach()`.
 /// Docs: <https://developer.android.com/reference/androidx/fragment/app/FragmentManager.FragmentLifecycleCallbacks#onFragmentDetached(androidx.fragment.app.FragmentManager,%20androidx.fragment.app.Fragment)>
 pub fn[T0 : IsFragmentManager, T1 : IsFragment] FragmentManager_FragmentLifecycleCallbacks::on_fragment_detached(self : FragmentManager_FragmentLifecycleCallbacks, fm : T0, f : T1) -> Unit {
-  let args = m_fragment_manager_fragment_lifecycle_callbacks__on_fragment_detached.borrow_args(2)
-  let held0 = fm.as_fragment_manager().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = f.as_fragment().as_jobject()
-  args.set_obj(1, held1)
-  m_fragment_manager_fragment_lifecycle_callbacks__on_fragment_detached.invoke_void(self.0, args)
-  m_fragment_manager_fragment_lifecycle_callbacks__on_fragment_detached.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_fragment_manager_fragment_lifecycle_callbacks__on_fragment_detached.invoke_void_obj_obj(self.0, fm.as_fragment_manager().as_jobject(), f.as_fragment().as_jobject())
 }
 
 let m_fragment_manager_fragment_lifecycle_callbacks__on_fragment_paused : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/fragment/app/FragmentManager$FragmentLifecycleCallbacks", b"onFragmentPaused", b"(Landroidx/fragment/app/FragmentManager;Landroidx/fragment/app/Fragment;)V", false)
 /// Called after the fragment has returned from the FragmentManager's call to `Fragment#onPause()`.
 /// Docs: <https://developer.android.com/reference/androidx/fragment/app/FragmentManager.FragmentLifecycleCallbacks#onFragmentPaused(androidx.fragment.app.FragmentManager,%20androidx.fragment.app.Fragment)>
 pub fn[T0 : IsFragmentManager, T1 : IsFragment] FragmentManager_FragmentLifecycleCallbacks::on_fragment_paused(self : FragmentManager_FragmentLifecycleCallbacks, fm : T0, f : T1) -> Unit {
-  let args = m_fragment_manager_fragment_lifecycle_callbacks__on_fragment_paused.borrow_args(2)
-  let held0 = fm.as_fragment_manager().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = f.as_fragment().as_jobject()
-  args.set_obj(1, held1)
-  m_fragment_manager_fragment_lifecycle_callbacks__on_fragment_paused.invoke_void(self.0, args)
-  m_fragment_manager_fragment_lifecycle_callbacks__on_fragment_paused.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_fragment_manager_fragment_lifecycle_callbacks__on_fragment_paused.invoke_void_obj_obj(self.0, fm.as_fragment_manager().as_jobject(), f.as_fragment().as_jobject())
 }
 
 let m_fragment_manager_fragment_lifecycle_callbacks__on_fragment_pre_attached : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/fragment/app/FragmentManager$FragmentLifecycleCallbacks", b"onFragmentPreAttached", b"(Landroidx/fragment/app/FragmentManager;Landroidx/fragment/app/Fragment;Landroid/content/Context;)V", false)
@@ -209,15 +185,7 @@ let m_fragment_manager_fragment_lifecycle_callbacks__on_fragment_resumed : @JniR
 /// Called after the fragment has returned from the FragmentManager's call to `Fragment#onResume()`.
 /// Docs: <https://developer.android.com/reference/androidx/fragment/app/FragmentManager.FragmentLifecycleCallbacks#onFragmentResumed(androidx.fragment.app.FragmentManager,%20androidx.fragment.app.Fragment)>
 pub fn[T0 : IsFragmentManager, T1 : IsFragment] FragmentManager_FragmentLifecycleCallbacks::on_fragment_resumed(self : FragmentManager_FragmentLifecycleCallbacks, fm : T0, f : T1) -> Unit {
-  let args = m_fragment_manager_fragment_lifecycle_callbacks__on_fragment_resumed.borrow_args(2)
-  let held0 = fm.as_fragment_manager().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = f.as_fragment().as_jobject()
-  args.set_obj(1, held1)
-  m_fragment_manager_fragment_lifecycle_callbacks__on_fragment_resumed.invoke_void(self.0, args)
-  m_fragment_manager_fragment_lifecycle_callbacks__on_fragment_resumed.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_fragment_manager_fragment_lifecycle_callbacks__on_fragment_resumed.invoke_void_obj_obj(self.0, fm.as_fragment_manager().as_jobject(), f.as_fragment().as_jobject())
 }
 
 let m_fragment_manager_fragment_lifecycle_callbacks__on_fragment_save_instance_state : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/fragment/app/FragmentManager$FragmentLifecycleCallbacks", b"onFragmentSaveInstanceState", b"(Landroidx/fragment/app/FragmentManager;Landroidx/fragment/app/Fragment;Landroid/os/Bundle;)V", false)
@@ -242,30 +210,14 @@ let m_fragment_manager_fragment_lifecycle_callbacks__on_fragment_started : @JniR
 /// Called after the fragment has returned from the FragmentManager's call to `Fragment#onStart()`.
 /// Docs: <https://developer.android.com/reference/androidx/fragment/app/FragmentManager.FragmentLifecycleCallbacks#onFragmentStarted(androidx.fragment.app.FragmentManager,%20androidx.fragment.app.Fragment)>
 pub fn[T0 : IsFragmentManager, T1 : IsFragment] FragmentManager_FragmentLifecycleCallbacks::on_fragment_started(self : FragmentManager_FragmentLifecycleCallbacks, fm : T0, f : T1) -> Unit {
-  let args = m_fragment_manager_fragment_lifecycle_callbacks__on_fragment_started.borrow_args(2)
-  let held0 = fm.as_fragment_manager().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = f.as_fragment().as_jobject()
-  args.set_obj(1, held1)
-  m_fragment_manager_fragment_lifecycle_callbacks__on_fragment_started.invoke_void(self.0, args)
-  m_fragment_manager_fragment_lifecycle_callbacks__on_fragment_started.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_fragment_manager_fragment_lifecycle_callbacks__on_fragment_started.invoke_void_obj_obj(self.0, fm.as_fragment_manager().as_jobject(), f.as_fragment().as_jobject())
 }
 
 let m_fragment_manager_fragment_lifecycle_callbacks__on_fragment_stopped : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/fragment/app/FragmentManager$FragmentLifecycleCallbacks", b"onFragmentStopped", b"(Landroidx/fragment/app/FragmentManager;Landroidx/fragment/app/Fragment;)V", false)
 /// Called after the fragment has returned from the FragmentManager's call to `Fragment#onStop()`.
 /// Docs: <https://developer.android.com/reference/androidx/fragment/app/FragmentManager.FragmentLifecycleCallbacks#onFragmentStopped(androidx.fragment.app.FragmentManager,%20androidx.fragment.app.Fragment)>
 pub fn[T0 : IsFragmentManager, T1 : IsFragment] FragmentManager_FragmentLifecycleCallbacks::on_fragment_stopped(self : FragmentManager_FragmentLifecycleCallbacks, fm : T0, f : T1) -> Unit {
-  let args = m_fragment_manager_fragment_lifecycle_callbacks__on_fragment_stopped.borrow_args(2)
-  let held0 = fm.as_fragment_manager().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = f.as_fragment().as_jobject()
-  args.set_obj(1, held1)
-  m_fragment_manager_fragment_lifecycle_callbacks__on_fragment_stopped.invoke_void(self.0, args)
-  m_fragment_manager_fragment_lifecycle_callbacks__on_fragment_stopped.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_fragment_manager_fragment_lifecycle_callbacks__on_fragment_stopped.invoke_void_obj_obj(self.0, fm.as_fragment_manager().as_jobject(), f.as_fragment().as_jobject())
 }
 
 let m_fragment_manager_fragment_lifecycle_callbacks__on_fragment_view_created : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/fragment/app/FragmentManager$FragmentLifecycleCallbacks", b"onFragmentViewCreated", b"(Landroidx/fragment/app/FragmentManager;Landroidx/fragment/app/Fragment;Landroid/view/View;Landroid/os/Bundle;)V", false)
@@ -293,15 +245,7 @@ let m_fragment_manager_fragment_lifecycle_callbacks__on_fragment_view_destroyed 
 /// Called after the fragment has returned from the FragmentManager's call to `Fragment#onDestroyView()`.
 /// Docs: <https://developer.android.com/reference/androidx/fragment/app/FragmentManager.FragmentLifecycleCallbacks#onFragmentViewDestroyed(androidx.fragment.app.FragmentManager,%20androidx.fragment.app.Fragment)>
 pub fn[T0 : IsFragmentManager, T1 : IsFragment] FragmentManager_FragmentLifecycleCallbacks::on_fragment_view_destroyed(self : FragmentManager_FragmentLifecycleCallbacks, fm : T0, f : T1) -> Unit {
-  let args = m_fragment_manager_fragment_lifecycle_callbacks__on_fragment_view_destroyed.borrow_args(2)
-  let held0 = fm.as_fragment_manager().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = f.as_fragment().as_jobject()
-  args.set_obj(1, held1)
-  m_fragment_manager_fragment_lifecycle_callbacks__on_fragment_view_destroyed.invoke_void(self.0, args)
-  m_fragment_manager_fragment_lifecycle_callbacks__on_fragment_view_destroyed.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_fragment_manager_fragment_lifecycle_callbacks__on_fragment_view_destroyed.invoke_void_obj_obj(self.0, fm.as_fragment_manager().as_jobject(), f.as_fragment().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] FragmentManager_FragmentLifecycleCallbacks::cast(obj : T) -> FragmentManager_FragmentLifecycleCallbacks? {

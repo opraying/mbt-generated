@@ -60,13 +60,7 @@ let m_multi_auto_complete_text_view_tokenizer__find_token_end : @JniRuntime.Memb
 /// Returns the end of the token (minus trailing punctuation) that begins at offset cursor within text.
 /// Docs: <https://developer.android.com/reference/android/widget/MultiAutoCompleteTextView.Tokenizer#findTokenEnd(java.lang.CharSequence,%20int)>
 pub fn[T : @JavaLang.ToCharSequence] MultiAutoCompleteTextView_Tokenizer::find_token_end(self : MultiAutoCompleteTextView_Tokenizer, text : T, cursor : Int) -> Int {
-  let args = m_multi_auto_complete_text_view_tokenizer__find_token_end.borrow_args(2)
-  let held0 = text.to_char_sequence()
-  args.set_obj(0, held0)
-  args.set_i32(1, cursor)
-  let value = m_multi_auto_complete_text_view_tokenizer__find_token_end.invoke_i32(self.0, args)
-  m_multi_auto_complete_text_view_tokenizer__find_token_end.release_args()
-  @JniRuntime.keepalive(held0)
+  let value = m_multi_auto_complete_text_view_tokenizer__find_token_end.invoke_i32_obj_i32(self.0, text.to_char_sequence(), cursor)
   value
 }
 
@@ -74,13 +68,7 @@ let m_multi_auto_complete_text_view_tokenizer__find_token_start : @JniRuntime.Me
 /// Returns the start of the token that ends at offset cursor within text.
 /// Docs: <https://developer.android.com/reference/android/widget/MultiAutoCompleteTextView.Tokenizer#findTokenStart(java.lang.CharSequence,%20int)>
 pub fn[T : @JavaLang.ToCharSequence] MultiAutoCompleteTextView_Tokenizer::find_token_start(self : MultiAutoCompleteTextView_Tokenizer, text : T, cursor : Int) -> Int {
-  let args = m_multi_auto_complete_text_view_tokenizer__find_token_start.borrow_args(2)
-  let held0 = text.to_char_sequence()
-  args.set_obj(0, held0)
-  args.set_i32(1, cursor)
-  let value = m_multi_auto_complete_text_view_tokenizer__find_token_start.invoke_i32(self.0, args)
-  m_multi_auto_complete_text_view_tokenizer__find_token_start.release_args()
-  @JniRuntime.keepalive(held0)
+  let value = m_multi_auto_complete_text_view_tokenizer__find_token_start.invoke_i32_obj_i32(self.0, text.to_char_sequence(), cursor)
   value
 }
 

@@ -109,29 +109,13 @@ pub fn RecyclerView_ItemDecoration::new() -> RecyclerView_ItemDecoration {
 let m_recycler_view_item_decoration__on_draw : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView$ItemDecoration", b"onDraw", b"(Landroid/graphics/Canvas;Landroidx/recyclerview/widget/RecyclerView;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.ItemDecoration#onDraw(android.graphics.Canvas,%20androidx.recyclerview.widget.RecyclerView)>
 pub fn[T0 : @AndroidGraphics.IsCanvas, T1 : IsRecyclerView] RecyclerView_ItemDecoration::on_draw(self : RecyclerView_ItemDecoration, c : T0, parent : T1) -> Unit {
-  let args = m_recycler_view_item_decoration__on_draw.borrow_args(2)
-  let held0 = c.as_canvas().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = parent.as_recycler_view().as_jobject()
-  args.set_obj(1, held1)
-  m_recycler_view_item_decoration__on_draw.invoke_void(self.0, args)
-  m_recycler_view_item_decoration__on_draw.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_recycler_view_item_decoration__on_draw.invoke_void_obj_obj(self.0, c.as_canvas().as_jobject(), parent.as_recycler_view().as_jobject())
 }
 
 let m_recycler_view_item_decoration__on_draw_over : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView$ItemDecoration", b"onDrawOver", b"(Landroid/graphics/Canvas;Landroidx/recyclerview/widget/RecyclerView;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.ItemDecoration#onDrawOver(android.graphics.Canvas,%20androidx.recyclerview.widget.RecyclerView)>
 pub fn[T0 : @AndroidGraphics.IsCanvas, T1 : IsRecyclerView] RecyclerView_ItemDecoration::on_draw_over(self : RecyclerView_ItemDecoration, c : T0, parent : T1) -> Unit {
-  let args = m_recycler_view_item_decoration__on_draw_over.borrow_args(2)
-  let held0 = c.as_canvas().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = parent.as_recycler_view().as_jobject()
-  args.set_obj(1, held1)
-  m_recycler_view_item_decoration__on_draw_over.invoke_void(self.0, args)
-  m_recycler_view_item_decoration__on_draw_over.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_recycler_view_item_decoration__on_draw_over.invoke_void_obj_obj(self.0, c.as_canvas().as_jobject(), parent.as_recycler_view().as_jobject())
 }
 
 let m_recycler_view_item_decoration__on_draw_over_state : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView$ItemDecoration", b"onDrawOver", b"(Landroid/graphics/Canvas;Landroidx/recyclerview/widget/RecyclerView;Landroidx/recyclerview/widget/RecyclerView$State;)V", false)

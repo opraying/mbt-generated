@@ -306,15 +306,7 @@ let m_package_installer_session__request_user_preapproval : @JniRuntime.MemberCe
 /// Docs: <https://developer.android.com/reference/android/content/pm/PackageInstaller.Session#requestUserPreapproval(android.content.pm.PackageInstaller.PreapprovalDetails,%20android.content.IntentSender)>
 pub fn[T0 : IsPackageInstaller_PreapprovalDetails, T1 : @AndroidContent.IsIntentSender] PackageInstaller_Session::request_user_preapproval(self : PackageInstaller_Session, details : T0, status_receiver : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(34)
-  let args = m_package_installer_session__request_user_preapproval.borrow_args(2)
-  let held0 = details.as_package_installer_preapproval_details().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = status_receiver.as_intent_sender().as_jobject()
-  args.set_obj(1, held1)
-  m_package_installer_session__request_user_preapproval.invoke_void(self.0, args)
-  m_package_installer_session__request_user_preapproval.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_package_installer_session__request_user_preapproval.invoke_void_obj_obj(self.0, details.as_package_installer_preapproval_details().as_jobject(), status_receiver.as_intent_sender().as_jobject())
 }
 pub fn PackageInstaller_Session::request_user_preapproval_available() -> Bool {
   @JniRuntime.api_available(34)

@@ -193,13 +193,7 @@ let m_fragment_transaction__add_int_fragment : @JniRuntime.MemberCell = @JniRunt
 /// Calls `#add(int, Fragment, String)` with a null tag.
 /// Docs: <https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction#add(int,%20androidx.fragment.app.Fragment)>
 pub fn[T : IsFragment] FragmentTransaction::add_int_fragment(self : FragmentTransaction, container_view_id : Int, fragment : T) -> FragmentTransaction {
-  let args = m_fragment_transaction__add_int_fragment.borrow_args(2)
-  args.set_i32(0, container_view_id)
-  let held1 = fragment.as_fragment().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_fragment_transaction__add_int_fragment.invoke_obj(self.0, args)
-  m_fragment_transaction__add_int_fragment.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_fragment_transaction__add_int_fragment.invoke_obj_i32_obj(self.0, container_view_id, fragment.as_fragment().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -426,13 +420,7 @@ let m_fragment_transaction__replace : @JniRuntime.MemberCell = @JniRuntime.Membe
 /// Calls `#replace(int, Fragment, String)` with a null tag.
 /// Docs: <https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction#replace(int,%20androidx.fragment.app.Fragment)>
 pub fn[T : IsFragment] FragmentTransaction::replace(self : FragmentTransaction, container_view_id : Int, fragment : T) -> FragmentTransaction {
-  let args = m_fragment_transaction__replace.borrow_args(2)
-  args.set_i32(0, container_view_id)
-  let held1 = fragment.as_fragment().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_fragment_transaction__replace.invoke_obj(self.0, args)
-  m_fragment_transaction__replace.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_fragment_transaction__replace.invoke_obj_i32_obj(self.0, container_view_id, fragment.as_fragment().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -607,11 +595,7 @@ let m_fragment_transaction__set_custom_animations : @JniRuntime.MemberCell = @Jn
 /// Set specific animation resources to run for the fragments that are entering and exiting in this transaction.
 /// Docs: <https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction#setCustomAnimations(int,%20int)>
 pub fn FragmentTransaction::set_custom_animations(self : FragmentTransaction, enter : Int, exit : Int) -> FragmentTransaction {
-  let args = m_fragment_transaction__set_custom_animations.borrow_args(2)
-  args.set_i32(0, enter)
-  args.set_i32(1, exit)
-  let value = m_fragment_transaction__set_custom_animations.invoke_obj(self.0, args)
-  m_fragment_transaction__set_custom_animations.release_args()
+  let value = m_fragment_transaction__set_custom_animations.invoke_obj_i32_i32(self.0, enter, exit)
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -645,15 +629,7 @@ let m_fragment_transaction__set_max_lifecycle : @JniRuntime.MemberCell = @JniRun
 /// Set a ceiling for the state of an active fragment in this FragmentManager.
 /// Docs: <https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction#setMaxLifecycle(androidx.fragment.app.Fragment,%20androidx.lifecycle.Lifecycle.State)>
 pub fn[T0 : IsFragment, T1 : @AndroidxLifecycle.IsLifecycle_State] FragmentTransaction::set_max_lifecycle(self : FragmentTransaction, fragment : T0, state : T1) -> FragmentTransaction {
-  let args = m_fragment_transaction__set_max_lifecycle.borrow_args(2)
-  let held0 = fragment.as_fragment().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = state.as_lifecycle_state().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_fragment_transaction__set_max_lifecycle.invoke_obj(self.0, args)
-  m_fragment_transaction__set_max_lifecycle.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_fragment_transaction__set_max_lifecycle.invoke_obj_obj_obj(self.0, fragment.as_fragment().as_jobject(), state.as_lifecycle_state().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()

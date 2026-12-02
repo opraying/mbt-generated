@@ -231,13 +231,7 @@ pub fn[T : IsAnimation] LayoutAnimationController::set_animation(self : LayoutAn
 let m_layout_animation_controller__set_animation_context_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/animation/LayoutAnimationController", b"setAnimation", b"(Landroid/content/Context;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/animation/LayoutAnimationController#setAnimation(android.content.Context,%20int)>
 pub fn[T : @AndroidContent.IsContext] LayoutAnimationController::set_animation_context_int(self : LayoutAnimationController, context : T, resource_id : Int) -> Unit {
-  let args = m_layout_animation_controller__set_animation_context_int.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, resource_id)
-  m_layout_animation_controller__set_animation_context_int.invoke_void(self.0, args)
-  m_layout_animation_controller__set_animation_context_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_layout_animation_controller__set_animation_context_int.invoke_void_obj_i32(self.0, context.as_context().as_jobject(), resource_id)
 }
 
 let m_layout_animation_controller__set_delay : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/animation/LayoutAnimationController", b"setDelay", b"(F)V", false)
@@ -255,13 +249,7 @@ pub fn[T : IsInterpolator] LayoutAnimationController::set_interpolator(self : La
 let m_layout_animation_controller__set_interpolator_context_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/animation/LayoutAnimationController", b"setInterpolator", b"(Landroid/content/Context;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/animation/LayoutAnimationController#setInterpolator(android.content.Context,%20int)>
 pub fn[T : @AndroidContent.IsContext] LayoutAnimationController::set_interpolator_context_int(self : LayoutAnimationController, context : T, resource_id : Int) -> Unit {
-  let args = m_layout_animation_controller__set_interpolator_context_int.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, resource_id)
-  m_layout_animation_controller__set_interpolator_context_int.invoke_void(self.0, args)
-  m_layout_animation_controller__set_interpolator_context_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_layout_animation_controller__set_interpolator_context_int.invoke_void_obj_i32(self.0, context.as_context().as_jobject(), resource_id)
 }
 
 let m_layout_animation_controller__set_order : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/animation/LayoutAnimationController", b"setOrder", b"(I)V", false)

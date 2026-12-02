@@ -206,13 +206,7 @@ let m_int_buffer__get_int_array_int : @JniRuntime.MemberCell = @JniRuntime.Membe
 /// Docs: <https://developer.android.com/reference/java/nio/IntBuffer#get(int,%20int[])>
 pub fn IntBuffer::get_int_array_int(self : IntBuffer, index : Int, dst : @JniRuntime.JIntArray) -> IntBuffer? raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_int_buffer__get_int_array_int.borrow_args(2)
-  args.set_i32(0, index)
-  let held1 = dst.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_int_buffer__get_int_array_int.invoke_obj(self.0, args)
-  m_int_buffer__get_int_array_int.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_int_buffer__get_int_array_int.invoke_obj_i32_obj(self.0, index, dst.as_jobject())
   match value {
     None => None
     Some(obj) => Some(IntBuffer::from_jobject(obj))
@@ -370,13 +364,7 @@ let m_int_buffer__put_int_array_int : @JniRuntime.MemberCell = @JniRuntime.Membe
 /// Docs: <https://developer.android.com/reference/java/nio/IntBuffer#put(int,%20int[])>
 pub fn IntBuffer::put_int_array_int(self : IntBuffer, index : Int, src : @JniRuntime.JIntArray) -> IntBuffer? raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_int_buffer__put_int_array_int.borrow_args(2)
-  args.set_i32(0, index)
-  let held1 = src.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_int_buffer__put_int_array_int.invoke_obj(self.0, args)
-  m_int_buffer__put_int_array_int.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_int_buffer__put_int_array_int.invoke_obj_i32_obj(self.0, index, src.as_jobject())
   match value {
     None => None
     Some(obj) => Some(IntBuffer::from_jobject(obj))
@@ -412,11 +400,7 @@ pub fn IntBuffer::put_int_array_int_int_int_available() -> Bool {
 let m_int_buffer__put_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/nio/IntBuffer", b"put", b"(II)Ljava/nio/IntBuffer;", false)
 /// Docs: <https://developer.android.com/reference/java/nio/IntBuffer#put(int,%20int)>
 pub fn IntBuffer::put_int_int(self : IntBuffer, key : Int, value : Int) -> IntBuffer? {
-  let args = m_int_buffer__put_int_int.borrow_args(2)
-  args.set_i32(0, key)
-  args.set_i32(1, value)
-  let value = m_int_buffer__put_int_int.invoke_obj(self.0, args)
-  m_int_buffer__put_int_int.release_args()
+  let value = m_int_buffer__put_int_int.invoke_obj_i32_i32(self.0, key, value)
   match value {
     None => None
     Some(obj) => Some(IntBuffer::from_jobject(obj))
@@ -481,11 +465,7 @@ let m_int_buffer__slice_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCel
 /// Docs: <https://developer.android.com/reference/java/nio/IntBuffer#slice(int,%20int)>
 pub fn IntBuffer::slice_int_int(self : IntBuffer, arg0 : Int, arg1 : Int) -> IntBuffer? raise @JniRuntime.JniError {
   @JniRuntime.require_api(34)
-  let args = m_int_buffer__slice_int_int.borrow_args(2)
-  args.set_i32(0, arg0)
-  args.set_i32(1, arg1)
-  let value = m_int_buffer__slice_int_int.invoke_obj(self.0, args)
-  m_int_buffer__slice_int_int.release_args()
+  let value = m_int_buffer__slice_int_int.invoke_obj_i32_i32(self.0, arg0, arg1)
   match value {
     None => None
     Some(obj) => Some(IntBuffer::from_jobject(obj))

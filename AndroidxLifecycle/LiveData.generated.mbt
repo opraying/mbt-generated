@@ -116,15 +116,7 @@ let m_live_data__observe : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make
 /// signature: (Landroidx/lifecycle/LifecycleOwner;Landroidx/lifecycle/Observer<-TT;>;)V
 /// Docs: <https://developer.android.com/reference/androidx/lifecycle/LiveData#observe(androidx.lifecycle.LifecycleOwner,%20androidx.lifecycle.Observer)>
 pub fn[T, T0 : IsLifecycleOwner, T1 : IsObserver] LiveData::observe(self : LiveData[T], owner : T0, observer : T1) -> Unit {
-  let args = m_live_data__observe.borrow_args(2)
-  let held0 = owner.as_lifecycle_owner().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = observer.as_observer().as_jobject()
-  args.set_obj(1, held1)
-  m_live_data__observe.invoke_void(self.0, args)
-  m_live_data__observe.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_live_data__observe.invoke_void_obj_obj(self.0, owner.as_lifecycle_owner().as_jobject(), observer.as_observer().as_jobject())
 }
 
 let m_live_data__observe_forever : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/lifecycle/LiveData", b"observeForever", b"(Landroidx/lifecycle/Observer;)V", false)

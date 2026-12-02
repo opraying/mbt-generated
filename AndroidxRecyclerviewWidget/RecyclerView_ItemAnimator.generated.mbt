@@ -301,15 +301,7 @@ let m_recycler_view_item_animator__record_post_layout_information : @JniRuntime.
 /// Called by the RecyclerView after the layout is complete.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.ItemAnimator#recordPostLayoutInformation(androidx.recyclerview.widget.RecyclerView.State,%20androidx.recyclerview.widget.RecyclerView.ViewHolder)>
 pub fn[T0 : IsRecyclerView_State, T1 : IsRecyclerView_ViewHolder] RecyclerView_ItemAnimator::record_post_layout_information(self : RecyclerView_ItemAnimator, state : T0, view_holder : T1) -> RecyclerView_ItemAnimator_ItemHolderInfo {
-  let args = m_recycler_view_item_animator__record_post_layout_information.borrow_args(2)
-  let held0 = state.as_recycler_view_state().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = view_holder.as_recycler_view_view_holder().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_recycler_view_item_animator__record_post_layout_information.invoke_obj(self.0, args)
-  m_recycler_view_item_animator__record_post_layout_information.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_recycler_view_item_animator__record_post_layout_information.invoke_obj_obj_obj(self.0, state.as_recycler_view_state().as_jobject(), view_holder.as_recycler_view_view_holder().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()

@@ -181,15 +181,7 @@ let m_audio_focus_request_builder__set_on_audio_focus_change_listener_handler : 
 /// Sets the listener called when audio focus changes after being requested with `AudioManager#requestAudioFocus(AudioFocusRequest)`, and until being abandoned with `AudioManager#abandonAudioFocusRequest(AudioFocusRequest)`.
 /// Docs: <https://developer.android.com/reference/android/media/AudioFocusRequest.Builder#setOnAudioFocusChangeListener(android.media.AudioManager.OnAudioFocusChangeListener,%20android.os.Handler)>
 pub fn[T0 : IsAudioManager_OnAudioFocusChangeListener, T1 : @AndroidOs.IsHandler] AudioFocusRequest_Builder::set_on_audio_focus_change_listener_handler(self : AudioFocusRequest_Builder, listener : T0, handler : T1) -> AudioFocusRequest_Builder {
-  let args = m_audio_focus_request_builder__set_on_audio_focus_change_listener_handler.borrow_args(2)
-  let held0 = listener.as_audio_manager_on_audio_focus_change_listener().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = handler.as_handler().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_audio_focus_request_builder__set_on_audio_focus_change_listener_handler.invoke_obj(self.0, args)
-  m_audio_focus_request_builder__set_on_audio_focus_change_listener_handler.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_audio_focus_request_builder__set_on_audio_focus_change_listener_handler.invoke_obj_obj_obj(self.0, listener.as_audio_manager_on_audio_focus_change_listener().as_jobject(), handler.as_handler().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()

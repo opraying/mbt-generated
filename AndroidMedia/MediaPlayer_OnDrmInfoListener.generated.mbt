@@ -61,15 +61,7 @@ let m_media_player_on_drm_info_listener__on_drm_info : @JniRuntime.MemberCell = 
 /// Called to indicate DRM info is available
 /// Docs: <https://developer.android.com/reference/android/media/MediaPlayer.OnDrmInfoListener#onDrmInfo(android.media.MediaPlayer,%20android.media.MediaPlayer.DrmInfo)>
 pub fn[T0 : IsMediaPlayer, T1 : IsMediaPlayer_DrmInfo] MediaPlayer_OnDrmInfoListener::on_drm_info(self : MediaPlayer_OnDrmInfoListener, mp : T0, drm_info : T1) -> Unit {
-  let args = m_media_player_on_drm_info_listener__on_drm_info.borrow_args(2)
-  let held0 = mp.as_media_player().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = drm_info.as_media_player_drm_info().as_jobject()
-  args.set_obj(1, held1)
-  m_media_player_on_drm_info_listener__on_drm_info.invoke_void(self.0, args)
-  m_media_player_on_drm_info_listener__on_drm_info.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_player_on_drm_info_listener__on_drm_info.invoke_void_obj_obj(self.0, mp.as_media_player().as_jobject(), drm_info.as_media_player_drm_info().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] MediaPlayer_OnDrmInfoListener::cast(obj : T) -> MediaPlayer_OnDrmInfoListener? {

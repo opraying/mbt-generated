@@ -219,15 +219,7 @@ pub fn[T : IsKeyStore_LoadStoreParameter] KeyStoreSpi::engine_load(self : KeySto
 let m_key_store_spi__engine_load_input_stream_array_char : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/security/KeyStoreSpi", b"engineLoad", b"(Ljava/io/InputStream;[C)V", false)
 /// Docs: <https://developer.android.com/reference/java/security/KeyStoreSpi#engineLoad(java.io.InputStream,%20char[])>
 pub fn KeyStoreSpi::engine_load_input_stream_array_char(self : KeyStoreSpi, arg0 : @JniRuntime.JObject, arg1 : @JniRuntime.JCharArray) -> Unit raise @JniRuntime.JniError {
-  let args = m_key_store_spi__engine_load_input_stream_array_char.borrow_args(2)
-  let held0 = arg0.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = arg1.as_jobject()
-  args.set_obj(1, held1)
-  m_key_store_spi__engine_load_input_stream_array_char.invoke_void(self.0, args)
-  m_key_store_spi__engine_load_input_stream_array_char.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_key_store_spi__engine_load_input_stream_array_char.invoke_void_obj_obj(self.0, arg0.as_jobject(), arg1.as_jobject())
   @JniRuntime.check_jni()
 }
 
@@ -329,15 +321,7 @@ pub fn[T : IsKeyStore_LoadStoreParameter] KeyStoreSpi::engine_store(self : KeySt
 let m_key_store_spi__engine_store_output_stream_array_char : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/security/KeyStoreSpi", b"engineStore", b"(Ljava/io/OutputStream;[C)V", false)
 /// Docs: <https://developer.android.com/reference/java/security/KeyStoreSpi#engineStore(java.io.OutputStream,%20char[])>
 pub fn KeyStoreSpi::engine_store_output_stream_array_char(self : KeyStoreSpi, arg0 : @JniRuntime.JObject, arg1 : @JniRuntime.JCharArray) -> Unit raise @JniRuntime.JniError {
-  let args = m_key_store_spi__engine_store_output_stream_array_char.borrow_args(2)
-  let held0 = arg0.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = arg1.as_jobject()
-  args.set_obj(1, held1)
-  m_key_store_spi__engine_store_output_stream_array_char.invoke_void(self.0, args)
-  m_key_store_spi__engine_store_output_stream_array_char.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_key_store_spi__engine_store_output_stream_array_char.invoke_void_obj_obj(self.0, arg0.as_jobject(), arg1.as_jobject())
   @JniRuntime.check_jni()
 }
 

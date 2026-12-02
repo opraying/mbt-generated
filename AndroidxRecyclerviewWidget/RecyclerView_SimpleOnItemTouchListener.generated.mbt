@@ -100,15 +100,7 @@ pub fn RecyclerView_SimpleOnItemTouchListener::on_request_disallow_intercept_tou
 let m_recycler_view_simple_on_item_touch_listener__on_touch_event : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView$SimpleOnItemTouchListener", b"onTouchEvent", b"(Landroidx/recyclerview/widget/RecyclerView;Landroid/view/MotionEvent;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.SimpleOnItemTouchListener#onTouchEvent(androidx.recyclerview.widget.RecyclerView,%20android.view.MotionEvent)>
 pub fn[T0 : IsRecyclerView, T1 : @AndroidView.IsMotionEvent] RecyclerView_SimpleOnItemTouchListener::on_touch_event(self : RecyclerView_SimpleOnItemTouchListener, rv : T0, e : T1) -> Unit {
-  let args = m_recycler_view_simple_on_item_touch_listener__on_touch_event.borrow_args(2)
-  let held0 = rv.as_recycler_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = e.as_motion_event().as_jobject()
-  args.set_obj(1, held1)
-  m_recycler_view_simple_on_item_touch_listener__on_touch_event.invoke_void(self.0, args)
-  m_recycler_view_simple_on_item_touch_listener__on_touch_event.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_recycler_view_simple_on_item_touch_listener__on_touch_event.invoke_void_obj_obj(self.0, rv.as_recycler_view().as_jobject(), e.as_motion_event().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] RecyclerView_SimpleOnItemTouchListener::cast(obj : T) -> RecyclerView_SimpleOnItemTouchListener? {

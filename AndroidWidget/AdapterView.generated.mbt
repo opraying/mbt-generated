@@ -145,13 +145,7 @@ let m_adapter_view__add_view_int : @JniRuntime.MemberCell = @JniRuntime.MemberCe
 /// This method is not supported and throws an UnsupportedOperationException when called.
 /// Docs: <https://developer.android.com/reference/android/widget/AdapterView#addView(android.view.View,%20int)>
 pub fn[T, W : @AndroidView.IsView] AdapterView::add_view_int(self : AdapterView[T], child : W, index : Int) -> Unit {
-  let args = m_adapter_view__add_view_int.borrow_args(2)
-  let held0 = child.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, index)
-  m_adapter_view__add_view_int.invoke_void(self.0, args)
-  m_adapter_view__add_view_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_adapter_view__add_view_int.invoke_void_obj_i32(self.0, child.as_view().as_jobject(), index)
 }
 
 let m_adapter_view__add_view_int_layout_params : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/AdapterView", b"addView", b"(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V", false)
@@ -174,15 +168,7 @@ let m_adapter_view__add_view_layout_params : @JniRuntime.MemberCell = @JniRuntim
 /// This method is not supported and throws an UnsupportedOperationException when called.
 /// Docs: <https://developer.android.com/reference/android/widget/AdapterView#addView(android.view.View,%20android.view.ViewGroup.LayoutParams)>
 pub fn[T, T0 : @AndroidView.IsView, T1 : @AndroidView.IsViewGroup_LayoutParams] AdapterView::add_view_layout_params(self : AdapterView[T], child : T0, params : T1) -> Unit {
-  let args = m_adapter_view__add_view_layout_params.borrow_args(2)
-  let held0 = child.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = params.as_view_group_layout_params().as_jobject()
-  args.set_obj(1, held1)
-  m_adapter_view__add_view_layout_params.invoke_void(self.0, args)
-  m_adapter_view__add_view_layout_params.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_adapter_view__add_view_layout_params.invoke_void_obj_obj(self.0, child.as_view().as_jobject(), params.as_view_group_layout_params().as_jobject())
 }
 
 let m_adapter_view__can_animate : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/AdapterView", b"canAnimate", b"()Z", false)
@@ -400,13 +386,7 @@ let m_adapter_view__on_provide_autofill_structure : @JniRuntime.MemberCell = @Jn
 /// It also sets the autofill options in the structure; when overridden, it should set it as well, either explicitly by calling `ViewStructure#setAutofillOptions(CharSequence[])` or implicitly
 /// Docs: <https://developer.android.com/reference/android/widget/AdapterView#onProvideAutofillStructure(android.view.ViewStructure,%20int)>
 pub fn[T, W : @AndroidView.IsViewStructure] AdapterView::on_provide_autofill_structure(self : AdapterView[T], structure : W, flags : Int) -> Unit {
-  let args = m_adapter_view__on_provide_autofill_structure.borrow_args(2)
-  let held0 = structure.as_view_structure().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_adapter_view__on_provide_autofill_structure.invoke_void(self.0, args)
-  m_adapter_view__on_provide_autofill_structure.release_args()
-  @JniRuntime.keepalive(held0)
+  m_adapter_view__on_provide_autofill_structure.invoke_void_obj_i32(self.0, structure.as_view_structure().as_jobject(), flags)
 }
 
 let m_adapter_view__perform_item_click : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/AdapterView", b"performItemClick", b"(Landroid/view/View;IJ)Z", false)

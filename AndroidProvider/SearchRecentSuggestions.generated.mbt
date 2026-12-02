@@ -132,13 +132,7 @@ let m_search_recent_suggestions__truncate_history : @JniRuntime.MemberCell = @Jn
 /// Reduces the length of the history table, to prevent it from growing too large.
 /// Docs: <https://developer.android.com/reference/android/provider/SearchRecentSuggestions#truncateHistory(android.content.ContentResolver,%20int)>
 pub fn[T : @AndroidContent.IsContentResolver] SearchRecentSuggestions::truncate_history(self : SearchRecentSuggestions, cr : T, max_entries : Int) -> Unit {
-  let args = m_search_recent_suggestions__truncate_history.borrow_args(2)
-  let held0 = cr.as_content_resolver().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, max_entries)
-  m_search_recent_suggestions__truncate_history.invoke_void(self.0, args)
-  m_search_recent_suggestions__truncate_history.release_args()
-  @JniRuntime.keepalive(held0)
+  m_search_recent_suggestions__truncate_history.invoke_void_obj_i32(self.0, cr.as_content_resolver().as_jobject(), max_entries)
 }
 
 pub fn[T : @JniRuntime.JavaObject] SearchRecentSuggestions::cast(obj : T) -> SearchRecentSuggestions? {

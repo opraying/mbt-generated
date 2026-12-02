@@ -122,21 +122,15 @@ let m_drawable_constant_state__new_drawable_resources_theme : @JniRuntime.Member
 /// Creates a new Drawable instance from its constant state using the specified resources and theme.
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/Drawable.ConstantState#newDrawable(android.content.res.Resources,%20android.content.res.Resources.Theme)>
 pub fn[T0 : @AndroidContentRes.IsResources, T1 : @AndroidContentRes.IsResources_Theme] Drawable_ConstantState::new_drawable_resources_theme(self : Drawable_ConstantState, res : T0?, theme : T1?) -> Drawable {
-  let args = m_drawable_constant_state__new_drawable_resources_theme.borrow_args(2)
   let held0 = match res {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_resources().as_jobject()
   }
-  args.set_obj(0, held0)
   let held1 = match theme {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_resources_theme().as_jobject()
   }
-  args.set_obj(1, held1)
-  let value = m_drawable_constant_state__new_drawable_resources_theme.invoke_obj(self.0, args)
-  m_drawable_constant_state__new_drawable_resources_theme.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_drawable_constant_state__new_drawable_resources_theme.invoke_obj_obj_obj(self.0, held0, held1)
   match value {
     None => {
       @JniRuntime.abort_null()

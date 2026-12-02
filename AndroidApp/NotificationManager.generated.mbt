@@ -613,13 +613,7 @@ let m_notification_manager__notify : @JniRuntime.MemberCell = @JniRuntime.Member
 /// Post a notification to be shown in the status bar.
 /// Docs: <https://developer.android.com/reference/android/app/NotificationManager#notify(int,%20android.app.Notification)>
 pub fn[T : IsNotification] NotificationManager::notify(self : NotificationManager, id : Int, notification : T) -> Unit {
-  let args = m_notification_manager__notify.borrow_args(2)
-  args.set_i32(0, id)
-  let held1 = notification.as_notification().as_jobject()
-  args.set_obj(1, held1)
-  m_notification_manager__notify.invoke_void(self.0, args)
-  m_notification_manager__notify.release_args()
-  @JniRuntime.keepalive(held1)
+  m_notification_manager__notify.invoke_void_i32_obj(self.0, id, notification.as_notification().as_jobject())
 }
 
 let m_notification_manager__notify_as_package : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/NotificationManager", b"notifyAsPackage", b"(Ljava/lang/String;Ljava/lang/String;ILandroid/app/Notification;)V", false)

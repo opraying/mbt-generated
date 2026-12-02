@@ -214,11 +214,7 @@ let m_motion_event_pointer_coords__set_axis_value : @JniRuntime.MemberCell = @Jn
 /// Sets the value associated with the specified axis.
 /// Docs: <https://developer.android.com/reference/android/view/MotionEvent.PointerCoords#setAxisValue(int,%20float)>
 pub fn MotionEvent_PointerCoords::set_axis_value(self : MotionEvent_PointerCoords, axis : Int, value : Float) -> Unit {
-  let args = m_motion_event_pointer_coords__set_axis_value.borrow_args(2)
-  args.set_i32(0, axis)
-  args.set_f32(1, value)
-  m_motion_event_pointer_coords__set_axis_value.invoke_void(self.0, args)
-  m_motion_event_pointer_coords__set_axis_value.release_args()
+  m_motion_event_pointer_coords__set_axis_value.invoke_void_i32_f32(self.0, axis, value)
 }
 
 pub fn[T : @JniRuntime.JavaObject] MotionEvent_PointerCoords::cast(obj : T) -> MotionEvent_PointerCoords? {

@@ -357,11 +357,7 @@ pub fn[T : @AndroidGraphics.IsCanvas] ConstraintHelper::on_draw(self : Constrain
 let m_constraint_helper__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintHelper", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintHelper#onMeasure(int,%20int)>
 pub fn ConstraintHelper::on_measure(self : ConstraintHelper, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_constraint_helper__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_constraint_helper__on_measure.invoke_void(self.0, args)
-  m_constraint_helper__on_measure.release_args()
+  m_constraint_helper__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_constraint_helper__referenced_ids : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintHelper", b"getReferencedIds", b"()[I", false)
@@ -426,13 +422,7 @@ pub fn ConstraintHelper::set_referenced_ids(self : ConstraintHelper, ids : @JniR
 let m_constraint_helper__set_tag_int_object : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintHelper", b"setTag", b"(ILjava/lang/Object;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintHelper#setTag(int,%20java.lang.Object)>
 pub fn[T : @JavaLang.IsObject] ConstraintHelper::set_tag_int_object(self : ConstraintHelper, key : Int, tag : T) -> Unit {
-  let args = m_constraint_helper__set_tag_int_object.borrow_args(2)
-  args.set_i32(0, key)
-  let held1 = tag.as_object().as_jobject()
-  args.set_obj(1, held1)
-  m_constraint_helper__set_tag_int_object.invoke_void(self.0, args)
-  m_constraint_helper__set_tag_int_object.release_args()
-  @JniRuntime.keepalive(held1)
+  m_constraint_helper__set_tag_int_object.invoke_void_i32_obj(self.0, key, tag.as_object().as_jobject())
 }
 
 let m_constraint_helper__update_post_constraints : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintHelper", b"updatePostConstraints", b"(Landroidx/constraintlayout/widget/ConstraintLayout;)V", false)

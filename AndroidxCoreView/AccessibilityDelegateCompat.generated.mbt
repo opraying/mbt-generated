@@ -115,45 +115,21 @@ let m_accessibility_delegate_compat__on_initialize_accessibility_event : @JniRun
 /// Initializes an `AccessibilityEvent` with information about the the host View which is the event source.
 /// Docs: <https://developer.android.com/reference/androidx/core/view/AccessibilityDelegateCompat#onInitializeAccessibilityEvent(android.view.View,%20android.view.accessibility.AccessibilityEvent)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidViewAccessibility.IsAccessibilityEvent] AccessibilityDelegateCompat::on_initialize_accessibility_event(self : AccessibilityDelegateCompat, host : T0, event : T1) -> Unit {
-  let args = m_accessibility_delegate_compat__on_initialize_accessibility_event.borrow_args(2)
-  let held0 = host.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = event.as_accessibility_event().as_jobject()
-  args.set_obj(1, held1)
-  m_accessibility_delegate_compat__on_initialize_accessibility_event.invoke_void(self.0, args)
-  m_accessibility_delegate_compat__on_initialize_accessibility_event.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_accessibility_delegate_compat__on_initialize_accessibility_event.invoke_void_obj_obj(self.0, host.as_view().as_jobject(), event.as_accessibility_event().as_jobject())
 }
 
 let m_accessibility_delegate_compat__on_initialize_accessibility_node_info : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/core/view/AccessibilityDelegateCompat", b"onInitializeAccessibilityNodeInfo", b"(Landroid/view/View;Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;)V", false)
 /// Initializes an `AccessibilityNodeInfoCompat` with information about the host view.
 /// Docs: <https://developer.android.com/reference/androidx/core/view/AccessibilityDelegateCompat#onInitializeAccessibilityNodeInfo(android.view.View,%20androidx.core.view.accessibility.AccessibilityNodeInfoCompat)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidxCoreViewAccessibility.IsAccessibilityNodeInfoCompat] AccessibilityDelegateCompat::on_initialize_accessibility_node_info(self : AccessibilityDelegateCompat, host : T0, info : T1) -> Unit {
-  let args = m_accessibility_delegate_compat__on_initialize_accessibility_node_info.borrow_args(2)
-  let held0 = host.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = info.as_accessibility_node_info_compat().as_jobject()
-  args.set_obj(1, held1)
-  m_accessibility_delegate_compat__on_initialize_accessibility_node_info.invoke_void(self.0, args)
-  m_accessibility_delegate_compat__on_initialize_accessibility_node_info.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_accessibility_delegate_compat__on_initialize_accessibility_node_info.invoke_void_obj_obj(self.0, host.as_view().as_jobject(), info.as_accessibility_node_info_compat().as_jobject())
 }
 
 let m_accessibility_delegate_compat__on_populate_accessibility_event : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/core/view/AccessibilityDelegateCompat", b"onPopulateAccessibilityEvent", b"(Landroid/view/View;Landroid/view/accessibility/AccessibilityEvent;)V", false)
 /// Gives a chance to the host View to populate the accessibility event with its text content.
 /// Docs: <https://developer.android.com/reference/androidx/core/view/AccessibilityDelegateCompat#onPopulateAccessibilityEvent(android.view.View,%20android.view.accessibility.AccessibilityEvent)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidViewAccessibility.IsAccessibilityEvent] AccessibilityDelegateCompat::on_populate_accessibility_event(self : AccessibilityDelegateCompat, host : T0, event : T1) -> Unit {
-  let args = m_accessibility_delegate_compat__on_populate_accessibility_event.borrow_args(2)
-  let held0 = host.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = event.as_accessibility_event().as_jobject()
-  args.set_obj(1, held1)
-  m_accessibility_delegate_compat__on_populate_accessibility_event.invoke_void(self.0, args)
-  m_accessibility_delegate_compat__on_populate_accessibility_event.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_accessibility_delegate_compat__on_populate_accessibility_event.invoke_void_obj_obj(self.0, host.as_view().as_jobject(), event.as_accessibility_event().as_jobject())
 }
 
 let m_accessibility_delegate_compat__on_request_send_accessibility_event : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/core/view/AccessibilityDelegateCompat", b"onRequestSendAccessibilityEvent", b"(Landroid/view/ViewGroup;Landroid/view/View;Landroid/view/accessibility/AccessibilityEvent;)Z", false)
@@ -199,28 +175,14 @@ let m_accessibility_delegate_compat__send_accessibility_event : @JniRuntime.Memb
 /// Sends an accessibility event of the given type.
 /// Docs: <https://developer.android.com/reference/androidx/core/view/AccessibilityDelegateCompat#sendAccessibilityEvent(android.view.View,%20int)>
 pub fn[T : @AndroidView.IsView] AccessibilityDelegateCompat::send_accessibility_event(self : AccessibilityDelegateCompat, host : T, event_type : Int) -> Unit {
-  let args = m_accessibility_delegate_compat__send_accessibility_event.borrow_args(2)
-  let held0 = host.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, event_type)
-  m_accessibility_delegate_compat__send_accessibility_event.invoke_void(self.0, args)
-  m_accessibility_delegate_compat__send_accessibility_event.release_args()
-  @JniRuntime.keepalive(held0)
+  m_accessibility_delegate_compat__send_accessibility_event.invoke_void_obj_i32(self.0, host.as_view().as_jobject(), event_type)
 }
 
 let m_accessibility_delegate_compat__send_accessibility_event_unchecked : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/core/view/AccessibilityDelegateCompat", b"sendAccessibilityEventUnchecked", b"(Landroid/view/View;Landroid/view/accessibility/AccessibilityEvent;)V", false)
 /// Sends an accessibility event.
 /// Docs: <https://developer.android.com/reference/androidx/core/view/AccessibilityDelegateCompat#sendAccessibilityEventUnchecked(android.view.View,%20android.view.accessibility.AccessibilityEvent)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidViewAccessibility.IsAccessibilityEvent] AccessibilityDelegateCompat::send_accessibility_event_unchecked(self : AccessibilityDelegateCompat, host : T0, event : T1) -> Unit {
-  let args = m_accessibility_delegate_compat__send_accessibility_event_unchecked.borrow_args(2)
-  let held0 = host.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = event.as_accessibility_event().as_jobject()
-  args.set_obj(1, held1)
-  m_accessibility_delegate_compat__send_accessibility_event_unchecked.invoke_void(self.0, args)
-  m_accessibility_delegate_compat__send_accessibility_event_unchecked.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_accessibility_delegate_compat__send_accessibility_event_unchecked.invoke_void_obj_obj(self.0, host.as_view().as_jobject(), event.as_accessibility_event().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] AccessibilityDelegateCompat::cast(obj : T) -> AccessibilityDelegateCompat? {

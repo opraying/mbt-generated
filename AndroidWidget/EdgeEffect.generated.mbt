@@ -219,11 +219,7 @@ let m_edge_effect__on_pull_float : @JniRuntime.MemberCell = @JniRuntime.MemberCe
 /// A view should call this when content is pulled away from an edge by the user.
 /// Docs: <https://developer.android.com/reference/android/widget/EdgeEffect#onPull(float,%20float)>
 pub fn EdgeEffect::on_pull_float(self : EdgeEffect, delta_distance : Float, displacement : Float) -> Unit {
-  let args = m_edge_effect__on_pull_float.borrow_args(2)
-  args.set_f32(0, delta_distance)
-  args.set_f32(1, displacement)
-  m_edge_effect__on_pull_float.invoke_void(self.0, args)
-  m_edge_effect__on_pull_float.release_args()
+  m_edge_effect__on_pull_float.invoke_void_f32_f32(self.0, delta_distance, displacement)
 }
 
 let m_edge_effect__on_release : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/EdgeEffect", b"onRelease", b"()V", false)
@@ -260,11 +256,7 @@ let m_edge_effect__set_size : @JniRuntime.MemberCell = @JniRuntime.MemberCell::m
 /// Set the size of this edge effect in pixels.
 /// Docs: <https://developer.android.com/reference/android/widget/EdgeEffect#setSize(int,%20int)>
 pub fn EdgeEffect::set_size(self : EdgeEffect, width : Int, height : Int) -> Unit {
-  let args = m_edge_effect__set_size.borrow_args(2)
-  args.set_i32(0, width)
-  args.set_i32(1, height)
-  m_edge_effect__set_size.invoke_void(self.0, args)
-  m_edge_effect__set_size.release_args()
+  m_edge_effect__set_size.invoke_void_i32_i32(self.0, width, height)
 }
 
 pub fn[T : @JniRuntime.JavaObject] EdgeEffect::cast(obj : T) -> EdgeEffect? {

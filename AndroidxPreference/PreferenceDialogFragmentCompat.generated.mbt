@@ -169,13 +169,7 @@ pub fn[T : @AndroidView.IsView] PreferenceDialogFragmentCompat::on_bind_dialog_v
 let m_preference_dialog_fragment_compat__on_click : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/preference/PreferenceDialogFragmentCompat", b"onClick", b"(Landroid/content/DialogInterface;I)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/preference/PreferenceDialogFragmentCompat#onClick(android.content.DialogInterface,%20int)>
 pub fn[T : @AndroidContent.IsDialogInterface] PreferenceDialogFragmentCompat::on_click(self : PreferenceDialogFragmentCompat, dialog : T, which : Int) -> Unit {
-  let args = m_preference_dialog_fragment_compat__on_click.borrow_args(2)
-  let held0 = dialog.as_dialog_interface().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, which)
-  m_preference_dialog_fragment_compat__on_click.invoke_void(self.0, args)
-  m_preference_dialog_fragment_compat__on_click.release_args()
-  @JniRuntime.keepalive(held0)
+  m_preference_dialog_fragment_compat__on_click.invoke_void_obj_i32(self.0, dialog.as_dialog_interface().as_jobject(), which)
 }
 
 let m_preference_dialog_fragment_compat__on_create : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/preference/PreferenceDialogFragmentCompat", b"onCreate", b"(Landroid/os/Bundle;)V", false)

@@ -1,0 +1,5 @@
+class mbt/sub/android/hardware/camera2/CameraCaptureSession$StateCallback
+super android/hardware/camera2/CameraCaptureSession$StateCallback
+ctor ()V
+method onConfigured (Landroid/hardware/camera2/CameraCaptureSession;)V on_configured own
+method onConfigureFailed (Landroid/hardware/camera2/CameraCaptureSession;)V on_configure_failed own

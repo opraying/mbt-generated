@@ -79,13 +79,7 @@ let m_window_insets_animation_control_listener_compat__on_ready : @JniRuntime.Me
 /// Called when the animation is ready to be controlled.
 /// Docs: <https://developer.android.com/reference/androidx/core/view/WindowInsetsAnimationControlListenerCompat#onReady(androidx.core.view.WindowInsetsAnimationControllerCompat,%20int)>
 pub fn[T : IsWindowInsetsAnimationControllerCompat] WindowInsetsAnimationControlListenerCompat::on_ready(self : WindowInsetsAnimationControlListenerCompat, controller : T, types : Int) -> Unit {
-  let args = m_window_insets_animation_control_listener_compat__on_ready.borrow_args(2)
-  let held0 = controller.as_window_insets_animation_controller_compat().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, types)
-  m_window_insets_animation_control_listener_compat__on_ready.invoke_void(self.0, args)
-  m_window_insets_animation_control_listener_compat__on_ready.release_args()
-  @JniRuntime.keepalive(held0)
+  m_window_insets_animation_control_listener_compat__on_ready.invoke_void_obj_i32(self.0, controller.as_window_insets_animation_controller_compat().as_jobject(), types)
 }
 
 pub fn[T : @JniRuntime.JavaObject] WindowInsetsAnimationControlListenerCompat::cast(obj : T) -> WindowInsetsAnimationControlListenerCompat? {

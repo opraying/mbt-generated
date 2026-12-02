@@ -67,11 +67,7 @@ let m_sparse_int_array__append : @JniRuntime.MemberCell = @JniRuntime.MemberCell
 /// Puts a key/value pair into the array, optimizing for the case where the key is greater than all existing keys in the array.
 /// Docs: <https://developer.android.com/reference/android/util/SparseIntArray#append(int,%20int)>
 pub fn SparseIntArray::append(self : SparseIntArray, key : Int, value : Int) -> Unit {
-  let args = m_sparse_int_array__append.borrow_args(2)
-  args.set_i32(0, key)
-  args.set_i32(1, value)
-  m_sparse_int_array__append.invoke_void(self.0, args)
-  m_sparse_int_array__append.release_args()
+  m_sparse_int_array__append.invoke_void_i32_i32(self.0, key, value)
 }
 
 let m_sparse_int_array__clear : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/util/SparseIntArray", b"clear", b"()V", false)
@@ -110,11 +106,7 @@ let m_sparse_int_array__get_int : @JniRuntime.MemberCell = @JniRuntime.MemberCel
 /// Gets the int mapped from the specified key, or the specified value if no such mapping has been made.
 /// Docs: <https://developer.android.com/reference/android/util/SparseIntArray#get(int,%20int)>
 pub fn SparseIntArray::get_int(self : SparseIntArray, key : Int, value_if_key_not_found : Int) -> Int {
-  let args = m_sparse_int_array__get_int.borrow_args(2)
-  args.set_i32(0, key)
-  args.set_i32(1, value_if_key_not_found)
-  let value = m_sparse_int_array__get_int.invoke_i32(self.0, args)
-  m_sparse_int_array__get_int.release_args()
+  let value = m_sparse_int_array__get_int.invoke_i32_i32_i32(self.0, key, value_if_key_not_found)
   value
 }
 
@@ -174,11 +166,7 @@ let m_sparse_int_array__put : @JniRuntime.MemberCell = @JniRuntime.MemberCell::m
 /// Adds a mapping from the specified key to the specified value, replacing the previous mapping from the specified key if there was one.
 /// Docs: <https://developer.android.com/reference/android/util/SparseIntArray#put(int,%20int)>
 pub fn SparseIntArray::put(self : SparseIntArray, key : Int, value : Int) -> Unit {
-  let args = m_sparse_int_array__put.borrow_args(2)
-  args.set_i32(0, key)
-  args.set_i32(1, value)
-  m_sparse_int_array__put.invoke_void(self.0, args)
-  m_sparse_int_array__put.release_args()
+  m_sparse_int_array__put.invoke_void_i32_i32(self.0, key, value)
 }
 
 let m_sparse_int_array__remove_at : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/util/SparseIntArray", b"removeAt", b"(I)V", false)
@@ -194,11 +182,7 @@ let m_sparse_int_array__set_value_at : @JniRuntime.MemberCell = @JniRuntime.Memb
 /// Docs: <https://developer.android.com/reference/android/util/SparseIntArray#setValueAt(int,%20int)>
 pub fn SparseIntArray::set_value_at(self : SparseIntArray, index : Int, value : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_sparse_int_array__set_value_at.borrow_args(2)
-  args.set_i32(0, index)
-  args.set_i32(1, value)
-  m_sparse_int_array__set_value_at.invoke_void(self.0, args)
-  m_sparse_int_array__set_value_at.release_args()
+  m_sparse_int_array__set_value_at.invoke_void_i32_i32(self.0, index, value)
 }
 pub fn SparseIntArray::set_value_at_available() -> Bool {
   @JniRuntime.api_available(29)

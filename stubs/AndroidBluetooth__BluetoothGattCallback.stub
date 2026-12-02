@@ -1,0 +1,10 @@
+class mbt/sub/android/bluetooth/BluetoothGattCallback
+super android/bluetooth/BluetoothGattCallback
+ctor ()V
+method onConnectionStateChange (Landroid/bluetooth/BluetoothGatt;II)V on_connection_state_change super
+method onServicesDiscovered (Landroid/bluetooth/BluetoothGatt;I)V on_services_discovered super
+method onCharacteristicRead (Landroid/bluetooth/BluetoothGatt;Landroid/bluetooth/BluetoothGattCharacteristic;I)V on_characteristic_read super
+method onCharacteristicWrite (Landroid/bluetooth/BluetoothGatt;Landroid/bluetooth/BluetoothGattCharacteristic;I)V on_characteristic_write super
+method onCharacteristicChanged (Landroid/bluetooth/BluetoothGatt;Landroid/bluetooth/BluetoothGattCharacteristic;)V on_characteristic_changed super
+method onDescriptorWrite (Landroid/bluetooth/BluetoothGatt;Landroid/bluetooth/BluetoothGattDescriptor;I)V on_descriptor_write super
+method onMtuChanged (Landroid/bluetooth/BluetoothGatt;II)V on_mtu_changed super

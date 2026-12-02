@@ -71,15 +71,7 @@ pub fn Api26Impl::get_instance() -> Api26Impl {
 let m_api26impl__set_pip_params_source_rect_hint : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/activity/Api26Impl", b"setPipParamsSourceRectHint", b"(Landroid/app/Activity;Landroid/graphics/Rect;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/activity/Api26Impl#setPipParamsSourceRectHint(android.app.Activity,%20android.graphics.Rect)>
 pub fn[T0 : @AndroidApp.IsActivity, T1 : @AndroidGraphics.IsRect] Api26Impl::set_pip_params_source_rect_hint(self : Api26Impl, activity : T0, hint : T1) -> Unit {
-  let args = m_api26impl__set_pip_params_source_rect_hint.borrow_args(2)
-  let held0 = activity.as_activity().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = hint.as_rect().as_jobject()
-  args.set_obj(1, held1)
-  m_api26impl__set_pip_params_source_rect_hint.invoke_void(self.0, args)
-  m_api26impl__set_pip_params_source_rect_hint.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_api26impl__set_pip_params_source_rect_hint.invoke_void_obj_obj(self.0, activity.as_activity().as_jobject(), hint.as_rect().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] Api26Impl::cast(obj : T) -> Api26Impl? {

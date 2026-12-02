@@ -100,13 +100,7 @@ pub fn CursorWrapper::column_names(self : CursorWrapper) -> @JniRuntime.JObjectA
 let m_cursor_wrapper__copy_string_to_buffer : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/database/CursorWrapper", b"copyStringToBuffer", b"(ILandroid/database/CharArrayBuffer;)V", false)
 /// Docs: <https://developer.android.com/reference/android/database/CursorWrapper#copyStringToBuffer(int,%20android.database.CharArrayBuffer)>
 pub fn[T : IsCharArrayBuffer] CursorWrapper::copy_string_to_buffer(self : CursorWrapper, column_index : Int, buffer : T) -> Unit {
-  let args = m_cursor_wrapper__copy_string_to_buffer.borrow_args(2)
-  args.set_i32(0, column_index)
-  let held1 = buffer.as_char_array_buffer().as_jobject()
-  args.set_obj(1, held1)
-  m_cursor_wrapper__copy_string_to_buffer.invoke_void(self.0, args)
-  m_cursor_wrapper__copy_string_to_buffer.release_args()
-  @JniRuntime.keepalive(held1)
+  m_cursor_wrapper__copy_string_to_buffer.invoke_void_i32_obj(self.0, column_index, buffer.as_char_array_buffer().as_jobject())
 }
 
 let m_cursor_wrapper__count : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/database/CursorWrapper", b"getCount", b"()I", false)
@@ -391,15 +385,7 @@ pub fn[T : @AndroidOs.IsBundle] CursorWrapper::set_extras(self : CursorWrapper, 
 let m_cursor_wrapper__set_notification_uri : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/database/CursorWrapper", b"setNotificationUri", b"(Landroid/content/ContentResolver;Landroid/net/Uri;)V", false)
 /// Docs: <https://developer.android.com/reference/android/database/CursorWrapper#setNotificationUri(android.content.ContentResolver,%20android.net.Uri)>
 pub fn[T0 : @AndroidContent.IsContentResolver, T1 : @AndroidNet.IsUri] CursorWrapper::set_notification_uri(self : CursorWrapper, cr : T0, uri : T1) -> Unit {
-  let args = m_cursor_wrapper__set_notification_uri.borrow_args(2)
-  let held0 = cr.as_content_resolver().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = uri.as_uri().as_jobject()
-  args.set_obj(1, held1)
-  m_cursor_wrapper__set_notification_uri.invoke_void(self.0, args)
-  m_cursor_wrapper__set_notification_uri.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_cursor_wrapper__set_notification_uri.invoke_void_obj_obj(self.0, cr.as_content_resolver().as_jobject(), uri.as_uri().as_jobject())
 }
 
 let m_cursor_wrapper__set_notification_uris : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/database/CursorWrapper", b"setNotificationUris", b"(Landroid/content/ContentResolver;Ljava/util/List;)V", false)
@@ -408,15 +394,7 @@ let m_cursor_wrapper__set_notification_uris : @JniRuntime.MemberCell = @JniRunti
 /// Docs: <https://developer.android.com/reference/android/database/CursorWrapper#setNotificationUris(android.content.ContentResolver,%20java.util.List)>
 pub fn[T0 : @AndroidContent.IsContentResolver, T1 : @JavaUtil.IsList] CursorWrapper::set_notification_uris(self : CursorWrapper, cr : T0, uris : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_cursor_wrapper__set_notification_uris.borrow_args(2)
-  let held0 = cr.as_content_resolver().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = uris.as_list().as_jobject()
-  args.set_obj(1, held1)
-  m_cursor_wrapper__set_notification_uris.invoke_void(self.0, args)
-  m_cursor_wrapper__set_notification_uris.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_cursor_wrapper__set_notification_uris.invoke_void_obj_obj(self.0, cr.as_content_resolver().as_jobject(), uris.as_list().as_jobject())
 }
 pub fn CursorWrapper::set_notification_uris_available() -> Bool {
   @JniRuntime.api_available(29)

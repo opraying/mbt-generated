@@ -93,15 +93,7 @@ let m_wallpaper_manager__add_on_colors_changed_listener : @JniRuntime.MemberCell
 /// Docs: <https://developer.android.com/reference/android/app/WallpaperManager#addOnColorsChangedListener(android.app.WallpaperManager.OnColorsChangedListener,%20android.os.Handler)>
 pub fn[T0 : IsWallpaperManager_OnColorsChangedListener, T1 : @AndroidOs.IsHandler] WallpaperManager::add_on_colors_changed_listener(self : WallpaperManager, listener : T0, handler : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(27)
-  let args = m_wallpaper_manager__add_on_colors_changed_listener.borrow_args(2)
-  let held0 = listener.as_wallpaper_manager_on_colors_changed_listener().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = handler.as_handler().as_jobject()
-  args.set_obj(1, held1)
-  m_wallpaper_manager__add_on_colors_changed_listener.invoke_void(self.0, args)
-  m_wallpaper_manager__add_on_colors_changed_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_wallpaper_manager__add_on_colors_changed_listener.invoke_void_obj_obj(self.0, listener.as_wallpaper_manager_on_colors_changed_listener().as_jobject(), handler.as_handler().as_jobject())
 }
 pub fn WallpaperManager::add_on_colors_changed_listener_available() -> Bool {
   @JniRuntime.api_available(27)
@@ -530,11 +522,7 @@ let m_wallpaper_manager__set_resource_int : @JniRuntime.MemberCell = @JniRuntime
 /// Version of `#setResource(int)` that allows the caller to specify which of the supported wallpaper categories to set.
 /// Docs: <https://developer.android.com/reference/android/app/WallpaperManager#setResource(int,%20int)>
 pub fn WallpaperManager::set_resource_int(self : WallpaperManager, resid : Int, which : Int) -> Int raise @JniRuntime.JniError {
-  let args = m_wallpaper_manager__set_resource_int.borrow_args(2)
-  args.set_i32(0, resid)
-  args.set_i32(1, which)
-  let value = m_wallpaper_manager__set_resource_int.invoke_i32(self.0, args)
-  m_wallpaper_manager__set_resource_int.release_args()
+  let value = m_wallpaper_manager__set_resource_int.invoke_i32_i32_i32(self.0, resid, which)
   @JniRuntime.check_jni()
   value
 }
@@ -588,11 +576,7 @@ let m_wallpaper_manager__set_wallpaper_offset_steps : @JniRuntime.MemberCell = @
 /// For applications that use multiple virtual screens showing a wallpaper, specify the step size between virtual screens.
 /// Docs: <https://developer.android.com/reference/android/app/WallpaperManager#setWallpaperOffsetSteps(float,%20float)>
 pub fn WallpaperManager::set_wallpaper_offset_steps(self : WallpaperManager, x_step : Float, y_step : Float) -> Unit {
-  let args = m_wallpaper_manager__set_wallpaper_offset_steps.borrow_args(2)
-  args.set_f32(0, x_step)
-  args.set_f32(1, y_step)
-  m_wallpaper_manager__set_wallpaper_offset_steps.invoke_void(self.0, args)
-  m_wallpaper_manager__set_wallpaper_offset_steps.release_args()
+  m_wallpaper_manager__set_wallpaper_offset_steps.invoke_void_f32_f32(self.0, x_step, y_step)
 }
 
 let m_wallpaper_manager__set_wallpaper_offsets : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/WallpaperManager", b"setWallpaperOffsets", b"(Landroid/os/IBinder;FF)V", false)
@@ -613,11 +597,7 @@ let m_wallpaper_manager__suggest_desired_dimensions : @JniRuntime.MemberCell = @
 /// For use only by the current home application, to specify the size of wallpaper it would like to use.
 /// Docs: <https://developer.android.com/reference/android/app/WallpaperManager#suggestDesiredDimensions(int,%20int)>
 pub fn WallpaperManager::suggest_desired_dimensions(self : WallpaperManager, minimum_width : Int, minimum_height : Int) -> Unit {
-  let args = m_wallpaper_manager__suggest_desired_dimensions.borrow_args(2)
-  args.set_i32(0, minimum_width)
-  args.set_i32(1, minimum_height)
-  m_wallpaper_manager__suggest_desired_dimensions.invoke_void(self.0, args)
-  m_wallpaper_manager__suggest_desired_dimensions.release_args()
+  m_wallpaper_manager__suggest_desired_dimensions.invoke_void_i32_i32(self.0, minimum_width, minimum_height)
 }
 
 let m_wallpaper_manager__wallpaper_info : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/WallpaperManager", b"getWallpaperInfo", b"()Landroid/app/WallpaperInfo;", false)

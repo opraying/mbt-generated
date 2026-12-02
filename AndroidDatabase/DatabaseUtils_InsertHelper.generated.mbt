@@ -70,13 +70,7 @@ pub fn DatabaseUtils_InsertHelper::bind(self : DatabaseUtils_InsertHelper, index
 let m_database_utils_insert_helper__bind_array_byte : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/database/DatabaseUtils$InsertHelper", b"bind", b"(I[B)V", false)
 /// Docs: <https://developer.android.com/reference/android/database/DatabaseUtils.InsertHelper#bind(int,%20byte[])>
 pub fn DatabaseUtils_InsertHelper::bind_array_byte(self : DatabaseUtils_InsertHelper, index : Int, value : @JniRuntime.JByteArray) -> Unit {
-  let args = m_database_utils_insert_helper__bind_array_byte.borrow_args(2)
-  args.set_i32(0, index)
-  let held1 = value.as_jobject()
-  args.set_obj(1, held1)
-  m_database_utils_insert_helper__bind_array_byte.invoke_void(self.0, args)
-  m_database_utils_insert_helper__bind_array_byte.release_args()
-  @JniRuntime.keepalive(held1)
+  m_database_utils_insert_helper__bind_array_byte.invoke_void_i32_obj(self.0, index, value.as_jobject())
 }
 
 let m_database_utils_insert_helper__bind_bool : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/database/DatabaseUtils$InsertHelper", b"bind", b"(IZ)V", false)
@@ -102,21 +96,13 @@ pub fn DatabaseUtils_InsertHelper::bind_double(self : DatabaseUtils_InsertHelper
 let m_database_utils_insert_helper__bind_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/database/DatabaseUtils$InsertHelper", b"bind", b"(IF)V", false)
 /// Docs: <https://developer.android.com/reference/android/database/DatabaseUtils.InsertHelper#bind(int,%20float)>
 pub fn DatabaseUtils_InsertHelper::bind_float(self : DatabaseUtils_InsertHelper, index : Int, value : Float) -> Unit {
-  let args = m_database_utils_insert_helper__bind_float.borrow_args(2)
-  args.set_i32(0, index)
-  args.set_f32(1, value)
-  m_database_utils_insert_helper__bind_float.invoke_void(self.0, args)
-  m_database_utils_insert_helper__bind_float.release_args()
+  m_database_utils_insert_helper__bind_float.invoke_void_i32_f32(self.0, index, value)
 }
 
 let m_database_utils_insert_helper__bind_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/database/DatabaseUtils$InsertHelper", b"bind", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/database/DatabaseUtils.InsertHelper#bind(int,%20int)>
 pub fn DatabaseUtils_InsertHelper::bind_int(self : DatabaseUtils_InsertHelper, index : Int, value : Int) -> Unit {
-  let args = m_database_utils_insert_helper__bind_int.borrow_args(2)
-  args.set_i32(0, index)
-  args.set_i32(1, value)
-  m_database_utils_insert_helper__bind_int.invoke_void(self.0, args)
-  m_database_utils_insert_helper__bind_int.release_args()
+  m_database_utils_insert_helper__bind_int.invoke_void_i32_i32(self.0, index, value)
 }
 
 let m_database_utils_insert_helper__bind_long : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/database/DatabaseUtils$InsertHelper", b"bind", b"(IJ)V", false)

@@ -146,15 +146,7 @@ let m_fast_safe_iterable_map__put_if_absent : @JniRuntime.MemberCell = @JniRunti
 /// signature: (TK;TV;)TV;
 /// Docs: <https://developer.android.com/reference/androidx/lifecycle/FastSafeIterableMap#putIfAbsent(java.lang.Object,%20java.lang.Object)>
 pub fn[K : @JniRuntime.JavaObject, V : @JniRuntime.JavaObject] FastSafeIterableMap::put_if_absent(self : FastSafeIterableMap[K, V], key : K, value : V) -> V? {
-  let args = m_fast_safe_iterable_map__put_if_absent.borrow_args(2)
-  let held0 = key.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = value.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_fast_safe_iterable_map__put_if_absent.invoke_obj(self.0, args)
-  m_fast_safe_iterable_map__put_if_absent.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_fast_safe_iterable_map__put_if_absent.invoke_obj_obj_obj(self.0, key.as_jobject(), value.as_jobject())
   match value {
     None => None
     Some(obj) => Some(V::from_jobject(obj))

@@ -61,14 +61,7 @@ let m_texture_view_surface_texture_listener__on_surface_texture_available : @Jni
 /// Invoked when a `TextureView`'s SurfaceTexture is ready for use.
 /// Docs: <https://developer.android.com/reference/android/view/TextureView.SurfaceTextureListener#onSurfaceTextureAvailable(android.graphics.SurfaceTexture,%20int,%20int)>
 pub fn[T : @AndroidGraphics.IsSurfaceTexture] TextureView_SurfaceTextureListener::on_surface_texture_available(self : TextureView_SurfaceTextureListener, surface : T, width : Int, height : Int) -> Unit {
-  let args = m_texture_view_surface_texture_listener__on_surface_texture_available.borrow_args(3)
-  let held0 = surface.as_surface_texture().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, width)
-  args.set_i32(2, height)
-  m_texture_view_surface_texture_listener__on_surface_texture_available.invoke_void(self.0, args)
-  m_texture_view_surface_texture_listener__on_surface_texture_available.release_args()
-  @JniRuntime.keepalive(held0)
+  m_texture_view_surface_texture_listener__on_surface_texture_available.invoke_void_obj_i32_i32(self.0, surface.as_surface_texture().as_jobject(), width, height)
 }
 
 let m_texture_view_surface_texture_listener__on_surface_texture_destroyed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/TextureView$SurfaceTextureListener", b"onSurfaceTextureDestroyed", b"(Landroid/graphics/SurfaceTexture;)Z", false)
@@ -83,14 +76,7 @@ let m_texture_view_surface_texture_listener__on_surface_texture_size_changed : @
 /// Invoked when the `SurfaceTexture`'s buffers size changed.
 /// Docs: <https://developer.android.com/reference/android/view/TextureView.SurfaceTextureListener#onSurfaceTextureSizeChanged(android.graphics.SurfaceTexture,%20int,%20int)>
 pub fn[T : @AndroidGraphics.IsSurfaceTexture] TextureView_SurfaceTextureListener::on_surface_texture_size_changed(self : TextureView_SurfaceTextureListener, surface : T, width : Int, height : Int) -> Unit {
-  let args = m_texture_view_surface_texture_listener__on_surface_texture_size_changed.borrow_args(3)
-  let held0 = surface.as_surface_texture().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, width)
-  args.set_i32(2, height)
-  m_texture_view_surface_texture_listener__on_surface_texture_size_changed.invoke_void(self.0, args)
-  m_texture_view_surface_texture_listener__on_surface_texture_size_changed.release_args()
-  @JniRuntime.keepalive(held0)
+  m_texture_view_surface_texture_listener__on_surface_texture_size_changed.invoke_void_obj_i32_i32(self.0, surface.as_surface_texture().as_jobject(), width, height)
 }
 
 let m_texture_view_surface_texture_listener__on_surface_texture_updated : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/TextureView$SurfaceTextureListener", b"onSurfaceTextureUpdated", b"(Landroid/graphics/SurfaceTexture;)V", false)

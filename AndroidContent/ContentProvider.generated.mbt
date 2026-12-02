@@ -116,15 +116,7 @@ let m_content_provider__attach_info : @JniRuntime.MemberCell = @JniRuntime.Membe
 /// After being instantiated, this is called to tell the content provider about itself.
 /// Docs: <https://developer.android.com/reference/android/content/ContentProvider#attachInfo(android.content.Context,%20android.content.pm.ProviderInfo)>
 pub fn[T : IsContext] ContentProvider::attach_info(self : ContentProvider, context : T, info : @JniRuntime.JObject) -> Unit {
-  let args = m_content_provider__attach_info.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = info.as_jobject()
-  args.set_obj(1, held1)
-  m_content_provider__attach_info.invoke_void(self.0, args)
-  m_content_provider__attach_info.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_content_provider__attach_info.invoke_void_obj_obj(self.0, context.as_context().as_jobject(), info.as_jobject())
 }
 
 let m_content_provider__bulk_insert : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/ContentProvider", b"bulkInsert", b"(Landroid/net/Uri;[Landroid/content/ContentValues;)I", false)
@@ -389,18 +381,11 @@ let m_content_provider__insert : @JniRuntime.MemberCell = @JniRuntime.MemberCell
 /// Implement this to handle requests to insert a new row.
 /// Docs: <https://developer.android.com/reference/android/content/ContentProvider#insert(android.net.Uri,%20android.content.ContentValues)>
 pub fn[T0 : @AndroidNet.IsUri, T1 : IsContentValues] ContentProvider::insert(self : ContentProvider, uri : T0, values : T1?) -> @AndroidNet.Uri? {
-  let args = m_content_provider__insert.borrow_args(2)
-  let held0 = uri.as_uri().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match values {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_content_values().as_jobject()
   }
-  args.set_obj(1, held1)
-  let value = m_content_provider__insert.invoke_obj(self.0, args)
-  m_content_provider__insert.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_content_provider__insert.invoke_obj_obj_obj(self.0, uri.as_uri().as_jobject(), held1)
   match value {
     None => None
     Some(obj) => Some(@AndroidNet.Uri::from_jobject(obj))

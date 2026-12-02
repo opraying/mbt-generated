@@ -105,43 +105,19 @@ pub fn[T : IsRecyclerViewAccessibilityDelegate] RecyclerViewAccessibilityDelegat
 let m_recycler_view_accessibility_delegate_item_delegate__on_initialize_accessibility_event : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerViewAccessibilityDelegate$ItemDelegate", b"onInitializeAccessibilityEvent", b"(Landroid/view/View;Landroid/view/accessibility/AccessibilityEvent;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerViewAccessibilityDelegate.ItemDelegate#onInitializeAccessibilityEvent(android.view.View,%20android.view.accessibility.AccessibilityEvent)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidViewAccessibility.IsAccessibilityEvent] RecyclerViewAccessibilityDelegate_ItemDelegate::on_initialize_accessibility_event(self : RecyclerViewAccessibilityDelegate_ItemDelegate, host : T0, event : T1) -> Unit {
-  let args = m_recycler_view_accessibility_delegate_item_delegate__on_initialize_accessibility_event.borrow_args(2)
-  let held0 = host.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = event.as_accessibility_event().as_jobject()
-  args.set_obj(1, held1)
-  m_recycler_view_accessibility_delegate_item_delegate__on_initialize_accessibility_event.invoke_void(self.0, args)
-  m_recycler_view_accessibility_delegate_item_delegate__on_initialize_accessibility_event.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_recycler_view_accessibility_delegate_item_delegate__on_initialize_accessibility_event.invoke_void_obj_obj(self.0, host.as_view().as_jobject(), event.as_accessibility_event().as_jobject())
 }
 
 let m_recycler_view_accessibility_delegate_item_delegate__on_initialize_accessibility_node_info : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerViewAccessibilityDelegate$ItemDelegate", b"onInitializeAccessibilityNodeInfo", b"(Landroid/view/View;Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerViewAccessibilityDelegate.ItemDelegate#onInitializeAccessibilityNodeInfo(android.view.View,%20androidx.core.view.accessibility.AccessibilityNodeInfoCompat)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidxCoreViewAccessibility.IsAccessibilityNodeInfoCompat] RecyclerViewAccessibilityDelegate_ItemDelegate::on_initialize_accessibility_node_info(self : RecyclerViewAccessibilityDelegate_ItemDelegate, host : T0, info : T1) -> Unit {
-  let args = m_recycler_view_accessibility_delegate_item_delegate__on_initialize_accessibility_node_info.borrow_args(2)
-  let held0 = host.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = info.as_accessibility_node_info_compat().as_jobject()
-  args.set_obj(1, held1)
-  m_recycler_view_accessibility_delegate_item_delegate__on_initialize_accessibility_node_info.invoke_void(self.0, args)
-  m_recycler_view_accessibility_delegate_item_delegate__on_initialize_accessibility_node_info.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_recycler_view_accessibility_delegate_item_delegate__on_initialize_accessibility_node_info.invoke_void_obj_obj(self.0, host.as_view().as_jobject(), info.as_accessibility_node_info_compat().as_jobject())
 }
 
 let m_recycler_view_accessibility_delegate_item_delegate__on_populate_accessibility_event : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerViewAccessibilityDelegate$ItemDelegate", b"onPopulateAccessibilityEvent", b"(Landroid/view/View;Landroid/view/accessibility/AccessibilityEvent;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerViewAccessibilityDelegate.ItemDelegate#onPopulateAccessibilityEvent(android.view.View,%20android.view.accessibility.AccessibilityEvent)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidViewAccessibility.IsAccessibilityEvent] RecyclerViewAccessibilityDelegate_ItemDelegate::on_populate_accessibility_event(self : RecyclerViewAccessibilityDelegate_ItemDelegate, host : T0, event : T1) -> Unit {
-  let args = m_recycler_view_accessibility_delegate_item_delegate__on_populate_accessibility_event.borrow_args(2)
-  let held0 = host.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = event.as_accessibility_event().as_jobject()
-  args.set_obj(1, held1)
-  m_recycler_view_accessibility_delegate_item_delegate__on_populate_accessibility_event.invoke_void(self.0, args)
-  m_recycler_view_accessibility_delegate_item_delegate__on_populate_accessibility_event.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_recycler_view_accessibility_delegate_item_delegate__on_populate_accessibility_event.invoke_void_obj_obj(self.0, host.as_view().as_jobject(), event.as_accessibility_event().as_jobject())
 }
 
 let m_recycler_view_accessibility_delegate_item_delegate__on_request_send_accessibility_event : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerViewAccessibilityDelegate$ItemDelegate", b"onRequestSendAccessibilityEvent", b"(Landroid/view/ViewGroup;Landroid/view/View;Landroid/view/accessibility/AccessibilityEvent;)Z", false)
@@ -184,27 +160,13 @@ pub fn[T0 : @AndroidView.IsView, T2 : @AndroidOs.IsBundle] RecyclerViewAccessibi
 let m_recycler_view_accessibility_delegate_item_delegate__send_accessibility_event : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerViewAccessibilityDelegate$ItemDelegate", b"sendAccessibilityEvent", b"(Landroid/view/View;I)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerViewAccessibilityDelegate.ItemDelegate#sendAccessibilityEvent(android.view.View,%20int)>
 pub fn[T : @AndroidView.IsView] RecyclerViewAccessibilityDelegate_ItemDelegate::send_accessibility_event(self : RecyclerViewAccessibilityDelegate_ItemDelegate, host : T, event_type : Int) -> Unit {
-  let args = m_recycler_view_accessibility_delegate_item_delegate__send_accessibility_event.borrow_args(2)
-  let held0 = host.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, event_type)
-  m_recycler_view_accessibility_delegate_item_delegate__send_accessibility_event.invoke_void(self.0, args)
-  m_recycler_view_accessibility_delegate_item_delegate__send_accessibility_event.release_args()
-  @JniRuntime.keepalive(held0)
+  m_recycler_view_accessibility_delegate_item_delegate__send_accessibility_event.invoke_void_obj_i32(self.0, host.as_view().as_jobject(), event_type)
 }
 
 let m_recycler_view_accessibility_delegate_item_delegate__send_accessibility_event_unchecked : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerViewAccessibilityDelegate$ItemDelegate", b"sendAccessibilityEventUnchecked", b"(Landroid/view/View;Landroid/view/accessibility/AccessibilityEvent;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerViewAccessibilityDelegate.ItemDelegate#sendAccessibilityEventUnchecked(android.view.View,%20android.view.accessibility.AccessibilityEvent)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidViewAccessibility.IsAccessibilityEvent] RecyclerViewAccessibilityDelegate_ItemDelegate::send_accessibility_event_unchecked(self : RecyclerViewAccessibilityDelegate_ItemDelegate, host : T0, event : T1) -> Unit {
-  let args = m_recycler_view_accessibility_delegate_item_delegate__send_accessibility_event_unchecked.borrow_args(2)
-  let held0 = host.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = event.as_accessibility_event().as_jobject()
-  args.set_obj(1, held1)
-  m_recycler_view_accessibility_delegate_item_delegate__send_accessibility_event_unchecked.invoke_void(self.0, args)
-  m_recycler_view_accessibility_delegate_item_delegate__send_accessibility_event_unchecked.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_recycler_view_accessibility_delegate_item_delegate__send_accessibility_event_unchecked.invoke_void_obj_obj(self.0, host.as_view().as_jobject(), event.as_accessibility_event().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] RecyclerViewAccessibilityDelegate_ItemDelegate::cast(obj : T) -> RecyclerViewAccessibilityDelegate_ItemDelegate? {

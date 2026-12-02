@@ -83,13 +83,7 @@ pub fn[T : IsTransformation] RotateAnimation::apply_transformation(self : Rotate
 let m_rotate_animation__initialize : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/animation/RotateAnimation", b"initialize", b"(IIII)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/animation/RotateAnimation#initialize(int,%20int,%20int,%20int)>
 pub fn RotateAnimation::initialize(self : RotateAnimation, width : Int, height : Int, parent_width : Int, parent_height : Int) -> Unit {
-  let args = m_rotate_animation__initialize.borrow_args(4)
-  args.set_i32(0, width)
-  args.set_i32(1, height)
-  args.set_i32(2, parent_width)
-  args.set_i32(3, parent_height)
-  m_rotate_animation__initialize.invoke_void(self.0, args)
-  m_rotate_animation__initialize.release_args()
+  m_rotate_animation__initialize.invoke_void_i32_i32_i32_i32(self.0, width, height, parent_width, parent_height)
 }
 
 let m_rotate_animation__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/animation/RotateAnimation", b"<init>", b"(Landroid/content/Context;Landroid/util/AttributeSet;)V", false)

@@ -153,15 +153,7 @@ let m_instrumentation__call_activity_on_create : @JniRuntime.MemberCell = @JniRu
 /// Perform calling of an activity's `Activity#onCreate` method.
 /// Docs: <https://developer.android.com/reference/android/app/Instrumentation#callActivityOnCreate(android.app.Activity,%20android.os.Bundle)>
 pub fn[T0 : IsActivity, T1 : @AndroidOs.IsBundle] Instrumentation::call_activity_on_create(self : Instrumentation, activity : T0, icicle : T1) -> Unit {
-  let args = m_instrumentation__call_activity_on_create.borrow_args(2)
-  let held0 = activity.as_activity().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = icicle.as_bundle().as_jobject()
-  args.set_obj(1, held1)
-  m_instrumentation__call_activity_on_create.invoke_void(self.0, args)
-  m_instrumentation__call_activity_on_create.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_instrumentation__call_activity_on_create.invoke_void_obj_obj(self.0, activity.as_activity().as_jobject(), icicle.as_bundle().as_jobject())
 }
 
 let m_instrumentation__call_activity_on_create_persistable_bundle : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Instrumentation", b"callActivityOnCreate", b"(Landroid/app/Activity;Landroid/os/Bundle;Landroid/os/PersistableBundle;)V", false)
@@ -192,15 +184,7 @@ let m_instrumentation__call_activity_on_new_intent : @JniRuntime.MemberCell = @J
 /// Perform calling of an activity's `Activity#onNewIntent` method.
 /// Docs: <https://developer.android.com/reference/android/app/Instrumentation#callActivityOnNewIntent(android.app.Activity,%20android.content.Intent)>
 pub fn[T0 : IsActivity, T1 : @AndroidContent.IsIntent] Instrumentation::call_activity_on_new_intent(self : Instrumentation, activity : T0, intent : T1) -> Unit {
-  let args = m_instrumentation__call_activity_on_new_intent.borrow_args(2)
-  let held0 = activity.as_activity().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = intent.as_intent().as_jobject()
-  args.set_obj(1, held1)
-  m_instrumentation__call_activity_on_new_intent.invoke_void(self.0, args)
-  m_instrumentation__call_activity_on_new_intent.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_instrumentation__call_activity_on_new_intent.invoke_void_obj_obj(self.0, activity.as_activity().as_jobject(), intent.as_intent().as_jobject())
 }
 
 let m_instrumentation__call_activity_on_new_intent_component_caller : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Instrumentation", b"callActivityOnNewIntent", b"(Landroid/app/Activity;Landroid/content/Intent;Landroid/app/ComponentCaller;)V", false)
@@ -249,18 +233,11 @@ let m_instrumentation__call_activity_on_post_create : @JniRuntime.MemberCell = @
 /// Perform calling of an activity's `Activity#onPostCreate` method.
 /// Docs: <https://developer.android.com/reference/android/app/Instrumentation#callActivityOnPostCreate(android.app.Activity,%20android.os.Bundle)>
 pub fn[T0 : IsActivity, T1 : @AndroidOs.IsBundle] Instrumentation::call_activity_on_post_create(self : Instrumentation, activity : T0, saved_instance_state : T1?) -> Unit {
-  let args = m_instrumentation__call_activity_on_post_create.borrow_args(2)
-  let held0 = activity.as_activity().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match saved_instance_state {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_bundle().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_instrumentation__call_activity_on_post_create.invoke_void(self.0, args)
-  m_instrumentation__call_activity_on_post_create.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_instrumentation__call_activity_on_post_create.invoke_void_obj_obj(self.0, activity.as_activity().as_jobject(), held1)
 }
 
 let m_instrumentation__call_activity_on_post_create_persistable_bundle : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Instrumentation", b"callActivityOnPostCreate", b"(Landroid/app/Activity;Landroid/os/Bundle;Landroid/os/PersistableBundle;)V", false)
@@ -298,15 +275,7 @@ let m_instrumentation__call_activity_on_restore_instance_state : @JniRuntime.Mem
 /// Perform calling of an activity's `Activity#onRestoreInstanceState` method.
 /// Docs: <https://developer.android.com/reference/android/app/Instrumentation#callActivityOnRestoreInstanceState(android.app.Activity,%20android.os.Bundle)>
 pub fn[T0 : IsActivity, T1 : @AndroidOs.IsBundle] Instrumentation::call_activity_on_restore_instance_state(self : Instrumentation, activity : T0, saved_instance_state : T1) -> Unit {
-  let args = m_instrumentation__call_activity_on_restore_instance_state.borrow_args(2)
-  let held0 = activity.as_activity().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = saved_instance_state.as_bundle().as_jobject()
-  args.set_obj(1, held1)
-  m_instrumentation__call_activity_on_restore_instance_state.invoke_void(self.0, args)
-  m_instrumentation__call_activity_on_restore_instance_state.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_instrumentation__call_activity_on_restore_instance_state.invoke_void_obj_obj(self.0, activity.as_activity().as_jobject(), saved_instance_state.as_bundle().as_jobject())
 }
 
 let m_instrumentation__call_activity_on_restore_instance_state_persistable_bundle : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Instrumentation", b"callActivityOnRestoreInstanceState", b"(Landroid/app/Activity;Landroid/os/Bundle;Landroid/os/PersistableBundle;)V", false)
@@ -344,15 +313,7 @@ let m_instrumentation__call_activity_on_save_instance_state : @JniRuntime.Member
 /// Perform calling of an activity's `Activity#onSaveInstanceState` method.
 /// Docs: <https://developer.android.com/reference/android/app/Instrumentation#callActivityOnSaveInstanceState(android.app.Activity,%20android.os.Bundle)>
 pub fn[T0 : IsActivity, T1 : @AndroidOs.IsBundle] Instrumentation::call_activity_on_save_instance_state(self : Instrumentation, activity : T0, out_state : T1) -> Unit {
-  let args = m_instrumentation__call_activity_on_save_instance_state.borrow_args(2)
-  let held0 = activity.as_activity().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = out_state.as_bundle().as_jobject()
-  args.set_obj(1, held1)
-  m_instrumentation__call_activity_on_save_instance_state.invoke_void(self.0, args)
-  m_instrumentation__call_activity_on_save_instance_state.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_instrumentation__call_activity_on_save_instance_state.invoke_void_obj_obj(self.0, activity.as_activity().as_jobject(), out_state.as_bundle().as_jobject())
 }
 
 let m_instrumentation__call_activity_on_save_instance_state_persistable_bundle : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Instrumentation", b"callActivityOnSaveInstanceState", b"(Landroid/app/Activity;Landroid/os/Bundle;Landroid/os/PersistableBundle;)V", false)
@@ -447,13 +408,7 @@ let m_instrumentation__finish : @JniRuntime.MemberCell = @JniRuntime.MemberCell:
 /// Terminate instrumentation of the application.
 /// Docs: <https://developer.android.com/reference/android/app/Instrumentation#finish(int,%20android.os.Bundle)>
 pub fn[T : @AndroidOs.IsBundle] Instrumentation::finish(self : Instrumentation, result_code : Int, results : T) -> Unit {
-  let args = m_instrumentation__finish.borrow_args(2)
-  args.set_i32(0, result_code)
-  let held1 = results.as_bundle().as_jobject()
-  args.set_obj(1, held1)
-  m_instrumentation__finish.invoke_void(self.0, args)
-  m_instrumentation__finish.release_args()
-  @JniRuntime.keepalive(held1)
+  m_instrumentation__finish.invoke_void_i32_obj(self.0, result_code, results.as_bundle().as_jobject())
 }
 
 let m_instrumentation__get_ui_automation : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Instrumentation", b"getUiAutomation", b"(I)Landroid/app/UiAutomation;", false)
@@ -730,13 +685,7 @@ let m_instrumentation__send_status : @JniRuntime.MemberCell = @JniRuntime.Member
 /// Provide a status report about the application.
 /// Docs: <https://developer.android.com/reference/android/app/Instrumentation#sendStatus(int,%20android.os.Bundle)>
 pub fn[T : @AndroidOs.IsBundle] Instrumentation::send_status(self : Instrumentation, result_code : Int, results : T) -> Unit {
-  let args = m_instrumentation__send_status.borrow_args(2)
-  args.set_i32(0, result_code)
-  let held1 = results.as_bundle().as_jobject()
-  args.set_obj(1, held1)
-  m_instrumentation__send_status.invoke_void(self.0, args)
-  m_instrumentation__send_status.release_args()
-  @JniRuntime.keepalive(held1)
+  m_instrumentation__send_status.invoke_void_i32_obj(self.0, result_code, results.as_bundle().as_jobject())
 }
 
 let m_instrumentation__send_string_sync : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Instrumentation", b"sendStringSync", b"(Ljava/lang/String;)V", false)
@@ -794,18 +743,11 @@ let m_instrumentation__start_activity_sync_bundle : @JniRuntime.MemberCell = @Jn
 /// Docs: <https://developer.android.com/reference/android/app/Instrumentation#startActivitySync(android.content.Intent,%20android.os.Bundle)>
 pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsBundle] Instrumentation::start_activity_sync_bundle(self : Instrumentation, intent : T0, options : T1?) -> Activity raise @JniRuntime.JniError {
   @JniRuntime.require_api(28)
-  let args = m_instrumentation__start_activity_sync_bundle.borrow_args(2)
-  let held0 = intent.as_intent().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match options {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_bundle().as_jobject()
   }
-  args.set_obj(1, held1)
-  let value = m_instrumentation__start_activity_sync_bundle.invoke_obj(self.0, args)
-  m_instrumentation__start_activity_sync_bundle.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_instrumentation__start_activity_sync_bundle.invoke_obj_obj_obj(self.0, intent.as_intent().as_jobject(), held1)
   match value {
     None => {
       @JniRuntime.abort_null()

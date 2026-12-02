@@ -74,15 +74,7 @@ let m_web_message_port_web_message_callback__on_message : @JniRuntime.MemberCell
 /// Message callback for receiving onMessage events.
 /// Docs: <https://developer.android.com/reference/android/webkit/WebMessagePort.WebMessageCallback#onMessage(android.webkit.WebMessagePort,%20android.webkit.WebMessage)>
 pub fn[T0 : IsWebMessagePort, T1 : IsWebMessage] WebMessagePort_WebMessageCallback::on_message(self : WebMessagePort_WebMessageCallback, port : T0, message : T1) -> Unit {
-  let args = m_web_message_port_web_message_callback__on_message.borrow_args(2)
-  let held0 = port.as_web_message_port().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = message.as_web_message().as_jobject()
-  args.set_obj(1, held1)
-  m_web_message_port_web_message_callback__on_message.invoke_void(self.0, args)
-  m_web_message_port_web_message_callback__on_message.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_web_message_port_web_message_callback__on_message.invoke_void_obj_obj(self.0, port.as_web_message_port().as_jobject(), message.as_web_message().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] WebMessagePort_WebMessageCallback::cast(obj : T) -> WebMessagePort_WebMessageCallback? {

@@ -74,11 +74,7 @@ let m_shape_drawable_shader_factory__resize : @JniRuntime.MemberCell = @JniRunti
 /// Returns the Shader to be drawn when a Drawable is drawn.
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/ShapeDrawable.ShaderFactory#resize(int,%20int)>
 pub fn ShapeDrawable_ShaderFactory::resize(self : ShapeDrawable_ShaderFactory, width : Int, height : Int) -> @AndroidGraphics.Shader? {
-  let args = m_shape_drawable_shader_factory__resize.borrow_args(2)
-  args.set_i32(0, width)
-  args.set_i32(1, height)
-  let value = m_shape_drawable_shader_factory__resize.invoke_obj(self.0, args)
-  m_shape_drawable_shader_factory__resize.release_args()
+  let value = m_shape_drawable_shader_factory__resize.invoke_obj_i32_i32(self.0, width, height)
   match value {
     None => None
     Some(obj) => Some(@AndroidGraphics.Shader::from_jobject(obj))

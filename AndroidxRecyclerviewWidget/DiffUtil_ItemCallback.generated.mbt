@@ -97,15 +97,7 @@ let m_diff_util_item_callback__get_change_payload : @JniRuntime.MemberCell = @Jn
 /// signature: (TT;TT;)Ljava/lang/Object;
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/DiffUtil.ItemCallback#getChangePayload(java.lang.Object,%20java.lang.Object)>
 pub fn[T : @JniRuntime.JavaObject] DiffUtil_ItemCallback::get_change_payload(self : DiffUtil_ItemCallback[T], old_item : T, new_item : T) -> @JavaLang.Object? {
-  let args = m_diff_util_item_callback__get_change_payload.borrow_args(2)
-  let held0 = old_item.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = new_item.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_diff_util_item_callback__get_change_payload.invoke_obj(self.0, args)
-  m_diff_util_item_callback__get_change_payload.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_diff_util_item_callback__get_change_payload.invoke_obj_obj_obj(self.0, old_item.as_jobject(), new_item.as_jobject())
   match value {
     None => None
     Some(obj) => Some(@JavaLang.Object::from_jobject(obj))

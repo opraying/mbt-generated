@@ -80,15 +80,7 @@ let m_service_connection__on_service_connected : @JniRuntime.MemberCell = @JniRu
 /// Called when a connection to the Service has been established, with the `android.os.IBinder` of the communication channel to the Service.
 /// Docs: <https://developer.android.com/reference/android/content/ServiceConnection#onServiceConnected(android.content.ComponentName,%20android.os.IBinder)>
 pub fn[T0 : IsComponentName, T1 : @AndroidOs.IsIBinder] ServiceConnection::on_service_connected(self : ServiceConnection, name : T0, service : T1) -> Unit {
-  let args = m_service_connection__on_service_connected.borrow_args(2)
-  let held0 = name.as_component_name().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = service.as_i_binder().as_jobject()
-  args.set_obj(1, held1)
-  m_service_connection__on_service_connected.invoke_void(self.0, args)
-  m_service_connection__on_service_connected.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_service_connection__on_service_connected.invoke_void_obj_obj(self.0, name.as_component_name().as_jobject(), service.as_i_binder().as_jobject())
 }
 
 let m_service_connection__on_service_disconnected : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/ServiceConnection", b"onServiceDisconnected", b"(Landroid/content/ComponentName;)V", false)

@@ -114,15 +114,7 @@ pub fn[T : @AndroidxCoreView.IsMenuProvider] Toolbar::add_menu_provider(self : T
 let m_toolbar__add_menu_provider_lifecycle_owner : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/Toolbar", b"addMenuProvider", b"(Landroidx/core/view/MenuProvider;Landroidx/lifecycle/LifecycleOwner;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/Toolbar#addMenuProvider(androidx.core.view.MenuProvider,%20androidx.lifecycle.LifecycleOwner)>
 pub fn[T0 : @AndroidxCoreView.IsMenuProvider, T1 : @AndroidxLifecycle.IsLifecycleOwner] Toolbar::add_menu_provider_lifecycle_owner(self : Toolbar, provider : T0, owner : T1) -> Unit {
-  let args = m_toolbar__add_menu_provider_lifecycle_owner.borrow_args(2)
-  let held0 = provider.as_menu_provider().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = owner.as_lifecycle_owner().as_jobject()
-  args.set_obj(1, held1)
-  m_toolbar__add_menu_provider_lifecycle_owner.invoke_void(self.0, args)
-  m_toolbar__add_menu_provider_lifecycle_owner.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_toolbar__add_menu_provider_lifecycle_owner.invoke_void_obj_obj(self.0, provider.as_menu_provider().as_jobject(), owner.as_lifecycle_owner().as_jobject())
 }
 
 let m_toolbar__add_menu_provider_lifecycle_owner_state : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/Toolbar", b"addMenuProvider", b"(Landroidx/core/view/MenuProvider;Landroidx/lifecycle/LifecycleOwner;Landroidx/lifecycle/Lifecycle$State;)V", false)
@@ -514,11 +506,7 @@ pub fn Toolbar::on_layout(self : Toolbar, changed : Bool, l : Int, t : Int, r : 
 let m_toolbar__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/Toolbar", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/Toolbar#onMeasure(int,%20int)>
 pub fn Toolbar::on_measure(self : Toolbar, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_toolbar__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_toolbar__on_measure.invoke_void(self.0, args)
-  m_toolbar__on_measure.release_args()
+  m_toolbar__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_toolbar__on_restore_instance_state : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/Toolbar", b"onRestoreInstanceState", b"(Landroid/os/Parcelable;)V", false)
@@ -638,22 +626,14 @@ let m_toolbar__set_content_insets_absolute : @JniRuntime.MemberCell = @JniRuntim
 /// Sets the content insets for this toolbar.
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/Toolbar#setContentInsetsAbsolute(int,%20int)>
 pub fn Toolbar::set_content_insets_absolute(self : Toolbar, content_inset_left : Int, content_inset_right : Int) -> Unit {
-  let args = m_toolbar__set_content_insets_absolute.borrow_args(2)
-  args.set_i32(0, content_inset_left)
-  args.set_i32(1, content_inset_right)
-  m_toolbar__set_content_insets_absolute.invoke_void(self.0, args)
-  m_toolbar__set_content_insets_absolute.release_args()
+  m_toolbar__set_content_insets_absolute.invoke_void_i32_i32(self.0, content_inset_left, content_inset_right)
 }
 
 let m_toolbar__set_content_insets_relative : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/Toolbar", b"setContentInsetsRelative", b"(II)V", false)
 /// Sets the content insets for this toolbar relative to layout direction.
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/Toolbar#setContentInsetsRelative(int,%20int)>
 pub fn Toolbar::set_content_insets_relative(self : Toolbar, content_inset_start : Int, content_inset_end : Int) -> Unit {
-  let args = m_toolbar__set_content_insets_relative.borrow_args(2)
-  args.set_i32(0, content_inset_start)
-  args.set_i32(1, content_inset_end)
-  m_toolbar__set_content_insets_relative.invoke_void(self.0, args)
-  m_toolbar__set_content_insets_relative.release_args()
+  m_toolbar__set_content_insets_relative.invoke_void_i32_i32(self.0, content_inset_start, content_inset_end)
 }
 
 let m_toolbar__set_logo : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/Toolbar", b"setLogo", b"(Landroid/graphics/drawable/Drawable;)V", false)
@@ -688,15 +668,7 @@ let m_toolbar__set_menu_callbacks : @JniRuntime.MemberCell = @JniRuntime.MemberC
 /// Must be called before the menu is accessed
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/Toolbar#setMenuCallbacks(androidx.appcompat.view.menu.MenuPresenter.Callback,%20androidx.appcompat.view.menu.MenuBuilder.Callback)>
 pub fn[T0 : @AndroidxAppcompatViewMenu.IsMenuPresenter_Callback, T1 : @AndroidxAppcompatViewMenu.IsMenuBuilder_Callback] Toolbar::set_menu_callbacks(self : Toolbar, pcb : T0, mcb : T1) -> Unit {
-  let args = m_toolbar__set_menu_callbacks.borrow_args(2)
-  let held0 = pcb.as_menu_presenter_callback().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = mcb.as_menu_builder_callback().as_jobject()
-  args.set_obj(1, held1)
-  m_toolbar__set_menu_callbacks.invoke_void(self.0, args)
-  m_toolbar__set_menu_callbacks.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_toolbar__set_menu_callbacks.invoke_void_obj_obj(self.0, pcb.as_menu_presenter_callback().as_jobject(), mcb.as_menu_builder_callback().as_jobject())
 }
 
 let m_toolbar__set_navigation_content_description : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/Toolbar", b"setNavigationContentDescription", b"(Ljava/lang/CharSequence;)V", false)
@@ -781,13 +753,7 @@ let m_toolbar__set_subtitle_text_appearance : @JniRuntime.MemberCell = @JniRunti
 /// Sets the text color, size, style, hint color, and highlight color from the specified TextAppearance resource.
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/Toolbar#setSubtitleTextAppearance(android.content.Context,%20int)>
 pub fn[T : @AndroidContent.IsContext] Toolbar::set_subtitle_text_appearance(self : Toolbar, context : T, res_id : Int) -> Unit {
-  let args = m_toolbar__set_subtitle_text_appearance.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, res_id)
-  m_toolbar__set_subtitle_text_appearance.invoke_void(self.0, args)
-  m_toolbar__set_subtitle_text_appearance.release_args()
-  @JniRuntime.keepalive(held0)
+  m_toolbar__set_subtitle_text_appearance.invoke_void_obj_i32(self.0, context.as_context().as_jobject(), res_id)
 }
 
 let m_toolbar__set_subtitle_text_color : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/Toolbar", b"setSubtitleTextColor", b"(Landroid/content/res/ColorStateList;)V", false)
@@ -822,13 +788,7 @@ let m_toolbar__set_title_margin : @JniRuntime.MemberCell = @JniRuntime.MemberCel
 /// Sets the title margin.
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/Toolbar#setTitleMargin(int,%20int,%20int,%20int)>
 pub fn Toolbar::set_title_margin(self : Toolbar, start : Int, top : Int, end : Int, bottom : Int) -> Unit {
-  let args = m_toolbar__set_title_margin.borrow_args(4)
-  args.set_i32(0, start)
-  args.set_i32(1, top)
-  args.set_i32(2, end)
-  args.set_i32(3, bottom)
-  m_toolbar__set_title_margin.invoke_void(self.0, args)
-  m_toolbar__set_title_margin.release_args()
+  m_toolbar__set_title_margin.invoke_void_i32_i32_i32_i32(self.0, start, top, end, bottom)
 }
 
 let m_toolbar__set_title_margin_bottom : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/Toolbar", b"setTitleMarginBottom", b"(I)V", false)
@@ -863,13 +823,7 @@ let m_toolbar__set_title_text_appearance : @JniRuntime.MemberCell = @JniRuntime.
 /// Sets the text color, size, style, hint color, and highlight color from the specified TextAppearance resource.
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/Toolbar#setTitleTextAppearance(android.content.Context,%20int)>
 pub fn[T : @AndroidContent.IsContext] Toolbar::set_title_text_appearance(self : Toolbar, context : T, res_id : Int) -> Unit {
-  let args = m_toolbar__set_title_text_appearance.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, res_id)
-  m_toolbar__set_title_text_appearance.invoke_void(self.0, args)
-  m_toolbar__set_title_text_appearance.release_args()
-  @JniRuntime.keepalive(held0)
+  m_toolbar__set_title_text_appearance.invoke_void_obj_i32(self.0, context.as_context().as_jobject(), res_id)
 }
 
 let m_toolbar__set_title_text_color : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/Toolbar", b"setTitleTextColor", b"(Landroid/content/res/ColorStateList;)V", false)

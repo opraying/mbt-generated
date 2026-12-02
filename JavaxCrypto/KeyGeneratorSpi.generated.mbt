@@ -75,28 +75,14 @@ pub fn[T : @JavaSecurity.IsSecureRandom] KeyGeneratorSpi::engine_init(self : Key
 let m_key_generator_spi__engine_init_algorithm_parameter_spec_secure_random : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"javax/crypto/KeyGeneratorSpi", b"engineInit", b"(Ljava/security/spec/AlgorithmParameterSpec;Ljava/security/SecureRandom;)V", false)
 /// Docs: <https://developer.android.com/reference/javax/crypto/KeyGeneratorSpi#engineInit(java.security.spec.AlgorithmParameterSpec,%20java.security.SecureRandom)>
 pub fn[T0 : @JavaSecuritySpec.IsAlgorithmParameterSpec, T1 : @JavaSecurity.IsSecureRandom] KeyGeneratorSpi::engine_init_algorithm_parameter_spec_secure_random(self : KeyGeneratorSpi, arg0 : T0, arg1 : T1) -> Unit raise @JniRuntime.JniError {
-  let args = m_key_generator_spi__engine_init_algorithm_parameter_spec_secure_random.borrow_args(2)
-  let held0 = arg0.as_algorithm_parameter_spec().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = arg1.as_secure_random().as_jobject()
-  args.set_obj(1, held1)
-  m_key_generator_spi__engine_init_algorithm_parameter_spec_secure_random.invoke_void(self.0, args)
-  m_key_generator_spi__engine_init_algorithm_parameter_spec_secure_random.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_key_generator_spi__engine_init_algorithm_parameter_spec_secure_random.invoke_void_obj_obj(self.0, arg0.as_algorithm_parameter_spec().as_jobject(), arg1.as_secure_random().as_jobject())
   @JniRuntime.check_jni()
 }
 
 let m_key_generator_spi__engine_init_int_secure_random : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"javax/crypto/KeyGeneratorSpi", b"engineInit", b"(ILjava/security/SecureRandom;)V", false)
 /// Docs: <https://developer.android.com/reference/javax/crypto/KeyGeneratorSpi#engineInit(int,%20java.security.SecureRandom)>
 pub fn[T : @JavaSecurity.IsSecureRandom] KeyGeneratorSpi::engine_init_int_secure_random(self : KeyGeneratorSpi, arg0 : Int, arg1 : T) -> Unit {
-  let args = m_key_generator_spi__engine_init_int_secure_random.borrow_args(2)
-  args.set_i32(0, arg0)
-  let held1 = arg1.as_secure_random().as_jobject()
-  args.set_obj(1, held1)
-  m_key_generator_spi__engine_init_int_secure_random.invoke_void(self.0, args)
-  m_key_generator_spi__engine_init_int_secure_random.release_args()
-  @JniRuntime.keepalive(held1)
+  m_key_generator_spi__engine_init_int_secure_random.invoke_void_i32_obj(self.0, arg0, arg1.as_secure_random().as_jobject())
 }
 
 let m_key_generator_spi__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"javax/crypto/KeyGeneratorSpi", b"<init>", b"()V", false)

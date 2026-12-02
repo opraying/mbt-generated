@@ -96,15 +96,7 @@ let m_shared_element_callback__on_create_snapshot_view : @JniRuntime.MemberCell 
 /// Reconstitutes a snapshot View from a Parcelable returned in `#onCaptureSharedElementSnapshot(android.view.View, android.graphics.Matrix,` android.graphics.RectF)} to be used in `#onSharedElementStart(java.util.List,` java.util.List,
 /// Docs: <https://developer.android.com/reference/androidx/core/app/SharedElementCallback#onCreateSnapshotView(android.content.Context,%20android.os.Parcelable)>
 pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidOs.IsParcelable] SharedElementCallback::on_create_snapshot_view(self : SharedElementCallback, context : T0, snapshot : T1) -> @AndroidView.View? {
-  let args = m_shared_element_callback__on_create_snapshot_view.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = snapshot.as_parcelable().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_shared_element_callback__on_create_snapshot_view.invoke_obj(self.0, args)
-  m_shared_element_callback__on_create_snapshot_view.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_shared_element_callback__on_create_snapshot_view.invoke_obj_obj_obj(self.0, context.as_context().as_jobject(), snapshot.as_parcelable().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@AndroidView.View::from_jobject(obj))
@@ -116,15 +108,7 @@ let m_shared_element_callback__on_map_shared_elements : @JniRuntime.MemberCell =
 /// signature: (Ljava/util/List<Ljava/lang/String;>;Ljava/util/Map<Ljava/lang/String;Landroid/view/View;>;)V
 /// Docs: <https://developer.android.com/reference/androidx/core/app/SharedElementCallback#onMapSharedElements(java.util.List,%20java.util.Map)>
 pub fn[T0 : @JavaUtil.IsList, T1 : @JavaUtil.IsMap] SharedElementCallback::on_map_shared_elements(self : SharedElementCallback, names : T0, shared_elements : T1) -> Unit {
-  let args = m_shared_element_callback__on_map_shared_elements.borrow_args(2)
-  let held0 = names.as_list().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = shared_elements.as_map().as_jobject()
-  args.set_obj(1, held1)
-  m_shared_element_callback__on_map_shared_elements.invoke_void(self.0, args)
-  m_shared_element_callback__on_map_shared_elements.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_shared_element_callback__on_map_shared_elements.invoke_void_obj_obj(self.0, names.as_list().as_jobject(), shared_elements.as_map().as_jobject())
 }
 
 let m_shared_element_callback__on_reject_shared_elements : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/core/app/SharedElementCallback", b"onRejectSharedElements", b"(Ljava/util/List;)V", false)

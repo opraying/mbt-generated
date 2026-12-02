@@ -262,11 +262,7 @@ pub fn ActionBarContextView::on_layout(self : ActionBarContextView, changed : Bo
 let m_action_bar_context_view__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/ActionBarContextView", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/ActionBarContextView#onMeasure(int,%20int)>
 pub fn ActionBarContextView::on_measure(self : ActionBarContextView, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_action_bar_context_view__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_action_bar_context_view__on_measure.invoke_void(self.0, args)
-  m_action_bar_context_view__on_measure.release_args()
+  m_action_bar_context_view__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_action_bar_context_view__position_child : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/ActionBarContextView", b"positionChild", b"(Landroid/view/View;IIIZ)I", false)
@@ -300,38 +296,20 @@ pub fn[T : @AndroidView.IsView] ActionBarContextView::set_custom_view(self : Act
 let m_action_bar_context_view__set_padding : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/ActionBarContextView", b"setPadding", b"(IIII)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/ActionBarContextView#setPadding(int,%20int,%20int,%20int)>
 pub fn ActionBarContextView::set_padding(self : ActionBarContextView, left : Int, top : Int, right : Int, bottom : Int) -> Unit {
-  let args = m_action_bar_context_view__set_padding.borrow_args(4)
-  args.set_i32(0, left)
-  args.set_i32(1, top)
-  args.set_i32(2, right)
-  args.set_i32(3, bottom)
-  m_action_bar_context_view__set_padding.invoke_void(self.0, args)
-  m_action_bar_context_view__set_padding.release_args()
+  m_action_bar_context_view__set_padding.invoke_void_i32_i32_i32_i32(self.0, left, top, right, bottom)
 }
 
 let m_action_bar_context_view__set_padding_for_insets : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/ActionBarContextView", b"setPaddingForInsets", b"(IIII)V", false)
 /// Sets the padding for insets to prevent the content from extending into the insets area.
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/ActionBarContextView#setPaddingForInsets(int,%20int,%20int,%20int)>
 pub fn ActionBarContextView::set_padding_for_insets(self : ActionBarContextView, left : Int, top : Int, right : Int, bottom : Int) -> Unit {
-  let args = m_action_bar_context_view__set_padding_for_insets.borrow_args(4)
-  args.set_i32(0, left)
-  args.set_i32(1, top)
-  args.set_i32(2, right)
-  args.set_i32(3, bottom)
-  m_action_bar_context_view__set_padding_for_insets.invoke_void(self.0, args)
-  m_action_bar_context_view__set_padding_for_insets.release_args()
+  m_action_bar_context_view__set_padding_for_insets.invoke_void_i32_i32_i32_i32(self.0, left, top, right, bottom)
 }
 
 let m_action_bar_context_view__set_padding_relative : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/ActionBarContextView", b"setPaddingRelative", b"(IIII)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/ActionBarContextView#setPaddingRelative(int,%20int,%20int,%20int)>
 pub fn ActionBarContextView::set_padding_relative(self : ActionBarContextView, start : Int, top : Int, end : Int, bottom : Int) -> Unit {
-  let args = m_action_bar_context_view__set_padding_relative.borrow_args(4)
-  args.set_i32(0, start)
-  args.set_i32(1, top)
-  args.set_i32(2, end)
-  args.set_i32(3, bottom)
-  m_action_bar_context_view__set_padding_relative.invoke_void(self.0, args)
-  m_action_bar_context_view__set_padding_relative.release_args()
+  m_action_bar_context_view__set_padding_relative.invoke_void_i32_i32_i32_i32(self.0, start, top, end, bottom)
 }
 
 let m_action_bar_context_view__set_subtitle : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/ActionBarContextView", b"setSubtitle", b"(Ljava/lang/CharSequence;)V", false)

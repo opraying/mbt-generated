@@ -159,13 +159,7 @@ pub fn[T : @AndroidxRecyclerviewWidget.IsRecyclerView] FragmentStateAdapter::on_
 let m_fragment_state_adapter__on_bind_view_holder : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/viewpager2/adapter/FragmentStateAdapter", b"onBindViewHolder", b"(Landroidx/viewpager2/adapter/FragmentViewHolder;I)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/viewpager2/adapter/FragmentStateAdapter#onBindViewHolder(androidx.viewpager2.adapter.FragmentViewHolder,%20int)>
 pub fn[T : IsFragmentViewHolder] FragmentStateAdapter::on_bind_view_holder(self : FragmentStateAdapter, holder : T, position : Int) -> Unit {
-  let args = m_fragment_state_adapter__on_bind_view_holder.borrow_args(2)
-  let held0 = holder.as_fragment_view_holder().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, position)
-  m_fragment_state_adapter__on_bind_view_holder.invoke_void(self.0, args)
-  m_fragment_state_adapter__on_bind_view_holder.release_args()
-  @JniRuntime.keepalive(held0)
+  m_fragment_state_adapter__on_bind_view_holder.invoke_void_obj_i32(self.0, holder.as_fragment_view_holder().as_jobject(), position)
 }
 
 let m_fragment_state_adapter__on_create_view_holder : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/viewpager2/adapter/FragmentStateAdapter", b"onCreateViewHolder", b"(Landroid/view/ViewGroup;I)Landroidx/viewpager2/adapter/FragmentViewHolder;", false)

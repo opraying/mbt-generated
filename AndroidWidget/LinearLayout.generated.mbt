@@ -328,11 +328,7 @@ pub fn LinearLayout::on_layout(self : LinearLayout, changed : Bool, l : Int, t :
 let m_linear_layout__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/LinearLayout", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/LinearLayout#onMeasure(int,%20int)>
 pub fn LinearLayout::on_measure(self : LinearLayout, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_linear_layout__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_linear_layout__on_measure.invoke_void(self.0, args)
-  m_linear_layout__on_measure.release_args()
+  m_linear_layout__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_linear_layout__on_rtl_properties_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/LinearLayout", b"onRtlPropertiesChanged", b"(I)V", false)

@@ -102,13 +102,7 @@ let m_media_metadata_editor__get_bitmap : @JniRuntime.MemberCell = @JniRuntime.M
 /// Returns the `Bitmap` value for the key.
 /// Docs: <https://developer.android.com/reference/android/media/MediaMetadataEditor#getBitmap(int,%20android.graphics.Bitmap)>
 pub fn[T : @AndroidGraphics.IsBitmap] MediaMetadataEditor::get_bitmap(self : MediaMetadataEditor, key : Int, default_value : T) -> @AndroidGraphics.Bitmap? {
-  let args = m_media_metadata_editor__get_bitmap.borrow_args(2)
-  args.set_i32(0, key)
-  let held1 = default_value.as_bitmap().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_media_metadata_editor__get_bitmap.invoke_obj(self.0, args)
-  m_media_metadata_editor__get_bitmap.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_media_metadata_editor__get_bitmap.invoke_obj_i32_obj(self.0, key, default_value.as_bitmap().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@AndroidGraphics.Bitmap::from_jobject(obj))
@@ -131,13 +125,7 @@ let m_media_metadata_editor__get_object : @JniRuntime.MemberCell = @JniRuntime.M
 /// Returns an object representation of the value for the key
 /// Docs: <https://developer.android.com/reference/android/media/MediaMetadataEditor#getObject(int,%20java.lang.Object)>
 pub fn[T : @JavaLang.IsObject] MediaMetadataEditor::get_object(self : MediaMetadataEditor, key : Int, default_value : T) -> @JavaLang.Object? {
-  let args = m_media_metadata_editor__get_object.borrow_args(2)
-  args.set_i32(0, key)
-  let held1 = default_value.as_object().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_media_metadata_editor__get_object.invoke_obj(self.0, args)
-  m_media_metadata_editor__get_object.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_media_metadata_editor__get_object.invoke_obj_i32_obj(self.0, key, default_value.as_object().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@JavaLang.Object::from_jobject(obj))
@@ -161,13 +149,7 @@ let m_media_metadata_editor__put_bitmap : @JniRuntime.MemberCell = @JniRuntime.M
 /// Adds image.
 /// Docs: <https://developer.android.com/reference/android/media/MediaMetadataEditor#putBitmap(int,%20android.graphics.Bitmap)>
 pub fn[T : @AndroidGraphics.IsBitmap] MediaMetadataEditor::put_bitmap(self : MediaMetadataEditor, key : Int, bitmap : T) -> MediaMetadataEditor {
-  let args = m_media_metadata_editor__put_bitmap.borrow_args(2)
-  args.set_i32(0, key)
-  let held1 = bitmap.as_bitmap().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_media_metadata_editor__put_bitmap.invoke_obj(self.0, args)
-  m_media_metadata_editor__put_bitmap.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_media_metadata_editor__put_bitmap.invoke_obj_i32_obj(self.0, key, bitmap.as_bitmap().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -199,13 +181,7 @@ let m_media_metadata_editor__put_object : @JniRuntime.MemberCell = @JniRuntime.M
 /// Adds information stored as an instance.
 /// Docs: <https://developer.android.com/reference/android/media/MediaMetadataEditor#putObject(int,%20java.lang.Object)>
 pub fn[T : @JavaLang.IsObject] MediaMetadataEditor::put_object(self : MediaMetadataEditor, key : Int, value : T) -> MediaMetadataEditor {
-  let args = m_media_metadata_editor__put_object.borrow_args(2)
-  args.set_i32(0, key)
-  let held1 = value.as_object().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_media_metadata_editor__put_object.invoke_obj(self.0, args)
-  m_media_metadata_editor__put_object.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_media_metadata_editor__put_object.invoke_obj_i32_obj(self.0, key, value.as_object().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()

@@ -82,18 +82,11 @@ let m_activity_result_launcher__launch_activity_options_compat : @JniRuntime.Mem
 /// signature: (TI;Landroidx/core/app/ActivityOptionsCompat;)V
 /// Docs: <https://developer.android.com/reference/androidx/activity/result/ActivityResultLauncher#launch(java.lang.Object,%20androidx.core.app.ActivityOptionsCompat)>
 pub fn[I : @JniRuntime.JavaObject, T : @AndroidxCoreApp.IsActivityOptionsCompat] ActivityResultLauncher::launch_activity_options_compat(self : ActivityResultLauncher[I], input : I, options : T?) -> Unit {
-  let args = m_activity_result_launcher__launch_activity_options_compat.borrow_args(2)
-  let held0 = input.as_jobject()
-  args.set_obj(0, held0)
   let held1 = match options {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_activity_options_compat().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_activity_result_launcher__launch_activity_options_compat.invoke_void(self.0, args)
-  m_activity_result_launcher__launch_activity_options_compat.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_activity_result_launcher__launch_activity_options_compat.invoke_void_obj_obj(self.0, input.as_jobject(), held1)
 }
 
 let m_activity_result_launcher__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/activity/result/ActivityResultLauncher", b"<init>", b"()V", false)

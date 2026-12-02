@@ -279,13 +279,7 @@ pub fn[T : @AndroidView.IsView] AccessibilityNodeInfo::add_child(self : Accessib
 let m_accessibility_node_info__add_child_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/accessibility/AccessibilityNodeInfo", b"addChild", b"(Landroid/view/View;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo#addChild(android.view.View,%20int)>
 pub fn[T : @AndroidView.IsView] AccessibilityNodeInfo::add_child_int(self : AccessibilityNodeInfo, root : T, virtual_descendant_id : Int) -> Unit {
-  let args = m_accessibility_node_info__add_child_int.borrow_args(2)
-  let held0 = root.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, virtual_descendant_id)
-  m_accessibility_node_info__add_child_int.invoke_void(self.0, args)
-  m_accessibility_node_info__add_child_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_accessibility_node_info__add_child_int.invoke_void_obj_i32(self.0, root.as_view().as_jobject(), virtual_descendant_id)
 }
 
 let m_accessibility_node_info__available_extra_data : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/accessibility/AccessibilityNodeInfo", b"getAvailableExtraData", b"()Ljava/util/List;", false)
@@ -516,11 +510,7 @@ let m_accessibility_node_info__get_child_int : @JniRuntime.MemberCell = @JniRunt
 /// Docs: <https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo#getChild(int,%20int)>
 pub fn AccessibilityNodeInfo::get_child_int(self : AccessibilityNodeInfo, index : Int, prefetching_strategy : Int) -> AccessibilityNodeInfo? raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_accessibility_node_info__get_child_int.borrow_args(2)
-  args.set_i32(0, index)
-  args.set_i32(1, prefetching_strategy)
-  let value = m_accessibility_node_info__get_child_int.invoke_obj(self.0, args)
-  m_accessibility_node_info__get_child_int.release_args()
+  let value = m_accessibility_node_info__get_child_int.invoke_obj_i32_i32(self.0, index, prefetching_strategy)
   match value {
     None => None
     Some(obj) => Some(AccessibilityNodeInfo::from_jobject(obj))
@@ -1303,13 +1293,7 @@ pub fn[T : @AndroidView.IsView] AccessibilityNodeInfo::set_label_for(self : Acce
 let m_accessibility_node_info__set_label_for_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/accessibility/AccessibilityNodeInfo", b"setLabelFor", b"(Landroid/view/View;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo#setLabelFor(android.view.View,%20int)>
 pub fn[T : @AndroidView.IsView] AccessibilityNodeInfo::set_label_for_int(self : AccessibilityNodeInfo, root : T, virtual_descendant_id : Int) -> Unit {
-  let args = m_accessibility_node_info__set_label_for_int.borrow_args(2)
-  let held0 = root.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, virtual_descendant_id)
-  m_accessibility_node_info__set_label_for_int.invoke_void(self.0, args)
-  m_accessibility_node_info__set_label_for_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_accessibility_node_info__set_label_for_int.invoke_void_obj_i32(self.0, root.as_view().as_jobject(), virtual_descendant_id)
 }
 
 let m_accessibility_node_info__set_labeled_by : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/accessibility/AccessibilityNodeInfo", b"setLabeledBy", b"(Landroid/view/View;)V", false)
@@ -1321,13 +1305,7 @@ pub fn[T : @AndroidView.IsView] AccessibilityNodeInfo::set_labeled_by(self : Acc
 let m_accessibility_node_info__set_labeled_by_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/accessibility/AccessibilityNodeInfo", b"setLabeledBy", b"(Landroid/view/View;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo#setLabeledBy(android.view.View,%20int)>
 pub fn[T : @AndroidView.IsView] AccessibilityNodeInfo::set_labeled_by_int(self : AccessibilityNodeInfo, root : T, virtual_descendant_id : Int) -> Unit {
-  let args = m_accessibility_node_info__set_labeled_by_int.borrow_args(2)
-  let held0 = root.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, virtual_descendant_id)
-  m_accessibility_node_info__set_labeled_by_int.invoke_void(self.0, args)
-  m_accessibility_node_info__set_labeled_by_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_accessibility_node_info__set_labeled_by_int.invoke_void_obj_i32(self.0, root.as_view().as_jobject(), virtual_descendant_id)
 }
 
 let m_accessibility_node_info__set_live_region : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/accessibility/AccessibilityNodeInfo", b"setLiveRegion", b"(I)V", false)
@@ -1397,13 +1375,7 @@ pub fn[T : @AndroidView.IsView] AccessibilityNodeInfo::set_parent(self : Accessi
 let m_accessibility_node_info__set_parent_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/accessibility/AccessibilityNodeInfo", b"setParent", b"(Landroid/view/View;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo#setParent(android.view.View,%20int)>
 pub fn[T : @AndroidView.IsView] AccessibilityNodeInfo::set_parent_int(self : AccessibilityNodeInfo, root : T, virtual_descendant_id : Int) -> Unit {
-  let args = m_accessibility_node_info__set_parent_int.borrow_args(2)
-  let held0 = root.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, virtual_descendant_id)
-  m_accessibility_node_info__set_parent_int.invoke_void(self.0, args)
-  m_accessibility_node_info__set_parent_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_accessibility_node_info__set_parent_int.invoke_void_obj_i32(self.0, root.as_view().as_jobject(), virtual_descendant_id)
 }
 
 let m_accessibility_node_info__set_password : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/accessibility/AccessibilityNodeInfo", b"setPassword", b"(Z)V", false)
@@ -1484,13 +1456,7 @@ pub fn[T : @AndroidView.IsView] AccessibilityNodeInfo::set_source(self : Accessi
 let m_accessibility_node_info__set_source_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/accessibility/AccessibilityNodeInfo", b"setSource", b"(Landroid/view/View;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo#setSource(android.view.View,%20int)>
 pub fn[T : @AndroidView.IsView] AccessibilityNodeInfo::set_source_int(self : AccessibilityNodeInfo, root : T, virtual_descendant_id : Int) -> Unit {
-  let args = m_accessibility_node_info__set_source_int.borrow_args(2)
-  let held0 = root.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, virtual_descendant_id)
-  m_accessibility_node_info__set_source_int.invoke_void(self.0, args)
-  m_accessibility_node_info__set_source_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_accessibility_node_info__set_source_int.invoke_void_obj_i32(self.0, root.as_view().as_jobject(), virtual_descendant_id)
 }
 
 let m_accessibility_node_info__set_state_description : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/accessibility/AccessibilityNodeInfo", b"setStateDescription", b"(Ljava/lang/CharSequence;)V", false)
@@ -1535,11 +1501,7 @@ pub fn AccessibilityNodeInfo::set_text_selectable_available() -> Bool {
 let m_accessibility_node_info__set_text_selection : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/accessibility/AccessibilityNodeInfo", b"setTextSelection", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo#setTextSelection(int,%20int)>
 pub fn AccessibilityNodeInfo::set_text_selection(self : AccessibilityNodeInfo, start : Int, end : Int) -> Unit {
-  let args = m_accessibility_node_info__set_text_selection.borrow_args(2)
-  args.set_i32(0, start)
-  args.set_i32(1, end)
-  m_accessibility_node_info__set_text_selection.invoke_void(self.0, args)
-  m_accessibility_node_info__set_text_selection.release_args()
+  m_accessibility_node_info__set_text_selection.invoke_void_i32_i32(self.0, start, end)
 }
 
 let m_accessibility_node_info__set_tooltip_text : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/accessibility/AccessibilityNodeInfo", b"setTooltipText", b"(Ljava/lang/CharSequence;)V", false)
@@ -1573,13 +1535,7 @@ pub fn[T : @AndroidView.IsView] AccessibilityNodeInfo::set_traversal_after(self 
 let m_accessibility_node_info__set_traversal_after_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/accessibility/AccessibilityNodeInfo", b"setTraversalAfter", b"(Landroid/view/View;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo#setTraversalAfter(android.view.View,%20int)>
 pub fn[T : @AndroidView.IsView] AccessibilityNodeInfo::set_traversal_after_int(self : AccessibilityNodeInfo, root : T, virtual_descendant_id : Int) -> Unit {
-  let args = m_accessibility_node_info__set_traversal_after_int.borrow_args(2)
-  let held0 = root.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, virtual_descendant_id)
-  m_accessibility_node_info__set_traversal_after_int.invoke_void(self.0, args)
-  m_accessibility_node_info__set_traversal_after_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_accessibility_node_info__set_traversal_after_int.invoke_void_obj_i32(self.0, root.as_view().as_jobject(), virtual_descendant_id)
 }
 
 let m_accessibility_node_info__set_traversal_before : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/accessibility/AccessibilityNodeInfo", b"setTraversalBefore", b"(Landroid/view/View;)V", false)
@@ -1591,13 +1547,7 @@ pub fn[T : @AndroidView.IsView] AccessibilityNodeInfo::set_traversal_before(self
 let m_accessibility_node_info__set_traversal_before_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/accessibility/AccessibilityNodeInfo", b"setTraversalBefore", b"(Landroid/view/View;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo#setTraversalBefore(android.view.View,%20int)>
 pub fn[T : @AndroidView.IsView] AccessibilityNodeInfo::set_traversal_before_int(self : AccessibilityNodeInfo, root : T, virtual_descendant_id : Int) -> Unit {
-  let args = m_accessibility_node_info__set_traversal_before_int.borrow_args(2)
-  let held0 = root.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, virtual_descendant_id)
-  m_accessibility_node_info__set_traversal_before_int.invoke_void(self.0, args)
-  m_accessibility_node_info__set_traversal_before_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_accessibility_node_info__set_traversal_before_int.invoke_void_obj_i32(self.0, root.as_view().as_jobject(), virtual_descendant_id)
 }
 
 let m_accessibility_node_info__set_unique_id : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/accessibility/AccessibilityNodeInfo", b"setUniqueId", b"(Ljava/lang/String;)V", false)
@@ -1766,13 +1716,7 @@ pub fn AccessibilityNodeInfo::window_id(self : AccessibilityNodeInfo) -> Int {
 let m_accessibility_node_info__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/accessibility/AccessibilityNodeInfo", b"writeToParcel", b"(Landroid/os/Parcel;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] AccessibilityNodeInfo::write_to_parcel(self : AccessibilityNodeInfo, parcel : T, flags : Int) -> Unit {
-  let args = m_accessibility_node_info__write_to_parcel.borrow_args(2)
-  let held0 = parcel.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_accessibility_node_info__write_to_parcel.invoke_void(self.0, args)
-  m_accessibility_node_info__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_accessibility_node_info__write_to_parcel.invoke_void_obj_i32(self.0, parcel.as_parcel().as_jobject(), flags)
 }
 
 pub fn[T : @JniRuntime.JavaObject] AccessibilityNodeInfo::cast(obj : T) -> AccessibilityNodeInfo? {

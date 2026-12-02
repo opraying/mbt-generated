@@ -790,15 +790,7 @@ let m_constraint_set_layout__dump : @JniRuntime.MemberCell = @JniRuntime.MemberC
 /// Print the content to a string
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet.Layout#dump(androidx.constraintlayout.motion.widget.MotionScene,%20java.lang.StringBuilder)>
 pub fn[T0 : @AndroidxConstraintlayoutMotionWidget.IsMotionScene, T1 : @JavaLang.IsStringBuilder] ConstraintSet_Layout::dump(self : ConstraintSet_Layout, scene : T0, string_builder : T1) -> Unit {
-  let args = m_constraint_set_layout__dump.borrow_args(2)
-  let held0 = scene.as_motion_scene().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = string_builder.as_string_builder().as_jobject()
-  args.set_obj(1, held1)
-  m_constraint_set_layout__dump.invoke_void(self.0, args)
-  m_constraint_set_layout__dump.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_constraint_set_layout__dump.invoke_void_obj_obj(self.0, scene.as_motion_scene().as_jobject(), string_builder.as_string_builder().as_jobject())
 }
 
 let m_constraint_set_layout__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet$Layout", b"<init>", b"()V", false)

@@ -212,13 +212,7 @@ let m_multi_auto_complete_text_view__perform_filtering : @JniRuntime.MemberCell 
 /// Instead of filtering on the entire contents of the edit box, this subclass method filters on the range from `Tokenizer#findTokenStart` to `#getSelectionEnd` if the length of that range
 /// Docs: <https://developer.android.com/reference/android/widget/MultiAutoCompleteTextView#performFiltering(java.lang.CharSequence,%20int)>
 pub fn[T : @JavaLang.ToCharSequence] MultiAutoCompleteTextView::perform_filtering(self : MultiAutoCompleteTextView, text : T, key_code : Int) -> Unit {
-  let args = m_multi_auto_complete_text_view__perform_filtering.borrow_args(2)
-  let held0 = text.to_char_sequence()
-  args.set_obj(0, held0)
-  args.set_i32(1, key_code)
-  m_multi_auto_complete_text_view__perform_filtering.invoke_void(self.0, args)
-  m_multi_auto_complete_text_view__perform_filtering.release_args()
-  @JniRuntime.keepalive(held0)
+  m_multi_auto_complete_text_view__perform_filtering.invoke_void_obj_i32(self.0, text.to_char_sequence(), key_code)
 }
 
 let m_multi_auto_complete_text_view__perform_filtering_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/MultiAutoCompleteTextView", b"performFiltering", b"(Ljava/lang/CharSequence;III)V", false)

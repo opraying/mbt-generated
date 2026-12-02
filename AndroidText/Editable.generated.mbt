@@ -148,11 +148,7 @@ let m_editable__delete : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b
 /// Convenience for replace(st, en, "", 0, 0)
 /// Docs: <https://developer.android.com/reference/android/text/Editable#delete(int,%20int)>
 pub fn Editable::delete(self : Editable, st : Int, en : Int) -> Editable? {
-  let args = m_editable__delete.borrow_args(2)
-  args.set_i32(0, st)
-  args.set_i32(1, en)
-  let value = m_editable__delete.invoke_obj(self.0, args)
-  m_editable__delete.release_args()
+  let value = m_editable__delete.invoke_obj_i32_i32(self.0, st, en)
   match value {
     None => None
     Some(obj) => Some(Editable::from_jobject(obj))
@@ -174,13 +170,7 @@ let m_editable__insert : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b
 /// Convenience for replace(where, where, text, 0, text.length());
 /// Docs: <https://developer.android.com/reference/android/text/Editable#insert(int,%20java.lang.CharSequence)>
 pub fn[T : @JavaLang.ToCharSequence] Editable::insert(self : Editable, where_ : Int, text : T) -> Editable? {
-  let args = m_editable__insert.borrow_args(2)
-  args.set_i32(0, where_)
-  let held1 = text.to_char_sequence()
-  args.set_obj(1, held1)
-  let value = m_editable__insert.invoke_obj(self.0, args)
-  m_editable__insert.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_editable__insert.invoke_obj_i32_obj(self.0, where_, text.to_char_sequence())
   match value {
     None => None
     Some(obj) => Some(Editable::from_jobject(obj))

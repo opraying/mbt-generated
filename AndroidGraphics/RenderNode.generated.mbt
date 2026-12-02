@@ -108,11 +108,7 @@ let m_render_node__begin_recording_int_int : @JniRuntime.MemberCell = @JniRuntim
 /// Docs: <https://developer.android.com/reference/android/graphics/RenderNode#beginRecording(int,%20int)>
 pub fn RenderNode::begin_recording_int_int(self : RenderNode, width : Int, height : Int) -> RecordingCanvas raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_render_node__begin_recording_int_int.borrow_args(2)
-  args.set_i32(0, width)
-  args.set_i32(1, height)
-  let value = m_render_node__begin_recording_int_int.invoke_obj(self.0, args)
-  m_render_node__begin_recording_int_int.release_args()
+  let value = m_render_node__begin_recording_int_int.invoke_obj_i32_i32(self.0, width, height)
   match value {
     None => {
       @JniRuntime.abort_null()

@@ -733,13 +733,7 @@ let m_drawable__set_bounds_int_int_int_int : @JniRuntime.MemberCell = @JniRuntim
 /// Specify a bounding rectangle for the Drawable.
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/Drawable#setBounds(int,%20int,%20int,%20int)>
 pub fn Drawable::set_bounds_int_int_int_int(self : Drawable, left : Int, top : Int, right : Int, bottom : Int) -> Unit {
-  let args = m_drawable__set_bounds_int_int_int_int.borrow_args(4)
-  args.set_i32(0, left)
-  args.set_i32(1, top)
-  args.set_i32(2, right)
-  args.set_i32(3, bottom)
-  m_drawable__set_bounds_int_int_int_int.invoke_void(self.0, args)
-  m_drawable__set_bounds_int_int_int_int.release_args()
+  m_drawable__set_bounds_int_int_int_int.invoke_void_i32_i32_i32_i32(self.0, left, top, right, bottom)
 }
 
 let m_drawable__set_callback : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/Drawable", b"setCallback", b"(Landroid/graphics/drawable/Drawable$Callback;)V", false)
@@ -775,13 +769,7 @@ let m_drawable__set_color_filter_int_mode : @JniRuntime.MemberCell = @JniRuntime
 /// Specify a color and Porter-Duff mode to be the color filter for this drawable.
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/Drawable#setColorFilter(int,%20android.graphics.PorterDuff.Mode)>
 pub fn[T : @AndroidGraphics.IsPorterDuff_Mode] Drawable::set_color_filter_int_mode(self : Drawable, color : Int, mode : T) -> Unit {
-  let args = m_drawable__set_color_filter_int_mode.borrow_args(2)
-  args.set_i32(0, color)
-  let held1 = mode.as_porter_duff_mode().as_jobject()
-  args.set_obj(1, held1)
-  m_drawable__set_color_filter_int_mode.invoke_void(self.0, args)
-  m_drawable__set_color_filter_int_mode.release_args()
-  @JniRuntime.keepalive(held1)
+  m_drawable__set_color_filter_int_mode.invoke_void_i32_obj(self.0, color, mode.as_porter_duff_mode().as_jobject())
 }
 
 let m_drawable__set_dither : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/Drawable", b"setDither", b"(Z)V", false)
@@ -802,24 +790,14 @@ let m_drawable__set_hotspot : @JniRuntime.MemberCell = @JniRuntime.MemberCell::m
 /// Specifies the hotspot's location within the drawable.
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/Drawable#setHotspot(float,%20float)>
 pub fn Drawable::set_hotspot(self : Drawable, x : Float, y : Float) -> Unit {
-  let args = m_drawable__set_hotspot.borrow_args(2)
-  args.set_f32(0, x)
-  args.set_f32(1, y)
-  m_drawable__set_hotspot.invoke_void(self.0, args)
-  m_drawable__set_hotspot.release_args()
+  m_drawable__set_hotspot.invoke_void_f32_f32(self.0, x, y)
 }
 
 let m_drawable__set_hotspot_bounds : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/Drawable", b"setHotspotBounds", b"(IIII)V", false)
 /// Sets the bounds to which the hotspot is constrained, if they should be different from the drawable bounds.
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/Drawable#setHotspotBounds(int,%20int,%20int,%20int)>
 pub fn Drawable::set_hotspot_bounds(self : Drawable, left : Int, top : Int, right : Int, bottom : Int) -> Unit {
-  let args = m_drawable__set_hotspot_bounds.borrow_args(4)
-  args.set_i32(0, left)
-  args.set_i32(1, top)
-  args.set_i32(2, right)
-  args.set_i32(3, bottom)
-  m_drawable__set_hotspot_bounds.invoke_void(self.0, args)
-  m_drawable__set_hotspot_bounds.release_args()
+  m_drawable__set_hotspot_bounds.invoke_void_i32_i32_i32_i32(self.0, left, top, right, bottom)
 }
 
 let m_drawable__set_layout_direction : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/Drawable", b"setLayoutDirection", b"(I)Z", false)

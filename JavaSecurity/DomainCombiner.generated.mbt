@@ -57,15 +57,7 @@ pub fn DomainCombiner::as_object(self : DomainCombiner) -> @JniRuntime.JObject {
 let m_domain_combiner__combine : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/security/DomainCombiner", b"combine", b"([Ljava/security/ProtectionDomain;[Ljava/security/ProtectionDomain;)[Ljava/security/ProtectionDomain;", false)
 /// Docs: <https://developer.android.com/reference/java/security/DomainCombiner#combine(java.security.ProtectionDomain[],%20java.security.ProtectionDomain[])>
 pub fn DomainCombiner::combine(self : DomainCombiner, arg0 : @JniRuntime.JObjectArray[ProtectionDomain], arg1 : @JniRuntime.JObjectArray[ProtectionDomain]) -> @JniRuntime.JObjectArray[ProtectionDomain]? {
-  let args = m_domain_combiner__combine.borrow_args(2)
-  let held0 = arg0.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = arg1.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_domain_combiner__combine.invoke_obj(self.0, args)
-  m_domain_combiner__combine.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_domain_combiner__combine.invoke_obj_obj_obj(self.0, arg0.as_jobject(), arg1.as_jobject())
   match value {
     None => None
     Some(obj) => Some(@JniRuntime.JObjectArray::from_jobject(obj))

@@ -85,15 +85,7 @@ let m_float_property__set : @JniRuntime.MemberCell = @JniRuntime.MemberCell::mak
 /// signature: (TT;Ljava/lang/Float;)V
 /// Docs: <https://developer.android.com/reference/android/util/FloatProperty#set(java.lang.Object,%20java.lang.Float)>
 pub fn[T : @JniRuntime.JavaObject, W : @JavaLang.IsJFloat] FloatProperty::set(self : FloatProperty[T], object : T, value : W) -> Unit {
-  let args = m_float_property__set.borrow_args(2)
-  let held0 = object.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = value.as_j_float().as_jobject()
-  args.set_obj(1, held1)
-  m_float_property__set.invoke_void(self.0, args)
-  m_float_property__set.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_float_property__set.invoke_void_obj_obj(self.0, object.as_jobject(), value.as_j_float().as_jobject())
 }
 
 let m_float_property__set_value : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/util/FloatProperty", b"setValue", b"(Ljava/lang/Object;F)V", false)

@@ -258,13 +258,7 @@ pub fn[T : @AndroidGraphics.IsCanvas] Surface::unlock_canvas_and_post(self : Sur
 let m_surface__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/Surface", b"writeToParcel", b"(Landroid/os/Parcel;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/Surface#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] Surface::write_to_parcel(self : Surface, dest : T, flags : Int) -> Unit {
-  let args = m_surface__write_to_parcel.borrow_args(2)
-  let held0 = dest.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_surface__write_to_parcel.invoke_void(self.0, args)
-  m_surface__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_surface__write_to_parcel.invoke_void_obj_i32(self.0, dest.as_parcel().as_jobject(), flags)
 }
 
 pub fn[T : @JniRuntime.JavaObject] Surface::cast(obj : T) -> Surface? {

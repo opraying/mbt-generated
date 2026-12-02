@@ -166,11 +166,7 @@ pub fn BaseTransientBottomBar_SnackbarBaseLayout::on_layout(self : BaseTransient
 let m_base_transient_bottom_bar_snackbar_base_layout__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/snackbar/BaseTransientBottomBar$SnackbarBaseLayout", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/com/google/android/material/snackbar/BaseTransientBottomBar.SnackbarBaseLayout#onMeasure(int,%20int)>
 pub fn BaseTransientBottomBar_SnackbarBaseLayout::on_measure(self : BaseTransientBottomBar_SnackbarBaseLayout, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_base_transient_bottom_bar_snackbar_base_layout__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_base_transient_bottom_bar_snackbar_base_layout__on_measure.invoke_void(self.0, args)
-  m_base_transient_bottom_bar_snackbar_base_layout__on_measure.release_args()
+  m_base_transient_bottom_bar_snackbar_base_layout__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_base_transient_bottom_bar_snackbar_base_layout__set_background : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/snackbar/BaseTransientBottomBar$SnackbarBaseLayout", b"setBackground", b"(Landroid/graphics/drawable/Drawable;)V", false)

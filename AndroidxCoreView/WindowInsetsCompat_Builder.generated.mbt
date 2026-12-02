@@ -104,13 +104,7 @@ let m_window_insets_compat_builder__set_bounding_rects : @JniRuntime.MemberCell 
 /// signature: (ILjava/util/List<Landroid/graphics/Rect;>;)Landroidx/core/view/WindowInsetsCompat$Builder;
 /// Docs: <https://developer.android.com/reference/androidx/core/view/WindowInsetsCompat.Builder#setBoundingRects(int,%20java.util.List)>
 pub fn[T : @JavaUtil.IsList] WindowInsetsCompat_Builder::set_bounding_rects(self : WindowInsetsCompat_Builder, type_mask : Int, rects : T) -> WindowInsetsCompat_Builder {
-  let args = m_window_insets_compat_builder__set_bounding_rects.borrow_args(2)
-  args.set_i32(0, type_mask)
-  let held1 = rects.as_list().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_window_insets_compat_builder__set_bounding_rects.invoke_obj(self.0, args)
-  m_window_insets_compat_builder__set_bounding_rects.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_window_insets_compat_builder__set_bounding_rects.invoke_obj_i32_obj(self.0, type_mask, rects.as_list().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -125,13 +119,7 @@ let m_window_insets_compat_builder__set_bounding_rects_ignoring_visibility : @Jn
 /// signature: (ILjava/util/List<Landroid/graphics/Rect;>;)Landroidx/core/view/WindowInsetsCompat$Builder;
 /// Docs: <https://developer.android.com/reference/androidx/core/view/WindowInsetsCompat.Builder#setBoundingRectsIgnoringVisibility(int,%20java.util.List)>
 pub fn[T : @JavaUtil.IsList] WindowInsetsCompat_Builder::set_bounding_rects_ignoring_visibility(self : WindowInsetsCompat_Builder, type_mask : Int, rects : T) -> WindowInsetsCompat_Builder {
-  let args = m_window_insets_compat_builder__set_bounding_rects_ignoring_visibility.borrow_args(2)
-  args.set_i32(0, type_mask)
-  let held1 = rects.as_list().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_window_insets_compat_builder__set_bounding_rects_ignoring_visibility.invoke_obj(self.0, args)
-  m_window_insets_compat_builder__set_bounding_rects_ignoring_visibility.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_window_insets_compat_builder__set_bounding_rects_ignoring_visibility.invoke_obj_i32_obj(self.0, type_mask, rects.as_list().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -177,13 +165,7 @@ let m_window_insets_compat_builder__set_insets : @JniRuntime.MemberCell = @JniRu
 /// Sets the insets of a specific window type in pixels.
 /// Docs: <https://developer.android.com/reference/androidx/core/view/WindowInsetsCompat.Builder#setInsets(int,%20androidx.core.graphics.Insets)>
 pub fn[T : @AndroidxCoreGraphics.IsInsets] WindowInsetsCompat_Builder::set_insets(self : WindowInsetsCompat_Builder, type_mask : Int, insets : T) -> WindowInsetsCompat_Builder {
-  let args = m_window_insets_compat_builder__set_insets.borrow_args(2)
-  args.set_i32(0, type_mask)
-  let held1 = insets.as_insets().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_window_insets_compat_builder__set_insets.invoke_obj(self.0, args)
-  m_window_insets_compat_builder__set_insets.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_window_insets_compat_builder__set_insets.invoke_obj_i32_obj(self.0, type_mask, insets.as_insets().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -197,13 +179,7 @@ let m_window_insets_compat_builder__set_insets_ignoring_visibility : @JniRuntime
 /// Sets the insets a specific window type in pixels, while ignoring its visibility state.
 /// Docs: <https://developer.android.com/reference/androidx/core/view/WindowInsetsCompat.Builder#setInsetsIgnoringVisibility(int,%20androidx.core.graphics.Insets)>
 pub fn[T : @AndroidxCoreGraphics.IsInsets] WindowInsetsCompat_Builder::set_insets_ignoring_visibility(self : WindowInsetsCompat_Builder, type_mask : Int, insets : T) -> WindowInsetsCompat_Builder {
-  let args = m_window_insets_compat_builder__set_insets_ignoring_visibility.borrow_args(2)
-  args.set_i32(0, type_mask)
-  let held1 = insets.as_insets().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_window_insets_compat_builder__set_insets_ignoring_visibility.invoke_obj(self.0, args)
-  m_window_insets_compat_builder__set_insets_ignoring_visibility.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_window_insets_compat_builder__set_insets_ignoring_visibility.invoke_obj_i32_obj(self.0, type_mask, insets.as_insets().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -249,16 +225,11 @@ let m_window_insets_compat_builder__set_rounded_corner : @JniRuntime.MemberCell 
 /// Sets the rounded corner of given position.
 /// Docs: <https://developer.android.com/reference/androidx/core/view/WindowInsetsCompat.Builder#setRoundedCorner(int,%20androidx.core.view.RoundedCornerCompat)>
 pub fn[T : IsRoundedCornerCompat] WindowInsetsCompat_Builder::set_rounded_corner(self : WindowInsetsCompat_Builder, position : Int, rounded_corner : T?) -> WindowInsetsCompat_Builder {
-  let args = m_window_insets_compat_builder__set_rounded_corner.borrow_args(2)
-  args.set_i32(0, position)
   let held1 = match rounded_corner {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_rounded_corner_compat().as_jobject()
   }
-  args.set_obj(1, held1)
-  let value = m_window_insets_compat_builder__set_rounded_corner.invoke_obj(self.0, args)
-  m_window_insets_compat_builder__set_rounded_corner.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_window_insets_compat_builder__set_rounded_corner.invoke_obj_i32_obj(self.0, position, held1)
   match value {
     None => {
       @JniRuntime.abort_null()

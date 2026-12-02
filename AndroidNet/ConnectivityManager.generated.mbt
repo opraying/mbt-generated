@@ -480,30 +480,14 @@ let m_connectivity_manager__register_default_network_callback_handler : @JniRunt
 /// Registers to receive notifications about changes in the application's default network.
 /// Docs: <https://developer.android.com/reference/android/net/ConnectivityManager#registerDefaultNetworkCallback(android.net.ConnectivityManager.NetworkCallback,%20android.os.Handler)>
 pub fn[T0 : IsConnectivityManager_NetworkCallback, T1 : @AndroidOs.IsHandler] ConnectivityManager::register_default_network_callback_handler(self : ConnectivityManager, network_callback : T0, handler : T1) -> Unit {
-  let args = m_connectivity_manager__register_default_network_callback_handler.borrow_args(2)
-  let held0 = network_callback.as_connectivity_manager_network_callback().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = handler.as_handler().as_jobject()
-  args.set_obj(1, held1)
-  m_connectivity_manager__register_default_network_callback_handler.invoke_void(self.0, args)
-  m_connectivity_manager__register_default_network_callback_handler.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_connectivity_manager__register_default_network_callback_handler.invoke_void_obj_obj(self.0, network_callback.as_connectivity_manager_network_callback().as_jobject(), handler.as_handler().as_jobject())
 }
 
 let m_connectivity_manager__register_network_callback : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/net/ConnectivityManager", b"registerNetworkCallback", b"(Landroid/net/NetworkRequest;Landroid/net/ConnectivityManager$NetworkCallback;)V", false)
 /// Registers to receive notifications about all networks which satisfy the given `NetworkRequest`.
 /// Docs: <https://developer.android.com/reference/android/net/ConnectivityManager#registerNetworkCallback(android.net.NetworkRequest,%20android.net.ConnectivityManager.NetworkCallback)>
 pub fn[T0 : IsNetworkRequest, T1 : IsConnectivityManager_NetworkCallback] ConnectivityManager::register_network_callback(self : ConnectivityManager, request : T0, network_callback : T1) -> Unit {
-  let args = m_connectivity_manager__register_network_callback.borrow_args(2)
-  let held0 = request.as_network_request().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = network_callback.as_connectivity_manager_network_callback().as_jobject()
-  args.set_obj(1, held1)
-  m_connectivity_manager__register_network_callback.invoke_void(self.0, args)
-  m_connectivity_manager__register_network_callback.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_connectivity_manager__register_network_callback.invoke_void_obj_obj(self.0, request.as_network_request().as_jobject(), network_callback.as_connectivity_manager_network_callback().as_jobject())
 }
 
 let m_connectivity_manager__register_network_callback_handler : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/net/ConnectivityManager", b"registerNetworkCallback", b"(Landroid/net/NetworkRequest;Landroid/net/ConnectivityManager$NetworkCallback;Landroid/os/Handler;)V", false)
@@ -528,15 +512,7 @@ let m_connectivity_manager__register_network_callback_pending_intent : @JniRunti
 /// Registers a PendingIntent to be sent when a network is available which satisfies the given `NetworkRequest`.
 /// Docs: <https://developer.android.com/reference/android/net/ConnectivityManager#registerNetworkCallback(android.net.NetworkRequest,%20android.app.PendingIntent)>
 pub fn[T : IsNetworkRequest] ConnectivityManager::register_network_callback_pending_intent(self : ConnectivityManager, request : T, operation : @JniRuntime.JObject) -> Unit {
-  let args = m_connectivity_manager__register_network_callback_pending_intent.borrow_args(2)
-  let held0 = request.as_network_request().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = operation.as_jobject()
-  args.set_obj(1, held1)
-  m_connectivity_manager__register_network_callback_pending_intent.invoke_void(self.0, args)
-  m_connectivity_manager__register_network_callback_pending_intent.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_connectivity_manager__register_network_callback_pending_intent.invoke_void_obj_obj(self.0, request.as_network_request().as_jobject(), operation.as_jobject())
 }
 
 let m_connectivity_manager__release_network_request : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/net/ConnectivityManager", b"releaseNetworkRequest", b"(Landroid/app/PendingIntent;)V", false)
@@ -592,15 +568,7 @@ let m_connectivity_manager__request_network : @JniRuntime.MemberCell = @JniRunti
 /// Request a network to satisfy a set of `NetworkCapabilities`.
 /// Docs: <https://developer.android.com/reference/android/net/ConnectivityManager#requestNetwork(android.net.NetworkRequest,%20android.net.ConnectivityManager.NetworkCallback)>
 pub fn[T0 : IsNetworkRequest, T1 : IsConnectivityManager_NetworkCallback] ConnectivityManager::request_network(self : ConnectivityManager, request : T0, network_callback : T1) -> Unit {
-  let args = m_connectivity_manager__request_network.borrow_args(2)
-  let held0 = request.as_network_request().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = network_callback.as_connectivity_manager_network_callback().as_jobject()
-  args.set_obj(1, held1)
-  m_connectivity_manager__request_network.invoke_void(self.0, args)
-  m_connectivity_manager__request_network.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_connectivity_manager__request_network.invoke_void_obj_obj(self.0, request.as_network_request().as_jobject(), network_callback.as_connectivity_manager_network_callback().as_jobject())
 }
 
 let m_connectivity_manager__request_network_handler : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/net/ConnectivityManager", b"requestNetwork", b"(Landroid/net/NetworkRequest;Landroid/net/ConnectivityManager$NetworkCallback;Landroid/os/Handler;)V", false)
@@ -660,15 +628,7 @@ let m_connectivity_manager__request_network_pending_intent : @JniRuntime.MemberC
 /// Request a network to satisfy a set of `NetworkCapabilities`.
 /// Docs: <https://developer.android.com/reference/android/net/ConnectivityManager#requestNetwork(android.net.NetworkRequest,%20android.app.PendingIntent)>
 pub fn[T : IsNetworkRequest] ConnectivityManager::request_network_pending_intent(self : ConnectivityManager, request : T, operation : @JniRuntime.JObject) -> Unit {
-  let args = m_connectivity_manager__request_network_pending_intent.borrow_args(2)
-  let held0 = request.as_network_request().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = operation.as_jobject()
-  args.set_obj(1, held1)
-  m_connectivity_manager__request_network_pending_intent.invoke_void(self.0, args)
-  m_connectivity_manager__request_network_pending_intent.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_connectivity_manager__request_network_pending_intent.invoke_void_obj_obj(self.0, request.as_network_request().as_jobject(), operation.as_jobject())
 }
 
 let m_connectivity_manager__restrict_background_status : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/net/ConnectivityManager", b"getRestrictBackgroundStatus", b"()I", false)

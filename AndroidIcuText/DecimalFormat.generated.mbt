@@ -626,15 +626,7 @@ pub fn DecimalFormat::pad_position(self : DecimalFormat) -> Int {
 let m_decimal_format__parse_currency : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/DecimalFormat", b"parseCurrency", b"(Ljava/lang/CharSequence;Ljava/text/ParsePosition;)Landroid/icu/util/CurrencyAmount;", false)
 /// Docs: <https://developer.android.com/reference/android/icu/text/DecimalFormat#parseCurrency(java.lang.CharSequence,%20java.text.ParsePosition)>
 pub fn[T0 : @JavaLang.ToCharSequence, T1 : @JavaText.IsParsePosition] DecimalFormat::parse_currency(self : DecimalFormat, text : T0, parse_position : T1) -> @AndroidIcuUtil.CurrencyAmount? {
-  let args = m_decimal_format__parse_currency.borrow_args(2)
-  let held0 = text.to_char_sequence()
-  args.set_obj(0, held0)
-  let held1 = parse_position.as_parse_position().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_decimal_format__parse_currency.invoke_obj(self.0, args)
-  m_decimal_format__parse_currency.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_decimal_format__parse_currency.invoke_obj_obj_obj(self.0, text.to_char_sequence(), parse_position.as_parse_position().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@AndroidIcuUtil.CurrencyAmount::from_jobject(obj))

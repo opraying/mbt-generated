@@ -136,15 +136,7 @@ let m_media_recorder__add_on_routing_changed_listener : @JniRuntime.MemberCell =
 /// Docs: <https://developer.android.com/reference/android/media/MediaRecorder#addOnRoutingChangedListener(android.media.AudioRouting.OnRoutingChangedListener,%20android.os.Handler)>
 pub fn[T0 : IsAudioRouting_OnRoutingChangedListener, T1 : @AndroidOs.IsHandler] MediaRecorder::add_on_routing_changed_listener(self : MediaRecorder, listener : T0, handler : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(28)
-  let args = m_media_recorder__add_on_routing_changed_listener.borrow_args(2)
-  let held0 = listener.as_audio_routing_on_routing_changed_listener().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = handler.as_handler().as_jobject()
-  args.set_obj(1, held1)
-  m_media_recorder__add_on_routing_changed_listener.invoke_void(self.0, args)
-  m_media_recorder__add_on_routing_changed_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_recorder__add_on_routing_changed_listener.invoke_void_obj_obj(self.0, listener.as_audio_routing_on_routing_changed_listener().as_jobject(), handler.as_handler().as_jobject())
 }
 pub fn MediaRecorder::add_on_routing_changed_listener_available() -> Bool {
   @JniRuntime.api_available(28)
@@ -285,15 +277,7 @@ let m_media_recorder__register_audio_recording_callback : @JniRuntime.MemberCell
 /// Docs: <https://developer.android.com/reference/android/media/MediaRecorder#registerAudioRecordingCallback(java.util.concurrent.Executor,%20android.media.AudioManager.AudioRecordingCallback)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsAudioManager_AudioRecordingCallback] MediaRecorder::register_audio_recording_callback(self : MediaRecorder, executor : T0, cb : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_media_recorder__register_audio_recording_callback.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = cb.as_audio_manager_audio_recording_callback().as_jobject()
-  args.set_obj(1, held1)
-  m_media_recorder__register_audio_recording_callback.invoke_void(self.0, args)
-  m_media_recorder__register_audio_recording_callback.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_recorder__register_audio_recording_callback.invoke_void_obj_obj(self.0, executor.as_executor().as_jobject(), cb.as_audio_manager_audio_recording_callback().as_jobject())
 }
 pub fn MediaRecorder::register_audio_recording_callback_available() -> Bool {
   @JniRuntime.api_available(29)
@@ -420,11 +404,7 @@ let m_media_recorder__set_location : @JniRuntime.MemberCell = @JniRuntime.Member
 /// Set and store the geodata (latitude and longitude) in the output file.
 /// Docs: <https://developer.android.com/reference/android/media/MediaRecorder#setLocation(float,%20float)>
 pub fn MediaRecorder::set_location(self : MediaRecorder, latitude : Float, longitude : Float) -> Unit {
-  let args = m_media_recorder__set_location.borrow_args(2)
-  args.set_f32(0, latitude)
-  args.set_f32(1, longitude)
-  m_media_recorder__set_location.invoke_void(self.0, args)
-  m_media_recorder__set_location.release_args()
+  m_media_recorder__set_location.invoke_void_f32_f32(self.0, latitude, longitude)
 }
 
 let m_media_recorder__set_log_session_id : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/MediaRecorder", b"setLogSessionId", b"(Landroid/media/metrics/LogSessionId;)V", false)
@@ -608,11 +588,7 @@ let m_media_recorder__set_video_encoding_profile_level : @JniRuntime.MemberCell 
 /// Sets the desired video encoding profile and level for recording.
 /// Docs: <https://developer.android.com/reference/android/media/MediaRecorder#setVideoEncodingProfileLevel(int,%20int)>
 pub fn MediaRecorder::set_video_encoding_profile_level(self : MediaRecorder, profile : Int, level : Int) -> Unit {
-  let args = m_media_recorder__set_video_encoding_profile_level.borrow_args(2)
-  args.set_i32(0, profile)
-  args.set_i32(1, level)
-  m_media_recorder__set_video_encoding_profile_level.invoke_void(self.0, args)
-  m_media_recorder__set_video_encoding_profile_level.release_args()
+  m_media_recorder__set_video_encoding_profile_level.invoke_void_i32_i32(self.0, profile, level)
 }
 
 let m_media_recorder__set_video_frame_rate : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/MediaRecorder", b"setVideoFrameRate", b"(I)V", false)
@@ -638,11 +614,7 @@ let m_media_recorder__set_video_size : @JniRuntime.MemberCell = @JniRuntime.Memb
 /// Sets the width and height of the video to be captured.
 /// Docs: <https://developer.android.com/reference/android/media/MediaRecorder#setVideoSize(int,%20int)>
 pub fn MediaRecorder::set_video_size(self : MediaRecorder, width : Int, height : Int) -> Unit {
-  let args = m_media_recorder__set_video_size.borrow_args(2)
-  args.set_i32(0, width)
-  args.set_i32(1, height)
-  m_media_recorder__set_video_size.invoke_void(self.0, args)
-  m_media_recorder__set_video_size.release_args()
+  m_media_recorder__set_video_size.invoke_void_i32_i32(self.0, width, height)
 }
 
 let m_media_recorder__set_video_source : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/MediaRecorder", b"setVideoSource", b"(I)V", false)

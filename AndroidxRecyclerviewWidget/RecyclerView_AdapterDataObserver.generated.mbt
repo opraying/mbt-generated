@@ -79,11 +79,7 @@ pub fn RecyclerView_AdapterDataObserver::on_changed(self : RecyclerView_AdapterD
 let m_recycler_view_adapter_data_observer__on_item_range_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView$AdapterDataObserver", b"onItemRangeChanged", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.AdapterDataObserver#onItemRangeChanged(int,%20int)>
 pub fn RecyclerView_AdapterDataObserver::on_item_range_changed(self : RecyclerView_AdapterDataObserver, position_start : Int, item_count : Int) -> Unit {
-  let args = m_recycler_view_adapter_data_observer__on_item_range_changed.borrow_args(2)
-  args.set_i32(0, position_start)
-  args.set_i32(1, item_count)
-  m_recycler_view_adapter_data_observer__on_item_range_changed.invoke_void(self.0, args)
-  m_recycler_view_adapter_data_observer__on_item_range_changed.release_args()
+  m_recycler_view_adapter_data_observer__on_item_range_changed.invoke_void_i32_i32(self.0, position_start, item_count)
 }
 
 let m_recycler_view_adapter_data_observer__on_item_range_changed_object : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView$AdapterDataObserver", b"onItemRangeChanged", b"(IILjava/lang/Object;)V", false)
@@ -105,11 +101,7 @@ pub fn[T : @JavaLang.IsObject] RecyclerView_AdapterDataObserver::on_item_range_c
 let m_recycler_view_adapter_data_observer__on_item_range_inserted : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView$AdapterDataObserver", b"onItemRangeInserted", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.AdapterDataObserver#onItemRangeInserted(int,%20int)>
 pub fn RecyclerView_AdapterDataObserver::on_item_range_inserted(self : RecyclerView_AdapterDataObserver, position_start : Int, item_count : Int) -> Unit {
-  let args = m_recycler_view_adapter_data_observer__on_item_range_inserted.borrow_args(2)
-  args.set_i32(0, position_start)
-  args.set_i32(1, item_count)
-  m_recycler_view_adapter_data_observer__on_item_range_inserted.invoke_void(self.0, args)
-  m_recycler_view_adapter_data_observer__on_item_range_inserted.release_args()
+  m_recycler_view_adapter_data_observer__on_item_range_inserted.invoke_void_i32_i32(self.0, position_start, item_count)
 }
 
 let m_recycler_view_adapter_data_observer__on_item_range_moved : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView$AdapterDataObserver", b"onItemRangeMoved", b"(III)V", false)
@@ -126,11 +118,7 @@ pub fn RecyclerView_AdapterDataObserver::on_item_range_moved(self : RecyclerView
 let m_recycler_view_adapter_data_observer__on_item_range_removed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView$AdapterDataObserver", b"onItemRangeRemoved", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.AdapterDataObserver#onItemRangeRemoved(int,%20int)>
 pub fn RecyclerView_AdapterDataObserver::on_item_range_removed(self : RecyclerView_AdapterDataObserver, position_start : Int, item_count : Int) -> Unit {
-  let args = m_recycler_view_adapter_data_observer__on_item_range_removed.borrow_args(2)
-  args.set_i32(0, position_start)
-  args.set_i32(1, item_count)
-  m_recycler_view_adapter_data_observer__on_item_range_removed.invoke_void(self.0, args)
-  m_recycler_view_adapter_data_observer__on_item_range_removed.release_args()
+  m_recycler_view_adapter_data_observer__on_item_range_removed.invoke_void_i32_i32(self.0, position_start, item_count)
 }
 
 let m_recycler_view_adapter_data_observer__on_state_restoration_policy_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView$AdapterDataObserver", b"onStateRestorationPolicyChanged", b"()V", false)

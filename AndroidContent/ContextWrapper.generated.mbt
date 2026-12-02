@@ -338,13 +338,7 @@ pub fn ContextWrapper::check_calling_or_self_permission(self : ContextWrapper, p
 let m_context_wrapper__check_calling_or_self_uri_permission : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/ContextWrapper", b"checkCallingOrSelfUriPermission", b"(Landroid/net/Uri;I)I", false)
 /// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#checkCallingOrSelfUriPermission(android.net.Uri,%20int)>
 pub fn[T : @AndroidNet.IsUri] ContextWrapper::check_calling_or_self_uri_permission(self : ContextWrapper, uri : T, mode_flags : Int) -> Int {
-  let args = m_context_wrapper__check_calling_or_self_uri_permission.borrow_args(2)
-  let held0 = uri.as_uri().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, mode_flags)
-  let value = m_context_wrapper__check_calling_or_self_uri_permission.invoke_i32(self.0, args)
-  m_context_wrapper__check_calling_or_self_uri_permission.release_args()
-  @JniRuntime.keepalive(held0)
+  let value = m_context_wrapper__check_calling_or_self_uri_permission.invoke_i32_obj_i32(self.0, uri.as_uri().as_jobject(), mode_flags)
   value
 }
 
@@ -387,13 +381,7 @@ pub fn ContextWrapper::check_calling_permission(self : ContextWrapper, permissio
 let m_context_wrapper__check_calling_uri_permission : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/ContextWrapper", b"checkCallingUriPermission", b"(Landroid/net/Uri;I)I", false)
 /// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#checkCallingUriPermission(android.net.Uri,%20int)>
 pub fn[T : @AndroidNet.IsUri] ContextWrapper::check_calling_uri_permission(self : ContextWrapper, uri : T, mode_flags : Int) -> Int {
-  let args = m_context_wrapper__check_calling_uri_permission.borrow_args(2)
-  let held0 = uri.as_uri().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, mode_flags)
-  let value = m_context_wrapper__check_calling_uri_permission.invoke_i32(self.0, args)
-  m_context_wrapper__check_calling_uri_permission.release_args()
-  @JniRuntime.keepalive(held0)
+  let value = m_context_wrapper__check_calling_uri_permission.invoke_i32_obj_i32(self.0, uri.as_uri().as_jobject(), mode_flags)
   value
 }
 
@@ -696,16 +684,11 @@ let m_context_wrapper__create_window_context : @JniRuntime.MemberCell = @JniRunt
 /// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#createWindowContext(int,%20android.os.Bundle)>
 pub fn[T : @AndroidOs.IsBundle] ContextWrapper::create_window_context(self : ContextWrapper, type_ : Int, options : T?) -> Context raise @JniRuntime.JniError {
   @JniRuntime.require_api(30)
-  let args = m_context_wrapper__create_window_context.borrow_args(2)
-  args.set_i32(0, type_)
   let held1 = match options {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_bundle().as_jobject()
   }
-  args.set_obj(1, held1)
-  let value = m_context_wrapper__create_window_context.invoke_obj(self.0, args)
-  m_context_wrapper__create_window_context.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_context_wrapper__create_window_context.invoke_obj_i32_obj(self.0, type_, held1)
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -1393,15 +1376,7 @@ let m_context_wrapper__register_device_id_change_listener : @JniRuntime.MemberCe
 /// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#registerDeviceIdChangeListener(java.util.concurrent.Executor,%20java.util.function.IntConsumer)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : @JavaUtilFunction.IsIntConsumer] ContextWrapper::register_device_id_change_listener(self : ContextWrapper, executor : T0, listener : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(34)
-  let args = m_context_wrapper__register_device_id_change_listener.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = listener.as_int_consumer().as_jobject()
-  args.set_obj(1, held1)
-  m_context_wrapper__register_device_id_change_listener.invoke_void(self.0, args)
-  m_context_wrapper__register_device_id_change_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_context_wrapper__register_device_id_change_listener.invoke_void_obj_obj(self.0, executor.as_executor().as_jobject(), listener.as_int_consumer().as_jobject())
 }
 pub fn ContextWrapper::register_device_id_change_listener_available() -> Bool {
   @JniRuntime.api_available(34)
@@ -1410,18 +1385,11 @@ pub fn ContextWrapper::register_device_id_change_listener_available() -> Bool {
 let m_context_wrapper__register_receiver : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/ContextWrapper", b"registerReceiver", b"(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent;", false)
 /// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#registerReceiver(android.content.BroadcastReceiver,%20android.content.IntentFilter)>
 pub fn[T0 : IsBroadcastReceiver, T1 : IsIntentFilter] ContextWrapper::register_receiver(self : ContextWrapper, receiver : T0?, filter : T1) -> Intent? {
-  let args = m_context_wrapper__register_receiver.borrow_args(2)
   let held0 = match receiver {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_broadcast_receiver().as_jobject()
   }
-  args.set_obj(0, held0)
-  let held1 = filter.as_intent_filter().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_context_wrapper__register_receiver.invoke_obj(self.0, args)
-  m_context_wrapper__register_receiver.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_context_wrapper__register_receiver.invoke_obj_obj_obj(self.0, held0, filter.as_intent_filter().as_jobject())
   match value {
     None => None
     Some(obj) => Some(Intent::from_jobject(obj))
@@ -1518,15 +1486,7 @@ pub fn[T : IsIntent] ContextWrapper::remove_sticky_broadcast(self : ContextWrapp
 let m_context_wrapper__remove_sticky_broadcast_as_user : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/ContextWrapper", b"removeStickyBroadcastAsUser", b"(Landroid/content/Intent;Landroid/os/UserHandle;)V", false)
 /// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#removeStickyBroadcastAsUser(android.content.Intent,%20android.os.UserHandle)>
 pub fn[T0 : IsIntent, T1 : @AndroidOs.IsUserHandle] ContextWrapper::remove_sticky_broadcast_as_user(self : ContextWrapper, intent : T0, user : T1) -> Unit {
-  let args = m_context_wrapper__remove_sticky_broadcast_as_user.borrow_args(2)
-  let held0 = intent.as_intent().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = user.as_user_handle().as_jobject()
-  args.set_obj(1, held1)
-  m_context_wrapper__remove_sticky_broadcast_as_user.invoke_void(self.0, args)
-  m_context_wrapper__remove_sticky_broadcast_as_user.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_context_wrapper__remove_sticky_broadcast_as_user.invoke_void_obj_obj(self.0, intent.as_intent().as_jobject(), user.as_user_handle().as_jobject())
 }
 
 let m_context_wrapper__resources : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/ContextWrapper", b"getResources", b"()Landroid/content/res/Resources;", false)
@@ -1557,13 +1517,7 @@ pub fn ContextWrapper::revoke_self_permissions_on_kill_available() -> Bool {
 let m_context_wrapper__revoke_uri_permission : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/ContextWrapper", b"revokeUriPermission", b"(Landroid/net/Uri;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#revokeUriPermission(android.net.Uri,%20int)>
 pub fn[T : @AndroidNet.IsUri] ContextWrapper::revoke_uri_permission(self : ContextWrapper, uri : T, mode_flags : Int) -> Unit {
-  let args = m_context_wrapper__revoke_uri_permission.borrow_args(2)
-  let held0 = uri.as_uri().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, mode_flags)
-  m_context_wrapper__revoke_uri_permission.invoke_void(self.0, args)
-  m_context_wrapper__revoke_uri_permission.release_args()
-  @JniRuntime.keepalive(held0)
+  m_context_wrapper__revoke_uri_permission.invoke_void_obj_i32(self.0, uri.as_uri().as_jobject(), mode_flags)
 }
 
 let m_context_wrapper__revoke_uri_permission_string_uri_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/ContextWrapper", b"revokeUriPermission", b"(Ljava/lang/String;Landroid/net/Uri;I)V", false)
@@ -1589,15 +1543,7 @@ pub fn[T : IsIntent] ContextWrapper::send_broadcast(self : ContextWrapper, inten
 let m_context_wrapper__send_broadcast_as_user : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/ContextWrapper", b"sendBroadcastAsUser", b"(Landroid/content/Intent;Landroid/os/UserHandle;)V", false)
 /// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#sendBroadcastAsUser(android.content.Intent,%20android.os.UserHandle)>
 pub fn[T0 : IsIntent, T1 : @AndroidOs.IsUserHandle] ContextWrapper::send_broadcast_as_user(self : ContextWrapper, intent : T0, user : T1) -> Unit {
-  let args = m_context_wrapper__send_broadcast_as_user.borrow_args(2)
-  let held0 = intent.as_intent().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = user.as_user_handle().as_jobject()
-  args.set_obj(1, held1)
-  m_context_wrapper__send_broadcast_as_user.invoke_void(self.0, args)
-  m_context_wrapper__send_broadcast_as_user.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_context_wrapper__send_broadcast_as_user.invoke_void_obj_obj(self.0, intent.as_intent().as_jobject(), user.as_user_handle().as_jobject())
 }
 
 let m_context_wrapper__send_broadcast_as_user_string : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/ContextWrapper", b"sendBroadcastAsUser", b"(Landroid/content/Intent;Landroid/os/UserHandle;Ljava/lang/String;)V", false)
@@ -1896,15 +1842,7 @@ pub fn[T : IsIntent] ContextWrapper::send_sticky_broadcast(self : ContextWrapper
 let m_context_wrapper__send_sticky_broadcast_as_user : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/ContextWrapper", b"sendStickyBroadcastAsUser", b"(Landroid/content/Intent;Landroid/os/UserHandle;)V", false)
 /// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#sendStickyBroadcastAsUser(android.content.Intent,%20android.os.UserHandle)>
 pub fn[T0 : IsIntent, T1 : @AndroidOs.IsUserHandle] ContextWrapper::send_sticky_broadcast_as_user(self : ContextWrapper, intent : T0, user : T1) -> Unit {
-  let args = m_context_wrapper__send_sticky_broadcast_as_user.borrow_args(2)
-  let held0 = intent.as_intent().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = user.as_user_handle().as_jobject()
-  args.set_obj(1, held1)
-  m_context_wrapper__send_sticky_broadcast_as_user.invoke_void(self.0, args)
-  m_context_wrapper__send_sticky_broadcast_as_user.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_context_wrapper__send_sticky_broadcast_as_user.invoke_void_obj_obj(self.0, intent.as_intent().as_jobject(), user.as_user_handle().as_jobject())
 }
 
 let m_context_wrapper__send_sticky_broadcast_bundle : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/ContextWrapper", b"sendStickyBroadcast", b"(Landroid/content/Intent;Landroid/os/Bundle;)V", false)
@@ -1913,18 +1851,11 @@ let m_context_wrapper__send_sticky_broadcast_bundle : @JniRuntime.MemberCell = @
 /// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#sendStickyBroadcast(android.content.Intent,%20android.os.Bundle)>
 pub fn[T0 : IsIntent, T1 : @AndroidOs.IsBundle] ContextWrapper::send_sticky_broadcast_bundle(self : ContextWrapper, intent : T0, options : T1?) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(31)
-  let args = m_context_wrapper__send_sticky_broadcast_bundle.borrow_args(2)
-  let held0 = intent.as_intent().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match options {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_bundle().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_context_wrapper__send_sticky_broadcast_bundle.invoke_void(self.0, args)
-  m_context_wrapper__send_sticky_broadcast_bundle.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_context_wrapper__send_sticky_broadcast_bundle.invoke_void_obj_obj(self.0, intent.as_intent().as_jobject(), held1)
 }
 pub fn ContextWrapper::send_sticky_broadcast_bundle_available() -> Bool {
   @JniRuntime.api_available(31)
@@ -2026,18 +1957,11 @@ pub fn ContextWrapper::start_activities(self : ContextWrapper, intents : @JniRun
 let m_context_wrapper__start_activities_bundle : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/ContextWrapper", b"startActivities", b"([Landroid/content/Intent;Landroid/os/Bundle;)V", false)
 /// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#startActivities(android.content.Intent[],%20android.os.Bundle)>
 pub fn[T : @AndroidOs.IsBundle] ContextWrapper::start_activities_bundle(self : ContextWrapper, intents : @JniRuntime.JObjectArray[Intent], options : T?) -> Unit {
-  let args = m_context_wrapper__start_activities_bundle.borrow_args(2)
-  let held0 = intents.as_jobject()
-  args.set_obj(0, held0)
   let held1 = match options {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_bundle().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_context_wrapper__start_activities_bundle.invoke_void(self.0, args)
-  m_context_wrapper__start_activities_bundle.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_context_wrapper__start_activities_bundle.invoke_void_obj_obj(self.0, intents.as_jobject(), held1)
 }
 
 let m_context_wrapper__start_activity : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/ContextWrapper", b"startActivity", b"(Landroid/content/Intent;)V", false)
@@ -2049,18 +1973,11 @@ pub fn[T : IsIntent] ContextWrapper::start_activity(self : ContextWrapper, inten
 let m_context_wrapper__start_activity_bundle : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/ContextWrapper", b"startActivity", b"(Landroid/content/Intent;Landroid/os/Bundle;)V", false)
 /// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#startActivity(android.content.Intent,%20android.os.Bundle)>
 pub fn[T0 : IsIntent, T1 : @AndroidOs.IsBundle] ContextWrapper::start_activity_bundle(self : ContextWrapper, intent : T0, options : T1?) -> Unit {
-  let args = m_context_wrapper__start_activity_bundle.borrow_args(2)
-  let held0 = intent.as_intent().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match options {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_bundle().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_context_wrapper__start_activity_bundle.invoke_void(self.0, args)
-  m_context_wrapper__start_activity_bundle.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_context_wrapper__start_activity_bundle.invoke_void_obj_obj(self.0, intent.as_intent().as_jobject(), held1)
 }
 
 let m_context_wrapper__start_foreground_service : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/ContextWrapper", b"startForegroundService", b"(Landroid/content/Intent;)Landroid/content/ComponentName;", false)
@@ -2206,14 +2123,7 @@ let m_context_wrapper__update_service_group : @JniRuntime.MemberCell = @JniRunti
 /// Docs: <https://developer.android.com/reference/android/content/ContextWrapper#updateServiceGroup(android.content.ServiceConnection,%20int,%20int)>
 pub fn[T : IsServiceConnection] ContextWrapper::update_service_group(self : ContextWrapper, conn : T, group : Int, importance : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_context_wrapper__update_service_group.borrow_args(3)
-  let held0 = conn.as_service_connection().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, group)
-  args.set_i32(2, importance)
-  m_context_wrapper__update_service_group.invoke_void(self.0, args)
-  m_context_wrapper__update_service_group.release_args()
-  @JniRuntime.keepalive(held0)
+  m_context_wrapper__update_service_group.invoke_void_obj_i32_i32(self.0, conn.as_service_connection().as_jobject(), group, importance)
 }
 pub fn ContextWrapper::update_service_group_available() -> Bool {
   @JniRuntime.api_available(29)

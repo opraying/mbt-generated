@@ -141,15 +141,7 @@ let m_work_request_builder__set_backoff_criteria : @JniRuntime.MemberCell = @Jni
 /// signature: (Landroidx/work/BackoffPolicy;Ljava/time/Duration;)TB;
 /// Docs: <https://developer.android.com/reference/androidx/work/WorkRequest.Builder#setBackoffCriteria(androidx.work.BackoffPolicy,%20java.time.Duration)>
 pub fn[B : @JniRuntime.JavaObject, W, T0 : IsBackoffPolicy, T1 : @JavaTime.IsDuration] WorkRequest_Builder::set_backoff_criteria(self : WorkRequest_Builder[B, W], backoff_policy : T0, duration : T1) -> B {
-  let args = m_work_request_builder__set_backoff_criteria.borrow_args(2)
-  let held0 = backoff_policy.as_backoff_policy().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = duration.as_duration().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_work_request_builder__set_backoff_criteria.invoke_obj(self.0, args)
-  m_work_request_builder__set_backoff_criteria.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_work_request_builder__set_backoff_criteria.invoke_obj_obj_obj(self.0, backoff_policy.as_backoff_policy().as_jobject(), duration.as_duration().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()

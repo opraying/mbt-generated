@@ -99,11 +99,7 @@ pub fn[T : @AndroidWidget.IsListView] ListViewAutoScrollHelper::new(target : T) 
 let m_list_view_auto_scroll_helper__scroll_target_by : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/core/widget/ListViewAutoScrollHelper", b"scrollTargetBy", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/core/widget/ListViewAutoScrollHelper#scrollTargetBy(int,%20int)>
 pub fn ListViewAutoScrollHelper::scroll_target_by(self : ListViewAutoScrollHelper, delta_x : Int, delta_y : Int) -> Unit {
-  let args = m_list_view_auto_scroll_helper__scroll_target_by.borrow_args(2)
-  args.set_i32(0, delta_x)
-  args.set_i32(1, delta_y)
-  m_list_view_auto_scroll_helper__scroll_target_by.invoke_void(self.0, args)
-  m_list_view_auto_scroll_helper__scroll_target_by.release_args()
+  m_list_view_auto_scroll_helper__scroll_target_by.invoke_void_i32_i32(self.0, delta_x, delta_y)
 }
 
 pub fn[T : @JniRuntime.JavaObject] ListViewAutoScrollHelper::cast(obj : T) -> ListViewAutoScrollHelper? {

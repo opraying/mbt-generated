@@ -319,23 +319,13 @@ pub fn RippleDrawable::set_effect_color_available() -> Bool {
 let m_ripple_drawable__set_hotspot : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/RippleDrawable", b"setHotspot", b"(FF)V", false)
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/RippleDrawable#setHotspot(float,%20float)>
 pub fn RippleDrawable::set_hotspot(self : RippleDrawable, x : Float, y : Float) -> Unit {
-  let args = m_ripple_drawable__set_hotspot.borrow_args(2)
-  args.set_f32(0, x)
-  args.set_f32(1, y)
-  m_ripple_drawable__set_hotspot.invoke_void(self.0, args)
-  m_ripple_drawable__set_hotspot.release_args()
+  m_ripple_drawable__set_hotspot.invoke_void_f32_f32(self.0, x, y)
 }
 
 let m_ripple_drawable__set_hotspot_bounds : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/RippleDrawable", b"setHotspotBounds", b"(IIII)V", false)
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/RippleDrawable#setHotspotBounds(int,%20int,%20int,%20int)>
 pub fn RippleDrawable::set_hotspot_bounds(self : RippleDrawable, left : Int, top : Int, right : Int, bottom : Int) -> Unit {
-  let args = m_ripple_drawable__set_hotspot_bounds.borrow_args(4)
-  args.set_i32(0, left)
-  args.set_i32(1, top)
-  args.set_i32(2, right)
-  args.set_i32(3, bottom)
-  m_ripple_drawable__set_hotspot_bounds.invoke_void(self.0, args)
-  m_ripple_drawable__set_hotspot_bounds.release_args()
+  m_ripple_drawable__set_hotspot_bounds.invoke_void_i32_i32_i32_i32(self.0, left, top, right, bottom)
 }
 
 let m_ripple_drawable__set_padding_mode : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/RippleDrawable", b"setPaddingMode", b"(I)V", false)

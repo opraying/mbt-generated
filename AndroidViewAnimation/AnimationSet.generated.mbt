@@ -126,13 +126,7 @@ pub fn[T : IsTransformation] AnimationSet::get_transformation(self : AnimationSe
 let m_animation_set__initialize : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/animation/AnimationSet", b"initialize", b"(IIII)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/animation/AnimationSet#initialize(int,%20int,%20int,%20int)>
 pub fn AnimationSet::initialize(self : AnimationSet, width : Int, height : Int, parent_width : Int, parent_height : Int) -> Unit {
-  let args = m_animation_set__initialize.borrow_args(4)
-  args.set_i32(0, width)
-  args.set_i32(1, height)
-  args.set_i32(2, parent_width)
-  args.set_i32(3, parent_height)
-  m_animation_set__initialize.invoke_void(self.0, args)
-  m_animation_set__initialize.release_args()
+  m_animation_set__initialize.invoke_void_i32_i32_i32_i32(self.0, width, height, parent_width, parent_height)
 }
 
 let m_animation_set__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/animation/AnimationSet", b"<init>", b"(Z)V", false)

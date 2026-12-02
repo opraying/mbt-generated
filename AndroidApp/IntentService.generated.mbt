@@ -142,16 +142,11 @@ pub fn[T : @AndroidContent.IsIntent] IntentService::on_handle_intent(self : Inte
 let m_intent_service__on_start : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/IntentService", b"onStart", b"(Landroid/content/Intent;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/app/IntentService#onStart(android.content.Intent,%20int)>
 pub fn[T : @AndroidContent.IsIntent] IntentService::on_start(self : IntentService, intent : T?, start_id : Int) -> Unit {
-  let args = m_intent_service__on_start.borrow_args(2)
   let held0 = match intent {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_intent().as_jobject()
   }
-  args.set_obj(0, held0)
-  args.set_i32(1, start_id)
-  m_intent_service__on_start.invoke_void(self.0, args)
-  m_intent_service__on_start.release_args()
-  @JniRuntime.keepalive(held0)
+  m_intent_service__on_start.invoke_void_obj_i32(self.0, held0, start_id)
 }
 
 let m_intent_service__on_start_command : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/IntentService", b"onStartCommand", b"(Landroid/content/Intent;II)I", false)

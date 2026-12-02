@@ -243,14 +243,7 @@ pub fn DatagramPacket::set_data(self : DatagramPacket, buf : @JniRuntime.JByteAr
 let m_datagram_packet__set_data_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/net/DatagramPacket", b"setData", b"([BII)V", false)
 /// Docs: <https://developer.android.com/reference/java/net/DatagramPacket#setData(byte[],%20int,%20int)>
 pub fn DatagramPacket::set_data_int_int(self : DatagramPacket, buf : @JniRuntime.JByteArray, offset : Int, length : Int) -> Unit {
-  let args = m_datagram_packet__set_data_int_int.borrow_args(3)
-  let held0 = buf.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, offset)
-  args.set_i32(2, length)
-  m_datagram_packet__set_data_int_int.invoke_void(self.0, args)
-  m_datagram_packet__set_data_int_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_datagram_packet__set_data_int_int.invoke_void_obj_i32_i32(self.0, buf.as_jobject(), offset, length)
 }
 
 let m_datagram_packet__set_length : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/net/DatagramPacket", b"setLength", b"(I)V", false)

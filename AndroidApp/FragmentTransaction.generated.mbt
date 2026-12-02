@@ -100,13 +100,7 @@ let m_fragment_transaction__add_int_fragment : @JniRuntime.MemberCell = @JniRunt
 /// Calls `#add(int, Fragment, String)` with a null tag.
 /// Docs: <https://developer.android.com/reference/android/app/FragmentTransaction#add(int,%20android.app.Fragment)>
 pub fn[T : IsFragment] FragmentTransaction::add_int_fragment(self : FragmentTransaction, container_view_id : Int, fragment : T) -> FragmentTransaction? {
-  let args = m_fragment_transaction__add_int_fragment.borrow_args(2)
-  args.set_i32(0, container_view_id)
-  let held1 = fragment.as_fragment().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_fragment_transaction__add_int_fragment.invoke_obj(self.0, args)
-  m_fragment_transaction__add_int_fragment.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_fragment_transaction__add_int_fragment.invoke_obj_i32_obj(self.0, container_view_id, fragment.as_fragment().as_jobject())
   match value {
     None => None
     Some(obj) => Some(FragmentTransaction::from_jobject(obj))
@@ -282,13 +276,7 @@ let m_fragment_transaction__replace : @JniRuntime.MemberCell = @JniRuntime.Membe
 /// Calls `#replace(int, Fragment, String)` with a null tag.
 /// Docs: <https://developer.android.com/reference/android/app/FragmentTransaction#replace(int,%20android.app.Fragment)>
 pub fn[T : IsFragment] FragmentTransaction::replace(self : FragmentTransaction, container_view_id : Int, fragment : T) -> FragmentTransaction? {
-  let args = m_fragment_transaction__replace.borrow_args(2)
-  args.set_i32(0, container_view_id)
-  let held1 = fragment.as_fragment().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_fragment_transaction__replace.invoke_obj(self.0, args)
-  m_fragment_transaction__replace.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_fragment_transaction__replace.invoke_obj_i32_obj(self.0, container_view_id, fragment.as_fragment().as_jobject())
   match value {
     None => None
     Some(obj) => Some(FragmentTransaction::from_jobject(obj))
@@ -373,11 +361,7 @@ let m_fragment_transaction__set_custom_animations : @JniRuntime.MemberCell = @Jn
 /// Set specific animation resources to run for the fragments that are entering and exiting in this transaction.
 /// Docs: <https://developer.android.com/reference/android/app/FragmentTransaction#setCustomAnimations(int,%20int)>
 pub fn FragmentTransaction::set_custom_animations(self : FragmentTransaction, enter : Int, exit : Int) -> FragmentTransaction? {
-  let args = m_fragment_transaction__set_custom_animations.borrow_args(2)
-  args.set_i32(0, enter)
-  args.set_i32(1, exit)
-  let value = m_fragment_transaction__set_custom_animations.invoke_obj(self.0, args)
-  m_fragment_transaction__set_custom_animations.release_args()
+  let value = m_fragment_transaction__set_custom_animations.invoke_obj_i32_i32(self.0, enter, exit)
   match value {
     None => None
     Some(obj) => Some(FragmentTransaction::from_jobject(obj))

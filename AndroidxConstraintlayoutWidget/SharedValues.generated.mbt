@@ -64,13 +64,7 @@ let m_shared_values__add_listener : @JniRuntime.MemberCell = @JniRuntime.MemberC
 /// Add a listener for a key
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/SharedValues#addListener(int,%20androidx.constraintlayout.widget.SharedValues.SharedValuesListener)>
 pub fn[T : IsSharedValues_SharedValuesListener] SharedValues::add_listener(self : SharedValues, key : Int, listener : T) -> Unit {
-  let args = m_shared_values__add_listener.borrow_args(2)
-  args.set_i32(0, key)
-  let held1 = listener.as_shared_values_shared_values_listener().as_jobject()
-  args.set_obj(1, held1)
-  m_shared_values__add_listener.invoke_void(self.0, args)
-  m_shared_values__add_listener.release_args()
-  @JniRuntime.keepalive(held1)
+  m_shared_values__add_listener.invoke_void_i32_obj(self.0, key, listener.as_shared_values_shared_values_listener().as_jobject())
 }
 
 let m_shared_values__clear_listeners : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/SharedValues", b"clearListeners", b"()V", false)
@@ -84,11 +78,7 @@ let m_shared_values__fire_new_value : @JniRuntime.MemberCell = @JniRuntime.Membe
 /// notify that value has changed
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/SharedValues#fireNewValue(int,%20int)>
 pub fn SharedValues::fire_new_value(self : SharedValues, key : Int, value : Int) -> Unit {
-  let args = m_shared_values__fire_new_value.borrow_args(2)
-  args.set_i32(0, key)
-  args.set_i32(1, value)
-  m_shared_values__fire_new_value.invoke_void(self.0, args)
-  m_shared_values__fire_new_value.release_args()
+  m_shared_values__fire_new_value.invoke_void_i32_i32(self.0, key, value)
 }
 
 let m_shared_values__get_value : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/SharedValues", b"getValue", b"(I)I", false)
@@ -123,13 +113,7 @@ let m_shared_values__remove_listener_int_shared_values_listener : @JniRuntime.Me
 /// Remove listener for a key (will not be removed for other keys)
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/SharedValues#removeListener(int,%20androidx.constraintlayout.widget.SharedValues.SharedValuesListener)>
 pub fn[T : IsSharedValues_SharedValuesListener] SharedValues::remove_listener_int_shared_values_listener(self : SharedValues, key : Int, listener : T) -> Unit {
-  let args = m_shared_values__remove_listener_int_shared_values_listener.borrow_args(2)
-  args.set_i32(0, key)
-  let held1 = listener.as_shared_values_shared_values_listener().as_jobject()
-  args.set_obj(1, held1)
-  m_shared_values__remove_listener_int_shared_values_listener.invoke_void(self.0, args)
-  m_shared_values__remove_listener_int_shared_values_listener.release_args()
-  @JniRuntime.keepalive(held1)
+  m_shared_values__remove_listener_int_shared_values_listener.invoke_void_i32_obj(self.0, key, listener.as_shared_values_shared_values_listener().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] SharedValues::cast(obj : T) -> SharedValues? {

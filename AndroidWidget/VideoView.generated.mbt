@@ -107,15 +107,7 @@ let m_video_view__add_subtitle_source : @JniRuntime.MemberCell = @JniRuntime.Mem
 /// Adds an external subtitle source file (from the provided input stream.) Note that a single external subtitle source may contain multiple or no supported tracks in it.
 /// Docs: <https://developer.android.com/reference/android/widget/VideoView#addSubtitleSource(java.io.InputStream,%20android.media.MediaFormat)>
 pub fn[T0 : @JavaIo.IsInputStream, T1 : @AndroidMedia.IsMediaFormat] VideoView::add_subtitle_source(self : VideoView, is_ : T0, format : T1) -> Unit {
-  let args = m_video_view__add_subtitle_source.borrow_args(2)
-  let held0 = is_.as_input_stream().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = format.as_media_format().as_jobject()
-  args.set_obj(1, held1)
-  m_video_view__add_subtitle_source.invoke_void(self.0, args)
-  m_video_view__add_subtitle_source.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_video_view__add_subtitle_source.invoke_void_obj_obj(self.0, is_.as_input_stream().as_jobject(), format.as_media_format().as_jobject())
 }
 
 let m_video_view__audio_session_id : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/VideoView", b"getAudioSessionId", b"()I", false)
@@ -300,11 +292,7 @@ pub fn VideoView::on_layout(self : VideoView, changed : Bool, left : Int, top : 
 let m_video_view__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/VideoView", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/VideoView#onMeasure(int,%20int)>
 pub fn VideoView::on_measure(self : VideoView, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_video_view__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_video_view__on_measure.invoke_void(self.0, args)
-  m_video_view__on_measure.release_args()
+  m_video_view__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_video_view__on_touch_event : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/VideoView", b"onTouchEvent", b"(Landroid/view/MotionEvent;)Z", false)
@@ -330,11 +318,7 @@ pub fn VideoView::pause(self : VideoView) -> Unit {
 let m_video_view__resolve_adjusted_size : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/VideoView", b"resolveAdjustedSize", b"(II)I", false)
 /// Docs: <https://developer.android.com/reference/android/widget/VideoView#resolveAdjustedSize(int,%20int)>
 pub fn VideoView::resolve_adjusted_size(self : VideoView, desired_size : Int, measure_spec : Int) -> Int {
-  let args = m_video_view__resolve_adjusted_size.borrow_args(2)
-  args.set_i32(0, desired_size)
-  args.set_i32(1, measure_spec)
-  let value = m_video_view__resolve_adjusted_size.invoke_i32(self.0, args)
-  m_video_view__resolve_adjusted_size.release_args()
+  let value = m_video_view__resolve_adjusted_size.invoke_i32_i32_i32(self.0, desired_size, measure_spec)
   value
 }
 
@@ -421,15 +405,7 @@ let m_video_view__set_video_uri_map : @JniRuntime.MemberCell = @JniRuntime.Membe
 /// signature: (Landroid/net/Uri;Ljava/util/Map<Ljava/lang/String;Ljava/lang/String;>;)V
 /// Docs: <https://developer.android.com/reference/android/widget/VideoView#setVideoURI(android.net.Uri,%20java.util.Map)>
 pub fn[T0 : @AndroidNet.IsUri, T1 : @JavaUtil.IsMap] VideoView::set_video_uri_map(self : VideoView, uri : T0, headers : T1) -> Unit {
-  let args = m_video_view__set_video_uri_map.borrow_args(2)
-  let held0 = uri.as_uri().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = headers.as_map().as_jobject()
-  args.set_obj(1, held1)
-  m_video_view__set_video_uri_map.invoke_void(self.0, args)
-  m_video_view__set_video_uri_map.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_video_view__set_video_uri_map.invoke_void_obj_obj(self.0, uri.as_uri().as_jobject(), headers.as_map().as_jobject())
 }
 
 let m_video_view__start : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/VideoView", b"start", b"()V", false)

@@ -225,21 +225,15 @@ let m_notification_channel_compat_builder__set_sound : @JniRuntime.MemberCell = 
 /// Sets the sound that should be played for notifications posted to this channel and its audio attributes.
 /// Docs: <https://developer.android.com/reference/androidx/core/app/NotificationChannelCompat.Builder#setSound(android.net.Uri,%20android.media.AudioAttributes)>
 pub fn[T0 : @AndroidNet.IsUri, T1 : @AndroidMedia.IsAudioAttributes] NotificationChannelCompat_Builder::set_sound(self : NotificationChannelCompat_Builder, sound : T0?, audio_attributes : T1?) -> NotificationChannelCompat_Builder {
-  let args = m_notification_channel_compat_builder__set_sound.borrow_args(2)
   let held0 = match sound {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_uri().as_jobject()
   }
-  args.set_obj(0, held0)
   let held1 = match audio_attributes {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_audio_attributes().as_jobject()
   }
-  args.set_obj(1, held1)
-  let value = m_notification_channel_compat_builder__set_sound.invoke_obj(self.0, args)
-  m_notification_channel_compat_builder__set_sound.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_notification_channel_compat_builder__set_sound.invoke_obj_obj_obj(self.0, held0, held1)
   match value {
     None => {
       @JniRuntime.abort_null()

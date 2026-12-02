@@ -268,13 +268,7 @@ pub fn[T : @AndroidOs.IsParcel] ComponentInfo::new_parcel(source : T) -> Compone
 let m_component_info__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/pm/ComponentInfo", b"writeToParcel", b"(Landroid/os/Parcel;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/content/pm/ComponentInfo#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] ComponentInfo::write_to_parcel(self : ComponentInfo, dest : T, parcelable_flags : Int) -> Unit {
-  let args = m_component_info__write_to_parcel.borrow_args(2)
-  let held0 = dest.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, parcelable_flags)
-  m_component_info__write_to_parcel.invoke_void(self.0, args)
-  m_component_info__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_component_info__write_to_parcel.invoke_void_obj_i32(self.0, dest.as_parcel().as_jobject(), parcelable_flags)
 }
 
 pub fn[T : @JniRuntime.JavaObject] ComponentInfo::cast(obj : T) -> ComponentInfo? {

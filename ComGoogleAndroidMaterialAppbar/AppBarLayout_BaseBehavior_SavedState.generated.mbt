@@ -116,13 +116,7 @@ pub fn[T0 : @AndroidOs.IsParcel, T1 : @JavaLang.IsClassLoader] AppBarLayout_Base
 let m_app_bar_layout_base_behavior_saved_state__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/appbar/AppBarLayout$BaseBehavior$SavedState", b"writeToParcel", b"(Landroid/os/Parcel;I)V", false)
 /// Docs: <https://developer.android.com/reference/com/google/android/material/appbar/AppBarLayout.BaseBehavior.SavedState#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] AppBarLayout_BaseBehavior_SavedState::write_to_parcel(self : AppBarLayout_BaseBehavior_SavedState, dest : T, flags : Int) -> Unit {
-  let args = m_app_bar_layout_base_behavior_saved_state__write_to_parcel.borrow_args(2)
-  let held0 = dest.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_app_bar_layout_base_behavior_saved_state__write_to_parcel.invoke_void(self.0, args)
-  m_app_bar_layout_base_behavior_saved_state__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_app_bar_layout_base_behavior_saved_state__write_to_parcel.invoke_void_obj_i32(self.0, dest.as_parcel().as_jobject(), flags)
 }
 
 pub fn[T : @JniRuntime.JavaObject] AppBarLayout_BaseBehavior_SavedState::cast(obj : T) -> AppBarLayout_BaseBehavior_SavedState? {

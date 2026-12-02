@@ -115,11 +115,7 @@ pub fn[T : @AndroidContent.IsIntent] IntentSenderRequest_Builder::set_fill_in_in
 let m_intent_sender_request_builder__set_flags : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/activity/result/IntentSenderRequest$Builder", b"setFlags", b"(II)Landroidx/activity/result/IntentSenderRequest$Builder;", false)
 /// Docs: <https://developer.android.com/reference/androidx/activity/result/IntentSenderRequest.Builder#setFlags(int,%20int)>
 pub fn IntentSenderRequest_Builder::set_flags(self : IntentSenderRequest_Builder, values : Int, mask : Int) -> IntentSenderRequest_Builder {
-  let args = m_intent_sender_request_builder__set_flags.borrow_args(2)
-  args.set_i32(0, values)
-  args.set_i32(1, mask)
-  let value = m_intent_sender_request_builder__set_flags.invoke_obj(self.0, args)
-  m_intent_sender_request_builder__set_flags.release_args()
+  let value = m_intent_sender_request_builder__set_flags.invoke_obj_i32_i32(self.0, values, mask)
   match value {
     None => {
       @JniRuntime.abort_null()

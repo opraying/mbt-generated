@@ -163,13 +163,7 @@ let m_package_manager_component_enabled_setting__write_to_parcel : @JniRuntime.M
 /// Docs: <https://developer.android.com/reference/android/content/pm/PackageManager.ComponentEnabledSetting#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] PackageManager_ComponentEnabledSetting::write_to_parcel(self : PackageManager_ComponentEnabledSetting, dest : T, flags : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_package_manager_component_enabled_setting__write_to_parcel.borrow_args(2)
-  let held0 = dest.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_package_manager_component_enabled_setting__write_to_parcel.invoke_void(self.0, args)
-  m_package_manager_component_enabled_setting__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_package_manager_component_enabled_setting__write_to_parcel.invoke_void_obj_i32(self.0, dest.as_parcel().as_jobject(), flags)
 }
 pub fn PackageManager_ComponentEnabledSetting::write_to_parcel_available() -> Bool {
   @JniRuntime.api_available(33)

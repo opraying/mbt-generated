@@ -144,11 +144,7 @@ let m_vibration_attributes_builder__set_flags : @JniRuntime.MemberCell = @JniRun
 /// Docs: <https://developer.android.com/reference/android/os/VibrationAttributes.Builder#setFlags(int,%20int)>
 pub fn VibrationAttributes_Builder::set_flags(self : VibrationAttributes_Builder, flags : Int, mask : Int) -> VibrationAttributes_Builder raise @JniRuntime.JniError {
   @JniRuntime.require_api(30)
-  let args = m_vibration_attributes_builder__set_flags.borrow_args(2)
-  args.set_i32(0, flags)
-  args.set_i32(1, mask)
-  let value = m_vibration_attributes_builder__set_flags.invoke_obj(self.0, args)
-  m_vibration_attributes_builder__set_flags.release_args()
+  let value = m_vibration_attributes_builder__set_flags.invoke_obj_i32_i32(self.0, flags, mask)
   match value {
     None => {
       @JniRuntime.abort_null()

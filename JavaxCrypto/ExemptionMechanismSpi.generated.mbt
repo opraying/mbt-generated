@@ -70,13 +70,7 @@ pub fn ExemptionMechanismSpi::engine_gen_exemption_blob(self : ExemptionMechanis
 let m_exemption_mechanism_spi__engine_gen_exemption_blob_array_byte_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"javax/crypto/ExemptionMechanismSpi", b"engineGenExemptionBlob", b"([BI)I", false)
 /// Docs: <https://developer.android.com/reference/javax/crypto/ExemptionMechanismSpi#engineGenExemptionBlob(byte[],%20int)>
 pub fn ExemptionMechanismSpi::engine_gen_exemption_blob_array_byte_int(self : ExemptionMechanismSpi, arg0 : @JniRuntime.JByteArray, arg1 : Int) -> Int raise @JniRuntime.JniError {
-  let args = m_exemption_mechanism_spi__engine_gen_exemption_blob_array_byte_int.borrow_args(2)
-  let held0 = arg0.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, arg1)
-  let value = m_exemption_mechanism_spi__engine_gen_exemption_blob_array_byte_int.invoke_i32(self.0, args)
-  m_exemption_mechanism_spi__engine_gen_exemption_blob_array_byte_int.release_args()
-  @JniRuntime.keepalive(held0)
+  let value = m_exemption_mechanism_spi__engine_gen_exemption_blob_array_byte_int.invoke_i32_obj_i32(self.0, arg0.as_jobject(), arg1)
   @JniRuntime.check_jni()
   value
 }
@@ -98,30 +92,14 @@ pub fn[T : @JavaSecurity.IsKey] ExemptionMechanismSpi::engine_init(self : Exempt
 let m_exemption_mechanism_spi__engine_init_algorithm_parameter_spec : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"javax/crypto/ExemptionMechanismSpi", b"engineInit", b"(Ljava/security/Key;Ljava/security/spec/AlgorithmParameterSpec;)V", false)
 /// Docs: <https://developer.android.com/reference/javax/crypto/ExemptionMechanismSpi#engineInit(java.security.Key,%20java.security.spec.AlgorithmParameterSpec)>
 pub fn[T0 : @JavaSecurity.IsKey, T1 : @JavaSecuritySpec.IsAlgorithmParameterSpec] ExemptionMechanismSpi::engine_init_algorithm_parameter_spec(self : ExemptionMechanismSpi, arg0 : T0, arg1 : T1) -> Unit raise @JniRuntime.JniError {
-  let args = m_exemption_mechanism_spi__engine_init_algorithm_parameter_spec.borrow_args(2)
-  let held0 = arg0.as_key().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = arg1.as_algorithm_parameter_spec().as_jobject()
-  args.set_obj(1, held1)
-  m_exemption_mechanism_spi__engine_init_algorithm_parameter_spec.invoke_void(self.0, args)
-  m_exemption_mechanism_spi__engine_init_algorithm_parameter_spec.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_exemption_mechanism_spi__engine_init_algorithm_parameter_spec.invoke_void_obj_obj(self.0, arg0.as_key().as_jobject(), arg1.as_algorithm_parameter_spec().as_jobject())
   @JniRuntime.check_jni()
 }
 
 let m_exemption_mechanism_spi__engine_init_algorithm_parameters : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"javax/crypto/ExemptionMechanismSpi", b"engineInit", b"(Ljava/security/Key;Ljava/security/AlgorithmParameters;)V", false)
 /// Docs: <https://developer.android.com/reference/javax/crypto/ExemptionMechanismSpi#engineInit(java.security.Key,%20java.security.AlgorithmParameters)>
 pub fn[T0 : @JavaSecurity.IsKey, T1 : @JavaSecurity.IsAlgorithmParameters] ExemptionMechanismSpi::engine_init_algorithm_parameters(self : ExemptionMechanismSpi, arg0 : T0, arg1 : T1) -> Unit raise @JniRuntime.JniError {
-  let args = m_exemption_mechanism_spi__engine_init_algorithm_parameters.borrow_args(2)
-  let held0 = arg0.as_key().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = arg1.as_algorithm_parameters().as_jobject()
-  args.set_obj(1, held1)
-  m_exemption_mechanism_spi__engine_init_algorithm_parameters.invoke_void(self.0, args)
-  m_exemption_mechanism_spi__engine_init_algorithm_parameters.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_exemption_mechanism_spi__engine_init_algorithm_parameters.invoke_void_obj_obj(self.0, arg0.as_key().as_jobject(), arg1.as_algorithm_parameters().as_jobject())
   @JniRuntime.check_jni()
 }
 

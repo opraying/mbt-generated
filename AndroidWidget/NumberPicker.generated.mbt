@@ -334,11 +334,7 @@ pub fn NumberPicker::on_layout(self : NumberPicker, changed : Bool, left : Int, 
 let m_number_picker__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/NumberPicker", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/NumberPicker#onMeasure(int,%20int)>
 pub fn NumberPicker::on_measure(self : NumberPicker, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_number_picker__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_number_picker__on_measure.invoke_void(self.0, args)
-  m_number_picker__on_measure.release_args()
+  m_number_picker__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_number_picker__on_touch_event : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/NumberPicker", b"onTouchEvent", b"(Landroid/view/MotionEvent;)Z", false)
@@ -365,11 +361,7 @@ pub fn NumberPicker::perform_long_click(self : NumberPicker) -> Bool {
 let m_number_picker__scroll_by : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/NumberPicker", b"scrollBy", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/NumberPicker#scrollBy(int,%20int)>
 pub fn NumberPicker::scroll_by(self : NumberPicker, x : Int, y : Int) -> Unit {
-  let args = m_number_picker__scroll_by.borrow_args(2)
-  args.set_i32(0, x)
-  args.set_i32(1, y)
-  m_number_picker__scroll_by.invoke_void(self.0, args)
-  m_number_picker__scroll_by.release_args()
+  m_number_picker__scroll_by.invoke_void_i32_i32(self.0, x, y)
 }
 
 let m_number_picker__selection_divider_height : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/NumberPicker", b"getSelectionDividerHeight", b"()I", false)

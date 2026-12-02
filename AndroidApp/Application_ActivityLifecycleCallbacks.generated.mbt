@@ -60,18 +60,11 @@ let m_application_activity_lifecycle_callbacks__on_activity_created : @JniRuntim
 /// Called when the Activity calls `Activity#onCreate super.onCreate()`.
 /// Docs: <https://developer.android.com/reference/android/app/Application.ActivityLifecycleCallbacks#onActivityCreated(android.app.Activity,%20android.os.Bundle)>
 pub fn[T0 : IsActivity, T1 : @AndroidOs.IsBundle] Application_ActivityLifecycleCallbacks::on_activity_created(self : Application_ActivityLifecycleCallbacks, activity : T0, saved_instance_state : T1?) -> Unit {
-  let args = m_application_activity_lifecycle_callbacks__on_activity_created.borrow_args(2)
-  let held0 = activity.as_activity().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match saved_instance_state {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_bundle().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_application_activity_lifecycle_callbacks__on_activity_created.invoke_void(self.0, args)
-  m_application_activity_lifecycle_callbacks__on_activity_created.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_application_activity_lifecycle_callbacks__on_activity_created.invoke_void_obj_obj(self.0, activity.as_activity().as_jobject(), held1)
 }
 
 let m_application_activity_lifecycle_callbacks__on_activity_destroyed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Application$ActivityLifecycleCallbacks", b"onActivityDestroyed", b"(Landroid/app/Activity;)V", false)
@@ -94,18 +87,11 @@ let m_application_activity_lifecycle_callbacks__on_activity_post_created : @JniR
 /// Docs: <https://developer.android.com/reference/android/app/Application.ActivityLifecycleCallbacks#onActivityPostCreated(android.app.Activity,%20android.os.Bundle)>
 pub fn[T0 : IsActivity, T1 : @AndroidOs.IsBundle] Application_ActivityLifecycleCallbacks::on_activity_post_created(self : Application_ActivityLifecycleCallbacks, activity : T0, saved_instance_state : T1?) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_application_activity_lifecycle_callbacks__on_activity_post_created.borrow_args(2)
-  let held0 = activity.as_activity().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match saved_instance_state {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_bundle().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_application_activity_lifecycle_callbacks__on_activity_post_created.invoke_void(self.0, args)
-  m_application_activity_lifecycle_callbacks__on_activity_post_created.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_application_activity_lifecycle_callbacks__on_activity_post_created.invoke_void_obj_obj(self.0, activity.as_activity().as_jobject(), held1)
 }
 pub fn Application_ActivityLifecycleCallbacks::on_activity_post_created_available() -> Bool {
   @JniRuntime.api_available(29)
@@ -153,15 +139,7 @@ let m_application_activity_lifecycle_callbacks__on_activity_post_save_instance_s
 /// Docs: <https://developer.android.com/reference/android/app/Application.ActivityLifecycleCallbacks#onActivityPostSaveInstanceState(android.app.Activity,%20android.os.Bundle)>
 pub fn[T0 : IsActivity, T1 : @AndroidOs.IsBundle] Application_ActivityLifecycleCallbacks::on_activity_post_save_instance_state(self : Application_ActivityLifecycleCallbacks, activity : T0, out_state : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_application_activity_lifecycle_callbacks__on_activity_post_save_instance_state.borrow_args(2)
-  let held0 = activity.as_activity().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = out_state.as_bundle().as_jobject()
-  args.set_obj(1, held1)
-  m_application_activity_lifecycle_callbacks__on_activity_post_save_instance_state.invoke_void(self.0, args)
-  m_application_activity_lifecycle_callbacks__on_activity_post_save_instance_state.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_application_activity_lifecycle_callbacks__on_activity_post_save_instance_state.invoke_void_obj_obj(self.0, activity.as_activity().as_jobject(), out_state.as_bundle().as_jobject())
 }
 pub fn Application_ActivityLifecycleCallbacks::on_activity_post_save_instance_state_available() -> Bool {
   @JniRuntime.api_available(29)
@@ -197,18 +175,11 @@ let m_application_activity_lifecycle_callbacks__on_activity_pre_created : @JniRu
 /// Docs: <https://developer.android.com/reference/android/app/Application.ActivityLifecycleCallbacks#onActivityPreCreated(android.app.Activity,%20android.os.Bundle)>
 pub fn[T0 : IsActivity, T1 : @AndroidOs.IsBundle] Application_ActivityLifecycleCallbacks::on_activity_pre_created(self : Application_ActivityLifecycleCallbacks, activity : T0, saved_instance_state : T1?) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_application_activity_lifecycle_callbacks__on_activity_pre_created.borrow_args(2)
-  let held0 = activity.as_activity().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match saved_instance_state {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_bundle().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_application_activity_lifecycle_callbacks__on_activity_pre_created.invoke_void(self.0, args)
-  m_application_activity_lifecycle_callbacks__on_activity_pre_created.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_application_activity_lifecycle_callbacks__on_activity_pre_created.invoke_void_obj_obj(self.0, activity.as_activity().as_jobject(), held1)
 }
 pub fn Application_ActivityLifecycleCallbacks::on_activity_pre_created_available() -> Bool {
   @JniRuntime.api_available(29)
@@ -256,15 +227,7 @@ let m_application_activity_lifecycle_callbacks__on_activity_pre_save_instance_st
 /// Docs: <https://developer.android.com/reference/android/app/Application.ActivityLifecycleCallbacks#onActivityPreSaveInstanceState(android.app.Activity,%20android.os.Bundle)>
 pub fn[T0 : IsActivity, T1 : @AndroidOs.IsBundle] Application_ActivityLifecycleCallbacks::on_activity_pre_save_instance_state(self : Application_ActivityLifecycleCallbacks, activity : T0, out_state : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_application_activity_lifecycle_callbacks__on_activity_pre_save_instance_state.borrow_args(2)
-  let held0 = activity.as_activity().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = out_state.as_bundle().as_jobject()
-  args.set_obj(1, held1)
-  m_application_activity_lifecycle_callbacks__on_activity_pre_save_instance_state.invoke_void(self.0, args)
-  m_application_activity_lifecycle_callbacks__on_activity_pre_save_instance_state.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_application_activity_lifecycle_callbacks__on_activity_pre_save_instance_state.invoke_void_obj_obj(self.0, activity.as_activity().as_jobject(), out_state.as_bundle().as_jobject())
 }
 pub fn Application_ActivityLifecycleCallbacks::on_activity_pre_save_instance_state_available() -> Bool {
   @JniRuntime.api_available(29)
@@ -305,15 +268,7 @@ let m_application_activity_lifecycle_callbacks__on_activity_save_instance_state 
 /// Called when the Activity calls `Activity#onSaveInstanceState super.onSaveInstanceState()`.
 /// Docs: <https://developer.android.com/reference/android/app/Application.ActivityLifecycleCallbacks#onActivitySaveInstanceState(android.app.Activity,%20android.os.Bundle)>
 pub fn[T0 : IsActivity, T1 : @AndroidOs.IsBundle] Application_ActivityLifecycleCallbacks::on_activity_save_instance_state(self : Application_ActivityLifecycleCallbacks, activity : T0, out_state : T1) -> Unit {
-  let args = m_application_activity_lifecycle_callbacks__on_activity_save_instance_state.borrow_args(2)
-  let held0 = activity.as_activity().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = out_state.as_bundle().as_jobject()
-  args.set_obj(1, held1)
-  m_application_activity_lifecycle_callbacks__on_activity_save_instance_state.invoke_void(self.0, args)
-  m_application_activity_lifecycle_callbacks__on_activity_save_instance_state.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_application_activity_lifecycle_callbacks__on_activity_save_instance_state.invoke_void_obj_obj(self.0, activity.as_activity().as_jobject(), out_state.as_bundle().as_jobject())
 }
 
 let m_application_activity_lifecycle_callbacks__on_activity_started : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Application$ActivityLifecycleCallbacks", b"onActivityStarted", b"(Landroid/app/Activity;)V", false)

@@ -118,11 +118,7 @@ let m_media_muxer__set_location : @JniRuntime.MemberCell = @JniRuntime.MemberCel
 /// Set and store the geodata (latitude and longitude) in the output file.
 /// Docs: <https://developer.android.com/reference/android/media/MediaMuxer#setLocation(float,%20float)>
 pub fn MediaMuxer::set_location(self : MediaMuxer, latitude : Float, longitude : Float) -> Unit {
-  let args = m_media_muxer__set_location.borrow_args(2)
-  args.set_f32(0, latitude)
-  args.set_f32(1, longitude)
-  m_media_muxer__set_location.invoke_void(self.0, args)
-  m_media_muxer__set_location.release_args()
+  m_media_muxer__set_location.invoke_void_f32_f32(self.0, latitude, longitude)
 }
 
 let m_media_muxer__set_orientation_hint : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/MediaMuxer", b"setOrientationHint", b"(I)V", false)

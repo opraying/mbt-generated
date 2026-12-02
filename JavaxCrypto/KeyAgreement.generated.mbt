@@ -93,13 +93,7 @@ pub fn KeyAgreement::generate_secret(self : KeyAgreement) -> @JniRuntime.JByteAr
 let m_key_agreement__generate_secret_array_byte_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"javax/crypto/KeyAgreement", b"generateSecret", b"([BI)I", false)
 /// Docs: <https://developer.android.com/reference/javax/crypto/KeyAgreement#generateSecret(byte[],%20int)>
 pub fn KeyAgreement::generate_secret_array_byte_int(self : KeyAgreement, shared_secret : @JniRuntime.JByteArray, offset : Int) -> Int raise @JniRuntime.JniError {
-  let args = m_key_agreement__generate_secret_array_byte_int.borrow_args(2)
-  let held0 = shared_secret.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, offset)
-  let value = m_key_agreement__generate_secret_array_byte_int.invoke_i32(self.0, args)
-  m_key_agreement__generate_secret_array_byte_int.release_args()
-  @JniRuntime.keepalive(held0)
+  let value = m_key_agreement__generate_secret_array_byte_int.invoke_i32_obj_i32(self.0, shared_secret.as_jobject(), offset)
   @JniRuntime.check_jni()
   value
 }
@@ -178,15 +172,7 @@ pub fn[T : @JavaSecurity.IsKey] KeyAgreement::init(self : KeyAgreement, key : T)
 let m_key_agreement__init_algorithm_parameter_spec : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"javax/crypto/KeyAgreement", b"init", b"(Ljava/security/Key;Ljava/security/spec/AlgorithmParameterSpec;)V", false)
 /// Docs: <https://developer.android.com/reference/javax/crypto/KeyAgreement#init(java.security.Key,%20java.security.spec.AlgorithmParameterSpec)>
 pub fn[T0 : @JavaSecurity.IsKey, T1 : @JavaSecuritySpec.IsAlgorithmParameterSpec] KeyAgreement::init_algorithm_parameter_spec(self : KeyAgreement, key : T0, params : T1) -> Unit raise @JniRuntime.JniError {
-  let args = m_key_agreement__init_algorithm_parameter_spec.borrow_args(2)
-  let held0 = key.as_key().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = params.as_algorithm_parameter_spec().as_jobject()
-  args.set_obj(1, held1)
-  m_key_agreement__init_algorithm_parameter_spec.invoke_void(self.0, args)
-  m_key_agreement__init_algorithm_parameter_spec.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_key_agreement__init_algorithm_parameter_spec.invoke_void_obj_obj(self.0, key.as_key().as_jobject(), params.as_algorithm_parameter_spec().as_jobject())
   @JniRuntime.check_jni()
 }
 
@@ -211,15 +197,7 @@ pub fn[T0 : @JavaSecurity.IsKey, T1 : @JavaSecuritySpec.IsAlgorithmParameterSpec
 let m_key_agreement__init_secure_random : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"javax/crypto/KeyAgreement", b"init", b"(Ljava/security/Key;Ljava/security/SecureRandom;)V", false)
 /// Docs: <https://developer.android.com/reference/javax/crypto/KeyAgreement#init(java.security.Key,%20java.security.SecureRandom)>
 pub fn[T0 : @JavaSecurity.IsKey, T1 : @JavaSecurity.IsSecureRandom] KeyAgreement::init_secure_random(self : KeyAgreement, key : T0, random : T1) -> Unit raise @JniRuntime.JniError {
-  let args = m_key_agreement__init_secure_random.borrow_args(2)
-  let held0 = key.as_key().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = random.as_secure_random().as_jobject()
-  args.set_obj(1, held1)
-  m_key_agreement__init_secure_random.invoke_void(self.0, args)
-  m_key_agreement__init_secure_random.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_key_agreement__init_secure_random.invoke_void_obj_obj(self.0, key.as_key().as_jobject(), random.as_secure_random().as_jobject())
   @JniRuntime.check_jni()
 }
 

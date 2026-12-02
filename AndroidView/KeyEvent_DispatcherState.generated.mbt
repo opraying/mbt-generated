@@ -110,15 +110,7 @@ let m_key_event_dispatcher_state__start_tracking : @JniRuntime.MemberCell = @Jni
 /// Start tracking the key code associated with the given event.
 /// Docs: <https://developer.android.com/reference/android/view/KeyEvent.DispatcherState#startTracking(android.view.KeyEvent,%20java.lang.Object)>
 pub fn[T0 : IsKeyEvent, T1 : @JavaLang.IsObject] KeyEvent_DispatcherState::start_tracking(self : KeyEvent_DispatcherState, event : T0, target : T1) -> Unit {
-  let args = m_key_event_dispatcher_state__start_tracking.borrow_args(2)
-  let held0 = event.as_key_event().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = target.as_object().as_jobject()
-  args.set_obj(1, held1)
-  m_key_event_dispatcher_state__start_tracking.invoke_void(self.0, args)
-  m_key_event_dispatcher_state__start_tracking.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_key_event_dispatcher_state__start_tracking.invoke_void_obj_obj(self.0, event.as_key_event().as_jobject(), target.as_object().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] KeyEvent_DispatcherState::cast(obj : T) -> KeyEvent_DispatcherState? {

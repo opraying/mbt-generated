@@ -442,15 +442,7 @@ let m_audio_manager__add_on_communication_device_changed_listener : @JniRuntime.
 /// Docs: <https://developer.android.com/reference/android/media/AudioManager#addOnCommunicationDeviceChangedListener(java.util.concurrent.Executor,%20android.media.AudioManager.OnCommunicationDeviceChangedListener)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsAudioManager_OnCommunicationDeviceChangedListener] AudioManager::add_on_communication_device_changed_listener(self : AudioManager, executor : T0, listener : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(31)
-  let args = m_audio_manager__add_on_communication_device_changed_listener.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = listener.as_audio_manager_on_communication_device_changed_listener().as_jobject()
-  args.set_obj(1, held1)
-  m_audio_manager__add_on_communication_device_changed_listener.invoke_void(self.0, args)
-  m_audio_manager__add_on_communication_device_changed_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_audio_manager__add_on_communication_device_changed_listener.invoke_void_obj_obj(self.0, executor.as_executor().as_jobject(), listener.as_audio_manager_on_communication_device_changed_listener().as_jobject())
 }
 pub fn AudioManager::add_on_communication_device_changed_listener_available() -> Bool {
   @JniRuntime.api_available(31)
@@ -462,15 +454,7 @@ let m_audio_manager__add_on_mode_changed_listener : @JniRuntime.MemberCell = @Jn
 /// Docs: <https://developer.android.com/reference/android/media/AudioManager#addOnModeChangedListener(java.util.concurrent.Executor,%20android.media.AudioManager.OnModeChangedListener)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsAudioManager_OnModeChangedListener] AudioManager::add_on_mode_changed_listener(self : AudioManager, executor : T0, listener : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(31)
-  let args = m_audio_manager__add_on_mode_changed_listener.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = listener.as_audio_manager_on_mode_changed_listener().as_jobject()
-  args.set_obj(1, held1)
-  m_audio_manager__add_on_mode_changed_listener.invoke_void(self.0, args)
-  m_audio_manager__add_on_mode_changed_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_audio_manager__add_on_mode_changed_listener.invoke_void_obj_obj(self.0, executor.as_executor().as_jobject(), listener.as_audio_manager_on_mode_changed_listener().as_jobject())
 }
 pub fn AudioManager::add_on_mode_changed_listener_available() -> Bool {
   @JniRuntime.api_available(31)
@@ -482,15 +466,7 @@ let m_audio_manager__add_on_preferred_mixer_attributes_changed_listener : @JniRu
 /// Docs: <https://developer.android.com/reference/android/media/AudioManager#addOnPreferredMixerAttributesChangedListener(java.util.concurrent.Executor,%20android.media.AudioManager.OnPreferredMixerAttributesChangedListener)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsAudioManager_OnPreferredMixerAttributesChangedListener] AudioManager::add_on_preferred_mixer_attributes_changed_listener(self : AudioManager, executor : T0, listener : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(34)
-  let args = m_audio_manager__add_on_preferred_mixer_attributes_changed_listener.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = listener.as_audio_manager_on_preferred_mixer_attributes_changed_listener().as_jobject()
-  args.set_obj(1, held1)
-  m_audio_manager__add_on_preferred_mixer_attributes_changed_listener.invoke_void(self.0, args)
-  m_audio_manager__add_on_preferred_mixer_attributes_changed_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_audio_manager__add_on_preferred_mixer_attributes_changed_listener.invoke_void_obj_obj(self.0, executor.as_executor().as_jobject(), listener.as_audio_manager_on_preferred_mixer_attributes_changed_listener().as_jobject())
 }
 pub fn AudioManager::add_on_preferred_mixer_attributes_changed_listener_available() -> Bool {
   @JniRuntime.api_available(34)
@@ -524,11 +500,7 @@ let m_audio_manager__adjust_volume : @JniRuntime.MemberCell = @JniRuntime.Member
 /// Adjusts the volume of the most relevant stream.
 /// Docs: <https://developer.android.com/reference/android/media/AudioManager#adjustVolume(int,%20int)>
 pub fn AudioManager::adjust_volume(self : AudioManager, direction : Int, flags : Int) -> Unit {
-  let args = m_audio_manager__adjust_volume.borrow_args(2)
-  args.set_i32(0, direction)
-  args.set_i32(1, flags)
-  m_audio_manager__adjust_volume.invoke_void(self.0, args)
-  m_audio_manager__adjust_volume.release_args()
+  m_audio_manager__adjust_volume.invoke_void_i32_i32(self.0, direction, flags)
 }
 
 let m_audio_manager__adjust_volume_group_volume : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/AudioManager", b"adjustVolumeGroupVolume", b"(III)V", false)
@@ -782,15 +754,7 @@ let m_audio_manager__get_preferred_mixer_attributes : @JniRuntime.MemberCell = @
 /// Docs: <https://developer.android.com/reference/android/media/AudioManager#getPreferredMixerAttributes(android.media.AudioAttributes,%20android.media.AudioDeviceInfo)>
 pub fn[T0 : IsAudioAttributes, T1 : IsAudioDeviceInfo] AudioManager::get_preferred_mixer_attributes(self : AudioManager, attributes : T0, device : T1) -> AudioMixerAttributes? raise @JniRuntime.JniError {
   @JniRuntime.require_api(34)
-  let args = m_audio_manager__get_preferred_mixer_attributes.borrow_args(2)
-  let held0 = attributes.as_audio_attributes().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = device.as_audio_device_info().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_audio_manager__get_preferred_mixer_attributes.invoke_obj(self.0, args)
-  m_audio_manager__get_preferred_mixer_attributes.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_audio_manager__get_preferred_mixer_attributes.invoke_obj_obj_obj(self.0, attributes.as_audio_attributes().as_jobject(), device.as_audio_device_info().as_jobject())
   match value {
     None => None
     Some(obj) => Some(AudioMixerAttributes::from_jobject(obj))
@@ -1130,65 +1094,40 @@ let m_audio_manager__play_sound_effect_float : @JniRuntime.MemberCell = @JniRunt
 /// Plays a sound effect (Key clicks, lid open/close...)
 /// Docs: <https://developer.android.com/reference/android/media/AudioManager#playSoundEffect(int,%20float)>
 pub fn AudioManager::play_sound_effect_float(self : AudioManager, effect_type : Int, volume : Float) -> Unit {
-  let args = m_audio_manager__play_sound_effect_float.borrow_args(2)
-  args.set_i32(0, effect_type)
-  args.set_f32(1, volume)
-  m_audio_manager__play_sound_effect_float.invoke_void(self.0, args)
-  m_audio_manager__play_sound_effect_float.release_args()
+  m_audio_manager__play_sound_effect_float.invoke_void_i32_f32(self.0, effect_type, volume)
 }
 
 let m_audio_manager__register_audio_device_callback : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/AudioManager", b"registerAudioDeviceCallback", b"(Landroid/media/AudioDeviceCallback;Landroid/os/Handler;)V", false)
 /// Registers an `AudioDeviceCallback` object to receive notifications of changes to the set of connected audio devices.
 /// Docs: <https://developer.android.com/reference/android/media/AudioManager#registerAudioDeviceCallback(android.media.AudioDeviceCallback,%20android.os.Handler)>
 pub fn[T0 : IsAudioDeviceCallback, T1 : @AndroidOs.IsHandler] AudioManager::register_audio_device_callback(self : AudioManager, callback : T0, handler : T1?) -> Unit {
-  let args = m_audio_manager__register_audio_device_callback.borrow_args(2)
-  let held0 = callback.as_audio_device_callback().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match handler {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_handler().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_audio_manager__register_audio_device_callback.invoke_void(self.0, args)
-  m_audio_manager__register_audio_device_callback.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_audio_manager__register_audio_device_callback.invoke_void_obj_obj(self.0, callback.as_audio_device_callback().as_jobject(), held1)
 }
 
 let m_audio_manager__register_audio_playback_callback : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/AudioManager", b"registerAudioPlaybackCallback", b"(Landroid/media/AudioManager$AudioPlaybackCallback;Landroid/os/Handler;)V", false)
 /// Register a callback to be notified of audio playback changes through `AudioPlaybackCallback`
 /// Docs: <https://developer.android.com/reference/android/media/AudioManager#registerAudioPlaybackCallback(android.media.AudioManager.AudioPlaybackCallback,%20android.os.Handler)>
 pub fn[T0 : IsAudioManager_AudioPlaybackCallback, T1 : @AndroidOs.IsHandler] AudioManager::register_audio_playback_callback(self : AudioManager, cb : T0, handler : T1?) -> Unit {
-  let args = m_audio_manager__register_audio_playback_callback.borrow_args(2)
-  let held0 = cb.as_audio_manager_audio_playback_callback().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match handler {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_handler().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_audio_manager__register_audio_playback_callback.invoke_void(self.0, args)
-  m_audio_manager__register_audio_playback_callback.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_audio_manager__register_audio_playback_callback.invoke_void_obj_obj(self.0, cb.as_audio_manager_audio_playback_callback().as_jobject(), held1)
 }
 
 let m_audio_manager__register_audio_recording_callback : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/AudioManager", b"registerAudioRecordingCallback", b"(Landroid/media/AudioManager$AudioRecordingCallback;Landroid/os/Handler;)V", false)
 /// Register a callback to be notified of audio recording changes through `AudioRecordingCallback`
 /// Docs: <https://developer.android.com/reference/android/media/AudioManager#registerAudioRecordingCallback(android.media.AudioManager.AudioRecordingCallback,%20android.os.Handler)>
 pub fn[T0 : IsAudioManager_AudioRecordingCallback, T1 : @AndroidOs.IsHandler] AudioManager::register_audio_recording_callback(self : AudioManager, cb : T0, handler : T1?) -> Unit {
-  let args = m_audio_manager__register_audio_recording_callback.borrow_args(2)
-  let held0 = cb.as_audio_manager_audio_recording_callback().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match handler {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_handler().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_audio_manager__register_audio_recording_callback.invoke_void(self.0, args)
-  m_audio_manager__register_audio_recording_callback.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_audio_manager__register_audio_recording_callback.invoke_void_obj_obj(self.0, cb.as_audio_manager_audio_recording_callback().as_jobject(), held1)
 }
 
 let m_audio_manager__register_media_button_event_receiver : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/AudioManager", b"registerMediaButtonEventReceiver", b"(Landroid/content/ComponentName;)V", false)
@@ -1468,11 +1407,7 @@ let m_audio_manager__set_vibrate_setting : @JniRuntime.MemberCell = @JniRuntime.
 /// Sets the setting for when the vibrate type should vibrate.
 /// Docs: <https://developer.android.com/reference/android/media/AudioManager#setVibrateSetting(int,%20int)>
 pub fn AudioManager::set_vibrate_setting(self : AudioManager, vibrate_type : Int, vibrate_setting : Int) -> Unit {
-  let args = m_audio_manager__set_vibrate_setting.borrow_args(2)
-  args.set_i32(0, vibrate_type)
-  args.set_i32(1, vibrate_setting)
-  m_audio_manager__set_vibrate_setting.invoke_void(self.0, args)
-  m_audio_manager__set_vibrate_setting.release_args()
+  m_audio_manager__set_vibrate_setting.invoke_void_i32_i32(self.0, vibrate_type, vibrate_setting)
 }
 
 let m_audio_manager__set_wired_headset_on : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/AudioManager", b"setWiredHeadsetOn", b"(Z)V", false)

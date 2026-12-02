@@ -124,15 +124,7 @@ let m_app_component_factory__instantiate_class_loader : @JniRuntime.MemberCell =
 /// Docs: <https://developer.android.com/reference/android/app/AppComponentFactory#instantiateClassLoader(java.lang.ClassLoader,%20android.content.pm.ApplicationInfo)>
 pub fn[T0 : @JavaLang.IsClassLoader, T1 : @AndroidContentPm.IsApplicationInfo] AppComponentFactory::instantiate_class_loader(self : AppComponentFactory, cl : T0, a_info : T1) -> @JavaLang.ClassLoader raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_app_component_factory__instantiate_class_loader.borrow_args(2)
-  let held0 = cl.as_class_loader().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = a_info.as_application_info().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_app_component_factory__instantiate_class_loader.invoke_obj(self.0, args)
-  m_app_component_factory__instantiate_class_loader.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_app_component_factory__instantiate_class_loader.invoke_obj_obj_obj(self.0, cl.as_class_loader().as_jobject(), a_info.as_application_info().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()

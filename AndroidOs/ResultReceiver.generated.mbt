@@ -101,38 +101,20 @@ let m_result_receiver__on_receive_result : @JniRuntime.MemberCell = @JniRuntime.
 /// Override to receive results delivered to this object.
 /// Docs: <https://developer.android.com/reference/android/os/ResultReceiver#onReceiveResult(int,%20android.os.Bundle)>
 pub fn[T : IsBundle] ResultReceiver::on_receive_result(self : ResultReceiver, result_code : Int, result_data : T) -> Unit {
-  let args = m_result_receiver__on_receive_result.borrow_args(2)
-  args.set_i32(0, result_code)
-  let held1 = result_data.as_bundle().as_jobject()
-  args.set_obj(1, held1)
-  m_result_receiver__on_receive_result.invoke_void(self.0, args)
-  m_result_receiver__on_receive_result.release_args()
-  @JniRuntime.keepalive(held1)
+  m_result_receiver__on_receive_result.invoke_void_i32_obj(self.0, result_code, result_data.as_bundle().as_jobject())
 }
 
 let m_result_receiver__send : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/os/ResultReceiver", b"send", b"(ILandroid/os/Bundle;)V", false)
 /// Deliver a result to this receiver.
 /// Docs: <https://developer.android.com/reference/android/os/ResultReceiver#send(int,%20android.os.Bundle)>
 pub fn[T : IsBundle] ResultReceiver::send(self : ResultReceiver, result_code : Int, result_data : T) -> Unit {
-  let args = m_result_receiver__send.borrow_args(2)
-  args.set_i32(0, result_code)
-  let held1 = result_data.as_bundle().as_jobject()
-  args.set_obj(1, held1)
-  m_result_receiver__send.invoke_void(self.0, args)
-  m_result_receiver__send.release_args()
-  @JniRuntime.keepalive(held1)
+  m_result_receiver__send.invoke_void_i32_obj(self.0, result_code, result_data.as_bundle().as_jobject())
 }
 
 let m_result_receiver__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/os/ResultReceiver", b"writeToParcel", b"(Landroid/os/Parcel;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/os/ResultReceiver#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : IsParcel] ResultReceiver::write_to_parcel(self : ResultReceiver, out : T, flags : Int) -> Unit {
-  let args = m_result_receiver__write_to_parcel.borrow_args(2)
-  let held0 = out.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_result_receiver__write_to_parcel.invoke_void(self.0, args)
-  m_result_receiver__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_result_receiver__write_to_parcel.invoke_void_obj_i32(self.0, out.as_parcel().as_jobject(), flags)
 }
 
 pub fn[T : @JniRuntime.JavaObject] ResultReceiver::cast(obj : T) -> ResultReceiver? {

@@ -564,11 +564,7 @@ pub fn WebView::find_next(self : WebView, forward : Bool) -> Unit {
 let m_web_view__fling_scroll : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/webkit/WebView", b"flingScroll", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/webkit/WebView#flingScroll(int,%20int)>
 pub fn WebView::fling_scroll(self : WebView, vx : Int, vy : Int) -> Unit {
-  let args = m_web_view__fling_scroll.borrow_args(2)
-  args.set_i32(0, vx)
-  args.set_i32(1, vy)
-  m_web_view__fling_scroll.invoke_void(self.0, args)
-  m_web_view__fling_scroll.release_args()
+  m_web_view__fling_scroll.invoke_void_i32_i32(self.0, vx, vy)
 }
 
 let m_web_view__free_memory : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/webkit/WebView", b"freeMemory", b"()V", false)
@@ -865,29 +861,13 @@ pub fn WebView::on_check_is_text_editor(self : WebView) -> Bool {
 let m_web_view__on_child_view_added : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/webkit/WebView", b"onChildViewAdded", b"(Landroid/view/View;Landroid/view/View;)V", false)
 /// Docs: <https://developer.android.com/reference/android/webkit/WebView#onChildViewAdded(android.view.View,%20android.view.View)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsView] WebView::on_child_view_added(self : WebView, parent : T0, child : T1) -> Unit {
-  let args = m_web_view__on_child_view_added.borrow_args(2)
-  let held0 = parent.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = child.as_view().as_jobject()
-  args.set_obj(1, held1)
-  m_web_view__on_child_view_added.invoke_void(self.0, args)
-  m_web_view__on_child_view_added.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_web_view__on_child_view_added.invoke_void_obj_obj(self.0, parent.as_view().as_jobject(), child.as_view().as_jobject())
 }
 
 let m_web_view__on_child_view_removed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/webkit/WebView", b"onChildViewRemoved", b"(Landroid/view/View;Landroid/view/View;)V", false)
 /// Docs: <https://developer.android.com/reference/android/webkit/WebView#onChildViewRemoved(android.view.View,%20android.view.View)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsView] WebView::on_child_view_removed(self : WebView, p : T0, child : T1) -> Unit {
-  let args = m_web_view__on_child_view_removed.borrow_args(2)
-  let held0 = p.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = child.as_view().as_jobject()
-  args.set_obj(1, held1)
-  m_web_view__on_child_view_removed.invoke_void(self.0, args)
-  m_web_view__on_child_view_removed.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_web_view__on_child_view_removed.invoke_void_obj_obj(self.0, p.as_view().as_jobject(), child.as_view().as_jobject())
 }
 
 let m_web_view__on_configuration_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/webkit/WebView", b"onConfigurationChanged", b"(Landroid/content/res/Configuration;)V", false)
@@ -972,15 +952,7 @@ pub fn[T : @AndroidView.IsMotionEvent] WebView::on_generic_motion_event(self : W
 let m_web_view__on_global_focus_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/webkit/WebView", b"onGlobalFocusChanged", b"(Landroid/view/View;Landroid/view/View;)V", false)
 /// Docs: <https://developer.android.com/reference/android/webkit/WebView#onGlobalFocusChanged(android.view.View,%20android.view.View)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsView] WebView::on_global_focus_changed(self : WebView, old_focus : T0, new_focus : T1) -> Unit {
-  let args = m_web_view__on_global_focus_changed.borrow_args(2)
-  let held0 = old_focus.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = new_focus.as_view().as_jobject()
-  args.set_obj(1, held1)
-  m_web_view__on_global_focus_changed.invoke_void(self.0, args)
-  m_web_view__on_global_focus_changed.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_web_view__on_global_focus_changed.invoke_void_obj_obj(self.0, old_focus.as_view().as_jobject(), new_focus.as_view().as_jobject())
 }
 
 let m_web_view__on_hover_event : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/webkit/WebView", b"onHoverEvent", b"(Landroid/view/MotionEvent;)Z", false)
@@ -1033,11 +1005,7 @@ pub fn[T : @AndroidView.IsKeyEvent] WebView::on_key_up(self : WebView, key_code 
 let m_web_view__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/webkit/WebView", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/webkit/WebView#onMeasure(int,%20int)>
 pub fn WebView::on_measure(self : WebView, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_web_view__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_web_view__on_measure.invoke_void(self.0, args)
-  m_web_view__on_measure.release_args()
+  m_web_view__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_web_view__on_over_scrolled : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/webkit/WebView", b"onOverScrolled", b"(IIZZ)V", false)
@@ -1063,13 +1031,7 @@ let m_web_view__on_provide_autofill_virtual_structure : @JniRuntime.MemberCell =
 /// The `ViewStructure` traditionally represents a `View`, while for web pages it represent HTML nodes.
 /// Docs: <https://developer.android.com/reference/android/webkit/WebView#onProvideAutofillVirtualStructure(android.view.ViewStructure,%20int)>
 pub fn[T : @AndroidView.IsViewStructure] WebView::on_provide_autofill_virtual_structure(self : WebView, structure : T, flags : Int) -> Unit {
-  let args = m_web_view__on_provide_autofill_virtual_structure.borrow_args(2)
-  let held0 = structure.as_view_structure().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_web_view__on_provide_autofill_virtual_structure.invoke_void(self.0, args)
-  m_web_view__on_provide_autofill_virtual_structure.release_args()
-  @JniRuntime.keepalive(held0)
+  m_web_view__on_provide_autofill_virtual_structure.invoke_void_obj_i32(self.0, structure.as_view_structure().as_jobject(), flags)
 }
 
 let m_web_view__on_provide_content_capture_structure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/webkit/WebView", b"onProvideContentCaptureStructure", b"(Landroid/view/ViewStructure;I)V", false)
@@ -1077,13 +1039,7 @@ let m_web_view__on_provide_content_capture_structure : @JniRuntime.MemberCell = 
 /// Docs: <https://developer.android.com/reference/android/webkit/WebView#onProvideContentCaptureStructure(android.view.ViewStructure,%20int)>
 pub fn[T : @AndroidView.IsViewStructure] WebView::on_provide_content_capture_structure(self : WebView, structure : T, flags : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(30)
-  let args = m_web_view__on_provide_content_capture_structure.borrow_args(2)
-  let held0 = structure.as_view_structure().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_web_view__on_provide_content_capture_structure.invoke_void(self.0, args)
-  m_web_view__on_provide_content_capture_structure.release_args()
-  @JniRuntime.keepalive(held0)
+  m_web_view__on_provide_content_capture_structure.invoke_void_obj_i32(self.0, structure.as_view_structure().as_jobject(), flags)
 }
 pub fn WebView::on_provide_content_capture_structure_available() -> Bool {
   @JniRuntime.api_available(30)
@@ -1121,25 +1077,13 @@ pub fn WebView::on_resume(self : WebView) -> Unit {
 let m_web_view__on_scroll_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/webkit/WebView", b"onScrollChanged", b"(IIII)V", false)
 /// Docs: <https://developer.android.com/reference/android/webkit/WebView#onScrollChanged(int,%20int,%20int,%20int)>
 pub fn WebView::on_scroll_changed(self : WebView, l : Int, t : Int, oldl : Int, oldt : Int) -> Unit {
-  let args = m_web_view__on_scroll_changed.borrow_args(4)
-  args.set_i32(0, l)
-  args.set_i32(1, t)
-  args.set_i32(2, oldl)
-  args.set_i32(3, oldt)
-  m_web_view__on_scroll_changed.invoke_void(self.0, args)
-  m_web_view__on_scroll_changed.release_args()
+  m_web_view__on_scroll_changed.invoke_void_i32_i32_i32_i32(self.0, l, t, oldl, oldt)
 }
 
 let m_web_view__on_size_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/webkit/WebView", b"onSizeChanged", b"(IIII)V", false)
 /// Docs: <https://developer.android.com/reference/android/webkit/WebView#onSizeChanged(int,%20int,%20int,%20int)>
 pub fn WebView::on_size_changed(self : WebView, w : Int, h : Int, ow : Int, oh : Int) -> Unit {
-  let args = m_web_view__on_size_changed.borrow_args(4)
-  args.set_i32(0, w)
-  args.set_i32(1, h)
-  args.set_i32(2, ow)
-  args.set_i32(3, oh)
-  m_web_view__on_size_changed.invoke_void(self.0, args)
-  m_web_view__on_size_changed.release_args()
+  m_web_view__on_size_changed.invoke_void_i32_i32_i32_i32(self.0, w, h, ow, oh)
 }
 
 let m_web_view__on_start_temporary_detach : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/webkit/WebView", b"onStartTemporaryDetach", b"()V", false)
@@ -1177,13 +1121,7 @@ pub fn WebView::on_virtual_view_translation_responses_available() -> Bool {
 let m_web_view__on_visibility_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/webkit/WebView", b"onVisibilityChanged", b"(Landroid/view/View;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/webkit/WebView#onVisibilityChanged(android.view.View,%20int)>
 pub fn[T : @AndroidView.IsView] WebView::on_visibility_changed(self : WebView, changed_view : T, visibility : Int) -> Unit {
-  let args = m_web_view__on_visibility_changed.borrow_args(2)
-  let held0 = changed_view.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, visibility)
-  m_web_view__on_visibility_changed.invoke_void(self.0, args)
-  m_web_view__on_visibility_changed.release_args()
-  @JniRuntime.keepalive(held0)
+  m_web_view__on_visibility_changed.invoke_void_obj_i32(self.0, changed_view.as_view().as_jobject(), visibility)
 }
 
 let m_web_view__on_window_focus_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/webkit/WebView", b"onWindowFocusChanged", b"(Z)V", false)
@@ -1289,15 +1227,7 @@ let m_web_view__post_web_message : @JniRuntime.MemberCell = @JniRuntime.MemberCe
 /// Post a message to main frame.
 /// Docs: <https://developer.android.com/reference/android/webkit/WebView#postWebMessage(android.webkit.WebMessage,%20android.net.Uri)>
 pub fn[T0 : IsWebMessage, T1 : @AndroidNet.IsUri] WebView::post_web_message(self : WebView, message : T0, target_origin : T1) -> Unit {
-  let args = m_web_view__post_web_message.borrow_args(2)
-  let held0 = message.as_web_message().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = target_origin.as_uri().as_jobject()
-  args.set_obj(1, held1)
-  m_web_view__post_web_message.invoke_void(self.0, args)
-  m_web_view__post_web_message.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_web_view__post_web_message.invoke_void_obj_obj(self.0, message.as_web_message().as_jobject(), target_origin.as_uri().as_jobject())
 }
 
 let m_web_view__progress : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/webkit/WebView", b"getProgress", b"()I", false)
@@ -1570,13 +1500,7 @@ pub fn WebView::set_initial_scale(self : WebView, scale_in_percent : Int) -> Uni
 let m_web_view__set_layer_type : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/webkit/WebView", b"setLayerType", b"(ILandroid/graphics/Paint;)V", false)
 /// Docs: <https://developer.android.com/reference/android/webkit/WebView#setLayerType(int,%20android.graphics.Paint)>
 pub fn[T : @AndroidGraphics.IsPaint] WebView::set_layer_type(self : WebView, layer_type : Int, paint : T) -> Unit {
-  let args = m_web_view__set_layer_type.borrow_args(2)
-  args.set_i32(0, layer_type)
-  let held1 = paint.as_paint().as_jobject()
-  args.set_obj(1, held1)
-  m_web_view__set_layer_type.invoke_void(self.0, args)
-  m_web_view__set_layer_type.release_args()
-  @JniRuntime.keepalive(held1)
+  m_web_view__set_layer_type.invoke_void_i32_obj(self.0, layer_type, paint.as_paint().as_jobject())
 }
 
 let m_web_view__set_layout_params : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/webkit/WebView", b"setLayoutParams", b"(Landroid/view/ViewGroup$LayoutParams;)V", false)
@@ -1725,15 +1649,7 @@ let m_web_view__set_web_view_render_process_client_executor_web_view_render_proc
 /// Docs: <https://developer.android.com/reference/android/webkit/WebView#setWebViewRenderProcessClient(java.util.concurrent.Executor,%20android.webkit.WebViewRenderProcessClient)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsWebViewRenderProcessClient] WebView::set_web_view_render_process_client_executor_web_view_render_process_client(self : WebView, executor : T0, web_view_render_process_client : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_web_view__set_web_view_render_process_client_executor_web_view_render_process_client.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = web_view_render_process_client.as_web_view_render_process_client().as_jobject()
-  args.set_obj(1, held1)
-  m_web_view__set_web_view_render_process_client_executor_web_view_render_process_client.invoke_void(self.0, args)
-  m_web_view__set_web_view_render_process_client_executor_web_view_render_process_client.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_web_view__set_web_view_render_process_client_executor_web_view_render_process_client.invoke_void_obj_obj(self.0, executor.as_executor().as_jobject(), web_view_render_process_client.as_web_view_render_process_client().as_jobject())
 }
 pub fn WebView::set_web_view_render_process_client_executor_web_view_render_process_client_available() -> Bool {
   @JniRuntime.api_available(29)

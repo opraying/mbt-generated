@@ -116,15 +116,7 @@ let m_async_task__execute_on_executor : @JniRuntime.MemberCell = @JniRuntime.Mem
 /// signature: (Ljava/util/concurrent/Executor;[TParams;)Landroid/os/AsyncTask<TParams;TProgress;TResult;>;
 /// Docs: <https://developer.android.com/reference/android/os/AsyncTask#executeOnExecutor(java.util.concurrent.Executor,%20java.lang.Object[])>
 pub fn[TParams, TProgress, TResult, T : @JavaUtilConcurrent.IsExecutor] AsyncTask::execute_on_executor(self : AsyncTask[TParams, TProgress, TResult], exec : T, params : @JniRuntime.JObjectArray[@JavaLang.Object]) -> AsyncTask[TParams, TProgress, TResult]? {
-  let args = m_async_task__execute_on_executor.borrow_args(2)
-  let held0 = exec.as_executor().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = params.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_async_task__execute_on_executor.invoke_obj(self.0, args)
-  m_async_task__execute_on_executor.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_async_task__execute_on_executor.invoke_obj_obj_obj(self.0, exec.as_executor().as_jobject(), params.as_jobject())
   match value {
     None => None
     Some(obj) => Some(AsyncTask::from_jobject(obj))

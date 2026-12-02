@@ -61,15 +61,7 @@ let m_media_player_on_timed_text_listener__on_timed_text : @JniRuntime.MemberCel
 /// Called to indicate an avaliable timed text
 /// Docs: <https://developer.android.com/reference/android/media/MediaPlayer.OnTimedTextListener#onTimedText(android.media.MediaPlayer,%20android.media.TimedText)>
 pub fn[T0 : IsMediaPlayer, T1 : IsTimedText] MediaPlayer_OnTimedTextListener::on_timed_text(self : MediaPlayer_OnTimedTextListener, mp : T0, text : T1) -> Unit {
-  let args = m_media_player_on_timed_text_listener__on_timed_text.borrow_args(2)
-  let held0 = mp.as_media_player().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = text.as_timed_text().as_jobject()
-  args.set_obj(1, held1)
-  m_media_player_on_timed_text_listener__on_timed_text.invoke_void(self.0, args)
-  m_media_player_on_timed_text_listener__on_timed_text.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_player_on_timed_text_listener__on_timed_text.invoke_void_obj_obj(self.0, mp.as_media_player().as_jobject(), text.as_timed_text().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] MediaPlayer_OnTimedTextListener::cast(obj : T) -> MediaPlayer_OnTimedTextListener? {

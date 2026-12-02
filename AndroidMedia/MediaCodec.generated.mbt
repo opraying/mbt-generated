@@ -599,13 +599,7 @@ let m_media_codec__queue_input_buffers : @JniRuntime.MemberCell = @JniRuntime.Me
 /// Docs: <https://developer.android.com/reference/android/media/MediaCodec#queueInputBuffers(int,%20java.util.ArrayDeque)>
 pub fn[T : @JavaUtil.IsArrayDeque] MediaCodec::queue_input_buffers(self : MediaCodec, index : Int, buffer_infos : T) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_media_codec__queue_input_buffers.borrow_args(2)
-  args.set_i32(0, index)
-  let held1 = buffer_infos.as_array_deque().as_jobject()
-  args.set_obj(1, held1)
-  m_media_codec__queue_input_buffers.invoke_void(self.0, args)
-  m_media_codec__queue_input_buffers.release_args()
-  @JniRuntime.keepalive(held1)
+  m_media_codec__queue_input_buffers.invoke_void_i32_obj(self.0, index, buffer_infos.as_array_deque().as_jobject())
 }
 pub fn MediaCodec::queue_input_buffers_available() -> Bool {
   @JniRuntime.api_available(35)
@@ -712,21 +706,15 @@ let m_media_codec__set_callback_handler : @JniRuntime.MemberCell = @JniRuntime.M
 /// Sets an asynchronous callback for actionable MediaCodec events.
 /// Docs: <https://developer.android.com/reference/android/media/MediaCodec#setCallback(android.media.MediaCodec.Callback,%20android.os.Handler)>
 pub fn[T0 : IsMediaCodec_Callback, T1 : @AndroidOs.IsHandler] MediaCodec::set_callback_handler(self : MediaCodec, cb : T0?, handler : T1?) -> Unit {
-  let args = m_media_codec__set_callback_handler.borrow_args(2)
   let held0 = match cb {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_media_codec_callback().as_jobject()
   }
-  args.set_obj(0, held0)
   let held1 = match handler {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_handler().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_media_codec__set_callback_handler.invoke_void(self.0, args)
-  m_media_codec__set_callback_handler.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_codec__set_callback_handler.invoke_void_obj_obj(self.0, held0, held1)
 }
 
 let m_media_codec__set_input_surface : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/MediaCodec", b"setInputSurface", b"(Landroid/view/Surface;)V", false)
@@ -742,21 +730,15 @@ let m_media_codec__set_on_first_tunnel_frame_ready_listener : @JniRuntime.Member
 /// Docs: <https://developer.android.com/reference/android/media/MediaCodec#setOnFirstTunnelFrameReadyListener(android.os.Handler,%20android.media.MediaCodec.OnFirstTunnelFrameReadyListener)>
 pub fn[T0 : @AndroidOs.IsHandler, T1 : IsMediaCodec_OnFirstTunnelFrameReadyListener] MediaCodec::set_on_first_tunnel_frame_ready_listener(self : MediaCodec, handler : T0?, listener : T1?) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(31)
-  let args = m_media_codec__set_on_first_tunnel_frame_ready_listener.borrow_args(2)
   let held0 = match handler {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_handler().as_jobject()
   }
-  args.set_obj(0, held0)
   let held1 = match listener {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_media_codec_on_first_tunnel_frame_ready_listener().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_media_codec__set_on_first_tunnel_frame_ready_listener.invoke_void(self.0, args)
-  m_media_codec__set_on_first_tunnel_frame_ready_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_codec__set_on_first_tunnel_frame_ready_listener.invoke_void_obj_obj(self.0, held0, held1)
 }
 pub fn MediaCodec::set_on_first_tunnel_frame_ready_listener_available() -> Bool {
   @JniRuntime.api_available(31)
@@ -766,21 +748,15 @@ let m_media_codec__set_on_frame_rendered_listener : @JniRuntime.MemberCell = @Jn
 /// Registers a callback to be invoked when an output frame is rendered on the output surface.
 /// Docs: <https://developer.android.com/reference/android/media/MediaCodec#setOnFrameRenderedListener(android.media.MediaCodec.OnFrameRenderedListener,%20android.os.Handler)>
 pub fn[T0 : IsMediaCodec_OnFrameRenderedListener, T1 : @AndroidOs.IsHandler] MediaCodec::set_on_frame_rendered_listener(self : MediaCodec, listener : T0?, handler : T1?) -> Unit {
-  let args = m_media_codec__set_on_frame_rendered_listener.borrow_args(2)
   let held0 = match listener {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_media_codec_on_frame_rendered_listener().as_jobject()
   }
-  args.set_obj(0, held0)
   let held1 = match handler {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_handler().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_media_codec__set_on_frame_rendered_listener.invoke_void(self.0, args)
-  m_media_codec__set_on_frame_rendered_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_codec__set_on_frame_rendered_listener.invoke_void_obj_obj(self.0, held0, held1)
 }
 
 let m_media_codec__set_output_surface : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/MediaCodec", b"setOutputSurface", b"(Landroid/view/Surface;)V", false)

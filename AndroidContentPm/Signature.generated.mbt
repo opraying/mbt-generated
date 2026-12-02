@@ -153,15 +153,7 @@ pub fn Signature::to_chars(self : Signature) -> @JniRuntime.JCharArray? {
 let m_signature__to_chars_array_char_array_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/pm/Signature", b"toChars", b"([C[I)[C", false)
 /// Docs: <https://developer.android.com/reference/android/content/pm/Signature#toChars(char[],%20int[])>
 pub fn Signature::to_chars_array_char_array_int(self : Signature, existing_array : @JniRuntime.JCharArray, out_len : @JniRuntime.JIntArray) -> @JniRuntime.JCharArray? {
-  let args = m_signature__to_chars_array_char_array_int.borrow_args(2)
-  let held0 = existing_array.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = out_len.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_signature__to_chars_array_char_array_int.invoke_obj(self.0, args)
-  m_signature__to_chars_array_char_array_int.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_signature__to_chars_array_char_array_int.invoke_obj_obj_obj(self.0, existing_array.as_jobject(), out_len.as_jobject())
   match value {
     None => None
     Some(obj) => Some(@JniRuntime.JCharArray::from_jobject(obj))
@@ -178,13 +170,7 @@ pub fn Signature::to_chars_string(self : Signature) -> String? {
 let m_signature__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/pm/Signature", b"writeToParcel", b"(Landroid/os/Parcel;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/content/pm/Signature#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] Signature::write_to_parcel(self : Signature, dest : T, parcelable_flags : Int) -> Unit {
-  let args = m_signature__write_to_parcel.borrow_args(2)
-  let held0 = dest.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, parcelable_flags)
-  m_signature__write_to_parcel.invoke_void(self.0, args)
-  m_signature__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_signature__write_to_parcel.invoke_void_obj_i32(self.0, dest.as_parcel().as_jobject(), parcelable_flags)
 }
 
 pub fn[T : @JniRuntime.JavaObject] Signature::cast(obj : T) -> Signature? {

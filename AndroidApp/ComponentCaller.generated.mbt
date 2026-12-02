@@ -64,13 +64,7 @@ let m_component_caller__check_content_uri_permission : @JniRuntime.MemberCell = 
 /// Docs: <https://developer.android.com/reference/android/app/ComponentCaller#checkContentUriPermission(android.net.Uri,%20int)>
 pub fn[T : @AndroidNet.IsUri] ComponentCaller::check_content_uri_permission(self : ComponentCaller, uri : T, mode_flags : Int) -> Int raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_component_caller__check_content_uri_permission.borrow_args(2)
-  let held0 = uri.as_uri().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, mode_flags)
-  let value = m_component_caller__check_content_uri_permission.invoke_i32(self.0, args)
-  m_component_caller__check_content_uri_permission.release_args()
-  @JniRuntime.keepalive(held0)
+  let value = m_component_caller__check_content_uri_permission.invoke_i32_obj_i32(self.0, uri.as_uri().as_jobject(), mode_flags)
   value
 }
 pub fn ComponentCaller::check_content_uri_permission_available() -> Bool {

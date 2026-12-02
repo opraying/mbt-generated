@@ -111,15 +111,7 @@ let m_media_session2_session_callback__on_connect : @JniRuntime.MemberCell = @Jn
 /// Docs: <https://developer.android.com/reference/android/media/MediaSession2.SessionCallback#onConnect(android.media.MediaSession2,%20android.media.MediaSession2.ControllerInfo)>
 pub fn[T0 : IsMediaSession2, T1 : IsMediaSession2_ControllerInfo] MediaSession2_SessionCallback::on_connect(self : MediaSession2_SessionCallback, session : T0, controller : T1) -> Session2CommandGroup? raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_media_session2_session_callback__on_connect.borrow_args(2)
-  let held0 = session.as_media_session2().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = controller.as_media_session2_controller_info().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_media_session2_session_callback__on_connect.invoke_obj(self.0, args)
-  m_media_session2_session_callback__on_connect.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_media_session2_session_callback__on_connect.invoke_obj_obj_obj(self.0, session.as_media_session2().as_jobject(), controller.as_media_session2_controller_info().as_jobject())
   match value {
     None => None
     Some(obj) => Some(Session2CommandGroup::from_jobject(obj))
@@ -135,15 +127,7 @@ let m_media_session2_session_callback__on_disconnected : @JniRuntime.MemberCell 
 /// Docs: <https://developer.android.com/reference/android/media/MediaSession2.SessionCallback#onDisconnected(android.media.MediaSession2,%20android.media.MediaSession2.ControllerInfo)>
 pub fn[T0 : IsMediaSession2, T1 : IsMediaSession2_ControllerInfo] MediaSession2_SessionCallback::on_disconnected(self : MediaSession2_SessionCallback, session : T0, controller : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_media_session2_session_callback__on_disconnected.borrow_args(2)
-  let held0 = session.as_media_session2().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = controller.as_media_session2_controller_info().as_jobject()
-  args.set_obj(1, held1)
-  m_media_session2_session_callback__on_disconnected.invoke_void(self.0, args)
-  m_media_session2_session_callback__on_disconnected.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_session2_session_callback__on_disconnected.invoke_void_obj_obj(self.0, session.as_media_session2().as_jobject(), controller.as_media_session2_controller_info().as_jobject())
 }
 pub fn MediaSession2_SessionCallback::on_disconnected_available() -> Bool {
   @JniRuntime.api_available(29)
@@ -155,15 +139,7 @@ let m_media_session2_session_callback__on_post_connect : @JniRuntime.MemberCell 
 /// Docs: <https://developer.android.com/reference/android/media/MediaSession2.SessionCallback#onPostConnect(android.media.MediaSession2,%20android.media.MediaSession2.ControllerInfo)>
 pub fn[T0 : IsMediaSession2, T1 : IsMediaSession2_ControllerInfo] MediaSession2_SessionCallback::on_post_connect(self : MediaSession2_SessionCallback, session : T0, controller : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_media_session2_session_callback__on_post_connect.borrow_args(2)
-  let held0 = session.as_media_session2().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = controller.as_media_session2_controller_info().as_jobject()
-  args.set_obj(1, held1)
-  m_media_session2_session_callback__on_post_connect.invoke_void(self.0, args)
-  m_media_session2_session_callback__on_post_connect.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_session2_session_callback__on_post_connect.invoke_void_obj_obj(self.0, session.as_media_session2().as_jobject(), controller.as_media_session2_controller_info().as_jobject())
 }
 pub fn MediaSession2_SessionCallback::on_post_connect_available() -> Bool {
   @JniRuntime.api_available(29)

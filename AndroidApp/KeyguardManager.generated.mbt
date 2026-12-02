@@ -63,15 +63,7 @@ let m_keyguard_manager__add_keyguard_locked_state_listener : @JniRuntime.MemberC
 /// Docs: <https://developer.android.com/reference/android/app/KeyguardManager#addKeyguardLockedStateListener(java.util.concurrent.Executor,%20android.app.KeyguardManager.KeyguardLockedStateListener)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsKeyguardManager_KeyguardLockedStateListener] KeyguardManager::add_keyguard_locked_state_listener(self : KeyguardManager, executor : T0, listener : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_keyguard_manager__add_keyguard_locked_state_listener.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = listener.as_keyguard_manager_keyguard_locked_state_listener().as_jobject()
-  args.set_obj(1, held1)
-  m_keyguard_manager__add_keyguard_locked_state_listener.invoke_void(self.0, args)
-  m_keyguard_manager__add_keyguard_locked_state_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_keyguard_manager__add_keyguard_locked_state_listener.invoke_void_obj_obj(self.0, executor.as_executor().as_jobject(), listener.as_keyguard_manager_keyguard_locked_state_listener().as_jobject())
 }
 pub fn KeyguardManager::add_keyguard_locked_state_listener_available() -> Bool {
   @JniRuntime.api_available(33)
@@ -81,15 +73,7 @@ let m_keyguard_manager__create_confirm_device_credential_intent : @JniRuntime.Me
 /// Get an intent to prompt the user to confirm credentials (pin, pattern, password or biometrics if enrolled) for the current user of the device.
 /// Docs: <https://developer.android.com/reference/android/app/KeyguardManager#createConfirmDeviceCredentialIntent(java.lang.CharSequence,%20java.lang.CharSequence)>
 pub fn[T0 : @JavaLang.ToCharSequence, T1 : @JavaLang.ToCharSequence] KeyguardManager::create_confirm_device_credential_intent(self : KeyguardManager, title : T0, description : T1) -> @AndroidContent.Intent? {
-  let args = m_keyguard_manager__create_confirm_device_credential_intent.borrow_args(2)
-  let held0 = title.to_char_sequence()
-  args.set_obj(0, held0)
-  let held1 = description.to_char_sequence()
-  args.set_obj(1, held1)
-  let value = m_keyguard_manager__create_confirm_device_credential_intent.invoke_obj(self.0, args)
-  m_keyguard_manager__create_confirm_device_credential_intent.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_keyguard_manager__create_confirm_device_credential_intent.invoke_obj_obj_obj(self.0, title.to_char_sequence(), description.to_char_sequence())
   match value {
     None => None
     Some(obj) => Some(@AndroidContent.Intent::from_jobject(obj))
@@ -174,18 +158,11 @@ let m_keyguard_manager__request_dismiss_keyguard : @JniRuntime.MemberCell = @Jni
 /// Requests that the Keyguard (lock screen) be dismissed if it is currently showing.
 /// Docs: <https://developer.android.com/reference/android/app/KeyguardManager#requestDismissKeyguard(android.app.Activity,%20android.app.KeyguardManager.KeyguardDismissCallback)>
 pub fn[T0 : IsActivity, T1 : IsKeyguardManager_KeyguardDismissCallback] KeyguardManager::request_dismiss_keyguard(self : KeyguardManager, activity : T0, callback : T1?) -> Unit {
-  let args = m_keyguard_manager__request_dismiss_keyguard.borrow_args(2)
-  let held0 = activity.as_activity().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match callback {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_keyguard_manager_keyguard_dismiss_callback().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_keyguard_manager__request_dismiss_keyguard.invoke_void(self.0, args)
-  m_keyguard_manager__request_dismiss_keyguard.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_keyguard_manager__request_dismiss_keyguard.invoke_void_obj_obj(self.0, activity.as_activity().as_jobject(), held1)
 }
 
 pub fn[T : @JniRuntime.JavaObject] KeyguardManager::cast(obj : T) -> KeyguardManager? {

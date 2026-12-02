@@ -381,13 +381,7 @@ let m_restriction_entry__set_choice_entries_context_int : @JniRuntime.MemberCell
 /// Sets a list of strings that will be presented as choices to the user.
 /// Docs: <https://developer.android.com/reference/android/content/RestrictionEntry#setChoiceEntries(android.content.Context,%20int)>
 pub fn[T : IsContext] RestrictionEntry::set_choice_entries_context_int(self : RestrictionEntry, context : T, string_array_res_id : Int) -> Unit {
-  let args = m_restriction_entry__set_choice_entries_context_int.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, string_array_res_id)
-  m_restriction_entry__set_choice_entries_context_int.invoke_void(self.0, args)
-  m_restriction_entry__set_choice_entries_context_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_restriction_entry__set_choice_entries_context_int.invoke_void_obj_i32(self.0, context.as_context().as_jobject(), string_array_res_id)
 }
 
 let m_restriction_entry__set_choice_values : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/RestrictionEntry", b"setChoiceValues", b"([Ljava/lang/String;)V", false)
@@ -401,13 +395,7 @@ let m_restriction_entry__set_choice_values_context_int : @JniRuntime.MemberCell 
 /// Sets a list of string values that can be selected by the user, similar to `#setChoiceValues(String[])`.
 /// Docs: <https://developer.android.com/reference/android/content/RestrictionEntry#setChoiceValues(android.content.Context,%20int)>
 pub fn[T : IsContext] RestrictionEntry::set_choice_values_context_int(self : RestrictionEntry, context : T, string_array_res_id : Int) -> Unit {
-  let args = m_restriction_entry__set_choice_values_context_int.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, string_array_res_id)
-  m_restriction_entry__set_choice_values_context_int.invoke_void(self.0, args)
-  m_restriction_entry__set_choice_values_context_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_restriction_entry__set_choice_values_context_int.invoke_void_obj_i32(self.0, context.as_context().as_jobject(), string_array_res_id)
 }
 
 let m_restriction_entry__set_description : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/RestrictionEntry", b"setDescription", b"(Ljava/lang/String;)V", false)
@@ -489,13 +477,7 @@ pub fn RestrictionEntry::to_string_(self : RestrictionEntry) -> String? {
 let m_restriction_entry__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/RestrictionEntry", b"writeToParcel", b"(Landroid/os/Parcel;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/content/RestrictionEntry#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] RestrictionEntry::write_to_parcel(self : RestrictionEntry, dest : T, flags : Int) -> Unit {
-  let args = m_restriction_entry__write_to_parcel.borrow_args(2)
-  let held0 = dest.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_restriction_entry__write_to_parcel.invoke_void(self.0, args)
-  m_restriction_entry__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_restriction_entry__write_to_parcel.invoke_void_obj_i32(self.0, dest.as_parcel().as_jobject(), flags)
 }
 
 pub fn[T : @JniRuntime.JavaObject] RestrictionEntry::cast(obj : T) -> RestrictionEntry? {

@@ -136,15 +136,7 @@ let m_notification_car_extender_builder__set_reply_action : @JniRuntime.MemberCe
 /// Sets the pending intent and remote input which will convey the reply to this notification.
 /// Docs: <https://developer.android.com/reference/android/app/Notification.CarExtender.Builder#setReplyAction(android.app.PendingIntent,%20android.app.RemoteInput)>
 pub fn[T0 : IsPendingIntent, T1 : IsRemoteInput] Notification_CarExtender_Builder::set_reply_action(self : Notification_CarExtender_Builder, pending_intent : T0, remote_input : T1) -> Notification_CarExtender_Builder {
-  let args = m_notification_car_extender_builder__set_reply_action.borrow_args(2)
-  let held0 = pending_intent.as_pending_intent().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = remote_input.as_remote_input().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_notification_car_extender_builder__set_reply_action.invoke_obj(self.0, args)
-  m_notification_car_extender_builder__set_reply_action.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_notification_car_extender_builder__set_reply_action.invoke_obj_obj_obj(self.0, pending_intent.as_pending_intent().as_jobject(), remote_input.as_remote_input().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()

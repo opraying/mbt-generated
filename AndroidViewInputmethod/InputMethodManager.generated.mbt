@@ -193,32 +193,17 @@ pub fn InputMethodManager::current_input_method_subtype(self : InputMethodManage
 let m_input_method_manager__dispatch_key_event_from_input_method : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/inputmethod/InputMethodManager", b"dispatchKeyEventFromInputMethod", b"(Landroid/view/View;Landroid/view/KeyEvent;)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/inputmethod/InputMethodManager#dispatchKeyEventFromInputMethod(android.view.View,%20android.view.KeyEvent)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsKeyEvent] InputMethodManager::dispatch_key_event_from_input_method(self : InputMethodManager, target_view : T0?, event : T1) -> Unit {
-  let args = m_input_method_manager__dispatch_key_event_from_input_method.borrow_args(2)
   let held0 = match target_view {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_view().as_jobject()
   }
-  args.set_obj(0, held0)
-  let held1 = event.as_key_event().as_jobject()
-  args.set_obj(1, held1)
-  m_input_method_manager__dispatch_key_event_from_input_method.invoke_void(self.0, args)
-  m_input_method_manager__dispatch_key_event_from_input_method.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_input_method_manager__dispatch_key_event_from_input_method.invoke_void_obj_obj(self.0, held0, event.as_key_event().as_jobject())
 }
 
 let m_input_method_manager__display_completions : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/inputmethod/InputMethodManager", b"displayCompletions", b"(Landroid/view/View;[Landroid/view/inputmethod/CompletionInfo;)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/inputmethod/InputMethodManager#displayCompletions(android.view.View,%20android.view.inputmethod.CompletionInfo[])>
 pub fn[T : @AndroidView.IsView] InputMethodManager::display_completions(self : InputMethodManager, view : T, completions : @JniRuntime.JObjectArray[CompletionInfo]) -> Unit {
-  let args = m_input_method_manager__display_completions.borrow_args(2)
-  let held0 = view.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = completions.as_jobject()
-  args.set_obj(1, held1)
-  m_input_method_manager__display_completions.invoke_void(self.0, args)
-  m_input_method_manager__display_completions.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_input_method_manager__display_completions.invoke_void_obj_obj(self.0, view.as_view().as_jobject(), completions.as_jobject())
 }
 
 let m_input_method_manager__enabled_input_method_list : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/inputmethod/InputMethodManager", b"getEnabledInputMethodList", b"()Ljava/util/List;", false)
@@ -261,13 +246,7 @@ pub fn[T : IsInputMethodInfo] InputMethodManager::get_enabled_input_method_subty
 let m_input_method_manager__hide_soft_input_from_input_method : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/inputmethod/InputMethodManager", b"hideSoftInputFromInputMethod", b"(Landroid/os/IBinder;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/inputmethod/InputMethodManager#hideSoftInputFromInputMethod(android.os.IBinder,%20int)>
 pub fn[T : @AndroidOs.IsIBinder] InputMethodManager::hide_soft_input_from_input_method(self : InputMethodManager, token : T, flags : Int) -> Unit {
-  let args = m_input_method_manager__hide_soft_input_from_input_method.borrow_args(2)
-  let held0 = token.as_i_binder().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_input_method_manager__hide_soft_input_from_input_method.invoke_void(self.0, args)
-  m_input_method_manager__hide_soft_input_from_input_method.release_args()
-  @JniRuntime.keepalive(held0)
+  m_input_method_manager__hide_soft_input_from_input_method.invoke_void_obj_i32(self.0, token.as_i_binder().as_jobject(), flags)
 }
 
 let m_input_method_manager__hide_soft_input_from_window : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/inputmethod/InputMethodManager", b"hideSoftInputFromWindow", b"(Landroid/os/IBinder;I)Z", false)
@@ -579,13 +558,7 @@ pub fn[T : @AndroidView.IsView] InputMethodManager::show_soft_input(self : Input
 let m_input_method_manager__show_soft_input_from_input_method : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/inputmethod/InputMethodManager", b"showSoftInputFromInputMethod", b"(Landroid/os/IBinder;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/inputmethod/InputMethodManager#showSoftInputFromInputMethod(android.os.IBinder,%20int)>
 pub fn[T : @AndroidOs.IsIBinder] InputMethodManager::show_soft_input_from_input_method(self : InputMethodManager, token : T, flags : Int) -> Unit {
-  let args = m_input_method_manager__show_soft_input_from_input_method.borrow_args(2)
-  let held0 = token.as_i_binder().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_input_method_manager__show_soft_input_from_input_method.invoke_void(self.0, args)
-  m_input_method_manager__show_soft_input_from_input_method.release_args()
-  @JniRuntime.keepalive(held0)
+  m_input_method_manager__show_soft_input_from_input_method.invoke_void_obj_i32(self.0, token.as_i_binder().as_jobject(), flags)
 }
 
 let m_input_method_manager__show_soft_input_result_receiver : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/inputmethod/InputMethodManager", b"showSoftInput", b"(Landroid/view/View;ILandroid/os/ResultReceiver;)Z", false)
@@ -725,37 +698,20 @@ pub fn[T : @AndroidOs.IsIBinder] InputMethodManager::switch_to_last_input_method
 let m_input_method_manager__switch_to_next_input_method : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/inputmethod/InputMethodManager", b"switchToNextInputMethod", b"(Landroid/os/IBinder;Z)Z", false)
 /// Docs: <https://developer.android.com/reference/android/view/inputmethod/InputMethodManager#switchToNextInputMethod(android.os.IBinder,%20boolean)>
 pub fn[T : @AndroidOs.IsIBinder] InputMethodManager::switch_to_next_input_method(self : InputMethodManager, ime_token : T, only_current_ime : Bool) -> Bool {
-  let args = m_input_method_manager__switch_to_next_input_method.borrow_args(2)
-  let held0 = ime_token.as_i_binder().as_jobject()
-  args.set_obj(0, held0)
-  args.set_bool(1, only_current_ime)
-  let value = m_input_method_manager__switch_to_next_input_method.invoke_bool(self.0, args)
-  m_input_method_manager__switch_to_next_input_method.release_args()
-  @JniRuntime.keepalive(held0)
+  let value = m_input_method_manager__switch_to_next_input_method.invoke_bool_obj_bool(self.0, ime_token.as_i_binder().as_jobject(), only_current_ime)
   value
 }
 
 let m_input_method_manager__toggle_soft_input : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/inputmethod/InputMethodManager", b"toggleSoftInput", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/inputmethod/InputMethodManager#toggleSoftInput(int,%20int)>
 pub fn InputMethodManager::toggle_soft_input(self : InputMethodManager, show_flags : Int, hide_flags : Int) -> Unit {
-  let args = m_input_method_manager__toggle_soft_input.borrow_args(2)
-  args.set_i32(0, show_flags)
-  args.set_i32(1, hide_flags)
-  m_input_method_manager__toggle_soft_input.invoke_void(self.0, args)
-  m_input_method_manager__toggle_soft_input.release_args()
+  m_input_method_manager__toggle_soft_input.invoke_void_i32_i32(self.0, show_flags, hide_flags)
 }
 
 let m_input_method_manager__toggle_soft_input_from_window : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/inputmethod/InputMethodManager", b"toggleSoftInputFromWindow", b"(Landroid/os/IBinder;II)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/inputmethod/InputMethodManager#toggleSoftInputFromWindow(android.os.IBinder,%20int,%20int)>
 pub fn[T : @AndroidOs.IsIBinder] InputMethodManager::toggle_soft_input_from_window(self : InputMethodManager, window_token : T, show_flags : Int, hide_flags : Int) -> Unit {
-  let args = m_input_method_manager__toggle_soft_input_from_window.borrow_args(3)
-  let held0 = window_token.as_i_binder().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, show_flags)
-  args.set_i32(2, hide_flags)
-  m_input_method_manager__toggle_soft_input_from_window.invoke_void(self.0, args)
-  m_input_method_manager__toggle_soft_input_from_window.release_args()
-  @JniRuntime.keepalive(held0)
+  m_input_method_manager__toggle_soft_input_from_window.invoke_void_obj_i32_i32(self.0, window_token.as_i_binder().as_jobject(), show_flags, hide_flags)
 }
 
 let m_input_method_manager__update_cursor : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/inputmethod/InputMethodManager", b"updateCursor", b"(Landroid/view/View;IIII)V", false)
@@ -776,15 +732,7 @@ pub fn[T : @AndroidView.IsView] InputMethodManager::update_cursor(self : InputMe
 let m_input_method_manager__update_cursor_anchor_info : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/inputmethod/InputMethodManager", b"updateCursorAnchorInfo", b"(Landroid/view/View;Landroid/view/inputmethod/CursorAnchorInfo;)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/inputmethod/InputMethodManager#updateCursorAnchorInfo(android.view.View,%20android.view.inputmethod.CursorAnchorInfo)>
 pub fn[T0 : @AndroidView.IsView, T1 : IsCursorAnchorInfo] InputMethodManager::update_cursor_anchor_info(self : InputMethodManager, view : T0, cursor_anchor_info : T1) -> Unit {
-  let args = m_input_method_manager__update_cursor_anchor_info.borrow_args(2)
-  let held0 = view.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = cursor_anchor_info.as_cursor_anchor_info().as_jobject()
-  args.set_obj(1, held1)
-  m_input_method_manager__update_cursor_anchor_info.invoke_void(self.0, args)
-  m_input_method_manager__update_cursor_anchor_info.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_input_method_manager__update_cursor_anchor_info.invoke_void_obj_obj(self.0, view.as_view().as_jobject(), cursor_anchor_info.as_cursor_anchor_info().as_jobject())
 }
 
 let m_input_method_manager__update_extracted_text : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/inputmethod/InputMethodManager", b"updateExtractedText", b"(Landroid/view/View;ILandroid/view/inputmethod/ExtractedText;)V", false)

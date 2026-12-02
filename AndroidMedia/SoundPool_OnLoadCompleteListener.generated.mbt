@@ -60,14 +60,7 @@ let m_sound_pool_on_load_complete_listener__on_load_complete : @JniRuntime.Membe
 /// Called when a sound has completed loading.
 /// Docs: <https://developer.android.com/reference/android/media/SoundPool.OnLoadCompleteListener#onLoadComplete(android.media.SoundPool,%20int,%20int)>
 pub fn[T : IsSoundPool] SoundPool_OnLoadCompleteListener::on_load_complete(self : SoundPool_OnLoadCompleteListener, sound_pool : T, sample_id : Int, status : Int) -> Unit {
-  let args = m_sound_pool_on_load_complete_listener__on_load_complete.borrow_args(3)
-  let held0 = sound_pool.as_sound_pool().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, sample_id)
-  args.set_i32(2, status)
-  m_sound_pool_on_load_complete_listener__on_load_complete.invoke_void(self.0, args)
-  m_sound_pool_on_load_complete_listener__on_load_complete.release_args()
-  @JniRuntime.keepalive(held0)
+  m_sound_pool_on_load_complete_listener__on_load_complete.invoke_void_obj_i32_i32(self.0, sound_pool.as_sound_pool().as_jobject(), sample_id, status)
 }
 
 pub fn[T : @JniRuntime.JavaObject] SoundPool_OnLoadCompleteListener::cast(obj : T) -> SoundPool_OnLoadCompleteListener? {

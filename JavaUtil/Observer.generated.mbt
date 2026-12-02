@@ -61,15 +61,7 @@ let m_observer__update : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b
 /// This method is called whenever the observed object is changed.
 /// Docs: <https://developer.android.com/reference/java/util/Observer#update(java.util.Observable,%20java.lang.Object)>
 pub fn[T0 : IsObservable, T1 : @JavaLang.IsObject] Observer::update(self : Observer, o : T0, arg : T1) -> Unit {
-  let args = m_observer__update.borrow_args(2)
-  let held0 = o.as_observable().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = arg.as_object().as_jobject()
-  args.set_obj(1, held1)
-  m_observer__update.invoke_void(self.0, args)
-  m_observer__update.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_observer__update.invoke_void_obj_obj(self.0, o.as_observable().as_jobject(), arg.as_object().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] Observer::cast(obj : T) -> Observer? {

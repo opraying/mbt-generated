@@ -91,13 +91,7 @@ let m_base_transient_bottom_bar_base_callback__on_dismissed : @JniRuntime.Member
 /// signature: (TB;I)V
 /// Docs: <https://developer.android.com/reference/com/google/android/material/snackbar/BaseTransientBottomBar.BaseCallback#onDismissed(java.lang.Object,%20int)>
 pub fn[B : @JniRuntime.JavaObject] BaseTransientBottomBar_BaseCallback::on_dismissed(self : BaseTransientBottomBar_BaseCallback[B], transient_bottom_bar : B, event : Int) -> Unit {
-  let args = m_base_transient_bottom_bar_base_callback__on_dismissed.borrow_args(2)
-  let held0 = transient_bottom_bar.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, event)
-  m_base_transient_bottom_bar_base_callback__on_dismissed.invoke_void(self.0, args)
-  m_base_transient_bottom_bar_base_callback__on_dismissed.release_args()
-  @JniRuntime.keepalive(held0)
+  m_base_transient_bottom_bar_base_callback__on_dismissed.invoke_void_obj_i32(self.0, transient_bottom_bar.as_jobject(), event)
 }
 
 let m_base_transient_bottom_bar_base_callback__on_shown : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/snackbar/BaseTransientBottomBar$BaseCallback", b"onShown", b"(Ljava/lang/Object;)V", false)

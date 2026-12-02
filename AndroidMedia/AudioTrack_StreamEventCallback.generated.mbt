@@ -82,13 +82,7 @@ let m_audio_track_stream_event_callback__on_data_request : @JniRuntime.MemberCel
 /// Docs: <https://developer.android.com/reference/android/media/AudioTrack.StreamEventCallback#onDataRequest(android.media.AudioTrack,%20int)>
 pub fn[T : IsAudioTrack] AudioTrack_StreamEventCallback::on_data_request(self : AudioTrack_StreamEventCallback, track : T, size_in_frames : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_audio_track_stream_event_callback__on_data_request.borrow_args(2)
-  let held0 = track.as_audio_track().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, size_in_frames)
-  m_audio_track_stream_event_callback__on_data_request.invoke_void(self.0, args)
-  m_audio_track_stream_event_callback__on_data_request.release_args()
-  @JniRuntime.keepalive(held0)
+  m_audio_track_stream_event_callback__on_data_request.invoke_void_obj_i32(self.0, track.as_audio_track().as_jobject(), size_in_frames)
 }
 pub fn AudioTrack_StreamEventCallback::on_data_request_available() -> Bool {
   @JniRuntime.api_available(29)

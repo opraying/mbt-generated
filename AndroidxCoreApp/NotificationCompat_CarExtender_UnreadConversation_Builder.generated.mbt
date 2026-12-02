@@ -143,21 +143,15 @@ let m_notification_compat_car_extender_unread_conversation_builder__set_reply_ac
 /// Sets the pending intent and remote input which will convey the reply to this notification.
 /// Docs: <https://developer.android.com/reference/androidx/core/app/NotificationCompat.CarExtender.UnreadConversation.Builder#setReplyAction(android.app.PendingIntent,%20androidx.core.app.RemoteInput)>
 pub fn[T0 : @AndroidApp.IsPendingIntent, T1 : IsRemoteInput] NotificationCompat_CarExtender_UnreadConversation_Builder::set_reply_action(self : NotificationCompat_CarExtender_UnreadConversation_Builder, pending_intent : T0?, remote_input : T1?) -> NotificationCompat_CarExtender_UnreadConversation_Builder {
-  let args = m_notification_compat_car_extender_unread_conversation_builder__set_reply_action.borrow_args(2)
   let held0 = match pending_intent {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_pending_intent().as_jobject()
   }
-  args.set_obj(0, held0)
   let held1 = match remote_input {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_remote_input().as_jobject()
   }
-  args.set_obj(1, held1)
-  let value = m_notification_compat_car_extender_unread_conversation_builder__set_reply_action.invoke_obj(self.0, args)
-  m_notification_compat_car_extender_unread_conversation_builder__set_reply_action.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_notification_compat_car_extender_unread_conversation_builder__set_reply_action.invoke_obj_obj_obj(self.0, held0, held1)
   match value {
     None => {
       @JniRuntime.abort_null()

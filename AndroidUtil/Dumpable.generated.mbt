@@ -64,18 +64,11 @@ let m_dumpable__dump : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"a
 /// Docs: <https://developer.android.com/reference/android/util/Dumpable#dump(java.io.PrintWriter,%20java.lang.String[])>
 pub fn[T : @JavaIo.IsPrintWriter] Dumpable::dump(self : Dumpable, writer : T, args_ : @JniRuntime.JObjectArray[@JavaLang.JString]?) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_dumpable__dump.borrow_args(2)
-  let held0 = writer.as_print_writer().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match args_ {
     None => @JniRuntime.null_object()
     Some(arr) => arr.as_jobject()
   }
-  args.set_obj(1, held1)
-  m_dumpable__dump.invoke_void(self.0, args)
-  m_dumpable__dump.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_dumpable__dump.invoke_void_obj_obj(self.0, writer.as_print_writer().as_jobject(), held1)
 }
 pub fn Dumpable::dump_available() -> Bool {
   @JniRuntime.api_available(33)

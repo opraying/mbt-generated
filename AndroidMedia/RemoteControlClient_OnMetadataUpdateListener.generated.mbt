@@ -61,13 +61,7 @@ let m_remote_control_client_on_metadata_update_listener__on_metadata_update : @J
 /// Called on the implementer to notify that the metadata field for the given key has been updated to the new value.
 /// Docs: <https://developer.android.com/reference/android/media/RemoteControlClient.OnMetadataUpdateListener#onMetadataUpdate(int,%20java.lang.Object)>
 pub fn[T : @JavaLang.IsObject] RemoteControlClient_OnMetadataUpdateListener::on_metadata_update(self : RemoteControlClient_OnMetadataUpdateListener, key : Int, new_value : T) -> Unit {
-  let args = m_remote_control_client_on_metadata_update_listener__on_metadata_update.borrow_args(2)
-  args.set_i32(0, key)
-  let held1 = new_value.as_object().as_jobject()
-  args.set_obj(1, held1)
-  m_remote_control_client_on_metadata_update_listener__on_metadata_update.invoke_void(self.0, args)
-  m_remote_control_client_on_metadata_update_listener__on_metadata_update.release_args()
-  @JniRuntime.keepalive(held1)
+  m_remote_control_client_on_metadata_update_listener__on_metadata_update.invoke_void_i32_obj(self.0, key, new_value.as_object().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] RemoteControlClient_OnMetadataUpdateListener::cast(obj : T) -> RemoteControlClient_OnMetadataUpdateListener? {

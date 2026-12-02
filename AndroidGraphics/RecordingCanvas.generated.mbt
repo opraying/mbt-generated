@@ -125,13 +125,7 @@ let m_recording_canvas__draw_argb : @JniRuntime.MemberCell = @JniRuntime.MemberC
 /// Docs: <https://developer.android.com/reference/android/graphics/RecordingCanvas#drawARGB(int,%20int,%20int,%20int)>
 pub fn RecordingCanvas::draw_argb(self : RecordingCanvas, a : Int, r : Int, g : Int, b : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_recording_canvas__draw_argb.borrow_args(4)
-  args.set_i32(0, a)
-  args.set_i32(1, r)
-  args.set_i32(2, g)
-  args.set_i32(3, b)
-  m_recording_canvas__draw_argb.invoke_void(self.0, args)
-  m_recording_canvas__draw_argb.release_args()
+  m_recording_canvas__draw_argb.invoke_void_i32_i32_i32_i32(self.0, a, r, g, b)
 }
 pub fn RecordingCanvas::draw_argb_available() -> Bool {
   @JniRuntime.api_available(29)
@@ -376,13 +370,7 @@ let m_recording_canvas__draw_color_blend_mode : @JniRuntime.MemberCell = @JniRun
 /// Docs: <https://developer.android.com/reference/android/graphics/RecordingCanvas#drawColor(int,%20android.graphics.BlendMode)>
 pub fn[T : IsBlendMode] RecordingCanvas::draw_color_blend_mode(self : RecordingCanvas, color : Int, mode : T) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_recording_canvas__draw_color_blend_mode.borrow_args(2)
-  args.set_i32(0, color)
-  let held1 = mode.as_blend_mode().as_jobject()
-  args.set_obj(1, held1)
-  m_recording_canvas__draw_color_blend_mode.invoke_void(self.0, args)
-  m_recording_canvas__draw_color_blend_mode.release_args()
-  @JniRuntime.keepalive(held1)
+  m_recording_canvas__draw_color_blend_mode.invoke_void_i32_obj(self.0, color, mode.as_blend_mode().as_jobject())
 }
 pub fn RecordingCanvas::draw_color_blend_mode_available() -> Bool {
   @JniRuntime.api_available(29)
@@ -410,13 +398,7 @@ let m_recording_canvas__draw_color_mode : @JniRuntime.MemberCell = @JniRuntime.M
 /// Docs: <https://developer.android.com/reference/android/graphics/RecordingCanvas#drawColor(int,%20android.graphics.PorterDuff.Mode)>
 pub fn[T : IsPorterDuff_Mode] RecordingCanvas::draw_color_mode(self : RecordingCanvas, color : Int, mode : T) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_recording_canvas__draw_color_mode.borrow_args(2)
-  args.set_i32(0, color)
-  let held1 = mode.as_porter_duff_mode().as_jobject()
-  args.set_obj(1, held1)
-  m_recording_canvas__draw_color_mode.invoke_void(self.0, args)
-  m_recording_canvas__draw_color_mode.release_args()
-  @JniRuntime.keepalive(held1)
+  m_recording_canvas__draw_color_mode.invoke_void_i32_obj(self.0, color, mode.as_porter_duff_mode().as_jobject())
 }
 pub fn RecordingCanvas::draw_color_mode_available() -> Bool {
   @JniRuntime.api_available(29)
@@ -509,16 +491,7 @@ let m_recording_canvas__draw_line : @JniRuntime.MemberCell = @JniRuntime.MemberC
 /// Docs: <https://developer.android.com/reference/android/graphics/RecordingCanvas#drawLine(float,%20float,%20float,%20float,%20android.graphics.Paint)>
 pub fn[T : IsPaint] RecordingCanvas::draw_line(self : RecordingCanvas, start_x : Float, start_y : Float, stop_x : Float, stop_y : Float, paint : T) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_recording_canvas__draw_line.borrow_args(5)
-  args.set_f32(0, start_x)
-  args.set_f32(1, start_y)
-  args.set_f32(2, stop_x)
-  args.set_f32(3, stop_y)
-  let held4 = paint.as_paint().as_jobject()
-  args.set_obj(4, held4)
-  m_recording_canvas__draw_line.invoke_void(self.0, args)
-  m_recording_canvas__draw_line.release_args()
-  @JniRuntime.keepalive(held4)
+  m_recording_canvas__draw_line.invoke_void_f32_f32_f32_f32_obj(self.0, start_x, start_y, stop_x, stop_y, paint.as_paint().as_jobject())
 }
 pub fn RecordingCanvas::draw_line_available() -> Bool {
   @JniRuntime.api_available(29)
@@ -529,15 +502,7 @@ let m_recording_canvas__draw_lines : @JniRuntime.MemberCell = @JniRuntime.Member
 /// Docs: <https://developer.android.com/reference/android/graphics/RecordingCanvas#drawLines(float[],%20android.graphics.Paint)>
 pub fn[T : IsPaint] RecordingCanvas::draw_lines(self : RecordingCanvas, pts : @JniRuntime.JFloatArray, paint : T) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_recording_canvas__draw_lines.borrow_args(2)
-  let held0 = pts.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = paint.as_paint().as_jobject()
-  args.set_obj(1, held1)
-  m_recording_canvas__draw_lines.invoke_void(self.0, args)
-  m_recording_canvas__draw_lines.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_recording_canvas__draw_lines.invoke_void_obj_obj(self.0, pts.as_jobject(), paint.as_paint().as_jobject())
 }
 pub fn RecordingCanvas::draw_lines_available() -> Bool {
   @JniRuntime.api_available(29)
@@ -594,15 +559,7 @@ let m_recording_canvas__draw_oval : @JniRuntime.MemberCell = @JniRuntime.MemberC
 /// Docs: <https://developer.android.com/reference/android/graphics/RecordingCanvas#drawOval(android.graphics.RectF,%20android.graphics.Paint)>
 pub fn[T0 : IsRectF, T1 : IsPaint] RecordingCanvas::draw_oval(self : RecordingCanvas, oval : T0, paint : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_recording_canvas__draw_oval.borrow_args(2)
-  let held0 = oval.as_rect_f().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = paint.as_paint().as_jobject()
-  args.set_obj(1, held1)
-  m_recording_canvas__draw_oval.invoke_void(self.0, args)
-  m_recording_canvas__draw_oval.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_recording_canvas__draw_oval.invoke_void_obj_obj(self.0, oval.as_rect_f().as_jobject(), paint.as_paint().as_jobject())
 }
 pub fn RecordingCanvas::draw_oval_available() -> Bool {
   @JniRuntime.api_available(29)
@@ -613,16 +570,7 @@ let m_recording_canvas__draw_oval_float_float_float_float_paint : @JniRuntime.Me
 /// Docs: <https://developer.android.com/reference/android/graphics/RecordingCanvas#drawOval(float,%20float,%20float,%20float,%20android.graphics.Paint)>
 pub fn[T : IsPaint] RecordingCanvas::draw_oval_float_float_float_float_paint(self : RecordingCanvas, left : Float, top : Float, right : Float, bottom : Float, paint : T) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_recording_canvas__draw_oval_float_float_float_float_paint.borrow_args(5)
-  args.set_f32(0, left)
-  args.set_f32(1, top)
-  args.set_f32(2, right)
-  args.set_f32(3, bottom)
-  let held4 = paint.as_paint().as_jobject()
-  args.set_obj(4, held4)
-  m_recording_canvas__draw_oval_float_float_float_float_paint.invoke_void(self.0, args)
-  m_recording_canvas__draw_oval_float_float_float_float_paint.release_args()
-  @JniRuntime.keepalive(held4)
+  m_recording_canvas__draw_oval_float_float_float_float_paint.invoke_void_f32_f32_f32_f32_obj(self.0, left, top, right, bottom, paint.as_paint().as_jobject())
 }
 pub fn RecordingCanvas::draw_oval_float_float_float_float_paint_available() -> Bool {
   @JniRuntime.api_available(29)
@@ -694,15 +642,7 @@ let m_recording_canvas__draw_path : @JniRuntime.MemberCell = @JniRuntime.MemberC
 /// Docs: <https://developer.android.com/reference/android/graphics/RecordingCanvas#drawPath(android.graphics.Path,%20android.graphics.Paint)>
 pub fn[T0 : IsPath, T1 : IsPaint] RecordingCanvas::draw_path(self : RecordingCanvas, path : T0, paint : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_recording_canvas__draw_path.borrow_args(2)
-  let held0 = path.as_path().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = paint.as_paint().as_jobject()
-  args.set_obj(1, held1)
-  m_recording_canvas__draw_path.invoke_void(self.0, args)
-  m_recording_canvas__draw_path.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_recording_canvas__draw_path.invoke_void_obj_obj(self.0, path.as_path().as_jobject(), paint.as_paint().as_jobject())
 }
 pub fn RecordingCanvas::draw_path_available() -> Bool {
   @JniRuntime.api_available(29)
@@ -724,15 +664,7 @@ let m_recording_canvas__draw_picture_rect : @JniRuntime.MemberCell = @JniRuntime
 /// Docs: <https://developer.android.com/reference/android/graphics/RecordingCanvas#drawPicture(android.graphics.Picture,%20android.graphics.Rect)>
 pub fn[T0 : IsPicture, T1 : IsRect] RecordingCanvas::draw_picture_rect(self : RecordingCanvas, picture : T0, dst : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_recording_canvas__draw_picture_rect.borrow_args(2)
-  let held0 = picture.as_picture().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = dst.as_rect().as_jobject()
-  args.set_obj(1, held1)
-  m_recording_canvas__draw_picture_rect.invoke_void(self.0, args)
-  m_recording_canvas__draw_picture_rect.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_recording_canvas__draw_picture_rect.invoke_void_obj_obj(self.0, picture.as_picture().as_jobject(), dst.as_rect().as_jobject())
 }
 pub fn RecordingCanvas::draw_picture_rect_available() -> Bool {
   @JniRuntime.api_available(29)
@@ -743,15 +675,7 @@ let m_recording_canvas__draw_picture_rect_f : @JniRuntime.MemberCell = @JniRunti
 /// Docs: <https://developer.android.com/reference/android/graphics/RecordingCanvas#drawPicture(android.graphics.Picture,%20android.graphics.RectF)>
 pub fn[T0 : IsPicture, T1 : IsRectF] RecordingCanvas::draw_picture_rect_f(self : RecordingCanvas, picture : T0, dst : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_recording_canvas__draw_picture_rect_f.borrow_args(2)
-  let held0 = picture.as_picture().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = dst.as_rect_f().as_jobject()
-  args.set_obj(1, held1)
-  m_recording_canvas__draw_picture_rect_f.invoke_void(self.0, args)
-  m_recording_canvas__draw_picture_rect_f.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_recording_canvas__draw_picture_rect_f.invoke_void_obj_obj(self.0, picture.as_picture().as_jobject(), dst.as_rect_f().as_jobject())
 }
 pub fn RecordingCanvas::draw_picture_rect_f_available() -> Bool {
   @JniRuntime.api_available(29)
@@ -780,15 +704,7 @@ let m_recording_canvas__draw_points : @JniRuntime.MemberCell = @JniRuntime.Membe
 /// Docs: <https://developer.android.com/reference/android/graphics/RecordingCanvas#drawPoints(float[],%20android.graphics.Paint)>
 pub fn[T : IsPaint] RecordingCanvas::draw_points(self : RecordingCanvas, pts : @JniRuntime.JFloatArray, paint : T) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_recording_canvas__draw_points.borrow_args(2)
-  let held0 = pts.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = paint.as_paint().as_jobject()
-  args.set_obj(1, held1)
-  m_recording_canvas__draw_points.invoke_void(self.0, args)
-  m_recording_canvas__draw_points.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_recording_canvas__draw_points.invoke_void_obj_obj(self.0, pts.as_jobject(), paint.as_paint().as_jobject())
 }
 pub fn RecordingCanvas::draw_points_available() -> Bool {
   @JniRuntime.api_available(29)
@@ -865,15 +781,7 @@ let m_recording_canvas__draw_rect : @JniRuntime.MemberCell = @JniRuntime.MemberC
 /// Docs: <https://developer.android.com/reference/android/graphics/RecordingCanvas#drawRect(android.graphics.Rect,%20android.graphics.Paint)>
 pub fn[T0 : IsRect, T1 : IsPaint] RecordingCanvas::draw_rect(self : RecordingCanvas, r : T0, paint : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_recording_canvas__draw_rect.borrow_args(2)
-  let held0 = r.as_rect().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = paint.as_paint().as_jobject()
-  args.set_obj(1, held1)
-  m_recording_canvas__draw_rect.invoke_void(self.0, args)
-  m_recording_canvas__draw_rect.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_recording_canvas__draw_rect.invoke_void_obj_obj(self.0, r.as_rect().as_jobject(), paint.as_paint().as_jobject())
 }
 pub fn RecordingCanvas::draw_rect_available() -> Bool {
   @JniRuntime.api_available(29)
@@ -884,16 +792,7 @@ let m_recording_canvas__draw_rect_float_float_float_float_paint : @JniRuntime.Me
 /// Docs: <https://developer.android.com/reference/android/graphics/RecordingCanvas#drawRect(float,%20float,%20float,%20float,%20android.graphics.Paint)>
 pub fn[T : IsPaint] RecordingCanvas::draw_rect_float_float_float_float_paint(self : RecordingCanvas, left : Float, top : Float, right : Float, bottom : Float, paint : T) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_recording_canvas__draw_rect_float_float_float_float_paint.borrow_args(5)
-  args.set_f32(0, left)
-  args.set_f32(1, top)
-  args.set_f32(2, right)
-  args.set_f32(3, bottom)
-  let held4 = paint.as_paint().as_jobject()
-  args.set_obj(4, held4)
-  m_recording_canvas__draw_rect_float_float_float_float_paint.invoke_void(self.0, args)
-  m_recording_canvas__draw_rect_float_float_float_float_paint.release_args()
-  @JniRuntime.keepalive(held4)
+  m_recording_canvas__draw_rect_float_float_float_float_paint.invoke_void_f32_f32_f32_f32_obj(self.0, left, top, right, bottom, paint.as_paint().as_jobject())
 }
 pub fn RecordingCanvas::draw_rect_float_float_float_float_paint_available() -> Bool {
   @JniRuntime.api_available(29)
@@ -904,15 +803,7 @@ let m_recording_canvas__draw_rect_rect_f_paint : @JniRuntime.MemberCell = @JniRu
 /// Docs: <https://developer.android.com/reference/android/graphics/RecordingCanvas#drawRect(android.graphics.RectF,%20android.graphics.Paint)>
 pub fn[T0 : IsRectF, T1 : IsPaint] RecordingCanvas::draw_rect_rect_f_paint(self : RecordingCanvas, rect : T0, paint : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_recording_canvas__draw_rect_rect_f_paint.borrow_args(2)
-  let held0 = rect.as_rect_f().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = paint.as_paint().as_jobject()
-  args.set_obj(1, held1)
-  m_recording_canvas__draw_rect_rect_f_paint.invoke_void(self.0, args)
-  m_recording_canvas__draw_rect_rect_f_paint.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_recording_canvas__draw_rect_rect_f_paint.invoke_void_obj_obj(self.0, rect.as_rect_f().as_jobject(), paint.as_paint().as_jobject())
 }
 pub fn RecordingCanvas::draw_rect_rect_f_paint_available() -> Bool {
   @JniRuntime.api_available(29)
@@ -923,15 +814,7 @@ let m_recording_canvas__draw_region : @JniRuntime.MemberCell = @JniRuntime.Membe
 /// Docs: <https://developer.android.com/reference/android/graphics/RecordingCanvas#drawRegion(android.graphics.Region,%20android.graphics.Paint)>
 pub fn[T0 : IsRegion, T1 : IsPaint] RecordingCanvas::draw_region(self : RecordingCanvas, region : T0, paint : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_recording_canvas__draw_region.borrow_args(2)
-  let held0 = region.as_region().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = paint.as_paint().as_jobject()
-  args.set_obj(1, held1)
-  m_recording_canvas__draw_region.invoke_void(self.0, args)
-  m_recording_canvas__draw_region.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_recording_canvas__draw_region.invoke_void_obj_obj(self.0, region.as_region().as_jobject(), paint.as_paint().as_jobject())
 }
 pub fn RecordingCanvas::draw_region_available() -> Bool {
   @JniRuntime.api_available(35)

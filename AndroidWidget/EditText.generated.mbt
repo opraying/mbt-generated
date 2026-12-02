@@ -271,11 +271,7 @@ let m_edit_text__set_selection_int : @JniRuntime.MemberCell = @JniRuntime.Member
 /// Convenience for `Selection#setSelection(Spannable, int, int)`.
 /// Docs: <https://developer.android.com/reference/android/widget/EditText#setSelection(int,%20int)>
 pub fn EditText::set_selection_int(self : EditText, start : Int, stop : Int) -> Unit {
-  let args = m_edit_text__set_selection_int.borrow_args(2)
-  args.set_i32(0, start)
-  args.set_i32(1, stop)
-  m_edit_text__set_selection_int.invoke_void(self.0, args)
-  m_edit_text__set_selection_int.release_args()
+  m_edit_text__set_selection_int.invoke_void_i32_i32(self.0, start, stop)
 }
 
 let m_edit_text__set_style_shortcuts_enabled : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/EditText", b"setStyleShortcutsEnabled", b"(Z)V", false)
@@ -293,15 +289,7 @@ pub fn EditText::set_style_shortcuts_enabled_available() -> Bool {
 let m_edit_text__set_text_buffer_type : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/EditText", b"setText", b"(Ljava/lang/CharSequence;Landroid/widget/TextView$BufferType;)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/EditText#setText(java.lang.CharSequence,%20android.widget.TextView.BufferType)>
 pub fn[T0 : @JavaLang.ToCharSequence, T1 : IsTextView_BufferType] EditText::set_text_buffer_type(self : EditText, text : T0, type_ : T1) -> Unit {
-  let args = m_edit_text__set_text_buffer_type.borrow_args(2)
-  let held0 = text.to_char_sequence()
-  args.set_obj(0, held0)
-  let held1 = type_.as_text_view_buffer_type().as_jobject()
-  args.set_obj(1, held1)
-  m_edit_text__set_text_buffer_type.invoke_void(self.0, args)
-  m_edit_text__set_text_buffer_type.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_edit_text__set_text_buffer_type.invoke_void_obj_obj(self.0, text.to_char_sequence(), type_.as_text_view_buffer_type().as_jobject())
 }
 
 let m_edit_text__text : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/EditText", b"getText", b"()Landroid/text/Editable;", false)

@@ -176,15 +176,7 @@ let m_secure_directory_stream__new_directory_stream : @JniRuntime.MemberCell = @
 /// signature: (TT;[Ljava/nio/file/LinkOption;)Ljava/nio/file/SecureDirectoryStream<TT;>;
 /// Docs: <https://developer.android.com/reference/java/nio/file/SecureDirectoryStream#newDirectoryStream(java.lang.Object,%20java.nio.file.LinkOption[])>
 pub fn[T : @JniRuntime.JavaObject] SecureDirectoryStream::new_directory_stream(self : SecureDirectoryStream[T], arg0 : T, arg1 : @JniRuntime.JObjectArray[LinkOption]) -> SecureDirectoryStream[T]? raise @JniRuntime.JniError {
-  let args = m_secure_directory_stream__new_directory_stream.borrow_args(2)
-  let held0 = arg0.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = arg1.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_secure_directory_stream__new_directory_stream.invoke_obj(self.0, args)
-  m_secure_directory_stream__new_directory_stream.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_secure_directory_stream__new_directory_stream.invoke_obj_obj_obj(self.0, arg0.as_jobject(), arg1.as_jobject())
   @JniRuntime.check_jni()
   match value {
     None => None

@@ -514,15 +514,7 @@ let m_class_loader__set_signers : @JniRuntime.MemberCell = @JniRuntime.MemberCel
 /// signature: (Ljava/lang/Class<*>;[Ljava/lang/Object;)V
 /// Docs: <https://developer.android.com/reference/java/lang/ClassLoader#setSigners(java.lang.Class,%20java.lang.Object[])>
 pub fn[T : IsClass] ClassLoader::set_signers(self : ClassLoader, c : T, signers : @JniRuntime.JObjectArray[Object]) -> Unit {
-  let args = m_class_loader__set_signers.borrow_args(2)
-  let held0 = c.as_class().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = signers.as_jobject()
-  args.set_obj(1, held1)
-  m_class_loader__set_signers.invoke_void(self.0, args)
-  m_class_loader__set_signers.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_class_loader__set_signers.invoke_void_obj_obj(self.0, c.as_class().as_jobject(), signers.as_jobject())
 }
 
 let m_class_loader__system_class_loader : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/ClassLoader", b"getSystemClassLoader", b"()Ljava/lang/ClassLoader;", true)

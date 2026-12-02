@@ -130,16 +130,11 @@ let m_activity_result_contracts_get_multiple_contents__parse_result : @JniRuntim
 /// signature: (ILandroid/content/Intent;)Ljava/util/List<Landroid/net/Uri;>;
 /// Docs: <https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContracts.GetMultipleContents#parseResult(int,%20android.content.Intent)>
 pub fn[T : @AndroidContent.IsIntent] ActivityResultContracts_GetMultipleContents::parse_result(self : ActivityResultContracts_GetMultipleContents, result_code : Int, intent : T?) -> @JavaUtil.List[@AndroidNet.Uri] {
-  let args = m_activity_result_contracts_get_multiple_contents__parse_result.borrow_args(2)
-  args.set_i32(0, result_code)
   let held1 = match intent {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_intent().as_jobject()
   }
-  args.set_obj(1, held1)
-  let value = m_activity_result_contracts_get_multiple_contents__parse_result.invoke_obj(self.0, args)
-  m_activity_result_contracts_get_multiple_contents__parse_result.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_activity_result_contracts_get_multiple_contents__parse_result.invoke_obj_i32_obj(self.0, result_code, held1)
   match value {
     None => {
       @JniRuntime.abort_null()

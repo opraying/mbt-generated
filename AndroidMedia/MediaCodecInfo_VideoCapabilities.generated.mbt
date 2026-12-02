@@ -87,11 +87,7 @@ let m_media_codec_info_video_capabilities__get_achievable_frame_rates_for : @Jni
 /// signature: (II)Landroid/util/Range<Ljava/lang/Double;>;
 /// Docs: <https://developer.android.com/reference/android/media/MediaCodecInfo.VideoCapabilities#getAchievableFrameRatesFor(int,%20int)>
 pub fn MediaCodecInfo_VideoCapabilities::get_achievable_frame_rates_for(self : MediaCodecInfo_VideoCapabilities, width : Int, height : Int) -> @AndroidUtil.Range[@JavaLang.JDouble]? {
-  let args = m_media_codec_info_video_capabilities__get_achievable_frame_rates_for.borrow_args(2)
-  args.set_i32(0, width)
-  args.set_i32(1, height)
-  let value = m_media_codec_info_video_capabilities__get_achievable_frame_rates_for.invoke_obj(self.0, args)
-  m_media_codec_info_video_capabilities__get_achievable_frame_rates_for.release_args()
+  let value = m_media_codec_info_video_capabilities__get_achievable_frame_rates_for.invoke_obj_i32_i32(self.0, width, height)
   match value {
     None => None
     Some(obj) => Some(@AndroidUtil.Range::from_jobject(obj))
@@ -103,11 +99,7 @@ let m_media_codec_info_video_capabilities__get_supported_frame_rates_for : @JniR
 /// signature: (II)Landroid/util/Range<Ljava/lang/Double;>;
 /// Docs: <https://developer.android.com/reference/android/media/MediaCodecInfo.VideoCapabilities#getSupportedFrameRatesFor(int,%20int)>
 pub fn MediaCodecInfo_VideoCapabilities::get_supported_frame_rates_for(self : MediaCodecInfo_VideoCapabilities, width : Int, height : Int) -> @AndroidUtil.Range[@JavaLang.JDouble]? {
-  let args = m_media_codec_info_video_capabilities__get_supported_frame_rates_for.borrow_args(2)
-  args.set_i32(0, width)
-  args.set_i32(1, height)
-  let value = m_media_codec_info_video_capabilities__get_supported_frame_rates_for.invoke_obj(self.0, args)
-  m_media_codec_info_video_capabilities__get_supported_frame_rates_for.release_args()
+  let value = m_media_codec_info_video_capabilities__get_supported_frame_rates_for.invoke_obj_i32_i32(self.0, width, height)
   match value {
     None => None
     Some(obj) => Some(@AndroidUtil.Range::from_jobject(obj))

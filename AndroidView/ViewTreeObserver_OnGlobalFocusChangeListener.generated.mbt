@@ -61,15 +61,7 @@ let m_view_tree_observer_on_global_focus_change_listener__on_global_focus_change
 /// Callback method to be invoked when the focus changes in the view tree.
 /// Docs: <https://developer.android.com/reference/android/view/ViewTreeObserver.OnGlobalFocusChangeListener#onGlobalFocusChanged(android.view.View,%20android.view.View)>
 pub fn[T0 : IsView, T1 : IsView] ViewTreeObserver_OnGlobalFocusChangeListener::on_global_focus_changed(self : ViewTreeObserver_OnGlobalFocusChangeListener, old_focus : T0, new_focus : T1) -> Unit {
-  let args = m_view_tree_observer_on_global_focus_change_listener__on_global_focus_changed.borrow_args(2)
-  let held0 = old_focus.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = new_focus.as_view().as_jobject()
-  args.set_obj(1, held1)
-  m_view_tree_observer_on_global_focus_change_listener__on_global_focus_changed.invoke_void(self.0, args)
-  m_view_tree_observer_on_global_focus_change_listener__on_global_focus_changed.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_view_tree_observer_on_global_focus_change_listener__on_global_focus_changed.invoke_void_obj_obj(self.0, old_focus.as_view().as_jobject(), new_focus.as_view().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] ViewTreeObserver_OnGlobalFocusChangeListener::cast(obj : T) -> ViewTreeObserver_OnGlobalFocusChangeListener? {

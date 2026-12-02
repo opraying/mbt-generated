@@ -150,11 +150,7 @@ pub fn[T : @AndroidGraphics.IsCanvas] SwitchCompat::draw(self : SwitchCompat, c 
 let m_switch_compat__drawable_hotspot_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/SwitchCompat", b"drawableHotspotChanged", b"(FF)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/SwitchCompat#drawableHotspotChanged(float,%20float)>
 pub fn SwitchCompat::drawable_hotspot_changed(self : SwitchCompat, x : Float, y : Float) -> Unit {
-  let args = m_switch_compat__drawable_hotspot_changed.borrow_args(2)
-  args.set_f32(0, x)
-  args.set_f32(1, y)
-  m_switch_compat__drawable_hotspot_changed.invoke_void(self.0, args)
-  m_switch_compat__drawable_hotspot_changed.release_args()
+  m_switch_compat__drawable_hotspot_changed.invoke_void_f32_f32(self.0, x, y)
 }
 
 let m_switch_compat__drawable_state_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/SwitchCompat", b"drawableStateChanged", b"()V", false)
@@ -285,11 +281,7 @@ pub fn SwitchCompat::on_layout(self : SwitchCompat, changed : Bool, left : Int, 
 let m_switch_compat__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/SwitchCompat", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/SwitchCompat#onMeasure(int,%20int)>
 pub fn SwitchCompat::on_measure(self : SwitchCompat, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_switch_compat__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_switch_compat__on_measure.invoke_void(self.0, args)
-  m_switch_compat__on_measure.release_args()
+  m_switch_compat__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_switch_compat__on_populate_accessibility_event : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/SwitchCompat", b"onPopulateAccessibilityEvent", b"(Landroid/view/accessibility/AccessibilityEvent;)V", false)
@@ -379,13 +371,7 @@ let m_switch_compat__set_switch_text_appearance : @JniRuntime.MemberCell = @JniR
 /// Sets the switch text color, size, style, hint color, and highlight color from the specified TextAppearance resource.
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/SwitchCompat#setSwitchTextAppearance(android.content.Context,%20int)>
 pub fn[T : @AndroidContent.IsContext] SwitchCompat::set_switch_text_appearance(self : SwitchCompat, context : T, resid : Int) -> Unit {
-  let args = m_switch_compat__set_switch_text_appearance.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, resid)
-  m_switch_compat__set_switch_text_appearance.invoke_void(self.0, args)
-  m_switch_compat__set_switch_text_appearance.release_args()
-  @JniRuntime.keepalive(held0)
+  m_switch_compat__set_switch_text_appearance.invoke_void_obj_i32(self.0, context.as_context().as_jobject(), resid)
 }
 
 let m_switch_compat__set_switch_typeface : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/SwitchCompat", b"setSwitchTypeface", b"(Landroid/graphics/Typeface;)V", false)
@@ -399,13 +385,7 @@ let m_switch_compat__set_switch_typeface_int : @JniRuntime.MemberCell = @JniRunt
 /// Sets the typeface and style in which the text should be displayed on the switch, and turns on the fake bold and italic bits in the Paint if the Typeface that you provided does not have
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/SwitchCompat#setSwitchTypeface(android.graphics.Typeface,%20int)>
 pub fn[T : @AndroidGraphics.IsTypeface] SwitchCompat::set_switch_typeface_int(self : SwitchCompat, tf : T, style : Int) -> Unit {
-  let args = m_switch_compat__set_switch_typeface_int.borrow_args(2)
-  let held0 = tf.as_typeface().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, style)
-  m_switch_compat__set_switch_typeface_int.invoke_void(self.0, args)
-  m_switch_compat__set_switch_typeface_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_switch_compat__set_switch_typeface_int.invoke_void_obj_i32(self.0, tf.as_typeface().as_jobject(), style)
 }
 
 let m_switch_compat__set_text_off : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/SwitchCompat", b"setTextOff", b"(Ljava/lang/CharSequence;)V", false)

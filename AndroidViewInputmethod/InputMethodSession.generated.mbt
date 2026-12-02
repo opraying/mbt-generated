@@ -129,11 +129,7 @@ pub fn InputMethodSession::finish_input(self : InputMethodSession) -> Unit {
 let m_input_method_session__toggle_soft_input : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/inputmethod/InputMethodSession", b"toggleSoftInput", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/inputmethod/InputMethodSession#toggleSoftInput(int,%20int)>
 pub fn InputMethodSession::toggle_soft_input(self : InputMethodSession, arg0 : Int, arg1 : Int) -> Unit {
-  let args = m_input_method_session__toggle_soft_input.borrow_args(2)
-  args.set_i32(0, arg0)
-  args.set_i32(1, arg1)
-  m_input_method_session__toggle_soft_input.invoke_void(self.0, args)
-  m_input_method_session__toggle_soft_input.release_args()
+  m_input_method_session__toggle_soft_input.invoke_void_i32_i32(self.0, arg0, arg1)
 }
 
 let m_input_method_session__update_cursor : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/inputmethod/InputMethodSession", b"updateCursor", b"(Landroid/graphics/Rect;)V", false)
@@ -151,13 +147,7 @@ pub fn[T : IsCursorAnchorInfo] InputMethodSession::update_cursor_anchor_info(sel
 let m_input_method_session__update_extracted_text : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/inputmethod/InputMethodSession", b"updateExtractedText", b"(ILandroid/view/inputmethod/ExtractedText;)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/inputmethod/InputMethodSession#updateExtractedText(int,%20android.view.inputmethod.ExtractedText)>
 pub fn[T : IsExtractedText] InputMethodSession::update_extracted_text(self : InputMethodSession, arg0 : Int, arg1 : T) -> Unit {
-  let args = m_input_method_session__update_extracted_text.borrow_args(2)
-  args.set_i32(0, arg0)
-  let held1 = arg1.as_extracted_text().as_jobject()
-  args.set_obj(1, held1)
-  m_input_method_session__update_extracted_text.invoke_void(self.0, args)
-  m_input_method_session__update_extracted_text.release_args()
-  @JniRuntime.keepalive(held1)
+  m_input_method_session__update_extracted_text.invoke_void_i32_obj(self.0, arg0, arg1.as_extracted_text().as_jobject())
 }
 
 let m_input_method_session__update_selection : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/inputmethod/InputMethodSession", b"updateSelection", b"(IIIIII)V", false)

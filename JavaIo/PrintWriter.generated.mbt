@@ -624,14 +624,7 @@ pub fn PrintWriter::write_array_char(self : PrintWriter, buf : @JniRuntime.JChar
 let m_print_writer__write_array_char_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/io/PrintWriter", b"write", b"([CII)V", false)
 /// Docs: <https://developer.android.com/reference/java/io/PrintWriter#write(char[],%20int,%20int)>
 pub fn PrintWriter::write_array_char_int_int(self : PrintWriter, buf : @JniRuntime.JCharArray, off : Int, len : Int) -> Unit {
-  let args = m_print_writer__write_array_char_int_int.borrow_args(3)
-  let held0 = buf.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, off)
-  args.set_i32(2, len)
-  m_print_writer__write_array_char_int_int.invoke_void(self.0, args)
-  m_print_writer__write_array_char_int_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_print_writer__write_array_char_int_int.invoke_void_obj_i32_i32(self.0, buf.as_jobject(), off, len)
 }
 
 let m_print_writer__write_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/io/PrintWriter", b"write", b"(I)V", false)

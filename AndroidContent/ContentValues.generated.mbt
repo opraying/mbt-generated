@@ -521,13 +521,7 @@ pub fn ContentValues::value_set(self : ContentValues) -> @JavaUtil.Set[@JavaUtil
 let m_content_values__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/ContentValues", b"writeToParcel", b"(Landroid/os/Parcel;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/content/ContentValues#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] ContentValues::write_to_parcel(self : ContentValues, parcel : T, flags : Int) -> Unit {
-  let args = m_content_values__write_to_parcel.borrow_args(2)
-  let held0 = parcel.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_content_values__write_to_parcel.invoke_void(self.0, args)
-  m_content_values__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_content_values__write_to_parcel.invoke_void_obj_i32(self.0, parcel.as_parcel().as_jobject(), flags)
 }
 
 pub fn[T : @JniRuntime.JavaObject] ContentValues::cast(obj : T) -> ContentValues? {

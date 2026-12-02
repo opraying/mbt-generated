@@ -176,13 +176,7 @@ let m_trusted_web_activity_intent_builder__set_color_scheme_params : @JniRuntime
 /// Sets `CustomTabColorSchemeParams` for the given color scheme.
 /// Docs: <https://developer.android.com/reference/androidx/browser/trusted/TrustedWebActivityIntentBuilder#setColorSchemeParams(int,%20androidx.browser.customtabs.CustomTabColorSchemeParams)>
 pub fn[T : @AndroidxBrowserCustomtabs.IsCustomTabColorSchemeParams] TrustedWebActivityIntentBuilder::set_color_scheme_params(self : TrustedWebActivityIntentBuilder, color_scheme : Int, params : T) -> TrustedWebActivityIntentBuilder {
-  let args = m_trusted_web_activity_intent_builder__set_color_scheme_params.borrow_args(2)
-  args.set_i32(0, color_scheme)
-  let held1 = params.as_custom_tab_color_scheme_params().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_trusted_web_activity_intent_builder__set_color_scheme_params.invoke_obj(self.0, args)
-  m_trusted_web_activity_intent_builder__set_color_scheme_params.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_trusted_web_activity_intent_builder__set_color_scheme_params.invoke_obj_i32_obj(self.0, color_scheme, params.as_custom_tab_color_scheme_params().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -327,15 +321,7 @@ let m_trusted_web_activity_intent_builder__set_share_params : @JniRuntime.Member
 /// Sets the parameters for delivering data to a Web Share Target via a Trusted Web Activity.
 /// Docs: <https://developer.android.com/reference/androidx/browser/trusted/TrustedWebActivityIntentBuilder#setShareParams(androidx.browser.trusted.sharing.ShareTarget,%20androidx.browser.trusted.sharing.ShareData)>
 pub fn[T0 : @AndroidxBrowserTrustedSharing.IsShareTarget, T1 : @AndroidxBrowserTrustedSharing.IsShareData] TrustedWebActivityIntentBuilder::set_share_params(self : TrustedWebActivityIntentBuilder, share_target : T0, share_data : T1) -> TrustedWebActivityIntentBuilder {
-  let args = m_trusted_web_activity_intent_builder__set_share_params.borrow_args(2)
-  let held0 = share_target.as_share_target().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = share_data.as_share_data().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_trusted_web_activity_intent_builder__set_share_params.invoke_obj(self.0, args)
-  m_trusted_web_activity_intent_builder__set_share_params.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_trusted_web_activity_intent_builder__set_share_params.invoke_obj_obj_obj(self.0, share_target.as_share_target().as_jobject(), share_data.as_share_data().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()

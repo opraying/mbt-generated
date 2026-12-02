@@ -336,15 +336,7 @@ pub fn SSLEngine::supported_protocols(self : SSLEngine) -> @JniRuntime.JObjectAr
 let m_ssl_engine__unwrap : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"javax/net/ssl/SSLEngine", b"unwrap", b"(Ljava/nio/ByteBuffer;Ljava/nio/ByteBuffer;)Ljavax/net/ssl/SSLEngineResult;", false)
 /// Docs: <https://developer.android.com/reference/javax/net/ssl/SSLEngine#unwrap(java.nio.ByteBuffer,%20java.nio.ByteBuffer)>
 pub fn[T0 : @JavaNio.IsByteBuffer, T1 : @JavaNio.IsByteBuffer] SSLEngine::unwrap(self : SSLEngine, src : T0, dst : T1) -> SSLEngineResult? raise @JniRuntime.JniError {
-  let args = m_ssl_engine__unwrap.borrow_args(2)
-  let held0 = src.as_byte_buffer().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = dst.as_byte_buffer().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_ssl_engine__unwrap.invoke_obj(self.0, args)
-  m_ssl_engine__unwrap.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_ssl_engine__unwrap.invoke_obj_obj_obj(self.0, src.as_byte_buffer().as_jobject(), dst.as_byte_buffer().as_jobject())
   @JniRuntime.check_jni()
   match value {
     None => None
@@ -355,15 +347,7 @@ pub fn[T0 : @JavaNio.IsByteBuffer, T1 : @JavaNio.IsByteBuffer] SSLEngine::unwrap
 let m_ssl_engine__unwrap_array_byte_buffer : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"javax/net/ssl/SSLEngine", b"unwrap", b"(Ljava/nio/ByteBuffer;[Ljava/nio/ByteBuffer;)Ljavax/net/ssl/SSLEngineResult;", false)
 /// Docs: <https://developer.android.com/reference/javax/net/ssl/SSLEngine#unwrap(java.nio.ByteBuffer,%20java.nio.ByteBuffer[])>
 pub fn[T : @JavaNio.IsByteBuffer] SSLEngine::unwrap_array_byte_buffer(self : SSLEngine, src : T, dsts : @JniRuntime.JObjectArray[@JavaNio.ByteBuffer]) -> SSLEngineResult? raise @JniRuntime.JniError {
-  let args = m_ssl_engine__unwrap_array_byte_buffer.borrow_args(2)
-  let held0 = src.as_byte_buffer().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = dsts.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_ssl_engine__unwrap_array_byte_buffer.invoke_obj(self.0, args)
-  m_ssl_engine__unwrap_array_byte_buffer.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_ssl_engine__unwrap_array_byte_buffer.invoke_obj_obj_obj(self.0, src.as_byte_buffer().as_jobject(), dsts.as_jobject())
   @JniRuntime.check_jni()
   match value {
     None => None
@@ -409,15 +393,7 @@ pub fn SSLEngine::want_client_auth(self : SSLEngine) -> Bool {
 let m_ssl_engine__wrap : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"javax/net/ssl/SSLEngine", b"wrap", b"(Ljava/nio/ByteBuffer;Ljava/nio/ByteBuffer;)Ljavax/net/ssl/SSLEngineResult;", false)
 /// Docs: <https://developer.android.com/reference/javax/net/ssl/SSLEngine#wrap(java.nio.ByteBuffer,%20java.nio.ByteBuffer)>
 pub fn[T0 : @JavaNio.IsByteBuffer, T1 : @JavaNio.IsByteBuffer] SSLEngine::wrap(self : SSLEngine, src : T0, dst : T1) -> SSLEngineResult? raise @JniRuntime.JniError {
-  let args = m_ssl_engine__wrap.borrow_args(2)
-  let held0 = src.as_byte_buffer().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = dst.as_byte_buffer().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_ssl_engine__wrap.invoke_obj(self.0, args)
-  m_ssl_engine__wrap.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_ssl_engine__wrap.invoke_obj_obj_obj(self.0, src.as_byte_buffer().as_jobject(), dst.as_byte_buffer().as_jobject())
   @JniRuntime.check_jni()
   match value {
     None => None
@@ -428,15 +404,7 @@ pub fn[T0 : @JavaNio.IsByteBuffer, T1 : @JavaNio.IsByteBuffer] SSLEngine::wrap(s
 let m_ssl_engine__wrap_array_byte_buffer_byte_buffer : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"javax/net/ssl/SSLEngine", b"wrap", b"([Ljava/nio/ByteBuffer;Ljava/nio/ByteBuffer;)Ljavax/net/ssl/SSLEngineResult;", false)
 /// Docs: <https://developer.android.com/reference/javax/net/ssl/SSLEngine#wrap(java.nio.ByteBuffer[],%20java.nio.ByteBuffer)>
 pub fn[T : @JavaNio.IsByteBuffer] SSLEngine::wrap_array_byte_buffer_byte_buffer(self : SSLEngine, srcs : @JniRuntime.JObjectArray[@JavaNio.ByteBuffer], dst : T) -> SSLEngineResult? raise @JniRuntime.JniError {
-  let args = m_ssl_engine__wrap_array_byte_buffer_byte_buffer.borrow_args(2)
-  let held0 = srcs.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = dst.as_byte_buffer().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_ssl_engine__wrap_array_byte_buffer_byte_buffer.invoke_obj(self.0, args)
-  m_ssl_engine__wrap_array_byte_buffer_byte_buffer.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_ssl_engine__wrap_array_byte_buffer_byte_buffer.invoke_obj_obj_obj(self.0, srcs.as_jobject(), dst.as_byte_buffer().as_jobject())
   @JniRuntime.check_jni()
   match value {
     None => None

@@ -95,13 +95,7 @@ let m_remote_control_client_metadata_editor__put_bitmap : @JniRuntime.MemberCell
 /// Sets the album / artwork picture to be displayed on the remote control.
 /// Docs: <https://developer.android.com/reference/android/media/RemoteControlClient.MetadataEditor#putBitmap(int,%20android.graphics.Bitmap)>
 pub fn[T : @AndroidGraphics.IsBitmap] RemoteControlClient_MetadataEditor::put_bitmap(self : RemoteControlClient_MetadataEditor, key : Int, bitmap : T) -> RemoteControlClient_MetadataEditor {
-  let args = m_remote_control_client_metadata_editor__put_bitmap.borrow_args(2)
-  args.set_i32(0, key)
-  let held1 = bitmap.as_bitmap().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_remote_control_client_metadata_editor__put_bitmap.invoke_obj(self.0, args)
-  m_remote_control_client_metadata_editor__put_bitmap.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_remote_control_client_metadata_editor__put_bitmap.invoke_obj_i32_obj(self.0, key, bitmap.as_bitmap().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -132,13 +126,7 @@ pub fn RemoteControlClient_MetadataEditor::put_long(self : RemoteControlClient_M
 let m_remote_control_client_metadata_editor__put_object : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/RemoteControlClient$MetadataEditor", b"putObject", b"(ILjava/lang/Object;)Landroid/media/RemoteControlClient$MetadataEditor;", false)
 /// Docs: <https://developer.android.com/reference/android/media/RemoteControlClient.MetadataEditor#putObject(int,%20java.lang.Object)>
 pub fn[T : @JavaLang.IsObject] RemoteControlClient_MetadataEditor::put_object(self : RemoteControlClient_MetadataEditor, key : Int, object : T) -> RemoteControlClient_MetadataEditor {
-  let args = m_remote_control_client_metadata_editor__put_object.borrow_args(2)
-  args.set_i32(0, key)
-  let held1 = object.as_object().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_remote_control_client_metadata_editor__put_object.invoke_obj(self.0, args)
-  m_remote_control_client_metadata_editor__put_object.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_remote_control_client_metadata_editor__put_object.invoke_obj_i32_obj(self.0, key, object.as_object().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()

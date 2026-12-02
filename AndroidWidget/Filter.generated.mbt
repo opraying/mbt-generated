@@ -79,15 +79,7 @@ let m_filter__filter_filter_listener : @JniRuntime.MemberCell = @JniRuntime.Memb
 /// Starts an asynchronous filtering operation.
 /// Docs: <https://developer.android.com/reference/android/widget/Filter#filter(java.lang.CharSequence,%20android.widget.Filter.FilterListener)>
 pub fn[T0 : @JavaLang.ToCharSequence, T1 : IsFilter_FilterListener] Filter::filter_filter_listener(self : Filter, constraint : T0, listener : T1) -> Unit {
-  let args = m_filter__filter_filter_listener.borrow_args(2)
-  let held0 = constraint.to_char_sequence()
-  args.set_obj(0, held0)
-  let held1 = listener.as_filter_filter_listener().as_jobject()
-  args.set_obj(1, held1)
-  m_filter__filter_filter_listener.invoke_void(self.0, args)
-  m_filter__filter_filter_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_filter__filter_filter_listener.invoke_void_obj_obj(self.0, constraint.to_char_sequence(), listener.as_filter_filter_listener().as_jobject())
 }
 
 let m_filter__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/Filter", b"<init>", b"()V", false)
@@ -119,15 +111,7 @@ let m_filter__publish_results : @JniRuntime.MemberCell = @JniRuntime.MemberCell:
 /// Invoked in the UI thread to publish the filtering results in the user interface.
 /// Docs: <https://developer.android.com/reference/android/widget/Filter#publishResults(java.lang.CharSequence,%20android.widget.Filter.FilterResults)>
 pub fn[T0 : @JavaLang.ToCharSequence, T1 : IsFilter_FilterResults] Filter::publish_results(self : Filter, constraint : T0, results : T1) -> Unit {
-  let args = m_filter__publish_results.borrow_args(2)
-  let held0 = constraint.to_char_sequence()
-  args.set_obj(0, held0)
-  let held1 = results.as_filter_filter_results().as_jobject()
-  args.set_obj(1, held1)
-  m_filter__publish_results.invoke_void(self.0, args)
-  m_filter__publish_results.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_filter__publish_results.invoke_void_obj_obj(self.0, constraint.to_char_sequence(), results.as_filter_filter_results().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] Filter::cast(obj : T) -> Filter? {

@@ -113,15 +113,7 @@ let m_ip_sec_transform__request_ip_sec_transform_state : @JniRuntime.MemberCell 
 /// Docs: <https://developer.android.com/reference/android/net/IpSecTransform#requestIpSecTransformState(java.util.concurrent.Executor,%20android.os.OutcomeReceiver)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : @AndroidOs.IsOutcomeReceiver] IpSecTransform::request_ip_sec_transform_state(self : IpSecTransform, executor : T0, callback : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_ip_sec_transform__request_ip_sec_transform_state.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = callback.as_outcome_receiver().as_jobject()
-  args.set_obj(1, held1)
-  m_ip_sec_transform__request_ip_sec_transform_state.invoke_void(self.0, args)
-  m_ip_sec_transform__request_ip_sec_transform_state.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_ip_sec_transform__request_ip_sec_transform_state.invoke_void_obj_obj(self.0, executor.as_executor().as_jobject(), callback.as_outcome_receiver().as_jobject())
 }
 pub fn IpSecTransform::request_ip_sec_transform_state_available() -> Bool {
   @JniRuntime.api_available(35)

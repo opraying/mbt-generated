@@ -91,15 +91,7 @@ let m_app_compat_delegate__add_content_view : @JniRuntime.MemberCell = @JniRunti
 /// Should be called instead of `Activity#addContentView(android.view.View, android.view.ViewGroup.LayoutParams)`}
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/app/AppCompatDelegate#addContentView(android.view.View,%20android.view.ViewGroup.LayoutParams)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsViewGroup_LayoutParams] AppCompatDelegate::add_content_view(self : AppCompatDelegate, v : T0, lp : T1) -> Unit {
-  let args = m_app_compat_delegate__add_content_view.borrow_args(2)
-  let held0 = v.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = lp.as_view_group_layout_params().as_jobject()
-  args.set_obj(1, held1)
-  m_app_compat_delegate__add_content_view.invoke_void(self.0, args)
-  m_app_compat_delegate__add_content_view.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_app_compat_delegate__add_content_view.invoke_void_obj_obj(self.0, v.as_view().as_jobject(), lp.as_view_group_layout_params().as_jobject())
 }
 
 let m_app_compat_delegate__application_locales : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/app/AppCompatDelegate", b"getApplicationLocales", b"()Landroidx/core/os/LocaleListCompat;", true)
@@ -475,15 +467,7 @@ let m_app_compat_delegate__set_content_view_layout_params : @JniRuntime.MemberCe
 /// Should be called instead of `Activity#setContentView(android.view.View, android.view.ViewGroup.LayoutParams)`}
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/app/AppCompatDelegate#setContentView(android.view.View,%20android.view.ViewGroup.LayoutParams)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsViewGroup_LayoutParams] AppCompatDelegate::set_content_view_layout_params(self : AppCompatDelegate, v : T0, lp : T1) -> Unit {
-  let args = m_app_compat_delegate__set_content_view_layout_params.borrow_args(2)
-  let held0 = v.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = lp.as_view_group_layout_params().as_jobject()
-  args.set_obj(1, held1)
-  m_app_compat_delegate__set_content_view_layout_params.invoke_void(self.0, args)
-  m_app_compat_delegate__set_content_view_layout_params.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_app_compat_delegate__set_content_view_layout_params.invoke_void_obj_obj(self.0, v.as_view().as_jobject(), lp.as_view_group_layout_params().as_jobject())
 }
 
 let m_app_compat_delegate__set_default_night_mode : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/app/AppCompatDelegate", b"setDefaultNightMode", b"(I)V", true)

@@ -97,15 +97,7 @@ let m_shortcut_manager__disable_shortcuts_char_sequence : @JniRuntime.MemberCell
 /// signature: (Ljava/util/List<Ljava/lang/String;>;Ljava/lang/CharSequence;)V
 /// Docs: <https://developer.android.com/reference/android/content/pm/ShortcutManager#disableShortcuts(java.util.List,%20java.lang.CharSequence)>
 pub fn[T0 : @JavaUtil.IsList, T1 : @JavaLang.ToCharSequence] ShortcutManager::disable_shortcuts_char_sequence(self : ShortcutManager, shortcut_ids : T0, disabled_message : T1) -> Unit {
-  let args = m_shortcut_manager__disable_shortcuts_char_sequence.borrow_args(2)
-  let held0 = shortcut_ids.as_list().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = disabled_message.to_char_sequence()
-  args.set_obj(1, held1)
-  m_shortcut_manager__disable_shortcuts_char_sequence.invoke_void(self.0, args)
-  m_shortcut_manager__disable_shortcuts_char_sequence.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_shortcut_manager__disable_shortcuts_char_sequence.invoke_void_obj_obj(self.0, shortcut_ids.as_list().as_jobject(), disabled_message.to_char_sequence())
 }
 
 let m_shortcut_manager__dynamic_shortcuts : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/pm/ShortcutManager", b"getDynamicShortcuts", b"()Ljava/util/List;", false)

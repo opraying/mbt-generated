@@ -294,13 +294,7 @@ let m_ui_automation__inject_input_event : @JniRuntime.MemberCell = @JniRuntime.M
 /// A method for injecting an arbitrary input event.
 /// Docs: <https://developer.android.com/reference/android/app/UiAutomation#injectInputEvent(android.view.InputEvent,%20boolean)>
 pub fn[T : @AndroidView.IsInputEvent] UiAutomation::inject_input_event(self : UiAutomation, event : T, sync : Bool) -> Bool {
-  let args = m_ui_automation__inject_input_event.borrow_args(2)
-  let held0 = event.as_input_event().as_jobject()
-  args.set_obj(0, held0)
-  args.set_bool(1, sync)
-  let value = m_ui_automation__inject_input_event.invoke_bool(self.0, args)
-  m_ui_automation__inject_input_event.release_args()
-  @JniRuntime.keepalive(held0)
+  let value = m_ui_automation__inject_input_event.invoke_bool_obj_bool(self.0, event.as_input_event().as_jobject(), sync)
   value
 }
 

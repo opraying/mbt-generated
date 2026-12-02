@@ -145,15 +145,7 @@ pub fn TabActivity::new() -> TabActivity {
 let m_tab_activity__on_child_title_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/TabActivity", b"onChildTitleChanged", b"(Landroid/app/Activity;Ljava/lang/CharSequence;)V", false)
 /// Docs: <https://developer.android.com/reference/android/app/TabActivity#onChildTitleChanged(android.app.Activity,%20java.lang.CharSequence)>
 pub fn[T0 : IsActivity, T1 : @JavaLang.ToCharSequence] TabActivity::on_child_title_changed(self : TabActivity, child_activity : T0, title : T1) -> Unit {
-  let args = m_tab_activity__on_child_title_changed.borrow_args(2)
-  let held0 = child_activity.as_activity().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = title.to_char_sequence()
-  args.set_obj(1, held1)
-  m_tab_activity__on_child_title_changed.invoke_void(self.0, args)
-  m_tab_activity__on_child_title_changed.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_tab_activity__on_child_title_changed.invoke_void_obj_obj(self.0, child_activity.as_activity().as_jobject(), title.to_char_sequence())
 }
 
 let m_tab_activity__on_content_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/TabActivity", b"onContentChanged", b"()V", false)

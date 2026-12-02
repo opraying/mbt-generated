@@ -126,11 +126,7 @@ let m_date_interval_format_formatted_date_interval__sub_sequence : @JniRuntime.M
 /// Docs: <https://developer.android.com/reference/android/icu/text/DateIntervalFormat.FormattedDateInterval#subSequence(int,%20int)>
 pub fn DateIntervalFormat_FormattedDateInterval::sub_sequence(self : DateIntervalFormat_FormattedDateInterval, start : Int, end : Int) -> @JavaLang.CharSequence? raise @JniRuntime.JniError {
   @JniRuntime.require_api(31)
-  let args = m_date_interval_format_formatted_date_interval__sub_sequence.borrow_args(2)
-  args.set_i32(0, start)
-  args.set_i32(1, end)
-  let value = m_date_interval_format_formatted_date_interval__sub_sequence.invoke_obj(self.0, args)
-  m_date_interval_format_formatted_date_interval__sub_sequence.release_args()
+  let value = m_date_interval_format_formatted_date_interval__sub_sequence.invoke_obj_i32_i32(self.0, start, end)
   match value {
     None => None
     Some(obj) => Some(@JavaLang.CharSequence::from_jobject(obj))

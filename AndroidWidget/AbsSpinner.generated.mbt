@@ -255,11 +255,7 @@ pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] AbsSpin
 let m_abs_spinner__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/AbsSpinner", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/AbsSpinner#onMeasure(int,%20int)>
 pub fn AbsSpinner::on_measure(self : AbsSpinner, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_abs_spinner__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_abs_spinner__on_measure.invoke_void(self.0, args)
-  m_abs_spinner__on_measure.release_args()
+  m_abs_spinner__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_abs_spinner__on_restore_instance_state : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/AbsSpinner", b"onRestoreInstanceState", b"(Landroid/os/Parcelable;)V", false)
@@ -282,11 +278,7 @@ let m_abs_spinner__point_to_position : @JniRuntime.MemberCell = @JniRuntime.Memb
 /// Maps a point to a position in the list.
 /// Docs: <https://developer.android.com/reference/android/widget/AbsSpinner#pointToPosition(int,%20int)>
 pub fn AbsSpinner::point_to_position(self : AbsSpinner, x : Int, y : Int) -> Int {
-  let args = m_abs_spinner__point_to_position.borrow_args(2)
-  args.set_i32(0, x)
-  args.set_i32(1, y)
-  let value = m_abs_spinner__point_to_position.invoke_i32(self.0, args)
-  m_abs_spinner__point_to_position.release_args()
+  let value = m_abs_spinner__point_to_position.invoke_i32_i32_i32(self.0, x, y)
   value
 }
 

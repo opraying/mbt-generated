@@ -59,18 +59,11 @@ pub extend LifecycleRegistry_ObserverWithState with @JavaLang.IsObject::{as_obje
 let m_lifecycle_registry_observer_with_state__dispatch_event : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/lifecycle/LifecycleRegistry$ObserverWithState", b"dispatchEvent", b"(Landroidx/lifecycle/LifecycleOwner;Landroidx/lifecycle/Lifecycle$Event;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/lifecycle/LifecycleRegistry.ObserverWithState#dispatchEvent(androidx.lifecycle.LifecycleOwner,%20androidx.lifecycle.Lifecycle.Event)>
 pub fn[T0 : IsLifecycleOwner, T1 : IsLifecycle_Event] LifecycleRegistry_ObserverWithState::dispatch_event(self : LifecycleRegistry_ObserverWithState, owner : T0?, event : T1) -> Unit {
-  let args = m_lifecycle_registry_observer_with_state__dispatch_event.borrow_args(2)
   let held0 = match owner {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_lifecycle_owner().as_jobject()
   }
-  args.set_obj(0, held0)
-  let held1 = event.as_lifecycle_event().as_jobject()
-  args.set_obj(1, held1)
-  m_lifecycle_registry_observer_with_state__dispatch_event.invoke_void(self.0, args)
-  m_lifecycle_registry_observer_with_state__dispatch_event.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_lifecycle_registry_observer_with_state__dispatch_event.invoke_void_obj_obj(self.0, held0, event.as_lifecycle_event().as_jobject())
 }
 
 let m_lifecycle_registry_observer_with_state__lifecycle_observer : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/lifecycle/LifecycleRegistry$ObserverWithState", b"getLifecycleObserver", b"()Landroidx/lifecycle/LifecycleEventObserver;", false)

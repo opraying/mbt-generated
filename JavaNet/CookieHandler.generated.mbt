@@ -60,15 +60,7 @@ let m_cookie_handler__get : @JniRuntime.MemberCell = @JniRuntime.MemberCell::mak
 /// signature: (Ljava/net/URI;Ljava/util/Map<Ljava/lang/String;Ljava/util/List<Ljava/lang/String;>;>;)Ljava/util/Map<Ljava/lang/String;Ljava/util/List<Ljava/lang/String;>;>;
 /// Docs: <https://developer.android.com/reference/java/net/CookieHandler#get(java.net.URI,%20java.util.Map)>
 pub fn[T0 : IsURI, T1 : @JavaUtil.IsMap] CookieHandler::get(self : CookieHandler, arg0 : T0, arg1 : T1) -> @JavaUtil.Map[@JavaLang.JString, @JavaUtil.List[@JavaLang.JString]]? raise @JniRuntime.JniError {
-  let args = m_cookie_handler__get.borrow_args(2)
-  let held0 = arg0.as_uri().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = arg1.as_map().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_cookie_handler__get.invoke_obj(self.0, args)
-  m_cookie_handler__get.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_cookie_handler__get.invoke_obj_obj_obj(self.0, arg0.as_uri().as_jobject(), arg1.as_map().as_jobject())
   @JniRuntime.check_jni()
   match value {
     None => None
@@ -103,15 +95,7 @@ let m_cookie_handler__put : @JniRuntime.MemberCell = @JniRuntime.MemberCell::mak
 /// signature: (Ljava/net/URI;Ljava/util/Map<Ljava/lang/String;Ljava/util/List<Ljava/lang/String;>;>;)V
 /// Docs: <https://developer.android.com/reference/java/net/CookieHandler#put(java.net.URI,%20java.util.Map)>
 pub fn[T0 : IsURI, T1 : @JavaUtil.IsMap] CookieHandler::put(self : CookieHandler, arg0 : T0, arg1 : T1) -> Unit raise @JniRuntime.JniError {
-  let args = m_cookie_handler__put.borrow_args(2)
-  let held0 = arg0.as_uri().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = arg1.as_map().as_jobject()
-  args.set_obj(1, held1)
-  m_cookie_handler__put.invoke_void(self.0, args)
-  m_cookie_handler__put.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_cookie_handler__put.invoke_void_obj_obj(self.0, arg0.as_uri().as_jobject(), arg1.as_map().as_jobject())
   @JniRuntime.check_jni()
 }
 

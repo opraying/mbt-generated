@@ -127,15 +127,7 @@ let m_window_insets_animation_callback__on_progress : @JniRuntime.MemberCell = @
 /// Docs: <https://developer.android.com/reference/android/view/WindowInsetsAnimation.Callback#onProgress(android.view.WindowInsets,%20java.util.List)>
 pub fn[T0 : IsWindowInsets, T1 : @JavaUtil.IsList] WindowInsetsAnimation_Callback::on_progress(self : WindowInsetsAnimation_Callback, insets : T0, running_animations : T1) -> WindowInsets raise @JniRuntime.JniError {
   @JniRuntime.require_api(30)
-  let args = m_window_insets_animation_callback__on_progress.borrow_args(2)
-  let held0 = insets.as_window_insets().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = running_animations.as_list().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_window_insets_animation_callback__on_progress.invoke_obj(self.0, args)
-  m_window_insets_animation_callback__on_progress.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_window_insets_animation_callback__on_progress.invoke_obj_obj_obj(self.0, insets.as_window_insets().as_jobject(), running_animations.as_list().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -154,15 +146,7 @@ let m_window_insets_animation_callback__on_start : @JniRuntime.MemberCell = @Jni
 /// Docs: <https://developer.android.com/reference/android/view/WindowInsetsAnimation.Callback#onStart(android.view.WindowInsetsAnimation,%20android.view.WindowInsetsAnimation.Bounds)>
 pub fn[T0 : IsWindowInsetsAnimation, T1 : IsWindowInsetsAnimation_Bounds] WindowInsetsAnimation_Callback::on_start(self : WindowInsetsAnimation_Callback, animation : T0, bounds : T1) -> WindowInsetsAnimation_Bounds raise @JniRuntime.JniError {
   @JniRuntime.require_api(30)
-  let args = m_window_insets_animation_callback__on_start.borrow_args(2)
-  let held0 = animation.as_window_insets_animation().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = bounds.as_window_insets_animation_bounds().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_window_insets_animation_callback__on_start.invoke_obj(self.0, args)
-  m_window_insets_animation_callback__on_start.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_window_insets_animation_callback__on_start.invoke_obj_obj_obj(self.0, animation.as_window_insets_animation().as_jobject(), bounds.as_window_insets_animation_bounds().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()

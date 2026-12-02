@@ -520,15 +520,7 @@ let m_bitmap_drawable__set_tile_mode_xy : @JniRuntime.MemberCell = @JniRuntime.M
 /// Sets the repeat behavior of this drawable on both axis.
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/BitmapDrawable#setTileModeXY(android.graphics.Shader.TileMode,%20android.graphics.Shader.TileMode)>
 pub fn[T0 : @AndroidGraphics.IsShader_TileMode, T1 : @AndroidGraphics.IsShader_TileMode] BitmapDrawable::set_tile_mode_xy(self : BitmapDrawable, xmode : T0, ymode : T1) -> Unit {
-  let args = m_bitmap_drawable__set_tile_mode_xy.borrow_args(2)
-  let held0 = xmode.as_shader_tile_mode().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = ymode.as_shader_tile_mode().as_jobject()
-  args.set_obj(1, held1)
-  m_bitmap_drawable__set_tile_mode_xy.invoke_void(self.0, args)
-  m_bitmap_drawable__set_tile_mode_xy.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_bitmap_drawable__set_tile_mode_xy.invoke_void_obj_obj(self.0, xmode.as_shader_tile_mode().as_jobject(), ymode.as_shader_tile_mode().as_jobject())
 }
 
 let m_bitmap_drawable__set_tile_mode_y : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/BitmapDrawable", b"setTileModeY", b"(Landroid/graphics/Shader$TileMode;)V", false)

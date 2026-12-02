@@ -334,18 +334,11 @@ pub fn PreferenceFragment::on_unbind_preferences(self : PreferenceFragment) -> U
 let m_preference_fragment__on_view_created : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/preference/PreferenceFragment", b"onViewCreated", b"(Landroid/view/View;Landroid/os/Bundle;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/preference/PreferenceFragment#onViewCreated(android.view.View,%20android.os.Bundle)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidOs.IsBundle] PreferenceFragment::on_view_created(self : PreferenceFragment, view : T0, saved_instance_state : T1?) -> Unit {
-  let args = m_preference_fragment__on_view_created.borrow_args(2)
-  let held0 = view.as_view().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match saved_instance_state {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_bundle().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_preference_fragment__on_view_created.invoke_void(self.0, args)
-  m_preference_fragment__on_view_created.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_preference_fragment__on_view_created.invoke_void_obj_obj(self.0, view.as_view().as_jobject(), held1)
 }
 
 let m_preference_fragment__preference_manager : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/preference/PreferenceFragment", b"getPreferenceManager", b"()Landroidx/preference/PreferenceManager;", false)

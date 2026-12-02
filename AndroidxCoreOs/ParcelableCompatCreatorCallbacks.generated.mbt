@@ -62,15 +62,7 @@ let m_parcelable_compat_creator_callbacks__create_from_parcel : @JniRuntime.Memb
 /// signature: (Landroid/os/Parcel;Ljava/lang/ClassLoader;)TT;
 /// Docs: <https://developer.android.com/reference/androidx/core/os/ParcelableCompatCreatorCallbacks#createFromParcel(android.os.Parcel,%20java.lang.ClassLoader)>
 pub fn[T : @JniRuntime.JavaObject, T0 : @AndroidOs.IsParcel, T1 : @JavaLang.IsClassLoader] ParcelableCompatCreatorCallbacks::create_from_parcel(self : ParcelableCompatCreatorCallbacks[T], in_ : T0, loader : T1) -> T? {
-  let args = m_parcelable_compat_creator_callbacks__create_from_parcel.borrow_args(2)
-  let held0 = in_.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = loader.as_class_loader().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_parcelable_compat_creator_callbacks__create_from_parcel.invoke_obj(self.0, args)
-  m_parcelable_compat_creator_callbacks__create_from_parcel.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_parcelable_compat_creator_callbacks__create_from_parcel.invoke_obj_obj_obj(self.0, in_.as_parcel().as_jobject(), loader.as_class_loader().as_jobject())
   match value {
     None => None
     Some(obj) => Some(T::from_jobject(obj))

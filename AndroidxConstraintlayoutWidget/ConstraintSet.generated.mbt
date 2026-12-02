@@ -310,13 +310,7 @@ let m_constraint_set__apply_to_layout_params : @JniRuntime.MemberCell = @JniRunt
 /// Fill in a ConstraintLayout LayoutParam based on the id.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#applyToLayoutParams(int,%20androidx.constraintlayout.widget.ConstraintLayout.LayoutParams)>
 pub fn[T : IsConstraintLayout_LayoutParams] ConstraintSet::apply_to_layout_params(self : ConstraintSet, id : Int, layout_params : T) -> Unit {
-  let args = m_constraint_set__apply_to_layout_params.borrow_args(2)
-  args.set_i32(0, id)
-  let held1 = layout_params.as_constraint_layout_layout_params().as_jobject()
-  args.set_obj(1, held1)
-  m_constraint_set__apply_to_layout_params.invoke_void(self.0, args)
-  m_constraint_set__apply_to_layout_params.release_args()
-  @JniRuntime.keepalive(held1)
+  m_constraint_set__apply_to_layout_params.invoke_void_i32_obj(self.0, id, layout_params.as_constraint_layout_layout_params().as_jobject())
 }
 
 let m_constraint_set__apply_to_without_custom : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"applyToWithoutCustom", b"(Landroidx/constraintlayout/widget/ConstraintLayout;)V", false)
@@ -366,11 +360,7 @@ let m_constraint_set__center_horizontally : @JniRuntime.MemberCell = @JniRuntime
 /// Centers the view horizontally relative to toView's position.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#centerHorizontally(int,%20int)>
 pub fn ConstraintSet::center_horizontally(self : ConstraintSet, view_id : Int, to_view : Int) -> Unit {
-  let args = m_constraint_set__center_horizontally.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_i32(1, to_view)
-  m_constraint_set__center_horizontally.invoke_void(self.0, args)
-  m_constraint_set__center_horizontally.release_args()
+  m_constraint_set__center_horizontally.invoke_void_i32_i32(self.0, view_id, to_view)
 }
 
 let m_constraint_set__center_horizontally_int_int_int_int_int_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"centerHorizontally", b"(IIIIIIIF)V", false)
@@ -394,11 +384,7 @@ let m_constraint_set__center_horizontally_rtl : @JniRuntime.MemberCell = @JniRun
 /// Centers the view horizontally relative to toView's position.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#centerHorizontallyRtl(int,%20int)>
 pub fn ConstraintSet::center_horizontally_rtl(self : ConstraintSet, view_id : Int, to_view : Int) -> Unit {
-  let args = m_constraint_set__center_horizontally_rtl.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_i32(1, to_view)
-  m_constraint_set__center_horizontally_rtl.invoke_void(self.0, args)
-  m_constraint_set__center_horizontally_rtl.release_args()
+  m_constraint_set__center_horizontally_rtl.invoke_void_i32_i32(self.0, view_id, to_view)
 }
 
 let m_constraint_set__center_horizontally_rtl_int_int_int_int_int_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"centerHorizontallyRtl", b"(IIIIIIIF)V", false)
@@ -422,11 +408,7 @@ let m_constraint_set__center_vertically : @JniRuntime.MemberCell = @JniRuntime.M
 /// Centers the view vertically relative to toView's position.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#centerVertically(int,%20int)>
 pub fn ConstraintSet::center_vertically(self : ConstraintSet, view_id : Int, to_view : Int) -> Unit {
-  let args = m_constraint_set__center_vertically.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_i32(1, to_view)
-  m_constraint_set__center_vertically.invoke_void(self.0, args)
-  m_constraint_set__center_vertically.release_args()
+  m_constraint_set__center_vertically.invoke_void_i32_i32(self.0, view_id, to_view)
 }
 
 let m_constraint_set__center_vertically_int_int_int_int_int_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"centerVertically", b"(IIIIIIIF)V", false)
@@ -457,11 +439,7 @@ let m_constraint_set__clear_int : @JniRuntime.MemberCell = @JniRuntime.MemberCel
 /// Remove a constraint from this view.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#clear(int,%20int)>
 pub fn ConstraintSet::clear_int(self : ConstraintSet, view_id : Int, anchor : Int) -> Unit {
-  let args = m_constraint_set__clear_int.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_i32(1, anchor)
-  m_constraint_set__clear_int.invoke_void(self.0, args)
-  m_constraint_set__clear_int.release_args()
+  m_constraint_set__clear_int.invoke_void_i32_i32(self.0, view_id, anchor)
 }
 
 let m_constraint_set__clone : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"clone", b"(Landroidx/constraintlayout/widget/ConstraintLayout;)V", false)
@@ -489,26 +467,14 @@ let m_constraint_set__clone_context_int : @JniRuntime.MemberCell = @JniRuntime.M
 /// Copy the constraints from a layout.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#clone(android.content.Context,%20int)>
 pub fn[T : @AndroidContent.IsContext] ConstraintSet::clone_context_int(self : ConstraintSet, context : T, constraint_layout_id : Int) -> Unit {
-  let args = m_constraint_set__clone_context_int.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, constraint_layout_id)
-  m_constraint_set__clone_context_int.invoke_void(self.0, args)
-  m_constraint_set__clone_context_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_constraint_set__clone_context_int.invoke_void_obj_i32(self.0, context.as_context().as_jobject(), constraint_layout_id)
 }
 
 let m_constraint_set__connect : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"connect", b"(IIII)V", false)
 /// Create a constraint between two widgets.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#connect(int,%20int,%20int,%20int)>
 pub fn ConstraintSet::connect(self : ConstraintSet, start_id : Int, start_side : Int, end_id : Int, end_side : Int) -> Unit {
-  let args = m_constraint_set__connect.borrow_args(4)
-  args.set_i32(0, start_id)
-  args.set_i32(1, start_side)
-  args.set_i32(2, end_id)
-  args.set_i32(3, end_side)
-  m_constraint_set__connect.invoke_void(self.0, args)
-  m_constraint_set__connect.release_args()
+  m_constraint_set__connect.invoke_void_i32_i32_i32_i32(self.0, start_id, start_side, end_id, end_side)
 }
 
 let m_constraint_set__connect_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"connect", b"(IIIII)V", false)
@@ -542,110 +508,70 @@ let m_constraint_set__constrain_default_height : @JniRuntime.MemberCell = @JniRu
 /// Sets how the height is calculated ether MATCH_CONSTRAINT_WRAP or MATCH_CONSTRAINT_SPREAD.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#constrainDefaultHeight(int,%20int)>
 pub fn ConstraintSet::constrain_default_height(self : ConstraintSet, view_id : Int, height : Int) -> Unit {
-  let args = m_constraint_set__constrain_default_height.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_i32(1, height)
-  m_constraint_set__constrain_default_height.invoke_void(self.0, args)
-  m_constraint_set__constrain_default_height.release_args()
+  m_constraint_set__constrain_default_height.invoke_void_i32_i32(self.0, view_id, height)
 }
 
 let m_constraint_set__constrain_default_width : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"constrainDefaultWidth", b"(II)V", false)
 /// Sets how the width is calculated ether MATCH_CONSTRAINT_WRAP or MATCH_CONSTRAINT_SPREAD.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#constrainDefaultWidth(int,%20int)>
 pub fn ConstraintSet::constrain_default_width(self : ConstraintSet, view_id : Int, width : Int) -> Unit {
-  let args = m_constraint_set__constrain_default_width.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_i32(1, width)
-  m_constraint_set__constrain_default_width.invoke_void(self.0, args)
-  m_constraint_set__constrain_default_width.release_args()
+  m_constraint_set__constrain_default_width.invoke_void_i32_i32(self.0, view_id, width)
 }
 
 let m_constraint_set__constrain_height : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"constrainHeight", b"(II)V", false)
 /// Sets the height of the view.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#constrainHeight(int,%20int)>
 pub fn ConstraintSet::constrain_height(self : ConstraintSet, view_id : Int, height : Int) -> Unit {
-  let args = m_constraint_set__constrain_height.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_i32(1, height)
-  m_constraint_set__constrain_height.invoke_void(self.0, args)
-  m_constraint_set__constrain_height.release_args()
+  m_constraint_set__constrain_height.invoke_void_i32_i32(self.0, view_id, height)
 }
 
 let m_constraint_set__constrain_max_height : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"constrainMaxHeight", b"(II)V", false)
 /// Sets the maximum height of the view.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#constrainMaxHeight(int,%20int)>
 pub fn ConstraintSet::constrain_max_height(self : ConstraintSet, view_id : Int, height : Int) -> Unit {
-  let args = m_constraint_set__constrain_max_height.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_i32(1, height)
-  m_constraint_set__constrain_max_height.invoke_void(self.0, args)
-  m_constraint_set__constrain_max_height.release_args()
+  m_constraint_set__constrain_max_height.invoke_void_i32_i32(self.0, view_id, height)
 }
 
 let m_constraint_set__constrain_max_width : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"constrainMaxWidth", b"(II)V", false)
 /// Sets the maximum width of the view.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#constrainMaxWidth(int,%20int)>
 pub fn ConstraintSet::constrain_max_width(self : ConstraintSet, view_id : Int, width : Int) -> Unit {
-  let args = m_constraint_set__constrain_max_width.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_i32(1, width)
-  m_constraint_set__constrain_max_width.invoke_void(self.0, args)
-  m_constraint_set__constrain_max_width.release_args()
+  m_constraint_set__constrain_max_width.invoke_void_i32_i32(self.0, view_id, width)
 }
 
 let m_constraint_set__constrain_min_height : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"constrainMinHeight", b"(II)V", false)
 /// Sets the height of the view.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#constrainMinHeight(int,%20int)>
 pub fn ConstraintSet::constrain_min_height(self : ConstraintSet, view_id : Int, height : Int) -> Unit {
-  let args = m_constraint_set__constrain_min_height.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_i32(1, height)
-  m_constraint_set__constrain_min_height.invoke_void(self.0, args)
-  m_constraint_set__constrain_min_height.release_args()
+  m_constraint_set__constrain_min_height.invoke_void_i32_i32(self.0, view_id, height)
 }
 
 let m_constraint_set__constrain_min_width : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"constrainMinWidth", b"(II)V", false)
 /// Sets the width of the view.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#constrainMinWidth(int,%20int)>
 pub fn ConstraintSet::constrain_min_width(self : ConstraintSet, view_id : Int, width : Int) -> Unit {
-  let args = m_constraint_set__constrain_min_width.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_i32(1, width)
-  m_constraint_set__constrain_min_width.invoke_void(self.0, args)
-  m_constraint_set__constrain_min_width.release_args()
+  m_constraint_set__constrain_min_width.invoke_void_i32_i32(self.0, view_id, width)
 }
 
 let m_constraint_set__constrain_percent_height : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"constrainPercentHeight", b"(IF)V", false)
 /// Sets the height of the view as a percentage of the parent.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#constrainPercentHeight(int,%20float)>
 pub fn ConstraintSet::constrain_percent_height(self : ConstraintSet, view_id : Int, percent : Float) -> Unit {
-  let args = m_constraint_set__constrain_percent_height.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_f32(1, percent)
-  m_constraint_set__constrain_percent_height.invoke_void(self.0, args)
-  m_constraint_set__constrain_percent_height.release_args()
+  m_constraint_set__constrain_percent_height.invoke_void_i32_f32(self.0, view_id, percent)
 }
 
 let m_constraint_set__constrain_percent_width : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"constrainPercentWidth", b"(IF)V", false)
 /// Sets the width of the view as a percentage of the parent.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#constrainPercentWidth(int,%20float)>
 pub fn ConstraintSet::constrain_percent_width(self : ConstraintSet, view_id : Int, percent : Float) -> Unit {
-  let args = m_constraint_set__constrain_percent_width.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_f32(1, percent)
-  m_constraint_set__constrain_percent_width.invoke_void(self.0, args)
-  m_constraint_set__constrain_percent_width.release_args()
+  m_constraint_set__constrain_percent_width.invoke_void_i32_f32(self.0, view_id, percent)
 }
 
 let m_constraint_set__constrain_width : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"constrainWidth", b"(II)V", false)
 /// Sets the width of the view.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#constrainWidth(int,%20int)>
 pub fn ConstraintSet::constrain_width(self : ConstraintSet, view_id : Int, width : Int) -> Unit {
-  let args = m_constraint_set__constrain_width.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_i32(1, width)
-  m_constraint_set__constrain_width.invoke_void(self.0, args)
-  m_constraint_set__constrain_width.release_args()
+  m_constraint_set__constrain_width.invoke_void_i32_i32(self.0, view_id, width)
 }
 
 let m_constraint_set__constrained_height : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"constrainedHeight", b"(IZ)V", false)
@@ -674,11 +600,7 @@ let m_constraint_set__create : @JniRuntime.MemberCell = @JniRuntime.MemberCell::
 /// Creates a ConstraintLayout virtual object.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#create(int,%20int)>
 pub fn ConstraintSet::create(self : ConstraintSet, guideline_id : Int, orientation : Int) -> Unit {
-  let args = m_constraint_set__create.borrow_args(2)
-  args.set_i32(0, guideline_id)
-  args.set_i32(1, orientation)
-  m_constraint_set__create.invoke_void(self.0, args)
-  m_constraint_set__create.release_args()
+  m_constraint_set__create.invoke_void_i32_i32(self.0, guideline_id, orientation)
 }
 
 let m_constraint_set__create_barrier : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"createBarrier", b"(III[I)V", false)
@@ -771,15 +693,7 @@ let m_constraint_set__dump : @JniRuntime.MemberCell = @JniRuntime.MemberCell::ma
 /// Dump the contents
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#dump(androidx.constraintlayout.motion.widget.MotionScene,%20int[])>
 pub fn[T : @AndroidxConstraintlayoutMotionWidget.IsMotionScene] ConstraintSet::dump(self : ConstraintSet, scene : T, ids : @JniRuntime.JIntArray) -> Unit {
-  let args = m_constraint_set__dump.borrow_args(2)
-  let held0 = scene.as_motion_scene().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = ids.as_jobject()
-  args.set_obj(1, held1)
-  m_constraint_set__dump.invoke_void(self.0, args)
-  m_constraint_set__dump.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_constraint_set__dump.invoke_void_obj_obj(self.0, scene.as_motion_scene().as_jobject(), ids.as_jobject())
 }
 
 let m_constraint_set__get_apply_elevation : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"getApplyElevation", b"(I)Z", false)
@@ -883,28 +797,14 @@ let m_constraint_set__load : @JniRuntime.MemberCell = @JniRuntime.MemberCell::ma
 /// Load a constraint set from a constraintSet.xml file
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#load(android.content.Context,%20org.xmlpull.v1.XmlPullParser)>
 pub fn[T0 : @AndroidContent.IsContext, T1 : @OrgXmlpullV1.IsXmlPullParser] ConstraintSet::load(self : ConstraintSet, context : T0, parser : T1) -> Unit {
-  let args = m_constraint_set__load.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = parser.as_xml_pull_parser().as_jobject()
-  args.set_obj(1, held1)
-  m_constraint_set__load.invoke_void(self.0, args)
-  m_constraint_set__load.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_constraint_set__load.invoke_void_obj_obj(self.0, context.as_context().as_jobject(), parser.as_xml_pull_parser().as_jobject())
 }
 
 let m_constraint_set__load_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"load", b"(Landroid/content/Context;I)V", false)
 /// Load a constraint set from a constraintSet.xml file.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#load(android.content.Context,%20int)>
 pub fn[T : @AndroidContent.IsContext] ConstraintSet::load_int(self : ConstraintSet, context : T, resource_id : Int) -> Unit {
-  let args = m_constraint_set__load_int.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, resource_id)
-  m_constraint_set__load_int.invoke_void(self.0, args)
-  m_constraint_set__load_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_constraint_set__load_int.invoke_void_obj_i32(self.0, context.as_context().as_jobject(), resource_id)
 }
 
 let m_constraint_set__matches_labels : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"matchesLabels", b"([Ljava/lang/String;)Z", false)
@@ -1027,11 +927,7 @@ let m_constraint_set__set_alpha : @JniRuntime.MemberCell = @JniRuntime.MemberCel
 /// Adjust the alpha of a view.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#setAlpha(int,%20float)>
 pub fn ConstraintSet::set_alpha(self : ConstraintSet, view_id : Int, alpha : Float) -> Unit {
-  let args = m_constraint_set__set_alpha.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_f32(1, alpha)
-  m_constraint_set__set_alpha.invoke_void(self.0, args)
-  m_constraint_set__set_alpha.release_args()
+  m_constraint_set__set_alpha.invoke_void_i32_f32(self.0, view_id, alpha)
 }
 
 let m_constraint_set__set_apply_elevation : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"setApplyElevation", b"(IZ)V", false)
@@ -1049,11 +945,7 @@ let m_constraint_set__set_barrier_type : @JniRuntime.MemberCell = @JniRuntime.Me
 /// SEt tye type of barier
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#setBarrierType(int,%20int)>
 pub fn ConstraintSet::set_barrier_type(self : ConstraintSet, id : Int, type_ : Int) -> Unit {
-  let args = m_constraint_set__set_barrier_type.borrow_args(2)
-  args.set_i32(0, id)
-  args.set_i32(1, type_)
-  m_constraint_set__set_barrier_type.invoke_void(self.0, args)
-  m_constraint_set__set_barrier_type.release_args()
+  m_constraint_set__set_barrier_type.invoke_void_i32_i32(self.0, id, type_)
 }
 
 let m_constraint_set__set_color_value : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"setColorValue", b"(ILjava/lang/String;I)V", false)
@@ -1084,32 +976,20 @@ pub fn ConstraintSet::set_dimension_ratio(self : ConstraintSet, view_id : Int, r
 let m_constraint_set__set_editor_absolute_x : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"setEditorAbsoluteX", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#setEditorAbsoluteX(int,%20int)>
 pub fn ConstraintSet::set_editor_absolute_x(self : ConstraintSet, view_id : Int, position : Int) -> Unit {
-  let args = m_constraint_set__set_editor_absolute_x.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_i32(1, position)
-  m_constraint_set__set_editor_absolute_x.invoke_void(self.0, args)
-  m_constraint_set__set_editor_absolute_x.release_args()
+  m_constraint_set__set_editor_absolute_x.invoke_void_i32_i32(self.0, view_id, position)
 }
 
 let m_constraint_set__set_editor_absolute_y : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"setEditorAbsoluteY", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#setEditorAbsoluteY(int,%20int)>
 pub fn ConstraintSet::set_editor_absolute_y(self : ConstraintSet, view_id : Int, position : Int) -> Unit {
-  let args = m_constraint_set__set_editor_absolute_y.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_i32(1, position)
-  m_constraint_set__set_editor_absolute_y.invoke_void(self.0, args)
-  m_constraint_set__set_editor_absolute_y.release_args()
+  m_constraint_set__set_editor_absolute_y.invoke_void_i32_i32(self.0, view_id, position)
 }
 
 let m_constraint_set__set_elevation : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"setElevation", b"(IF)V", false)
 /// Adjust the elevation of a view.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#setElevation(int,%20float)>
 pub fn ConstraintSet::set_elevation(self : ConstraintSet, view_id : Int, elevation : Float) -> Unit {
-  let args = m_constraint_set__set_elevation.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_f32(1, elevation)
-  m_constraint_set__set_elevation.invoke_void(self.0, args)
-  m_constraint_set__set_elevation.release_args()
+  m_constraint_set__set_elevation.invoke_void_i32_f32(self.0, view_id, elevation)
 }
 
 let m_constraint_set__set_float_value : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"setFloatValue", b"(ILjava/lang/String;F)V", false)
@@ -1148,66 +1028,42 @@ let m_constraint_set__set_guideline_begin : @JniRuntime.MemberCell = @JniRuntime
 /// Set the guideline's distance form the top or left edge.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#setGuidelineBegin(int,%20int)>
 pub fn ConstraintSet::set_guideline_begin(self : ConstraintSet, guideline_id : Int, margin : Int) -> Unit {
-  let args = m_constraint_set__set_guideline_begin.borrow_args(2)
-  args.set_i32(0, guideline_id)
-  args.set_i32(1, margin)
-  m_constraint_set__set_guideline_begin.invoke_void(self.0, args)
-  m_constraint_set__set_guideline_begin.release_args()
+  m_constraint_set__set_guideline_begin.invoke_void_i32_i32(self.0, guideline_id, margin)
 }
 
 let m_constraint_set__set_guideline_end : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"setGuidelineEnd", b"(II)V", false)
 /// Set a guideline's distance to end.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#setGuidelineEnd(int,%20int)>
 pub fn ConstraintSet::set_guideline_end(self : ConstraintSet, guideline_id : Int, margin : Int) -> Unit {
-  let args = m_constraint_set__set_guideline_end.borrow_args(2)
-  args.set_i32(0, guideline_id)
-  args.set_i32(1, margin)
-  m_constraint_set__set_guideline_end.invoke_void(self.0, args)
-  m_constraint_set__set_guideline_end.release_args()
+  m_constraint_set__set_guideline_end.invoke_void_i32_i32(self.0, guideline_id, margin)
 }
 
 let m_constraint_set__set_guideline_percent : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"setGuidelinePercent", b"(IF)V", false)
 /// Set a Guideline's percent.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#setGuidelinePercent(int,%20float)>
 pub fn ConstraintSet::set_guideline_percent(self : ConstraintSet, guideline_id : Int, ratio : Float) -> Unit {
-  let args = m_constraint_set__set_guideline_percent.borrow_args(2)
-  args.set_i32(0, guideline_id)
-  args.set_f32(1, ratio)
-  m_constraint_set__set_guideline_percent.invoke_void(self.0, args)
-  m_constraint_set__set_guideline_percent.release_args()
+  m_constraint_set__set_guideline_percent.invoke_void_i32_f32(self.0, guideline_id, ratio)
 }
 
 let m_constraint_set__set_horizontal_bias : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"setHorizontalBias", b"(IF)V", false)
 /// Adjust the horizontal bias of the view (used with views constrained on left and right).
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#setHorizontalBias(int,%20float)>
 pub fn ConstraintSet::set_horizontal_bias(self : ConstraintSet, view_id : Int, bias : Float) -> Unit {
-  let args = m_constraint_set__set_horizontal_bias.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_f32(1, bias)
-  m_constraint_set__set_horizontal_bias.invoke_void(self.0, args)
-  m_constraint_set__set_horizontal_bias.release_args()
+  m_constraint_set__set_horizontal_bias.invoke_void_i32_f32(self.0, view_id, bias)
 }
 
 let m_constraint_set__set_horizontal_chain_style : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"setHorizontalChainStyle", b"(II)V", false)
 /// How the elements of the horizontal chain will be positioned.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#setHorizontalChainStyle(int,%20int)>
 pub fn ConstraintSet::set_horizontal_chain_style(self : ConstraintSet, view_id : Int, chain_style : Int) -> Unit {
-  let args = m_constraint_set__set_horizontal_chain_style.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_i32(1, chain_style)
-  m_constraint_set__set_horizontal_chain_style.invoke_void(self.0, args)
-  m_constraint_set__set_horizontal_chain_style.release_args()
+  m_constraint_set__set_horizontal_chain_style.invoke_void_i32_i32(self.0, view_id, chain_style)
 }
 
 let m_constraint_set__set_horizontal_weight : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"setHorizontalWeight", b"(IF)V", false)
 /// The child's weight that we can use to distribute the available horizontal space in a chain, if the dimension behaviour is set to MATCH_CONSTRAINT
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#setHorizontalWeight(int,%20float)>
 pub fn ConstraintSet::set_horizontal_weight(self : ConstraintSet, view_id : Int, weight : Float) -> Unit {
-  let args = m_constraint_set__set_horizontal_weight.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_f32(1, weight)
-  m_constraint_set__set_horizontal_weight.invoke_void(self.0, args)
-  m_constraint_set__set_horizontal_weight.release_args()
+  m_constraint_set__set_horizontal_weight.invoke_void_i32_f32(self.0, view_id, weight)
 }
 
 let m_constraint_set__set_int_value : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"setIntValue", b"(ILjava/lang/String;I)V", false)
@@ -1227,11 +1083,7 @@ let m_constraint_set__set_layout_wrap_behavior : @JniRuntime.MemberCell = @JniRu
 /// Sets the wrap behavior of the widget in the parent's wrap computation
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#setLayoutWrapBehavior(int,%20int)>
 pub fn ConstraintSet::set_layout_wrap_behavior(self : ConstraintSet, view_id : Int, behavior : Int) -> Unit {
-  let args = m_constraint_set__set_layout_wrap_behavior.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_i32(1, behavior)
-  m_constraint_set__set_layout_wrap_behavior.invoke_void(self.0, args)
-  m_constraint_set__set_layout_wrap_behavior.release_args()
+  m_constraint_set__set_layout_wrap_behavior.invoke_void_i32_i32(self.0, view_id, behavior)
 }
 
 let m_constraint_set__set_margin : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"setMargin", b"(III)V", false)
@@ -1250,68 +1102,42 @@ let m_constraint_set__set_referenced_ids : @JniRuntime.MemberCell = @JniRuntime.
 /// sets the reference id's of a barrier.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#setReferencedIds(int,%20int[])>
 pub fn ConstraintSet::set_referenced_ids(self : ConstraintSet, id : Int, referenced : @JniRuntime.JIntArray) -> Unit {
-  let args = m_constraint_set__set_referenced_ids.borrow_args(2)
-  args.set_i32(0, id)
-  let held1 = referenced.as_jobject()
-  args.set_obj(1, held1)
-  m_constraint_set__set_referenced_ids.invoke_void(self.0, args)
-  m_constraint_set__set_referenced_ids.release_args()
-  @JniRuntime.keepalive(held1)
+  m_constraint_set__set_referenced_ids.invoke_void_i32_obj(self.0, id, referenced.as_jobject())
 }
 
 let m_constraint_set__set_rotation : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"setRotation", b"(IF)V", false)
 /// Adjust the post-layout rotation about the Z axis of a view.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#setRotation(int,%20float)>
 pub fn ConstraintSet::set_rotation(self : ConstraintSet, view_id : Int, rotation : Float) -> Unit {
-  let args = m_constraint_set__set_rotation.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_f32(1, rotation)
-  m_constraint_set__set_rotation.invoke_void(self.0, args)
-  m_constraint_set__set_rotation.release_args()
+  m_constraint_set__set_rotation.invoke_void_i32_f32(self.0, view_id, rotation)
 }
 
 let m_constraint_set__set_rotation_x : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"setRotationX", b"(IF)V", false)
 /// Adjust the post-layout rotation about the X axis of a view.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#setRotationX(int,%20float)>
 pub fn ConstraintSet::set_rotation_x(self : ConstraintSet, view_id : Int, rotation_x : Float) -> Unit {
-  let args = m_constraint_set__set_rotation_x.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_f32(1, rotation_x)
-  m_constraint_set__set_rotation_x.invoke_void(self.0, args)
-  m_constraint_set__set_rotation_x.release_args()
+  m_constraint_set__set_rotation_x.invoke_void_i32_f32(self.0, view_id, rotation_x)
 }
 
 let m_constraint_set__set_rotation_y : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"setRotationY", b"(IF)V", false)
 /// Adjust the post-layout rotation about the Y axis of a view.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#setRotationY(int,%20float)>
 pub fn ConstraintSet::set_rotation_y(self : ConstraintSet, view_id : Int, rotation_y : Float) -> Unit {
-  let args = m_constraint_set__set_rotation_y.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_f32(1, rotation_y)
-  m_constraint_set__set_rotation_y.invoke_void(self.0, args)
-  m_constraint_set__set_rotation_y.release_args()
+  m_constraint_set__set_rotation_y.invoke_void_i32_f32(self.0, view_id, rotation_y)
 }
 
 let m_constraint_set__set_scale_x : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"setScaleX", b"(IF)V", false)
 /// Adjust the post-layout scale in X of a view.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#setScaleX(int,%20float)>
 pub fn ConstraintSet::set_scale_x(self : ConstraintSet, view_id : Int, scale_x : Float) -> Unit {
-  let args = m_constraint_set__set_scale_x.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_f32(1, scale_x)
-  m_constraint_set__set_scale_x.invoke_void(self.0, args)
-  m_constraint_set__set_scale_x.release_args()
+  m_constraint_set__set_scale_x.invoke_void_i32_f32(self.0, view_id, scale_x)
 }
 
 let m_constraint_set__set_scale_y : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"setScaleY", b"(IF)V", false)
 /// Adjust the post-layout scale in Y of a view.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#setScaleY(int,%20float)>
 pub fn ConstraintSet::set_scale_y(self : ConstraintSet, view_id : Int, scale_y : Float) -> Unit {
-  let args = m_constraint_set__set_scale_y.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_f32(1, scale_y)
-  m_constraint_set__set_scale_y.invoke_void(self.0, args)
-  m_constraint_set__set_scale_y.release_args()
+  m_constraint_set__set_scale_y.invoke_void_i32_f32(self.0, view_id, scale_y)
 }
 
 let m_constraint_set__set_state_labels : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"setStateLabels", b"(Ljava/lang/String;)V", false)
@@ -1361,22 +1187,14 @@ let m_constraint_set__set_transform_pivot_x : @JniRuntime.MemberCell = @JniRunti
 /// Set X location of the pivot point around which the view will rotate and scale.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#setTransformPivotX(int,%20float)>
 pub fn ConstraintSet::set_transform_pivot_x(self : ConstraintSet, view_id : Int, transform_pivot_x : Float) -> Unit {
-  let args = m_constraint_set__set_transform_pivot_x.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_f32(1, transform_pivot_x)
-  m_constraint_set__set_transform_pivot_x.invoke_void(self.0, args)
-  m_constraint_set__set_transform_pivot_x.release_args()
+  m_constraint_set__set_transform_pivot_x.invoke_void_i32_f32(self.0, view_id, transform_pivot_x)
 }
 
 let m_constraint_set__set_transform_pivot_y : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"setTransformPivotY", b"(IF)V", false)
 /// Set Y location of the pivot point around which the view will rotate and scale.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#setTransformPivotY(int,%20float)>
 pub fn ConstraintSet::set_transform_pivot_y(self : ConstraintSet, view_id : Int, transform_pivot_y : Float) -> Unit {
-  let args = m_constraint_set__set_transform_pivot_y.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_f32(1, transform_pivot_y)
-  m_constraint_set__set_transform_pivot_y.invoke_void(self.0, args)
-  m_constraint_set__set_transform_pivot_y.release_args()
+  m_constraint_set__set_transform_pivot_y.invoke_void_i32_f32(self.0, view_id, transform_pivot_y)
 }
 
 let m_constraint_set__set_translation : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"setTranslation", b"(IFF)V", false)
@@ -1395,33 +1213,21 @@ let m_constraint_set__set_translation_x : @JniRuntime.MemberCell = @JniRuntime.M
 /// Adjust the post-layout X translation of a view.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#setTranslationX(int,%20float)>
 pub fn ConstraintSet::set_translation_x(self : ConstraintSet, view_id : Int, translation_x : Float) -> Unit {
-  let args = m_constraint_set__set_translation_x.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_f32(1, translation_x)
-  m_constraint_set__set_translation_x.invoke_void(self.0, args)
-  m_constraint_set__set_translation_x.release_args()
+  m_constraint_set__set_translation_x.invoke_void_i32_f32(self.0, view_id, translation_x)
 }
 
 let m_constraint_set__set_translation_y : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"setTranslationY", b"(IF)V", false)
 /// Adjust the post-layout Y translation of a view.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#setTranslationY(int,%20float)>
 pub fn ConstraintSet::set_translation_y(self : ConstraintSet, view_id : Int, translation_y : Float) -> Unit {
-  let args = m_constraint_set__set_translation_y.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_f32(1, translation_y)
-  m_constraint_set__set_translation_y.invoke_void(self.0, args)
-  m_constraint_set__set_translation_y.release_args()
+  m_constraint_set__set_translation_y.invoke_void_i32_f32(self.0, view_id, translation_y)
 }
 
 let m_constraint_set__set_translation_z : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"setTranslationZ", b"(IF)V", false)
 /// Adjust the translation in Z of a view.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#setTranslationZ(int,%20float)>
 pub fn ConstraintSet::set_translation_z(self : ConstraintSet, view_id : Int, translation_z : Float) -> Unit {
-  let args = m_constraint_set__set_translation_z.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_f32(1, translation_z)
-  m_constraint_set__set_translation_z.invoke_void(self.0, args)
-  m_constraint_set__set_translation_z.release_args()
+  m_constraint_set__set_translation_z.invoke_void_i32_f32(self.0, view_id, translation_z)
 }
 
 let m_constraint_set__set_validate_on_parse : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"setValidateOnParse", b"(Z)V", false)
@@ -1435,55 +1241,35 @@ let m_constraint_set__set_vertical_bias : @JniRuntime.MemberCell = @JniRuntime.M
 /// Adjust the vertical bias of the view (used with views constrained on left and right).
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#setVerticalBias(int,%20float)>
 pub fn ConstraintSet::set_vertical_bias(self : ConstraintSet, view_id : Int, bias : Float) -> Unit {
-  let args = m_constraint_set__set_vertical_bias.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_f32(1, bias)
-  m_constraint_set__set_vertical_bias.invoke_void(self.0, args)
-  m_constraint_set__set_vertical_bias.release_args()
+  m_constraint_set__set_vertical_bias.invoke_void_i32_f32(self.0, view_id, bias)
 }
 
 let m_constraint_set__set_vertical_chain_style : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"setVerticalChainStyle", b"(II)V", false)
 /// How the elements of the vertical chain will be positioned.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#setVerticalChainStyle(int,%20int)>
 pub fn ConstraintSet::set_vertical_chain_style(self : ConstraintSet, view_id : Int, chain_style : Int) -> Unit {
-  let args = m_constraint_set__set_vertical_chain_style.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_i32(1, chain_style)
-  m_constraint_set__set_vertical_chain_style.invoke_void(self.0, args)
-  m_constraint_set__set_vertical_chain_style.release_args()
+  m_constraint_set__set_vertical_chain_style.invoke_void_i32_i32(self.0, view_id, chain_style)
 }
 
 let m_constraint_set__set_vertical_weight : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"setVerticalWeight", b"(IF)V", false)
 /// The child's weight that we can use to distribute the available vertical space in a chain, if the dimension behaviour is set to MATCH_CONSTRAINT
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#setVerticalWeight(int,%20float)>
 pub fn ConstraintSet::set_vertical_weight(self : ConstraintSet, view_id : Int, weight : Float) -> Unit {
-  let args = m_constraint_set__set_vertical_weight.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_f32(1, weight)
-  m_constraint_set__set_vertical_weight.invoke_void(self.0, args)
-  m_constraint_set__set_vertical_weight.release_args()
+  m_constraint_set__set_vertical_weight.invoke_void_i32_f32(self.0, view_id, weight)
 }
 
 let m_constraint_set__set_visibility : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"setVisibility", b"(II)V", false)
 /// Adjust the visibility of a view.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#setVisibility(int,%20int)>
 pub fn ConstraintSet::set_visibility(self : ConstraintSet, view_id : Int, visibility : Int) -> Unit {
-  let args = m_constraint_set__set_visibility.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_i32(1, visibility)
-  m_constraint_set__set_visibility.invoke_void(self.0, args)
-  m_constraint_set__set_visibility.release_args()
+  m_constraint_set__set_visibility.invoke_void_i32_i32(self.0, view_id, visibility)
 }
 
 let m_constraint_set__set_visibility_mode : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"setVisibilityMode", b"(II)V", false)
 /// ConstraintSet will not setVisibility.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet#setVisibilityMode(int,%20int)>
 pub fn ConstraintSet::set_visibility_mode(self : ConstraintSet, view_id : Int, visibility_mode : Int) -> Unit {
-  let args = m_constraint_set__set_visibility_mode.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_i32(1, visibility_mode)
-  m_constraint_set__set_visibility_mode.invoke_void(self.0, args)
-  m_constraint_set__set_visibility_mode.release_args()
+  m_constraint_set__set_visibility_mode.invoke_void_i32_i32(self.0, view_id, visibility_mode)
 }
 
 let m_constraint_set__state_labels : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintSet", b"getStateLabels", b"()[Ljava/lang/String;", false)

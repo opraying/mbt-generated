@@ -522,13 +522,7 @@ let m_auto_complete_text_view__perform_filtering : @JniRuntime.MemberCell = @Jni
 /// Starts filtering the content of the drop down list.
 /// Docs: <https://developer.android.com/reference/android/widget/AutoCompleteTextView#performFiltering(java.lang.CharSequence,%20int)>
 pub fn[T : @JavaLang.ToCharSequence] AutoCompleteTextView::perform_filtering(self : AutoCompleteTextView, text : T, key_code : Int) -> Unit {
-  let args = m_auto_complete_text_view__perform_filtering.borrow_args(2)
-  let held0 = text.to_char_sequence()
-  args.set_obj(0, held0)
-  args.set_i32(1, key_code)
-  m_auto_complete_text_view__perform_filtering.invoke_void(self.0, args)
-  m_auto_complete_text_view__perform_filtering.release_args()
-  @JniRuntime.keepalive(held0)
+  m_auto_complete_text_view__perform_filtering.invoke_void_obj_i32(self.0, text.to_char_sequence(), key_code)
 }
 
 let m_auto_complete_text_view__perform_validation : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/AutoCompleteTextView", b"performValidation", b"()V", false)

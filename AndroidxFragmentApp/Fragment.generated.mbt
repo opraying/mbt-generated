@@ -713,15 +713,7 @@ let m_fragment__on_create_options_menu : @JniRuntime.MemberCell = @JniRuntime.Me
 /// Initialize the contents of the Fragment host's standard options menu.
 /// Docs: <https://developer.android.com/reference/androidx/fragment/app/Fragment#onCreateOptionsMenu(android.view.Menu,%20android.view.MenuInflater)>
 pub fn[T0 : @AndroidView.IsMenu, T1 : @AndroidView.IsMenuInflater] Fragment::on_create_options_menu(self : Fragment, menu : T0, inflater : T1) -> Unit {
-  let args = m_fragment__on_create_options_menu.borrow_args(2)
-  let held0 = menu.as_menu().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = inflater.as_menu_inflater().as_jobject()
-  args.set_obj(1, held1)
-  m_fragment__on_create_options_menu.invoke_void(self.0, args)
-  m_fragment__on_create_options_menu.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_fragment__on_create_options_menu.invoke_void_obj_obj(self.0, menu.as_menu().as_jobject(), inflater.as_menu_inflater().as_jobject())
 }
 
 let m_fragment__on_create_view : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/fragment/app/Fragment", b"onCreateView", b"(Landroid/view/LayoutInflater;Landroid/view/ViewGroup;Landroid/os/Bundle;)Landroid/view/View;", false)
@@ -951,18 +943,11 @@ let m_fragment__on_view_created : @JniRuntime.MemberCell = @JniRuntime.MemberCel
 /// Called immediately after `#onCreateView(LayoutInflater, ViewGroup, Bundle)` has returned, but before any saved state has been restored in to the view.
 /// Docs: <https://developer.android.com/reference/androidx/fragment/app/Fragment#onViewCreated(android.view.View,%20android.os.Bundle)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidOs.IsBundle] Fragment::on_view_created(self : Fragment, view : T0, saved_instance_state : T1?) -> Unit {
-  let args = m_fragment__on_view_created.borrow_args(2)
-  let held0 = view.as_view().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match saved_instance_state {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_bundle().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_fragment__on_view_created.invoke_void(self.0, args)
-  m_fragment__on_view_created.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_fragment__on_view_created.invoke_void_obj_obj(self.0, view.as_view().as_jobject(), held1)
 }
 
 let m_fragment__on_view_state_restored : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/fragment/app/Fragment", b"onViewStateRestored", b"(Landroid/os/Bundle;)V", false)
@@ -1047,15 +1032,7 @@ let m_fragment__register_for_activity_result : @JniRuntime.MemberCell = @JniRunt
 /// signature: <I:Ljava/lang/Object;O:Ljava/lang/Object;>(Landroidx/activity/result/contract/ActivityResultContract<TI;TO;>;Landroidx/activity/result/ActivityResultCallback<TO;>;)Landroidx/activity/result/ActivityResultLauncher<TI;>;
 /// Docs: <https://developer.android.com/reference/androidx/fragment/app/Fragment#registerForActivityResult(androidx.activity.result.contract.ActivityResultContract,%20androidx.activity.result.ActivityResultCallback)>
 pub fn[I, O, T : @AndroidxActivityResult.IsActivityResultCallback] Fragment::register_for_activity_result(self : Fragment, contract : @AndroidxActivityResultContract.ActivityResultContract[I, O], callback : T) -> @AndroidxActivityResult.ActivityResultLauncher[I] {
-  let args = m_fragment__register_for_activity_result.borrow_args(2)
-  let held0 = contract.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = callback.as_activity_result_callback().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_fragment__register_for_activity_result.invoke_obj(self.0, args)
-  m_fragment__register_for_activity_result.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_fragment__register_for_activity_result.invoke_obj_obj_obj(self.0, contract.as_jobject(), callback.as_activity_result_callback().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -1107,13 +1084,7 @@ let m_fragment__request_permissions : @JniRuntime.MemberCell = @JniRuntime.Membe
 /// Requests permissions to be granted to this application.
 /// Docs: <https://developer.android.com/reference/androidx/fragment/app/Fragment#requestPermissions(java.lang.String[],%20int)>
 pub fn Fragment::request_permissions(self : Fragment, permissions : @JniRuntime.JObjectArray[@JavaLang.JString], request_code : Int) -> Unit {
-  let args = m_fragment__request_permissions.borrow_args(2)
-  let held0 = permissions.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, request_code)
-  m_fragment__request_permissions.invoke_void(self.0, args)
-  m_fragment__request_permissions.release_args()
-  @JniRuntime.keepalive(held0)
+  m_fragment__request_permissions.invoke_void_obj_i32(self.0, permissions.as_jobject(), request_code)
 }
 
 let m_fragment__require_activity : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/fragment/app/Fragment", b"requireActivity", b"()Landroidx/fragment/app/FragmentActivity;", false)
@@ -1405,16 +1376,11 @@ let m_fragment__set_target_fragment : @JniRuntime.MemberCell = @JniRuntime.Membe
 /// Optional target for this fragment.
 /// Docs: <https://developer.android.com/reference/androidx/fragment/app/Fragment#setTargetFragment(androidx.fragment.app.Fragment,%20int)>
 pub fn[T : IsFragment] Fragment::set_target_fragment(self : Fragment, fragment : T?, request_code : Int) -> Unit {
-  let args = m_fragment__set_target_fragment.borrow_args(2)
   let held0 = match fragment {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_fragment().as_jobject()
   }
-  args.set_obj(0, held0)
-  args.set_i32(1, request_code)
-  m_fragment__set_target_fragment.invoke_void(self.0, args)
-  m_fragment__set_target_fragment.release_args()
-  @JniRuntime.keepalive(held0)
+  m_fragment__set_target_fragment.invoke_void_obj_i32(self.0, held0, request_code)
 }
 
 let m_fragment__set_user_visible_hint : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/fragment/app/Fragment", b"setUserVisibleHint", b"(Z)V", false)
@@ -1469,31 +1435,18 @@ let m_fragment__start_activity_bundle : @JniRuntime.MemberCell = @JniRuntime.Mem
 /// Call `Activity#startActivity(Intent, Bundle)` from the fragment's containing Activity.
 /// Docs: <https://developer.android.com/reference/androidx/fragment/app/Fragment#startActivity(android.content.Intent,%20android.os.Bundle)>
 pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsBundle] Fragment::start_activity_bundle(self : Fragment, intent : T0, options : T1?) -> Unit {
-  let args = m_fragment__start_activity_bundle.borrow_args(2)
-  let held0 = intent.as_intent().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match options {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_bundle().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_fragment__start_activity_bundle.invoke_void(self.0, args)
-  m_fragment__start_activity_bundle.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_fragment__start_activity_bundle.invoke_void_obj_obj(self.0, intent.as_intent().as_jobject(), held1)
 }
 
 let m_fragment__start_activity_for_result : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/fragment/app/Fragment", b"startActivityForResult", b"(Landroid/content/Intent;I)V", false)
 /// Call `Activity#startActivityForResult(Intent, int)` from the fragment's containing Activity.
 /// Docs: <https://developer.android.com/reference/androidx/fragment/app/Fragment#startActivityForResult(android.content.Intent,%20int)>
 pub fn[T : @AndroidContent.IsIntent] Fragment::start_activity_for_result(self : Fragment, intent : T, request_code : Int) -> Unit {
-  let args = m_fragment__start_activity_for_result.borrow_args(2)
-  let held0 = intent.as_intent().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, request_code)
-  m_fragment__start_activity_for_result.invoke_void(self.0, args)
-  m_fragment__start_activity_for_result.release_args()
-  @JniRuntime.keepalive(held0)
+  m_fragment__start_activity_for_result.invoke_void_obj_i32(self.0, intent.as_intent().as_jobject(), request_code)
 }
 
 let m_fragment__start_activity_for_result_bundle : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/fragment/app/Fragment", b"startActivityForResult", b"(Landroid/content/Intent;ILandroid/os/Bundle;)V", false)

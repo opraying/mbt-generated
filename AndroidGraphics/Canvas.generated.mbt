@@ -355,13 +355,7 @@ let m_canvas__draw_argb : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
 /// Fill the entire canvas' bitmap (restricted to the current clip) with the specified ARGB color, using srcover porterduff mode.
 /// Docs: <https://developer.android.com/reference/android/graphics/Canvas#drawARGB(int,%20int,%20int,%20int)>
 pub fn Canvas::draw_argb(self : Canvas, a : Int, r : Int, g : Int, b : Int) -> Unit {
-  let args = m_canvas__draw_argb.borrow_args(4)
-  args.set_i32(0, a)
-  args.set_i32(1, r)
-  args.set_i32(2, g)
-  args.set_i32(3, b)
-  m_canvas__draw_argb.invoke_void(self.0, args)
-  m_canvas__draw_argb.release_args()
+  m_canvas__draw_argb.invoke_void_i32_i32_i32_i32(self.0, a, r, g, b)
 }
 
 let m_canvas__draw_bitmap : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Canvas", b"drawBitmap", b"(Landroid/graphics/Bitmap;Landroid/graphics/Matrix;Landroid/graphics/Paint;)V", false)
@@ -568,13 +562,7 @@ let m_canvas__draw_color_blend_mode : @JniRuntime.MemberCell = @JniRuntime.Membe
 /// Docs: <https://developer.android.com/reference/android/graphics/Canvas#drawColor(int,%20android.graphics.BlendMode)>
 pub fn[T : IsBlendMode] Canvas::draw_color_blend_mode(self : Canvas, color : Int, mode : T) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_canvas__draw_color_blend_mode.borrow_args(2)
-  args.set_i32(0, color)
-  let held1 = mode.as_blend_mode().as_jobject()
-  args.set_obj(1, held1)
-  m_canvas__draw_color_blend_mode.invoke_void(self.0, args)
-  m_canvas__draw_color_blend_mode.release_args()
-  @JniRuntime.keepalive(held1)
+  m_canvas__draw_color_blend_mode.invoke_void_i32_obj(self.0, color, mode.as_blend_mode().as_jobject())
 }
 pub fn Canvas::draw_color_blend_mode_available() -> Bool {
   @JniRuntime.api_available(29)
@@ -614,13 +602,7 @@ let m_canvas__draw_color_mode : @JniRuntime.MemberCell = @JniRuntime.MemberCell:
 /// Fill the entire canvas' bitmap (restricted to the current clip) with the specified color and porter-duff xfermode.
 /// Docs: <https://developer.android.com/reference/android/graphics/Canvas#drawColor(int,%20android.graphics.PorterDuff.Mode)>
 pub fn[T : IsPorterDuff_Mode] Canvas::draw_color_mode(self : Canvas, color : Int, mode : T) -> Unit {
-  let args = m_canvas__draw_color_mode.borrow_args(2)
-  args.set_i32(0, color)
-  let held1 = mode.as_porter_duff_mode().as_jobject()
-  args.set_obj(1, held1)
-  m_canvas__draw_color_mode.invoke_void(self.0, args)
-  m_canvas__draw_color_mode.release_args()
-  @JniRuntime.keepalive(held1)
+  m_canvas__draw_color_mode.invoke_void_i32_obj(self.0, color, mode.as_porter_duff_mode().as_jobject())
 }
 
 let m_canvas__draw_double_round_rect : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Canvas", b"drawDoubleRoundRect", b"(Landroid/graphics/RectF;[FLandroid/graphics/RectF;[FLandroid/graphics/Paint;)V", false)
@@ -722,30 +704,13 @@ let m_canvas__draw_line : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
 /// Draw a line segment with the specified start and stop x,y coordinates, using the specified paint.
 /// Docs: <https://developer.android.com/reference/android/graphics/Canvas#drawLine(float,%20float,%20float,%20float,%20android.graphics.Paint)>
 pub fn[T : IsPaint] Canvas::draw_line(self : Canvas, start_x : Float, start_y : Float, stop_x : Float, stop_y : Float, paint : T) -> Unit {
-  let args = m_canvas__draw_line.borrow_args(5)
-  args.set_f32(0, start_x)
-  args.set_f32(1, start_y)
-  args.set_f32(2, stop_x)
-  args.set_f32(3, stop_y)
-  let held4 = paint.as_paint().as_jobject()
-  args.set_obj(4, held4)
-  m_canvas__draw_line.invoke_void(self.0, args)
-  m_canvas__draw_line.release_args()
-  @JniRuntime.keepalive(held4)
+  m_canvas__draw_line.invoke_void_f32_f32_f32_f32_obj(self.0, start_x, start_y, stop_x, stop_y, paint.as_paint().as_jobject())
 }
 
 let m_canvas__draw_lines : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Canvas", b"drawLines", b"([FLandroid/graphics/Paint;)V", false)
 /// Docs: <https://developer.android.com/reference/android/graphics/Canvas#drawLines(float[],%20android.graphics.Paint)>
 pub fn[T : IsPaint] Canvas::draw_lines(self : Canvas, pts : @JniRuntime.JFloatArray, paint : T) -> Unit {
-  let args = m_canvas__draw_lines.borrow_args(2)
-  let held0 = pts.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = paint.as_paint().as_jobject()
-  args.set_obj(1, held1)
-  m_canvas__draw_lines.invoke_void(self.0, args)
-  m_canvas__draw_lines.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_canvas__draw_lines.invoke_void_obj_obj(self.0, pts.as_jobject(), paint.as_paint().as_jobject())
 }
 
 let m_canvas__draw_lines_int_int_paint : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Canvas", b"drawLines", b"([FIILandroid/graphics/Paint;)V", false)
@@ -794,31 +759,14 @@ let m_canvas__draw_oval : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
 /// Draw the specified oval using the specified paint.
 /// Docs: <https://developer.android.com/reference/android/graphics/Canvas#drawOval(android.graphics.RectF,%20android.graphics.Paint)>
 pub fn[T0 : IsRectF, T1 : IsPaint] Canvas::draw_oval(self : Canvas, oval : T0, paint : T1) -> Unit {
-  let args = m_canvas__draw_oval.borrow_args(2)
-  let held0 = oval.as_rect_f().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = paint.as_paint().as_jobject()
-  args.set_obj(1, held1)
-  m_canvas__draw_oval.invoke_void(self.0, args)
-  m_canvas__draw_oval.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_canvas__draw_oval.invoke_void_obj_obj(self.0, oval.as_rect_f().as_jobject(), paint.as_paint().as_jobject())
 }
 
 let m_canvas__draw_oval_float_float_float_float_paint : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Canvas", b"drawOval", b"(FFFFLandroid/graphics/Paint;)V", false)
 /// Draw the specified oval using the specified paint.
 /// Docs: <https://developer.android.com/reference/android/graphics/Canvas#drawOval(float,%20float,%20float,%20float,%20android.graphics.Paint)>
 pub fn[T : IsPaint] Canvas::draw_oval_float_float_float_float_paint(self : Canvas, left : Float, top : Float, right : Float, bottom : Float, paint : T) -> Unit {
-  let args = m_canvas__draw_oval_float_float_float_float_paint.borrow_args(5)
-  args.set_f32(0, left)
-  args.set_f32(1, top)
-  args.set_f32(2, right)
-  args.set_f32(3, bottom)
-  let held4 = paint.as_paint().as_jobject()
-  args.set_obj(4, held4)
-  m_canvas__draw_oval_float_float_float_float_paint.invoke_void(self.0, args)
-  m_canvas__draw_oval_float_float_float_float_paint.release_args()
-  @JniRuntime.keepalive(held4)
+  m_canvas__draw_oval_float_float_float_float_paint.invoke_void_f32_f32_f32_f32_obj(self.0, left, top, right, bottom, paint.as_paint().as_jobject())
 }
 
 let m_canvas__draw_paint : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Canvas", b"drawPaint", b"(Landroid/graphics/Paint;)V", false)
@@ -884,15 +832,7 @@ let m_canvas__draw_path : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
 /// Draw the specified path using the specified paint.
 /// Docs: <https://developer.android.com/reference/android/graphics/Canvas#drawPath(android.graphics.Path,%20android.graphics.Paint)>
 pub fn[T0 : IsPath, T1 : IsPaint] Canvas::draw_path(self : Canvas, path : T0, paint : T1) -> Unit {
-  let args = m_canvas__draw_path.borrow_args(2)
-  let held0 = path.as_path().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = paint.as_paint().as_jobject()
-  args.set_obj(1, held1)
-  m_canvas__draw_path.invoke_void(self.0, args)
-  m_canvas__draw_path.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_canvas__draw_path.invoke_void_obj_obj(self.0, path.as_path().as_jobject(), paint.as_paint().as_jobject())
 }
 
 let m_canvas__draw_picture : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Canvas", b"drawPicture", b"(Landroid/graphics/Picture;)V", false)
@@ -906,30 +846,14 @@ let m_canvas__draw_picture_rect : @JniRuntime.MemberCell = @JniRuntime.MemberCel
 /// Draw the picture, stretched to fit into the dst rectangle.
 /// Docs: <https://developer.android.com/reference/android/graphics/Canvas#drawPicture(android.graphics.Picture,%20android.graphics.Rect)>
 pub fn[T0 : IsPicture, T1 : IsRect] Canvas::draw_picture_rect(self : Canvas, picture : T0, dst : T1) -> Unit {
-  let args = m_canvas__draw_picture_rect.borrow_args(2)
-  let held0 = picture.as_picture().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = dst.as_rect().as_jobject()
-  args.set_obj(1, held1)
-  m_canvas__draw_picture_rect.invoke_void(self.0, args)
-  m_canvas__draw_picture_rect.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_canvas__draw_picture_rect.invoke_void_obj_obj(self.0, picture.as_picture().as_jobject(), dst.as_rect().as_jobject())
 }
 
 let m_canvas__draw_picture_rect_f : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Canvas", b"drawPicture", b"(Landroid/graphics/Picture;Landroid/graphics/RectF;)V", false)
 /// Draw the picture, stretched to fit into the dst rectangle.
 /// Docs: <https://developer.android.com/reference/android/graphics/Canvas#drawPicture(android.graphics.Picture,%20android.graphics.RectF)>
 pub fn[T0 : IsPicture, T1 : IsRectF] Canvas::draw_picture_rect_f(self : Canvas, picture : T0, dst : T1) -> Unit {
-  let args = m_canvas__draw_picture_rect_f.borrow_args(2)
-  let held0 = picture.as_picture().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = dst.as_rect_f().as_jobject()
-  args.set_obj(1, held1)
-  m_canvas__draw_picture_rect_f.invoke_void(self.0, args)
-  m_canvas__draw_picture_rect_f.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_canvas__draw_picture_rect_f.invoke_void_obj_obj(self.0, picture.as_picture().as_jobject(), dst.as_rect_f().as_jobject())
 }
 
 let m_canvas__draw_point : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Canvas", b"drawPoint", b"(FFLandroid/graphics/Paint;)V", false)
@@ -950,15 +874,7 @@ let m_canvas__draw_points : @JniRuntime.MemberCell = @JniRuntime.MemberCell::mak
 /// Helper for drawPoints() that assumes you want to draw the entire array
 /// Docs: <https://developer.android.com/reference/android/graphics/Canvas#drawPoints(float[],%20android.graphics.Paint)>
 pub fn[T : IsPaint] Canvas::draw_points(self : Canvas, pts : @JniRuntime.JFloatArray, paint : T) -> Unit {
-  let args = m_canvas__draw_points.borrow_args(2)
-  let held0 = pts.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = paint.as_paint().as_jobject()
-  args.set_obj(1, held1)
-  m_canvas__draw_points.invoke_void(self.0, args)
-  m_canvas__draw_points.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_canvas__draw_points.invoke_void_obj_obj(self.0, pts.as_jobject(), paint.as_paint().as_jobject())
 }
 
 let m_canvas__draw_points_int_int_paint : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Canvas", b"drawPoints", b"([FIILandroid/graphics/Paint;)V", false)
@@ -1019,46 +935,21 @@ let m_canvas__draw_rect : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
 /// Draw the specified Rect using the specified Paint.
 /// Docs: <https://developer.android.com/reference/android/graphics/Canvas#drawRect(android.graphics.Rect,%20android.graphics.Paint)>
 pub fn[T0 : IsRect, T1 : IsPaint] Canvas::draw_rect(self : Canvas, r : T0, paint : T1) -> Unit {
-  let args = m_canvas__draw_rect.borrow_args(2)
-  let held0 = r.as_rect().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = paint.as_paint().as_jobject()
-  args.set_obj(1, held1)
-  m_canvas__draw_rect.invoke_void(self.0, args)
-  m_canvas__draw_rect.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_canvas__draw_rect.invoke_void_obj_obj(self.0, r.as_rect().as_jobject(), paint.as_paint().as_jobject())
 }
 
 let m_canvas__draw_rect_float_float_float_float_paint : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Canvas", b"drawRect", b"(FFFFLandroid/graphics/Paint;)V", false)
 /// Draw the specified Rect using the specified paint.
 /// Docs: <https://developer.android.com/reference/android/graphics/Canvas#drawRect(float,%20float,%20float,%20float,%20android.graphics.Paint)>
 pub fn[T : IsPaint] Canvas::draw_rect_float_float_float_float_paint(self : Canvas, left : Float, top : Float, right : Float, bottom : Float, paint : T) -> Unit {
-  let args = m_canvas__draw_rect_float_float_float_float_paint.borrow_args(5)
-  args.set_f32(0, left)
-  args.set_f32(1, top)
-  args.set_f32(2, right)
-  args.set_f32(3, bottom)
-  let held4 = paint.as_paint().as_jobject()
-  args.set_obj(4, held4)
-  m_canvas__draw_rect_float_float_float_float_paint.invoke_void(self.0, args)
-  m_canvas__draw_rect_float_float_float_float_paint.release_args()
-  @JniRuntime.keepalive(held4)
+  m_canvas__draw_rect_float_float_float_float_paint.invoke_void_f32_f32_f32_f32_obj(self.0, left, top, right, bottom, paint.as_paint().as_jobject())
 }
 
 let m_canvas__draw_rect_rect_f_paint : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Canvas", b"drawRect", b"(Landroid/graphics/RectF;Landroid/graphics/Paint;)V", false)
 /// Draw the specified Rect using the specified paint.
 /// Docs: <https://developer.android.com/reference/android/graphics/Canvas#drawRect(android.graphics.RectF,%20android.graphics.Paint)>
 pub fn[T0 : IsRectF, T1 : IsPaint] Canvas::draw_rect_rect_f_paint(self : Canvas, rect : T0, paint : T1) -> Unit {
-  let args = m_canvas__draw_rect_rect_f_paint.borrow_args(2)
-  let held0 = rect.as_rect_f().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = paint.as_paint().as_jobject()
-  args.set_obj(1, held1)
-  m_canvas__draw_rect_rect_f_paint.invoke_void(self.0, args)
-  m_canvas__draw_rect_rect_f_paint.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_canvas__draw_rect_rect_f_paint.invoke_void_obj_obj(self.0, rect.as_rect_f().as_jobject(), paint.as_paint().as_jobject())
 }
 
 let m_canvas__draw_render_node : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Canvas", b"drawRenderNode", b"(Landroid/graphics/RenderNode;)V", false)
@@ -1674,16 +1565,11 @@ let m_canvas__save_layer_alpha_ret_int : @JniRuntime.MemberCell = @JniRuntime.Me
 /// Convenience for `#saveLayer(RectF, Paint)` but instead of taking a entire Paint object it takes only the `alpha` parameter.
 /// Docs: <https://developer.android.com/reference/android/graphics/Canvas#saveLayerAlpha(android.graphics.RectF,%20int)>
 pub fn[T : IsRectF] Canvas::save_layer_alpha_ret_int(self : Canvas, bounds : T?, alpha : Int) -> Int {
-  let args = m_canvas__save_layer_alpha_ret_int.borrow_args(2)
   let held0 = match bounds {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_rect_f().as_jobject()
   }
-  args.set_obj(0, held0)
-  args.set_i32(1, alpha)
-  let value = m_canvas__save_layer_alpha_ret_int.invoke_i32(self.0, args)
-  m_canvas__save_layer_alpha_ret_int.release_args()
-  @JniRuntime.keepalive(held0)
+  let value = m_canvas__save_layer_alpha_ret_int.invoke_i32_obj_i32(self.0, held0, alpha)
   value
 }
 
@@ -1754,24 +1640,14 @@ let m_canvas__scale : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"an
 /// Preconcat the current matrix with the specified scale.
 /// Docs: <https://developer.android.com/reference/android/graphics/Canvas#scale(float,%20float)>
 pub fn Canvas::scale(self : Canvas, sx : Float, sy : Float) -> Unit {
-  let args = m_canvas__scale.borrow_args(2)
-  args.set_f32(0, sx)
-  args.set_f32(1, sy)
-  m_canvas__scale.invoke_void(self.0, args)
-  m_canvas__scale.release_args()
+  m_canvas__scale.invoke_void_f32_f32(self.0, sx, sy)
 }
 
 let m_canvas__scale_float_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Canvas", b"scale", b"(FFFF)V", false)
 /// Preconcat the current matrix with the specified scale.
 /// Docs: <https://developer.android.com/reference/android/graphics/Canvas#scale(float,%20float,%20float,%20float)>
 pub fn Canvas::scale_float_float(self : Canvas, sx : Float, sy : Float, px : Float, py : Float) -> Unit {
-  let args = m_canvas__scale_float_float.borrow_args(4)
-  args.set_f32(0, sx)
-  args.set_f32(1, sy)
-  args.set_f32(2, px)
-  args.set_f32(3, py)
-  m_canvas__scale_float_float.invoke_void(self.0, args)
-  m_canvas__scale_float_float.release_args()
+  m_canvas__scale_float_float.invoke_void_f32_f32_f32_f32(self.0, sx, sy, px, py)
 }
 
 let m_canvas__set_bitmap : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Canvas", b"setBitmap", b"(Landroid/graphics/Bitmap;)V", false)
@@ -1817,22 +1693,14 @@ let m_canvas__skew : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"and
 /// Preconcat the current matrix with the specified skew.
 /// Docs: <https://developer.android.com/reference/android/graphics/Canvas#skew(float,%20float)>
 pub fn Canvas::skew(self : Canvas, sx : Float, sy : Float) -> Unit {
-  let args = m_canvas__skew.borrow_args(2)
-  args.set_f32(0, sx)
-  args.set_f32(1, sy)
-  m_canvas__skew.invoke_void(self.0, args)
-  m_canvas__skew.release_args()
+  m_canvas__skew.invoke_void_f32_f32(self.0, sx, sy)
 }
 
 let m_canvas__translate : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Canvas", b"translate", b"(FF)V", false)
 /// Preconcat the current matrix with the specified translation
 /// Docs: <https://developer.android.com/reference/android/graphics/Canvas#translate(float,%20float)>
 pub fn Canvas::translate(self : Canvas, dx : Float, dy : Float) -> Unit {
-  let args = m_canvas__translate.borrow_args(2)
-  args.set_f32(0, dx)
-  args.set_f32(1, dy)
-  m_canvas__translate.invoke_void(self.0, args)
-  m_canvas__translate.release_args()
+  m_canvas__translate.invoke_void_f32_f32(self.0, dx, dy)
 }
 
 let m_canvas__width : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Canvas", b"getWidth", b"()I", false)

@@ -105,15 +105,7 @@ let m_optional_int__if_present_or_else : @JniRuntime.MemberCell = @JniRuntime.Me
 /// Docs: <https://developer.android.com/reference/java/util/OptionalInt#ifPresentOrElse(java.util.function.IntConsumer,%20java.lang.Runnable)>
 pub fn[T0 : @JavaUtilFunction.IsIntConsumer, T1 : @JavaLang.IsRunnable] OptionalInt::if_present_or_else(self : OptionalInt, action : T0, empty_action : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_optional_int__if_present_or_else.borrow_args(2)
-  let held0 = action.as_int_consumer().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = empty_action.as_runnable().as_jobject()
-  args.set_obj(1, held1)
-  m_optional_int__if_present_or_else.invoke_void(self.0, args)
-  m_optional_int__if_present_or_else.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_optional_int__if_present_or_else.invoke_void_obj_obj(self.0, action.as_int_consumer().as_jobject(), empty_action.as_runnable().as_jobject())
 }
 pub fn OptionalInt::if_present_or_else_available() -> Bool {
   @JniRuntime.api_available(33)

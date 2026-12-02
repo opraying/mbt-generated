@@ -544,15 +544,7 @@ let m_custom_tabs_intent__launch_url : @JniRuntime.MemberCell = @JniRuntime.Memb
 /// Convenience method to launch a Custom Tabs Activity.
 /// Docs: <https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent#launchUrl(android.content.Context,%20android.net.Uri)>
 pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidNet.IsUri] CustomTabsIntent::launch_url(self : CustomTabsIntent, context : T0, url : T1) -> Unit {
-  let args = m_custom_tabs_intent__launch_url.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = url.as_uri().as_jobject()
-  args.set_obj(1, held1)
-  m_custom_tabs_intent__launch_url.invoke_void(self.0, args)
-  m_custom_tabs_intent__launch_url.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_custom_tabs_intent__launch_url.invoke_void_obj_obj(self.0, context.as_context().as_jobject(), url.as_uri().as_jobject())
 }
 
 let m_custom_tabs_intent__max_toolbar_items : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/browser/customtabs/CustomTabsIntent", b"getMaxToolbarItems", b"()I", true)

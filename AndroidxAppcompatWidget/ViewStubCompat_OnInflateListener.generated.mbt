@@ -61,15 +61,7 @@ let m_view_stub_compat_on_inflate_listener__on_inflate : @JniRuntime.MemberCell 
 /// Invoked after a ViewStub successfully inflated its layout resource.
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/ViewStubCompat.OnInflateListener#onInflate(androidx.appcompat.widget.ViewStubCompat,%20android.view.View)>
 pub fn[T0 : IsViewStubCompat, T1 : @AndroidView.IsView] ViewStubCompat_OnInflateListener::on_inflate(self : ViewStubCompat_OnInflateListener, stub : T0, inflated : T1) -> Unit {
-  let args = m_view_stub_compat_on_inflate_listener__on_inflate.borrow_args(2)
-  let held0 = stub.as_view_stub_compat().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = inflated.as_view().as_jobject()
-  args.set_obj(1, held1)
-  m_view_stub_compat_on_inflate_listener__on_inflate.invoke_void(self.0, args)
-  m_view_stub_compat_on_inflate_listener__on_inflate.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_view_stub_compat_on_inflate_listener__on_inflate.invoke_void_obj_obj(self.0, stub.as_view_stub_compat().as_jobject(), inflated.as_view().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] ViewStubCompat_OnInflateListener::cast(obj : T) -> ViewStubCompat_OnInflateListener? {

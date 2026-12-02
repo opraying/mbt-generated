@@ -119,11 +119,7 @@ let m_hardware_properties_manager__get_device_temperatures : @JniRuntime.MemberC
 /// Return an array of device temperatures in Celsius.
 /// Docs: <https://developer.android.com/reference/android/os/HardwarePropertiesManager#getDeviceTemperatures(int,%20int)>
 pub fn HardwarePropertiesManager::get_device_temperatures(self : HardwarePropertiesManager, type_ : Int, source : Int) -> @JniRuntime.JFloatArray {
-  let args = m_hardware_properties_manager__get_device_temperatures.borrow_args(2)
-  args.set_i32(0, type_)
-  args.set_i32(1, source)
-  let value = m_hardware_properties_manager__get_device_temperatures.invoke_obj(self.0, args)
-  m_hardware_properties_manager__get_device_temperatures.release_args()
+  let value = m_hardware_properties_manager__get_device_temperatures.invoke_obj_i32_i32(self.0, type_, source)
   match value {
     None => {
       @JniRuntime.abort_null()

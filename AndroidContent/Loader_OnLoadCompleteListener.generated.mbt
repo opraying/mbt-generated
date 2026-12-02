@@ -63,15 +63,7 @@ let m_loader_on_load_complete_listener__on_load_complete : @JniRuntime.MemberCel
 /// signature: (Landroid/content/Loader<TD;>;TD;)V
 /// Docs: <https://developer.android.com/reference/android/content/Loader.OnLoadCompleteListener#onLoadComplete(android.content.Loader,%20java.lang.Object)>
 pub fn[D : @JniRuntime.JavaObject, T : IsLoader] Loader_OnLoadCompleteListener::on_load_complete(self : Loader_OnLoadCompleteListener[D], loader : T, data : D) -> Unit {
-  let args = m_loader_on_load_complete_listener__on_load_complete.borrow_args(2)
-  let held0 = loader.as_loader().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = data.as_jobject()
-  args.set_obj(1, held1)
-  m_loader_on_load_complete_listener__on_load_complete.invoke_void(self.0, args)
-  m_loader_on_load_complete_listener__on_load_complete.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_loader_on_load_complete_listener__on_load_complete.invoke_void_obj_obj(self.0, loader.as_loader().as_jobject(), data.as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject, D] Loader_OnLoadCompleteListener::cast(obj : T) -> Loader_OnLoadCompleteListener[D]? {

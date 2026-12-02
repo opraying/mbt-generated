@@ -82,15 +82,7 @@ let m_web_message_port__set_web_message_callback_handler : @JniRuntime.MemberCel
 /// Sets a callback to receive message events on the handler that is provided by the application.
 /// Docs: <https://developer.android.com/reference/android/webkit/WebMessagePort#setWebMessageCallback(android.webkit.WebMessagePort.WebMessageCallback,%20android.os.Handler)>
 pub fn[T0 : IsWebMessagePort_WebMessageCallback, T1 : @AndroidOs.IsHandler] WebMessagePort::set_web_message_callback_handler(self : WebMessagePort, callback : T0, handler : T1) -> Unit {
-  let args = m_web_message_port__set_web_message_callback_handler.borrow_args(2)
-  let held0 = callback.as_web_message_port_web_message_callback().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = handler.as_handler().as_jobject()
-  args.set_obj(1, held1)
-  m_web_message_port__set_web_message_callback_handler.invoke_void(self.0, args)
-  m_web_message_port__set_web_message_callback_handler.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_web_message_port__set_web_message_callback_handler.invoke_void_obj_obj(self.0, callback.as_web_message_port_web_message_callback().as_jobject(), handler.as_handler().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] WebMessagePort::cast(obj : T) -> WebMessagePort? {

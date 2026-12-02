@@ -171,15 +171,7 @@ let m_matrix__map_points_array_float : @JniRuntime.MemberCell = @JniRuntime.Memb
 /// Apply this matrix to the array of 2D points specified by src, and write the transformed points into the array of points specified by dst.
 /// Docs: <https://developer.android.com/reference/android/graphics/Matrix#mapPoints(float[],%20float[])>
 pub fn Matrix::map_points_array_float(self : Matrix, dst : @JniRuntime.JFloatArray, src : @JniRuntime.JFloatArray) -> Unit {
-  let args = m_matrix__map_points_array_float.borrow_args(2)
-  let held0 = dst.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = src.as_jobject()
-  args.set_obj(1, held1)
-  m_matrix__map_points_array_float.invoke_void(self.0, args)
-  m_matrix__map_points_array_float.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_matrix__map_points_array_float.invoke_void_obj_obj(self.0, dst.as_jobject(), src.as_jobject())
 }
 
 let m_matrix__map_points_int_array_float_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Matrix", b"mapPoints", b"([FI[FII)V", false)
@@ -246,15 +238,7 @@ let m_matrix__map_vectors_array_float : @JniRuntime.MemberCell = @JniRuntime.Mem
 /// Apply this matrix to the array of 2D vectors specified by src, and write the transformed vectors into the array of vectors specified by dst.
 /// Docs: <https://developer.android.com/reference/android/graphics/Matrix#mapVectors(float[],%20float[])>
 pub fn Matrix::map_vectors_array_float(self : Matrix, dst : @JniRuntime.JFloatArray, src : @JniRuntime.JFloatArray) -> Unit {
-  let args = m_matrix__map_vectors_array_float.borrow_args(2)
-  let held0 = dst.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = src.as_jobject()
-  args.set_obj(1, held1)
-  m_matrix__map_vectors_array_float.invoke_void(self.0, args)
-  m_matrix__map_vectors_array_float.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_matrix__map_vectors_array_float.invoke_void_obj_obj(self.0, dst.as_jobject(), src.as_jobject())
 }
 
 let m_matrix__map_vectors_int_array_float_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Matrix", b"mapVectors", b"([FI[FII)V", false)
@@ -594,83 +578,49 @@ let m_matrix__set_scale : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
 /// Set the matrix to scale by sx and sy.
 /// Docs: <https://developer.android.com/reference/android/graphics/Matrix#setScale(float,%20float)>
 pub fn Matrix::set_scale(self : Matrix, sx : Float, sy : Float) -> Unit {
-  let args = m_matrix__set_scale.borrow_args(2)
-  args.set_f32(0, sx)
-  args.set_f32(1, sy)
-  m_matrix__set_scale.invoke_void(self.0, args)
-  m_matrix__set_scale.release_args()
+  m_matrix__set_scale.invoke_void_f32_f32(self.0, sx, sy)
 }
 
 let m_matrix__set_scale_float_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Matrix", b"setScale", b"(FFFF)V", false)
 /// Set the matrix to scale by sx and sy, with a pivot point at (px, py).
 /// Docs: <https://developer.android.com/reference/android/graphics/Matrix#setScale(float,%20float,%20float,%20float)>
 pub fn Matrix::set_scale_float_float(self : Matrix, sx : Float, sy : Float, px : Float, py : Float) -> Unit {
-  let args = m_matrix__set_scale_float_float.borrow_args(4)
-  args.set_f32(0, sx)
-  args.set_f32(1, sy)
-  args.set_f32(2, px)
-  args.set_f32(3, py)
-  m_matrix__set_scale_float_float.invoke_void(self.0, args)
-  m_matrix__set_scale_float_float.release_args()
+  m_matrix__set_scale_float_float.invoke_void_f32_f32_f32_f32(self.0, sx, sy, px, py)
 }
 
 let m_matrix__set_sin_cos : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Matrix", b"setSinCos", b"(FF)V", false)
 /// Set the matrix to rotate by the specified sine and cosine values.
 /// Docs: <https://developer.android.com/reference/android/graphics/Matrix#setSinCos(float,%20float)>
 pub fn Matrix::set_sin_cos(self : Matrix, sin_value : Float, cos_value : Float) -> Unit {
-  let args = m_matrix__set_sin_cos.borrow_args(2)
-  args.set_f32(0, sin_value)
-  args.set_f32(1, cos_value)
-  m_matrix__set_sin_cos.invoke_void(self.0, args)
-  m_matrix__set_sin_cos.release_args()
+  m_matrix__set_sin_cos.invoke_void_f32_f32(self.0, sin_value, cos_value)
 }
 
 let m_matrix__set_sin_cos_float_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Matrix", b"setSinCos", b"(FFFF)V", false)
 /// Set the matrix to rotate by the specified sine and cosine values, with a pivot point at (px, py).
 /// Docs: <https://developer.android.com/reference/android/graphics/Matrix#setSinCos(float,%20float,%20float,%20float)>
 pub fn Matrix::set_sin_cos_float_float(self : Matrix, sin_value : Float, cos_value : Float, px : Float, py : Float) -> Unit {
-  let args = m_matrix__set_sin_cos_float_float.borrow_args(4)
-  args.set_f32(0, sin_value)
-  args.set_f32(1, cos_value)
-  args.set_f32(2, px)
-  args.set_f32(3, py)
-  m_matrix__set_sin_cos_float_float.invoke_void(self.0, args)
-  m_matrix__set_sin_cos_float_float.release_args()
+  m_matrix__set_sin_cos_float_float.invoke_void_f32_f32_f32_f32(self.0, sin_value, cos_value, px, py)
 }
 
 let m_matrix__set_skew : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Matrix", b"setSkew", b"(FF)V", false)
 /// Set the matrix to skew by sx and sy.
 /// Docs: <https://developer.android.com/reference/android/graphics/Matrix#setSkew(float,%20float)>
 pub fn Matrix::set_skew(self : Matrix, kx : Float, ky : Float) -> Unit {
-  let args = m_matrix__set_skew.borrow_args(2)
-  args.set_f32(0, kx)
-  args.set_f32(1, ky)
-  m_matrix__set_skew.invoke_void(self.0, args)
-  m_matrix__set_skew.release_args()
+  m_matrix__set_skew.invoke_void_f32_f32(self.0, kx, ky)
 }
 
 let m_matrix__set_skew_float_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Matrix", b"setSkew", b"(FFFF)V", false)
 /// Set the matrix to skew by sx and sy, with a pivot point at (px, py).
 /// Docs: <https://developer.android.com/reference/android/graphics/Matrix#setSkew(float,%20float,%20float,%20float)>
 pub fn Matrix::set_skew_float_float(self : Matrix, kx : Float, ky : Float, px : Float, py : Float) -> Unit {
-  let args = m_matrix__set_skew_float_float.borrow_args(4)
-  args.set_f32(0, kx)
-  args.set_f32(1, ky)
-  args.set_f32(2, px)
-  args.set_f32(3, py)
-  m_matrix__set_skew_float_float.invoke_void(self.0, args)
-  m_matrix__set_skew_float_float.release_args()
+  m_matrix__set_skew_float_float.invoke_void_f32_f32_f32_f32(self.0, kx, ky, px, py)
 }
 
 let m_matrix__set_translate : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Matrix", b"setTranslate", b"(FF)V", false)
 /// Set the matrix to translate by (dx, dy).
 /// Docs: <https://developer.android.com/reference/android/graphics/Matrix#setTranslate(float,%20float)>
 pub fn Matrix::set_translate(self : Matrix, dx : Float, dy : Float) -> Unit {
-  let args = m_matrix__set_translate.borrow_args(2)
-  args.set_f32(0, dx)
-  args.set_f32(1, dy)
-  m_matrix__set_translate.invoke_void(self.0, args)
-  m_matrix__set_translate.release_args()
+  m_matrix__set_translate.invoke_void_f32_f32(self.0, dx, dy)
 }
 
 let m_matrix__set_values : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Matrix", b"setValues", b"([F)V", false)

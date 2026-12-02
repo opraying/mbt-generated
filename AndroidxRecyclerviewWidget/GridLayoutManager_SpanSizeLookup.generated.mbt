@@ -61,11 +61,7 @@ let m_grid_layout_manager_span_size_lookup__get_span_group_index : @JniRuntime.M
 /// Returns the index of the group this position belongs.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/GridLayoutManager.SpanSizeLookup#getSpanGroupIndex(int,%20int)>
 pub fn GridLayoutManager_SpanSizeLookup::get_span_group_index(self : GridLayoutManager_SpanSizeLookup, adapter_position : Int, span_count : Int) -> Int {
-  let args = m_grid_layout_manager_span_size_lookup__get_span_group_index.borrow_args(2)
-  args.set_i32(0, adapter_position)
-  args.set_i32(1, span_count)
-  let value = m_grid_layout_manager_span_size_lookup__get_span_group_index.invoke_i32(self.0, args)
-  m_grid_layout_manager_span_size_lookup__get_span_group_index.release_args()
+  let value = m_grid_layout_manager_span_size_lookup__get_span_group_index.invoke_i32_i32_i32(self.0, adapter_position, span_count)
   value
 }
 
@@ -73,11 +69,7 @@ let m_grid_layout_manager_span_size_lookup__get_span_index : @JniRuntime.MemberC
 /// Returns the final span index of the provided position.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/GridLayoutManager.SpanSizeLookup#getSpanIndex(int,%20int)>
 pub fn GridLayoutManager_SpanSizeLookup::get_span_index(self : GridLayoutManager_SpanSizeLookup, position : Int, span_count : Int) -> Int {
-  let args = m_grid_layout_manager_span_size_lookup__get_span_index.borrow_args(2)
-  args.set_i32(0, position)
-  args.set_i32(1, span_count)
-  let value = m_grid_layout_manager_span_size_lookup__get_span_index.invoke_i32(self.0, args)
-  m_grid_layout_manager_span_size_lookup__get_span_index.release_args()
+  let value = m_grid_layout_manager_span_size_lookup__get_span_index.invoke_i32_i32_i32(self.0, position, span_count)
   value
 }
 

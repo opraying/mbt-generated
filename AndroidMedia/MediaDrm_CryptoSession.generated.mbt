@@ -111,15 +111,7 @@ let m_media_drm_crypto_session__sign : @JniRuntime.MemberCell = @JniRuntime.Memb
 /// Sign data using the CryptoSessions's mac algorithm.
 /// Docs: <https://developer.android.com/reference/android/media/MediaDrm.CryptoSession#sign(byte[],%20byte[])>
 pub fn MediaDrm_CryptoSession::sign(self : MediaDrm_CryptoSession, keyid : @JniRuntime.JByteArray, message : @JniRuntime.JByteArray) -> @JniRuntime.JByteArray {
-  let args = m_media_drm_crypto_session__sign.borrow_args(2)
-  let held0 = keyid.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = message.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_media_drm_crypto_session__sign.invoke_obj(self.0, args)
-  m_media_drm_crypto_session__sign.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_media_drm_crypto_session__sign.invoke_obj_obj_obj(self.0, keyid.as_jobject(), message.as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()

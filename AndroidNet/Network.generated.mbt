@@ -200,15 +200,7 @@ let m_network__open_connection_proxy : @JniRuntime.MemberCell = @JniRuntime.Memb
 /// Opens the specified `URL` on this `Network`, such that all traffic will be sent on this Network.
 /// Docs: <https://developer.android.com/reference/android/net/Network#openConnection(java.net.URL,%20java.net.Proxy)>
 pub fn[T0 : @JavaNet.IsURL, T1 : @JavaNet.IsProxy] Network::open_connection_proxy(self : Network, url : T0, proxy : T1) -> @JavaNet.URLConnection? raise @JniRuntime.JniError {
-  let args = m_network__open_connection_proxy.borrow_args(2)
-  let held0 = url.as_url().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = proxy.as_proxy().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_network__open_connection_proxy.invoke_obj(self.0, args)
-  m_network__open_connection_proxy.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_network__open_connection_proxy.invoke_obj_obj_obj(self.0, url.as_url().as_jobject(), proxy.as_proxy().as_jobject())
   @JniRuntime.check_jni()
   match value {
     None => None
@@ -237,13 +229,7 @@ pub fn Network::to_string_(self : Network) -> String? {
 let m_network__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/net/Network", b"writeToParcel", b"(Landroid/os/Parcel;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/net/Network#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] Network::write_to_parcel(self : Network, dest : T, flags : Int) -> Unit {
-  let args = m_network__write_to_parcel.borrow_args(2)
-  let held0 = dest.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_network__write_to_parcel.invoke_void(self.0, args)
-  m_network__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_network__write_to_parcel.invoke_void_obj_i32(self.0, dest.as_parcel().as_jobject(), flags)
 }
 
 pub fn[T : @JniRuntime.JavaObject] Network::cast(obj : T) -> Network? {

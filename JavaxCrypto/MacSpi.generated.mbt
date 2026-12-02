@@ -87,15 +87,7 @@ pub fn MacSpi::engine_get_mac_length(self : MacSpi) -> Int {
 let m_mac_spi__engine_init : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"javax/crypto/MacSpi", b"engineInit", b"(Ljava/security/Key;Ljava/security/spec/AlgorithmParameterSpec;)V", false)
 /// Docs: <https://developer.android.com/reference/javax/crypto/MacSpi#engineInit(java.security.Key,%20java.security.spec.AlgorithmParameterSpec)>
 pub fn[T0 : @JavaSecurity.IsKey, T1 : @JavaSecuritySpec.IsAlgorithmParameterSpec] MacSpi::engine_init(self : MacSpi, arg0 : T0, arg1 : T1) -> Unit raise @JniRuntime.JniError {
-  let args = m_mac_spi__engine_init.borrow_args(2)
-  let held0 = arg0.as_key().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = arg1.as_algorithm_parameter_spec().as_jobject()
-  args.set_obj(1, held1)
-  m_mac_spi__engine_init.invoke_void(self.0, args)
-  m_mac_spi__engine_init.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_mac_spi__engine_init.invoke_void_obj_obj(self.0, arg0.as_key().as_jobject(), arg1.as_algorithm_parameter_spec().as_jobject())
   @JniRuntime.check_jni()
 }
 
@@ -114,14 +106,7 @@ pub fn[T : @JavaNio.IsByteBuffer] MacSpi::engine_update(self : MacSpi, input : T
 let m_mac_spi__engine_update_array_byte_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"javax/crypto/MacSpi", b"engineUpdate", b"([BII)V", false)
 /// Docs: <https://developer.android.com/reference/javax/crypto/MacSpi#engineUpdate(byte[],%20int,%20int)>
 pub fn MacSpi::engine_update_array_byte_int_int(self : MacSpi, arg0 : @JniRuntime.JByteArray, arg1 : Int, arg2 : Int) -> Unit {
-  let args = m_mac_spi__engine_update_array_byte_int_int.borrow_args(3)
-  let held0 = arg0.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, arg1)
-  args.set_i32(2, arg2)
-  m_mac_spi__engine_update_array_byte_int_int.invoke_void(self.0, args)
-  m_mac_spi__engine_update_array_byte_int_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_mac_spi__engine_update_array_byte_int_int.invoke_void_obj_i32_i32(self.0, arg0.as_jobject(), arg1, arg2)
 }
 
 let m_mac_spi__engine_update_byte : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"javax/crypto/MacSpi", b"engineUpdate", b"(B)V", false)

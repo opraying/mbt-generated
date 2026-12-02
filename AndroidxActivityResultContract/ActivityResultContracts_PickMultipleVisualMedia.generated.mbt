@@ -78,15 +78,7 @@ pub fn ActivityResultContracts_PickMultipleVisualMedia::get_companion() -> Activ
 let m_activity_result_contracts_pick_multiple_visual_media__create_intent : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/activity/result/contract/ActivityResultContracts$PickMultipleVisualMedia", b"createIntent", b"(Landroid/content/Context;Landroidx/activity/result/PickVisualMediaRequest;)Landroid/content/Intent;", false)
 /// Docs: <https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContracts.PickMultipleVisualMedia#createIntent(android.content.Context,%20androidx.activity.result.PickVisualMediaRequest)>
 pub fn[T : @AndroidContent.IsContext] ActivityResultContracts_PickMultipleVisualMedia::create_intent(self : ActivityResultContracts_PickMultipleVisualMedia, context : T, input : @JniRuntime.JObject) -> @AndroidContent.Intent {
-  let args = m_activity_result_contracts_pick_multiple_visual_media__create_intent.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = input.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_activity_result_contracts_pick_multiple_visual_media__create_intent.invoke_obj(self.0, args)
-  m_activity_result_contracts_pick_multiple_visual_media__create_intent.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_activity_result_contracts_pick_multiple_visual_media__create_intent.invoke_obj_obj_obj(self.0, context.as_context().as_jobject(), input.as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -100,15 +92,7 @@ let m_activity_result_contracts_pick_multiple_visual_media__get_synchronous_resu
 /// signature: (Landroid/content/Context;Landroidx/activity/result/PickVisualMediaRequest;)Landroidx/activity/result/contract/ActivityResultContract$SynchronousResult<Ljava/util/List<Landroid/net/Uri;>;>;
 /// Docs: <https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContracts.PickMultipleVisualMedia#getSynchronousResult(android.content.Context,%20androidx.activity.result.PickVisualMediaRequest)>
 pub fn[T : @AndroidContent.IsContext] ActivityResultContracts_PickMultipleVisualMedia::get_synchronous_result(self : ActivityResultContracts_PickMultipleVisualMedia, context : T, input : @JniRuntime.JObject) -> ActivityResultContract_SynchronousResult[@JavaUtil.List[@AndroidNet.Uri]]? {
-  let args = m_activity_result_contracts_pick_multiple_visual_media__get_synchronous_result.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = input.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_activity_result_contracts_pick_multiple_visual_media__get_synchronous_result.invoke_obj(self.0, args)
-  m_activity_result_contracts_pick_multiple_visual_media__get_synchronous_result.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_activity_result_contracts_pick_multiple_visual_media__get_synchronous_result.invoke_obj_obj_obj(self.0, context.as_context().as_jobject(), input.as_jobject())
   match value {
     None => None
     Some(obj) => Some(ActivityResultContract_SynchronousResult::from_jobject(obj))
@@ -145,16 +129,11 @@ let m_activity_result_contracts_pick_multiple_visual_media__parse_result : @JniR
 /// signature: (ILandroid/content/Intent;)Ljava/util/List<Landroid/net/Uri;>;
 /// Docs: <https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContracts.PickMultipleVisualMedia#parseResult(int,%20android.content.Intent)>
 pub fn[T : @AndroidContent.IsIntent] ActivityResultContracts_PickMultipleVisualMedia::parse_result(self : ActivityResultContracts_PickMultipleVisualMedia, result_code : Int, intent : T?) -> @JavaUtil.List[@AndroidNet.Uri] {
-  let args = m_activity_result_contracts_pick_multiple_visual_media__parse_result.borrow_args(2)
-  args.set_i32(0, result_code)
   let held1 = match intent {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_intent().as_jobject()
   }
-  args.set_obj(1, held1)
-  let value = m_activity_result_contracts_pick_multiple_visual_media__parse_result.invoke_obj(self.0, args)
-  m_activity_result_contracts_pick_multiple_visual_media__parse_result.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_activity_result_contracts_pick_multiple_visual_media__parse_result.invoke_obj_i32_obj(self.0, result_code, held1)
   match value {
     None => {
       @JniRuntime.abort_null()

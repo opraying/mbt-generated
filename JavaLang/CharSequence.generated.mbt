@@ -139,11 +139,7 @@ let m_char_sequence__sub_sequence : @JniRuntime.MemberCell = @JniRuntime.MemberC
 /// Returns a `CharSequence` that is a subsequence of this sequence.
 /// Docs: <https://developer.android.com/reference/java/lang/CharSequence#subSequence(int,%20int)>
 pub fn CharSequence::sub_sequence(self : CharSequence, start : Int, end : Int) -> CharSequence {
-  let args = m_char_sequence__sub_sequence.borrow_args(2)
-  args.set_i32(0, start)
-  args.set_i32(1, end)
-  let value = m_char_sequence__sub_sequence.invoke_obj(self.0, args)
-  m_char_sequence__sub_sequence.release_args()
+  let value = m_char_sequence__sub_sequence.invoke_obj_i32_i32(self.0, start, end)
   match value {
     None => {
       @JniRuntime.abort_null()

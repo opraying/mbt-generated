@@ -82,15 +82,7 @@ let m_cloud_media_provider__attach_info : @JniRuntime.MemberCell = @JniRuntime.M
 /// Docs: <https://developer.android.com/reference/android/provider/CloudMediaProvider#attachInfo(android.content.Context,%20android.content.pm.ProviderInfo)>
 pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidContentPm.IsProviderInfo] CloudMediaProvider::attach_info(self : CloudMediaProvider, context : T0, info : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_cloud_media_provider__attach_info.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = info.as_provider_info().as_jobject()
-  args.set_obj(1, held1)
-  m_cloud_media_provider__attach_info.invoke_void(self.0, args)
-  m_cloud_media_provider__attach_info.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_cloud_media_provider__attach_info.invoke_void_obj_obj(self.0, context.as_context().as_jobject(), info.as_provider_info().as_jobject())
 }
 pub fn CloudMediaProvider::attach_info_available() -> Bool {
   @JniRuntime.api_available(33)
@@ -196,15 +188,7 @@ let m_cloud_media_provider__insert_ret_uri : @JniRuntime.MemberCell = @JniRuntim
 /// Docs: <https://developer.android.com/reference/android/provider/CloudMediaProvider#insert(android.net.Uri,%20android.content.ContentValues)>
 pub fn[T0 : @AndroidNet.IsUri, T1 : @AndroidContent.IsContentValues] CloudMediaProvider::insert_ret_uri(self : CloudMediaProvider, uri : T0, values : T1) -> @AndroidNet.Uri raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_cloud_media_provider__insert_ret_uri.borrow_args(2)
-  let held0 = uri.as_uri().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = values.as_content_values().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_cloud_media_provider__insert_ret_uri.invoke_obj(self.0, args)
-  m_cloud_media_provider__insert_ret_uri.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_cloud_media_provider__insert_ret_uri.invoke_obj_obj_obj(self.0, uri.as_uri().as_jobject(), values.as_content_values().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -241,15 +225,7 @@ let m_cloud_media_provider__on_create_cloud_media_surface_controller : @JniRunti
 /// Docs: <https://developer.android.com/reference/android/provider/CloudMediaProvider#onCreateCloudMediaSurfaceController(android.os.Bundle,%20android.provider.CloudMediaProvider.CloudMediaSurfaceStateChangedCallback)>
 pub fn[T0 : @AndroidOs.IsBundle, T1 : IsCloudMediaProvider_CloudMediaSurfaceStateChangedCallback] CloudMediaProvider::on_create_cloud_media_surface_controller(self : CloudMediaProvider, config : T0, callback : T1) -> CloudMediaProvider_CloudMediaSurfaceController? raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_cloud_media_provider__on_create_cloud_media_surface_controller.borrow_args(2)
-  let held0 = config.as_bundle().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = callback.as_cloud_media_provider_cloud_media_surface_state_changed_callback().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_cloud_media_provider__on_create_cloud_media_surface_controller.invoke_obj(self.0, args)
-  m_cloud_media_provider__on_create_cloud_media_surface_controller.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_cloud_media_provider__on_create_cloud_media_surface_controller.invoke_obj_obj_obj(self.0, config.as_bundle().as_jobject(), callback.as_cloud_media_provider_cloud_media_surface_state_changed_callback().as_jobject())
   match value {
     None => None
     Some(obj) => Some(CloudMediaProvider_CloudMediaSurfaceController::from_jobject(obj))

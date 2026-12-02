@@ -80,15 +80,7 @@ let m_nine_patch__draw : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b
 /// Draws the NinePatch.
 /// Docs: <https://developer.android.com/reference/android/graphics/NinePatch#draw(android.graphics.Canvas,%20android.graphics.Rect)>
 pub fn[T0 : IsCanvas, T1 : IsRect] NinePatch::draw(self : NinePatch, canvas : T0, location : T1) -> Unit {
-  let args = m_nine_patch__draw.borrow_args(2)
-  let held0 = canvas.as_canvas().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = location.as_rect().as_jobject()
-  args.set_obj(1, held1)
-  m_nine_patch__draw.invoke_void(self.0, args)
-  m_nine_patch__draw.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_nine_patch__draw.invoke_void_obj_obj(self.0, canvas.as_canvas().as_jobject(), location.as_rect().as_jobject())
 }
 
 let m_nine_patch__draw_paint : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/NinePatch", b"draw", b"(Landroid/graphics/Canvas;Landroid/graphics/Rect;Landroid/graphics/Paint;)V", false)
@@ -113,15 +105,7 @@ let m_nine_patch__draw_rect_f : @JniRuntime.MemberCell = @JniRuntime.MemberCell:
 /// Draws the NinePatch.
 /// Docs: <https://developer.android.com/reference/android/graphics/NinePatch#draw(android.graphics.Canvas,%20android.graphics.RectF)>
 pub fn[T0 : IsCanvas, T1 : IsRectF] NinePatch::draw_rect_f(self : NinePatch, canvas : T0, location : T1) -> Unit {
-  let args = m_nine_patch__draw_rect_f.borrow_args(2)
-  let held0 = canvas.as_canvas().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = location.as_rect_f().as_jobject()
-  args.set_obj(1, held1)
-  m_nine_patch__draw_rect_f.invoke_void(self.0, args)
-  m_nine_patch__draw_rect_f.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_nine_patch__draw_rect_f.invoke_void_obj_obj(self.0, canvas.as_canvas().as_jobject(), location.as_rect_f().as_jobject())
 }
 
 let m_nine_patch__finalize : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/NinePatch", b"finalize", b"()V", false)

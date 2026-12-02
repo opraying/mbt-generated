@@ -84,15 +84,7 @@ pub fn[T : IsSavedStateHandlesProvider] SavedStateHandleAttacher::new(provider :
 let m_saved_state_handle_attacher__on_state_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/lifecycle/SavedStateHandleAttacher", b"onStateChanged", b"(Landroidx/lifecycle/LifecycleOwner;Landroidx/lifecycle/Lifecycle$Event;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/lifecycle/SavedStateHandleAttacher#onStateChanged(androidx.lifecycle.LifecycleOwner,%20androidx.lifecycle.Lifecycle.Event)>
 pub fn[T0 : IsLifecycleOwner, T1 : IsLifecycle_Event] SavedStateHandleAttacher::on_state_changed(self : SavedStateHandleAttacher, source : T0, event : T1) -> Unit {
-  let args = m_saved_state_handle_attacher__on_state_changed.borrow_args(2)
-  let held0 = source.as_lifecycle_owner().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = event.as_lifecycle_event().as_jobject()
-  args.set_obj(1, held1)
-  m_saved_state_handle_attacher__on_state_changed.invoke_void(self.0, args)
-  m_saved_state_handle_attacher__on_state_changed.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_saved_state_handle_attacher__on_state_changed.invoke_void_obj_obj(self.0, source.as_lifecycle_owner().as_jobject(), event.as_lifecycle_event().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] SavedStateHandleAttacher::cast(obj : T) -> SavedStateHandleAttacher? {

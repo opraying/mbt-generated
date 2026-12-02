@@ -206,13 +206,7 @@ let m_double_buffer__get_int_array_double : @JniRuntime.MemberCell = @JniRuntime
 /// Docs: <https://developer.android.com/reference/java/nio/DoubleBuffer#get(int,%20double[])>
 pub fn DoubleBuffer::get_int_array_double(self : DoubleBuffer, index : Int, dst : @JniRuntime.JDoubleArray) -> DoubleBuffer? raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_double_buffer__get_int_array_double.borrow_args(2)
-  args.set_i32(0, index)
-  let held1 = dst.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_double_buffer__get_int_array_double.invoke_obj(self.0, args)
-  m_double_buffer__get_int_array_double.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_double_buffer__get_int_array_double.invoke_obj_i32_obj(self.0, index, dst.as_jobject())
   match value {
     None => None
     Some(obj) => Some(DoubleBuffer::from_jobject(obj))
@@ -373,13 +367,7 @@ let m_double_buffer__put_int_array_double : @JniRuntime.MemberCell = @JniRuntime
 /// Docs: <https://developer.android.com/reference/java/nio/DoubleBuffer#put(int,%20double[])>
 pub fn DoubleBuffer::put_int_array_double(self : DoubleBuffer, index : Int, src : @JniRuntime.JDoubleArray) -> DoubleBuffer? raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_double_buffer__put_int_array_double.borrow_args(2)
-  args.set_i32(0, index)
-  let held1 = src.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_double_buffer__put_int_array_double.invoke_obj(self.0, args)
-  m_double_buffer__put_int_array_double.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_double_buffer__put_int_array_double.invoke_obj_i32_obj(self.0, index, src.as_jobject())
   match value {
     None => None
     Some(obj) => Some(DoubleBuffer::from_jobject(obj))
@@ -484,11 +472,7 @@ let m_double_buffer__slice_int_int : @JniRuntime.MemberCell = @JniRuntime.Member
 /// Docs: <https://developer.android.com/reference/java/nio/DoubleBuffer#slice(int,%20int)>
 pub fn DoubleBuffer::slice_int_int(self : DoubleBuffer, arg0 : Int, arg1 : Int) -> DoubleBuffer? raise @JniRuntime.JniError {
   @JniRuntime.require_api(34)
-  let args = m_double_buffer__slice_int_int.borrow_args(2)
-  args.set_i32(0, arg0)
-  args.set_i32(1, arg1)
-  let value = m_double_buffer__slice_int_int.invoke_obj(self.0, args)
-  m_double_buffer__slice_int_int.release_args()
+  let value = m_double_buffer__slice_int_int.invoke_obj_i32_i32(self.0, arg0, arg1)
   match value {
     None => None
     Some(obj) => Some(DoubleBuffer::from_jobject(obj))

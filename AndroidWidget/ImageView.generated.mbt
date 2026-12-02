@@ -171,11 +171,7 @@ pub fn ImageView::drawable(self : ImageView) -> @AndroidGraphicsDrawable.Drawabl
 let m_image_view__drawable_hotspot_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/ImageView", b"drawableHotspotChanged", b"(FF)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/ImageView#drawableHotspotChanged(float,%20float)>
 pub fn ImageView::drawable_hotspot_changed(self : ImageView, x : Float, y : Float) -> Unit {
-  let args = m_image_view__drawable_hotspot_changed.borrow_args(2)
-  args.set_f32(0, x)
-  args.set_f32(1, y)
-  m_image_view__drawable_hotspot_changed.invoke_void(self.0, args)
-  m_image_view__drawable_hotspot_changed.release_args()
+  m_image_view__drawable_hotspot_changed.invoke_void_f32_f32(self.0, x, y)
 }
 
 let m_image_view__drawable_state_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/ImageView", b"drawableStateChanged", b"()V", false)
@@ -402,11 +398,7 @@ pub fn[T : @AndroidGraphics.IsCanvas] ImageView::on_draw(self : ImageView, canva
 let m_image_view__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/ImageView", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/ImageView#onMeasure(int,%20int)>
 pub fn ImageView::on_measure(self : ImageView, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_image_view__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_image_view__on_measure.invoke_void(self.0, args)
-  m_image_view__on_measure.release_args()
+  m_image_view__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_image_view__on_rtl_properties_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/ImageView", b"onRtlPropertiesChanged", b"(I)V", false)
@@ -478,13 +470,7 @@ let m_image_view__set_color_filter_int_mode : @JniRuntime.MemberCell = @JniRunti
 /// Sets a tinting option for the image.
 /// Docs: <https://developer.android.com/reference/android/widget/ImageView#setColorFilter(int,%20android.graphics.PorterDuff.Mode)>
 pub fn[T : @AndroidGraphics.IsPorterDuff_Mode] ImageView::set_color_filter_int_mode(self : ImageView, color : Int, mode : T) -> Unit {
-  let args = m_image_view__set_color_filter_int_mode.borrow_args(2)
-  args.set_i32(0, color)
-  let held1 = mode.as_porter_duff_mode().as_jobject()
-  args.set_obj(1, held1)
-  m_image_view__set_color_filter_int_mode.invoke_void(self.0, args)
-  m_image_view__set_color_filter_int_mode.release_args()
-  @JniRuntime.keepalive(held1)
+  m_image_view__set_color_filter_int_mode.invoke_void_i32_obj(self.0, color, mode.as_porter_duff_mode().as_jobject())
 }
 
 let m_image_view__set_crop_to_padding : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/ImageView", b"setCropToPadding", b"(Z)V", false)

@@ -410,13 +410,7 @@ let m_custom_tabs_intent_builder__set_color_scheme_params : @JniRuntime.MemberCe
 /// Sets `CustomTabColorSchemeParams` for the given color scheme.
 /// Docs: <https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#setColorSchemeParams(int,%20androidx.browser.customtabs.CustomTabColorSchemeParams)>
 pub fn[T : IsCustomTabColorSchemeParams] CustomTabsIntent_Builder::set_color_scheme_params(self : CustomTabsIntent_Builder, color_scheme : Int, params : T) -> CustomTabsIntent_Builder {
-  let args = m_custom_tabs_intent_builder__set_color_scheme_params.borrow_args(2)
-  args.set_i32(0, color_scheme)
-  let held1 = params.as_custom_tab_color_scheme_params().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_custom_tabs_intent_builder__set_color_scheme_params.invoke_obj(self.0, args)
-  m_custom_tabs_intent_builder__set_color_scheme_params.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_custom_tabs_intent_builder__set_color_scheme_params.invoke_obj_i32_obj(self.0, color_scheme, params.as_custom_tab_color_scheme_params().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -530,11 +524,7 @@ let m_custom_tabs_intent_builder__set_initial_activity_height_px_int : @JniRunti
 /// Sets the Custom Tab Activity's initial height in pixels and the desired resize behavior.
 /// Docs: <https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.Builder#setInitialActivityHeightPx(int,%20int)>
 pub fn CustomTabsIntent_Builder::set_initial_activity_height_px_int(self : CustomTabsIntent_Builder, initial_height_px : Int, activity_height_resize_behavior : Int) -> CustomTabsIntent_Builder {
-  let args = m_custom_tabs_intent_builder__set_initial_activity_height_px_int.borrow_args(2)
-  args.set_i32(0, initial_height_px)
-  args.set_i32(1, activity_height_resize_behavior)
-  let value = m_custom_tabs_intent_builder__set_initial_activity_height_px_int.invoke_obj(self.0, args)
-  m_custom_tabs_intent_builder__set_initial_activity_height_px_int.release_args()
+  let value = m_custom_tabs_intent_builder__set_initial_activity_height_px_int.invoke_obj_i32_i32(self.0, initial_height_px, activity_height_resize_behavior)
   match value {
     None => {
       @JniRuntime.abort_null()

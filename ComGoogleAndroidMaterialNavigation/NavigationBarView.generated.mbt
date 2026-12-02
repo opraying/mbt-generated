@@ -647,13 +647,7 @@ let m_navigation_bar_view__set_item_active_indicator_expanded_padding : @JniRunt
 /// Set the padding of the expanded active indicator wrapping the content.
 /// Docs: <https://developer.android.com/reference/com/google/android/material/navigation/NavigationBarView#setItemActiveIndicatorExpandedPadding(int,%20int,%20int,%20int)>
 pub fn NavigationBarView::set_item_active_indicator_expanded_padding(self : NavigationBarView, padding_left : Int, padding_top : Int, padding_right : Int, padding_bottom : Int) -> Unit {
-  let args = m_navigation_bar_view__set_item_active_indicator_expanded_padding.borrow_args(4)
-  args.set_i32(0, padding_left)
-  args.set_i32(1, padding_top)
-  args.set_i32(2, padding_right)
-  args.set_i32(3, padding_bottom)
-  m_navigation_bar_view__set_item_active_indicator_expanded_padding.invoke_void(self.0, args)
-  m_navigation_bar_view__set_item_active_indicator_expanded_padding.release_args()
+  m_navigation_bar_view__set_item_active_indicator_expanded_padding.invoke_void_i32_i32_i32_i32(self.0, padding_left, padding_top, padding_right, padding_bottom)
 }
 
 let m_navigation_bar_view__set_item_active_indicator_expanded_width : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/navigation/NavigationBarView", b"setItemActiveIndicatorExpandedWidth", b"(I)V", false)
@@ -756,16 +750,11 @@ let m_navigation_bar_view__set_item_on_touch_listener : @JniRuntime.MemberCell =
 /// Sets an `android.view.View.OnTouchListener` for the item view associated with the provided `menuItemId`.
 /// Docs: <https://developer.android.com/reference/com/google/android/material/navigation/NavigationBarView#setItemOnTouchListener(int,%20android.view.View.OnTouchListener)>
 pub fn[T : @AndroidView.IsView_OnTouchListener] NavigationBarView::set_item_on_touch_listener(self : NavigationBarView, menu_item_id : Int, on_touch_listener : T?) -> Unit {
-  let args = m_navigation_bar_view__set_item_on_touch_listener.borrow_args(2)
-  args.set_i32(0, menu_item_id)
   let held1 = match on_touch_listener {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_view_on_touch_listener().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_navigation_bar_view__set_item_on_touch_listener.invoke_void(self.0, args)
-  m_navigation_bar_view__set_item_on_touch_listener.release_args()
-  @JniRuntime.keepalive(held1)
+  m_navigation_bar_view__set_item_on_touch_listener.invoke_void_i32_obj(self.0, menu_item_id, held1)
 }
 
 let m_navigation_bar_view__set_item_padding_bottom : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/navigation/NavigationBarView", b"setItemPaddingBottom", b"(I)V", false)

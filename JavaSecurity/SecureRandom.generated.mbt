@@ -293,15 +293,7 @@ let m_secure_random__next_bytes_secure_random_parameters : @JniRuntime.MemberCel
 /// Docs: <https://developer.android.com/reference/java/security/SecureRandom#nextBytes(byte[],%20java.security.SecureRandomParameters)>
 pub fn[T : IsSecureRandomParameters] SecureRandom::next_bytes_secure_random_parameters(self : SecureRandom, bytes : @JniRuntime.JByteArray, params : T) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_secure_random__next_bytes_secure_random_parameters.borrow_args(2)
-  let held0 = bytes.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = params.as_secure_random_parameters().as_jobject()
-  args.set_obj(1, held1)
-  m_secure_random__next_bytes_secure_random_parameters.invoke_void(self.0, args)
-  m_secure_random__next_bytes_secure_random_parameters.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_secure_random__next_bytes_secure_random_parameters.invoke_void_obj_obj(self.0, bytes.as_jobject(), params.as_secure_random_parameters().as_jobject())
 }
 pub fn SecureRandom::next_bytes_secure_random_parameters_available() -> Bool {
   @JniRuntime.api_available(35)

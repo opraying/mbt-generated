@@ -76,13 +76,7 @@ let m_media_router__add_callback : @JniRuntime.MemberCell = @JniRuntime.MemberCe
 /// Add a callback to listen to events about specific kinds of media routes.
 /// Docs: <https://developer.android.com/reference/android/media/MediaRouter#addCallback(int,%20android.media.MediaRouter.Callback)>
 pub fn[T : IsMediaRouter_Callback] MediaRouter::add_callback(self : MediaRouter, types : Int, cb : T) -> Unit {
-  let args = m_media_router__add_callback.borrow_args(2)
-  args.set_i32(0, types)
-  let held1 = cb.as_media_router_callback().as_jobject()
-  args.set_obj(1, held1)
-  m_media_router__add_callback.invoke_void(self.0, args)
-  m_media_router__add_callback.release_args()
-  @JniRuntime.keepalive(held1)
+  m_media_router__add_callback.invoke_void_i32_obj(self.0, types, cb.as_media_router_callback().as_jobject())
 }
 
 let m_media_router__add_callback_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/MediaRouter", b"addCallback", b"(ILandroid/media/MediaRouter$Callback;I)V", false)
@@ -234,13 +228,7 @@ let m_media_router__select_route : @JniRuntime.MemberCell = @JniRuntime.MemberCe
 /// Select the specified route to use for output of the given media types.
 /// Docs: <https://developer.android.com/reference/android/media/MediaRouter#selectRoute(int,%20android.media.MediaRouter.RouteInfo)>
 pub fn[T : IsMediaRouter_RouteInfo] MediaRouter::select_route(self : MediaRouter, types : Int, route : T) -> Unit {
-  let args = m_media_router__select_route.borrow_args(2)
-  args.set_i32(0, types)
-  let held1 = route.as_media_router_route_info().as_jobject()
-  args.set_obj(1, held1)
-  m_media_router__select_route.invoke_void(self.0, args)
-  m_media_router__select_route.release_args()
-  @JniRuntime.keepalive(held1)
+  m_media_router__select_route.invoke_void_i32_obj(self.0, types, route.as_media_router_route_info().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] MediaRouter::cast(obj : T) -> MediaRouter? {

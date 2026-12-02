@@ -90,18 +90,11 @@ pub fn ReportFragment_LifecycleCallbacks::new() -> ReportFragment_LifecycleCallb
 let m_report_fragment_lifecycle_callbacks__on_activity_created : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/lifecycle/ReportFragment$LifecycleCallbacks", b"onActivityCreated", b"(Landroid/app/Activity;Landroid/os/Bundle;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/lifecycle/ReportFragment.LifecycleCallbacks#onActivityCreated(android.app.Activity,%20android.os.Bundle)>
 pub fn[T0 : @AndroidApp.IsActivity, T1 : @AndroidOs.IsBundle] ReportFragment_LifecycleCallbacks::on_activity_created(self : ReportFragment_LifecycleCallbacks, activity : T0, bundle : T1?) -> Unit {
-  let args = m_report_fragment_lifecycle_callbacks__on_activity_created.borrow_args(2)
-  let held0 = activity.as_activity().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match bundle {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_bundle().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_report_fragment_lifecycle_callbacks__on_activity_created.invoke_void(self.0, args)
-  m_report_fragment_lifecycle_callbacks__on_activity_created.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_report_fragment_lifecycle_callbacks__on_activity_created.invoke_void_obj_obj(self.0, activity.as_activity().as_jobject(), held1)
 }
 
 let m_report_fragment_lifecycle_callbacks__on_activity_destroyed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/lifecycle/ReportFragment$LifecycleCallbacks", b"onActivityDestroyed", b"(Landroid/app/Activity;)V", false)
@@ -119,18 +112,11 @@ pub fn[T : @AndroidApp.IsActivity] ReportFragment_LifecycleCallbacks::on_activit
 let m_report_fragment_lifecycle_callbacks__on_activity_post_created : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/lifecycle/ReportFragment$LifecycleCallbacks", b"onActivityPostCreated", b"(Landroid/app/Activity;Landroid/os/Bundle;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/lifecycle/ReportFragment.LifecycleCallbacks#onActivityPostCreated(android.app.Activity,%20android.os.Bundle)>
 pub fn[T0 : @AndroidApp.IsActivity, T1 : @AndroidOs.IsBundle] ReportFragment_LifecycleCallbacks::on_activity_post_created(self : ReportFragment_LifecycleCallbacks, activity : T0, saved_instance_state : T1?) -> Unit {
-  let args = m_report_fragment_lifecycle_callbacks__on_activity_post_created.borrow_args(2)
-  let held0 = activity.as_activity().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match saved_instance_state {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_bundle().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_report_fragment_lifecycle_callbacks__on_activity_post_created.invoke_void(self.0, args)
-  m_report_fragment_lifecycle_callbacks__on_activity_post_created.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_report_fragment_lifecycle_callbacks__on_activity_post_created.invoke_void_obj_obj(self.0, activity.as_activity().as_jobject(), held1)
 }
 
 let m_report_fragment_lifecycle_callbacks__on_activity_post_resumed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/lifecycle/ReportFragment$LifecycleCallbacks", b"onActivityPostResumed", b"(Landroid/app/Activity;)V", false)
@@ -172,15 +158,7 @@ pub fn[T : @AndroidApp.IsActivity] ReportFragment_LifecycleCallbacks::on_activit
 let m_report_fragment_lifecycle_callbacks__on_activity_save_instance_state : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/lifecycle/ReportFragment$LifecycleCallbacks", b"onActivitySaveInstanceState", b"(Landroid/app/Activity;Landroid/os/Bundle;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/lifecycle/ReportFragment.LifecycleCallbacks#onActivitySaveInstanceState(android.app.Activity,%20android.os.Bundle)>
 pub fn[T0 : @AndroidApp.IsActivity, T1 : @AndroidOs.IsBundle] ReportFragment_LifecycleCallbacks::on_activity_save_instance_state(self : ReportFragment_LifecycleCallbacks, activity : T0, bundle : T1) -> Unit {
-  let args = m_report_fragment_lifecycle_callbacks__on_activity_save_instance_state.borrow_args(2)
-  let held0 = activity.as_activity().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = bundle.as_bundle().as_jobject()
-  args.set_obj(1, held1)
-  m_report_fragment_lifecycle_callbacks__on_activity_save_instance_state.invoke_void(self.0, args)
-  m_report_fragment_lifecycle_callbacks__on_activity_save_instance_state.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_report_fragment_lifecycle_callbacks__on_activity_save_instance_state.invoke_void_obj_obj(self.0, activity.as_activity().as_jobject(), bundle.as_bundle().as_jobject())
 }
 
 let m_report_fragment_lifecycle_callbacks__on_activity_started : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/lifecycle/ReportFragment$LifecycleCallbacks", b"onActivityStarted", b"(Landroid/app/Activity;)V", false)

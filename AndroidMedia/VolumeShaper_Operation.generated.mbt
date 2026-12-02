@@ -125,13 +125,7 @@ pub fn VolumeShaper_Operation::to_string_(self : VolumeShaper_Operation) -> Stri
 let m_volume_shaper_operation__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/VolumeShaper$Operation", b"writeToParcel", b"(Landroid/os/Parcel;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/media/VolumeShaper.Operation#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] VolumeShaper_Operation::write_to_parcel(self : VolumeShaper_Operation, dest : T, flags : Int) -> Unit {
-  let args = m_volume_shaper_operation__write_to_parcel.borrow_args(2)
-  let held0 = dest.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_volume_shaper_operation__write_to_parcel.invoke_void(self.0, args)
-  m_volume_shaper_operation__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_volume_shaper_operation__write_to_parcel.invoke_void_obj_i32(self.0, dest.as_parcel().as_jobject(), flags)
 }
 
 pub fn[T : @JniRuntime.JavaObject] VolumeShaper_Operation::cast(obj : T) -> VolumeShaper_Operation? {

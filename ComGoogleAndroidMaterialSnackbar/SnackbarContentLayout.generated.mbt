@@ -123,21 +123,13 @@ pub fn SnackbarContentLayout::action_view(self : SnackbarContentLayout) -> @Andr
 let m_snackbar_content_layout__animate_content_in : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/snackbar/SnackbarContentLayout", b"animateContentIn", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/com/google/android/material/snackbar/SnackbarContentLayout#animateContentIn(int,%20int)>
 pub fn SnackbarContentLayout::animate_content_in(self : SnackbarContentLayout, delay : Int, duration : Int) -> Unit {
-  let args = m_snackbar_content_layout__animate_content_in.borrow_args(2)
-  args.set_i32(0, delay)
-  args.set_i32(1, duration)
-  m_snackbar_content_layout__animate_content_in.invoke_void(self.0, args)
-  m_snackbar_content_layout__animate_content_in.release_args()
+  m_snackbar_content_layout__animate_content_in.invoke_void_i32_i32(self.0, delay, duration)
 }
 
 let m_snackbar_content_layout__animate_content_out : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/snackbar/SnackbarContentLayout", b"animateContentOut", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/com/google/android/material/snackbar/SnackbarContentLayout#animateContentOut(int,%20int)>
 pub fn SnackbarContentLayout::animate_content_out(self : SnackbarContentLayout, delay : Int, duration : Int) -> Unit {
-  let args = m_snackbar_content_layout__animate_content_out.borrow_args(2)
-  args.set_i32(0, delay)
-  args.set_i32(1, duration)
-  m_snackbar_content_layout__animate_content_out.invoke_void(self.0, args)
-  m_snackbar_content_layout__animate_content_out.release_args()
+  m_snackbar_content_layout__animate_content_out.invoke_void_i32_i32(self.0, delay, duration)
 }
 
 let m_snackbar_content_layout__close_view : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/snackbar/SnackbarContentLayout", b"getCloseView", b"()Landroid/widget/Button;", false)
@@ -206,11 +198,7 @@ pub fn SnackbarContentLayout::on_finish_inflate(self : SnackbarContentLayout) ->
 let m_snackbar_content_layout__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/snackbar/SnackbarContentLayout", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/com/google/android/material/snackbar/SnackbarContentLayout#onMeasure(int,%20int)>
 pub fn SnackbarContentLayout::on_measure(self : SnackbarContentLayout, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_snackbar_content_layout__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_snackbar_content_layout__on_measure.invoke_void(self.0, args)
-  m_snackbar_content_layout__on_measure.release_args()
+  m_snackbar_content_layout__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_snackbar_content_layout__set_max_inline_action_width : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/snackbar/SnackbarContentLayout", b"setMaxInlineActionWidth", b"(I)V", false)

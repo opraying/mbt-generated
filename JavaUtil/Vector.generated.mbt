@@ -194,13 +194,7 @@ let m_vector__add_int_object : @JniRuntime.MemberCell = @JniRuntime.MemberCell::
 /// signature: (ITE;)V
 /// Docs: <https://developer.android.com/reference/java/util/Vector#add(int,%20java.lang.Object)>
 pub fn[E : @JniRuntime.JavaObject] Vector::add_int_object(self : Vector[E], index : Int, element : E) -> Unit {
-  let args = m_vector__add_int_object.borrow_args(2)
-  args.set_i32(0, index)
-  let held1 = element.as_jobject()
-  args.set_obj(1, held1)
-  m_vector__add_int_object.invoke_void(self.0, args)
-  m_vector__add_int_object.release_args()
-  @JniRuntime.keepalive(held1)
+  m_vector__add_int_object.invoke_void_i32_obj(self.0, index, element.as_jobject())
 }
 
 let m_vector__capacity : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/util/Vector", b"capacity", b"()I", false)
@@ -361,16 +355,11 @@ let m_vector__index_of_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::ma
 /// Returns the index of the first occurrence of the specified element in this vector, searching forwards from `index`, or returns -1 if the element is not found.
 /// Docs: <https://developer.android.com/reference/java/util/Vector#indexOf(java.lang.Object,%20int)>
 pub fn[E, T : @JavaLang.IsObject] Vector::index_of_int(self : Vector[E], o : T?, index : Int) -> Int {
-  let args = m_vector__index_of_int.borrow_args(2)
   let held0 = match o {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_object().as_jobject()
   }
-  args.set_obj(0, held0)
-  args.set_i32(1, index)
-  let value = m_vector__index_of_int.invoke_i32(self.0, args)
-  m_vector__index_of_int.release_args()
-  @JniRuntime.keepalive(held0)
+  let value = m_vector__index_of_int.invoke_i32_obj_i32(self.0, held0, index)
   value
 }
 
@@ -379,13 +368,7 @@ let m_vector__insert_element_at : @JniRuntime.MemberCell = @JniRuntime.MemberCel
 /// signature: (TE;I)V
 /// Docs: <https://developer.android.com/reference/java/util/Vector#insertElementAt(java.lang.Object,%20int)>
 pub fn[E : @JniRuntime.JavaObject] Vector::insert_element_at(self : Vector[E], obj : E, index : Int) -> Unit {
-  let args = m_vector__insert_element_at.borrow_args(2)
-  let held0 = obj.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, index)
-  m_vector__insert_element_at.invoke_void(self.0, args)
-  m_vector__insert_element_at.release_args()
-  @JniRuntime.keepalive(held0)
+  m_vector__insert_element_at.invoke_void_obj_i32(self.0, obj.as_jobject(), index)
 }
 
 let m_vector__is_empty : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/util/Vector", b"isEmpty", b"()Z", false)
@@ -439,16 +422,11 @@ let m_vector__last_index_of_int : @JniRuntime.MemberCell = @JniRuntime.MemberCel
 /// Returns the index of the last occurrence of the specified element in this vector, searching backwards from `index`, or returns -1 if the element is not found.
 /// Docs: <https://developer.android.com/reference/java/util/Vector#lastIndexOf(java.lang.Object,%20int)>
 pub fn[E, T : @JavaLang.IsObject] Vector::last_index_of_int(self : Vector[E], o : T?, index : Int) -> Int {
-  let args = m_vector__last_index_of_int.borrow_args(2)
   let held0 = match o {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_object().as_jobject()
   }
-  args.set_obj(0, held0)
-  args.set_i32(1, index)
-  let value = m_vector__last_index_of_int.invoke_i32(self.0, args)
-  m_vector__last_index_of_int.release_args()
-  @JniRuntime.keepalive(held0)
+  let value = m_vector__last_index_of_int.invoke_i32_obj_i32(self.0, held0, index)
   value
 }
 
@@ -614,11 +592,7 @@ let m_vector__remove_range : @JniRuntime.MemberCell = @JniRuntime.MemberCell::ma
 /// Removes from this list all of the elements whose index is between `fromIndex`, inclusive, and `toIndex`, exclusive.
 /// Docs: <https://developer.android.com/reference/java/util/Vector#removeRange(int,%20int)>
 pub fn[E] Vector::remove_range(self : Vector[E], from_index : Int, to_index : Int) -> Unit {
-  let args = m_vector__remove_range.borrow_args(2)
-  args.set_i32(0, from_index)
-  args.set_i32(1, to_index)
-  m_vector__remove_range.invoke_void(self.0, args)
-  m_vector__remove_range.release_args()
+  m_vector__remove_range.invoke_void_i32_i32(self.0, from_index, to_index)
 }
 
 let m_vector__replace_all : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/util/Vector", b"replaceAll", b"(Ljava/util/function/UnaryOperator;)V", false)
@@ -642,13 +616,7 @@ let m_vector__set : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java
 /// signature: (ITE;)TE;
 /// Docs: <https://developer.android.com/reference/java/util/Vector#set(int,%20java.lang.Object)>
 pub fn[E : @JniRuntime.JavaObject] Vector::set(self : Vector[E], index : Int, element : E) -> E? {
-  let args = m_vector__set.borrow_args(2)
-  args.set_i32(0, index)
-  let held1 = element.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_vector__set.invoke_obj(self.0, args)
-  m_vector__set.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_vector__set.invoke_obj_i32_obj(self.0, index, element.as_jobject())
   match value {
     None => None
     Some(obj) => Some(E::from_jobject(obj))
@@ -660,13 +628,7 @@ let m_vector__set_element_at : @JniRuntime.MemberCell = @JniRuntime.MemberCell::
 /// signature: (TE;I)V
 /// Docs: <https://developer.android.com/reference/java/util/Vector#setElementAt(java.lang.Object,%20int)>
 pub fn[E : @JniRuntime.JavaObject] Vector::set_element_at(self : Vector[E], obj : E, index : Int) -> Unit {
-  let args = m_vector__set_element_at.borrow_args(2)
-  let held0 = obj.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, index)
-  m_vector__set_element_at.invoke_void(self.0, args)
-  m_vector__set_element_at.release_args()
-  @JniRuntime.keepalive(held0)
+  m_vector__set_element_at.invoke_void_obj_i32(self.0, obj.as_jobject(), index)
 }
 
 let m_vector__set_size : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/util/Vector", b"setSize", b"(I)V", false)
@@ -715,11 +677,7 @@ let m_vector__sub_list : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b
 /// signature: (II)Ljava/util/List<TE;>;
 /// Docs: <https://developer.android.com/reference/java/util/Vector#subList(int,%20int)>
 pub fn[E] Vector::sub_list(self : Vector[E], from_index : Int, to_index : Int) -> List[E] {
-  let args = m_vector__sub_list.borrow_args(2)
-  args.set_i32(0, from_index)
-  args.set_i32(1, to_index)
-  let value = m_vector__sub_list.invoke_obj(self.0, args)
-  m_vector__sub_list.release_args()
+  let value = m_vector__sub_list.invoke_obj_i32_i32(self.0, from_index, to_index)
   match value {
     None => {
       @JniRuntime.abort_null()

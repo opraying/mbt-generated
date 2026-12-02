@@ -167,15 +167,7 @@ let m_media_session2_builder__set_session_callback : @JniRuntime.MemberCell = @J
 /// Docs: <https://developer.android.com/reference/android/media/MediaSession2.Builder#setSessionCallback(java.util.concurrent.Executor,%20android.media.MediaSession2.SessionCallback)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsMediaSession2_SessionCallback] MediaSession2_Builder::set_session_callback(self : MediaSession2_Builder, executor : T0, callback : T1) -> MediaSession2_Builder raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_media_session2_builder__set_session_callback.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = callback.as_media_session2_session_callback().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_media_session2_builder__set_session_callback.invoke_obj(self.0, args)
-  m_media_session2_builder__set_session_callback.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_media_session2_builder__set_session_callback.invoke_obj_obj_obj(self.0, executor.as_executor().as_jobject(), callback.as_media_session2_session_callback().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()

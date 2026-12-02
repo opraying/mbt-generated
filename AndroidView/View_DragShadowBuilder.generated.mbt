@@ -96,15 +96,7 @@ let m_view_drag_shadow_builder__on_provide_shadow_metrics : @JniRuntime.MemberCe
 /// Provides the metrics for the shadow image.
 /// Docs: <https://developer.android.com/reference/android/view/View.DragShadowBuilder#onProvideShadowMetrics(android.graphics.Point,%20android.graphics.Point)>
 pub fn[T0 : @AndroidGraphics.IsPoint, T1 : @AndroidGraphics.IsPoint] View_DragShadowBuilder::on_provide_shadow_metrics(self : View_DragShadowBuilder, out_shadow_size : T0, out_shadow_touch_point : T1) -> Unit {
-  let args = m_view_drag_shadow_builder__on_provide_shadow_metrics.borrow_args(2)
-  let held0 = out_shadow_size.as_point().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = out_shadow_touch_point.as_point().as_jobject()
-  args.set_obj(1, held1)
-  m_view_drag_shadow_builder__on_provide_shadow_metrics.invoke_void(self.0, args)
-  m_view_drag_shadow_builder__on_provide_shadow_metrics.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_view_drag_shadow_builder__on_provide_shadow_metrics.invoke_void_obj_obj(self.0, out_shadow_size.as_point().as_jobject(), out_shadow_touch_point.as_point().as_jobject())
 }
 
 let m_view_drag_shadow_builder__view : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/View$DragShadowBuilder", b"getView", b"()Landroid/view/View;", false)

@@ -89,13 +89,7 @@ let m_media_parser_output_consumer__on_sample_data_found : @JniRuntime.MemberCel
 /// Docs: <https://developer.android.com/reference/android/media/MediaParser.OutputConsumer#onSampleDataFound(int,%20android.media.MediaParser.InputReader)>
 pub fn[T : IsMediaParser_InputReader] MediaParser_OutputConsumer::on_sample_data_found(self : MediaParser_OutputConsumer, track_index : Int, input_reader : T) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(30)
-  let args = m_media_parser_output_consumer__on_sample_data_found.borrow_args(2)
-  args.set_i32(0, track_index)
-  let held1 = input_reader.as_media_parser_input_reader().as_jobject()
-  args.set_obj(1, held1)
-  m_media_parser_output_consumer__on_sample_data_found.invoke_void(self.0, args)
-  m_media_parser_output_consumer__on_sample_data_found.release_args()
-  @JniRuntime.keepalive(held1)
+  m_media_parser_output_consumer__on_sample_data_found.invoke_void_i32_obj(self.0, track_index, input_reader.as_media_parser_input_reader().as_jobject())
   @JniRuntime.check_jni()
 }
 pub fn MediaParser_OutputConsumer::on_sample_data_found_available() -> Bool {
@@ -132,13 +126,7 @@ let m_media_parser_output_consumer__on_track_data_found : @JniRuntime.MemberCell
 /// Docs: <https://developer.android.com/reference/android/media/MediaParser.OutputConsumer#onTrackDataFound(int,%20android.media.MediaParser.TrackData)>
 pub fn[T : IsMediaParser_TrackData] MediaParser_OutputConsumer::on_track_data_found(self : MediaParser_OutputConsumer, track_index : Int, track_data : T) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(30)
-  let args = m_media_parser_output_consumer__on_track_data_found.borrow_args(2)
-  args.set_i32(0, track_index)
-  let held1 = track_data.as_media_parser_track_data().as_jobject()
-  args.set_obj(1, held1)
-  m_media_parser_output_consumer__on_track_data_found.invoke_void(self.0, args)
-  m_media_parser_output_consumer__on_track_data_found.release_args()
-  @JniRuntime.keepalive(held1)
+  m_media_parser_output_consumer__on_track_data_found.invoke_void_i32_obj(self.0, track_index, track_data.as_media_parser_track_data().as_jobject())
 }
 pub fn MediaParser_OutputConsumer::on_track_data_found_available() -> Bool {
   @JniRuntime.api_available(30)

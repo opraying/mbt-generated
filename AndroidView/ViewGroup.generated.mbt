@@ -161,27 +161,14 @@ let m_view_group__add_focusables_int : @JniRuntime.MemberCell = @JniRuntime.Memb
 /// signature: (Ljava/util/ArrayList<Landroid/view/View;>;II)V
 /// Docs: <https://developer.android.com/reference/android/view/ViewGroup#addFocusables(java.util.ArrayList,%20int,%20int)>
 pub fn[T : @JavaUtil.IsArrayList] ViewGroup::add_focusables_int(self : ViewGroup, views : T, direction : Int, focusable_mode : Int) -> Unit {
-  let args = m_view_group__add_focusables_int.borrow_args(3)
-  let held0 = views.as_array_list().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, direction)
-  args.set_i32(2, focusable_mode)
-  m_view_group__add_focusables_int.invoke_void(self.0, args)
-  m_view_group__add_focusables_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_view_group__add_focusables_int.invoke_void_obj_i32_i32(self.0, views.as_array_list().as_jobject(), direction, focusable_mode)
 }
 
 let m_view_group__add_keyboard_navigation_clusters : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/ViewGroup", b"addKeyboardNavigationClusters", b"(Ljava/util/Collection;I)V", false)
 /// signature: (Ljava/util/Collection<Landroid/view/View;>;I)V
 /// Docs: <https://developer.android.com/reference/android/view/ViewGroup#addKeyboardNavigationClusters(java.util.Collection,%20int)>
 pub fn[T : @JavaUtil.IsCollection] ViewGroup::add_keyboard_navigation_clusters(self : ViewGroup, views : T, direction : Int) -> Unit {
-  let args = m_view_group__add_keyboard_navigation_clusters.borrow_args(2)
-  let held0 = views.as_collection().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, direction)
-  m_view_group__add_keyboard_navigation_clusters.invoke_void(self.0, args)
-  m_view_group__add_keyboard_navigation_clusters.release_args()
-  @JniRuntime.keepalive(held0)
+  m_view_group__add_keyboard_navigation_clusters.invoke_void_obj_i32(self.0, views.as_collection().as_jobject(), direction)
 }
 
 let m_view_group__add_states_from_children : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/ViewGroup", b"addStatesFromChildren", b"()Z", false)
@@ -245,27 +232,14 @@ let m_view_group__add_view_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell
 /// Adds a child view. If no layout parameters are already set on the child, the default parameters for this ViewGroup are set on the child.
 /// Docs: <https://developer.android.com/reference/android/view/ViewGroup#addView(android.view.View,%20int)>
 pub fn[T : IsView] ViewGroup::add_view_int(self : ViewGroup, child : T, index : Int) -> Unit {
-  let args = m_view_group__add_view_int.borrow_args(2)
-  let held0 = child.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, index)
-  m_view_group__add_view_int.invoke_void(self.0, args)
-  m_view_group__add_view_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_view_group__add_view_int.invoke_void_obj_i32(self.0, child.as_view().as_jobject(), index)
 }
 
 let m_view_group__add_view_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/ViewGroup", b"addView", b"(Landroid/view/View;II)V", false)
 /// Adds a child view with this ViewGroup's default layout parameters and the specified width and height.
 /// Docs: <https://developer.android.com/reference/android/view/ViewGroup#addView(android.view.View,%20int,%20int)>
 pub fn[T : IsView] ViewGroup::add_view_int_int(self : ViewGroup, child : T, width : Int, height : Int) -> Unit {
-  let args = m_view_group__add_view_int_int.borrow_args(3)
-  let held0 = child.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, width)
-  args.set_i32(2, height)
-  m_view_group__add_view_int_int.invoke_void(self.0, args)
-  m_view_group__add_view_int_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_view_group__add_view_int_int.invoke_void_obj_i32_i32(self.0, child.as_view().as_jobject(), width, height)
 }
 
 let m_view_group__add_view_int_layout_params : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/ViewGroup", b"addView", b"(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V", false)
@@ -288,15 +262,7 @@ let m_view_group__add_view_layout_params : @JniRuntime.MemberCell = @JniRuntime.
 /// Adds a child view with the specified layout parameters.
 /// Docs: <https://developer.android.com/reference/android/view/ViewGroup#addView(android.view.View,%20android.view.ViewGroup.LayoutParams)>
 pub fn[T0 : IsView, T1 : IsViewGroup_LayoutParams] ViewGroup::add_view_layout_params(self : ViewGroup, child : T0, params : T1) -> Unit {
-  let args = m_view_group__add_view_layout_params.borrow_args(2)
-  let held0 = child.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = params.as_view_group_layout_params().as_jobject()
-  args.set_obj(1, held1)
-  m_view_group__add_view_layout_params.invoke_void(self.0, args)
-  m_view_group__add_view_layout_params.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_view_group__add_view_layout_params.invoke_void_obj_obj(self.0, child.as_view().as_jobject(), params.as_view_group_layout_params().as_jobject())
 }
 
 let m_view_group__attach_layout_animation_parameters : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/ViewGroup", b"attachLayoutAnimationParameters", b"(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;II)V", false)
@@ -462,11 +428,7 @@ let m_view_group__detach_views_from_parent : @JniRuntime.MemberCell = @JniRuntim
 /// Detaches a range of views from their parents.
 /// Docs: <https://developer.android.com/reference/android/view/ViewGroup#detachViewsFromParent(int,%20int)>
 pub fn ViewGroup::detach_views_from_parent(self : ViewGroup, start : Int, count : Int) -> Unit {
-  let args = m_view_group__detach_views_from_parent.borrow_args(2)
-  args.set_i32(0, start)
-  args.set_i32(1, count)
-  m_view_group__detach_views_from_parent.invoke_void(self.0, args)
-  m_view_group__detach_views_from_parent.release_args()
+  m_view_group__detach_views_from_parent.invoke_void_i32_i32(self.0, start, count)
 }
 
 let m_view_group__dispatch_apply_window_insets : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/ViewGroup", b"dispatchApplyWindowInsets", b"(Landroid/view/WindowInsets;)Landroid/view/WindowInsets;", false)
@@ -545,11 +507,7 @@ let m_view_group__dispatch_drawable_hotspot_changed : @JniRuntime.MemberCell = @
 /// Dispatches drawable hotspot changes to child views that meet at least one of the following criteria: Returns `false` from both `View#isClickable()` and `View#isLongClickable()` Requests
 /// Docs: <https://developer.android.com/reference/android/view/ViewGroup#dispatchDrawableHotspotChanged(float,%20float)>
 pub fn ViewGroup::dispatch_drawable_hotspot_changed(self : ViewGroup, x : Float, y : Float) -> Unit {
-  let args = m_view_group__dispatch_drawable_hotspot_changed.borrow_args(2)
-  args.set_f32(0, x)
-  args.set_f32(1, y)
-  m_view_group__dispatch_drawable_hotspot_changed.invoke_void(self.0, args)
-  m_view_group__dispatch_drawable_hotspot_changed.release_args()
+  m_view_group__dispatch_drawable_hotspot_changed.invoke_void_f32_f32(self.0, x, y)
 }
 
 let m_view_group__dispatch_finish_temporary_detach : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/ViewGroup", b"dispatchFinishTemporaryDetach", b"()V", false)
@@ -618,13 +576,7 @@ let m_view_group__dispatch_provide_autofill_structure : @JniRuntime.MemberCell =
 /// This implementation adds in all child views of the view group, in addition to calling the default `View` implementation.
 /// Docs: <https://developer.android.com/reference/android/view/ViewGroup#dispatchProvideAutofillStructure(android.view.ViewStructure,%20int)>
 pub fn[T : IsViewStructure] ViewGroup::dispatch_provide_autofill_structure(self : ViewGroup, structure : T, flags : Int) -> Unit {
-  let args = m_view_group__dispatch_provide_autofill_structure.borrow_args(2)
-  let held0 = structure.as_view_structure().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_view_group__dispatch_provide_autofill_structure.invoke_void(self.0, args)
-  m_view_group__dispatch_provide_autofill_structure.release_args()
-  @JniRuntime.keepalive(held0)
+  m_view_group__dispatch_provide_autofill_structure.invoke_void_obj_i32(self.0, structure.as_view_structure().as_jobject(), flags)
 }
 
 let m_view_group__dispatch_provide_structure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/ViewGroup", b"dispatchProvideStructure", b"(Landroid/view/ViewStructure;)V", false)
@@ -740,13 +692,7 @@ pub fn[T : IsView] ViewGroup::dispatch_unhandled_move(self : ViewGroup, focused 
 let m_view_group__dispatch_visibility_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/ViewGroup", b"dispatchVisibilityChanged", b"(Landroid/view/View;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/ViewGroup#dispatchVisibilityChanged(android.view.View,%20int)>
 pub fn[T : IsView] ViewGroup::dispatch_visibility_changed(self : ViewGroup, changed_view : T, visibility : Int) -> Unit {
-  let args = m_view_group__dispatch_visibility_changed.borrow_args(2)
-  let held0 = changed_view.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, visibility)
-  m_view_group__dispatch_visibility_changed.invoke_void(self.0, args)
-  m_view_group__dispatch_visibility_changed.release_args()
-  @JniRuntime.keepalive(held0)
+  m_view_group__dispatch_visibility_changed.invoke_void_obj_i32(self.0, changed_view.as_view().as_jobject(), visibility)
 }
 
 let m_view_group__dispatch_window_focus_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/ViewGroup", b"dispatchWindowFocusChanged", b"(Z)V", false)
@@ -783,15 +729,7 @@ let m_view_group__dispatch_window_insets_animation_progress : @JniRuntime.Member
 /// Docs: <https://developer.android.com/reference/android/view/ViewGroup#dispatchWindowInsetsAnimationProgress(android.view.WindowInsets,%20java.util.List)>
 pub fn[T0 : IsWindowInsets, T1 : @JavaUtil.IsList] ViewGroup::dispatch_window_insets_animation_progress(self : ViewGroup, insets : T0, running_animations : T1) -> WindowInsets raise @JniRuntime.JniError {
   @JniRuntime.require_api(30)
-  let args = m_view_group__dispatch_window_insets_animation_progress.borrow_args(2)
-  let held0 = insets.as_window_insets().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = running_animations.as_list().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_view_group__dispatch_window_insets_animation_progress.invoke_obj(self.0, args)
-  m_view_group__dispatch_window_insets_animation_progress.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_view_group__dispatch_window_insets_animation_progress.invoke_obj_obj_obj(self.0, insets.as_window_insets().as_jobject(), running_animations.as_list().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -809,15 +747,7 @@ let m_view_group__dispatch_window_insets_animation_start : @JniRuntime.MemberCel
 /// Docs: <https://developer.android.com/reference/android/view/ViewGroup#dispatchWindowInsetsAnimationStart(android.view.WindowInsetsAnimation,%20android.view.WindowInsetsAnimation.Bounds)>
 pub fn[T0 : IsWindowInsetsAnimation, T1 : IsWindowInsetsAnimation_Bounds] ViewGroup::dispatch_window_insets_animation_start(self : ViewGroup, animation : T0, bounds : T1) -> WindowInsetsAnimation_Bounds raise @JniRuntime.JniError {
   @JniRuntime.require_api(30)
-  let args = m_view_group__dispatch_window_insets_animation_start.borrow_args(2)
-  let held0 = animation.as_window_insets_animation().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = bounds.as_window_insets_animation_bounds().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_view_group__dispatch_window_insets_animation_start.invoke_obj(self.0, args)
-  m_view_group__dispatch_window_insets_animation_start.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_view_group__dispatch_window_insets_animation_start.invoke_obj_obj_obj(self.0, animation.as_window_insets_animation().as_jobject(), bounds.as_window_insets_animation_bounds().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -888,15 +818,7 @@ let m_view_group__find_on_back_invoked_dispatcher_for_child : @JniRuntime.Member
 /// Docs: <https://developer.android.com/reference/android/view/ViewGroup#findOnBackInvokedDispatcherForChild(android.view.View,%20android.view.View)>
 pub fn[T0 : IsView, T1 : IsView] ViewGroup::find_on_back_invoked_dispatcher_for_child(self : ViewGroup, child : T0, requester : T1) -> @AndroidWindow.OnBackInvokedDispatcher? raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_view_group__find_on_back_invoked_dispatcher_for_child.borrow_args(2)
-  let held0 = child.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = requester.as_view().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_view_group__find_on_back_invoked_dispatcher_for_child.invoke_obj(self.0, args)
-  m_view_group__find_on_back_invoked_dispatcher_for_child.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_view_group__find_on_back_invoked_dispatcher_for_child.invoke_obj_obj_obj(self.0, child.as_view().as_jobject(), requester.as_view().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@AndroidWindow.OnBackInvokedDispatcher::from_jobject(obj))
@@ -1011,11 +933,7 @@ let m_view_group__get_child_drawing_order : @JniRuntime.MemberCell = @JniRuntime
 /// Converts drawing order position to container position.
 /// Docs: <https://developer.android.com/reference/android/view/ViewGroup#getChildDrawingOrder(int,%20int)>
 pub fn ViewGroup::get_child_drawing_order(self : ViewGroup, child_count : Int, drawing_position : Int) -> Int {
-  let args = m_view_group__get_child_drawing_order.borrow_args(2)
-  args.set_i32(0, child_count)
-  args.set_i32(1, drawing_position)
-  let value = m_view_group__get_child_drawing_order.invoke_i32(self.0, args)
-  m_view_group__get_child_drawing_order.release_args()
+  let value = m_view_group__get_child_drawing_order.invoke_i32_i32_i32(self.0, child_count, drawing_position)
   value
 }
 
@@ -1106,30 +1024,14 @@ let m_view_group__invalidate_child : @JniRuntime.MemberCell = @JniRuntime.Member
 /// Don't call or override this method.
 /// Docs: <https://developer.android.com/reference/android/view/ViewGroup#invalidateChild(android.view.View,%20android.graphics.Rect)>
 pub fn[T0 : IsView, T1 : @AndroidGraphics.IsRect] ViewGroup::invalidate_child(self : ViewGroup, child : T0, dirty : T1) -> Unit {
-  let args = m_view_group__invalidate_child.borrow_args(2)
-  let held0 = child.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = dirty.as_rect().as_jobject()
-  args.set_obj(1, held1)
-  m_view_group__invalidate_child.invoke_void(self.0, args)
-  m_view_group__invalidate_child.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_view_group__invalidate_child.invoke_void_obj_obj(self.0, child.as_view().as_jobject(), dirty.as_rect().as_jobject())
 }
 
 let m_view_group__invalidate_child_in_parent : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/ViewGroup", b"invalidateChildInParent", b"([ILandroid/graphics/Rect;)Landroid/view/ViewParent;", false)
 /// Don't call or override this method.
 /// Docs: <https://developer.android.com/reference/android/view/ViewGroup#invalidateChildInParent(int[],%20android.graphics.Rect)>
 pub fn[T : @AndroidGraphics.IsRect] ViewGroup::invalidate_child_in_parent(self : ViewGroup, location : @JniRuntime.JIntArray, dirty : T) -> ViewParent? {
-  let args = m_view_group__invalidate_child_in_parent.borrow_args(2)
-  let held0 = location.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = dirty.as_rect().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_view_group__invalidate_child_in_parent.invoke_obj(self.0, args)
-  m_view_group__invalidate_child_in_parent.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_view_group__invalidate_child_in_parent.invoke_obj_obj_obj(self.0, location.as_jobject(), dirty.as_rect().as_jobject())
   match value {
     None => None
     Some(obj) => Some(ViewParent::from_jobject(obj))
@@ -1206,13 +1108,7 @@ pub fn ViewGroup::jump_drawables_to_current_state(self : ViewGroup) -> Unit {
 let m_view_group__layout : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/ViewGroup", b"layout", b"(IIII)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/ViewGroup#layout(int,%20int,%20int,%20int)>
 pub fn ViewGroup::layout(self : ViewGroup, l : Int, t : Int, r : Int, b : Int) -> Unit {
-  let args = m_view_group__layout.borrow_args(4)
-  args.set_i32(0, l)
-  args.set_i32(1, t)
-  args.set_i32(2, r)
-  args.set_i32(3, b)
-  m_view_group__layout.invoke_void(self.0, args)
-  m_view_group__layout.release_args()
+  m_view_group__layout.invoke_void_i32_i32_i32_i32(self.0, l, t, r, b)
 }
 
 let m_view_group__layout_animation : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/ViewGroup", b"getLayoutAnimation", b"()Landroid/view/animation/LayoutAnimationController;", false)
@@ -1260,14 +1156,7 @@ let m_view_group__measure_child : @JniRuntime.MemberCell = @JniRuntime.MemberCel
 /// Ask one of the children of this view to measure itself, taking into account both the MeasureSpec requirements for this view and its padding.
 /// Docs: <https://developer.android.com/reference/android/view/ViewGroup#measureChild(android.view.View,%20int,%20int)>
 pub fn[T : IsView] ViewGroup::measure_child(self : ViewGroup, child : T, parent_width_measure_spec : Int, parent_height_measure_spec : Int) -> Unit {
-  let args = m_view_group__measure_child.borrow_args(3)
-  let held0 = child.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, parent_width_measure_spec)
-  args.set_i32(2, parent_height_measure_spec)
-  m_view_group__measure_child.invoke_void(self.0, args)
-  m_view_group__measure_child.release_args()
-  @JniRuntime.keepalive(held0)
+  m_view_group__measure_child.invoke_void_obj_i32_i32(self.0, child.as_view().as_jobject(), parent_width_measure_spec, parent_height_measure_spec)
 }
 
 let m_view_group__measure_child_with_margins : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/ViewGroup", b"measureChildWithMargins", b"(Landroid/view/View;IIII)V", false)
@@ -1290,11 +1179,7 @@ let m_view_group__measure_children : @JniRuntime.MemberCell = @JniRuntime.Member
 /// Ask all of the children of this view to measure themselves, taking into account both the MeasureSpec requirements for this view and its padding.
 /// Docs: <https://developer.android.com/reference/android/view/ViewGroup#measureChildren(int,%20int)>
 pub fn ViewGroup::measure_children(self : ViewGroup, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_view_group__measure_children.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_view_group__measure_children.invoke_void(self.0, args)
-  m_view_group__measure_children.release_args()
+  m_view_group__measure_children.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_view_group__nested_scroll_axes : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/ViewGroup", b"getNestedScrollAxes", b"()I", false)
@@ -1403,30 +1288,14 @@ let m_view_group__offset_descendant_rect_to_my_coords : @JniRuntime.MemberCell =
 /// Offset a rectangle that is in a descendant's coordinate space into our coordinate space.
 /// Docs: <https://developer.android.com/reference/android/view/ViewGroup#offsetDescendantRectToMyCoords(android.view.View,%20android.graphics.Rect)>
 pub fn[T0 : IsView, T1 : @AndroidGraphics.IsRect] ViewGroup::offset_descendant_rect_to_my_coords(self : ViewGroup, descendant : T0, rect : T1) -> Unit {
-  let args = m_view_group__offset_descendant_rect_to_my_coords.borrow_args(2)
-  let held0 = descendant.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = rect.as_rect().as_jobject()
-  args.set_obj(1, held1)
-  m_view_group__offset_descendant_rect_to_my_coords.invoke_void(self.0, args)
-  m_view_group__offset_descendant_rect_to_my_coords.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_view_group__offset_descendant_rect_to_my_coords.invoke_void_obj_obj(self.0, descendant.as_view().as_jobject(), rect.as_rect().as_jobject())
 }
 
 let m_view_group__offset_rect_into_descendant_coords : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/ViewGroup", b"offsetRectIntoDescendantCoords", b"(Landroid/view/View;Landroid/graphics/Rect;)V", false)
 /// Offset a rectangle that is in our coordinate space into an ancestor's coordinate space.
 /// Docs: <https://developer.android.com/reference/android/view/ViewGroup#offsetRectIntoDescendantCoords(android.view.View,%20android.graphics.Rect)>
 pub fn[T0 : IsView, T1 : @AndroidGraphics.IsRect] ViewGroup::offset_rect_into_descendant_coords(self : ViewGroup, descendant : T0, rect : T1) -> Unit {
-  let args = m_view_group__offset_rect_into_descendant_coords.borrow_args(2)
-  let held0 = descendant.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = rect.as_rect().as_jobject()
-  args.set_obj(1, held1)
-  m_view_group__offset_rect_into_descendant_coords.invoke_void(self.0, args)
-  m_view_group__offset_rect_into_descendant_coords.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_view_group__offset_rect_into_descendant_coords.invoke_void_obj_obj(self.0, descendant.as_view().as_jobject(), rect.as_rect().as_jobject())
 }
 
 let m_view_group__on_attached_to_window : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/ViewGroup", b"onAttachedToWindow", b"()V", false)
@@ -1448,15 +1317,7 @@ pub fn ViewGroup::on_create_drawable_state(self : ViewGroup, extra_space : Int) 
 let m_view_group__on_descendant_invalidated : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/ViewGroup", b"onDescendantInvalidated", b"(Landroid/view/View;Landroid/view/View;)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/ViewGroup#onDescendantInvalidated(android.view.View,%20android.view.View)>
 pub fn[T0 : IsView, T1 : IsView] ViewGroup::on_descendant_invalidated(self : ViewGroup, child : T0, target : T1) -> Unit {
-  let args = m_view_group__on_descendant_invalidated.borrow_args(2)
-  let held0 = child.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = target.as_view().as_jobject()
-  args.set_obj(1, held1)
-  m_view_group__on_descendant_invalidated.invoke_void(self.0, args)
-  m_view_group__on_descendant_invalidated.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_view_group__on_descendant_invalidated.invoke_void_obj_obj(self.0, child.as_view().as_jobject(), target.as_view().as_jobject())
 }
 
 let m_view_group__on_detached_from_window : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/ViewGroup", b"onDetachedFromWindow", b"()V", false)
@@ -1745,36 +1606,20 @@ let m_view_group__remove_views : @JniRuntime.MemberCell = @JniRuntime.MemberCell
 /// Removes the specified range of views from the group.
 /// Docs: <https://developer.android.com/reference/android/view/ViewGroup#removeViews(int,%20int)>
 pub fn ViewGroup::remove_views(self : ViewGroup, start : Int, count : Int) -> Unit {
-  let args = m_view_group__remove_views.borrow_args(2)
-  args.set_i32(0, start)
-  args.set_i32(1, count)
-  m_view_group__remove_views.invoke_void(self.0, args)
-  m_view_group__remove_views.release_args()
+  m_view_group__remove_views.invoke_void_i32_i32(self.0, start, count)
 }
 
 let m_view_group__remove_views_in_layout : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/ViewGroup", b"removeViewsInLayout", b"(II)V", false)
 /// Removes a range of views during layout.
 /// Docs: <https://developer.android.com/reference/android/view/ViewGroup#removeViewsInLayout(int,%20int)>
 pub fn ViewGroup::remove_views_in_layout(self : ViewGroup, start : Int, count : Int) -> Unit {
-  let args = m_view_group__remove_views_in_layout.borrow_args(2)
-  args.set_i32(0, start)
-  args.set_i32(1, count)
-  m_view_group__remove_views_in_layout.invoke_void(self.0, args)
-  m_view_group__remove_views_in_layout.release_args()
+  m_view_group__remove_views_in_layout.invoke_void_i32_i32(self.0, start, count)
 }
 
 let m_view_group__request_child_focus : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/ViewGroup", b"requestChildFocus", b"(Landroid/view/View;Landroid/view/View;)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/ViewGroup#requestChildFocus(android.view.View,%20android.view.View)>
 pub fn[T0 : IsView, T1 : IsView] ViewGroup::request_child_focus(self : ViewGroup, child : T0, focused : T1) -> Unit {
-  let args = m_view_group__request_child_focus.borrow_args(2)
-  let held0 = child.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = focused.as_view().as_jobject()
-  args.set_obj(1, held1)
-  m_view_group__request_child_focus.invoke_void(self.0, args)
-  m_view_group__request_child_focus.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_view_group__request_child_focus.invoke_void_obj_obj(self.0, child.as_view().as_jobject(), focused.as_view().as_jobject())
 }
 
 let m_view_group__request_child_rectangle_on_screen : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/ViewGroup", b"requestChildRectangleOnScreen", b"(Landroid/view/View;Landroid/graphics/Rect;Z)Z", false)
@@ -2028,15 +1873,7 @@ pub fn[T : IsView] ViewGroup::show_context_menu_for_child_float_float(self : Vie
 let m_view_group__start_action_mode_for_child : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/ViewGroup", b"startActionModeForChild", b"(Landroid/view/View;Landroid/view/ActionMode$Callback;)Landroid/view/ActionMode;", false)
 /// Docs: <https://developer.android.com/reference/android/view/ViewGroup#startActionModeForChild(android.view.View,%20android.view.ActionMode.Callback)>
 pub fn[T0 : IsView, T1 : IsActionMode_Callback] ViewGroup::start_action_mode_for_child(self : ViewGroup, original_view : T0, callback : T1) -> ActionMode? {
-  let args = m_view_group__start_action_mode_for_child.borrow_args(2)
-  let held0 = original_view.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = callback.as_action_mode_callback().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_view_group__start_action_mode_for_child.invoke_obj(self.0, args)
-  m_view_group__start_action_mode_for_child.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_view_group__start_action_mode_for_child.invoke_obj_obj_obj(self.0, original_view.as_view().as_jobject(), callback.as_action_mode_callback().as_jobject())
   match value {
     None => None
     Some(obj) => Some(ActionMode::from_jobject(obj))
@@ -2099,15 +1936,7 @@ pub fn ViewGroup::touchscreen_blocks_focus(self : ViewGroup) -> Bool {
 let m_view_group__update_view_layout : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/ViewGroup", b"updateViewLayout", b"(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/ViewGroup#updateViewLayout(android.view.View,%20android.view.ViewGroup.LayoutParams)>
 pub fn[T0 : IsView, T1 : IsViewGroup_LayoutParams] ViewGroup::update_view_layout(self : ViewGroup, view : T0, params : T1) -> Unit {
-  let args = m_view_group__update_view_layout.borrow_args(2)
-  let held0 = view.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = params.as_view_group_layout_params().as_jobject()
-  args.set_obj(1, held1)
-  m_view_group__update_view_layout.invoke_void(self.0, args)
-  m_view_group__update_view_layout.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_view_group__update_view_layout.invoke_void_obj_obj(self.0, view.as_view().as_jobject(), params.as_view_group_layout_params().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] ViewGroup::cast(obj : T) -> ViewGroup? {

@@ -161,13 +161,7 @@ pub fn NavigationBarItemView::expanded_label_group(self : NavigationBarItemView)
 let m_navigation_bar_item_view__initialize : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/navigation/NavigationBarItemView", b"initialize", b"(Landroidx/appcompat/view/menu/MenuItemImpl;I)V", false)
 /// Docs: <https://developer.android.com/reference/com/google/android/material/navigation/NavigationBarItemView#initialize(androidx.appcompat.view.menu.MenuItemImpl,%20int)>
 pub fn[T : @AndroidxAppcompatViewMenu.IsMenuItemImpl] NavigationBarItemView::initialize(self : NavigationBarItemView, item_data : T, menu_type : Int) -> Unit {
-  let args = m_navigation_bar_item_view__initialize.borrow_args(2)
-  let held0 = item_data.as_menu_item_impl().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, menu_type)
-  m_navigation_bar_item_view__initialize.invoke_void(self.0, args)
-  m_navigation_bar_item_view__initialize.release_args()
-  @JniRuntime.keepalive(held0)
+  m_navigation_bar_item_view__initialize.invoke_void_obj_i32(self.0, item_data.as_menu_item_impl().as_jobject(), menu_type)
 }
 
 let m_navigation_bar_item_view__is_expanded : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/navigation/NavigationBarItemView", b"isExpanded", b"()Z", false)
@@ -273,13 +267,7 @@ pub fn[T : @AndroidViewAccessibility.IsAccessibilityNodeInfo] NavigationBarItemV
 let m_navigation_bar_item_view__on_size_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/navigation/NavigationBarItemView", b"onSizeChanged", b"(IIII)V", false)
 /// Docs: <https://developer.android.com/reference/com/google/android/material/navigation/NavigationBarItemView#onSizeChanged(int,%20int,%20int,%20int)>
 pub fn NavigationBarItemView::on_size_changed(self : NavigationBarItemView, w : Int, h : Int, oldw : Int, oldh : Int) -> Unit {
-  let args = m_navigation_bar_item_view__on_size_changed.borrow_args(4)
-  args.set_i32(0, w)
-  args.set_i32(1, h)
-  args.set_i32(2, oldw)
-  args.set_i32(3, oldh)
-  m_navigation_bar_item_view__on_size_changed.invoke_void(self.0, args)
-  m_navigation_bar_item_view__on_size_changed.release_args()
+  m_navigation_bar_item_view__on_size_changed.invoke_void_i32_i32_i32_i32(self.0, w, h, oldw, oldh)
 }
 
 let m_navigation_bar_item_view__prefers_condensed_title : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/navigation/NavigationBarItemView", b"prefersCondensedTitle", b"()Z", false)

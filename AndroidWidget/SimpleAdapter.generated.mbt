@@ -244,13 +244,7 @@ let m_simple_adapter__set_view_image_int : @JniRuntime.MemberCell = @JniRuntime.
 /// Called by bindView() to set the image for an ImageView but only if there is no existing ViewBinder or if the existing ViewBinder cannot handle binding to an ImageView.
 /// Docs: <https://developer.android.com/reference/android/widget/SimpleAdapter#setViewImage(android.widget.ImageView,%20int)>
 pub fn[T : IsImageView] SimpleAdapter::set_view_image_int(self : SimpleAdapter, v : T, value : Int) -> Unit {
-  let args = m_simple_adapter__set_view_image_int.borrow_args(2)
-  let held0 = v.as_image_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, value)
-  m_simple_adapter__set_view_image_int.invoke_void(self.0, args)
-  m_simple_adapter__set_view_image_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_simple_adapter__set_view_image_int.invoke_void_obj_i32(self.0, v.as_image_view().as_jobject(), value)
 }
 
 let m_simple_adapter__set_view_text : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/SimpleAdapter", b"setViewText", b"(Landroid/widget/TextView;Ljava/lang/String;)V", false)

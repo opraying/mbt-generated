@@ -68,15 +68,7 @@ let m_menu_host__add_menu_provider_lifecycle_owner : @JniRuntime.MemberCell = @J
 /// Adds the given `MenuProvider` to this `MenuHost`.
 /// Docs: <https://developer.android.com/reference/androidx/core/view/MenuHost#addMenuProvider(androidx.core.view.MenuProvider,%20androidx.lifecycle.LifecycleOwner)>
 pub fn[T0 : IsMenuProvider, T1 : @AndroidxLifecycle.IsLifecycleOwner] MenuHost::add_menu_provider_lifecycle_owner(self : MenuHost, provider : T0, owner : T1) -> Unit {
-  let args = m_menu_host__add_menu_provider_lifecycle_owner.borrow_args(2)
-  let held0 = provider.as_menu_provider().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = owner.as_lifecycle_owner().as_jobject()
-  args.set_obj(1, held1)
-  m_menu_host__add_menu_provider_lifecycle_owner.invoke_void(self.0, args)
-  m_menu_host__add_menu_provider_lifecycle_owner.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_menu_host__add_menu_provider_lifecycle_owner.invoke_void_obj_obj(self.0, provider.as_menu_provider().as_jobject(), owner.as_lifecycle_owner().as_jobject())
 }
 
 let m_menu_host__add_menu_provider_lifecycle_owner_state : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/core/view/MenuHost", b"addMenuProvider", b"(Landroidx/core/view/MenuProvider;Landroidx/lifecycle/LifecycleOwner;Landroidx/lifecycle/Lifecycle$State;)V", false)

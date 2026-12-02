@@ -70,18 +70,11 @@ let m_media_session2__broadcast_session_command : @JniRuntime.MemberCell = @JniR
 /// Docs: <https://developer.android.com/reference/android/media/MediaSession2#broadcastSessionCommand(android.media.Session2Command,%20android.os.Bundle)>
 pub fn[T0 : IsSession2Command, T1 : @AndroidOs.IsBundle] MediaSession2::broadcast_session_command(self : MediaSession2, command : T0, args_ : T1?) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_media_session2__broadcast_session_command.borrow_args(2)
-  let held0 = command.as_session2command().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match args_ {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_bundle().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_media_session2__broadcast_session_command.invoke_void(self.0, args)
-  m_media_session2__broadcast_session_command.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_session2__broadcast_session_command.invoke_void_obj_obj(self.0, command.as_session2command().as_jobject(), held1)
 }
 pub fn MediaSession2::broadcast_session_command_available() -> Bool {
   @JniRuntime.api_available(29)
@@ -93,15 +86,7 @@ let m_media_session2__cancel_session_command : @JniRuntime.MemberCell = @JniRunt
 /// Docs: <https://developer.android.com/reference/android/media/MediaSession2#cancelSessionCommand(android.media.MediaSession2.ControllerInfo,%20java.lang.Object)>
 pub fn[T0 : IsMediaSession2_ControllerInfo, T1 : @JavaLang.IsObject] MediaSession2::cancel_session_command(self : MediaSession2, controller : T0, token : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_media_session2__cancel_session_command.borrow_args(2)
-  let held0 = controller.as_media_session2_controller_info().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = token.as_object().as_jobject()
-  args.set_obj(1, held1)
-  m_media_session2__cancel_session_command.invoke_void(self.0, args)
-  m_media_session2__cancel_session_command.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_session2__cancel_session_command.invoke_void_obj_obj(self.0, controller.as_media_session2_controller_info().as_jobject(), token.as_object().as_jobject())
 }
 pub fn MediaSession2::cancel_session_command_available() -> Bool {
   @JniRuntime.api_available(29)

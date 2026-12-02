@@ -233,13 +233,7 @@ let m_view_group_margin_layout_params__set_margins : @JniRuntime.MemberCell = @J
 /// Sets the margins, in pixels.
 /// Docs: <https://developer.android.com/reference/android/view/ViewGroup.MarginLayoutParams#setMargins(int,%20int,%20int,%20int)>
 pub fn ViewGroup_MarginLayoutParams::set_margins(self : ViewGroup_MarginLayoutParams, left : Int, top : Int, right : Int, bottom : Int) -> Unit {
-  let args = m_view_group_margin_layout_params__set_margins.borrow_args(4)
-  args.set_i32(0, left)
-  args.set_i32(1, top)
-  args.set_i32(2, right)
-  args.set_i32(3, bottom)
-  m_view_group_margin_layout_params__set_margins.invoke_void(self.0, args)
-  m_view_group_margin_layout_params__set_margins.release_args()
+  m_view_group_margin_layout_params__set_margins.invoke_void_i32_i32_i32_i32(self.0, left, top, right, bottom)
 }
 
 pub fn[T : @JniRuntime.JavaObject] ViewGroup_MarginLayoutParams::cast(obj : T) -> ViewGroup_MarginLayoutParams? {

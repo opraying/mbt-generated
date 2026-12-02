@@ -64,15 +64,7 @@ let m_media_player_on_subtitle_data_listener__on_subtitle_data : @JniRuntime.Mem
 /// Docs: <https://developer.android.com/reference/android/media/MediaPlayer.OnSubtitleDataListener#onSubtitleData(android.media.MediaPlayer,%20android.media.SubtitleData)>
 pub fn[T0 : IsMediaPlayer, T1 : IsSubtitleData] MediaPlayer_OnSubtitleDataListener::on_subtitle_data(self : MediaPlayer_OnSubtitleDataListener, mp : T0, data : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(28)
-  let args = m_media_player_on_subtitle_data_listener__on_subtitle_data.borrow_args(2)
-  let held0 = mp.as_media_player().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = data.as_subtitle_data().as_jobject()
-  args.set_obj(1, held1)
-  m_media_player_on_subtitle_data_listener__on_subtitle_data.invoke_void(self.0, args)
-  m_media_player_on_subtitle_data_listener__on_subtitle_data.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_player_on_subtitle_data_listener__on_subtitle_data.invoke_void_obj_obj(self.0, mp.as_media_player().as_jobject(), data.as_subtitle_data().as_jobject())
 }
 pub fn MediaPlayer_OnSubtitleDataListener::on_subtitle_data_available() -> Bool {
   @JniRuntime.api_available(28)

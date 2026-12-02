@@ -232,11 +232,7 @@ pub fn AbsoluteLayout::on_layout(self : AbsoluteLayout, changed : Bool, l : Int,
 let m_absolute_layout__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/AbsoluteLayout", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/AbsoluteLayout#onMeasure(int,%20int)>
 pub fn AbsoluteLayout::on_measure(self : AbsoluteLayout, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_absolute_layout__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_absolute_layout__on_measure.invoke_void(self.0, args)
-  m_absolute_layout__on_measure.release_args()
+  m_absolute_layout__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_absolute_layout__should_delay_child_pressed_state : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/AbsoluteLayout", b"shouldDelayChildPressedState", b"()Z", false)

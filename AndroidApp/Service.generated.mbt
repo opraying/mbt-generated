@@ -219,13 +219,7 @@ pub fn[T : @AndroidContent.IsIntent] Service::on_rebind(self : Service, intent :
 let m_service__on_start : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Service", b"onStart", b"(Landroid/content/Intent;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/app/Service#onStart(android.content.Intent,%20int)>
 pub fn[T : @AndroidContent.IsIntent] Service::on_start(self : Service, intent : T, start_id : Int) -> Unit {
-  let args = m_service__on_start.borrow_args(2)
-  let held0 = intent.as_intent().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, start_id)
-  m_service__on_start.invoke_void(self.0, args)
-  m_service__on_start.release_args()
-  @JniRuntime.keepalive(held0)
+  m_service__on_start.invoke_void_obj_i32(self.0, intent.as_intent().as_jobject(), start_id)
 }
 
 let m_service__on_start_command : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Service", b"onStartCommand", b"(Landroid/content/Intent;II)I", false)
@@ -268,11 +262,7 @@ let m_service__on_timeout_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell:
 /// Docs: <https://developer.android.com/reference/android/app/Service#onTimeout(int,%20int)>
 pub fn Service::on_timeout_int(self : Service, start_id : Int, fgs_type : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_service__on_timeout_int.borrow_args(2)
-  args.set_i32(0, start_id)
-  args.set_i32(1, fgs_type)
-  m_service__on_timeout_int.invoke_void(self.0, args)
-  m_service__on_timeout_int.release_args()
+  m_service__on_timeout_int.invoke_void_i32_i32(self.0, start_id, fgs_type)
 }
 pub fn Service::on_timeout_int_available() -> Bool {
   @JniRuntime.api_available(35)
@@ -296,13 +286,7 @@ let m_service__start_foreground : @JniRuntime.MemberCell = @JniRuntime.MemberCel
 /// If your service is started (running through `Context#startService(Intent)`), then also make this service run in the foreground, supplying the ongoing notification to be shown to the
 /// Docs: <https://developer.android.com/reference/android/app/Service#startForeground(int,%20android.app.Notification)>
 pub fn[T : IsNotification] Service::start_foreground(self : Service, id : Int, notification : T) -> Unit {
-  let args = m_service__start_foreground.borrow_args(2)
-  args.set_i32(0, id)
-  let held1 = notification.as_notification().as_jobject()
-  args.set_obj(1, held1)
-  m_service__start_foreground.invoke_void(self.0, args)
-  m_service__start_foreground.release_args()
-  @JniRuntime.keepalive(held1)
+  m_service__start_foreground.invoke_void_i32_obj(self.0, id, notification.as_notification().as_jobject())
 }
 
 let m_service__start_foreground_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Service", b"startForeground", b"(ILandroid/app/Notification;I)V", false)

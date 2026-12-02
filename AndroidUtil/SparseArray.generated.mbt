@@ -69,13 +69,7 @@ let m_sparse_array__append : @JniRuntime.MemberCell = @JniRuntime.MemberCell::ma
 /// signature: (ITE;)V
 /// Docs: <https://developer.android.com/reference/android/util/SparseArray#append(int,%20java.lang.Object)>
 pub fn[E : @JniRuntime.JavaObject] SparseArray::append(self : SparseArray[E], key : Int, value : E) -> Unit {
-  let args = m_sparse_array__append.borrow_args(2)
-  args.set_i32(0, key)
-  let held1 = value.as_jobject()
-  args.set_obj(1, held1)
-  m_sparse_array__append.invoke_void(self.0, args)
-  m_sparse_array__append.release_args()
-  @JniRuntime.keepalive(held1)
+  m_sparse_array__append.invoke_void_i32_obj(self.0, key, value.as_jobject())
 }
 
 let m_sparse_array__clear : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/util/SparseArray", b"clear", b"()V", false)
@@ -164,13 +158,7 @@ let m_sparse_array__get_object : @JniRuntime.MemberCell = @JniRuntime.MemberCell
 /// signature: (ITE;)TE;
 /// Docs: <https://developer.android.com/reference/android/util/SparseArray#get(int,%20java.lang.Object)>
 pub fn[E : @JniRuntime.JavaObject] SparseArray::get_object(self : SparseArray[E], key : Int, value_if_key_not_found : E) -> E? {
-  let args = m_sparse_array__get_object.borrow_args(2)
-  args.set_i32(0, key)
-  let held1 = value_if_key_not_found.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_sparse_array__get_object.invoke_obj(self.0, args)
-  m_sparse_array__get_object.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_sparse_array__get_object.invoke_obj_i32_obj(self.0, key, value_if_key_not_found.as_jobject())
   match value {
     None => None
     Some(obj) => Some(E::from_jobject(obj))
@@ -235,13 +223,7 @@ let m_sparse_array__put : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
 /// signature: (ITE;)V
 /// Docs: <https://developer.android.com/reference/android/util/SparseArray#put(int,%20java.lang.Object)>
 pub fn[E : @JniRuntime.JavaObject] SparseArray::put(self : SparseArray[E], key : Int, value : E) -> Unit {
-  let args = m_sparse_array__put.borrow_args(2)
-  args.set_i32(0, key)
-  let held1 = value.as_jobject()
-  args.set_obj(1, held1)
-  m_sparse_array__put.invoke_void(self.0, args)
-  m_sparse_array__put.release_args()
-  @JniRuntime.keepalive(held1)
+  m_sparse_array__put.invoke_void_i32_obj(self.0, key, value.as_jobject())
 }
 
 let m_sparse_array__remove : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/util/SparseArray", b"remove", b"(I)V", false)
@@ -262,11 +244,7 @@ let m_sparse_array__remove_at_range : @JniRuntime.MemberCell = @JniRuntime.Membe
 /// Remove a range of mappings as a batch.
 /// Docs: <https://developer.android.com/reference/android/util/SparseArray#removeAtRange(int,%20int)>
 pub fn[E] SparseArray::remove_at_range(self : SparseArray[E], index : Int, size : Int) -> Unit {
-  let args = m_sparse_array__remove_at_range.borrow_args(2)
-  args.set_i32(0, index)
-  args.set_i32(1, size)
-  m_sparse_array__remove_at_range.invoke_void(self.0, args)
-  m_sparse_array__remove_at_range.release_args()
+  m_sparse_array__remove_at_range.invoke_void_i32_i32(self.0, index, size)
 }
 
 let m_sparse_array__set : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/util/SparseArray", b"set", b"(ILjava/lang/Object;)V", false)
@@ -276,13 +254,7 @@ let m_sparse_array__set : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
 /// Docs: <https://developer.android.com/reference/android/util/SparseArray#set(int,%20java.lang.Object)>
 pub fn[E : @JniRuntime.JavaObject] SparseArray::set(self : SparseArray[E], key : Int, value : E) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(31)
-  let args = m_sparse_array__set.borrow_args(2)
-  args.set_i32(0, key)
-  let held1 = value.as_jobject()
-  args.set_obj(1, held1)
-  m_sparse_array__set.invoke_void(self.0, args)
-  m_sparse_array__set.release_args()
-  @JniRuntime.keepalive(held1)
+  m_sparse_array__set.invoke_void_i32_obj(self.0, key, value.as_jobject())
 }
 pub fn SparseArray::set_available() -> Bool {
   @JniRuntime.api_available(31)
@@ -293,13 +265,7 @@ let m_sparse_array__set_value_at : @JniRuntime.MemberCell = @JniRuntime.MemberCe
 /// signature: (ITE;)V
 /// Docs: <https://developer.android.com/reference/android/util/SparseArray#setValueAt(int,%20java.lang.Object)>
 pub fn[E : @JniRuntime.JavaObject] SparseArray::set_value_at(self : SparseArray[E], index : Int, value : E) -> Unit {
-  let args = m_sparse_array__set_value_at.borrow_args(2)
-  args.set_i32(0, index)
-  let held1 = value.as_jobject()
-  args.set_obj(1, held1)
-  m_sparse_array__set_value_at.invoke_void(self.0, args)
-  m_sparse_array__set_value_at.release_args()
-  @JniRuntime.keepalive(held1)
+  m_sparse_array__set_value_at.invoke_void_i32_obj(self.0, index, value.as_jobject())
 }
 
 let m_sparse_array__size : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/util/SparseArray", b"size", b"()I", false)

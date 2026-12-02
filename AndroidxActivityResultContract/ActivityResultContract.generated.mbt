@@ -61,15 +61,7 @@ let m_activity_result_contract__create_intent : @JniRuntime.MemberCell = @JniRun
 /// signature: (Landroid/content/Context;TI;)Landroid/content/Intent;
 /// Docs: <https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContract#createIntent(android.content.Context,%20java.lang.Object)>
 pub fn[I : @JniRuntime.JavaObject, O, T : @AndroidContent.IsContext] ActivityResultContract::create_intent(self : ActivityResultContract[I, O], context : T, input : I) -> @AndroidContent.Intent {
-  let args = m_activity_result_contract__create_intent.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = input.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_activity_result_contract__create_intent.invoke_obj(self.0, args)
-  m_activity_result_contract__create_intent.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_activity_result_contract__create_intent.invoke_obj_obj_obj(self.0, context.as_context().as_jobject(), input.as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -83,15 +75,7 @@ let m_activity_result_contract__get_synchronous_result : @JniRuntime.MemberCell 
 /// signature: (Landroid/content/Context;TI;)Landroidx/activity/result/contract/ActivityResultContract$SynchronousResult<TO;>;
 /// Docs: <https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContract#getSynchronousResult(android.content.Context,%20java.lang.Object)>
 pub fn[I : @JniRuntime.JavaObject, O, T : @AndroidContent.IsContext] ActivityResultContract::get_synchronous_result(self : ActivityResultContract[I, O], context : T, input : I) -> ActivityResultContract_SynchronousResult[O]? {
-  let args = m_activity_result_contract__get_synchronous_result.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = input.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_activity_result_contract__get_synchronous_result.invoke_obj(self.0, args)
-  m_activity_result_contract__get_synchronous_result.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_activity_result_contract__get_synchronous_result.invoke_obj_obj_obj(self.0, context.as_context().as_jobject(), input.as_jobject())
   match value {
     None => None
     Some(obj) => Some(ActivityResultContract_SynchronousResult::from_jobject(obj))
@@ -115,16 +99,11 @@ let m_activity_result_contract__parse_result : @JniRuntime.MemberCell = @JniRunt
 /// signature: (ILandroid/content/Intent;)TO;
 /// Docs: <https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContract#parseResult(int,%20android.content.Intent)>
 pub fn[I, O : @JniRuntime.JavaObject, T : @AndroidContent.IsIntent] ActivityResultContract::parse_result(self : ActivityResultContract[I, O], resultCode : Int, intent : T?) -> O? {
-  let args = m_activity_result_contract__parse_result.borrow_args(2)
-  args.set_i32(0, resultCode)
   let held1 = match intent {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_intent().as_jobject()
   }
-  args.set_obj(1, held1)
-  let value = m_activity_result_contract__parse_result.invoke_obj(self.0, args)
-  m_activity_result_contract__parse_result.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_activity_result_contract__parse_result.invoke_obj_i32_obj(self.0, resultCode, held1)
   match value {
     None => None
     Some(obj) => Some(O::from_jobject(obj))

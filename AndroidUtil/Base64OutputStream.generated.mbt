@@ -124,14 +124,7 @@ pub fn Base64OutputStream::write_int(self : Base64OutputStream, b : Int) -> Unit
 let m_base64output_stream__write_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/util/Base64OutputStream", b"write", b"([BII)V", false)
 /// Docs: <https://developer.android.com/reference/android/util/Base64OutputStream#write(byte[],%20int,%20int)>
 pub fn Base64OutputStream::write_int_int(self : Base64OutputStream, b : @JniRuntime.JByteArray, off : Int, len : Int) -> Unit raise @JniRuntime.JniError {
-  let args = m_base64output_stream__write_int_int.borrow_args(3)
-  let held0 = b.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, off)
-  args.set_i32(2, len)
-  m_base64output_stream__write_int_int.invoke_void(self.0, args)
-  m_base64output_stream__write_int_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_base64output_stream__write_int_int.invoke_void_obj_i32_i32(self.0, b.as_jobject(), off, len)
   @JniRuntime.check_jni()
 }
 

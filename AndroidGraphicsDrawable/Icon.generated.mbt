@@ -310,15 +310,7 @@ let m_icon__load_drawable_async : @JniRuntime.MemberCell = @JniRuntime.MemberCel
 /// Invokes `#loadDrawable(Context)` on the given `android.os.Handler Handler` and then sends andThen to the same Handler when finished.
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/Icon#loadDrawableAsync(android.content.Context,%20android.os.Message)>
 pub fn[T : @AndroidOs.IsMessage] Icon::load_drawable_async(self : Icon, context : @JniRuntime.JObject, and_then : T) -> Unit {
-  let args = m_icon__load_drawable_async.borrow_args(2)
-  let held0 = context.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = and_then.as_message().as_jobject()
-  args.set_obj(1, held1)
-  m_icon__load_drawable_async.invoke_void(self.0, args)
-  m_icon__load_drawable_async.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_icon__load_drawable_async.invoke_void_obj_obj(self.0, context.as_jobject(), and_then.as_message().as_jobject())
 }
 
 let m_icon__load_drawable_async_on_drawable_loaded_listener_handler : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/Icon", b"loadDrawableAsync", b"(Landroid/content/Context;Landroid/graphics/drawable/Icon$OnDrawableLoadedListener;Landroid/os/Handler;)V", false)
@@ -461,13 +453,7 @@ pub fn Icon::uri_available() -> Bool {
 let m_icon__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/Icon", b"writeToParcel", b"(Landroid/os/Parcel;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/Icon#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] Icon::write_to_parcel(self : Icon, dest : T, flags : Int) -> Unit {
-  let args = m_icon__write_to_parcel.borrow_args(2)
-  let held0 = dest.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_icon__write_to_parcel.invoke_void(self.0, args)
-  m_icon__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_icon__write_to_parcel.invoke_void_obj_i32(self.0, dest.as_parcel().as_jobject(), flags)
 }
 
 pub fn[T : @JniRuntime.JavaObject] Icon::cast(obj : T) -> Icon? {

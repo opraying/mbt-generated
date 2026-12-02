@@ -369,30 +369,14 @@ let m_fragment_controller__restore_all_state : @JniRuntime.MemberCell = @JniRunt
 /// signature: (Landroid/os/Parcelable;Ljava/util/List<Landroid/app/Fragment;>;)V
 /// Docs: <https://developer.android.com/reference/android/app/FragmentController#restoreAllState(android.os.Parcelable,%20java.util.List)>
 pub fn[T0 : @AndroidOs.IsParcelable, T1 : @JavaUtil.IsList] FragmentController::restore_all_state(self : FragmentController, state : T0, non_config_list : T1) -> Unit {
-  let args = m_fragment_controller__restore_all_state.borrow_args(2)
-  let held0 = state.as_parcelable().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = non_config_list.as_list().as_jobject()
-  args.set_obj(1, held1)
-  m_fragment_controller__restore_all_state.invoke_void(self.0, args)
-  m_fragment_controller__restore_all_state.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_fragment_controller__restore_all_state.invoke_void_obj_obj(self.0, state.as_parcelable().as_jobject(), non_config_list.as_list().as_jobject())
 }
 
 let m_fragment_controller__restore_all_state_fragment_manager_non_config : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/FragmentController", b"restoreAllState", b"(Landroid/os/Parcelable;Landroid/app/FragmentManagerNonConfig;)V", false)
 /// Restores the saved state for all Fragments.
 /// Docs: <https://developer.android.com/reference/android/app/FragmentController#restoreAllState(android.os.Parcelable,%20android.app.FragmentManagerNonConfig)>
 pub fn[T0 : @AndroidOs.IsParcelable, T1 : IsFragmentManagerNonConfig] FragmentController::restore_all_state_fragment_manager_non_config(self : FragmentController, state : T0, non_config : T1) -> Unit {
-  let args = m_fragment_controller__restore_all_state_fragment_manager_non_config.borrow_args(2)
-  let held0 = state.as_parcelable().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = non_config.as_fragment_manager_non_config().as_jobject()
-  args.set_obj(1, held1)
-  m_fragment_controller__restore_all_state_fragment_manager_non_config.invoke_void(self.0, args)
-  m_fragment_controller__restore_all_state_fragment_manager_non_config.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_fragment_controller__restore_all_state_fragment_manager_non_config.invoke_void_obj_obj(self.0, state.as_parcelable().as_jobject(), non_config.as_fragment_manager_non_config().as_jobject())
 }
 
 let m_fragment_controller__restore_loader_non_config : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/FragmentController", b"restoreLoaderNonConfig", b"(Landroid/util/ArrayMap;)V", false)

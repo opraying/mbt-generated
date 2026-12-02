@@ -125,13 +125,7 @@ pub fn AlarmManager_AlarmClockInfo::trigger_time(self : AlarmManager_AlarmClockI
 let m_alarm_manager_alarm_clock_info__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/AlarmManager$AlarmClockInfo", b"writeToParcel", b"(Landroid/os/Parcel;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/app/AlarmManager.AlarmClockInfo#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] AlarmManager_AlarmClockInfo::write_to_parcel(self : AlarmManager_AlarmClockInfo, dest : T, flags : Int) -> Unit {
-  let args = m_alarm_manager_alarm_clock_info__write_to_parcel.borrow_args(2)
-  let held0 = dest.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_alarm_manager_alarm_clock_info__write_to_parcel.invoke_void(self.0, args)
-  m_alarm_manager_alarm_clock_info__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_alarm_manager_alarm_clock_info__write_to_parcel.invoke_void_obj_i32(self.0, dest.as_parcel().as_jobject(), flags)
 }
 
 pub fn[T : @JniRuntime.JavaObject] AlarmManager_AlarmClockInfo::cast(obj : T) -> AlarmManager_AlarmClockInfo? {

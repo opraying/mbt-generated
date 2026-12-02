@@ -59,15 +59,7 @@ pub extend SpecialEffectsController_Companion with @JavaLang.IsObject::{as_objec
 let m_special_effects_controller_companion__get_or_create_controller : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/fragment/app/SpecialEffectsController$Companion", b"getOrCreateController", b"(Landroid/view/ViewGroup;Landroidx/fragment/app/FragmentManager;)Landroidx/fragment/app/SpecialEffectsController;", false)
 /// Docs: <https://developer.android.com/reference/androidx/fragment/app/SpecialEffectsController.Companion#getOrCreateController(android.view.ViewGroup,%20androidx.fragment.app.FragmentManager)>
 pub fn[T0 : @AndroidView.IsViewGroup, T1 : IsFragmentManager] SpecialEffectsController_Companion::get_or_create_controller(self : SpecialEffectsController_Companion, container : T0, fragment_manager : T1) -> SpecialEffectsController {
-  let args = m_special_effects_controller_companion__get_or_create_controller.borrow_args(2)
-  let held0 = container.as_view_group().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = fragment_manager.as_fragment_manager().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_special_effects_controller_companion__get_or_create_controller.invoke_obj(self.0, args)
-  m_special_effects_controller_companion__get_or_create_controller.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_special_effects_controller_companion__get_or_create_controller.invoke_obj_obj_obj(self.0, container.as_view_group().as_jobject(), fragment_manager.as_fragment_manager().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()

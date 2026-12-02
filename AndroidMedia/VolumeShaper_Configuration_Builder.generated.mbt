@@ -165,15 +165,7 @@ let m_volume_shaper_configuration_builder__set_curve : @JniRuntime.MemberCell = 
 /// Sets the volume curve.
 /// Docs: <https://developer.android.com/reference/android/media/VolumeShaper.Configuration.Builder#setCurve(float[],%20float[])>
 pub fn VolumeShaper_Configuration_Builder::set_curve(self : VolumeShaper_Configuration_Builder, times : @JniRuntime.JFloatArray, volumes : @JniRuntime.JFloatArray) -> VolumeShaper_Configuration_Builder {
-  let args = m_volume_shaper_configuration_builder__set_curve.borrow_args(2)
-  let held0 = times.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = volumes.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_volume_shaper_configuration_builder__set_curve.invoke_obj(self.0, args)
-  m_volume_shaper_configuration_builder__set_curve.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_volume_shaper_configuration_builder__set_curve.invoke_obj_obj_obj(self.0, times.as_jobject(), volumes.as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()

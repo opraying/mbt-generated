@@ -122,18 +122,11 @@ let m_media_controller2__send_session_command : @JniRuntime.MemberCell = @JniRun
 /// Docs: <https://developer.android.com/reference/android/media/MediaController2#sendSessionCommand(android.media.Session2Command,%20android.os.Bundle)>
 pub fn[T0 : IsSession2Command, T1 : @AndroidOs.IsBundle] MediaController2::send_session_command(self : MediaController2, command : T0, args_ : T1?) -> @JavaLang.Object raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_media_controller2__send_session_command.borrow_args(2)
-  let held0 = command.as_session2command().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match args_ {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_bundle().as_jobject()
   }
-  args.set_obj(1, held1)
-  let value = m_media_controller2__send_session_command.invoke_obj(self.0, args)
-  m_media_controller2__send_session_command.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_media_controller2__send_session_command.invoke_obj_obj_obj(self.0, command.as_session2command().as_jobject(), held1)
   match value {
     None => {
       @JniRuntime.abort_null()

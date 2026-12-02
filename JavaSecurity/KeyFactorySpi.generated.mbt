@@ -80,15 +80,7 @@ let m_key_factory_spi__engine_get_key_spec : @JniRuntime.MemberCell = @JniRuntim
 /// signature: <T::Ljava/security/spec/KeySpec;>(Ljava/security/Key;Ljava/lang/Class<TT;>;)TT;
 /// Docs: <https://developer.android.com/reference/java/security/KeyFactorySpi#engineGetKeySpec(java.security.Key,%20java.lang.Class)>
 pub fn[W : IsKey] KeyFactorySpi::engine_get_key_spec(self : KeyFactorySpi, arg0 : W, arg1 : @JniRuntime.JObject) -> @JavaSecuritySpec.KeySpec? raise @JniRuntime.JniError {
-  let args = m_key_factory_spi__engine_get_key_spec.borrow_args(2)
-  let held0 = arg0.as_key().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = arg1.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_key_factory_spi__engine_get_key_spec.invoke_obj(self.0, args)
-  m_key_factory_spi__engine_get_key_spec.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_key_factory_spi__engine_get_key_spec.invoke_obj_obj_obj(self.0, arg0.as_key().as_jobject(), arg1.as_jobject())
   @JniRuntime.check_jni()
   match value {
     None => None

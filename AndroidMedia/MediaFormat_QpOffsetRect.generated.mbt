@@ -126,13 +126,7 @@ let m_media_format_qp_offset_rect__set : @JniRuntime.MemberCell = @JniRuntime.Me
 /// Docs: <https://developer.android.com/reference/android/media/MediaFormat.QpOffsetRect#set(android.graphics.Rect,%20int)>
 pub fn[T : @AndroidGraphics.IsRect] MediaFormat_QpOffsetRect::set(self : MediaFormat_QpOffsetRect, contour : T, qp_offset : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_media_format_qp_offset_rect__set.borrow_args(2)
-  let held0 = contour.as_rect().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, qp_offset)
-  m_media_format_qp_offset_rect__set.invoke_void(self.0, args)
-  m_media_format_qp_offset_rect__set.release_args()
-  @JniRuntime.keepalive(held0)
+  m_media_format_qp_offset_rect__set.invoke_void_obj_i32(self.0, contour.as_rect().as_jobject(), qp_offset)
 }
 pub fn MediaFormat_QpOffsetRect::set_available() -> Bool {
   @JniRuntime.api_available(35)

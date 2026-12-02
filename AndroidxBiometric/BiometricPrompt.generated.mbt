@@ -119,15 +119,7 @@ let m_biometric_prompt__authenticate_crypto_object : @JniRuntime.MemberCell = @J
 /// Shows the biometric prompt to the user.
 /// Docs: <https://developer.android.com/reference/androidx/biometric/BiometricPrompt#authenticate(androidx.biometric.BiometricPrompt.PromptInfo,%20androidx.biometric.BiometricPrompt.CryptoObject)>
 pub fn[T0 : IsBiometricPrompt_PromptInfo, T1 : IsBiometricPrompt_CryptoObject] BiometricPrompt::authenticate_crypto_object(self : BiometricPrompt, info : T0, crypto : T1) -> Unit {
-  let args = m_biometric_prompt__authenticate_crypto_object.borrow_args(2)
-  let held0 = info.as_biometric_prompt_prompt_info().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = crypto.as_biometric_prompt_crypto_object().as_jobject()
-  args.set_obj(1, held1)
-  m_biometric_prompt__authenticate_crypto_object.invoke_void(self.0, args)
-  m_biometric_prompt__authenticate_crypto_object.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_biometric_prompt__authenticate_crypto_object.invoke_void_obj_obj(self.0, info.as_biometric_prompt_prompt_info().as_jobject(), crypto.as_biometric_prompt_crypto_object().as_jobject())
 }
 
 let m_biometric_prompt__cancel_authentication : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/biometric/BiometricPrompt", b"cancelAuthentication", b"()V", false)

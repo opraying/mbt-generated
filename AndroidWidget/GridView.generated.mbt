@@ -401,11 +401,7 @@ pub fn[T : @AndroidView.IsKeyEvent] GridView::on_key_up(self : GridView, key_cod
 let m_grid_view__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/GridView", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/GridView#onMeasure(int,%20int)>
 pub fn GridView::on_measure(self : GridView, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_grid_view__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_grid_view__on_measure.invoke_void(self.0, args)
-  m_grid_view__on_measure.release_args()
+  m_grid_view__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_grid_view__requested_column_width : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/GridView", b"getRequestedColumnWidth", b"()I", false)

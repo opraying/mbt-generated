@@ -91,11 +91,7 @@ let m_gregorian_calendar__add : @JniRuntime.MemberCell = @JniRuntime.MemberCell:
 /// Adds the specified (signed) amount of time to the given calendar field, based on the calendar's rules.
 /// Docs: <https://developer.android.com/reference/java/util/GregorianCalendar#add(int,%20int)>
 pub fn GregorianCalendar::add(self : GregorianCalendar, field : Int, amount : Int) -> Unit {
-  let args = m_gregorian_calendar__add.borrow_args(2)
-  args.set_i32(0, field)
-  args.set_i32(1, amount)
-  m_gregorian_calendar__add.invoke_void(self.0, args)
-  m_gregorian_calendar__add.release_args()
+  m_gregorian_calendar__add.invoke_void_i32_i32(self.0, field, amount)
 }
 
 let m_gregorian_calendar__calendar_type : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/util/GregorianCalendar", b"getCalendarType", b"()Ljava/lang/String;", false)
@@ -362,11 +358,7 @@ let m_gregorian_calendar__roll : @JniRuntime.MemberCell = @JniRuntime.MemberCell
 /// Adds a signed amount to the specified calendar field without changing larger fields.
 /// Docs: <https://developer.android.com/reference/java/util/GregorianCalendar#roll(int,%20int)>
 pub fn GregorianCalendar::roll(self : GregorianCalendar, field : Int, amount : Int) -> Unit {
-  let args = m_gregorian_calendar__roll.borrow_args(2)
-  args.set_i32(0, field)
-  args.set_i32(1, amount)
-  m_gregorian_calendar__roll.invoke_void(self.0, args)
-  m_gregorian_calendar__roll.release_args()
+  m_gregorian_calendar__roll.invoke_void_i32_i32(self.0, field, amount)
 }
 
 let m_gregorian_calendar__roll_bool : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/util/GregorianCalendar", b"roll", b"(IZ)V", false)

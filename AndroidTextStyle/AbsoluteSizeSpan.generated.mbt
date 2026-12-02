@@ -185,13 +185,7 @@ pub fn[T : @AndroidText.IsTextPaint] AbsoluteSizeSpan::update_measure_state(self
 let m_absolute_size_span__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/text/style/AbsoluteSizeSpan", b"writeToParcel", b"(Landroid/os/Parcel;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/text/style/AbsoluteSizeSpan#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] AbsoluteSizeSpan::write_to_parcel(self : AbsoluteSizeSpan, dest : T, flags : Int) -> Unit {
-  let args = m_absolute_size_span__write_to_parcel.borrow_args(2)
-  let held0 = dest.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_absolute_size_span__write_to_parcel.invoke_void(self.0, args)
-  m_absolute_size_span__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_absolute_size_span__write_to_parcel.invoke_void_obj_i32(self.0, dest.as_parcel().as_jobject(), flags)
 }
 
 pub fn[T : @JniRuntime.JavaObject] AbsoluteSizeSpan::cast(obj : T) -> AbsoluteSizeSpan? {

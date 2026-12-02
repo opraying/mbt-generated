@@ -86,15 +86,7 @@ let m_view_model_provider_factory__create_creation_extras : @JniRuntime.MemberCe
 /// signature: <T:Landroidx/lifecycle/ViewModel;>(Ljava/lang/Class<TT;>;Landroidx/lifecycle/viewmodel/CreationExtras;)TT;
 /// Docs: <https://developer.android.com/reference/androidx/lifecycle/ViewModelProvider.Factory#create(java.lang.Class,%20androidx.lifecycle.viewmodel.CreationExtras)>
 pub fn[T : @JniRuntime.JavaObject, W : @AndroidxLifecycleViewmodel.IsCreationExtras] ViewModelProvider_Factory::create_creation_extras(self : ViewModelProvider_Factory, model_class : @JavaLang.Class[T], extras : W) -> T {
-  let args = m_view_model_provider_factory__create_creation_extras.borrow_args(2)
-  let held0 = model_class.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = extras.as_creation_extras().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_view_model_provider_factory__create_creation_extras.invoke_obj(self.0, args)
-  m_view_model_provider_factory__create_creation_extras.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_view_model_provider_factory__create_creation_extras.invoke_obj_obj_obj(self.0, model_class.as_jobject(), extras.as_creation_extras().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -108,15 +100,7 @@ let m_view_model_provider_factory__create_k_class_creation_extras : @JniRuntime.
 /// signature: <T:Landroidx/lifecycle/ViewModel;>(Lkotlin/reflect/KClass<TT;>;Landroidx/lifecycle/viewmodel/CreationExtras;)TT;
 /// Docs: <https://developer.android.com/reference/androidx/lifecycle/ViewModelProvider.Factory#create(kotlin.reflect.KClass,%20androidx.lifecycle.viewmodel.CreationExtras)>
 pub fn[T : @JniRuntime.JavaObject, W : @AndroidxLifecycleViewmodel.IsCreationExtras] ViewModelProvider_Factory::create_k_class_creation_extras(self : ViewModelProvider_Factory, model_class : @KotlinReflect.KClass[T], extras : W) -> T {
-  let args = m_view_model_provider_factory__create_k_class_creation_extras.borrow_args(2)
-  let held0 = model_class.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = extras.as_creation_extras().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_view_model_provider_factory__create_k_class_creation_extras.invoke_obj(self.0, args)
-  m_view_model_provider_factory__create_k_class_creation_extras.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_view_model_provider_factory__create_k_class_creation_extras.invoke_obj_obj_obj(self.0, model_class.as_jobject(), extras.as_creation_extras().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()

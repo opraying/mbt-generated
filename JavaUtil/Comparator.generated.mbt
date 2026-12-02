@@ -252,15 +252,7 @@ let m_comparator__then_comparing_function_comparator : @JniRuntime.MemberCell = 
 /// signature: <U:Ljava/lang/Object;>(Ljava/util/function/Function<-TT;+TU;>;Ljava/util/Comparator<-TU;>;)Ljava/util/Comparator<TT;>;
 /// Docs: <https://developer.android.com/reference/java/util/Comparator#thenComparing(java.util.function.Function,%20java.util.Comparator)>
 pub fn[T, T0 : @JavaUtilFunction.IsFunction, T1 : IsComparator] Comparator::then_comparing_function_comparator(self : Comparator[T], key_extractor : T0, key_comparator : T1) -> Comparator[T]? {
-  let args = m_comparator__then_comparing_function_comparator.borrow_args(2)
-  let held0 = key_extractor.as_function().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = key_comparator.as_comparator().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_comparator__then_comparing_function_comparator.invoke_obj(self.0, args)
-  m_comparator__then_comparing_function_comparator.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_comparator__then_comparing_function_comparator.invoke_obj_obj_obj(self.0, key_extractor.as_function().as_jobject(), key_comparator.as_comparator().as_jobject())
   match value {
     None => None
     Some(obj) => Some(Comparator::from_jobject(obj))

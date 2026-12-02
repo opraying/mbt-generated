@@ -72,15 +72,7 @@ pub fn[T : @AndroidContent.IsContext] WorkManager_Companion::get_instance(self :
 let m_work_manager_companion__initialize : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/work/WorkManager$Companion", b"initialize", b"(Landroid/content/Context;Landroidx/work/Configuration;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/work/WorkManager.Companion#initialize(android.content.Context,%20androidx.work.Configuration)>
 pub fn[T0 : @AndroidContent.IsContext, T1 : IsConfiguration] WorkManager_Companion::initialize(self : WorkManager_Companion, context : T0, configuration : T1) -> Unit {
-  let args = m_work_manager_companion__initialize.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = configuration.as_configuration().as_jobject()
-  args.set_obj(1, held1)
-  m_work_manager_companion__initialize.invoke_void(self.0, args)
-  m_work_manager_companion__initialize.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_work_manager_companion__initialize.invoke_void_obj_obj(self.0, context.as_context().as_jobject(), configuration.as_configuration().as_jobject())
 }
 
 let m_work_manager_companion__instance : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/work/WorkManager$Companion", b"getInstance", b"()Landroidx/work/WorkManager;", false)

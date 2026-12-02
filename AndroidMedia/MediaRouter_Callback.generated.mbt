@@ -74,30 +74,14 @@ let m_media_router_callback__on_route_added : @JniRuntime.MemberCell = @JniRunti
 /// Called when a route for the specified type was added.
 /// Docs: <https://developer.android.com/reference/android/media/MediaRouter.Callback#onRouteAdded(android.media.MediaRouter,%20android.media.MediaRouter.RouteInfo)>
 pub fn[T0 : IsMediaRouter, T1 : IsMediaRouter_RouteInfo] MediaRouter_Callback::on_route_added(self : MediaRouter_Callback, router : T0, info : T1) -> Unit {
-  let args = m_media_router_callback__on_route_added.borrow_args(2)
-  let held0 = router.as_media_router().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = info.as_media_router_route_info().as_jobject()
-  args.set_obj(1, held1)
-  m_media_router_callback__on_route_added.invoke_void(self.0, args)
-  m_media_router_callback__on_route_added.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_router_callback__on_route_added.invoke_void_obj_obj(self.0, router.as_media_router().as_jobject(), info.as_media_router_route_info().as_jobject())
 }
 
 let m_media_router_callback__on_route_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/MediaRouter$Callback", b"onRouteChanged", b"(Landroid/media/MediaRouter;Landroid/media/MediaRouter$RouteInfo;)V", false)
 /// Called when an aspect of the indicated route has changed.
 /// Docs: <https://developer.android.com/reference/android/media/MediaRouter.Callback#onRouteChanged(android.media.MediaRouter,%20android.media.MediaRouter.RouteInfo)>
 pub fn[T0 : IsMediaRouter, T1 : IsMediaRouter_RouteInfo] MediaRouter_Callback::on_route_changed(self : MediaRouter_Callback, router : T0, info : T1) -> Unit {
-  let args = m_media_router_callback__on_route_changed.borrow_args(2)
-  let held0 = router.as_media_router().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = info.as_media_router_route_info().as_jobject()
-  args.set_obj(1, held1)
-  m_media_router_callback__on_route_changed.invoke_void(self.0, args)
-  m_media_router_callback__on_route_changed.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_router_callback__on_route_changed.invoke_void_obj_obj(self.0, router.as_media_router().as_jobject(), info.as_media_router_route_info().as_jobject())
 }
 
 let m_media_router_callback__on_route_grouped : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/MediaRouter$Callback", b"onRouteGrouped", b"(Landroid/media/MediaRouter;Landroid/media/MediaRouter$RouteInfo;Landroid/media/MediaRouter$RouteGroup;I)V", false)
@@ -123,30 +107,14 @@ let m_media_router_callback__on_route_presentation_display_changed : @JniRuntime
 /// Called when a route's presentation display changes.
 /// Docs: <https://developer.android.com/reference/android/media/MediaRouter.Callback#onRoutePresentationDisplayChanged(android.media.MediaRouter,%20android.media.MediaRouter.RouteInfo)>
 pub fn[T0 : IsMediaRouter, T1 : IsMediaRouter_RouteInfo] MediaRouter_Callback::on_route_presentation_display_changed(self : MediaRouter_Callback, router : T0, info : T1) -> Unit {
-  let args = m_media_router_callback__on_route_presentation_display_changed.borrow_args(2)
-  let held0 = router.as_media_router().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = info.as_media_router_route_info().as_jobject()
-  args.set_obj(1, held1)
-  m_media_router_callback__on_route_presentation_display_changed.invoke_void(self.0, args)
-  m_media_router_callback__on_route_presentation_display_changed.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_router_callback__on_route_presentation_display_changed.invoke_void_obj_obj(self.0, router.as_media_router().as_jobject(), info.as_media_router_route_info().as_jobject())
 }
 
 let m_media_router_callback__on_route_removed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/MediaRouter$Callback", b"onRouteRemoved", b"(Landroid/media/MediaRouter;Landroid/media/MediaRouter$RouteInfo;)V", false)
 /// Called when a route for the specified type was removed.
 /// Docs: <https://developer.android.com/reference/android/media/MediaRouter.Callback#onRouteRemoved(android.media.MediaRouter,%20android.media.MediaRouter.RouteInfo)>
 pub fn[T0 : IsMediaRouter, T1 : IsMediaRouter_RouteInfo] MediaRouter_Callback::on_route_removed(self : MediaRouter_Callback, router : T0, info : T1) -> Unit {
-  let args = m_media_router_callback__on_route_removed.borrow_args(2)
-  let held0 = router.as_media_router().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = info.as_media_router_route_info().as_jobject()
-  args.set_obj(1, held1)
-  m_media_router_callback__on_route_removed.invoke_void(self.0, args)
-  m_media_router_callback__on_route_removed.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_router_callback__on_route_removed.invoke_void_obj_obj(self.0, router.as_media_router().as_jobject(), info.as_media_router_route_info().as_jobject())
 }
 
 let m_media_router_callback__on_route_selected : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/MediaRouter$Callback", b"onRouteSelected", b"(Landroid/media/MediaRouter;ILandroid/media/MediaRouter$RouteInfo;)V", false)
@@ -203,15 +171,7 @@ let m_media_router_callback__on_route_volume_changed : @JniRuntime.MemberCell = 
 /// Called when a route's volume changes.
 /// Docs: <https://developer.android.com/reference/android/media/MediaRouter.Callback#onRouteVolumeChanged(android.media.MediaRouter,%20android.media.MediaRouter.RouteInfo)>
 pub fn[T0 : IsMediaRouter, T1 : IsMediaRouter_RouteInfo] MediaRouter_Callback::on_route_volume_changed(self : MediaRouter_Callback, router : T0, info : T1) -> Unit {
-  let args = m_media_router_callback__on_route_volume_changed.borrow_args(2)
-  let held0 = router.as_media_router().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = info.as_media_router_route_info().as_jobject()
-  args.set_obj(1, held1)
-  m_media_router_callback__on_route_volume_changed.invoke_void(self.0, args)
-  m_media_router_callback__on_route_volume_changed.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_router_callback__on_route_volume_changed.invoke_void_obj_obj(self.0, router.as_media_router().as_jobject(), info.as_media_router_route_info().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] MediaRouter_Callback::cast(obj : T) -> MediaRouter_Callback? {

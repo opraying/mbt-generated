@@ -181,14 +181,7 @@ let m_recycler_view__add_focusables_int : @JniRuntime.MemberCell = @JniRuntime.M
 /// signature: (Ljava/util/ArrayList<Landroid/view/View;>;II)V
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView#addFocusables(java.util.ArrayList,%20int,%20int)>
 pub fn[T : @JavaUtil.IsArrayList] RecyclerView::add_focusables_int(self : RecyclerView, views : T, direction : Int, focusable_mode : Int) -> Unit {
-  let args = m_recycler_view__add_focusables_int.borrow_args(3)
-  let held0 = views.as_array_list().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, direction)
-  args.set_i32(2, focusable_mode)
-  m_recycler_view__add_focusables_int.invoke_void(self.0, args)
-  m_recycler_view__add_focusables_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_recycler_view__add_focusables_int.invoke_void_obj_i32_i32(self.0, views.as_array_list().as_jobject(), direction, focusable_mode)
 }
 
 let m_recycler_view__add_item_decoration : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView", b"addItemDecoration", b"(Landroidx/recyclerview/widget/RecyclerView$ItemDecoration;)V", false)
@@ -202,13 +195,7 @@ let m_recycler_view__add_item_decoration_int : @JniRuntime.MemberCell = @JniRunt
 /// Add an `ItemDecoration` to this RecyclerView.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView#addItemDecoration(androidx.recyclerview.widget.RecyclerView.ItemDecoration,%20int)>
 pub fn[T : IsRecyclerView_ItemDecoration] RecyclerView::add_item_decoration_int(self : RecyclerView, decor : T, index : Int) -> Unit {
-  let args = m_recycler_view__add_item_decoration_int.borrow_args(2)
-  let held0 = decor.as_recycler_view_item_decoration().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, index)
-  m_recycler_view__add_item_decoration_int.invoke_void(self.0, args)
-  m_recycler_view__add_item_decoration_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_recycler_view__add_item_decoration_int.invoke_void_obj_i32(self.0, decor.as_recycler_view_item_decoration().as_jobject(), index)
 }
 
 let m_recycler_view__add_on_child_attach_state_change_listener : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView", b"addOnChildAttachStateChangeListener", b"(Landroidx/recyclerview/widget/RecyclerView$OnChildAttachStateChangeListener;)V", false)
@@ -665,11 +652,7 @@ pub fn[T : @AndroidView.IsView] RecyclerView::get_child_adapter_position(self : 
 let m_recycler_view__get_child_drawing_order_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView", b"getChildDrawingOrder", b"(II)I", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView#getChildDrawingOrder(int,%20int)>
 pub fn RecyclerView::get_child_drawing_order_int(self : RecyclerView, child_count : Int, i : Int) -> Int {
-  let args = m_recycler_view__get_child_drawing_order_int.borrow_args(2)
-  args.set_i32(0, child_count)
-  args.set_i32(1, i)
-  let value = m_recycler_view__get_child_drawing_order_int.invoke_i32(self.0, args)
-  m_recycler_view__get_child_drawing_order_int.release_args()
+  let value = m_recycler_view__get_child_drawing_order_int.invoke_i32_i32_i32(self.0, child_count, i)
   value
 }
 
@@ -711,15 +694,7 @@ let m_recycler_view__get_decorated_bounds_with_margins : @JniRuntime.MemberCell 
 /// Returns the bounds of the view including its decoration and margins.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView#getDecoratedBoundsWithMargins(android.view.View,%20android.graphics.Rect)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidGraphics.IsRect] RecyclerView::get_decorated_bounds_with_margins(self : RecyclerView, view : T0, out_bounds : T1) -> Unit {
-  let args = m_recycler_view__get_decorated_bounds_with_margins.borrow_args(2)
-  let held0 = view.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = out_bounds.as_rect().as_jobject()
-  args.set_obj(1, held1)
-  m_recycler_view__get_decorated_bounds_with_margins.invoke_void(self.0, args)
-  m_recycler_view__get_decorated_bounds_with_margins.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_recycler_view__get_decorated_bounds_with_margins.invoke_void_obj_obj(self.0, view.as_view().as_jobject(), out_bounds.as_rect().as_jobject())
 }
 
 let m_recycler_view__get_item_decoration_at : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView", b"getItemDecorationAt", b"(I)Landroidx/recyclerview/widget/RecyclerView$ItemDecoration;", false)
@@ -868,11 +843,7 @@ let m_recycler_view__nested_scroll_by : @JniRuntime.MemberCell = @JniRuntime.Mem
 /// Same as `RecyclerView#scrollBy(int, int)`, but also participates in nested scrolling.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView#nestedScrollBy(int,%20int)>
 pub fn RecyclerView::nested_scroll_by(self : RecyclerView, x : Int, y : Int) -> Unit {
-  let args = m_recycler_view__nested_scroll_by.borrow_args(2)
-  args.set_i32(0, x)
-  args.set_i32(1, y)
-  m_recycler_view__nested_scroll_by.invoke_void(self.0, args)
-  m_recycler_view__nested_scroll_by.release_args()
+  m_recycler_view__nested_scroll_by.invoke_void_i32_i32(self.0, x, y)
 }
 
 let m_recycler_view__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView", b"<init>", b"(Landroid/content/Context;)V", false)
@@ -1024,11 +995,7 @@ pub fn RecyclerView::on_layout(self : RecyclerView, changed : Bool, l : Int, t :
 let m_recycler_view__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView#onMeasure(int,%20int)>
 pub fn RecyclerView::on_measure(self : RecyclerView, width_spec : Int, height_spec : Int) -> Unit {
-  let args = m_recycler_view__on_measure.borrow_args(2)
-  args.set_i32(0, width_spec)
-  args.set_i32(1, height_spec)
-  m_recycler_view__on_measure.invoke_void(self.0, args)
-  m_recycler_view__on_measure.release_args()
+  m_recycler_view__on_measure.invoke_void_i32_i32(self.0, width_spec, height_spec)
 }
 
 let m_recycler_view__on_request_focus_in_descendants : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView", b"onRequestFocusInDescendants", b"(ILandroid/graphics/Rect;)Z", false)
@@ -1071,23 +1038,13 @@ let m_recycler_view__on_scrolled : @JniRuntime.MemberCell = @JniRuntime.MemberCe
 /// Called when the scroll position of this RecyclerView changes.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView#onScrolled(int,%20int)>
 pub fn RecyclerView::on_scrolled(self : RecyclerView, dx : Int, dy : Int) -> Unit {
-  let args = m_recycler_view__on_scrolled.borrow_args(2)
-  args.set_i32(0, dx)
-  args.set_i32(1, dy)
-  m_recycler_view__on_scrolled.invoke_void(self.0, args)
-  m_recycler_view__on_scrolled.release_args()
+  m_recycler_view__on_scrolled.invoke_void_i32_i32(self.0, dx, dy)
 }
 
 let m_recycler_view__on_size_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView", b"onSizeChanged", b"(IIII)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView#onSizeChanged(int,%20int,%20int,%20int)>
 pub fn RecyclerView::on_size_changed(self : RecyclerView, w : Int, h : Int, oldw : Int, oldh : Int) -> Unit {
-  let args = m_recycler_view__on_size_changed.borrow_args(4)
-  args.set_i32(0, w)
-  args.set_i32(1, h)
-  args.set_i32(2, oldw)
-  args.set_i32(3, oldh)
-  m_recycler_view__on_size_changed.invoke_void(self.0, args)
-  m_recycler_view__on_size_changed.release_args()
+  m_recycler_view__on_size_changed.invoke_void_i32_i32_i32_i32(self.0, w, h, oldw, oldh)
 }
 
 let m_recycler_view__on_touch_event : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView", b"onTouchEvent", b"(Landroid/view/MotionEvent;)Z", false)
@@ -1176,15 +1133,7 @@ pub fn[T : IsRecyclerView_RecyclerListener] RecyclerView::remove_recycler_listen
 let m_recycler_view__request_child_focus : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView", b"requestChildFocus", b"(Landroid/view/View;Landroid/view/View;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView#requestChildFocus(android.view.View,%20android.view.View)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsView] RecyclerView::request_child_focus(self : RecyclerView, child : T0, focused : T1) -> Unit {
-  let args = m_recycler_view__request_child_focus.borrow_args(2)
-  let held0 = child.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = focused.as_view().as_jobject()
-  args.set_obj(1, held1)
-  m_recycler_view__request_child_focus.invoke_void(self.0, args)
-  m_recycler_view__request_child_focus.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_recycler_view__request_child_focus.invoke_void_obj_obj(self.0, child.as_view().as_jobject(), focused.as_view().as_jobject())
 }
 
 let m_recycler_view__request_child_rectangle_on_screen : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView", b"requestChildRectangleOnScreen", b"(Landroid/view/View;Landroid/graphics/Rect;Z)Z", false)
@@ -1218,11 +1167,7 @@ pub fn RecyclerView::request_layout(self : RecyclerView) -> Unit {
 let m_recycler_view__scroll_by : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView", b"scrollBy", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView#scrollBy(int,%20int)>
 pub fn RecyclerView::scroll_by(self : RecyclerView, x : Int, y : Int) -> Unit {
-  let args = m_recycler_view__scroll_by.borrow_args(2)
-  args.set_i32(0, x)
-  args.set_i32(1, y)
-  m_recycler_view__scroll_by.invoke_void(self.0, args)
-  m_recycler_view__scroll_by.release_args()
+  m_recycler_view__scroll_by.invoke_void_i32_i32(self.0, x, y)
 }
 
 let m_recycler_view__scroll_state : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView", b"getScrollState", b"()I", false)
@@ -1236,11 +1181,7 @@ pub fn RecyclerView::scroll_state(self : RecyclerView) -> Int {
 let m_recycler_view__scroll_to : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView", b"scrollTo", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView#scrollTo(int,%20int)>
 pub fn RecyclerView::scroll_to(self : RecyclerView, x : Int, y : Int) -> Unit {
-  let args = m_recycler_view__scroll_to.borrow_args(2)
-  args.set_i32(0, x)
-  args.set_i32(1, y)
-  m_recycler_view__scroll_to.invoke_void(self.0, args)
-  m_recycler_view__scroll_to.release_args()
+  m_recycler_view__scroll_to.invoke_void_i32_i32(self.0, x, y)
 }
 
 let m_recycler_view__scroll_to_position : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView", b"scrollToPosition", b"(I)V", false)
@@ -1450,11 +1391,7 @@ let m_recycler_view__smooth_scroll_by : @JniRuntime.MemberCell = @JniRuntime.Mem
 /// Animate a scroll by the given amount of pixels along either axis.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView#smoothScrollBy(int,%20int)>
 pub fn RecyclerView::smooth_scroll_by(self : RecyclerView, dx : Int, dy : Int) -> Unit {
-  let args = m_recycler_view__smooth_scroll_by.borrow_args(2)
-  args.set_i32(0, dx)
-  args.set_i32(1, dy)
-  m_recycler_view__smooth_scroll_by.invoke_void(self.0, args)
-  m_recycler_view__smooth_scroll_by.release_args()
+  m_recycler_view__smooth_scroll_by.invoke_void_i32_i32(self.0, dx, dy)
 }
 
 let m_recycler_view__smooth_scroll_by_interpolator : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView", b"smoothScrollBy", b"(IILandroid/view/animation/Interpolator;)V", false)

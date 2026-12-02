@@ -283,28 +283,14 @@ let m_web_chrome_client__on_progress_changed : @JniRuntime.MemberCell = @JniRunt
 /// Tell the host application the current progress of loading a page.
 /// Docs: <https://developer.android.com/reference/android/webkit/WebChromeClient#onProgressChanged(android.webkit.WebView,%20int)>
 pub fn[T : IsWebView] WebChromeClient::on_progress_changed(self : WebChromeClient, view : T, new_progress : Int) -> Unit {
-  let args = m_web_chrome_client__on_progress_changed.borrow_args(2)
-  let held0 = view.as_web_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, new_progress)
-  m_web_chrome_client__on_progress_changed.invoke_void(self.0, args)
-  m_web_chrome_client__on_progress_changed.release_args()
-  @JniRuntime.keepalive(held0)
+  m_web_chrome_client__on_progress_changed.invoke_void_obj_i32(self.0, view.as_web_view().as_jobject(), new_progress)
 }
 
 let m_web_chrome_client__on_received_icon : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/webkit/WebChromeClient", b"onReceivedIcon", b"(Landroid/webkit/WebView;Landroid/graphics/Bitmap;)V", false)
 /// Notify the host application of a new favicon for the current page.
 /// Docs: <https://developer.android.com/reference/android/webkit/WebChromeClient#onReceivedIcon(android.webkit.WebView,%20android.graphics.Bitmap)>
 pub fn[T0 : IsWebView, T1 : @AndroidGraphics.IsBitmap] WebChromeClient::on_received_icon(self : WebChromeClient, view : T0, icon : T1) -> Unit {
-  let args = m_web_chrome_client__on_received_icon.borrow_args(2)
-  let held0 = view.as_web_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = icon.as_bitmap().as_jobject()
-  args.set_obj(1, held1)
-  m_web_chrome_client__on_received_icon.invoke_void(self.0, args)
-  m_web_chrome_client__on_received_icon.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_web_chrome_client__on_received_icon.invoke_void_obj_obj(self.0, view.as_web_view().as_jobject(), icon.as_bitmap().as_jobject())
 }
 
 let m_web_chrome_client__on_received_title : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/webkit/WebChromeClient", b"onReceivedTitle", b"(Landroid/webkit/WebView;Ljava/lang/String;)V", false)
@@ -347,15 +333,7 @@ let m_web_chrome_client__on_show_custom_view : @JniRuntime.MemberCell = @JniRunt
 /// Notify the host application that the current page has entered full screen mode.
 /// Docs: <https://developer.android.com/reference/android/webkit/WebChromeClient#onShowCustomView(android.view.View,%20android.webkit.WebChromeClient.CustomViewCallback)>
 pub fn[T0 : @AndroidView.IsView, T1 : IsWebChromeClient_CustomViewCallback] WebChromeClient::on_show_custom_view(self : WebChromeClient, view : T0, callback : T1) -> Unit {
-  let args = m_web_chrome_client__on_show_custom_view.borrow_args(2)
-  let held0 = view.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = callback.as_web_chrome_client_custom_view_callback().as_jobject()
-  args.set_obj(1, held1)
-  m_web_chrome_client__on_show_custom_view.invoke_void(self.0, args)
-  m_web_chrome_client__on_show_custom_view.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_web_chrome_client__on_show_custom_view.invoke_void_obj_obj(self.0, view.as_view().as_jobject(), callback.as_web_chrome_client_custom_view_callback().as_jobject())
 }
 
 let m_web_chrome_client__on_show_custom_view_int_custom_view_callback : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/webkit/WebChromeClient", b"onShowCustomView", b"(Landroid/view/View;ILandroid/webkit/WebChromeClient$CustomViewCallback;)V", false)

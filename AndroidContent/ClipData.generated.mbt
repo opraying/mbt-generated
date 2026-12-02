@@ -87,15 +87,7 @@ let m_clip_data__add_item_content_resolver_item : @JniRuntime.MemberCell = @JniR
 /// Add a new Item to the overall ClipData container.
 /// Docs: <https://developer.android.com/reference/android/content/ClipData#addItem(android.content.ContentResolver,%20android.content.ClipData.Item)>
 pub fn[T0 : IsContentResolver, T1 : IsClipData_Item] ClipData::add_item_content_resolver_item(self : ClipData, resolver : T0, item : T1) -> Unit {
-  let args = m_clip_data__add_item_content_resolver_item.borrow_args(2)
-  let held0 = resolver.as_content_resolver().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = item.as_clip_data_item().as_jobject()
-  args.set_obj(1, held1)
-  m_clip_data__add_item_content_resolver_item.invoke_void(self.0, args)
-  m_clip_data__add_item_content_resolver_item.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_clip_data__add_item_content_resolver_item.invoke_void_obj_obj(self.0, resolver.as_content_resolver().as_jobject(), item.as_clip_data_item().as_jobject())
 }
 
 let m_clip_data__describe_contents : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/ClipData", b"describeContents", b"()I", false)
@@ -306,13 +298,7 @@ pub fn ClipData::to_string_(self : ClipData) -> String? {
 let m_clip_data__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/ClipData", b"writeToParcel", b"(Landroid/os/Parcel;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/content/ClipData#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] ClipData::write_to_parcel(self : ClipData, dest : T, flags : Int) -> Unit {
-  let args = m_clip_data__write_to_parcel.borrow_args(2)
-  let held0 = dest.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_clip_data__write_to_parcel.invoke_void(self.0, args)
-  m_clip_data__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_clip_data__write_to_parcel.invoke_void_obj_i32(self.0, dest.as_parcel().as_jobject(), flags)
 }
 
 pub fn[T : @JniRuntime.JavaObject] ClipData::cast(obj : T) -> ClipData? {

@@ -67,28 +67,14 @@ pub fn KeyPairGeneratorSpi::generate_key_pair(self : KeyPairGeneratorSpi) -> Key
 let m_key_pair_generator_spi__initialize : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/security/KeyPairGeneratorSpi", b"initialize", b"(Ljava/security/spec/AlgorithmParameterSpec;Ljava/security/SecureRandom;)V", false)
 /// Docs: <https://developer.android.com/reference/java/security/KeyPairGeneratorSpi#initialize(java.security.spec.AlgorithmParameterSpec,%20java.security.SecureRandom)>
 pub fn[T0 : @JavaSecuritySpec.IsAlgorithmParameterSpec, T1 : IsSecureRandom] KeyPairGeneratorSpi::initialize(self : KeyPairGeneratorSpi, params : T0, random : T1) -> Unit raise @JniRuntime.JniError {
-  let args = m_key_pair_generator_spi__initialize.borrow_args(2)
-  let held0 = params.as_algorithm_parameter_spec().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = random.as_secure_random().as_jobject()
-  args.set_obj(1, held1)
-  m_key_pair_generator_spi__initialize.invoke_void(self.0, args)
-  m_key_pair_generator_spi__initialize.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_key_pair_generator_spi__initialize.invoke_void_obj_obj(self.0, params.as_algorithm_parameter_spec().as_jobject(), random.as_secure_random().as_jobject())
   @JniRuntime.check_jni()
 }
 
 let m_key_pair_generator_spi__initialize_int_secure_random : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/security/KeyPairGeneratorSpi", b"initialize", b"(ILjava/security/SecureRandom;)V", false)
 /// Docs: <https://developer.android.com/reference/java/security/KeyPairGeneratorSpi#initialize(int,%20java.security.SecureRandom)>
 pub fn[T : IsSecureRandom] KeyPairGeneratorSpi::initialize_int_secure_random(self : KeyPairGeneratorSpi, arg0 : Int, arg1 : T) -> Unit {
-  let args = m_key_pair_generator_spi__initialize_int_secure_random.borrow_args(2)
-  args.set_i32(0, arg0)
-  let held1 = arg1.as_secure_random().as_jobject()
-  args.set_obj(1, held1)
-  m_key_pair_generator_spi__initialize_int_secure_random.invoke_void(self.0, args)
-  m_key_pair_generator_spi__initialize_int_secure_random.release_args()
-  @JniRuntime.keepalive(held1)
+  m_key_pair_generator_spi__initialize_int_secure_random.invoke_void_i32_obj(self.0, arg0, arg1.as_secure_random().as_jobject())
 }
 
 let m_key_pair_generator_spi__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/security/KeyPairGeneratorSpi", b"<init>", b"()V", false)

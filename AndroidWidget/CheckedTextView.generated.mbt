@@ -161,11 +161,7 @@ pub fn CheckedTextView::check_mark_tint_mode(self : CheckedTextView) -> @Android
 let m_checked_text_view__drawable_hotspot_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/CheckedTextView", b"drawableHotspotChanged", b"(FF)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/CheckedTextView#drawableHotspotChanged(float,%20float)>
 pub fn CheckedTextView::drawable_hotspot_changed(self : CheckedTextView, x : Float, y : Float) -> Unit {
-  let args = m_checked_text_view__drawable_hotspot_changed.borrow_args(2)
-  args.set_f32(0, x)
-  args.set_f32(1, y)
-  m_checked_text_view__drawable_hotspot_changed.invoke_void(self.0, args)
-  m_checked_text_view__drawable_hotspot_changed.release_args()
+  m_checked_text_view__drawable_hotspot_changed.invoke_void_f32_f32(self.0, x, y)
 }
 
 let m_checked_text_view__drawable_state_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/CheckedTextView", b"drawableStateChanged", b"()V", false)

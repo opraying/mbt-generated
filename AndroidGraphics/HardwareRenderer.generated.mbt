@@ -210,11 +210,7 @@ let m_hardware_renderer__set_light_source_alpha : @JniRuntime.MemberCell = @JniR
 /// Docs: <https://developer.android.com/reference/android/graphics/HardwareRenderer#setLightSourceAlpha(float,%20float)>
 pub fn HardwareRenderer::set_light_source_alpha(self : HardwareRenderer, ambient_shadow_alpha : Float, spot_shadow_alpha : Float) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_hardware_renderer__set_light_source_alpha.borrow_args(2)
-  args.set_f32(0, ambient_shadow_alpha)
-  args.set_f32(1, spot_shadow_alpha)
-  m_hardware_renderer__set_light_source_alpha.invoke_void(self.0, args)
-  m_hardware_renderer__set_light_source_alpha.release_args()
+  m_hardware_renderer__set_light_source_alpha.invoke_void_f32_f32(self.0, ambient_shadow_alpha, spot_shadow_alpha)
 }
 pub fn HardwareRenderer::set_light_source_alpha_available() -> Bool {
   @JniRuntime.api_available(29)
@@ -226,13 +222,7 @@ let m_hardware_renderer__set_light_source_geometry : @JniRuntime.MemberCell = @J
 /// Docs: <https://developer.android.com/reference/android/graphics/HardwareRenderer#setLightSourceGeometry(float,%20float,%20float,%20float)>
 pub fn HardwareRenderer::set_light_source_geometry(self : HardwareRenderer, light_x : Float, light_y : Float, light_z : Float, light_radius : Float) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_hardware_renderer__set_light_source_geometry.borrow_args(4)
-  args.set_f32(0, light_x)
-  args.set_f32(1, light_y)
-  args.set_f32(2, light_z)
-  args.set_f32(3, light_radius)
-  m_hardware_renderer__set_light_source_geometry.invoke_void(self.0, args)
-  m_hardware_renderer__set_light_source_geometry.release_args()
+  m_hardware_renderer__set_light_source_geometry.invoke_void_f32_f32_f32_f32(self.0, light_x, light_y, light_z, light_radius)
 }
 pub fn HardwareRenderer::set_light_source_geometry_available() -> Bool {
   @JniRuntime.api_available(29)

@@ -278,14 +278,7 @@ pub fn MessageDigest::update_array_byte(self : MessageDigest, input : @JniRuntim
 let m_message_digest__update_array_byte_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/security/MessageDigest", b"update", b"([BII)V", false)
 /// Docs: <https://developer.android.com/reference/java/security/MessageDigest#update(byte[],%20int,%20int)>
 pub fn MessageDigest::update_array_byte_int_int(self : MessageDigest, input : @JniRuntime.JByteArray, offset : Int, len : Int) -> Unit {
-  let args = m_message_digest__update_array_byte_int_int.borrow_args(3)
-  let held0 = input.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, offset)
-  args.set_i32(2, len)
-  m_message_digest__update_array_byte_int_int.invoke_void(self.0, args)
-  m_message_digest__update_array_byte_int_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_message_digest__update_array_byte_int_int.invoke_void_obj_i32_i32(self.0, input.as_jobject(), offset, len)
 }
 
 let m_message_digest__update_byte : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/security/MessageDigest", b"update", b"(B)V", false)

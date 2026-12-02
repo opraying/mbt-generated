@@ -600,15 +600,7 @@ let m_user_manager__set_user_restrictions_user_handle : @JniRuntime.MemberCell =
 /// This will no longer work.
 /// Docs: <https://developer.android.com/reference/android/os/UserManager#setUserRestrictions(android.os.Bundle,%20android.os.UserHandle)>
 pub fn[T0 : IsBundle, T1 : IsUserHandle] UserManager::set_user_restrictions_user_handle(self : UserManager, restrictions : T0, user_handle : T1) -> Unit {
-  let args = m_user_manager__set_user_restrictions_user_handle.borrow_args(2)
-  let held0 = restrictions.as_bundle().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = user_handle.as_user_handle().as_jobject()
-  args.set_obj(1, held1)
-  m_user_manager__set_user_restrictions_user_handle.invoke_void(self.0, args)
-  m_user_manager__set_user_restrictions_user_handle.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_user_manager__set_user_restrictions_user_handle.invoke_void_obj_obj(self.0, restrictions.as_bundle().as_jobject(), user_handle.as_user_handle().as_jobject())
 }
 
 let m_user_manager__supports_multiple_users : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/os/UserManager", b"supportsMultipleUsers", b"()Z", true)

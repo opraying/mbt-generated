@@ -64,15 +64,7 @@ let m_hardware_renderer_frame_render_request__set_frame_commit_callback : @JniRu
 /// Docs: <https://developer.android.com/reference/android/graphics/HardwareRenderer.FrameRenderRequest#setFrameCommitCallback(java.util.concurrent.Executor,%20java.lang.Runnable)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : @JavaLang.IsRunnable] HardwareRenderer_FrameRenderRequest::set_frame_commit_callback(self : HardwareRenderer_FrameRenderRequest, executor : T0, frame_commit_callback : T1) -> HardwareRenderer_FrameRenderRequest raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_hardware_renderer_frame_render_request__set_frame_commit_callback.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = frame_commit_callback.as_runnable().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_hardware_renderer_frame_render_request__set_frame_commit_callback.invoke_obj(self.0, args)
-  m_hardware_renderer_frame_render_request__set_frame_commit_callback.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_hardware_renderer_frame_render_request__set_frame_commit_callback.invoke_obj_obj_obj(self.0, executor.as_executor().as_jobject(), frame_commit_callback.as_runnable().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()

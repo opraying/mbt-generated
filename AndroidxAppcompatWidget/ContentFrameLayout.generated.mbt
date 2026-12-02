@@ -247,11 +247,7 @@ pub fn ContentFrameLayout::on_detached_from_window(self : ContentFrameLayout) ->
 let m_content_frame_layout__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/ContentFrameLayout", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/ContentFrameLayout#onMeasure(int,%20int)>
 pub fn ContentFrameLayout::on_measure(self : ContentFrameLayout, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_content_frame_layout__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_content_frame_layout__on_measure.invoke_void(self.0, args)
-  m_content_frame_layout__on_measure.release_args()
+  m_content_frame_layout__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_content_frame_layout__set_attach_listener : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/ContentFrameLayout", b"setAttachListener", b"(Landroidx/appcompat/widget/ContentFrameLayout$OnAttachListener;)V", false)
@@ -264,13 +260,7 @@ let m_content_frame_layout__set_decor_padding : @JniRuntime.MemberCell = @JniRun
 /// Notify this view of the window decor view's padding.
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/ContentFrameLayout#setDecorPadding(int,%20int,%20int,%20int)>
 pub fn ContentFrameLayout::set_decor_padding(self : ContentFrameLayout, left : Int, top : Int, right : Int, bottom : Int) -> Unit {
-  let args = m_content_frame_layout__set_decor_padding.borrow_args(4)
-  args.set_i32(0, left)
-  args.set_i32(1, top)
-  args.set_i32(2, right)
-  args.set_i32(3, bottom)
-  m_content_frame_layout__set_decor_padding.invoke_void(self.0, args)
-  m_content_frame_layout__set_decor_padding.release_args()
+  m_content_frame_layout__set_decor_padding.invoke_void_i32_i32_i32_i32(self.0, left, top, right, bottom)
 }
 
 pub fn[T : @JniRuntime.JavaObject] ContentFrameLayout::cast(obj : T) -> ContentFrameLayout? {

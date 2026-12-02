@@ -61,13 +61,7 @@ let m_tab_layout_mediator_tab_configuration_strategy__on_configure_tab : @JniRun
 /// Called to configure the tab for the page at the specified position.
 /// Docs: <https://developer.android.com/reference/com/google/android/material/tabs/TabLayoutMediator.TabConfigurationStrategy#onConfigureTab(com.google.android.material.tabs.TabLayout.Tab,%20int)>
 pub fn[T : IsTabLayout_Tab] TabLayoutMediator_TabConfigurationStrategy::on_configure_tab(self : TabLayoutMediator_TabConfigurationStrategy, tab : T, position : Int) -> Unit {
-  let args = m_tab_layout_mediator_tab_configuration_strategy__on_configure_tab.borrow_args(2)
-  let held0 = tab.as_tab_layout_tab().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, position)
-  m_tab_layout_mediator_tab_configuration_strategy__on_configure_tab.invoke_void(self.0, args)
-  m_tab_layout_mediator_tab_configuration_strategy__on_configure_tab.release_args()
-  @JniRuntime.keepalive(held0)
+  m_tab_layout_mediator_tab_configuration_strategy__on_configure_tab.invoke_void_obj_i32(self.0, tab.as_tab_layout_tab().as_jobject(), position)
 }
 
 pub fn[T : @JniRuntime.JavaObject] TabLayoutMediator_TabConfigurationStrategy::cast(obj : T) -> TabLayoutMediator_TabConfigurationStrategy? {

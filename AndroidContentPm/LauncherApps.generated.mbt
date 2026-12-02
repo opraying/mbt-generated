@@ -280,15 +280,7 @@ let m_launcher_apps__get_shortcuts : @JniRuntime.MemberCell = @JniRuntime.Member
 /// signature: (Landroid/content/pm/LauncherApps$ShortcutQuery;Landroid/os/UserHandle;)Ljava/util/List<Landroid/content/pm/ShortcutInfo;>;
 /// Docs: <https://developer.android.com/reference/android/content/pm/LauncherApps#getShortcuts(android.content.pm.LauncherApps.ShortcutQuery,%20android.os.UserHandle)>
 pub fn[T0 : IsLauncherApps_ShortcutQuery, T1 : @AndroidOs.IsUserHandle] LauncherApps::get_shortcuts(self : LauncherApps, query : T0, user : T1) -> @JavaUtil.List[ShortcutInfo]? {
-  let args = m_launcher_apps__get_shortcuts.borrow_args(2)
-  let held0 = query.as_launcher_apps_shortcut_query().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = user.as_user_handle().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_launcher_apps__get_shortcuts.invoke_obj(self.0, args)
-  m_launcher_apps__get_shortcuts.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_launcher_apps__get_shortcuts.invoke_obj_obj_obj(self.0, query.as_launcher_apps_shortcut_query().as_jobject(), user.as_user_handle().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@JavaUtil.List::from_jobject(obj))
@@ -390,15 +382,7 @@ pub fn[T : IsLauncherApps_Callback] LauncherApps::register_callback(self : Launc
 let m_launcher_apps__register_callback_handler : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/pm/LauncherApps", b"registerCallback", b"(Landroid/content/pm/LauncherApps$Callback;Landroid/os/Handler;)V", false)
 /// Docs: <https://developer.android.com/reference/android/content/pm/LauncherApps#registerCallback(android.content.pm.LauncherApps.Callback,%20android.os.Handler)>
 pub fn[T0 : IsLauncherApps_Callback, T1 : @AndroidOs.IsHandler] LauncherApps::register_callback_handler(self : LauncherApps, callback : T0, handler : T1) -> Unit {
-  let args = m_launcher_apps__register_callback_handler.borrow_args(2)
-  let held0 = callback.as_launcher_apps_callback().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = handler.as_handler().as_jobject()
-  args.set_obj(1, held1)
-  m_launcher_apps__register_callback_handler.invoke_void(self.0, args)
-  m_launcher_apps__register_callback_handler.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_launcher_apps__register_callback_handler.invoke_void_obj_obj(self.0, callback.as_launcher_apps_callback().as_jobject(), handler.as_handler().as_jobject())
 }
 
 let m_launcher_apps__register_package_installer_session_callback : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/pm/LauncherApps", b"registerPackageInstallerSessionCallback", b"(Ljava/util/concurrent/Executor;Landroid/content/pm/PackageInstaller$SessionCallback;)V", false)
@@ -406,15 +390,7 @@ let m_launcher_apps__register_package_installer_session_callback : @JniRuntime.M
 /// Docs: <https://developer.android.com/reference/android/content/pm/LauncherApps#registerPackageInstallerSessionCallback(java.util.concurrent.Executor,%20android.content.pm.PackageInstaller.SessionCallback)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsPackageInstaller_SessionCallback] LauncherApps::register_package_installer_session_callback(self : LauncherApps, executor : T0, callback : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_launcher_apps__register_package_installer_session_callback.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = callback.as_package_installer_session_callback().as_jobject()
-  args.set_obj(1, held1)
-  m_launcher_apps__register_package_installer_session_callback.invoke_void(self.0, args)
-  m_launcher_apps__register_package_installer_session_callback.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_launcher_apps__register_package_installer_session_callback.invoke_void_obj_obj(self.0, executor.as_executor().as_jobject(), callback.as_package_installer_session_callback().as_jobject())
 }
 pub fn LauncherApps::register_package_installer_session_callback_available() -> Bool {
   @JniRuntime.api_available(29)
@@ -423,15 +399,7 @@ pub fn LauncherApps::register_package_installer_session_callback_available() -> 
 let m_launcher_apps__resolve_activity : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/pm/LauncherApps", b"resolveActivity", b"(Landroid/content/Intent;Landroid/os/UserHandle;)Landroid/content/pm/LauncherActivityInfo;", false)
 /// Docs: <https://developer.android.com/reference/android/content/pm/LauncherApps#resolveActivity(android.content.Intent,%20android.os.UserHandle)>
 pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle] LauncherApps::resolve_activity(self : LauncherApps, intent : T0, user : T1) -> LauncherActivityInfo? {
-  let args = m_launcher_apps__resolve_activity.borrow_args(2)
-  let held0 = intent.as_intent().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = user.as_user_handle().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_launcher_apps__resolve_activity.invoke_obj(self.0, args)
-  m_launcher_apps__resolve_activity.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_launcher_apps__resolve_activity.invoke_obj_obj_obj(self.0, intent.as_intent().as_jobject(), user.as_user_handle().as_jobject())
   match value {
     None => None
     Some(obj) => Some(LauncherActivityInfo::from_jobject(obj))

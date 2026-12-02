@@ -61,13 +61,7 @@ let m_plugin_stub__get_embedded_view : @JniRuntime.MemberCell = @JniRuntime.Memb
 /// Return a custom embedded view to draw the plugin.
 /// Docs: <https://developer.android.com/reference/android/webkit/PluginStub#getEmbeddedView(int,%20android.content.Context)>
 pub fn[T : @AndroidContent.IsContext] PluginStub::get_embedded_view(self : PluginStub, npp : Int, context : T) -> @AndroidView.View? {
-  let args = m_plugin_stub__get_embedded_view.borrow_args(2)
-  args.set_i32(0, npp)
-  let held1 = context.as_context().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_plugin_stub__get_embedded_view.invoke_obj(self.0, args)
-  m_plugin_stub__get_embedded_view.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_plugin_stub__get_embedded_view.invoke_obj_i32_obj(self.0, npp, context.as_context().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@AndroidView.View::from_jobject(obj))
@@ -78,13 +72,7 @@ let m_plugin_stub__get_full_screen_view : @JniRuntime.MemberCell = @JniRuntime.M
 /// Return a custom full-screen view to be displayed when the user requests a plugin display as full-screen.
 /// Docs: <https://developer.android.com/reference/android/webkit/PluginStub#getFullScreenView(int,%20android.content.Context)>
 pub fn[T : @AndroidContent.IsContext] PluginStub::get_full_screen_view(self : PluginStub, npp : Int, context : T) -> @AndroidView.View? {
-  let args = m_plugin_stub__get_full_screen_view.borrow_args(2)
-  args.set_i32(0, npp)
-  let held1 = context.as_context().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_plugin_stub__get_full_screen_view.invoke_obj(self.0, args)
-  m_plugin_stub__get_full_screen_view.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_plugin_stub__get_full_screen_view.invoke_obj_i32_obj(self.0, npp, context.as_context().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@AndroidView.View::from_jobject(obj))

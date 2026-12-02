@@ -157,15 +157,7 @@ pub fn SpecialEffectsController_Operation::lifecycle_impact(self : SpecialEffect
 let m_special_effects_controller_operation__merge_with : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/fragment/app/SpecialEffectsController$Operation", b"mergeWith", b"(Landroidx/fragment/app/SpecialEffectsController$Operation$State;Landroidx/fragment/app/SpecialEffectsController$Operation$LifecycleImpact;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/fragment/app/SpecialEffectsController.Operation#mergeWith(androidx.fragment.app.SpecialEffectsController.Operation.State,%20androidx.fragment.app.SpecialEffectsController.Operation.LifecycleImpact)>
 pub fn[T0 : IsSpecialEffectsController_Operation_State, T1 : IsSpecialEffectsController_Operation_LifecycleImpact] SpecialEffectsController_Operation::merge_with(self : SpecialEffectsController_Operation, final_state : T0, lifecycle_impact : T1) -> Unit {
-  let args = m_special_effects_controller_operation__merge_with.borrow_args(2)
-  let held0 = final_state.as_special_effects_controller_operation_state().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = lifecycle_impact.as_special_effects_controller_operation_lifecycle_impact().as_jobject()
-  args.set_obj(1, held1)
-  m_special_effects_controller_operation__merge_with.invoke_void(self.0, args)
-  m_special_effects_controller_operation__merge_with.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_special_effects_controller_operation__merge_with.invoke_void_obj_obj(self.0, final_state.as_special_effects_controller_operation_state().as_jobject(), lifecycle_impact.as_special_effects_controller_operation_lifecycle_impact().as_jobject())
 }
 
 let m_special_effects_controller_operation__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/fragment/app/SpecialEffectsController$Operation", b"<init>", b"(Landroidx/fragment/app/SpecialEffectsController$Operation$State;Landroidx/fragment/app/SpecialEffectsController$Operation$LifecycleImpact;Landroidx/fragment/app/Fragment;)V", false)

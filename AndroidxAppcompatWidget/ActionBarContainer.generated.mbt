@@ -187,11 +187,7 @@ pub fn ActionBarContainer::on_layout(self : ActionBarContainer, changed : Bool, 
 let m_action_bar_container__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/ActionBarContainer", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/ActionBarContainer#onMeasure(int,%20int)>
 pub fn ActionBarContainer::on_measure(self : ActionBarContainer, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_action_bar_container__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_action_bar_container__on_measure.invoke_void(self.0, args)
-  m_action_bar_container__on_measure.release_args()
+  m_action_bar_container__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_action_bar_container__on_touch_event : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/ActionBarContainer", b"onTouchEvent", b"(Landroid/view/MotionEvent;)Z", false)
@@ -241,15 +237,7 @@ pub fn ActionBarContainer::set_visibility(self : ActionBarContainer, visibility 
 let m_action_bar_container__start_action_mode_for_child : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/ActionBarContainer", b"startActionModeForChild", b"(Landroid/view/View;Landroid/view/ActionMode$Callback;)Landroid/view/ActionMode;", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/ActionBarContainer#startActionModeForChild(android.view.View,%20android.view.ActionMode.Callback)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsActionMode_Callback] ActionBarContainer::start_action_mode_for_child(self : ActionBarContainer, child : T0, callback : T1) -> @AndroidView.ActionMode? {
-  let args = m_action_bar_container__start_action_mode_for_child.borrow_args(2)
-  let held0 = child.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = callback.as_action_mode_callback().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_action_bar_container__start_action_mode_for_child.invoke_obj(self.0, args)
-  m_action_bar_container__start_action_mode_for_child.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_action_bar_container__start_action_mode_for_child.invoke_obj_obj_obj(self.0, child.as_view().as_jobject(), callback.as_action_mode_callback().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@AndroidView.ActionMode::from_jobject(obj))

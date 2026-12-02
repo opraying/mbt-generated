@@ -243,13 +243,7 @@ let m_route_listing_preference_item__write_to_parcel : @JniRuntime.MemberCell = 
 /// Docs: <https://developer.android.com/reference/android/media/RouteListingPreference.Item#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] RouteListingPreference_Item::write_to_parcel(self : RouteListingPreference_Item, dest : T, flags : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(34)
-  let args = m_route_listing_preference_item__write_to_parcel.borrow_args(2)
-  let held0 = dest.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_route_listing_preference_item__write_to_parcel.invoke_void(self.0, args)
-  m_route_listing_preference_item__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_route_listing_preference_item__write_to_parcel.invoke_void_obj_i32(self.0, dest.as_parcel().as_jobject(), flags)
 }
 pub fn RouteListingPreference_Item::write_to_parcel_available() -> Bool {
   @JniRuntime.api_available(34)

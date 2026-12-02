@@ -125,13 +125,7 @@ let m_recycler_view_state__put : @JniRuntime.MemberCell = @JniRuntime.MemberCell
 /// Adds a mapping from the specified id to the specified value, replacing the previous mapping from the specified key if there was one.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.State#put(int,%20java.lang.Object)>
 pub fn[T : @JavaLang.IsObject] RecyclerView_State::put(self : RecyclerView_State, resource_id : Int, data : T) -> Unit {
-  let args = m_recycler_view_state__put.borrow_args(2)
-  args.set_i32(0, resource_id)
-  let held1 = data.as_object().as_jobject()
-  args.set_obj(1, held1)
-  m_recycler_view_state__put.invoke_void(self.0, args)
-  m_recycler_view_state__put.release_args()
-  @JniRuntime.keepalive(held1)
+  m_recycler_view_state__put.invoke_void_i32_obj(self.0, resource_id, data.as_object().as_jobject())
 }
 
 let m_recycler_view_state__remaining_scroll_horizontal : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView$State", b"getRemainingScrollHorizontal", b"()I", false)

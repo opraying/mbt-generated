@@ -345,23 +345,13 @@ pub fn[T : IsDrawable] DrawableWrapper::set_drawable(self : DrawableWrapper, dr 
 let m_drawable_wrapper__set_hotspot : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/DrawableWrapper", b"setHotspot", b"(FF)V", false)
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/DrawableWrapper#setHotspot(float,%20float)>
 pub fn DrawableWrapper::set_hotspot(self : DrawableWrapper, x : Float, y : Float) -> Unit {
-  let args = m_drawable_wrapper__set_hotspot.borrow_args(2)
-  args.set_f32(0, x)
-  args.set_f32(1, y)
-  m_drawable_wrapper__set_hotspot.invoke_void(self.0, args)
-  m_drawable_wrapper__set_hotspot.release_args()
+  m_drawable_wrapper__set_hotspot.invoke_void_f32_f32(self.0, x, y)
 }
 
 let m_drawable_wrapper__set_hotspot_bounds : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/DrawableWrapper", b"setHotspotBounds", b"(IIII)V", false)
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/DrawableWrapper#setHotspotBounds(int,%20int,%20int,%20int)>
 pub fn DrawableWrapper::set_hotspot_bounds(self : DrawableWrapper, left : Int, top : Int, right : Int, bottom : Int) -> Unit {
-  let args = m_drawable_wrapper__set_hotspot_bounds.borrow_args(4)
-  args.set_i32(0, left)
-  args.set_i32(1, top)
-  args.set_i32(2, right)
-  args.set_i32(3, bottom)
-  m_drawable_wrapper__set_hotspot_bounds.invoke_void(self.0, args)
-  m_drawable_wrapper__set_hotspot_bounds.release_args()
+  m_drawable_wrapper__set_hotspot_bounds.invoke_void_i32_i32_i32_i32(self.0, left, top, right, bottom)
 }
 
 let m_drawable_wrapper__set_tint_blend_mode : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/DrawableWrapper", b"setTintBlendMode", b"(Landroid/graphics/BlendMode;)V", false)
@@ -399,15 +389,7 @@ pub fn DrawableWrapper::set_visible(self : DrawableWrapper, visible : Bool, rest
 let m_drawable_wrapper__unschedule_drawable : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/DrawableWrapper", b"unscheduleDrawable", b"(Landroid/graphics/drawable/Drawable;Ljava/lang/Runnable;)V", false)
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/DrawableWrapper#unscheduleDrawable(android.graphics.drawable.Drawable,%20java.lang.Runnable)>
 pub fn[T0 : IsDrawable, T1 : @JavaLang.IsRunnable] DrawableWrapper::unschedule_drawable(self : DrawableWrapper, who : T0, what : T1) -> Unit {
-  let args = m_drawable_wrapper__unschedule_drawable.borrow_args(2)
-  let held0 = who.as_drawable().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = what.as_runnable().as_jobject()
-  args.set_obj(1, held1)
-  m_drawable_wrapper__unschedule_drawable.invoke_void(self.0, args)
-  m_drawable_wrapper__unschedule_drawable.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_drawable_wrapper__unschedule_drawable.invoke_void_obj_obj(self.0, who.as_drawable().as_jobject(), what.as_runnable().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] DrawableWrapper::cast(obj : T) -> DrawableWrapper? {

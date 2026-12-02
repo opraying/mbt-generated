@@ -104,11 +104,7 @@ pub fn PackageInstaller_SessionCallback::on_finished(self : PackageInstaller_Ses
 let m_package_installer_session_callback__on_progress_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/pm/PackageInstaller$SessionCallback", b"onProgressChanged", b"(IF)V", false)
 /// Docs: <https://developer.android.com/reference/android/content/pm/PackageInstaller.SessionCallback#onProgressChanged(int,%20float)>
 pub fn PackageInstaller_SessionCallback::on_progress_changed(self : PackageInstaller_SessionCallback, arg0 : Int, arg1 : Float) -> Unit {
-  let args = m_package_installer_session_callback__on_progress_changed.borrow_args(2)
-  args.set_i32(0, arg0)
-  args.set_f32(1, arg1)
-  m_package_installer_session_callback__on_progress_changed.invoke_void(self.0, args)
-  m_package_installer_session_callback__on_progress_changed.release_args()
+  m_package_installer_session_callback__on_progress_changed.invoke_void_i32_f32(self.0, arg0, arg1)
 }
 
 pub fn[T : @JniRuntime.JavaObject] PackageInstaller_SessionCallback::cast(obj : T) -> PackageInstaller_SessionCallback? {

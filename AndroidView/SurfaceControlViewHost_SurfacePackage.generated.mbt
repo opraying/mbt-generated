@@ -202,13 +202,7 @@ let m_surface_control_view_host_surface_package__write_to_parcel : @JniRuntime.M
 /// Docs: <https://developer.android.com/reference/android/view/SurfaceControlViewHost.SurfacePackage#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] SurfaceControlViewHost_SurfacePackage::write_to_parcel(self : SurfaceControlViewHost_SurfacePackage, out : T, flags : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(30)
-  let args = m_surface_control_view_host_surface_package__write_to_parcel.borrow_args(2)
-  let held0 = out.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_surface_control_view_host_surface_package__write_to_parcel.invoke_void(self.0, args)
-  m_surface_control_view_host_surface_package__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_surface_control_view_host_surface_package__write_to_parcel.invoke_void_obj_i32(self.0, out.as_parcel().as_jobject(), flags)
 }
 pub fn SurfaceControlViewHost_SurfacePackage::write_to_parcel_available() -> Bool {
   @JniRuntime.api_available(30)

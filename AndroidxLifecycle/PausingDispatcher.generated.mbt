@@ -101,15 +101,7 @@ pub fn PausingDispatcher::get_dispatch_queue(self : PausingDispatcher) -> Dispat
 let m_pausing_dispatcher__dispatch : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/lifecycle/PausingDispatcher", b"dispatch", b"(Lkotlin/coroutines/CoroutineContext;Ljava/lang/Runnable;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/lifecycle/PausingDispatcher#dispatch(kotlin.coroutines.CoroutineContext,%20java.lang.Runnable)>
 pub fn[T0 : @KotlinCoroutines.IsCoroutineContext, T1 : @JavaLang.IsRunnable] PausingDispatcher::dispatch(self : PausingDispatcher, context : T0, block : T1) -> Unit {
-  let args = m_pausing_dispatcher__dispatch.borrow_args(2)
-  let held0 = context.as_coroutine_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = block.as_runnable().as_jobject()
-  args.set_obj(1, held1)
-  m_pausing_dispatcher__dispatch.invoke_void(self.0, args)
-  m_pausing_dispatcher__dispatch.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_pausing_dispatcher__dispatch.invoke_void_obj_obj(self.0, context.as_coroutine_context().as_jobject(), block.as_runnable().as_jobject())
 }
 
 let m_pausing_dispatcher__is_dispatch_needed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/lifecycle/PausingDispatcher", b"isDispatchNeeded", b"(Lkotlin/coroutines/CoroutineContext;)Z", false)

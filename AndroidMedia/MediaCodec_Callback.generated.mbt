@@ -76,15 +76,7 @@ let m_media_codec_callback__on_crypto_error : @JniRuntime.MemberCell = @JniRunti
 /// Docs: <https://developer.android.com/reference/android/media/MediaCodec.Callback#onCryptoError(android.media.MediaCodec,%20android.media.MediaCodec.CryptoException)>
 pub fn[T0 : IsMediaCodec, T1 : IsMediaCodec_CryptoException] MediaCodec_Callback::on_crypto_error(self : MediaCodec_Callback, codec : T0, e : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(34)
-  let args = m_media_codec_callback__on_crypto_error.borrow_args(2)
-  let held0 = codec.as_media_codec().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = e.as_media_codec_crypto_exception().as_jobject()
-  args.set_obj(1, held1)
-  m_media_codec_callback__on_crypto_error.invoke_void(self.0, args)
-  m_media_codec_callback__on_crypto_error.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_codec_callback__on_crypto_error.invoke_void_obj_obj(self.0, codec.as_media_codec().as_jobject(), e.as_media_codec_crypto_exception().as_jobject())
 }
 pub fn MediaCodec_Callback::on_crypto_error_available() -> Bool {
   @JniRuntime.api_available(34)
@@ -94,28 +86,14 @@ let m_media_codec_callback__on_error : @JniRuntime.MemberCell = @JniRuntime.Memb
 /// Called when the MediaCodec encountered an error
 /// Docs: <https://developer.android.com/reference/android/media/MediaCodec.Callback#onError(android.media.MediaCodec,%20android.media.MediaCodec.CodecException)>
 pub fn[T0 : IsMediaCodec, T1 : IsMediaCodec_CodecException] MediaCodec_Callback::on_error(self : MediaCodec_Callback, codec : T0, e : T1) -> Unit {
-  let args = m_media_codec_callback__on_error.borrow_args(2)
-  let held0 = codec.as_media_codec().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = e.as_media_codec_codec_exception().as_jobject()
-  args.set_obj(1, held1)
-  m_media_codec_callback__on_error.invoke_void(self.0, args)
-  m_media_codec_callback__on_error.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_codec_callback__on_error.invoke_void_obj_obj(self.0, codec.as_media_codec().as_jobject(), e.as_media_codec_codec_exception().as_jobject())
 }
 
 let m_media_codec_callback__on_input_buffer_available : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/MediaCodec$Callback", b"onInputBufferAvailable", b"(Landroid/media/MediaCodec;I)V", false)
 /// Called when an input buffer becomes available.
 /// Docs: <https://developer.android.com/reference/android/media/MediaCodec.Callback#onInputBufferAvailable(android.media.MediaCodec,%20int)>
 pub fn[T : IsMediaCodec] MediaCodec_Callback::on_input_buffer_available(self : MediaCodec_Callback, codec : T, index : Int) -> Unit {
-  let args = m_media_codec_callback__on_input_buffer_available.borrow_args(2)
-  let held0 = codec.as_media_codec().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, index)
-  m_media_codec_callback__on_input_buffer_available.invoke_void(self.0, args)
-  m_media_codec_callback__on_input_buffer_available.release_args()
-  @JniRuntime.keepalive(held0)
+  m_media_codec_callback__on_input_buffer_available.invoke_void_obj_i32(self.0, codec.as_media_codec().as_jobject(), index)
 }
 
 let m_media_codec_callback__on_output_buffer_available : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/MediaCodec$Callback", b"onOutputBufferAvailable", b"(Landroid/media/MediaCodec;ILandroid/media/MediaCodec$BufferInfo;)V", false)
@@ -160,15 +138,7 @@ let m_media_codec_callback__on_output_format_changed : @JniRuntime.MemberCell = 
 /// Called when the output format has changed
 /// Docs: <https://developer.android.com/reference/android/media/MediaCodec.Callback#onOutputFormatChanged(android.media.MediaCodec,%20android.media.MediaFormat)>
 pub fn[T0 : IsMediaCodec, T1 : IsMediaFormat] MediaCodec_Callback::on_output_format_changed(self : MediaCodec_Callback, codec : T0, format : T1) -> Unit {
-  let args = m_media_codec_callback__on_output_format_changed.borrow_args(2)
-  let held0 = codec.as_media_codec().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = format.as_media_format().as_jobject()
-  args.set_obj(1, held1)
-  m_media_codec_callback__on_output_format_changed.invoke_void(self.0, args)
-  m_media_codec_callback__on_output_format_changed.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_codec_callback__on_output_format_changed.invoke_void_obj_obj(self.0, codec.as_media_codec().as_jobject(), format.as_media_format().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] MediaCodec_Callback::cast(obj : T) -> MediaCodec_Callback? {

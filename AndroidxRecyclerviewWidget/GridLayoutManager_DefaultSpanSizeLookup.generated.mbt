@@ -66,11 +66,7 @@ pub extend GridLayoutManager_DefaultSpanSizeLookup with @JavaLang.IsObject::{as_
 let m_grid_layout_manager_default_span_size_lookup__get_span_index : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/GridLayoutManager$DefaultSpanSizeLookup", b"getSpanIndex", b"(II)I", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/GridLayoutManager.DefaultSpanSizeLookup#getSpanIndex(int,%20int)>
 pub fn GridLayoutManager_DefaultSpanSizeLookup::get_span_index(self : GridLayoutManager_DefaultSpanSizeLookup, position : Int, span_count : Int) -> Int {
-  let args = m_grid_layout_manager_default_span_size_lookup__get_span_index.borrow_args(2)
-  args.set_i32(0, position)
-  args.set_i32(1, span_count)
-  let value = m_grid_layout_manager_default_span_size_lookup__get_span_index.invoke_i32(self.0, args)
-  m_grid_layout_manager_default_span_size_lookup__get_span_index.release_args()
+  let value = m_grid_layout_manager_default_span_size_lookup__get_span_index.invoke_i32_i32_i32(self.0, position, span_count)
   value
 }
 

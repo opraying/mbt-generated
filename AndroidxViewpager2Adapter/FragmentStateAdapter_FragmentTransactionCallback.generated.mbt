@@ -74,15 +74,7 @@ let m_fragment_state_adapter_fragment_transaction_callback__on_fragment_max_life
 /// Called right before Fragment's maximum state is capped via `FragmentTransaction#setMaxLifecycle`.
 /// Docs: <https://developer.android.com/reference/androidx/viewpager2/adapter/FragmentStateAdapter.FragmentTransactionCallback#onFragmentMaxLifecyclePreUpdated(androidx.fragment.app.Fragment,%20androidx.lifecycle.Lifecycle.State)>
 pub fn[T0 : @AndroidxFragmentApp.IsFragment, T1 : @AndroidxLifecycle.IsLifecycle_State] FragmentStateAdapter_FragmentTransactionCallback::on_fragment_max_lifecycle_pre_updated(self : FragmentStateAdapter_FragmentTransactionCallback, fragment : T0, max_lifecycle_state : T1) -> FragmentStateAdapter_FragmentTransactionCallback_OnPostEventListener {
-  let args = m_fragment_state_adapter_fragment_transaction_callback__on_fragment_max_lifecycle_pre_updated.borrow_args(2)
-  let held0 = fragment.as_fragment().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = max_lifecycle_state.as_lifecycle_state().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_fragment_state_adapter_fragment_transaction_callback__on_fragment_max_lifecycle_pre_updated.invoke_obj(self.0, args)
-  m_fragment_state_adapter_fragment_transaction_callback__on_fragment_max_lifecycle_pre_updated.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_fragment_state_adapter_fragment_transaction_callback__on_fragment_max_lifecycle_pre_updated.invoke_obj_obj_obj(self.0, fragment.as_fragment().as_jobject(), max_lifecycle_state.as_lifecycle_state().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()

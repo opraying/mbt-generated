@@ -61,13 +61,7 @@ let m_menu_inflater__inflate : @JniRuntime.MemberCell = @JniRuntime.MemberCell::
 /// Inflate a menu hierarchy from the specified XML resource.
 /// Docs: <https://developer.android.com/reference/android/view/MenuInflater#inflate(int,%20android.view.Menu)>
 pub fn[T : IsMenu] MenuInflater::inflate(self : MenuInflater, menu_res : Int, menu : T) -> Unit {
-  let args = m_menu_inflater__inflate.borrow_args(2)
-  args.set_i32(0, menu_res)
-  let held1 = menu.as_menu().as_jobject()
-  args.set_obj(1, held1)
-  m_menu_inflater__inflate.invoke_void(self.0, args)
-  m_menu_inflater__inflate.release_args()
-  @JniRuntime.keepalive(held1)
+  m_menu_inflater__inflate.invoke_void_i32_obj(self.0, menu_res, menu.as_menu().as_jobject())
 }
 
 let m_menu_inflater__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/MenuInflater", b"<init>", b"(Landroid/content/Context;)V", false)

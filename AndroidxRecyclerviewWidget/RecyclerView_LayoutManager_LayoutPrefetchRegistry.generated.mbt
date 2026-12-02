@@ -61,11 +61,7 @@ let m_recycler_view_layout_manager_layout_prefetch_registry__add_position : @Jni
 /// Requests an an item to be prefetched, based on position, with a specified distance, indicating priority.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.LayoutManager.LayoutPrefetchRegistry#addPosition(int,%20int)>
 pub fn RecyclerView_LayoutManager_LayoutPrefetchRegistry::add_position(self : RecyclerView_LayoutManager_LayoutPrefetchRegistry, layout_position : Int, pixel_distance : Int) -> Unit {
-  let args = m_recycler_view_layout_manager_layout_prefetch_registry__add_position.borrow_args(2)
-  args.set_i32(0, layout_position)
-  args.set_i32(1, pixel_distance)
-  m_recycler_view_layout_manager_layout_prefetch_registry__add_position.invoke_void(self.0, args)
-  m_recycler_view_layout_manager_layout_prefetch_registry__add_position.release_args()
+  m_recycler_view_layout_manager_layout_prefetch_registry__add_position.invoke_void_i32_i32(self.0, layout_position, pixel_distance)
 }
 
 pub fn[T : @JniRuntime.JavaObject] RecyclerView_LayoutManager_LayoutPrefetchRegistry::cast(obj : T) -> RecyclerView_LayoutManager_LayoutPrefetchRegistry? {

@@ -74,15 +74,7 @@ let m_surface_holder_callback2__surface_redraw_needed_async : @JniRuntime.Member
 /// An alternative to surfaceRedrawNeeded where it is not required to block until the redraw is complete.
 /// Docs: <https://developer.android.com/reference/android/view/SurfaceHolder.Callback2#surfaceRedrawNeededAsync(android.view.SurfaceHolder,%20java.lang.Runnable)>
 pub fn[T0 : IsSurfaceHolder, T1 : @JavaLang.IsRunnable] SurfaceHolder_Callback2::surface_redraw_needed_async(self : SurfaceHolder_Callback2, holder : T0, drawing_finished : T1) -> Unit {
-  let args = m_surface_holder_callback2__surface_redraw_needed_async.borrow_args(2)
-  let held0 = holder.as_surface_holder().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = drawing_finished.as_runnable().as_jobject()
-  args.set_obj(1, held1)
-  m_surface_holder_callback2__surface_redraw_needed_async.invoke_void(self.0, args)
-  m_surface_holder_callback2__surface_redraw_needed_async.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_surface_holder_callback2__surface_redraw_needed_async.invoke_void_obj_obj(self.0, holder.as_surface_holder().as_jobject(), drawing_finished.as_runnable().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] SurfaceHolder_Callback2::cast(obj : T) -> SurfaceHolder_Callback2? {

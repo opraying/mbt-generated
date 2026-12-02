@@ -204,11 +204,7 @@ let m_edge_effect_compat__set_size : @JniRuntime.MemberCell = @JniRuntime.Member
 /// Set the size of this edge effect in pixels.
 /// Docs: <https://developer.android.com/reference/androidx/core/widget/EdgeEffectCompat#setSize(int,%20int)>
 pub fn EdgeEffectCompat::set_size(self : EdgeEffectCompat, width : Int, height : Int) -> Unit {
-  let args = m_edge_effect_compat__set_size.borrow_args(2)
-  args.set_i32(0, width)
-  args.set_i32(1, height)
-  m_edge_effect_compat__set_size.invoke_void(self.0, args)
-  m_edge_effect_compat__set_size.release_args()
+  m_edge_effect_compat__set_size.invoke_void_i32_i32(self.0, width, height)
 }
 
 pub fn[T : @JniRuntime.JavaObject] EdgeEffectCompat::cast(obj : T) -> EdgeEffectCompat? {

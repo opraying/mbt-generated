@@ -114,13 +114,7 @@ let m_abstract_sequential_list__add_int_object : @JniRuntime.MemberCell = @JniRu
 /// signature: (ITE;)V
 /// Docs: <https://developer.android.com/reference/java/util/AbstractSequentialList#add(int,%20java.lang.Object)>
 pub fn[E : @JniRuntime.JavaObject] AbstractSequentialList::add_int_object(self : AbstractSequentialList[E], index : Int, element : E) -> Unit {
-  let args = m_abstract_sequential_list__add_int_object.borrow_args(2)
-  args.set_i32(0, index)
-  let held1 = element.as_jobject()
-  args.set_obj(1, held1)
-  m_abstract_sequential_list__add_int_object.invoke_void(self.0, args)
-  m_abstract_sequential_list__add_int_object.release_args()
-  @JniRuntime.keepalive(held1)
+  m_abstract_sequential_list__add_int_object.invoke_void_i32_obj(self.0, index, element.as_jobject())
 }
 
 let m_abstract_sequential_list__get : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/util/AbstractSequentialList", b"get", b"(I)Ljava/lang/Object;", false)
@@ -196,13 +190,7 @@ let m_abstract_sequential_list__set : @JniRuntime.MemberCell = @JniRuntime.Membe
 /// signature: (ITE;)TE;
 /// Docs: <https://developer.android.com/reference/java/util/AbstractSequentialList#set(int,%20java.lang.Object)>
 pub fn[E : @JniRuntime.JavaObject] AbstractSequentialList::set(self : AbstractSequentialList[E], index : Int, element : E) -> E? {
-  let args = m_abstract_sequential_list__set.borrow_args(2)
-  args.set_i32(0, index)
-  let held1 = element.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_abstract_sequential_list__set.invoke_obj(self.0, args)
-  m_abstract_sequential_list__set.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_abstract_sequential_list__set.invoke_obj_i32_obj(self.0, index, element.as_jobject())
   match value {
     None => None
     Some(obj) => Some(E::from_jobject(obj))

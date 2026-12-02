@@ -61,13 +61,7 @@ let m_media_player_on_drm_prepared_listener__on_drm_prepared : @JniRuntime.Membe
 /// Called to notify the app that prepareDrm is finished and ready for key request/response
 /// Docs: <https://developer.android.com/reference/android/media/MediaPlayer.OnDrmPreparedListener#onDrmPrepared(android.media.MediaPlayer,%20int)>
 pub fn[T : IsMediaPlayer] MediaPlayer_OnDrmPreparedListener::on_drm_prepared(self : MediaPlayer_OnDrmPreparedListener, mp : T, status : Int) -> Unit {
-  let args = m_media_player_on_drm_prepared_listener__on_drm_prepared.borrow_args(2)
-  let held0 = mp.as_media_player().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, status)
-  m_media_player_on_drm_prepared_listener__on_drm_prepared.invoke_void(self.0, args)
-  m_media_player_on_drm_prepared_listener__on_drm_prepared.release_args()
-  @JniRuntime.keepalive(held0)
+  m_media_player_on_drm_prepared_listener__on_drm_prepared.invoke_void_obj_i32(self.0, mp.as_media_player().as_jobject(), status)
 }
 
 pub fn[T : @JniRuntime.JavaObject] MediaPlayer_OnDrmPreparedListener::cast(obj : T) -> MediaPlayer_OnDrmPreparedListener? {

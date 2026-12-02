@@ -173,11 +173,7 @@ let m_surface_texture__set_default_buffer_size : @JniRuntime.MemberCell = @JniRu
 /// Set the default size of the image buffers.
 /// Docs: <https://developer.android.com/reference/android/graphics/SurfaceTexture#setDefaultBufferSize(int,%20int)>
 pub fn SurfaceTexture::set_default_buffer_size(self : SurfaceTexture, width : Int, height : Int) -> Unit {
-  let args = m_surface_texture__set_default_buffer_size.borrow_args(2)
-  args.set_i32(0, width)
-  args.set_i32(1, height)
-  m_surface_texture__set_default_buffer_size.invoke_void(self.0, args)
-  m_surface_texture__set_default_buffer_size.release_args()
+  m_surface_texture__set_default_buffer_size.invoke_void_i32_i32(self.0, width, height)
 }
 
 let m_surface_texture__set_on_frame_available_listener : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/SurfaceTexture", b"setOnFrameAvailableListener", b"(Landroid/graphics/SurfaceTexture$OnFrameAvailableListener;)V", false)
@@ -195,21 +191,15 @@ let m_surface_texture__set_on_frame_available_listener_handler : @JniRuntime.Mem
 /// Register a callback to be invoked when a new image frame becomes available to the SurfaceTexture.
 /// Docs: <https://developer.android.com/reference/android/graphics/SurfaceTexture#setOnFrameAvailableListener(android.graphics.SurfaceTexture.OnFrameAvailableListener,%20android.os.Handler)>
 pub fn[T0 : IsSurfaceTexture_OnFrameAvailableListener, T1 : @AndroidOs.IsHandler] SurfaceTexture::set_on_frame_available_listener_handler(self : SurfaceTexture, listener : T0?, handler : T1?) -> Unit {
-  let args = m_surface_texture__set_on_frame_available_listener_handler.borrow_args(2)
   let held0 = match listener {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_surface_texture_on_frame_available_listener().as_jobject()
   }
-  args.set_obj(0, held0)
   let held1 = match handler {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_handler().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_surface_texture__set_on_frame_available_listener_handler.invoke_void(self.0, args)
-  m_surface_texture__set_on_frame_available_listener_handler.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_surface_texture__set_on_frame_available_listener_handler.invoke_void_obj_obj(self.0, held0, held1)
 }
 
 let m_surface_texture__timestamp : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/SurfaceTexture", b"getTimestamp", b"()J", false)

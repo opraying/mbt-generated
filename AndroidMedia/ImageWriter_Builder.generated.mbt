@@ -197,11 +197,7 @@ let m_image_writer_builder__set_width_and_height : @JniRuntime.MemberCell = @Jni
 /// Docs: <https://developer.android.com/reference/android/media/ImageWriter.Builder#setWidthAndHeight(int,%20int)>
 pub fn ImageWriter_Builder::set_width_and_height(self : ImageWriter_Builder, width : Int, height : Int) -> ImageWriter_Builder raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_image_writer_builder__set_width_and_height.borrow_args(2)
-  args.set_i32(0, width)
-  args.set_i32(1, height)
-  let value = m_image_writer_builder__set_width_and_height.invoke_obj(self.0, args)
-  m_image_writer_builder__set_width_and_height.release_args()
+  let value = m_image_writer_builder__set_width_and_height.invoke_obj_i32_i32(self.0, width, height)
   match value {
     None => {
       @JniRuntime.abort_null()

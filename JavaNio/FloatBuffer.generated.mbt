@@ -206,13 +206,7 @@ let m_float_buffer__get_int_array_float : @JniRuntime.MemberCell = @JniRuntime.M
 /// Docs: <https://developer.android.com/reference/java/nio/FloatBuffer#get(int,%20float[])>
 pub fn FloatBuffer::get_int_array_float(self : FloatBuffer, index : Int, dst : @JniRuntime.JFloatArray) -> FloatBuffer? raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_float_buffer__get_int_array_float.borrow_args(2)
-  args.set_i32(0, index)
-  let held1 = dst.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_float_buffer__get_int_array_float.invoke_obj(self.0, args)
-  m_float_buffer__get_int_array_float.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_float_buffer__get_int_array_float.invoke_obj_i32_obj(self.0, index, dst.as_jobject())
   match value {
     None => None
     Some(obj) => Some(FloatBuffer::from_jobject(obj))
@@ -373,13 +367,7 @@ let m_float_buffer__put_int_array_float : @JniRuntime.MemberCell = @JniRuntime.M
 /// Docs: <https://developer.android.com/reference/java/nio/FloatBuffer#put(int,%20float[])>
 pub fn FloatBuffer::put_int_array_float(self : FloatBuffer, index : Int, src : @JniRuntime.JFloatArray) -> FloatBuffer? raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_float_buffer__put_int_array_float.borrow_args(2)
-  args.set_i32(0, index)
-  let held1 = src.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_float_buffer__put_int_array_float.invoke_obj(self.0, args)
-  m_float_buffer__put_int_array_float.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_float_buffer__put_int_array_float.invoke_obj_i32_obj(self.0, index, src.as_jobject())
   match value {
     None => None
     Some(obj) => Some(FloatBuffer::from_jobject(obj))
@@ -484,11 +472,7 @@ let m_float_buffer__slice_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberC
 /// Docs: <https://developer.android.com/reference/java/nio/FloatBuffer#slice(int,%20int)>
 pub fn FloatBuffer::slice_int_int(self : FloatBuffer, arg0 : Int, arg1 : Int) -> FloatBuffer? raise @JniRuntime.JniError {
   @JniRuntime.require_api(34)
-  let args = m_float_buffer__slice_int_int.borrow_args(2)
-  args.set_i32(0, arg0)
-  args.set_i32(1, arg1)
-  let value = m_float_buffer__slice_int_int.invoke_obj(self.0, args)
-  m_float_buffer__slice_int_int.release_args()
+  let value = m_float_buffer__slice_int_int.invoke_obj_i32_i32(self.0, arg0, arg1)
   match value {
     None => None
     Some(obj) => Some(FloatBuffer::from_jobject(obj))

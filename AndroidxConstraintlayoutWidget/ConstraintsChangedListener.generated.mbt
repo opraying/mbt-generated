@@ -74,22 +74,14 @@ let m_constraints_changed_listener__post_layout_change : @JniRuntime.MemberCell 
 /// called after layout happens
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintsChangedListener#postLayoutChange(int,%20int)>
 pub fn ConstraintsChangedListener::post_layout_change(self : ConstraintsChangedListener, state_id : Int, constraint_id : Int) -> Unit {
-  let args = m_constraints_changed_listener__post_layout_change.borrow_args(2)
-  args.set_i32(0, state_id)
-  args.set_i32(1, constraint_id)
-  m_constraints_changed_listener__post_layout_change.invoke_void(self.0, args)
-  m_constraints_changed_listener__post_layout_change.release_args()
+  m_constraints_changed_listener__post_layout_change.invoke_void_i32_i32(self.0, state_id, constraint_id)
 }
 
 let m_constraints_changed_listener__pre_layout_change : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintsChangedListener", b"preLayoutChange", b"(II)V", false)
 /// called before layout happens
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintsChangedListener#preLayoutChange(int,%20int)>
 pub fn ConstraintsChangedListener::pre_layout_change(self : ConstraintsChangedListener, state_id : Int, constraint_id : Int) -> Unit {
-  let args = m_constraints_changed_listener__pre_layout_change.borrow_args(2)
-  args.set_i32(0, state_id)
-  args.set_i32(1, constraint_id)
-  m_constraints_changed_listener__pre_layout_change.invoke_void(self.0, args)
-  m_constraints_changed_listener__pre_layout_change.release_args()
+  m_constraints_changed_listener__pre_layout_change.invoke_void_i32_i32(self.0, state_id, constraint_id)
 }
 
 pub fn[T : @JniRuntime.JavaObject] ConstraintsChangedListener::cast(obj : T) -> ConstraintsChangedListener? {

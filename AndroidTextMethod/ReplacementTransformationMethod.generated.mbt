@@ -65,15 +65,7 @@ pub extend ReplacementTransformationMethod with @JavaLang.IsObject::{as_object}
 let m_replacement_transformation_method__get_transformation : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/text/method/ReplacementTransformationMethod", b"getTransformation", b"(Ljava/lang/CharSequence;Landroid/view/View;)Ljava/lang/CharSequence;", false)
 /// Docs: <https://developer.android.com/reference/android/text/method/ReplacementTransformationMethod#getTransformation(java.lang.CharSequence,%20android.view.View)>
 pub fn[T0 : @JavaLang.ToCharSequence, T1 : @AndroidView.IsView] ReplacementTransformationMethod::get_transformation(self : ReplacementTransformationMethod, source : T0, v : T1) -> @JavaLang.CharSequence? {
-  let args = m_replacement_transformation_method__get_transformation.borrow_args(2)
-  let held0 = source.to_char_sequence()
-  args.set_obj(0, held0)
-  let held1 = v.as_view().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_replacement_transformation_method__get_transformation.invoke_obj(self.0, args)
-  m_replacement_transformation_method__get_transformation.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_replacement_transformation_method__get_transformation.invoke_obj_obj_obj(self.0, source.to_char_sequence(), v.as_view().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@JavaLang.CharSequence::from_jobject(obj))

@@ -61,13 +61,7 @@ let m_radio_group_on_checked_change_listener__on_checked_changed : @JniRuntime.M
 /// Called when the checked radio button has changed.
 /// Docs: <https://developer.android.com/reference/android/widget/RadioGroup.OnCheckedChangeListener#onCheckedChanged(android.widget.RadioGroup,%20int)>
 pub fn[T : IsRadioGroup] RadioGroup_OnCheckedChangeListener::on_checked_changed(self : RadioGroup_OnCheckedChangeListener, group : T, checked_id : Int) -> Unit {
-  let args = m_radio_group_on_checked_change_listener__on_checked_changed.borrow_args(2)
-  let held0 = group.as_radio_group().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, checked_id)
-  m_radio_group_on_checked_change_listener__on_checked_changed.invoke_void(self.0, args)
-  m_radio_group_on_checked_change_listener__on_checked_changed.release_args()
-  @JniRuntime.keepalive(held0)
+  m_radio_group_on_checked_change_listener__on_checked_changed.invoke_void_obj_i32(self.0, group.as_radio_group().as_jobject(), checked_id)
 }
 
 pub fn[T : @JniRuntime.JavaObject] RadioGroup_OnCheckedChangeListener::cast(obj : T) -> RadioGroup_OnCheckedChangeListener? {

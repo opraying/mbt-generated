@@ -60,11 +60,7 @@ let m_text_utils_ellipsize_callback__ellipsized : @JniRuntime.MemberCell = @JniR
 /// This method is called to report that the specified region of text was ellipsized away by a call to `#ellipsize`.
 /// Docs: <https://developer.android.com/reference/android/text/TextUtils.EllipsizeCallback#ellipsized(int,%20int)>
 pub fn TextUtils_EllipsizeCallback::ellipsized(self : TextUtils_EllipsizeCallback, start : Int, end : Int) -> Unit {
-  let args = m_text_utils_ellipsize_callback__ellipsized.borrow_args(2)
-  args.set_i32(0, start)
-  args.set_i32(1, end)
-  m_text_utils_ellipsize_callback__ellipsized.invoke_void(self.0, args)
-  m_text_utils_ellipsize_callback__ellipsized.release_args()
+  m_text_utils_ellipsize_callback__ellipsized.invoke_void_i32_i32(self.0, start, end)
 }
 
 pub fn[T : @JniRuntime.JavaObject] TextUtils_EllipsizeCallback::cast(obj : T) -> TextUtils_EllipsizeCallback? {

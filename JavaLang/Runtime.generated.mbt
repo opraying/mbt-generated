@@ -111,15 +111,7 @@ let m_runtime__exec_array_string_array_string : @JniRuntime.MemberCell = @JniRun
 /// Executes the specified command and arguments in a separate process with the specified environment.
 /// Docs: <https://developer.android.com/reference/java/lang/Runtime#exec(java.lang.String[],%20java.lang.String[])>
 pub fn Runtime::exec_array_string_array_string(self : Runtime, cmdarray : @JniRuntime.JObjectArray[JString], envp : @JniRuntime.JObjectArray[JString]) -> Process? raise @JniRuntime.JniError {
-  let args = m_runtime__exec_array_string_array_string.borrow_args(2)
-  let held0 = cmdarray.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = envp.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_runtime__exec_array_string_array_string.invoke_obj(self.0, args)
-  m_runtime__exec_array_string_array_string.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_runtime__exec_array_string_array_string.invoke_obj_obj_obj(self.0, cmdarray.as_jobject(), envp.as_jobject())
   @JniRuntime.check_jni()
   match value {
     None => None

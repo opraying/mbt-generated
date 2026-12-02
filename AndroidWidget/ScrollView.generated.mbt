@@ -124,13 +124,7 @@ pub fn[T : @AndroidView.IsView] ScrollView::add_view(self : ScrollView, child : 
 let m_scroll_view__add_view_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/ScrollView", b"addView", b"(Landroid/view/View;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/ScrollView#addView(android.view.View,%20int)>
 pub fn[T : @AndroidView.IsView] ScrollView::add_view_int(self : ScrollView, child : T, index : Int) -> Unit {
-  let args = m_scroll_view__add_view_int.borrow_args(2)
-  let held0 = child.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, index)
-  m_scroll_view__add_view_int.invoke_void(self.0, args)
-  m_scroll_view__add_view_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_scroll_view__add_view_int.invoke_void_obj_i32(self.0, child.as_view().as_jobject(), index)
 }
 
 let m_scroll_view__add_view_int_layout_params : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/ScrollView", b"addView", b"(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V", false)
@@ -151,15 +145,7 @@ pub fn[T0 : @AndroidView.IsView, T2 : @AndroidView.IsViewGroup_LayoutParams] Scr
 let m_scroll_view__add_view_layout_params : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/ScrollView", b"addView", b"(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/ScrollView#addView(android.view.View,%20android.view.ViewGroup.LayoutParams)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsViewGroup_LayoutParams] ScrollView::add_view_layout_params(self : ScrollView, child : T0, params : T1) -> Unit {
-  let args = m_scroll_view__add_view_layout_params.borrow_args(2)
-  let held0 = child.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = params.as_view_group_layout_params().as_jobject()
-  args.set_obj(1, held1)
-  m_scroll_view__add_view_layout_params.invoke_void(self.0, args)
-  m_scroll_view__add_view_layout_params.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_scroll_view__add_view_layout_params.invoke_void_obj_obj(self.0, child.as_view().as_jobject(), params.as_view_group_layout_params().as_jobject())
 }
 
 let m_scroll_view__arrow_scroll : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/ScrollView", b"arrowScroll", b"(I)Z", false)
@@ -280,14 +266,7 @@ pub fn ScrollView::max_scroll_amount(self : ScrollView) -> Int {
 let m_scroll_view__measure_child : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/ScrollView", b"measureChild", b"(Landroid/view/View;II)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/ScrollView#measureChild(android.view.View,%20int,%20int)>
 pub fn[T : @AndroidView.IsView] ScrollView::measure_child(self : ScrollView, child : T, parent_width_measure_spec : Int, parent_height_measure_spec : Int) -> Unit {
-  let args = m_scroll_view__measure_child.borrow_args(3)
-  let held0 = child.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, parent_width_measure_spec)
-  args.set_i32(2, parent_height_measure_spec)
-  m_scroll_view__measure_child.invoke_void(self.0, args)
-  m_scroll_view__measure_child.release_args()
-  @JniRuntime.keepalive(held0)
+  m_scroll_view__measure_child.invoke_void_obj_i32_i32(self.0, child.as_view().as_jobject(), parent_width_measure_spec, parent_height_measure_spec)
 }
 
 let m_scroll_view__measure_child_with_margins : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/ScrollView", b"measureChildWithMargins", b"(Landroid/view/View;IIII)V", false)
@@ -420,11 +399,7 @@ pub fn ScrollView::on_layout(self : ScrollView, changed : Bool, l : Int, t : Int
 let m_scroll_view__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/ScrollView", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/ScrollView#onMeasure(int,%20int)>
 pub fn ScrollView::on_measure(self : ScrollView, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_scroll_view__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_scroll_view__on_measure.invoke_void(self.0, args)
-  m_scroll_view__on_measure.release_args()
+  m_scroll_view__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_scroll_view__on_nested_fling : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/ScrollView", b"onNestedFling", b"(Landroid/view/View;FFZ)Z", false)
@@ -517,13 +492,7 @@ pub fn ScrollView::on_save_instance_state(self : ScrollView) -> @AndroidOs.Parce
 let m_scroll_view__on_size_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/ScrollView", b"onSizeChanged", b"(IIII)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/ScrollView#onSizeChanged(int,%20int,%20int,%20int)>
 pub fn ScrollView::on_size_changed(self : ScrollView, w : Int, h : Int, oldw : Int, oldh : Int) -> Unit {
-  let args = m_scroll_view__on_size_changed.borrow_args(4)
-  args.set_i32(0, w)
-  args.set_i32(1, h)
-  args.set_i32(2, oldw)
-  args.set_i32(3, oldh)
-  m_scroll_view__on_size_changed.invoke_void(self.0, args)
-  m_scroll_view__on_size_changed.release_args()
+  m_scroll_view__on_size_changed.invoke_void_i32_i32_i32_i32(self.0, w, h, oldw, oldh)
 }
 
 let m_scroll_view__on_start_nested_scroll : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/ScrollView", b"onStartNestedScroll", b"(Landroid/view/View;Landroid/view/View;I)Z", false)
@@ -566,15 +535,7 @@ pub fn ScrollView::page_scroll(self : ScrollView, direction : Int) -> Bool {
 let m_scroll_view__request_child_focus : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/ScrollView", b"requestChildFocus", b"(Landroid/view/View;Landroid/view/View;)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/ScrollView#requestChildFocus(android.view.View,%20android.view.View)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsView] ScrollView::request_child_focus(self : ScrollView, child : T0, focused : T1) -> Unit {
-  let args = m_scroll_view__request_child_focus.borrow_args(2)
-  let held0 = child.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = focused.as_view().as_jobject()
-  args.set_obj(1, held1)
-  m_scroll_view__request_child_focus.invoke_void(self.0, args)
-  m_scroll_view__request_child_focus.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_scroll_view__request_child_focus.invoke_void_obj_obj(self.0, child.as_view().as_jobject(), focused.as_view().as_jobject())
 }
 
 let m_scroll_view__request_child_rectangle_on_screen : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/ScrollView", b"requestChildRectangleOnScreen", b"(Landroid/view/View;Landroid/graphics/Rect;Z)Z", false)
@@ -609,11 +570,7 @@ let m_scroll_view__scroll_to : @JniRuntime.MemberCell = @JniRuntime.MemberCell::
 /// This version also clamps the scrolling to the bounds of our child.
 /// Docs: <https://developer.android.com/reference/android/widget/ScrollView#scrollTo(int,%20int)>
 pub fn ScrollView::scroll_to(self : ScrollView, x : Int, y : Int) -> Unit {
-  let args = m_scroll_view__scroll_to.borrow_args(2)
-  args.set_i32(0, x)
-  args.set_i32(1, y)
-  m_scroll_view__scroll_to.invoke_void(self.0, args)
-  m_scroll_view__scroll_to.release_args()
+  m_scroll_view__scroll_to.invoke_void_i32_i32(self.0, x, y)
 }
 
 let m_scroll_view__scroll_to_descendant : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/ScrollView", b"scrollToDescendant", b"(Landroid/view/View;)V", false)
@@ -689,22 +646,14 @@ let m_scroll_view__smooth_scroll_by : @JniRuntime.MemberCell = @JniRuntime.Membe
 /// Like `View#scrollBy`, but scroll smoothly instead of immediately.
 /// Docs: <https://developer.android.com/reference/android/widget/ScrollView#smoothScrollBy(int,%20int)>
 pub fn ScrollView::smooth_scroll_by(self : ScrollView, dx : Int, dy : Int) -> Unit {
-  let args = m_scroll_view__smooth_scroll_by.borrow_args(2)
-  args.set_i32(0, dx)
-  args.set_i32(1, dy)
-  m_scroll_view__smooth_scroll_by.invoke_void(self.0, args)
-  m_scroll_view__smooth_scroll_by.release_args()
+  m_scroll_view__smooth_scroll_by.invoke_void_i32_i32(self.0, dx, dy)
 }
 
 let m_scroll_view__smooth_scroll_to : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/ScrollView", b"smoothScrollTo", b"(II)V", false)
 /// Like `#scrollTo`, but scroll smoothly instead of immediately.
 /// Docs: <https://developer.android.com/reference/android/widget/ScrollView#smoothScrollTo(int,%20int)>
 pub fn ScrollView::smooth_scroll_to(self : ScrollView, x : Int, y : Int) -> Unit {
-  let args = m_scroll_view__smooth_scroll_to.borrow_args(2)
-  args.set_i32(0, x)
-  args.set_i32(1, y)
-  m_scroll_view__smooth_scroll_to.invoke_void(self.0, args)
-  m_scroll_view__smooth_scroll_to.release_args()
+  m_scroll_view__smooth_scroll_to.invoke_void_i32_i32(self.0, x, y)
 }
 
 let m_scroll_view__top_edge_effect_color : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/ScrollView", b"getTopEdgeEffectColor", b"()I", false)

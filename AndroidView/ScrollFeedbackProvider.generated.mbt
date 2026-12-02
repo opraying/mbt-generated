@@ -101,13 +101,7 @@ let m_scroll_feedback_provider__on_scroll_progress : @JniRuntime.MemberCell = @J
 /// Docs: <https://developer.android.com/reference/android/view/ScrollFeedbackProvider#onScrollProgress(int,%20int,%20int,%20int)>
 pub fn ScrollFeedbackProvider::on_scroll_progress(self : ScrollFeedbackProvider, input_device_id : Int, source : Int, axis : Int, delta_in_pixels : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_scroll_feedback_provider__on_scroll_progress.borrow_args(4)
-  args.set_i32(0, input_device_id)
-  args.set_i32(1, source)
-  args.set_i32(2, axis)
-  args.set_i32(3, delta_in_pixels)
-  m_scroll_feedback_provider__on_scroll_progress.invoke_void(self.0, args)
-  m_scroll_feedback_provider__on_scroll_progress.release_args()
+  m_scroll_feedback_provider__on_scroll_progress.invoke_void_i32_i32_i32_i32(self.0, input_device_id, source, axis, delta_in_pixels)
 }
 pub fn ScrollFeedbackProvider::on_scroll_progress_available() -> Bool {
   @JniRuntime.api_available(35)

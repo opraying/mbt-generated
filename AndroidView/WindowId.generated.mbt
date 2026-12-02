@@ -134,13 +134,7 @@ pub fn[T : IsWindowId_FocusObserver] WindowId::unregister_focus_observer(self : 
 let m_window_id__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/WindowId", b"writeToParcel", b"(Landroid/os/Parcel;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/WindowId#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] WindowId::write_to_parcel(self : WindowId, out : T, flags : Int) -> Unit {
-  let args = m_window_id__write_to_parcel.borrow_args(2)
-  let held0 = out.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_window_id__write_to_parcel.invoke_void(self.0, args)
-  m_window_id__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_window_id__write_to_parcel.invoke_void_obj_i32(self.0, out.as_parcel().as_jobject(), flags)
 }
 
 pub fn[T : @JniRuntime.JavaObject] WindowId::cast(obj : T) -> WindowId? {

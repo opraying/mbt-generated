@@ -76,15 +76,7 @@ let m_cookie_manager__get : @JniRuntime.MemberCell = @JniRuntime.MemberCell::mak
 /// signature: (Ljava/net/URI;Ljava/util/Map<Ljava/lang/String;Ljava/util/List<Ljava/lang/String;>;>;)Ljava/util/Map<Ljava/lang/String;Ljava/util/List<Ljava/lang/String;>;>;
 /// Docs: <https://developer.android.com/reference/java/net/CookieManager#get(java.net.URI,%20java.util.Map)>
 pub fn[T0 : IsURI, T1 : @JavaUtil.IsMap] CookieManager::get(self : CookieManager, uri : T0, request_headers : T1) -> @JavaUtil.Map[@JavaLang.JString, @JavaUtil.List[@JavaLang.JString]]? raise @JniRuntime.JniError {
-  let args = m_cookie_manager__get.borrow_args(2)
-  let held0 = uri.as_uri().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = request_headers.as_map().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_cookie_manager__get.invoke_obj(self.0, args)
-  m_cookie_manager__get.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_cookie_manager__get.invoke_obj_obj_obj(self.0, uri.as_uri().as_jobject(), request_headers.as_map().as_jobject())
   @JniRuntime.check_jni()
   match value {
     None => None
@@ -130,15 +122,7 @@ let m_cookie_manager__put : @JniRuntime.MemberCell = @JniRuntime.MemberCell::mak
 /// signature: (Ljava/net/URI;Ljava/util/Map<Ljava/lang/String;Ljava/util/List<Ljava/lang/String;>;>;)V
 /// Docs: <https://developer.android.com/reference/java/net/CookieManager#put(java.net.URI,%20java.util.Map)>
 pub fn[T0 : IsURI, T1 : @JavaUtil.IsMap] CookieManager::put(self : CookieManager, uri : T0, response_headers : T1) -> Unit raise @JniRuntime.JniError {
-  let args = m_cookie_manager__put.borrow_args(2)
-  let held0 = uri.as_uri().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = response_headers.as_map().as_jobject()
-  args.set_obj(1, held1)
-  m_cookie_manager__put.invoke_void(self.0, args)
-  m_cookie_manager__put.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_cookie_manager__put.invoke_void_obj_obj(self.0, uri.as_uri().as_jobject(), response_headers.as_map().as_jobject())
   @JniRuntime.check_jni()
 }
 

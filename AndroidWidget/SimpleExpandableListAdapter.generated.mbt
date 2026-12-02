@@ -78,11 +78,7 @@ pub extend SimpleExpandableListAdapter with @JavaLang.IsObject::{as_object}
 let m_simple_expandable_list_adapter__get_child : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/SimpleExpandableListAdapter", b"getChild", b"(II)Ljava/lang/Object;", false)
 /// Docs: <https://developer.android.com/reference/android/widget/SimpleExpandableListAdapter#getChild(int,%20int)>
 pub fn SimpleExpandableListAdapter::get_child(self : SimpleExpandableListAdapter, group_position : Int, child_position : Int) -> @JavaLang.Object? {
-  let args = m_simple_expandable_list_adapter__get_child.borrow_args(2)
-  args.set_i32(0, group_position)
-  args.set_i32(1, child_position)
-  let value = m_simple_expandable_list_adapter__get_child.invoke_obj(self.0, args)
-  m_simple_expandable_list_adapter__get_child.release_args()
+  let value = m_simple_expandable_list_adapter__get_child.invoke_obj_i32_i32(self.0, group_position, child_position)
   match value {
     None => None
     Some(obj) => Some(@JavaLang.Object::from_jobject(obj))

@@ -209,13 +209,7 @@ let m_short_buffer__get_int_array_short : @JniRuntime.MemberCell = @JniRuntime.M
 /// Docs: <https://developer.android.com/reference/java/nio/ShortBuffer#get(int,%20short[])>
 pub fn ShortBuffer::get_int_array_short(self : ShortBuffer, index : Int, dst : @JniRuntime.JShortArray) -> ShortBuffer? raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_short_buffer__get_int_array_short.borrow_args(2)
-  args.set_i32(0, index)
-  let held1 = dst.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_short_buffer__get_int_array_short.invoke_obj(self.0, args)
-  m_short_buffer__get_int_array_short.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_short_buffer__get_int_array_short.invoke_obj_i32_obj(self.0, index, dst.as_jobject())
   match value {
     None => None
     Some(obj) => Some(ShortBuffer::from_jobject(obj))
@@ -363,13 +357,7 @@ let m_short_buffer__put_int_array_short : @JniRuntime.MemberCell = @JniRuntime.M
 /// Docs: <https://developer.android.com/reference/java/nio/ShortBuffer#put(int,%20short[])>
 pub fn ShortBuffer::put_int_array_short(self : ShortBuffer, index : Int, src : @JniRuntime.JShortArray) -> ShortBuffer? raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_short_buffer__put_int_array_short.borrow_args(2)
-  args.set_i32(0, index)
-  let held1 = src.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_short_buffer__put_int_array_short.invoke_obj(self.0, args)
-  m_short_buffer__put_int_array_short.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_short_buffer__put_int_array_short.invoke_obj_i32_obj(self.0, index, src.as_jobject())
   match value {
     None => None
     Some(obj) => Some(ShortBuffer::from_jobject(obj))
@@ -487,11 +475,7 @@ let m_short_buffer__slice_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberC
 /// Docs: <https://developer.android.com/reference/java/nio/ShortBuffer#slice(int,%20int)>
 pub fn ShortBuffer::slice_int_int(self : ShortBuffer, arg0 : Int, arg1 : Int) -> ShortBuffer? raise @JniRuntime.JniError {
   @JniRuntime.require_api(34)
-  let args = m_short_buffer__slice_int_int.borrow_args(2)
-  args.set_i32(0, arg0)
-  args.set_i32(1, arg1)
-  let value = m_short_buffer__slice_int_int.invoke_obj(self.0, args)
-  m_short_buffer__slice_int_int.release_args()
+  let value = m_short_buffer__slice_int_int.invoke_obj_i32_i32(self.0, arg0, arg1)
   match value {
     None => None
     Some(obj) => Some(ShortBuffer::from_jobject(obj))

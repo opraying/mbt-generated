@@ -100,15 +100,7 @@ let m_alphabetic_index__add_record : @JniRuntime.MemberCell = @JniRuntime.Member
 /// signature: (Ljava/lang/CharSequence;TV;)Landroid/icu/text/AlphabeticIndex<TV;>;
 /// Docs: <https://developer.android.com/reference/android/icu/text/AlphabeticIndex#addRecord(java.lang.CharSequence,%20java.lang.Object)>
 pub fn[V : @JniRuntime.JavaObject, T : @JavaLang.ToCharSequence] AlphabeticIndex::add_record(self : AlphabeticIndex[V], name : T, data : V) -> AlphabeticIndex[V]? {
-  let args = m_alphabetic_index__add_record.borrow_args(2)
-  let held0 = name.to_char_sequence()
-  args.set_obj(0, held0)
-  let held1 = data.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_alphabetic_index__add_record.invoke_obj(self.0, args)
-  m_alphabetic_index__add_record.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_alphabetic_index__add_record.invoke_obj_obj_obj(self.0, name.to_char_sequence(), data.as_jobject())
   match value {
     None => None
     Some(obj) => Some(AlphabeticIndex::from_jobject(obj))

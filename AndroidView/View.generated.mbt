@@ -1072,13 +1072,7 @@ let m_view__add_focusables : @JniRuntime.MemberCell = @JniRuntime.MemberCell::ma
 /// signature: (Ljava/util/ArrayList<Landroid/view/View;>;I)V
 /// Docs: <https://developer.android.com/reference/android/view/View#addFocusables(java.util.ArrayList,%20int)>
 pub fn[T : @JavaUtil.IsArrayList] View::add_focusables(self : View, views : T, direction : Int) -> Unit {
-  let args = m_view__add_focusables.borrow_args(2)
-  let held0 = views.as_array_list().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, direction)
-  m_view__add_focusables.invoke_void(self.0, args)
-  m_view__add_focusables.release_args()
-  @JniRuntime.keepalive(held0)
+  m_view__add_focusables.invoke_void_obj_i32(self.0, views.as_array_list().as_jobject(), direction)
 }
 
 let m_view__add_focusables_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/View", b"addFocusables", b"(Ljava/util/ArrayList;II)V", false)
@@ -1086,14 +1080,7 @@ let m_view__add_focusables_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell
 /// signature: (Ljava/util/ArrayList<Landroid/view/View;>;II)V
 /// Docs: <https://developer.android.com/reference/android/view/View#addFocusables(java.util.ArrayList,%20int,%20int)>
 pub fn[T : @JavaUtil.IsArrayList] View::add_focusables_int(self : View, views : T, direction : Int, focusable_mode : Int) -> Unit {
-  let args = m_view__add_focusables_int.borrow_args(3)
-  let held0 = views.as_array_list().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, direction)
-  args.set_i32(2, focusable_mode)
-  m_view__add_focusables_int.invoke_void(self.0, args)
-  m_view__add_focusables_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_view__add_focusables_int.invoke_void_obj_i32_i32(self.0, views.as_array_list().as_jobject(), direction, focusable_mode)
 }
 
 let m_view__add_keyboard_navigation_clusters : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/View", b"addKeyboardNavigationClusters", b"(Ljava/util/Collection;I)V", false)
@@ -1101,13 +1088,7 @@ let m_view__add_keyboard_navigation_clusters : @JniRuntime.MemberCell = @JniRunt
 /// signature: (Ljava/util/Collection<Landroid/view/View;>;I)V
 /// Docs: <https://developer.android.com/reference/android/view/View#addKeyboardNavigationClusters(java.util.Collection,%20int)>
 pub fn[T : @JavaUtil.IsCollection] View::add_keyboard_navigation_clusters(self : View, views : T, direction : Int) -> Unit {
-  let args = m_view__add_keyboard_navigation_clusters.borrow_args(2)
-  let held0 = views.as_collection().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, direction)
-  m_view__add_keyboard_navigation_clusters.invoke_void(self.0, args)
-  m_view__add_keyboard_navigation_clusters.release_args()
-  @JniRuntime.keepalive(held0)
+  m_view__add_keyboard_navigation_clusters.invoke_void_obj_i32(self.0, views.as_collection().as_jobject(), direction)
 }
 
 let m_view__add_on_attach_state_change_listener : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/View", b"addOnAttachStateChangeListener", b"(Landroid/view/View$OnAttachStateChangeListener;)V", false)
@@ -1636,15 +1617,7 @@ let m_view__compute_system_window_insets : @JniRuntime.MemberCell = @JniRuntime.
 /// Compute insets that should be consumed by this view and the ones that should propagate to those under it.
 /// Docs: <https://developer.android.com/reference/android/view/View#computeSystemWindowInsets(android.view.WindowInsets,%20android.graphics.Rect)>
 pub fn[T0 : IsWindowInsets, T1 : @AndroidGraphics.IsRect] View::compute_system_window_insets(self : View, in_ : T0, out_local_insets : T1) -> WindowInsets? {
-  let args = m_view__compute_system_window_insets.borrow_args(2)
-  let held0 = in_.as_window_insets().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = out_local_insets.as_rect().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_view__compute_system_window_insets.invoke_obj(self.0, args)
-  m_view__compute_system_window_insets.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_view__compute_system_window_insets.invoke_obj_obj_obj(self.0, in_.as_window_insets().as_jobject(), out_local_insets.as_rect().as_jobject())
   match value {
     None => None
     Some(obj) => Some(WindowInsets::from_jobject(obj))
@@ -1852,11 +1825,7 @@ let m_view__dispatch_drawable_hotspot_changed : @JniRuntime.MemberCell = @JniRun
 /// Dispatches drawableHotspotChanged to all of this View's children.
 /// Docs: <https://developer.android.com/reference/android/view/View#dispatchDrawableHotspotChanged(float,%20float)>
 pub fn View::dispatch_drawable_hotspot_changed(self : View, x : Float, y : Float) -> Unit {
-  let args = m_view__dispatch_drawable_hotspot_changed.borrow_args(2)
-  args.set_f32(0, x)
-  args.set_f32(1, y)
-  m_view__dispatch_drawable_hotspot_changed.invoke_void(self.0, args)
-  m_view__dispatch_drawable_hotspot_changed.release_args()
+  m_view__dispatch_drawable_hotspot_changed.invoke_void_f32_f32(self.0, x, y)
 }
 
 let m_view__dispatch_finish_temporary_detach : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/View", b"dispatchFinishTemporaryDetach", b"()V", false)
@@ -2026,13 +1995,7 @@ let m_view__dispatch_provide_autofill_structure : @JniRuntime.MemberCell = @JniR
 /// Dispatches creation of a `ViewStructure`s for autofill purposes down the hierarchy, when an Assist structure is being created as part of an autofill request.
 /// Docs: <https://developer.android.com/reference/android/view/View#dispatchProvideAutofillStructure(android.view.ViewStructure,%20int)>
 pub fn[T : IsViewStructure] View::dispatch_provide_autofill_structure(self : View, structure : T, flags : Int) -> Unit {
-  let args = m_view__dispatch_provide_autofill_structure.borrow_args(2)
-  let held0 = structure.as_view_structure().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_view__dispatch_provide_autofill_structure.invoke_void(self.0, args)
-  m_view__dispatch_provide_autofill_structure.release_args()
-  @JniRuntime.keepalive(held0)
+  m_view__dispatch_provide_autofill_structure.invoke_void_obj_i32(self.0, structure.as_view_structure().as_jobject(), flags)
 }
 
 let m_view__dispatch_provide_structure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/View", b"dispatchProvideStructure", b"(Landroid/view/ViewStructure;)V", false)
@@ -2151,13 +2114,7 @@ let m_view__dispatch_visibility_changed : @JniRuntime.MemberCell = @JniRuntime.M
 /// Dispatch a view visibility change down the view hierarchy.
 /// Docs: <https://developer.android.com/reference/android/view/View#dispatchVisibilityChanged(android.view.View,%20int)>
 pub fn[T : IsView] View::dispatch_visibility_changed(self : View, changed_view : T, visibility : Int) -> Unit {
-  let args = m_view__dispatch_visibility_changed.borrow_args(2)
-  let held0 = changed_view.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, visibility)
-  m_view__dispatch_visibility_changed.invoke_void(self.0, args)
-  m_view__dispatch_visibility_changed.release_args()
-  @JniRuntime.keepalive(held0)
+  m_view__dispatch_visibility_changed.invoke_void_obj_i32(self.0, changed_view.as_view().as_jobject(), visibility)
 }
 
 let m_view__dispatch_window_focus_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/View", b"dispatchWindowFocusChanged", b"(Z)V", false)
@@ -2198,15 +2155,7 @@ let m_view__dispatch_window_insets_animation_progress : @JniRuntime.MemberCell =
 /// Docs: <https://developer.android.com/reference/android/view/View#dispatchWindowInsetsAnimationProgress(android.view.WindowInsets,%20java.util.List)>
 pub fn[T0 : IsWindowInsets, T1 : @JavaUtil.IsList] View::dispatch_window_insets_animation_progress(self : View, insets : T0, running_animations : T1) -> WindowInsets raise @JniRuntime.JniError {
   @JniRuntime.require_api(30)
-  let args = m_view__dispatch_window_insets_animation_progress.borrow_args(2)
-  let held0 = insets.as_window_insets().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = running_animations.as_list().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_view__dispatch_window_insets_animation_progress.invoke_obj(self.0, args)
-  m_view__dispatch_window_insets_animation_progress.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_view__dispatch_window_insets_animation_progress.invoke_obj_obj_obj(self.0, insets.as_window_insets().as_jobject(), running_animations.as_list().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -2225,15 +2174,7 @@ let m_view__dispatch_window_insets_animation_start : @JniRuntime.MemberCell = @J
 /// Docs: <https://developer.android.com/reference/android/view/View#dispatchWindowInsetsAnimationStart(android.view.WindowInsetsAnimation,%20android.view.WindowInsetsAnimation.Bounds)>
 pub fn[T0 : IsWindowInsetsAnimation, T1 : IsWindowInsetsAnimation_Bounds] View::dispatch_window_insets_animation_start(self : View, animation : T0, bounds : T1) -> WindowInsetsAnimation_Bounds raise @JniRuntime.JniError {
   @JniRuntime.require_api(30)
-  let args = m_view__dispatch_window_insets_animation_start.borrow_args(2)
-  let held0 = animation.as_window_insets_animation().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = bounds.as_window_insets_animation_bounds().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_view__dispatch_window_insets_animation_start.invoke_obj(self.0, args)
-  m_view__dispatch_window_insets_animation_start.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_view__dispatch_window_insets_animation_start.invoke_obj_obj_obj(self.0, animation.as_window_insets_animation().as_jobject(), bounds.as_window_insets_animation_bounds().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -2282,11 +2223,7 @@ let m_view__drawable_hotspot_changed : @JniRuntime.MemberCell = @JniRuntime.Memb
 /// This function is called whenever the view hotspot changes and needs to be propagated to drawables or child views managed by the view.
 /// Docs: <https://developer.android.com/reference/android/view/View#drawableHotspotChanged(float,%20float)>
 pub fn View::drawable_hotspot_changed(self : View, x : Float, y : Float) -> Unit {
-  let args = m_view__drawable_hotspot_changed.borrow_args(2)
-  args.set_f32(0, x)
-  args.set_f32(1, y)
-  m_view__drawable_hotspot_changed.invoke_void(self.0, args)
-  m_view__drawable_hotspot_changed.release_args()
+  m_view__drawable_hotspot_changed.invoke_void_f32_f32(self.0, x, y)
 }
 
 let m_view__drawable_state : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/View", b"getDrawableState", b"()[I", false)
@@ -3087,13 +3024,7 @@ let m_view__invalidate_int_int_int_int : @JniRuntime.MemberCell = @JniRuntime.Me
 /// Mark the area defined by the rect (l,t,r,b) as needing to be drawn.
 /// Docs: <https://developer.android.com/reference/android/view/View#invalidate(int,%20int,%20int,%20int)>
 pub fn View::invalidate_int_int_int_int(self : View, l : Int, t : Int, r : Int, b : Int) -> Unit {
-  let args = m_view__invalidate_int_int_int_int.borrow_args(4)
-  args.set_i32(0, l)
-  args.set_i32(1, t)
-  args.set_i32(2, r)
-  args.set_i32(3, b)
-  m_view__invalidate_int_int_int_int.invoke_void(self.0, args)
-  m_view__invalidate_int_int_int_int.release_args()
+  m_view__invalidate_int_int_int_int.invoke_void_i32_i32_i32_i32(self.0, l, t, r, b)
 }
 
 let m_view__invalidate_outline : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/View", b"invalidateOutline", b"()V", false)
@@ -3697,13 +3628,7 @@ let m_view__layout : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"and
 /// Assign a size and position to a view and all of its descendants
 /// Docs: <https://developer.android.com/reference/android/view/View#layout(int,%20int,%20int,%20int)>
 pub fn View::layout(self : View, l : Int, t : Int, r : Int, b : Int) -> Unit {
-  let args = m_view__layout.borrow_args(4)
-  args.set_i32(0, l)
-  args.set_i32(1, t)
-  args.set_i32(2, r)
-  args.set_i32(3, b)
-  m_view__layout.invoke_void(self.0, args)
-  m_view__layout.release_args()
+  m_view__layout.invoke_void_i32_i32_i32_i32(self.0, l, t, r, b)
 }
 
 let m_view__layout_direction : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/View", b"getLayoutDirection", b"()I", false)
@@ -3764,11 +3689,7 @@ let m_view__measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"an
 /// This is called to find out how big a view should be.
 /// Docs: <https://developer.android.com/reference/android/view/View#measure(int,%20int)>
 pub fn View::measure(self : View, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_view__measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_view__measure.invoke_void(self.0, args)
-  m_view__measure.release_args()
+  m_view__measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_view__measured_height : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/View", b"getMeasuredHeight", b"()I", false)
@@ -4098,15 +4019,7 @@ let m_view__on_create_view_translation_request : @JniRuntime.MemberCell = @JniRu
 /// Docs: <https://developer.android.com/reference/android/view/View#onCreateViewTranslationRequest(int[],%20java.util.function.Consumer)>
 pub fn[T : @JavaUtilFunction.IsConsumer] View::on_create_view_translation_request(self : View, supported_formats : @JniRuntime.JIntArray, requests_collector : T) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(31)
-  let args = m_view__on_create_view_translation_request.borrow_args(2)
-  let held0 = supported_formats.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = requests_collector.as_consumer().as_jobject()
-  args.set_obj(1, held1)
-  m_view__on_create_view_translation_request.invoke_void(self.0, args)
-  m_view__on_create_view_translation_request.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_view__on_create_view_translation_request.invoke_void_obj_obj(self.0, supported_formats.as_jobject(), requests_collector.as_consumer().as_jobject())
 }
 pub fn View::on_create_view_translation_request_available() -> Bool {
   @JniRuntime.api_available(31)
@@ -4369,11 +4282,7 @@ let m_view__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b
 /// Measure the view and its content to determine the measured width and the measured height.
 /// Docs: <https://developer.android.com/reference/android/view/View#onMeasure(int,%20int)>
 pub fn View::on_measure(self : View, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_view__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_view__on_measure.invoke_void(self.0, args)
-  m_view__on_measure.release_args()
+  m_view__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_view__on_over_scrolled : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/View", b"onOverScrolled", b"(IIZZ)V", false)
@@ -4407,26 +4316,14 @@ let m_view__on_provide_autofill_structure : @JniRuntime.MemberCell = @JniRuntime
 /// Populates a `ViewStructure` to fullfil an autofill request.
 /// Docs: <https://developer.android.com/reference/android/view/View#onProvideAutofillStructure(android.view.ViewStructure,%20int)>
 pub fn[T : IsViewStructure] View::on_provide_autofill_structure(self : View, structure : T, flags : Int) -> Unit {
-  let args = m_view__on_provide_autofill_structure.borrow_args(2)
-  let held0 = structure.as_view_structure().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_view__on_provide_autofill_structure.invoke_void(self.0, args)
-  m_view__on_provide_autofill_structure.release_args()
-  @JniRuntime.keepalive(held0)
+  m_view__on_provide_autofill_structure.invoke_void_obj_i32(self.0, structure.as_view_structure().as_jobject(), flags)
 }
 
 let m_view__on_provide_autofill_virtual_structure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/View", b"onProvideAutofillVirtualStructure", b"(Landroid/view/ViewStructure;I)V", false)
 /// Populates a `ViewStructure` containing virtual children to fullfil an autofill request.
 /// Docs: <https://developer.android.com/reference/android/view/View#onProvideAutofillVirtualStructure(android.view.ViewStructure,%20int)>
 pub fn[T : IsViewStructure] View::on_provide_autofill_virtual_structure(self : View, structure : T, flags : Int) -> Unit {
-  let args = m_view__on_provide_autofill_virtual_structure.borrow_args(2)
-  let held0 = structure.as_view_structure().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_view__on_provide_autofill_virtual_structure.invoke_void(self.0, args)
-  m_view__on_provide_autofill_virtual_structure.release_args()
-  @JniRuntime.keepalive(held0)
+  m_view__on_provide_autofill_virtual_structure.invoke_void_obj_i32(self.0, structure.as_view_structure().as_jobject(), flags)
 }
 
 let m_view__on_provide_content_capture_structure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/View", b"onProvideContentCaptureStructure", b"(Landroid/view/ViewStructure;I)V", false)
@@ -4435,13 +4332,7 @@ let m_view__on_provide_content_capture_structure : @JniRuntime.MemberCell = @Jni
 /// Docs: <https://developer.android.com/reference/android/view/View#onProvideContentCaptureStructure(android.view.ViewStructure,%20int)>
 pub fn[T : IsViewStructure] View::on_provide_content_capture_structure(self : View, structure : T, flags : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(30)
-  let args = m_view__on_provide_content_capture_structure.borrow_args(2)
-  let held0 = structure.as_view_structure().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_view__on_provide_content_capture_structure.invoke_void(self.0, args)
-  m_view__on_provide_content_capture_structure.release_args()
-  @JniRuntime.keepalive(held0)
+  m_view__on_provide_content_capture_structure.invoke_void_obj_i32(self.0, structure.as_view_structure().as_jobject(), flags)
 }
 pub fn View::on_provide_content_capture_structure_available() -> Bool {
   @JniRuntime.api_available(30)
@@ -4554,13 +4445,7 @@ let m_view__on_scroll_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell:
 /// This is called in response to an internal scroll in this view (i.e., the view scrolled its own contents).
 /// Docs: <https://developer.android.com/reference/android/view/View#onScrollChanged(int,%20int,%20int,%20int)>
 pub fn View::on_scroll_changed(self : View, l : Int, t : Int, oldl : Int, oldt : Int) -> Unit {
-  let args = m_view__on_scroll_changed.borrow_args(4)
-  args.set_i32(0, l)
-  args.set_i32(1, t)
-  args.set_i32(2, oldl)
-  args.set_i32(3, oldt)
-  m_view__on_scroll_changed.invoke_void(self.0, args)
-  m_view__on_scroll_changed.release_args()
+  m_view__on_scroll_changed.invoke_void_i32_i32_i32_i32(self.0, l, t, oldl, oldt)
 }
 
 let m_view__on_set_alpha : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/View", b"onSetAlpha", b"(I)Z", false)
@@ -4575,13 +4460,7 @@ let m_view__on_size_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::m
 /// This is called during layout when the size of this view has changed.
 /// Docs: <https://developer.android.com/reference/android/view/View#onSizeChanged(int,%20int,%20int,%20int)>
 pub fn View::on_size_changed(self : View, w : Int, h : Int, oldw : Int, oldh : Int) -> Unit {
-  let args = m_view__on_size_changed.borrow_args(4)
-  args.set_i32(0, w)
-  args.set_i32(1, h)
-  args.set_i32(2, oldw)
-  args.set_i32(3, oldh)
-  m_view__on_size_changed.invoke_void(self.0, args)
-  m_view__on_size_changed.release_args()
+  m_view__on_size_changed.invoke_void_i32_i32_i32_i32(self.0, w, h, oldw, oldh)
 }
 
 let m_view__on_start_temporary_detach : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/View", b"onStartTemporaryDetach", b"()V", false)
@@ -4643,13 +4522,7 @@ let m_view__on_visibility_changed : @JniRuntime.MemberCell = @JniRuntime.MemberC
 /// Called when the visibility of the view or an ancestor of the view has changed.
 /// Docs: <https://developer.android.com/reference/android/view/View#onVisibilityChanged(android.view.View,%20int)>
 pub fn[T : IsView] View::on_visibility_changed(self : View, changed_view : T, visibility : Int) -> Unit {
-  let args = m_view__on_visibility_changed.borrow_args(2)
-  let held0 = changed_view.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, visibility)
-  m_view__on_visibility_changed.invoke_void(self.0, args)
-  m_view__on_visibility_changed.release_args()
-  @JniRuntime.keepalive(held0)
+  m_view__on_visibility_changed.invoke_void_obj_i32(self.0, changed_view.as_view().as_jobject(), visibility)
 }
 
 let m_view__on_window_focus_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/View", b"onWindowFocusChanged", b"(Z)V", false)
@@ -5038,13 +4911,7 @@ let m_view__post_invalidate_int_int_int_int : @JniRuntime.MemberCell = @JniRunti
 /// Cause an invalidate of the specified area to happen on a subsequent cycle through the event loop.
 /// Docs: <https://developer.android.com/reference/android/view/View#postInvalidate(int,%20int,%20int,%20int)>
 pub fn View::post_invalidate_int_int_int_int(self : View, left : Int, top : Int, right : Int, bottom : Int) -> Unit {
-  let args = m_view__post_invalidate_int_int_int_int.borrow_args(4)
-  args.set_i32(0, left)
-  args.set_i32(1, top)
-  args.set_i32(2, right)
-  args.set_i32(3, bottom)
-  m_view__post_invalidate_int_int_int_int.invoke_void(self.0, args)
-  m_view__post_invalidate_int_int_int_int.release_args()
+  m_view__post_invalidate_int_int_int_int.invoke_void_i32_i32_i32_i32(self.0, left, top, right, bottom)
 }
 
 let m_view__post_invalidate_on_animation : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/View", b"postInvalidateOnAnimation", b"()V", false)
@@ -5058,13 +4925,7 @@ let m_view__post_invalidate_on_animation_int_int_int_int : @JniRuntime.MemberCel
 /// Cause an invalidate of the specified area to happen on the next animation time step, typically the next display frame.
 /// Docs: <https://developer.android.com/reference/android/view/View#postInvalidateOnAnimation(int,%20int,%20int,%20int)>
 pub fn View::post_invalidate_on_animation_int_int_int_int(self : View, left : Int, top : Int, right : Int, bottom : Int) -> Unit {
-  let args = m_view__post_invalidate_on_animation_int_int_int_int.borrow_args(4)
-  args.set_i32(0, left)
-  args.set_i32(1, top)
-  args.set_i32(2, right)
-  args.set_i32(3, bottom)
-  m_view__post_invalidate_on_animation_int_int_int_int.invoke_void(self.0, args)
-  m_view__post_invalidate_on_animation_int_int_int_int.release_args()
+  m_view__post_invalidate_on_animation_int_int_int_int.invoke_void_i32_i32_i32_i32(self.0, left, top, right, bottom)
 }
 
 let m_view__post_on_animation : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/View", b"postOnAnimation", b"(Ljava/lang/Runnable;)V", false)
@@ -5248,13 +5109,7 @@ let m_view__request_rectangle_on_screen_bool : @JniRuntime.MemberCell = @JniRunt
 /// Request that a rectangle of this view be visible on the screen, scrolling if necessary just enough.
 /// Docs: <https://developer.android.com/reference/android/view/View#requestRectangleOnScreen(android.graphics.Rect,%20boolean)>
 pub fn[T : @AndroidGraphics.IsRect] View::request_rectangle_on_screen_bool(self : View, rectangle : T, immediate : Bool) -> Bool {
-  let args = m_view__request_rectangle_on_screen_bool.borrow_args(2)
-  let held0 = rectangle.as_rect().as_jobject()
-  args.set_obj(0, held0)
-  args.set_bool(1, immediate)
-  let value = m_view__request_rectangle_on_screen_bool.invoke_bool(self.0, args)
-  m_view__request_rectangle_on_screen_bool.release_args()
-  @JniRuntime.keepalive(held0)
+  let value = m_view__request_rectangle_on_screen_bool.invoke_bool_obj_bool(self.0, rectangle.as_rect().as_jobject(), immediate)
   value
 }
 
@@ -5578,11 +5433,7 @@ let m_view__scroll_by : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"
 /// Move the scrolled position of your view.
 /// Docs: <https://developer.android.com/reference/android/view/View#scrollBy(int,%20int)>
 pub fn View::scroll_by(self : View, x : Int, y : Int) -> Unit {
-  let args = m_view__scroll_by.borrow_args(2)
-  args.set_i32(0, x)
-  args.set_i32(1, y)
-  m_view__scroll_by.invoke_void(self.0, args)
-  m_view__scroll_by.release_args()
+  m_view__scroll_by.invoke_void_i32_i32(self.0, x, y)
 }
 
 let m_view__scroll_capture_hint : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/View", b"getScrollCaptureHint", b"()I", false)
@@ -5610,11 +5461,7 @@ let m_view__scroll_to : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"
 /// Set the scrolled position of your view.
 /// Docs: <https://developer.android.com/reference/android/view/View#scrollTo(int,%20int)>
 pub fn View::scroll_to(self : View, x : Int, y : Int) -> Unit {
-  let args = m_view__scroll_to.borrow_args(2)
-  args.set_i32(0, x)
-  args.set_i32(1, y)
-  m_view__scroll_to.invoke_void(self.0, args)
-  m_view__scroll_to.release_args()
+  m_view__scroll_to.invoke_void_i32_i32(self.0, x, y)
 }
 
 let m_view__scroll_x : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/View", b"getScrollX", b"()I", false)
@@ -6157,13 +6004,7 @@ let m_view__set_handwriting_bounds_offsets : @JniRuntime.MemberCell = @JniRuntim
 /// Docs: <https://developer.android.com/reference/android/view/View#setHandwritingBoundsOffsets(float,%20float,%20float,%20float)>
 pub fn View::set_handwriting_bounds_offsets(self : View, offset_left : Float, offset_top : Float, offset_right : Float, offset_bottom : Float) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(34)
-  let args = m_view__set_handwriting_bounds_offsets.borrow_args(4)
-  args.set_f32(0, offset_left)
-  args.set_f32(1, offset_top)
-  args.set_f32(2, offset_right)
-  args.set_f32(3, offset_bottom)
-  m_view__set_handwriting_bounds_offsets.invoke_void(self.0, args)
-  m_view__set_handwriting_bounds_offsets.release_args()
+  m_view__set_handwriting_bounds_offsets.invoke_void_f32_f32_f32_f32(self.0, offset_left, offset_top, offset_right, offset_bottom)
 }
 pub fn View::set_handwriting_bounds_offsets_available() -> Bool {
   @JniRuntime.api_available(34)
@@ -6357,16 +6198,11 @@ let m_view__set_layer_type : @JniRuntime.MemberCell = @JniRuntime.MemberCell::ma
 /// Specifies the type of layer backing this view.
 /// Docs: <https://developer.android.com/reference/android/view/View#setLayerType(int,%20android.graphics.Paint)>
 pub fn[T : @AndroidGraphics.IsPaint] View::set_layer_type(self : View, layer_type : Int, paint : T?) -> Unit {
-  let args = m_view__set_layer_type.borrow_args(2)
-  args.set_i32(0, layer_type)
   let held1 = match paint {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_paint().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_view__set_layer_type.invoke_void(self.0, args)
-  m_view__set_layer_type.release_args()
-  @JniRuntime.keepalive(held1)
+  m_view__set_layer_type.invoke_void_i32_obj(self.0, layer_type, held1)
 }
 
 let m_view__set_layout_direction : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/View", b"setLayoutDirection", b"(I)V", false)
@@ -6396,13 +6232,7 @@ let m_view__set_left_top_right_bottom : @JniRuntime.MemberCell = @JniRuntime.Mem
 /// Docs: <https://developer.android.com/reference/android/view/View#setLeftTopRightBottom(int,%20int,%20int,%20int)>
 pub fn View::set_left_top_right_bottom(self : View, left : Int, top : Int, right : Int, bottom : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_view__set_left_top_right_bottom.borrow_args(4)
-  args.set_i32(0, left)
-  args.set_i32(1, top)
-  args.set_i32(2, right)
-  args.set_i32(3, bottom)
-  m_view__set_left_top_right_bottom.invoke_void(self.0, args)
-  m_view__set_left_top_right_bottom.release_args()
+  m_view__set_left_top_right_bottom.invoke_void_i32_i32_i32_i32(self.0, left, top, right, bottom)
 }
 pub fn View::set_left_top_right_bottom_available() -> Bool {
   @JniRuntime.api_available(29)
@@ -6419,11 +6249,7 @@ let m_view__set_measured_dimension : @JniRuntime.MemberCell = @JniRuntime.Member
 /// This method must be called by `#onMeasure(int, int)` to store the measured width and measured height.
 /// Docs: <https://developer.android.com/reference/android/view/View#setMeasuredDimension(int,%20int)>
 pub fn View::set_measured_dimension(self : View, measured_width : Int, measured_height : Int) -> Unit {
-  let args = m_view__set_measured_dimension.borrow_args(2)
-  args.set_i32(0, measured_width)
-  args.set_i32(1, measured_height)
-  m_view__set_measured_dimension.invoke_void(self.0, args)
-  m_view__set_measured_dimension.release_args()
+  m_view__set_measured_dimension.invoke_void_i32_i32(self.0, measured_width, measured_height)
 }
 
 let m_view__set_minimum_height : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/View", b"setMinimumHeight", b"(I)V", false)
@@ -6584,21 +6410,15 @@ let m_view__set_on_receive_content_listener : @JniRuntime.MemberCell = @JniRunti
 /// Docs: <https://developer.android.com/reference/android/view/View#setOnReceiveContentListener(java.lang.String[],%20android.view.OnReceiveContentListener)>
 pub fn[T : IsOnReceiveContentListener] View::set_on_receive_content_listener(self : View, mime_types : @JniRuntime.JObjectArray[@JavaLang.JString]?, listener : T?) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(31)
-  let args = m_view__set_on_receive_content_listener.borrow_args(2)
   let held0 = match mime_types {
     None => @JniRuntime.null_object()
     Some(arr) => arr.as_jobject()
   }
-  args.set_obj(0, held0)
   let held1 = match listener {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_on_receive_content_listener().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_view__set_on_receive_content_listener.invoke_void(self.0, args)
-  m_view__set_on_receive_content_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_view__set_on_receive_content_listener.invoke_void_obj_obj(self.0, held0, held1)
 }
 pub fn View::set_on_receive_content_listener_available() -> Bool {
   @JniRuntime.api_available(31)
@@ -6667,26 +6487,14 @@ let m_view__set_padding : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
 /// Sets the padding. The view may add on the space required to display the scrollbars, depending on the style and visibility of the scrollbars.
 /// Docs: <https://developer.android.com/reference/android/view/View#setPadding(int,%20int,%20int,%20int)>
 pub fn View::set_padding(self : View, left : Int, top : Int, right : Int, bottom : Int) -> Unit {
-  let args = m_view__set_padding.borrow_args(4)
-  args.set_i32(0, left)
-  args.set_i32(1, top)
-  args.set_i32(2, right)
-  args.set_i32(3, bottom)
-  m_view__set_padding.invoke_void(self.0, args)
-  m_view__set_padding.release_args()
+  m_view__set_padding.invoke_void_i32_i32_i32_i32(self.0, left, top, right, bottom)
 }
 
 let m_view__set_padding_relative : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/View", b"setPaddingRelative", b"(IIII)V", false)
 /// Sets the relative padding.
 /// Docs: <https://developer.android.com/reference/android/view/View#setPaddingRelative(int,%20int,%20int,%20int)>
 pub fn View::set_padding_relative(self : View, start : Int, top : Int, end : Int, bottom : Int) -> Unit {
-  let args = m_view__set_padding_relative.borrow_args(4)
-  args.set_i32(0, start)
-  args.set_i32(1, top)
-  args.set_i32(2, end)
-  args.set_i32(3, bottom)
-  m_view__set_padding_relative.invoke_void(self.0, args)
-  m_view__set_padding_relative.release_args()
+  m_view__set_padding_relative.invoke_void_i32_i32_i32_i32(self.0, start, top, end, bottom)
 }
 
 let m_view__set_pending_credential_request : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/View", b"setPendingCredentialRequest", b"(Landroid/credentials/GetCredentialRequest;Landroid/os/OutcomeReceiver;)V", false)
@@ -6696,15 +6504,7 @@ let m_view__set_pending_credential_request : @JniRuntime.MemberCell = @JniRuntim
 /// Docs: <https://developer.android.com/reference/android/view/View#setPendingCredentialRequest(android.credentials.GetCredentialRequest,%20android.os.OutcomeReceiver)>
 pub fn[T0 : @AndroidCredentials.IsGetCredentialRequest, T1 : @AndroidOs.IsOutcomeReceiver] View::set_pending_credential_request(self : View, request : T0, callback : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_view__set_pending_credential_request.borrow_args(2)
-  let held0 = request.as_get_credential_request().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = callback.as_outcome_receiver().as_jobject()
-  args.set_obj(1, held1)
-  m_view__set_pending_credential_request.invoke_void(self.0, args)
-  m_view__set_pending_credential_request.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_view__set_pending_credential_request.invoke_void_obj_obj(self.0, request.as_get_credential_request().as_jobject(), callback.as_outcome_receiver().as_jobject())
 }
 pub fn View::set_pending_credential_request_available() -> Bool {
   @JniRuntime.api_available(35)
@@ -6940,11 +6740,7 @@ let m_view__set_scroll_indicators_int : @JniRuntime.MemberCell = @JniRuntime.Mem
 /// Sets the state of the scroll indicators specified by the mask.
 /// Docs: <https://developer.android.com/reference/android/view/View#setScrollIndicators(int,%20int)>
 pub fn View::set_scroll_indicators_int(self : View, indicators : Int, mask : Int) -> Unit {
-  let args = m_view__set_scroll_indicators_int.borrow_args(2)
-  args.set_i32(0, indicators)
-  args.set_i32(1, mask)
-  m_view__set_scroll_indicators_int.invoke_void(self.0, args)
-  m_view__set_scroll_indicators_int.release_args()
+  m_view__set_scroll_indicators_int.invoke_void_i32_i32(self.0, indicators, mask)
 }
 
 let m_view__set_scroll_x : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/View", b"setScrollX", b"(I)V", false)
@@ -7032,13 +6828,7 @@ let m_view__set_tag_int_object : @JniRuntime.MemberCell = @JniRuntime.MemberCell
 /// Sets a tag associated with this view and a key.
 /// Docs: <https://developer.android.com/reference/android/view/View#setTag(int,%20java.lang.Object)>
 pub fn[T : @JavaLang.IsObject] View::set_tag_int_object(self : View, key : Int, tag : T) -> Unit {
-  let args = m_view__set_tag_int_object.borrow_args(2)
-  args.set_i32(0, key)
-  let held1 = tag.as_object().as_jobject()
-  args.set_obj(1, held1)
-  m_view__set_tag_int_object.invoke_void(self.0, args)
-  m_view__set_tag_int_object.release_args()
-  @JniRuntime.keepalive(held1)
+  m_view__set_tag_int_object.invoke_void_i32_obj(self.0, key, tag.as_object().as_jobject())
 }
 
 let m_view__set_text_alignment : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/View", b"setTextAlignment", b"(I)V", false)
@@ -7641,15 +7431,7 @@ let m_view__unschedule_drawable_runnable : @JniRuntime.MemberCell = @JniRuntime.
 /// Cancels a scheduled action on a drawable.
 /// Docs: <https://developer.android.com/reference/android/view/View#unscheduleDrawable(android.graphics.drawable.Drawable,%20java.lang.Runnable)>
 pub fn[T0 : @AndroidGraphicsDrawable.IsDrawable, T1 : @JavaLang.IsRunnable] View::unschedule_drawable_runnable(self : View, who : T0, what : T1) -> Unit {
-  let args = m_view__unschedule_drawable_runnable.borrow_args(2)
-  let held0 = who.as_drawable().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = what.as_runnable().as_jobject()
-  args.set_obj(1, held1)
-  m_view__unschedule_drawable_runnable.invoke_void(self.0, args)
-  m_view__unschedule_drawable_runnable.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_view__unschedule_drawable_runnable.invoke_void_obj_obj(self.0, who.as_drawable().as_jobject(), what.as_runnable().as_jobject())
 }
 
 let m_view__update_drag_shadow : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/View", b"updateDragShadow", b"(Landroid/view/View$DragShadowBuilder;)V", false)

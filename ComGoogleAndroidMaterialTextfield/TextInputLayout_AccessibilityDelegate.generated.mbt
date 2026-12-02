@@ -79,29 +79,13 @@ pub fn[T : IsTextInputLayout] TextInputLayout_AccessibilityDelegate::new(layout 
 let m_text_input_layout_accessibility_delegate__on_initialize_accessibility_node_info : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/textfield/TextInputLayout$AccessibilityDelegate", b"onInitializeAccessibilityNodeInfo", b"(Landroid/view/View;Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;)V", false)
 /// Docs: <https://developer.android.com/reference/com/google/android/material/textfield/TextInputLayout.AccessibilityDelegate#onInitializeAccessibilityNodeInfo(android.view.View,%20androidx.core.view.accessibility.AccessibilityNodeInfoCompat)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidxCoreViewAccessibility.IsAccessibilityNodeInfoCompat] TextInputLayout_AccessibilityDelegate::on_initialize_accessibility_node_info(self : TextInputLayout_AccessibilityDelegate, host : T0, info : T1) -> Unit {
-  let args = m_text_input_layout_accessibility_delegate__on_initialize_accessibility_node_info.borrow_args(2)
-  let held0 = host.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = info.as_accessibility_node_info_compat().as_jobject()
-  args.set_obj(1, held1)
-  m_text_input_layout_accessibility_delegate__on_initialize_accessibility_node_info.invoke_void(self.0, args)
-  m_text_input_layout_accessibility_delegate__on_initialize_accessibility_node_info.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_text_input_layout_accessibility_delegate__on_initialize_accessibility_node_info.invoke_void_obj_obj(self.0, host.as_view().as_jobject(), info.as_accessibility_node_info_compat().as_jobject())
 }
 
 let m_text_input_layout_accessibility_delegate__on_populate_accessibility_event : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/textfield/TextInputLayout$AccessibilityDelegate", b"onPopulateAccessibilityEvent", b"(Landroid/view/View;Landroid/view/accessibility/AccessibilityEvent;)V", false)
 /// Docs: <https://developer.android.com/reference/com/google/android/material/textfield/TextInputLayout.AccessibilityDelegate#onPopulateAccessibilityEvent(android.view.View,%20android.view.accessibility.AccessibilityEvent)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidViewAccessibility.IsAccessibilityEvent] TextInputLayout_AccessibilityDelegate::on_populate_accessibility_event(self : TextInputLayout_AccessibilityDelegate, host : T0, event : T1) -> Unit {
-  let args = m_text_input_layout_accessibility_delegate__on_populate_accessibility_event.borrow_args(2)
-  let held0 = host.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = event.as_accessibility_event().as_jobject()
-  args.set_obj(1, held1)
-  m_text_input_layout_accessibility_delegate__on_populate_accessibility_event.invoke_void(self.0, args)
-  m_text_input_layout_accessibility_delegate__on_populate_accessibility_event.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_text_input_layout_accessibility_delegate__on_populate_accessibility_event.invoke_void_obj_obj(self.0, host.as_view().as_jobject(), event.as_accessibility_event().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] TextInputLayout_AccessibilityDelegate::cast(obj : T) -> TextInputLayout_AccessibilityDelegate? {

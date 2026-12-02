@@ -174,11 +174,7 @@ pub fn StreamTokenizer::ordinary_char(self : StreamTokenizer, ch : Int) -> Unit 
 let m_stream_tokenizer__ordinary_chars : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/io/StreamTokenizer", b"ordinaryChars", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/java/io/StreamTokenizer#ordinaryChars(int,%20int)>
 pub fn StreamTokenizer::ordinary_chars(self : StreamTokenizer, low : Int, hi : Int) -> Unit {
-  let args = m_stream_tokenizer__ordinary_chars.borrow_args(2)
-  args.set_i32(0, low)
-  args.set_i32(1, hi)
-  m_stream_tokenizer__ordinary_chars.invoke_void(self.0, args)
-  m_stream_tokenizer__ordinary_chars.release_args()
+  m_stream_tokenizer__ordinary_chars.invoke_void_i32_i32(self.0, low, hi)
 }
 
 let m_stream_tokenizer__parse_numbers : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/io/StreamTokenizer", b"parseNumbers", b"()V", false)
@@ -227,21 +223,13 @@ pub fn StreamTokenizer::to_string_(self : StreamTokenizer) -> String? {
 let m_stream_tokenizer__whitespace_chars : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/io/StreamTokenizer", b"whitespaceChars", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/java/io/StreamTokenizer#whitespaceChars(int,%20int)>
 pub fn StreamTokenizer::whitespace_chars(self : StreamTokenizer, low : Int, hi : Int) -> Unit {
-  let args = m_stream_tokenizer__whitespace_chars.borrow_args(2)
-  args.set_i32(0, low)
-  args.set_i32(1, hi)
-  m_stream_tokenizer__whitespace_chars.invoke_void(self.0, args)
-  m_stream_tokenizer__whitespace_chars.release_args()
+  m_stream_tokenizer__whitespace_chars.invoke_void_i32_i32(self.0, low, hi)
 }
 
 let m_stream_tokenizer__word_chars : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/io/StreamTokenizer", b"wordChars", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/java/io/StreamTokenizer#wordChars(int,%20int)>
 pub fn StreamTokenizer::word_chars(self : StreamTokenizer, low : Int, hi : Int) -> Unit {
-  let args = m_stream_tokenizer__word_chars.borrow_args(2)
-  args.set_i32(0, low)
-  args.set_i32(1, hi)
-  m_stream_tokenizer__word_chars.invoke_void(self.0, args)
-  m_stream_tokenizer__word_chars.release_args()
+  m_stream_tokenizer__word_chars.invoke_void_i32_i32(self.0, low, hi)
 }
 
 pub fn[T : @JniRuntime.JavaObject] StreamTokenizer::cast(obj : T) -> StreamTokenizer? {

@@ -159,15 +159,7 @@ let m_display__get_current_size_range : @JniRuntime.MemberCell = @JniRuntime.Mem
 /// Return the range of display sizes an application can expect to encounter under normal operation, as long as there is no physical change in screen size.
 /// Docs: <https://developer.android.com/reference/android/view/Display#getCurrentSizeRange(android.graphics.Point,%20android.graphics.Point)>
 pub fn[T0 : @AndroidGraphics.IsPoint, T1 : @AndroidGraphics.IsPoint] Display::get_current_size_range(self : Display, out_smallest_size : T0, out_largest_size : T1) -> Unit {
-  let args = m_display__get_current_size_range.borrow_args(2)
-  let held0 = out_smallest_size.as_point().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = out_largest_size.as_point().as_jobject()
-  args.set_obj(1, held1)
-  m_display__get_current_size_range.invoke_void(self.0, args)
-  m_display__get_current_size_range.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_display__get_current_size_range.invoke_void_obj_obj(self.0, out_smallest_size.as_point().as_jobject(), out_largest_size.as_point().as_jobject())
 }
 
 let m_display__get_metrics : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/Display", b"getMetrics", b"(Landroid/util/DisplayMetrics;)V", false)
@@ -392,15 +384,7 @@ let m_display__register_hdr_sdr_ratio_changed_listener : @JniRuntime.MemberCell 
 /// Docs: <https://developer.android.com/reference/android/view/Display#registerHdrSdrRatioChangedListener(java.util.concurrent.Executor,%20java.util.function.Consumer)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : @JavaUtilFunction.IsConsumer] Display::register_hdr_sdr_ratio_changed_listener(self : Display, executor : T0, listener : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(34)
-  let args = m_display__register_hdr_sdr_ratio_changed_listener.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = listener.as_consumer().as_jobject()
-  args.set_obj(1, held1)
-  m_display__register_hdr_sdr_ratio_changed_listener.invoke_void(self.0, args)
-  m_display__register_hdr_sdr_ratio_changed_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_display__register_hdr_sdr_ratio_changed_listener.invoke_void_obj_obj(self.0, executor.as_executor().as_jobject(), listener.as_consumer().as_jobject())
 }
 pub fn Display::register_hdr_sdr_ratio_changed_listener_available() -> Bool {
   @JniRuntime.api_available(34)

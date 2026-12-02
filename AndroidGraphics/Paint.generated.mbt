@@ -1092,13 +1092,7 @@ let m_paint__set_argb : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"
 /// Helper to setColor(), that takes a,r,g,b and constructs the color int
 /// Docs: <https://developer.android.com/reference/android/graphics/Paint#setARGB(int,%20int,%20int,%20int)>
 pub fn Paint::set_argb(self : Paint, a : Int, r : Int, g : Int, b : Int) -> Unit {
-  let args = m_paint__set_argb.borrow_args(4)
-  args.set_i32(0, a)
-  args.set_i32(1, r)
-  args.set_i32(2, g)
-  args.set_i32(3, b)
-  m_paint__set_argb.invoke_void(self.0, args)
-  m_paint__set_argb.release_args()
+  m_paint__set_argb.invoke_void_i32_i32_i32_i32(self.0, a, r, g, b)
 }
 
 let m_paint__set_blend_mode : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Paint", b"setBlendMode", b"(Landroid/graphics/BlendMode;)V", false)

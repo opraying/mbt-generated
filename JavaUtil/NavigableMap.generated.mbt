@@ -326,15 +326,7 @@ let m_navigable_map__sub_map : @JniRuntime.MemberCell = @JniRuntime.MemberCell::
 /// signature: (TK;TK;)Ljava/util/SortedMap<TK;TV;>;
 /// Docs: <https://developer.android.com/reference/java/util/NavigableMap#subMap(java.lang.Object,%20java.lang.Object)>
 pub fn[K : @JniRuntime.JavaObject, V] NavigableMap::sub_map(self : NavigableMap[K, V], from_key : K, to_key : K) -> SortedMap[K, V] {
-  let args = m_navigable_map__sub_map.borrow_args(2)
-  let held0 = from_key.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = to_key.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_navigable_map__sub_map.invoke_obj(self.0, args)
-  m_navigable_map__sub_map.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_navigable_map__sub_map.invoke_obj_obj_obj(self.0, from_key.as_jobject(), to_key.as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()

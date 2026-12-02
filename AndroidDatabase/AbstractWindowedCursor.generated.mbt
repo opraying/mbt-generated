@@ -108,13 +108,7 @@ pub fn AbstractWindowedCursor::check_position(self : AbstractWindowedCursor) -> 
 let m_abstract_windowed_cursor__copy_string_to_buffer : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/database/AbstractWindowedCursor", b"copyStringToBuffer", b"(ILandroid/database/CharArrayBuffer;)V", false)
 /// Docs: <https://developer.android.com/reference/android/database/AbstractWindowedCursor#copyStringToBuffer(int,%20android.database.CharArrayBuffer)>
 pub fn[T : IsCharArrayBuffer] AbstractWindowedCursor::copy_string_to_buffer(self : AbstractWindowedCursor, column_index : Int, buffer : T) -> Unit {
-  let args = m_abstract_windowed_cursor__copy_string_to_buffer.borrow_args(2)
-  args.set_i32(0, column_index)
-  let held1 = buffer.as_char_array_buffer().as_jobject()
-  args.set_obj(1, held1)
-  m_abstract_windowed_cursor__copy_string_to_buffer.invoke_void(self.0, args)
-  m_abstract_windowed_cursor__copy_string_to_buffer.release_args()
-  @JniRuntime.keepalive(held1)
+  m_abstract_windowed_cursor__copy_string_to_buffer.invoke_void_i32_obj(self.0, column_index, buffer.as_char_array_buffer().as_jobject())
 }
 
 let m_abstract_windowed_cursor__get_blob : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/database/AbstractWindowedCursor", b"getBlob", b"(I)[B", false)

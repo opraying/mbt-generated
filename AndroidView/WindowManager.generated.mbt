@@ -143,15 +143,7 @@ let m_window_manager__add_cross_window_blur_enabled_listener_executor_consumer :
 /// Docs: <https://developer.android.com/reference/android/view/WindowManager#addCrossWindowBlurEnabledListener(java.util.concurrent.Executor,%20java.util.function.Consumer)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : @JavaUtilFunction.IsConsumer] WindowManager::add_cross_window_blur_enabled_listener_executor_consumer(self : WindowManager, executor : T0, listener : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(31)
-  let args = m_window_manager__add_cross_window_blur_enabled_listener_executor_consumer.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = listener.as_consumer().as_jobject()
-  args.set_obj(1, held1)
-  m_window_manager__add_cross_window_blur_enabled_listener_executor_consumer.invoke_void(self.0, args)
-  m_window_manager__add_cross_window_blur_enabled_listener_executor_consumer.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_window_manager__add_cross_window_blur_enabled_listener_executor_consumer.invoke_void_obj_obj(self.0, executor.as_executor().as_jobject(), listener.as_consumer().as_jobject())
 }
 pub fn WindowManager::add_cross_window_blur_enabled_listener_executor_consumer_available() -> Bool {
   @JniRuntime.api_available(31)
@@ -163,15 +155,7 @@ let m_window_manager__add_proposed_rotation_listener : @JniRuntime.MemberCell = 
 /// Docs: <https://developer.android.com/reference/android/view/WindowManager#addProposedRotationListener(java.util.concurrent.Executor,%20java.util.function.IntConsumer)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : @JavaUtilFunction.IsIntConsumer] WindowManager::add_proposed_rotation_listener(self : WindowManager, executor : T0, listener : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(34)
-  let args = m_window_manager__add_proposed_rotation_listener.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = listener.as_int_consumer().as_jobject()
-  args.set_obj(1, held1)
-  m_window_manager__add_proposed_rotation_listener.invoke_void(self.0, args)
-  m_window_manager__add_proposed_rotation_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_window_manager__add_proposed_rotation_listener.invoke_void_obj_obj(self.0, executor.as_executor().as_jobject(), listener.as_int_consumer().as_jobject())
 }
 pub fn WindowManager::add_proposed_rotation_listener_available() -> Bool {
   @JniRuntime.api_available(34)

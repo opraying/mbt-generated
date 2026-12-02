@@ -108,15 +108,7 @@ let m_hash_map__compute : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
 /// signature: (TK;Ljava/util/function/BiFunction<-TK;-TV;+TV;>;)TV;
 /// Docs: <https://developer.android.com/reference/java/util/HashMap#compute(java.lang.Object,%20java.util.function.BiFunction)>
 pub fn[K : @JniRuntime.JavaObject, V : @JniRuntime.JavaObject, T : @JavaUtilFunction.IsBiFunction] HashMap::compute(self : HashMap[K, V], key : K, remapping_function : T) -> V? {
-  let args = m_hash_map__compute.borrow_args(2)
-  let held0 = key.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = remapping_function.as_bi_function().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_hash_map__compute.invoke_obj(self.0, args)
-  m_hash_map__compute.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_hash_map__compute.invoke_obj_obj_obj(self.0, key.as_jobject(), remapping_function.as_bi_function().as_jobject())
   match value {
     None => None
     Some(obj) => Some(V::from_jobject(obj))
@@ -128,15 +120,7 @@ let m_hash_map__compute_if_absent : @JniRuntime.MemberCell = @JniRuntime.MemberC
 /// signature: (TK;Ljava/util/function/Function<-TK;+TV;>;)TV;
 /// Docs: <https://developer.android.com/reference/java/util/HashMap#computeIfAbsent(java.lang.Object,%20java.util.function.Function)>
 pub fn[K : @JniRuntime.JavaObject, V : @JniRuntime.JavaObject, T : @JavaUtilFunction.IsFunction] HashMap::compute_if_absent(self : HashMap[K, V], key : K, mapping_function : T) -> V? {
-  let args = m_hash_map__compute_if_absent.borrow_args(2)
-  let held0 = key.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = mapping_function.as_function().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_hash_map__compute_if_absent.invoke_obj(self.0, args)
-  m_hash_map__compute_if_absent.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_hash_map__compute_if_absent.invoke_obj_obj_obj(self.0, key.as_jobject(), mapping_function.as_function().as_jobject())
   match value {
     None => None
     Some(obj) => Some(V::from_jobject(obj))
@@ -148,15 +132,7 @@ let m_hash_map__compute_if_present : @JniRuntime.MemberCell = @JniRuntime.Member
 /// signature: (TK;Ljava/util/function/BiFunction<-TK;-TV;+TV;>;)TV;
 /// Docs: <https://developer.android.com/reference/java/util/HashMap#computeIfPresent(java.lang.Object,%20java.util.function.BiFunction)>
 pub fn[K : @JniRuntime.JavaObject, V : @JniRuntime.JavaObject, T : @JavaUtilFunction.IsBiFunction] HashMap::compute_if_present(self : HashMap[K, V], key : K, remapping_function : T) -> V? {
-  let args = m_hash_map__compute_if_present.borrow_args(2)
-  let held0 = key.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = remapping_function.as_bi_function().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_hash_map__compute_if_present.invoke_obj(self.0, args)
-  m_hash_map__compute_if_present.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_hash_map__compute_if_present.invoke_obj_obj_obj(self.0, key.as_jobject(), remapping_function.as_bi_function().as_jobject())
   match value {
     None => None
     Some(obj) => Some(V::from_jobject(obj))
@@ -229,21 +205,15 @@ let m_hash_map__get_or_default : @JniRuntime.MemberCell = @JniRuntime.MemberCell
 /// signature: (Ljava/lang/Object;TV;)TV;
 /// Docs: <https://developer.android.com/reference/java/util/HashMap#getOrDefault(java.lang.Object,%20java.lang.Object)>
 pub fn[K, V : @JniRuntime.JavaObject, T : @JavaLang.IsObject] HashMap::get_or_default(self : HashMap[K, V], key : T?, default_value : V?) -> V? {
-  let args = m_hash_map__get_or_default.borrow_args(2)
   let held0 = match key {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_object().as_jobject()
   }
-  args.set_obj(0, held0)
   let held1 = match default_value {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_jobject()
   }
-  args.set_obj(1, held1)
-  let value = m_hash_map__get_or_default.invoke_obj(self.0, args)
-  m_hash_map__get_or_default.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_hash_map__get_or_default.invoke_obj_obj_obj(self.0, held0, held1)
   match value {
     None => None
     Some(obj) => Some(V::from_jobject(obj))
@@ -382,15 +352,7 @@ let m_hash_map__put : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"ja
 /// signature: (TK;TV;)TV;
 /// Docs: <https://developer.android.com/reference/java/util/HashMap#put(java.lang.Object,%20java.lang.Object)>
 pub fn[K : @JniRuntime.JavaObject, V : @JniRuntime.JavaObject] HashMap::put(self : HashMap[K, V], key : K, value : V) -> V? {
-  let args = m_hash_map__put.borrow_args(2)
-  let held0 = key.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = value.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_hash_map__put.invoke_obj(self.0, args)
-  m_hash_map__put.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_hash_map__put.invoke_obj_obj_obj(self.0, key.as_jobject(), value.as_jobject())
   match value {
     None => None
     Some(obj) => Some(V::from_jobject(obj))
@@ -409,15 +371,7 @@ let m_hash_map__put_if_absent : @JniRuntime.MemberCell = @JniRuntime.MemberCell:
 /// signature: (TK;TV;)TV;
 /// Docs: <https://developer.android.com/reference/java/util/HashMap#putIfAbsent(java.lang.Object,%20java.lang.Object)>
 pub fn[K : @JniRuntime.JavaObject, V : @JniRuntime.JavaObject] HashMap::put_if_absent(self : HashMap[K, V], key : K, value : V) -> V? {
-  let args = m_hash_map__put_if_absent.borrow_args(2)
-  let held0 = key.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = value.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_hash_map__put_if_absent.invoke_obj(self.0, args)
-  m_hash_map__put_if_absent.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_hash_map__put_if_absent.invoke_obj_obj_obj(self.0, key.as_jobject(), value.as_jobject())
   match value {
     None => None
     Some(obj) => Some(V::from_jobject(obj))
@@ -465,15 +419,7 @@ let m_hash_map__replace : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
 /// signature: (TK;TV;)TV;
 /// Docs: <https://developer.android.com/reference/java/util/HashMap#replace(java.lang.Object,%20java.lang.Object)>
 pub fn[K : @JniRuntime.JavaObject, V : @JniRuntime.JavaObject] HashMap::replace(self : HashMap[K, V], key : K, value : V) -> V? {
-  let args = m_hash_map__replace.borrow_args(2)
-  let held0 = key.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = value.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_hash_map__replace.invoke_obj(self.0, args)
-  m_hash_map__replace.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_hash_map__replace.invoke_obj_obj_obj(self.0, key.as_jobject(), value.as_jobject())
   match value {
     None => None
     Some(obj) => Some(V::from_jobject(obj))

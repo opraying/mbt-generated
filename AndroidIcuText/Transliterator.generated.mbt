@@ -171,15 +171,7 @@ let m_transliterator__finish_transliteration : @JniRuntime.MemberCell = @JniRunt
 /// Docs: <https://developer.android.com/reference/android/icu/text/Transliterator#finishTransliteration(android.icu.text.Replaceable,%20android.icu.text.Transliterator.Position)>
 pub fn[T0 : IsReplaceable, T1 : IsTransliterator_Position] Transliterator::finish_transliteration(self : Transliterator, text : T0, index : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_transliterator__finish_transliteration.borrow_args(2)
-  let held0 = text.as_replaceable().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = index.as_transliterator_position().as_jobject()
-  args.set_obj(1, held1)
-  m_transliterator__finish_transliteration.invoke_void(self.0, args)
-  m_transliterator__finish_transliteration.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_transliterator__finish_transliteration.invoke_void_obj_obj(self.0, text.as_replaceable().as_jobject(), index.as_transliterator_position().as_jobject())
 }
 pub fn Transliterator::finish_transliteration_available() -> Bool {
   @JniRuntime.api_available(29)
@@ -449,15 +441,7 @@ let m_transliterator__transliterate_position : @JniRuntime.MemberCell = @JniRunt
 /// Docs: <https://developer.android.com/reference/android/icu/text/Transliterator#transliterate(android.icu.text.Replaceable,%20android.icu.text.Transliterator.Position)>
 pub fn[T0 : IsReplaceable, T1 : IsTransliterator_Position] Transliterator::transliterate_position(self : Transliterator, text : T0, index : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_transliterator__transliterate_position.borrow_args(2)
-  let held0 = text.as_replaceable().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = index.as_transliterator_position().as_jobject()
-  args.set_obj(1, held1)
-  m_transliterator__transliterate_position.invoke_void(self.0, args)
-  m_transliterator__transliterate_position.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_transliterator__transliterate_position.invoke_void_obj_obj(self.0, text.as_replaceable().as_jobject(), index.as_transliterator_position().as_jobject())
 }
 pub fn Transliterator::transliterate_position_available() -> Bool {
   @JniRuntime.api_available(29)

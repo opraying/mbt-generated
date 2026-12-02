@@ -59,15 +59,7 @@ pub extend CookieStore with @JavaLang.IsObject::{as_object}
 let m_cookie_store__add : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/net/CookieStore", b"add", b"(Ljava/net/URI;Ljava/net/HttpCookie;)V", false)
 /// Docs: <https://developer.android.com/reference/java/net/CookieStore#add(java.net.URI,%20java.net.HttpCookie)>
 pub fn[T0 : IsURI, T1 : IsHttpCookie] CookieStore::add(self : CookieStore, arg0 : T0, arg1 : T1) -> Unit {
-  let args = m_cookie_store__add.borrow_args(2)
-  let held0 = arg0.as_uri().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = arg1.as_http_cookie().as_jobject()
-  args.set_obj(1, held1)
-  m_cookie_store__add.invoke_void(self.0, args)
-  m_cookie_store__add.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_cookie_store__add.invoke_void_obj_obj(self.0, arg0.as_uri().as_jobject(), arg1.as_http_cookie().as_jobject())
 }
 
 let m_cookie_store__cookies : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/net/CookieStore", b"getCookies", b"()Ljava/util/List;", false)

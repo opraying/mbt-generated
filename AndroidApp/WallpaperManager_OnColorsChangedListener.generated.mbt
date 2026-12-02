@@ -64,16 +64,11 @@ let m_wallpaper_manager_on_colors_changed_listener__on_colors_changed : @JniRunt
 /// Docs: <https://developer.android.com/reference/android/app/WallpaperManager.OnColorsChangedListener#onColorsChanged(android.app.WallpaperColors,%20int)>
 pub fn[T : IsWallpaperColors] WallpaperManager_OnColorsChangedListener::on_colors_changed(self : WallpaperManager_OnColorsChangedListener, colors : T?, which : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(27)
-  let args = m_wallpaper_manager_on_colors_changed_listener__on_colors_changed.borrow_args(2)
   let held0 = match colors {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_wallpaper_colors().as_jobject()
   }
-  args.set_obj(0, held0)
-  args.set_i32(1, which)
-  m_wallpaper_manager_on_colors_changed_listener__on_colors_changed.invoke_void(self.0, args)
-  m_wallpaper_manager_on_colors_changed_listener__on_colors_changed.release_args()
-  @JniRuntime.keepalive(held0)
+  m_wallpaper_manager_on_colors_changed_listener__on_colors_changed.invoke_void_obj_i32(self.0, held0, which)
 }
 pub fn WallpaperManager_OnColorsChangedListener::on_colors_changed_available() -> Bool {
   @JniRuntime.api_available(27)

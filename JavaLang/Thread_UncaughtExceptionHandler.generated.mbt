@@ -61,15 +61,7 @@ let m_thread_uncaught_exception_handler__uncaught_exception : @JniRuntime.Member
 /// Method invoked when the given thread terminates due to the given uncaught exception.
 /// Docs: <https://developer.android.com/reference/java/lang/Thread.UncaughtExceptionHandler#uncaughtException(java.lang.Thread,%20java.lang.Throwable)>
 pub fn[T0 : IsThread, T1 : IsThrowable] Thread_UncaughtExceptionHandler::uncaught_exception(self : Thread_UncaughtExceptionHandler, t : T0, e : T1) -> Unit {
-  let args = m_thread_uncaught_exception_handler__uncaught_exception.borrow_args(2)
-  let held0 = t.as_thread().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = e.as_throwable().as_jobject()
-  args.set_obj(1, held1)
-  m_thread_uncaught_exception_handler__uncaught_exception.invoke_void(self.0, args)
-  m_thread_uncaught_exception_handler__uncaught_exception.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_thread_uncaught_exception_handler__uncaught_exception.invoke_void_obj_obj(self.0, t.as_thread().as_jobject(), e.as_throwable().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] Thread_UncaughtExceptionHandler::cast(obj : T) -> Thread_UncaughtExceptionHandler? {

@@ -223,15 +223,7 @@ let m_cross_profile_apps__start_main_activity : @JniRuntime.MemberCell = @JniRun
 /// Docs: <https://developer.android.com/reference/android/content/pm/CrossProfileApps#startMainActivity(android.content.ComponentName,%20android.os.UserHandle)>
 pub fn[T0 : @AndroidContent.IsComponentName, T1 : @AndroidOs.IsUserHandle] CrossProfileApps::start_main_activity(self : CrossProfileApps, component : T0, target_user : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(28)
-  let args = m_cross_profile_apps__start_main_activity.borrow_args(2)
-  let held0 = component.as_component_name().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = target_user.as_user_handle().as_jobject()
-  args.set_obj(1, held1)
-  m_cross_profile_apps__start_main_activity.invoke_void(self.0, args)
-  m_cross_profile_apps__start_main_activity.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_cross_profile_apps__start_main_activity.invoke_void_obj_obj(self.0, component.as_component_name().as_jobject(), target_user.as_user_handle().as_jobject())
 }
 pub fn CrossProfileApps::start_main_activity_available() -> Bool {
   @JniRuntime.api_available(28)

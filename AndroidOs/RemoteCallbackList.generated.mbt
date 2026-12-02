@@ -152,15 +152,7 @@ let m_remote_callback_list__on_callback_died_object : @JniRuntime.MemberCell = @
 /// signature: (TE;Ljava/lang/Object;)V
 /// Docs: <https://developer.android.com/reference/android/os/RemoteCallbackList#onCallbackDied(android.os.IInterface,%20java.lang.Object)>
 pub fn[E : @JniRuntime.JavaObject, T : @JavaLang.IsObject] RemoteCallbackList::on_callback_died_object(self : RemoteCallbackList[E], callback : E, cookie : T) -> Unit {
-  let args = m_remote_callback_list__on_callback_died_object.borrow_args(2)
-  let held0 = callback.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = cookie.as_object().as_jobject()
-  args.set_obj(1, held1)
-  m_remote_callback_list__on_callback_died_object.invoke_void(self.0, args)
-  m_remote_callback_list__on_callback_died_object.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_remote_callback_list__on_callback_died_object.invoke_void_obj_obj(self.0, callback.as_jobject(), cookie.as_object().as_jobject())
 }
 
 let m_remote_callback_list__register : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/os/RemoteCallbackList", b"register", b"(Landroid/os/IInterface;)Z", false)

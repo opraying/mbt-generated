@@ -142,15 +142,7 @@ pub fn[T : @AndroidView.IsViewGroup_LayoutParams] GridLayoutManager::generate_la
 let m_grid_layout_manager__generate_layout_params_context_attribute_set : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/GridLayoutManager", b"generateLayoutParams", b"(Landroid/content/Context;Landroid/util/AttributeSet;)Landroidx/recyclerview/widget/RecyclerView$LayoutParams;", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/GridLayoutManager#generateLayoutParams(android.content.Context,%20android.util.AttributeSet)>
 pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] GridLayoutManager::generate_layout_params_context_attribute_set(self : GridLayoutManager, c : T0, attrs : T1) -> RecyclerView_LayoutParams? {
-  let args = m_grid_layout_manager__generate_layout_params_context_attribute_set.borrow_args(2)
-  let held0 = c.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = attrs.as_attribute_set().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_grid_layout_manager__generate_layout_params_context_attribute_set.invoke_obj(self.0, args)
-  m_grid_layout_manager__generate_layout_params_context_attribute_set.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_grid_layout_manager__generate_layout_params_context_attribute_set.invoke_obj_obj_obj(self.0, c.as_context().as_jobject(), attrs.as_attribute_set().as_jobject())
   match value {
     None => None
     Some(obj) => Some(RecyclerView_LayoutParams::from_jobject(obj))
@@ -322,14 +314,7 @@ pub fn[T0 : IsRecyclerView_Recycler, T1 : IsRecyclerView_State, T2 : @AndroidVie
 let m_grid_layout_manager__on_items_added : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/GridLayoutManager", b"onItemsAdded", b"(Landroidx/recyclerview/widget/RecyclerView;II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/GridLayoutManager#onItemsAdded(androidx.recyclerview.widget.RecyclerView,%20int,%20int)>
 pub fn[T : IsRecyclerView] GridLayoutManager::on_items_added(self : GridLayoutManager, recycler_view : T, position_start : Int, item_count : Int) -> Unit {
-  let args = m_grid_layout_manager__on_items_added.borrow_args(3)
-  let held0 = recycler_view.as_recycler_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, position_start)
-  args.set_i32(2, item_count)
-  m_grid_layout_manager__on_items_added.invoke_void(self.0, args)
-  m_grid_layout_manager__on_items_added.release_args()
-  @JniRuntime.keepalive(held0)
+  m_grid_layout_manager__on_items_added.invoke_void_obj_i32_i32(self.0, recycler_view.as_recycler_view().as_jobject(), position_start, item_count)
 }
 
 let m_grid_layout_manager__on_items_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/GridLayoutManager", b"onItemsChanged", b"(Landroidx/recyclerview/widget/RecyclerView;)V", false)
@@ -355,14 +340,7 @@ pub fn[T : IsRecyclerView] GridLayoutManager::on_items_moved(self : GridLayoutMa
 let m_grid_layout_manager__on_items_removed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/GridLayoutManager", b"onItemsRemoved", b"(Landroidx/recyclerview/widget/RecyclerView;II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/GridLayoutManager#onItemsRemoved(androidx.recyclerview.widget.RecyclerView,%20int,%20int)>
 pub fn[T : IsRecyclerView] GridLayoutManager::on_items_removed(self : GridLayoutManager, recycler_view : T, position_start : Int, item_count : Int) -> Unit {
-  let args = m_grid_layout_manager__on_items_removed.borrow_args(3)
-  let held0 = recycler_view.as_recycler_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, position_start)
-  args.set_i32(2, item_count)
-  m_grid_layout_manager__on_items_removed.invoke_void(self.0, args)
-  m_grid_layout_manager__on_items_removed.release_args()
-  @JniRuntime.keepalive(held0)
+  m_grid_layout_manager__on_items_removed.invoke_void_obj_i32_i32(self.0, recycler_view.as_recycler_view().as_jobject(), position_start, item_count)
 }
 
 let m_grid_layout_manager__on_items_updated_object : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/GridLayoutManager", b"onItemsUpdated", b"(Landroidx/recyclerview/widget/RecyclerView;IILjava/lang/Object;)V", false)
@@ -384,15 +362,7 @@ pub fn[T0 : IsRecyclerView, T3 : @JavaLang.IsObject] GridLayoutManager::on_items
 let m_grid_layout_manager__on_layout_children : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/GridLayoutManager", b"onLayoutChildren", b"(Landroidx/recyclerview/widget/RecyclerView$Recycler;Landroidx/recyclerview/widget/RecyclerView$State;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/GridLayoutManager#onLayoutChildren(androidx.recyclerview.widget.RecyclerView.Recycler,%20androidx.recyclerview.widget.RecyclerView.State)>
 pub fn[T0 : IsRecyclerView_Recycler, T1 : IsRecyclerView_State] GridLayoutManager::on_layout_children(self : GridLayoutManager, recycler : T0, state : T1) -> Unit {
-  let args = m_grid_layout_manager__on_layout_children.borrow_args(2)
-  let held0 = recycler.as_recycler_view_recycler().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = state.as_recycler_view_state().as_jobject()
-  args.set_obj(1, held1)
-  m_grid_layout_manager__on_layout_children.invoke_void(self.0, args)
-  m_grid_layout_manager__on_layout_children.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_grid_layout_manager__on_layout_children.invoke_void_obj_obj(self.0, recycler.as_recycler_view_recycler().as_jobject(), state.as_recycler_view_state().as_jobject())
 }
 
 let m_grid_layout_manager__on_layout_completed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/GridLayoutManager", b"onLayoutCompleted", b"(Landroidx/recyclerview/widget/RecyclerView$State;)V", false)
@@ -436,14 +406,7 @@ pub fn[T1 : IsRecyclerView_Recycler, T2 : IsRecyclerView_State] GridLayoutManage
 let m_grid_layout_manager__set_measured_dimension_rect_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/GridLayoutManager", b"setMeasuredDimension", b"(Landroid/graphics/Rect;II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/GridLayoutManager#setMeasuredDimension(android.graphics.Rect,%20int,%20int)>
 pub fn[T : @AndroidGraphics.IsRect] GridLayoutManager::set_measured_dimension_rect_int_int(self : GridLayoutManager, children_bounds : T, w_spec : Int, h_spec : Int) -> Unit {
-  let args = m_grid_layout_manager__set_measured_dimension_rect_int_int.borrow_args(3)
-  let held0 = children_bounds.as_rect().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, w_spec)
-  args.set_i32(2, h_spec)
-  m_grid_layout_manager__set_measured_dimension_rect_int_int.invoke_void(self.0, args)
-  m_grid_layout_manager__set_measured_dimension_rect_int_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_grid_layout_manager__set_measured_dimension_rect_int_int.invoke_void_obj_i32_i32(self.0, children_bounds.as_rect().as_jobject(), w_spec, h_spec)
 }
 
 let m_grid_layout_manager__set_span_count : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/GridLayoutManager", b"setSpanCount", b"(I)V", false)

@@ -105,15 +105,7 @@ let m_hashtable__compute : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make
 /// signature: (TK;Ljava/util/function/BiFunction<-TK;-TV;+TV;>;)TV;
 /// Docs: <https://developer.android.com/reference/java/util/Hashtable#compute(java.lang.Object,%20java.util.function.BiFunction)>
 pub fn[K : @JniRuntime.JavaObject, V : @JniRuntime.JavaObject, T : @JavaUtilFunction.IsBiFunction] Hashtable::compute(self : Hashtable[K, V], key : K, remapping_function : T) -> V? {
-  let args = m_hashtable__compute.borrow_args(2)
-  let held0 = key.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = remapping_function.as_bi_function().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_hashtable__compute.invoke_obj(self.0, args)
-  m_hashtable__compute.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_hashtable__compute.invoke_obj_obj_obj(self.0, key.as_jobject(), remapping_function.as_bi_function().as_jobject())
   match value {
     None => None
     Some(obj) => Some(V::from_jobject(obj))
@@ -125,15 +117,7 @@ let m_hashtable__compute_if_absent : @JniRuntime.MemberCell = @JniRuntime.Member
 /// signature: (TK;Ljava/util/function/Function<-TK;+TV;>;)TV;
 /// Docs: <https://developer.android.com/reference/java/util/Hashtable#computeIfAbsent(java.lang.Object,%20java.util.function.Function)>
 pub fn[K : @JniRuntime.JavaObject, V : @JniRuntime.JavaObject, T : @JavaUtilFunction.IsFunction] Hashtable::compute_if_absent(self : Hashtable[K, V], key : K, mapping_function : T) -> V? {
-  let args = m_hashtable__compute_if_absent.borrow_args(2)
-  let held0 = key.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = mapping_function.as_function().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_hashtable__compute_if_absent.invoke_obj(self.0, args)
-  m_hashtable__compute_if_absent.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_hashtable__compute_if_absent.invoke_obj_obj_obj(self.0, key.as_jobject(), mapping_function.as_function().as_jobject())
   match value {
     None => None
     Some(obj) => Some(V::from_jobject(obj))
@@ -145,15 +129,7 @@ let m_hashtable__compute_if_present : @JniRuntime.MemberCell = @JniRuntime.Membe
 /// signature: (TK;Ljava/util/function/BiFunction<-TK;-TV;+TV;>;)TV;
 /// Docs: <https://developer.android.com/reference/java/util/Hashtable#computeIfPresent(java.lang.Object,%20java.util.function.BiFunction)>
 pub fn[K : @JniRuntime.JavaObject, V : @JniRuntime.JavaObject, T : @JavaUtilFunction.IsBiFunction] Hashtable::compute_if_present(self : Hashtable[K, V], key : K, remapping_function : T) -> V? {
-  let args = m_hashtable__compute_if_present.borrow_args(2)
-  let held0 = key.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = remapping_function.as_bi_function().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_hashtable__compute_if_present.invoke_obj(self.0, args)
-  m_hashtable__compute_if_present.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_hashtable__compute_if_present.invoke_obj_obj_obj(self.0, key.as_jobject(), remapping_function.as_bi_function().as_jobject())
   match value {
     None => None
     Some(obj) => Some(V::from_jobject(obj))
@@ -239,15 +215,7 @@ let m_hashtable__get_or_default : @JniRuntime.MemberCell = @JniRuntime.MemberCel
 /// signature: (Ljava/lang/Object;TV;)TV;
 /// Docs: <https://developer.android.com/reference/java/util/Hashtable#getOrDefault(java.lang.Object,%20java.lang.Object)>
 pub fn[K, V : @JniRuntime.JavaObject, T : @JavaLang.IsObject] Hashtable::get_or_default(self : Hashtable[K, V], key : T, default_value : V) -> V? {
-  let args = m_hashtable__get_or_default.borrow_args(2)
-  let held0 = key.as_object().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = default_value.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_hashtable__get_or_default.invoke_obj(self.0, args)
-  m_hashtable__get_or_default.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_hashtable__get_or_default.invoke_obj_obj_obj(self.0, key.as_object().as_jobject(), default_value.as_jobject())
   match value {
     None => None
     Some(obj) => Some(V::from_jobject(obj))
@@ -383,15 +351,7 @@ let m_hashtable__put : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"j
 /// signature: (TK;TV;)TV;
 /// Docs: <https://developer.android.com/reference/java/util/Hashtable#put(java.lang.Object,%20java.lang.Object)>
 pub fn[K : @JniRuntime.JavaObject, V : @JniRuntime.JavaObject] Hashtable::put(self : Hashtable[K, V], key : K, value : V) -> V? {
-  let args = m_hashtable__put.borrow_args(2)
-  let held0 = key.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = value.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_hashtable__put.invoke_obj(self.0, args)
-  m_hashtable__put.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_hashtable__put.invoke_obj_obj_obj(self.0, key.as_jobject(), value.as_jobject())
   match value {
     None => None
     Some(obj) => Some(V::from_jobject(obj))
@@ -410,15 +370,7 @@ let m_hashtable__put_if_absent : @JniRuntime.MemberCell = @JniRuntime.MemberCell
 /// signature: (TK;TV;)TV;
 /// Docs: <https://developer.android.com/reference/java/util/Hashtable#putIfAbsent(java.lang.Object,%20java.lang.Object)>
 pub fn[K : @JniRuntime.JavaObject, V : @JniRuntime.JavaObject] Hashtable::put_if_absent(self : Hashtable[K, V], key : K, value : V) -> V? {
-  let args = m_hashtable__put_if_absent.borrow_args(2)
-  let held0 = key.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = value.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_hashtable__put_if_absent.invoke_obj(self.0, args)
-  m_hashtable__put_if_absent.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_hashtable__put_if_absent.invoke_obj_obj_obj(self.0, key.as_jobject(), value.as_jobject())
   match value {
     None => None
     Some(obj) => Some(V::from_jobject(obj))
@@ -463,15 +415,7 @@ let m_hashtable__replace : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make
 /// signature: (TK;TV;)TV;
 /// Docs: <https://developer.android.com/reference/java/util/Hashtable#replace(java.lang.Object,%20java.lang.Object)>
 pub fn[K : @JniRuntime.JavaObject, V : @JniRuntime.JavaObject] Hashtable::replace(self : Hashtable[K, V], key : K, value : V) -> V? {
-  let args = m_hashtable__replace.borrow_args(2)
-  let held0 = key.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = value.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_hashtable__replace.invoke_obj(self.0, args)
-  m_hashtable__replace.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_hashtable__replace.invoke_obj_obj_obj(self.0, key.as_jobject(), value.as_jobject())
   match value {
     None => None
     Some(obj) => Some(V::from_jobject(obj))

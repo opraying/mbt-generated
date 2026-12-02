@@ -84,15 +84,7 @@ let m_drawable_callback__unschedule_drawable : @JniRuntime.MemberCell = @JniRunt
 /// A Drawable can call this to unschedule an action previously scheduled with `#scheduleDrawable`.
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/Drawable.Callback#unscheduleDrawable(android.graphics.drawable.Drawable,%20java.lang.Runnable)>
 pub fn[T0 : IsDrawable, T1 : @JavaLang.IsRunnable] Drawable_Callback::unschedule_drawable(self : Drawable_Callback, who : T0, what : T1) -> Unit {
-  let args = m_drawable_callback__unschedule_drawable.borrow_args(2)
-  let held0 = who.as_drawable().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = what.as_runnable().as_jobject()
-  args.set_obj(1, held1)
-  m_drawable_callback__unschedule_drawable.invoke_void(self.0, args)
-  m_drawable_callback__unschedule_drawable.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_drawable_callback__unschedule_drawable.invoke_void_obj_obj(self.0, who.as_drawable().as_jobject(), what.as_runnable().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] Drawable_Callback::cast(obj : T) -> Drawable_Callback? {

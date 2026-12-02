@@ -152,21 +152,15 @@ let m_async_list_differ__submit_list_runnable : @JniRuntime.MemberCell = @JniRun
 /// signature: (Ljava/util/List<TT;>;Ljava/lang/Runnable;)V
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/AsyncListDiffer#submitList(java.util.List,%20java.lang.Runnable)>
 pub fn[T, T0 : @JavaUtil.IsList, T1 : @JavaLang.IsRunnable] AsyncListDiffer::submit_list_runnable(self : AsyncListDiffer[T], new_list : T0?, commit_callback : T1?) -> Unit {
-  let args = m_async_list_differ__submit_list_runnable.borrow_args(2)
   let held0 = match new_list {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_list().as_jobject()
   }
-  args.set_obj(0, held0)
   let held1 = match commit_callback {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_runnable().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_async_list_differ__submit_list_runnable.invoke_void(self.0, args)
-  m_async_list_differ__submit_list_runnable.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_async_list_differ__submit_list_runnable.invoke_void_obj_obj(self.0, held0, held1)
 }
 
 pub fn[W : @JniRuntime.JavaObject, T] AsyncListDiffer::cast(obj : W) -> AsyncListDiffer[T]? {

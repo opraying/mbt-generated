@@ -110,11 +110,7 @@ pub fn ProgressBar::current_drawable_available() -> Bool {
 let m_progress_bar__drawable_hotspot_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/ProgressBar", b"drawableHotspotChanged", b"(FF)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/ProgressBar#drawableHotspotChanged(float,%20float)>
 pub fn ProgressBar::drawable_hotspot_changed(self : ProgressBar, x : Float, y : Float) -> Unit {
-  let args = m_progress_bar__drawable_hotspot_changed.borrow_args(2)
-  args.set_f32(0, x)
-  args.set_f32(1, y)
-  m_progress_bar__drawable_hotspot_changed.invoke_void(self.0, args)
-  m_progress_bar__drawable_hotspot_changed.release_args()
+  m_progress_bar__drawable_hotspot_changed.invoke_void_f32_f32(self.0, x, y)
 }
 
 let m_progress_bar__drawable_state_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/ProgressBar", b"drawableStateChanged", b"()V", false)
@@ -389,11 +385,7 @@ pub fn[T : @AndroidGraphics.IsCanvas] ProgressBar::on_draw(self : ProgressBar, c
 let m_progress_bar__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/ProgressBar", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/ProgressBar#onMeasure(int,%20int)>
 pub fn ProgressBar::on_measure(self : ProgressBar, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_progress_bar__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_progress_bar__on_measure.invoke_void(self.0, args)
-  m_progress_bar__on_measure.release_args()
+  m_progress_bar__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_progress_bar__on_restore_instance_state : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/ProgressBar", b"onRestoreInstanceState", b"(Landroid/os/Parcelable;)V", false)
@@ -415,13 +407,7 @@ pub fn ProgressBar::on_save_instance_state(self : ProgressBar) -> @AndroidOs.Par
 let m_progress_bar__on_size_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/ProgressBar", b"onSizeChanged", b"(IIII)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/ProgressBar#onSizeChanged(int,%20int,%20int,%20int)>
 pub fn ProgressBar::on_size_changed(self : ProgressBar, w : Int, h : Int, oldw : Int, oldh : Int) -> Unit {
-  let args = m_progress_bar__on_size_changed.borrow_args(4)
-  args.set_i32(0, w)
-  args.set_i32(1, h)
-  args.set_i32(2, oldw)
-  args.set_i32(3, oldh)
-  m_progress_bar__on_size_changed.invoke_void(self.0, args)
-  m_progress_bar__on_size_changed.release_args()
+  m_progress_bar__on_size_changed.invoke_void_i32_i32_i32_i32(self.0, w, h, oldw, oldh)
 }
 
 let m_progress_bar__on_visibility_aggregated : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/ProgressBar", b"onVisibilityAggregated", b"(Z)V", false)
@@ -645,13 +631,7 @@ let m_progress_bar__set_interpolator_context_int : @JniRuntime.MemberCell = @Jni
 /// Sets the acceleration curve for the indeterminate animation.
 /// Docs: <https://developer.android.com/reference/android/widget/ProgressBar#setInterpolator(android.content.Context,%20int)>
 pub fn[T : @AndroidContent.IsContext] ProgressBar::set_interpolator_context_int(self : ProgressBar, context : T, res_id : Int) -> Unit {
-  let args = m_progress_bar__set_interpolator_context_int.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, res_id)
-  m_progress_bar__set_interpolator_context_int.invoke_void(self.0, args)
-  m_progress_bar__set_interpolator_context_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_progress_bar__set_interpolator_context_int.invoke_void_obj_i32(self.0, context.as_context().as_jobject(), res_id)
 }
 
 let m_progress_bar__set_max : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/ProgressBar", b"setMax", b"(I)V", false)

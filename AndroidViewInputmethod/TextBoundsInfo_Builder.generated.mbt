@@ -228,11 +228,7 @@ let m_text_bounds_info_builder__set_start_and_end : @JniRuntime.MemberCell = @Jn
 /// Docs: <https://developer.android.com/reference/android/view/inputmethod/TextBoundsInfo.Builder#setStartAndEnd(int,%20int)>
 pub fn TextBoundsInfo_Builder::set_start_and_end(self : TextBoundsInfo_Builder, start : Int, end : Int) -> TextBoundsInfo_Builder raise @JniRuntime.JniError {
   @JniRuntime.require_api(34)
-  let args = m_text_bounds_info_builder__set_start_and_end.borrow_args(2)
-  args.set_i32(0, start)
-  args.set_i32(1, end)
-  let value = m_text_bounds_info_builder__set_start_and_end.invoke_obj(self.0, args)
-  m_text_bounds_info_builder__set_start_and_end.release_args()
+  let value = m_text_bounds_info_builder__set_start_and_end.invoke_obj_i32_i32(self.0, start, end)
   match value {
     None => {
       @JniRuntime.abort_null()

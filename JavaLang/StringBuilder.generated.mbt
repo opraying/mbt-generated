@@ -345,11 +345,7 @@ pub fn StringBuilder::code_point_before(self : StringBuilder, index : Int) -> In
 let m_string_builder__code_point_count : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/StringBuilder", b"codePointCount", b"(II)I", false)
 /// Docs: <https://developer.android.com/reference/java/lang/StringBuilder#codePointCount(int,%20int)>
 pub fn StringBuilder::code_point_count(self : StringBuilder, begin_index : Int, end_index : Int) -> Int {
-  let args = m_string_builder__code_point_count.borrow_args(2)
-  args.set_i32(0, begin_index)
-  args.set_i32(1, end_index)
-  let value = m_string_builder__code_point_count.invoke_i32(self.0, args)
-  m_string_builder__code_point_count.release_args()
+  let value = m_string_builder__code_point_count.invoke_i32_i32_i32(self.0, begin_index, end_index)
   value
 }
 
@@ -382,11 +378,7 @@ pub fn StringBuilder::compare_to_available() -> Bool {
 let m_string_builder__delete : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/StringBuilder", b"delete", b"(II)Ljava/lang/StringBuilder;", false)
 /// Docs: <https://developer.android.com/reference/java/lang/StringBuilder#delete(int,%20int)>
 pub fn StringBuilder::delete(self : StringBuilder, start : Int, end : Int) -> StringBuilder {
-  let args = m_string_builder__delete.borrow_args(2)
-  args.set_i32(0, start)
-  args.set_i32(1, end)
-  let value = m_string_builder__delete.invoke_obj(self.0, args)
-  m_string_builder__delete.release_args()
+  let value = m_string_builder__delete.invoke_obj_i32_i32(self.0, start, end)
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -455,13 +447,7 @@ pub fn StringBuilder::index_of_int(self : StringBuilder, str : String, from_inde
 let m_string_builder__insert : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/StringBuilder", b"insert", b"(ILjava/lang/CharSequence;)Ljava/lang/StringBuilder;", false)
 /// Docs: <https://developer.android.com/reference/java/lang/StringBuilder#insert(int,%20java.lang.CharSequence)>
 pub fn[T : ToCharSequence] StringBuilder::insert(self : StringBuilder, dst_offset : Int, s : T) -> StringBuilder {
-  let args = m_string_builder__insert.borrow_args(2)
-  args.set_i32(0, dst_offset)
-  let held1 = s.to_char_sequence()
-  args.set_obj(1, held1)
-  let value = m_string_builder__insert.invoke_obj(self.0, args)
-  m_string_builder__insert.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_string_builder__insert.invoke_obj_i32_obj(self.0, dst_offset, s.to_char_sequence())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -474,13 +460,7 @@ pub fn[T : ToCharSequence] StringBuilder::insert(self : StringBuilder, dst_offse
 let m_string_builder__insert_array_char : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/StringBuilder", b"insert", b"(I[C)Ljava/lang/StringBuilder;", false)
 /// Docs: <https://developer.android.com/reference/java/lang/StringBuilder#insert(int,%20char[])>
 pub fn StringBuilder::insert_array_char(self : StringBuilder, offset : Int, str : @JniRuntime.JCharArray) -> StringBuilder {
-  let args = m_string_builder__insert_array_char.borrow_args(2)
-  args.set_i32(0, offset)
-  let held1 = str.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_string_builder__insert_array_char.invoke_obj(self.0, args)
-  m_string_builder__insert_array_char.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_string_builder__insert_array_char.invoke_obj_i32_obj(self.0, offset, str.as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -582,11 +562,7 @@ pub fn StringBuilder::insert_float(self : StringBuilder, offset : Int, f : Float
 let m_string_builder__insert_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/StringBuilder", b"insert", b"(II)Ljava/lang/StringBuilder;", false)
 /// Docs: <https://developer.android.com/reference/java/lang/StringBuilder#insert(int,%20int)>
 pub fn StringBuilder::insert_int(self : StringBuilder, offset : Int, i : Int) -> StringBuilder {
-  let args = m_string_builder__insert_int.borrow_args(2)
-  args.set_i32(0, offset)
-  args.set_i32(1, i)
-  let value = m_string_builder__insert_int.invoke_obj(self.0, args)
-  m_string_builder__insert_int.release_args()
+  let value = m_string_builder__insert_int.invoke_obj_i32_i32(self.0, offset, i)
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -637,16 +613,11 @@ pub fn StringBuilder::insert_long(self : StringBuilder, offset : Int, l : Int64)
 let m_string_builder__insert_object : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/StringBuilder", b"insert", b"(ILjava/lang/Object;)Ljava/lang/StringBuilder;", false)
 /// Docs: <https://developer.android.com/reference/java/lang/StringBuilder#insert(int,%20java.lang.Object)>
 pub fn[T : IsObject] StringBuilder::insert_object(self : StringBuilder, offset : Int, obj : T?) -> StringBuilder {
-  let args = m_string_builder__insert_object.borrow_args(2)
-  args.set_i32(0, offset)
   let held1 = match obj {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_object().as_jobject()
   }
-  args.set_obj(1, held1)
-  let value = m_string_builder__insert_object.invoke_obj(self.0, args)
-  m_string_builder__insert_object.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_string_builder__insert_object.invoke_obj_i32_obj(self.0, offset, held1)
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -767,11 +738,7 @@ pub fn StringBuilder::new_string(str : String) -> StringBuilder {
 let m_string_builder__offset_by_code_points : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/StringBuilder", b"offsetByCodePoints", b"(II)I", false)
 /// Docs: <https://developer.android.com/reference/java/lang/StringBuilder#offsetByCodePoints(int,%20int)>
 pub fn StringBuilder::offset_by_code_points(self : StringBuilder, index : Int, code_point_offset : Int) -> Int {
-  let args = m_string_builder__offset_by_code_points.borrow_args(2)
-  args.set_i32(0, index)
-  args.set_i32(1, code_point_offset)
-  let value = m_string_builder__offset_by_code_points.invoke_i32(self.0, args)
-  m_string_builder__offset_by_code_points.release_args()
+  let value = m_string_builder__offset_by_code_points.invoke_i32_i32_i32(self.0, index, code_point_offset)
   value
 }
 
@@ -826,11 +793,7 @@ pub fn StringBuilder::set_length(self : StringBuilder, new_length : Int) -> Unit
 let m_string_builder__sub_sequence : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/StringBuilder", b"subSequence", b"(II)Ljava/lang/CharSequence;", false)
 /// Docs: <https://developer.android.com/reference/java/lang/StringBuilder#subSequence(int,%20int)>
 pub fn StringBuilder::sub_sequence(self : StringBuilder, start : Int, end : Int) -> CharSequence {
-  let args = m_string_builder__sub_sequence.borrow_args(2)
-  args.set_i32(0, start)
-  args.set_i32(1, end)
-  let value = m_string_builder__sub_sequence.invoke_obj(self.0, args)
-  m_string_builder__sub_sequence.release_args()
+  let value = m_string_builder__sub_sequence.invoke_obj_i32_i32(self.0, start, end)
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -856,11 +819,7 @@ pub fn StringBuilder::substring(self : StringBuilder, start : Int) -> String {
 let m_string_builder__substring_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/StringBuilder", b"substring", b"(II)Ljava/lang/String;", false)
 /// Docs: <https://developer.android.com/reference/java/lang/StringBuilder#substring(int,%20int)>
 pub fn StringBuilder::substring_int(self : StringBuilder, start : Int, end : Int) -> String {
-  let args = m_string_builder__substring_int.borrow_args(2)
-  args.set_i32(0, start)
-  args.set_i32(1, end)
-  let value = m_string_builder__substring_int.invoke_string(self.0, args)
-  m_string_builder__substring_int.release_args()
+  let value = m_string_builder__substring_int.invoke_string_i32_i32(self.0, start, end)
   match value {
     None => {
       @JniRuntime.abort_null()

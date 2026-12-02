@@ -61,22 +61,14 @@ let m_content_view_callback__animate_content_in : @JniRuntime.MemberCell = @JniR
 /// Animates the content of the transient bottom bar in.
 /// Docs: <https://developer.android.com/reference/com/google/android/material/snackbar/ContentViewCallback#animateContentIn(int,%20int)>
 pub fn ContentViewCallback::animate_content_in(self : ContentViewCallback, delay : Int, duration : Int) -> Unit {
-  let args = m_content_view_callback__animate_content_in.borrow_args(2)
-  args.set_i32(0, delay)
-  args.set_i32(1, duration)
-  m_content_view_callback__animate_content_in.invoke_void(self.0, args)
-  m_content_view_callback__animate_content_in.release_args()
+  m_content_view_callback__animate_content_in.invoke_void_i32_i32(self.0, delay, duration)
 }
 
 let m_content_view_callback__animate_content_out : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/snackbar/ContentViewCallback", b"animateContentOut", b"(II)V", false)
 /// Animates the content of the transient bottom bar out.
 /// Docs: <https://developer.android.com/reference/com/google/android/material/snackbar/ContentViewCallback#animateContentOut(int,%20int)>
 pub fn ContentViewCallback::animate_content_out(self : ContentViewCallback, delay : Int, duration : Int) -> Unit {
-  let args = m_content_view_callback__animate_content_out.borrow_args(2)
-  args.set_i32(0, delay)
-  args.set_i32(1, duration)
-  m_content_view_callback__animate_content_out.invoke_void(self.0, args)
-  m_content_view_callback__animate_content_out.release_args()
+  m_content_view_callback__animate_content_out.invoke_void_i32_i32(self.0, delay, duration)
 }
 
 pub fn[T : @JniRuntime.JavaObject] ContentViewCallback::cast(obj : T) -> ContentViewCallback? {

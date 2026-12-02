@@ -77,15 +77,7 @@ let m_profiling_manager__register_for_all_profiling_results : @JniRuntime.Member
 /// Docs: <https://developer.android.com/reference/android/os/ProfilingManager#registerForAllProfilingResults(java.util.concurrent.Executor,%20java.util.function.Consumer)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : @JavaUtilFunction.IsConsumer] ProfilingManager::register_for_all_profiling_results(self : ProfilingManager, executor : T0, listener : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_profiling_manager__register_for_all_profiling_results.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = listener.as_consumer().as_jobject()
-  args.set_obj(1, held1)
-  m_profiling_manager__register_for_all_profiling_results.invoke_void(self.0, args)
-  m_profiling_manager__register_for_all_profiling_results.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_profiling_manager__register_for_all_profiling_results.invoke_void_obj_obj(self.0, executor.as_executor().as_jobject(), listener.as_consumer().as_jobject())
 }
 pub fn ProfilingManager::register_for_all_profiling_results_available() -> Bool {
   @JniRuntime.api_available(35)

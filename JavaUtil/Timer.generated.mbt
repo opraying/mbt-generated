@@ -144,15 +144,7 @@ let m_timer__schedule : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"
 /// Schedules the specified task for execution at the specified time.
 /// Docs: <https://developer.android.com/reference/java/util/Timer#schedule(java.util.TimerTask,%20java.util.Date)>
 pub fn[T0 : IsTimerTask, T1 : IsDate] Timer::schedule(self : Timer, task : T0, time : T1) -> Unit {
-  let args = m_timer__schedule.borrow_args(2)
-  let held0 = task.as_timer_task().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = time.as_date().as_jobject()
-  args.set_obj(1, held1)
-  m_timer__schedule.invoke_void(self.0, args)
-  m_timer__schedule.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_timer__schedule.invoke_void_obj_obj(self.0, task.as_timer_task().as_jobject(), time.as_date().as_jobject())
 }
 
 let m_timer__schedule_at_fixed_rate : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/util/Timer", b"scheduleAtFixedRate", b"(Ljava/util/TimerTask;Ljava/util/Date;J)V", false)

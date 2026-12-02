@@ -80,29 +80,13 @@ let m_custom_tabs_service_connection__on_custom_tabs_service_connected : @JniRun
 /// Called when a connection to the `CustomTabsService` has been established.
 /// Docs: <https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsServiceConnection#onCustomTabsServiceConnected(android.content.ComponentName,%20androidx.browser.customtabs.CustomTabsClient)>
 pub fn[T0 : @AndroidContent.IsComponentName, T1 : IsCustomTabsClient] CustomTabsServiceConnection::on_custom_tabs_service_connected(self : CustomTabsServiceConnection, name : T0, client : T1) -> Unit {
-  let args = m_custom_tabs_service_connection__on_custom_tabs_service_connected.borrow_args(2)
-  let held0 = name.as_component_name().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = client.as_custom_tabs_client().as_jobject()
-  args.set_obj(1, held1)
-  m_custom_tabs_service_connection__on_custom_tabs_service_connected.invoke_void(self.0, args)
-  m_custom_tabs_service_connection__on_custom_tabs_service_connected.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_custom_tabs_service_connection__on_custom_tabs_service_connected.invoke_void_obj_obj(self.0, name.as_component_name().as_jobject(), client.as_custom_tabs_client().as_jobject())
 }
 
 let m_custom_tabs_service_connection__on_service_connected : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/browser/customtabs/CustomTabsServiceConnection", b"onServiceConnected", b"(Landroid/content/ComponentName;Landroid/os/IBinder;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsServiceConnection#onServiceConnected(android.content.ComponentName,%20android.os.IBinder)>
 pub fn[T0 : @AndroidContent.IsComponentName, T1 : @AndroidOs.IsIBinder] CustomTabsServiceConnection::on_service_connected(self : CustomTabsServiceConnection, name : T0, service : T1) -> Unit {
-  let args = m_custom_tabs_service_connection__on_service_connected.borrow_args(2)
-  let held0 = name.as_component_name().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = service.as_i_binder().as_jobject()
-  args.set_obj(1, held1)
-  m_custom_tabs_service_connection__on_service_connected.invoke_void(self.0, args)
-  m_custom_tabs_service_connection__on_service_connected.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_custom_tabs_service_connection__on_service_connected.invoke_void_obj_obj(self.0, name.as_component_name().as_jobject(), service.as_i_binder().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] CustomTabsServiceConnection::cast(obj : T) -> CustomTabsServiceConnection? {

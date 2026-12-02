@@ -449,25 +449,13 @@ pub fn[T : @JavaText.IsParsePosition] MessageFormat::parse_to_map_parse_position
 let m_message_format__set_format : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/MessageFormat", b"setFormat", b"(ILjava/text/Format;)V", false)
 /// Docs: <https://developer.android.com/reference/android/icu/text/MessageFormat#setFormat(int,%20java.text.Format)>
 pub fn[T : @JavaText.IsFormat] MessageFormat::set_format(self : MessageFormat, format_element_index : Int, new_format : T) -> Unit {
-  let args = m_message_format__set_format.borrow_args(2)
-  args.set_i32(0, format_element_index)
-  let held1 = new_format.as_format().as_jobject()
-  args.set_obj(1, held1)
-  m_message_format__set_format.invoke_void(self.0, args)
-  m_message_format__set_format.release_args()
-  @JniRuntime.keepalive(held1)
+  m_message_format__set_format.invoke_void_i32_obj(self.0, format_element_index, new_format.as_format().as_jobject())
 }
 
 let m_message_format__set_format_by_argument_index : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/MessageFormat", b"setFormatByArgumentIndex", b"(ILjava/text/Format;)V", false)
 /// Docs: <https://developer.android.com/reference/android/icu/text/MessageFormat#setFormatByArgumentIndex(int,%20java.text.Format)>
 pub fn[T : @JavaText.IsFormat] MessageFormat::set_format_by_argument_index(self : MessageFormat, argument_index : Int, new_format : T) -> Unit {
-  let args = m_message_format__set_format_by_argument_index.borrow_args(2)
-  args.set_i32(0, argument_index)
-  let held1 = new_format.as_format().as_jobject()
-  args.set_obj(1, held1)
-  m_message_format__set_format_by_argument_index.invoke_void(self.0, args)
-  m_message_format__set_format_by_argument_index.release_args()
-  @JniRuntime.keepalive(held1)
+  m_message_format__set_format_by_argument_index.invoke_void_i32_obj(self.0, argument_index, new_format.as_format().as_jobject())
 }
 
 let m_message_format__set_format_by_argument_name : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/MessageFormat", b"setFormatByArgumentName", b"(Ljava/lang/String;Ljava/text/Format;)V", false)

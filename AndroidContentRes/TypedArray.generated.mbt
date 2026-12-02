@@ -99,11 +99,7 @@ let m_typed_array__get_color : @JniRuntime.MemberCell = @JniRuntime.MemberCell::
 /// Retrieve the color value for the attribute at index.
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#getColor(int,%20int)>
 pub fn TypedArray::get_color(self : TypedArray, index : Int, def_value : Int) -> Int {
-  let args = m_typed_array__get_color.borrow_args(2)
-  args.set_i32(0, index)
-  args.set_i32(1, def_value)
-  let value = m_typed_array__get_color.invoke_i32(self.0, args)
-  m_typed_array__get_color.release_args()
+  let value = m_typed_array__get_color.invoke_i32_i32_i32(self.0, index, def_value)
   value
 }
 
@@ -134,11 +130,7 @@ let m_typed_array__get_dimension_pixel_offset : @JniRuntime.MemberCell = @JniRun
 /// Retrieve a dimensional unit attribute at index for use as an offset in raw pixels.
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#getDimensionPixelOffset(int,%20int)>
 pub fn TypedArray::get_dimension_pixel_offset(self : TypedArray, index : Int, def_value : Int) -> Int {
-  let args = m_typed_array__get_dimension_pixel_offset.borrow_args(2)
-  args.set_i32(0, index)
-  args.set_i32(1, def_value)
-  let value = m_typed_array__get_dimension_pixel_offset.invoke_i32(self.0, args)
-  m_typed_array__get_dimension_pixel_offset.release_args()
+  let value = m_typed_array__get_dimension_pixel_offset.invoke_i32_i32_i32(self.0, index, def_value)
   value
 }
 
@@ -146,11 +138,7 @@ let m_typed_array__get_dimension_pixel_size : @JniRuntime.MemberCell = @JniRunti
 /// Retrieve a dimensional unit attribute at index for use as a size in raw pixels.
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#getDimensionPixelSize(int,%20int)>
 pub fn TypedArray::get_dimension_pixel_size(self : TypedArray, index : Int, def_value : Int) -> Int {
-  let args = m_typed_array__get_dimension_pixel_size.borrow_args(2)
-  args.set_i32(0, index)
-  args.set_i32(1, def_value)
-  let value = m_typed_array__get_dimension_pixel_size.invoke_i32(self.0, args)
-  m_typed_array__get_dimension_pixel_size.release_args()
+  let value = m_typed_array__get_dimension_pixel_size.invoke_i32_i32_i32(self.0, index, def_value)
   value
 }
 
@@ -214,11 +202,7 @@ let m_typed_array__get_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::ma
 /// Retrieve the integer value for the attribute at index.
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#getInt(int,%20int)>
 pub fn TypedArray::get_int(self : TypedArray, index : Int, def_value : Int) -> Int {
-  let args = m_typed_array__get_int.borrow_args(2)
-  args.set_i32(0, index)
-  args.set_i32(1, def_value)
-  let value = m_typed_array__get_int.invoke_i32(self.0, args)
-  m_typed_array__get_int.release_args()
+  let value = m_typed_array__get_int.invoke_i32_i32_i32(self.0, index, def_value)
   value
 }
 
@@ -226,11 +210,7 @@ let m_typed_array__get_integer : @JniRuntime.MemberCell = @JniRuntime.MemberCell
 /// Retrieve the integer value for the attribute at index.
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#getInteger(int,%20int)>
 pub fn TypedArray::get_integer(self : TypedArray, index : Int, def_value : Int) -> Int {
-  let args = m_typed_array__get_integer.borrow_args(2)
-  args.set_i32(0, index)
-  args.set_i32(1, def_value)
-  let value = m_typed_array__get_integer.invoke_i32(self.0, args)
-  m_typed_array__get_integer.release_args()
+  let value = m_typed_array__get_integer.invoke_i32_i32_i32(self.0, index, def_value)
   value
 }
 
@@ -251,11 +231,7 @@ let m_typed_array__get_layout_dimension_int : @JniRuntime.MemberCell = @JniRunti
 /// Special version of `#getDimensionPixelSize` for retrieving `android.view.ViewGroup`'s layout_width and layout_height attributes.
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#getLayoutDimension(int,%20int)>
 pub fn TypedArray::get_layout_dimension_int(self : TypedArray, index : Int, def_value : Int) -> Int {
-  let args = m_typed_array__get_layout_dimension_int.borrow_args(2)
-  args.set_i32(0, index)
-  args.set_i32(1, def_value)
-  let value = m_typed_array__get_layout_dimension_int.invoke_i32(self.0, args)
-  m_typed_array__get_layout_dimension_int.release_args()
+  let value = m_typed_array__get_layout_dimension_int.invoke_i32_i32_i32(self.0, index, def_value)
   value
 }
 
@@ -271,11 +247,7 @@ let m_typed_array__get_resource_id : @JniRuntime.MemberCell = @JniRuntime.Member
 /// Retrieves the resource identifier for the attribute at index.
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#getResourceId(int,%20int)>
 pub fn TypedArray::get_resource_id(self : TypedArray, index : Int, def_value : Int) -> Int {
-  let args = m_typed_array__get_resource_id.borrow_args(2)
-  args.set_i32(0, index)
-  args.set_i32(1, def_value)
-  let value = m_typed_array__get_resource_id.invoke_i32(self.0, args)
-  m_typed_array__get_resource_id.release_args()
+  let value = m_typed_array__get_resource_id.invoke_i32_i32_i32(self.0, index, def_value)
   value
 }
 
@@ -285,11 +257,7 @@ let m_typed_array__get_source_resource_id : @JniRuntime.MemberCell = @JniRuntime
 /// Docs: <https://developer.android.com/reference/android/content/res/TypedArray#getSourceResourceId(int,%20int)>
 pub fn TypedArray::get_source_resource_id(self : TypedArray, index : Int, default_value : Int) -> Int raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_typed_array__get_source_resource_id.borrow_args(2)
-  args.set_i32(0, index)
-  args.set_i32(1, default_value)
-  let value = m_typed_array__get_source_resource_id.invoke_i32(self.0, args)
-  m_typed_array__get_source_resource_id.release_args()
+  let value = m_typed_array__get_source_resource_id.invoke_i32_i32_i32(self.0, index, default_value)
   value
 }
 pub fn TypedArray::get_source_resource_id_available() -> Bool {

@@ -62,13 +62,7 @@ let m_app_bar_layout_base_on_offset_changed_listener__on_offset_changed : @JniRu
 /// signature: (TT;I)V
 /// Docs: <https://developer.android.com/reference/com/google/android/material/appbar/AppBarLayout.BaseOnOffsetChangedListener#onOffsetChanged(com.google.android.material.appbar.AppBarLayout,%20int)>
 pub fn[T : @JniRuntime.JavaObject] AppBarLayout_BaseOnOffsetChangedListener::on_offset_changed(self : AppBarLayout_BaseOnOffsetChangedListener[T], layout : T, verticalOffset : Int) -> Unit {
-  let args = m_app_bar_layout_base_on_offset_changed_listener__on_offset_changed.borrow_args(2)
-  let held0 = layout.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, verticalOffset)
-  m_app_bar_layout_base_on_offset_changed_listener__on_offset_changed.invoke_void(self.0, args)
-  m_app_bar_layout_base_on_offset_changed_listener__on_offset_changed.release_args()
-  @JniRuntime.keepalive(held0)
+  m_app_bar_layout_base_on_offset_changed_listener__on_offset_changed.invoke_void_obj_i32(self.0, layout.as_jobject(), verticalOffset)
 }
 
 pub fn[W : @JniRuntime.JavaObject, T] AppBarLayout_BaseOnOffsetChangedListener::cast(obj : W) -> AppBarLayout_BaseOnOffsetChangedListener[T]? {

@@ -129,11 +129,7 @@ let m_attribute_set__get_attribute_int_value : @JniRuntime.MemberCell = @JniRunt
 /// Return the integer value of attribute at 'index'.
 /// Docs: <https://developer.android.com/reference/android/util/AttributeSet#getAttributeIntValue(int,%20int)>
 pub fn AttributeSet::get_attribute_int_value(self : AttributeSet, index : Int, default_value : Int) -> Int {
-  let args = m_attribute_set__get_attribute_int_value.borrow_args(2)
-  args.set_i32(0, index)
-  args.set_i32(1, default_value)
-  let value = m_attribute_set__get_attribute_int_value.invoke_i32(self.0, args)
-  m_attribute_set__get_attribute_int_value.release_args()
+  let value = m_attribute_set__get_attribute_int_value.invoke_i32_i32_i32(self.0, index, default_value)
   value
 }
 
@@ -216,11 +212,7 @@ let m_attribute_set__get_attribute_resource_value : @JniRuntime.MemberCell = @Jn
 /// Return the value of attribute at 'index' as a resource identifier.
 /// Docs: <https://developer.android.com/reference/android/util/AttributeSet#getAttributeResourceValue(int,%20int)>
 pub fn AttributeSet::get_attribute_resource_value(self : AttributeSet, index : Int, default_value : Int) -> Int {
-  let args = m_attribute_set__get_attribute_resource_value.borrow_args(2)
-  args.set_i32(0, index)
-  args.set_i32(1, default_value)
-  let value = m_attribute_set__get_attribute_resource_value.invoke_i32(self.0, args)
-  m_attribute_set__get_attribute_resource_value.release_args()
+  let value = m_attribute_set__get_attribute_resource_value.invoke_i32_i32_i32(self.0, index, default_value)
   value
 }
 
@@ -242,11 +234,7 @@ let m_attribute_set__get_attribute_unsigned_int_value : @JniRuntime.MemberCell =
 /// Return the integer value of attribute at 'index' that is formatted as an unsigned value.
 /// Docs: <https://developer.android.com/reference/android/util/AttributeSet#getAttributeUnsignedIntValue(int,%20int)>
 pub fn AttributeSet::get_attribute_unsigned_int_value(self : AttributeSet, index : Int, default_value : Int) -> Int {
-  let args = m_attribute_set__get_attribute_unsigned_int_value.borrow_args(2)
-  args.set_i32(0, index)
-  args.set_i32(1, default_value)
-  let value = m_attribute_set__get_attribute_unsigned_int_value.invoke_i32(self.0, args)
-  m_attribute_set__get_attribute_unsigned_int_value.release_args()
+  let value = m_attribute_set__get_attribute_unsigned_int_value.invoke_i32_i32_i32(self.0, index, default_value)
   value
 }
 

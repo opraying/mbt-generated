@@ -120,13 +120,7 @@ pub extend NavigationBarSubheaderView with @JavaLang.IsObject::{as_object}
 let m_navigation_bar_subheader_view__initialize : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/navigation/NavigationBarSubheaderView", b"initialize", b"(Landroidx/appcompat/view/menu/MenuItemImpl;I)V", false)
 /// Docs: <https://developer.android.com/reference/com/google/android/material/navigation/NavigationBarSubheaderView#initialize(androidx.appcompat.view.menu.MenuItemImpl,%20int)>
 pub fn[T : @AndroidxAppcompatViewMenu.IsMenuItemImpl] NavigationBarSubheaderView::initialize(self : NavigationBarSubheaderView, menu_item : T, i : Int) -> Unit {
-  let args = m_navigation_bar_subheader_view__initialize.borrow_args(2)
-  let held0 = menu_item.as_menu_item_impl().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, i)
-  m_navigation_bar_subheader_view__initialize.invoke_void(self.0, args)
-  m_navigation_bar_subheader_view__initialize.release_args()
-  @JniRuntime.keepalive(held0)
+  m_navigation_bar_subheader_view__initialize.invoke_void_obj_i32(self.0, menu_item.as_menu_item_impl().as_jobject(), i)
 }
 
 let m_navigation_bar_subheader_view__is_expanded : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/navigation/NavigationBarSubheaderView", b"isExpanded", b"()Z", false)

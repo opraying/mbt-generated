@@ -128,11 +128,7 @@ let m_surface_holder__set_fixed_size : @JniRuntime.MemberCell = @JniRuntime.Memb
 /// Make the surface a fixed size.
 /// Docs: <https://developer.android.com/reference/android/view/SurfaceHolder#setFixedSize(int,%20int)>
 pub fn SurfaceHolder::set_fixed_size(self : SurfaceHolder, width : Int, height : Int) -> Unit {
-  let args = m_surface_holder__set_fixed_size.borrow_args(2)
-  args.set_i32(0, width)
-  args.set_i32(1, height)
-  m_surface_holder__set_fixed_size.invoke_void(self.0, args)
-  m_surface_holder__set_fixed_size.release_args()
+  m_surface_holder__set_fixed_size.invoke_void_i32_i32(self.0, width, height)
 }
 
 let m_surface_holder__set_format : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/SurfaceHolder", b"setFormat", b"(I)V", false)

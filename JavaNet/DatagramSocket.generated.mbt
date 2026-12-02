@@ -109,13 +109,7 @@ pub fn[T : IsSocketAddress] DatagramSocket::connect(self : DatagramSocket, addr 
 let m_datagram_socket__connect_inet_address_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/net/DatagramSocket", b"connect", b"(Ljava/net/InetAddress;I)V", false)
 /// Docs: <https://developer.android.com/reference/java/net/DatagramSocket#connect(java.net.InetAddress,%20int)>
 pub fn[T : IsInetAddress] DatagramSocket::connect_inet_address_int(self : DatagramSocket, address : T, port : Int) -> Unit {
-  let args = m_datagram_socket__connect_inet_address_int.borrow_args(2)
-  let held0 = address.as_inet_address().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, port)
-  m_datagram_socket__connect_inet_address_int.invoke_void(self.0, args)
-  m_datagram_socket__connect_inet_address_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_datagram_socket__connect_inet_address_int.invoke_void_obj_i32(self.0, address.as_inet_address().as_jobject(), port)
 }
 
 let m_datagram_socket__disconnect : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/net/DatagramSocket", b"disconnect", b"()V", false)
@@ -337,15 +331,7 @@ let m_datagram_socket__set_option : @JniRuntime.MemberCell = @JniRuntime.MemberC
 /// Docs: <https://developer.android.com/reference/java/net/DatagramSocket#setOption(java.net.SocketOption,%20java.lang.Object)>
 pub fn[T : @JniRuntime.JavaObject, W : IsSocketOption] DatagramSocket::set_option(self : DatagramSocket, name : W, value : T) -> DatagramSocket? raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_datagram_socket__set_option.borrow_args(2)
-  let held0 = name.as_socket_option().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = value.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_datagram_socket__set_option.invoke_obj(self.0, args)
-  m_datagram_socket__set_option.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_datagram_socket__set_option.invoke_obj_obj_obj(self.0, name.as_socket_option().as_jobject(), value.as_jobject())
   @JniRuntime.check_jni()
   match value {
     None => None

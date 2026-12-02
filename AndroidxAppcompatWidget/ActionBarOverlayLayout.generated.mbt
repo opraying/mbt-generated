@@ -323,11 +323,7 @@ pub fn ActionBarOverlayLayout::on_layout(self : ActionBarOverlayLayout, changed 
 let m_action_bar_overlay_layout__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/ActionBarOverlayLayout", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/ActionBarOverlayLayout#onMeasure(int,%20int)>
 pub fn ActionBarOverlayLayout::on_measure(self : ActionBarOverlayLayout, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_action_bar_overlay_layout__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_action_bar_overlay_layout__on_measure.invoke_void(self.0, args)
-  m_action_bar_overlay_layout__on_measure.release_args()
+  m_action_bar_overlay_layout__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_action_bar_overlay_layout__on_nested_fling : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/ActionBarOverlayLayout", b"onNestedFling", b"(Landroid/view/View;FFZ)Z", false)
@@ -515,13 +511,7 @@ pub fn[T : @AndroidView.IsView] ActionBarOverlayLayout::on_stop_nested_scroll(se
 let m_action_bar_overlay_layout__on_stop_nested_scroll_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/ActionBarOverlayLayout", b"onStopNestedScroll", b"(Landroid/view/View;I)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/ActionBarOverlayLayout#onStopNestedScroll(android.view.View,%20int)>
 pub fn[T : @AndroidView.IsView] ActionBarOverlayLayout::on_stop_nested_scroll_int(self : ActionBarOverlayLayout, target : T, type_ : Int) -> Unit {
-  let args = m_action_bar_overlay_layout__on_stop_nested_scroll_int.borrow_args(2)
-  let held0 = target.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, type_)
-  m_action_bar_overlay_layout__on_stop_nested_scroll_int.invoke_void(self.0, args)
-  m_action_bar_overlay_layout__on_stop_nested_scroll_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_action_bar_overlay_layout__on_stop_nested_scroll_int.invoke_void_obj_i32(self.0, target.as_view().as_jobject(), type_)
 }
 
 let m_action_bar_overlay_layout__on_window_system_ui_visibility_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/ActionBarOverlayLayout", b"onWindowSystemUiVisibilityChanged", b"(I)V", false)
@@ -595,15 +585,7 @@ pub fn ActionBarOverlayLayout::set_logo(self : ActionBarOverlayLayout, res_id : 
 let m_action_bar_overlay_layout__set_menu : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/ActionBarOverlayLayout", b"setMenu", b"(Landroid/view/Menu;Landroidx/appcompat/view/menu/MenuPresenter$Callback;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/ActionBarOverlayLayout#setMenu(android.view.Menu,%20androidx.appcompat.view.menu.MenuPresenter.Callback)>
 pub fn[T0 : @AndroidView.IsMenu, T1 : @AndroidxAppcompatViewMenu.IsMenuPresenter_Callback] ActionBarOverlayLayout::set_menu(self : ActionBarOverlayLayout, menu : T0, cb : T1) -> Unit {
-  let args = m_action_bar_overlay_layout__set_menu.borrow_args(2)
-  let held0 = menu.as_menu().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = cb.as_menu_presenter_callback().as_jobject()
-  args.set_obj(1, held1)
-  m_action_bar_overlay_layout__set_menu.invoke_void(self.0, args)
-  m_action_bar_overlay_layout__set_menu.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_action_bar_overlay_layout__set_menu.invoke_void_obj_obj(self.0, menu.as_menu().as_jobject(), cb.as_menu_presenter_callback().as_jobject())
 }
 
 let m_action_bar_overlay_layout__set_menu_prepared : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/ActionBarOverlayLayout", b"setMenuPrepared", b"()V", false)

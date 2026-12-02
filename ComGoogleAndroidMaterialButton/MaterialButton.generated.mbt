@@ -894,37 +894,19 @@ pub fn MaterialButton::set_text_alignment(self : MaterialButton, text_alignment 
 let m_material_button__set_text_appearance_context_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/button/MaterialButton", b"setTextAppearance", b"(Landroid/content/Context;I)V", false)
 /// Docs: <https://developer.android.com/reference/com/google/android/material/button/MaterialButton#setTextAppearance(android.content.Context,%20int)>
 pub fn[T : @AndroidContent.IsContext] MaterialButton::set_text_appearance_context_int(self : MaterialButton, context : T, res_id : Int) -> Unit {
-  let args = m_material_button__set_text_appearance_context_int.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, res_id)
-  m_material_button__set_text_appearance_context_int.invoke_void(self.0, args)
-  m_material_button__set_text_appearance_context_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_material_button__set_text_appearance_context_int.invoke_void_obj_i32(self.0, context.as_context().as_jobject(), res_id)
 }
 
 let m_material_button__set_text_buffer_type : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/button/MaterialButton", b"setText", b"(Ljava/lang/CharSequence;Landroid/widget/TextView$BufferType;)V", false)
 /// Docs: <https://developer.android.com/reference/com/google/android/material/button/MaterialButton#setText(java.lang.CharSequence,%20android.widget.TextView.BufferType)>
 pub fn[T0 : @JavaLang.ToCharSequence, T1 : @AndroidWidget.IsTextView_BufferType] MaterialButton::set_text_buffer_type(self : MaterialButton, text : T0, type_ : T1) -> Unit {
-  let args = m_material_button__set_text_buffer_type.borrow_args(2)
-  let held0 = text.to_char_sequence()
-  args.set_obj(0, held0)
-  let held1 = type_.as_text_view_buffer_type().as_jobject()
-  args.set_obj(1, held1)
-  m_material_button__set_text_buffer_type.invoke_void(self.0, args)
-  m_material_button__set_text_buffer_type.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_material_button__set_text_buffer_type.invoke_void_obj_obj(self.0, text.to_char_sequence(), type_.as_text_view_buffer_type().as_jobject())
 }
 
 let m_material_button__set_text_size_int_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/button/MaterialButton", b"setTextSize", b"(IF)V", false)
 /// Docs: <https://developer.android.com/reference/com/google/android/material/button/MaterialButton#setTextSize(int,%20float)>
 pub fn MaterialButton::set_text_size_int_float(self : MaterialButton, unit : Int, size : Float) -> Unit {
-  let args = m_material_button__set_text_size_int_float.borrow_args(2)
-  args.set_i32(0, unit)
-  args.set_f32(1, size)
-  m_material_button__set_text_size_int_float.invoke_void(self.0, args)
-  m_material_button__set_text_size_int_float.release_args()
+  m_material_button__set_text_size_int_float.invoke_void_i32_f32(self.0, unit, size)
 }
 
 let m_material_button__set_toggle_checked_state_on_click : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/button/MaterialButton", b"setToggleCheckedStateOnClick", b"(Z)V", false)

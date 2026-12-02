@@ -132,11 +132,7 @@ pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] ButtonB
 let m_button_bar_layout__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/ButtonBarLayout", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/ButtonBarLayout#onMeasure(int,%20int)>
 pub fn ButtonBarLayout::on_measure(self : ButtonBarLayout, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_button_bar_layout__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_button_bar_layout__on_measure.invoke_void(self.0, args)
-  m_button_bar_layout__on_measure.release_args()
+  m_button_bar_layout__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_button_bar_layout__set_allow_stacking : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/ButtonBarLayout", b"setAllowStacking", b"(Z)V", false)

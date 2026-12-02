@@ -361,11 +361,7 @@ pub fn[T : @AndroidGraphics.IsCanvas] AbsListView::dispatch_draw(self : AbsListV
 let m_abs_list_view__dispatch_drawable_hotspot_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/AbsListView", b"dispatchDrawableHotspotChanged", b"(FF)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/AbsListView#dispatchDrawableHotspotChanged(float,%20float)>
 pub fn AbsListView::dispatch_drawable_hotspot_changed(self : AbsListView, x : Float, y : Float) -> Unit {
-  let args = m_abs_list_view__dispatch_drawable_hotspot_changed.borrow_args(2)
-  args.set_f32(0, x)
-  args.set_f32(1, y)
-  m_abs_list_view__dispatch_drawable_hotspot_changed.invoke_void(self.0, args)
-  m_abs_list_view__dispatch_drawable_hotspot_changed.release_args()
+  m_abs_list_view__dispatch_drawable_hotspot_changed.invoke_void_f32_f32(self.0, x, y)
 }
 
 let m_abs_list_view__dispatch_set_pressed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/AbsListView", b"dispatchSetPressed", b"(Z)V", false)
@@ -817,11 +813,7 @@ pub fn AbsListView::on_layout(self : AbsListView, changed : Bool, l : Int, t : I
 let m_abs_list_view__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/AbsListView", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/AbsListView#onMeasure(int,%20int)>
 pub fn AbsListView::on_measure(self : AbsListView, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_abs_list_view__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_abs_list_view__on_measure.invoke_void(self.0, args)
-  m_abs_list_view__on_measure.release_args()
+  m_abs_list_view__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_abs_list_view__on_nested_fling : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/AbsListView", b"onNestedFling", b"(Landroid/view/View;FFZ)Z", false)
@@ -887,13 +879,7 @@ let m_abs_list_view__on_provide_content_capture_structure : @JniRuntime.MemberCe
 /// Docs: <https://developer.android.com/reference/android/widget/AbsListView#onProvideContentCaptureStructure(android.view.ViewStructure,%20int)>
 pub fn[T : @AndroidView.IsViewStructure] AbsListView::on_provide_content_capture_structure(self : AbsListView, structure : T, flags : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(30)
-  let args = m_abs_list_view__on_provide_content_capture_structure.borrow_args(2)
-  let held0 = structure.as_view_structure().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_abs_list_view__on_provide_content_capture_structure.invoke_void(self.0, args)
-  m_abs_list_view__on_provide_content_capture_structure.release_args()
-  @JniRuntime.keepalive(held0)
+  m_abs_list_view__on_provide_content_capture_structure.invoke_void_obj_i32(self.0, structure.as_view_structure().as_jobject(), flags)
 }
 pub fn AbsListView::on_provide_content_capture_structure_available() -> Bool {
   @JniRuntime.api_available(30)
@@ -955,13 +941,7 @@ pub fn AbsListView::on_save_instance_state(self : AbsListView) -> @AndroidOs.Par
 let m_abs_list_view__on_size_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/AbsListView", b"onSizeChanged", b"(IIII)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/AbsListView#onSizeChanged(int,%20int,%20int,%20int)>
 pub fn AbsListView::on_size_changed(self : AbsListView, w : Int, h : Int, oldw : Int, oldh : Int) -> Unit {
-  let args = m_abs_list_view__on_size_changed.borrow_args(4)
-  args.set_i32(0, w)
-  args.set_i32(1, h)
-  args.set_i32(2, oldw)
-  args.set_i32(3, oldh)
-  m_abs_list_view__on_size_changed.invoke_void(self.0, args)
-  m_abs_list_view__on_size_changed.release_args()
+  m_abs_list_view__on_size_changed.invoke_void_i32_i32_i32_i32(self.0, w, h, oldw, oldh)
 }
 
 let m_abs_list_view__on_start_nested_scroll : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/AbsListView", b"onStartNestedScroll", b"(Landroid/view/View;Landroid/view/View;I)Z", false)
@@ -1032,11 +1012,7 @@ let m_abs_list_view__point_to_position : @JniRuntime.MemberCell = @JniRuntime.Me
 /// Maps a point to a position in the list.
 /// Docs: <https://developer.android.com/reference/android/widget/AbsListView#pointToPosition(int,%20int)>
 pub fn AbsListView::point_to_position(self : AbsListView, x : Int, y : Int) -> Int {
-  let args = m_abs_list_view__point_to_position.borrow_args(2)
-  args.set_i32(0, x)
-  args.set_i32(1, y)
-  let value = m_abs_list_view__point_to_position.invoke_i32(self.0, args)
-  m_abs_list_view__point_to_position.release_args()
+  let value = m_abs_list_view__point_to_position.invoke_i32_i32_i32(self.0, x, y)
   value
 }
 
@@ -1245,15 +1221,7 @@ pub fn AbsListView::set_scroll_bar_style(self : AbsListView, style : Int) -> Uni
 let m_abs_list_view__set_scroll_indicators : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/AbsListView", b"setScrollIndicators", b"(Landroid/view/View;Landroid/view/View;)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/AbsListView#setScrollIndicators(android.view.View,%20android.view.View)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsView] AbsListView::set_scroll_indicators(self : AbsListView, up : T0, down : T1) -> Unit {
-  let args = m_abs_list_view__set_scroll_indicators.borrow_args(2)
-  let held0 = up.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = down.as_view().as_jobject()
-  args.set_obj(1, held1)
-  m_abs_list_view__set_scroll_indicators.invoke_void(self.0, args)
-  m_abs_list_view__set_scroll_indicators.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_abs_list_view__set_scroll_indicators.invoke_void_obj_obj(self.0, up.as_view().as_jobject(), down.as_view().as_jobject())
 }
 
 let m_abs_list_view__set_scrolling_cache_enabled : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/AbsListView", b"setScrollingCacheEnabled", b"(Z)V", false)
@@ -1279,11 +1247,7 @@ let m_abs_list_view__set_selection_from_top : @JniRuntime.MemberCell = @JniRunti
 /// Sets the selected item and positions the selection y pixels from the top edge of the ListView.
 /// Docs: <https://developer.android.com/reference/android/widget/AbsListView#setSelectionFromTop(int,%20int)>
 pub fn AbsListView::set_selection_from_top(self : AbsListView, position : Int, y : Int) -> Unit {
-  let args = m_abs_list_view__set_selection_from_top.borrow_args(2)
-  args.set_i32(0, position)
-  args.set_i32(1, y)
-  m_abs_list_view__set_selection_from_top.invoke_void(self.0, args)
-  m_abs_list_view__set_selection_from_top.release_args()
+  m_abs_list_view__set_selection_from_top.invoke_void_i32_i32(self.0, position, y)
 }
 
 let m_abs_list_view__set_selector : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/AbsListView", b"setSelector", b"(Landroid/graphics/drawable/Drawable;)V", false)
@@ -1395,11 +1359,7 @@ let m_abs_list_view__smooth_scroll_by : @JniRuntime.MemberCell = @JniRuntime.Mem
 /// Smoothly scroll by distance pixels over duration milliseconds.
 /// Docs: <https://developer.android.com/reference/android/widget/AbsListView#smoothScrollBy(int,%20int)>
 pub fn AbsListView::smooth_scroll_by(self : AbsListView, distance : Int, duration : Int) -> Unit {
-  let args = m_abs_list_view__smooth_scroll_by.borrow_args(2)
-  args.set_i32(0, distance)
-  args.set_i32(1, duration)
-  m_abs_list_view__smooth_scroll_by.invoke_void(self.0, args)
-  m_abs_list_view__smooth_scroll_by.release_args()
+  m_abs_list_view__smooth_scroll_by.invoke_void_i32_i32(self.0, distance, duration)
 }
 
 let m_abs_list_view__smooth_scroll_to_position : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/AbsListView", b"smoothScrollToPosition", b"(I)V", false)
@@ -1413,11 +1373,7 @@ let m_abs_list_view__smooth_scroll_to_position_from_top : @JniRuntime.MemberCell
 /// Smoothly scroll to the specified adapter position.
 /// Docs: <https://developer.android.com/reference/android/widget/AbsListView#smoothScrollToPositionFromTop(int,%20int)>
 pub fn AbsListView::smooth_scroll_to_position_from_top(self : AbsListView, position : Int, offset : Int) -> Unit {
-  let args = m_abs_list_view__smooth_scroll_to_position_from_top.borrow_args(2)
-  args.set_i32(0, position)
-  args.set_i32(1, offset)
-  m_abs_list_view__smooth_scroll_to_position_from_top.invoke_void(self.0, args)
-  m_abs_list_view__smooth_scroll_to_position_from_top.release_args()
+  m_abs_list_view__smooth_scroll_to_position_from_top.invoke_void_i32_i32(self.0, position, offset)
 }
 
 let m_abs_list_view__smooth_scroll_to_position_from_top_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/AbsListView", b"smoothScrollToPositionFromTop", b"(III)V", false)
@@ -1436,11 +1392,7 @@ let m_abs_list_view__smooth_scroll_to_position_int : @JniRuntime.MemberCell = @J
 /// Smoothly scroll to the specified adapter position.
 /// Docs: <https://developer.android.com/reference/android/widget/AbsListView#smoothScrollToPosition(int,%20int)>
 pub fn AbsListView::smooth_scroll_to_position_int(self : AbsListView, position : Int, bound_position : Int) -> Unit {
-  let args = m_abs_list_view__smooth_scroll_to_position_int.borrow_args(2)
-  args.set_i32(0, position)
-  args.set_i32(1, bound_position)
-  m_abs_list_view__smooth_scroll_to_position_int.invoke_void(self.0, args)
-  m_abs_list_view__smooth_scroll_to_position_int.release_args()
+  m_abs_list_view__smooth_scroll_to_position_int.invoke_void_i32_i32(self.0, position, bound_position)
 }
 
 let m_abs_list_view__solid_color : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/AbsListView", b"getSolidColor", b"()I", false)

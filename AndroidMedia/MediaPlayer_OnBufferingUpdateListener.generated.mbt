@@ -61,13 +61,7 @@ let m_media_player_on_buffering_update_listener__on_buffering_update : @JniRunti
 /// Called to update status in buffering a media stream received through progressive HTTP download.
 /// Docs: <https://developer.android.com/reference/android/media/MediaPlayer.OnBufferingUpdateListener#onBufferingUpdate(android.media.MediaPlayer,%20int)>
 pub fn[T : IsMediaPlayer] MediaPlayer_OnBufferingUpdateListener::on_buffering_update(self : MediaPlayer_OnBufferingUpdateListener, mp : T, percent : Int) -> Unit {
-  let args = m_media_player_on_buffering_update_listener__on_buffering_update.borrow_args(2)
-  let held0 = mp.as_media_player().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, percent)
-  m_media_player_on_buffering_update_listener__on_buffering_update.invoke_void(self.0, args)
-  m_media_player_on_buffering_update_listener__on_buffering_update.release_args()
-  @JniRuntime.keepalive(held0)
+  m_media_player_on_buffering_update_listener__on_buffering_update.invoke_void_obj_i32(self.0, mp.as_media_player().as_jobject(), percent)
 }
 
 pub fn[T : @JniRuntime.JavaObject] MediaPlayer_OnBufferingUpdateListener::cast(obj : T) -> MediaPlayer_OnBufferingUpdateListener? {

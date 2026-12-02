@@ -343,11 +343,7 @@ pub fn[T : @AndroidViewAccessibility.IsAccessibilityNodeInfo] MaterialCardView::
 let m_material_card_view__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/card/MaterialCardView", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/com/google/android/material/card/MaterialCardView#onMeasure(int,%20int)>
 pub fn MaterialCardView::on_measure(self : MaterialCardView, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_material_card_view__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_material_card_view__on_measure.invoke_void(self.0, args)
-  m_material_card_view__on_measure.release_args()
+  m_material_card_view__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_material_card_view__progress : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/card/MaterialCardView", b"getProgress", b"()F", false)
@@ -506,13 +502,7 @@ pub fn MaterialCardView::set_clickable(self : MaterialCardView, clickable : Bool
 let m_material_card_view__set_content_padding : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/card/MaterialCardView", b"setContentPadding", b"(IIII)V", false)
 /// Docs: <https://developer.android.com/reference/com/google/android/material/card/MaterialCardView#setContentPadding(int,%20int,%20int,%20int)>
 pub fn MaterialCardView::set_content_padding(self : MaterialCardView, left : Int, top : Int, right : Int, bottom : Int) -> Unit {
-  let args = m_material_card_view__set_content_padding.borrow_args(4)
-  args.set_i32(0, left)
-  args.set_i32(1, top)
-  args.set_i32(2, right)
-  args.set_i32(3, bottom)
-  m_material_card_view__set_content_padding.invoke_void(self.0, args)
-  m_material_card_view__set_content_padding.release_args()
+  m_material_card_view__set_content_padding.invoke_void_i32_i32_i32_i32(self.0, left, top, right, bottom)
 }
 
 let m_material_card_view__set_dragged : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/card/MaterialCardView", b"setDragged", b"(Z)V", false)

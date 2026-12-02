@@ -104,15 +104,7 @@ let m_scroll_capture_callback__on_scroll_capture_search : @JniRuntime.MemberCell
 /// Docs: <https://developer.android.com/reference/android/view/ScrollCaptureCallback#onScrollCaptureSearch(android.os.CancellationSignal,%20java.util.function.Consumer)>
 pub fn[T0 : @AndroidOs.IsCancellationSignal, T1 : @JavaUtilFunction.IsConsumer] ScrollCaptureCallback::on_scroll_capture_search(self : ScrollCaptureCallback, signal : T0, on_ready : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(31)
-  let args = m_scroll_capture_callback__on_scroll_capture_search.borrow_args(2)
-  let held0 = signal.as_cancellation_signal().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = on_ready.as_consumer().as_jobject()
-  args.set_obj(1, held1)
-  m_scroll_capture_callback__on_scroll_capture_search.invoke_void(self.0, args)
-  m_scroll_capture_callback__on_scroll_capture_search.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_scroll_capture_callback__on_scroll_capture_search.invoke_void_obj_obj(self.0, signal.as_cancellation_signal().as_jobject(), on_ready.as_consumer().as_jobject())
 }
 pub fn ScrollCaptureCallback::on_scroll_capture_search_available() -> Bool {
   @JniRuntime.api_available(31)

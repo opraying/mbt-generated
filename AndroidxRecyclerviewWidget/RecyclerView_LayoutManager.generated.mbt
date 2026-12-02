@@ -68,13 +68,7 @@ let m_recycler_view_layout_manager__add_disappearing_view_int : @JniRuntime.Memb
 /// To be called only during `#onLayoutChildren(Recycler, State)` to add a view to the layout that is known to be going away, either because it has been `Adapter#notifyItemRemoved(int) removed`
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.LayoutManager#addDisappearingView(android.view.View,%20int)>
 pub fn[T : @AndroidView.IsView] RecyclerView_LayoutManager::add_disappearing_view_int(self : RecyclerView_LayoutManager, child : T, index : Int) -> Unit {
-  let args = m_recycler_view_layout_manager__add_disappearing_view_int.borrow_args(2)
-  let held0 = child.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, index)
-  m_recycler_view_layout_manager__add_disappearing_view_int.invoke_void(self.0, args)
-  m_recycler_view_layout_manager__add_disappearing_view_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_recycler_view_layout_manager__add_disappearing_view_int.invoke_void_obj_i32(self.0, child.as_view().as_jobject(), index)
 }
 
 let m_recycler_view_layout_manager__add_view : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView$LayoutManager", b"addView", b"(Landroid/view/View;)V", false)
@@ -88,13 +82,7 @@ let m_recycler_view_layout_manager__add_view_int : @JniRuntime.MemberCell = @Jni
 /// Add a view to the currently attached RecyclerView if needed.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.LayoutManager#addView(android.view.View,%20int)>
 pub fn[T : @AndroidView.IsView] RecyclerView_LayoutManager::add_view_int(self : RecyclerView_LayoutManager, child : T, index : Int) -> Unit {
-  let args = m_recycler_view_layout_manager__add_view_int.borrow_args(2)
-  let held0 = child.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, index)
-  m_recycler_view_layout_manager__add_view_int.invoke_void(self.0, args)
-  m_recycler_view_layout_manager__add_view_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_recycler_view_layout_manager__add_view_int.invoke_void_obj_i32(self.0, child.as_view().as_jobject(), index)
 }
 
 let m_recycler_view_layout_manager__assert_in_layout_or_scroll : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView$LayoutManager", b"assertInLayoutOrScroll", b"(Ljava/lang/String;)V", false)
@@ -130,13 +118,7 @@ let m_recycler_view_layout_manager__attach_view_int : @JniRuntime.MemberCell = @
 /// Reattach a previously `#detachView(android.view.View) detached` view.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.LayoutManager#attachView(android.view.View,%20int)>
 pub fn[T : @AndroidView.IsView] RecyclerView_LayoutManager::attach_view_int(self : RecyclerView_LayoutManager, child : T, index : Int) -> Unit {
-  let args = m_recycler_view_layout_manager__attach_view_int.borrow_args(2)
-  let held0 = child.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, index)
-  m_recycler_view_layout_manager__attach_view_int.invoke_void(self.0, args)
-  m_recycler_view_layout_manager__attach_view_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_recycler_view_layout_manager__attach_view_int.invoke_void_obj_i32(self.0, child.as_view().as_jobject(), index)
 }
 
 let m_recycler_view_layout_manager__attach_view_int_layout_params : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView$LayoutManager", b"attachView", b"(Landroid/view/View;ILandroidx/recyclerview/widget/RecyclerView$LayoutParams;)V", false)
@@ -167,15 +149,7 @@ let m_recycler_view_layout_manager__calculate_item_decorations_for_child : @JniR
 /// Calculates the item decor insets applied to the given child and updates the provided Rect instance with the inset values.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.LayoutManager#calculateItemDecorationsForChild(android.view.View,%20android.graphics.Rect)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidGraphics.IsRect] RecyclerView_LayoutManager::calculate_item_decorations_for_child(self : RecyclerView_LayoutManager, child : T0, out_rect : T1) -> Unit {
-  let args = m_recycler_view_layout_manager__calculate_item_decorations_for_child.borrow_args(2)
-  let held0 = child.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = out_rect.as_rect().as_jobject()
-  args.set_obj(1, held1)
-  m_recycler_view_layout_manager__calculate_item_decorations_for_child.invoke_void(self.0, args)
-  m_recycler_view_layout_manager__calculate_item_decorations_for_child.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_recycler_view_layout_manager__calculate_item_decorations_for_child.invoke_void_obj_obj(self.0, child.as_view().as_jobject(), out_rect.as_rect().as_jobject())
 }
 
 let m_recycler_view_layout_manager__can_scroll_horizontally : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView$LayoutManager", b"canScrollHorizontally", b"()Z", false)
@@ -252,13 +226,7 @@ let m_recycler_view_layout_manager__collect_initial_prefetch_positions : @JniRun
 /// Gather all positions from the LayoutManager to be prefetched in preperation for its RecyclerView to come on screen, due to the movement of another, containing RecyclerView.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.LayoutManager#collectInitialPrefetchPositions(int,%20androidx.recyclerview.widget.RecyclerView.LayoutManager.LayoutPrefetchRegistry)>
 pub fn[T : IsRecyclerView_LayoutManager_LayoutPrefetchRegistry] RecyclerView_LayoutManager::collect_initial_prefetch_positions(self : RecyclerView_LayoutManager, adapter_item_count : Int, layout_prefetch_registry : T) -> Unit {
-  let args = m_recycler_view_layout_manager__collect_initial_prefetch_positions.borrow_args(2)
-  args.set_i32(0, adapter_item_count)
-  let held1 = layout_prefetch_registry.as_recycler_view_layout_manager_layout_prefetch_registry().as_jobject()
-  args.set_obj(1, held1)
-  m_recycler_view_layout_manager__collect_initial_prefetch_positions.invoke_void(self.0, args)
-  m_recycler_view_layout_manager__collect_initial_prefetch_positions.release_args()
-  @JniRuntime.keepalive(held1)
+  m_recycler_view_layout_manager__collect_initial_prefetch_positions.invoke_void_i32_obj(self.0, adapter_item_count, layout_prefetch_registry.as_recycler_view_layout_manager_layout_prefetch_registry().as_jobject())
 }
 
 let m_recycler_view_layout_manager__compute_horizontal_scroll_extent : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView$LayoutManager", b"computeHorizontalScrollExtent", b"(Landroidx/recyclerview/widget/RecyclerView$State;)I", false)
@@ -320,28 +288,14 @@ let m_recycler_view_layout_manager__detach_and_scrap_view : @JniRuntime.MemberCe
 /// Detach a child view and add it to a `Recycler Recycler's` scrap heap.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.LayoutManager#detachAndScrapView(android.view.View,%20androidx.recyclerview.widget.RecyclerView.Recycler)>
 pub fn[T0 : @AndroidView.IsView, T1 : IsRecyclerView_Recycler] RecyclerView_LayoutManager::detach_and_scrap_view(self : RecyclerView_LayoutManager, child : T0, recycler : T1) -> Unit {
-  let args = m_recycler_view_layout_manager__detach_and_scrap_view.borrow_args(2)
-  let held0 = child.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = recycler.as_recycler_view_recycler().as_jobject()
-  args.set_obj(1, held1)
-  m_recycler_view_layout_manager__detach_and_scrap_view.invoke_void(self.0, args)
-  m_recycler_view_layout_manager__detach_and_scrap_view.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_recycler_view_layout_manager__detach_and_scrap_view.invoke_void_obj_obj(self.0, child.as_view().as_jobject(), recycler.as_recycler_view_recycler().as_jobject())
 }
 
 let m_recycler_view_layout_manager__detach_and_scrap_view_at : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView$LayoutManager", b"detachAndScrapViewAt", b"(ILandroidx/recyclerview/widget/RecyclerView$Recycler;)V", false)
 /// Detach a child view and add it to a `Recycler Recycler's` scrap heap.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.LayoutManager#detachAndScrapViewAt(int,%20androidx.recyclerview.widget.RecyclerView.Recycler)>
 pub fn[T : IsRecyclerView_Recycler] RecyclerView_LayoutManager::detach_and_scrap_view_at(self : RecyclerView_LayoutManager, index : Int, recycler : T) -> Unit {
-  let args = m_recycler_view_layout_manager__detach_and_scrap_view_at.borrow_args(2)
-  args.set_i32(0, index)
-  let held1 = recycler.as_recycler_view_recycler().as_jobject()
-  args.set_obj(1, held1)
-  m_recycler_view_layout_manager__detach_and_scrap_view_at.invoke_void(self.0, args)
-  m_recycler_view_layout_manager__detach_and_scrap_view_at.release_args()
-  @JniRuntime.keepalive(held1)
+  m_recycler_view_layout_manager__detach_and_scrap_view_at.invoke_void_i32_obj(self.0, index, recycler.as_recycler_view_recycler().as_jobject())
 }
 
 let m_recycler_view_layout_manager__detach_view : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView$LayoutManager", b"detachView", b"(Landroid/view/View;)V", false)
@@ -424,15 +378,7 @@ let m_recycler_view_layout_manager__generate_layout_params_context_attribute_set
 /// Create a LayoutParams object suitable for this LayoutManager from an inflated layout resource.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.LayoutManager#generateLayoutParams(android.content.Context,%20android.util.AttributeSet)>
 pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] RecyclerView_LayoutManager::generate_layout_params_context_attribute_set(self : RecyclerView_LayoutManager, c : T0, attrs : T1) -> RecyclerView_LayoutParams? {
-  let args = m_recycler_view_layout_manager__generate_layout_params_context_attribute_set.borrow_args(2)
-  let held0 = c.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = attrs.as_attribute_set().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_recycler_view_layout_manager__generate_layout_params_context_attribute_set.invoke_obj(self.0, args)
-  m_recycler_view_layout_manager__generate_layout_params_context_attribute_set.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_recycler_view_layout_manager__generate_layout_params_context_attribute_set.invoke_obj_obj_obj(self.0, c.as_context().as_jobject(), attrs.as_attribute_set().as_jobject())
   match value {
     None => None
     Some(obj) => Some(RecyclerView_LayoutParams::from_jobject(obj))
@@ -515,15 +461,7 @@ let m_recycler_view_layout_manager__get_decorated_bounds_with_margins : @JniRunt
 /// Returns the bounds of the view including its decoration and margins.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.LayoutManager#getDecoratedBoundsWithMargins(android.view.View,%20android.graphics.Rect)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidGraphics.IsRect] RecyclerView_LayoutManager::get_decorated_bounds_with_margins(self : RecyclerView_LayoutManager, view : T0, out_bounds : T1) -> Unit {
-  let args = m_recycler_view_layout_manager__get_decorated_bounds_with_margins.borrow_args(2)
-  let held0 = view.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = out_bounds.as_rect().as_jobject()
-  args.set_obj(1, held1)
-  m_recycler_view_layout_manager__get_decorated_bounds_with_margins.invoke_void(self.0, args)
-  m_recycler_view_layout_manager__get_decorated_bounds_with_margins.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_recycler_view_layout_manager__get_decorated_bounds_with_margins.invoke_void_obj_obj(self.0, view.as_view().as_jobject(), out_bounds.as_rect().as_jobject())
 }
 
 let m_recycler_view_layout_manager__get_decorated_left : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView$LayoutManager", b"getDecoratedLeft", b"(Landroid/view/View;)I", false)
@@ -847,28 +785,14 @@ let m_recycler_view_layout_manager__measure_child : @JniRuntime.MemberCell = @Jn
 /// Measure a child view using standard measurement policy, taking the padding of the parent RecyclerView and any added item decorations into account.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.LayoutManager#measureChild(android.view.View,%20int,%20int)>
 pub fn[T : @AndroidView.IsView] RecyclerView_LayoutManager::measure_child(self : RecyclerView_LayoutManager, child : T, width_used : Int, height_used : Int) -> Unit {
-  let args = m_recycler_view_layout_manager__measure_child.borrow_args(3)
-  let held0 = child.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, width_used)
-  args.set_i32(2, height_used)
-  m_recycler_view_layout_manager__measure_child.invoke_void(self.0, args)
-  m_recycler_view_layout_manager__measure_child.release_args()
-  @JniRuntime.keepalive(held0)
+  m_recycler_view_layout_manager__measure_child.invoke_void_obj_i32_i32(self.0, child.as_view().as_jobject(), width_used, height_used)
 }
 
 let m_recycler_view_layout_manager__measure_child_with_margins : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView$LayoutManager", b"measureChildWithMargins", b"(Landroid/view/View;II)V", false)
 /// Measure a child view using standard measurement policy, taking the padding of the parent RecyclerView, any added item decorations and the child margins into account.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.LayoutManager#measureChildWithMargins(android.view.View,%20int,%20int)>
 pub fn[T : @AndroidView.IsView] RecyclerView_LayoutManager::measure_child_with_margins(self : RecyclerView_LayoutManager, child : T, width_used : Int, height_used : Int) -> Unit {
-  let args = m_recycler_view_layout_manager__measure_child_with_margins.borrow_args(3)
-  let held0 = child.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, width_used)
-  args.set_i32(2, height_used)
-  m_recycler_view_layout_manager__measure_child_with_margins.invoke_void(self.0, args)
-  m_recycler_view_layout_manager__measure_child_with_margins.release_args()
-  @JniRuntime.keepalive(held0)
+  m_recycler_view_layout_manager__measure_child_with_margins.invoke_void_obj_i32_i32(self.0, child.as_view().as_jobject(), width_used, height_used)
 }
 
 let m_recycler_view_layout_manager__minimum_height : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView$LayoutManager", b"getMinimumHeight", b"()I", false)
@@ -889,11 +813,7 @@ let m_recycler_view_layout_manager__move_view : @JniRuntime.MemberCell = @JniRun
 /// Moves a View from one position to another.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.LayoutManager#moveView(int,%20int)>
 pub fn RecyclerView_LayoutManager::move_view(self : RecyclerView_LayoutManager, from_index : Int, to_index : Int) -> Unit {
-  let args = m_recycler_view_layout_manager__move_view.borrow_args(2)
-  args.set_i32(0, from_index)
-  args.set_i32(1, to_index)
-  m_recycler_view_layout_manager__move_view.invoke_void(self.0, args)
-  m_recycler_view_layout_manager__move_view.release_args()
+  m_recycler_view_layout_manager__move_view.invoke_void_i32_i32(self.0, from_index, to_index)
 }
 
 let m_recycler_view_layout_manager__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView$LayoutManager", b"<init>", b"()V", false)
@@ -927,21 +847,15 @@ let m_recycler_view_layout_manager__on_adapter_changed : @JniRuntime.MemberCell 
 /// Called if the RecyclerView this LayoutManager is bound to has a different adapter set via `RecyclerView#setAdapter(Adapter)` or `RecyclerView#swapAdapter(Adapter, boolean)`.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.LayoutManager#onAdapterChanged(androidx.recyclerview.widget.RecyclerView.Adapter,%20androidx.recyclerview.widget.RecyclerView.Adapter)>
 pub fn[T0 : IsRecyclerView_Adapter, T1 : IsRecyclerView_Adapter] RecyclerView_LayoutManager::on_adapter_changed(self : RecyclerView_LayoutManager, old_adapter : T0?, new_adapter : T1?) -> Unit {
-  let args = m_recycler_view_layout_manager__on_adapter_changed.borrow_args(2)
   let held0 = match old_adapter {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_recycler_view_adapter().as_jobject()
   }
-  args.set_obj(0, held0)
   let held1 = match new_adapter {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_recycler_view_adapter().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_recycler_view_layout_manager__on_adapter_changed.invoke_void(self.0, args)
-  m_recycler_view_layout_manager__on_adapter_changed.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_recycler_view_layout_manager__on_adapter_changed.invoke_void_obj_obj(self.0, held0, held1)
 }
 
 let m_recycler_view_layout_manager__on_add_focusables : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView$LayoutManager", b"onAddFocusables", b"(Landroidx/recyclerview/widget/RecyclerView;Ljava/util/ArrayList;II)Z", false)
@@ -980,15 +894,7 @@ let m_recycler_view_layout_manager__on_detached_from_window_recycler : @JniRunti
 /// Called when this LayoutManager is detached from its parent RecyclerView or when its parent RecyclerView is detached from its window.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.LayoutManager#onDetachedFromWindow(androidx.recyclerview.widget.RecyclerView,%20androidx.recyclerview.widget.RecyclerView.Recycler)>
 pub fn[T0 : IsRecyclerView, T1 : IsRecyclerView_Recycler] RecyclerView_LayoutManager::on_detached_from_window_recycler(self : RecyclerView_LayoutManager, view : T0, recycler : T1) -> Unit {
-  let args = m_recycler_view_layout_manager__on_detached_from_window_recycler.borrow_args(2)
-  let held0 = view.as_recycler_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = recycler.as_recycler_view_recycler().as_jobject()
-  args.set_obj(1, held1)
-  m_recycler_view_layout_manager__on_detached_from_window_recycler.invoke_void(self.0, args)
-  m_recycler_view_layout_manager__on_detached_from_window_recycler.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_recycler_view_layout_manager__on_detached_from_window_recycler.invoke_void_obj_obj(self.0, view.as_recycler_view().as_jobject(), recycler.as_recycler_view_recycler().as_jobject())
 }
 
 let m_recycler_view_layout_manager__on_focus_search_failed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView$LayoutManager", b"onFocusSearchFailed", b"(Landroid/view/View;ILandroidx/recyclerview/widget/RecyclerView$Recycler;Landroidx/recyclerview/widget/RecyclerView$State;)Landroid/view/View;", false)
@@ -1098,14 +1004,7 @@ let m_recycler_view_layout_manager__on_items_added : @JniRuntime.MemberCell = @J
 /// Called when items have been added to the adapter.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.LayoutManager#onItemsAdded(androidx.recyclerview.widget.RecyclerView,%20int,%20int)>
 pub fn[T : IsRecyclerView] RecyclerView_LayoutManager::on_items_added(self : RecyclerView_LayoutManager, recycler_view : T, position_start : Int, item_count : Int) -> Unit {
-  let args = m_recycler_view_layout_manager__on_items_added.borrow_args(3)
-  let held0 = recycler_view.as_recycler_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, position_start)
-  args.set_i32(2, item_count)
-  m_recycler_view_layout_manager__on_items_added.invoke_void(self.0, args)
-  m_recycler_view_layout_manager__on_items_added.release_args()
-  @JniRuntime.keepalive(held0)
+  m_recycler_view_layout_manager__on_items_added.invoke_void_obj_i32_i32(self.0, recycler_view.as_recycler_view().as_jobject(), position_start, item_count)
 }
 
 let m_recycler_view_layout_manager__on_items_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView$LayoutManager", b"onItemsChanged", b"(Landroidx/recyclerview/widget/RecyclerView;)V", false)
@@ -1134,28 +1033,14 @@ let m_recycler_view_layout_manager__on_items_removed : @JniRuntime.MemberCell = 
 /// Called when items have been removed from the adapter.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.LayoutManager#onItemsRemoved(androidx.recyclerview.widget.RecyclerView,%20int,%20int)>
 pub fn[T : IsRecyclerView] RecyclerView_LayoutManager::on_items_removed(self : RecyclerView_LayoutManager, recycler_view : T, position_start : Int, item_count : Int) -> Unit {
-  let args = m_recycler_view_layout_manager__on_items_removed.borrow_args(3)
-  let held0 = recycler_view.as_recycler_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, position_start)
-  args.set_i32(2, item_count)
-  m_recycler_view_layout_manager__on_items_removed.invoke_void(self.0, args)
-  m_recycler_view_layout_manager__on_items_removed.release_args()
-  @JniRuntime.keepalive(held0)
+  m_recycler_view_layout_manager__on_items_removed.invoke_void_obj_i32_i32(self.0, recycler_view.as_recycler_view().as_jobject(), position_start, item_count)
 }
 
 let m_recycler_view_layout_manager__on_items_updated : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView$LayoutManager", b"onItemsUpdated", b"(Landroidx/recyclerview/widget/RecyclerView;II)V", false)
 /// Called when items have been changed in the adapter.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.LayoutManager#onItemsUpdated(androidx.recyclerview.widget.RecyclerView,%20int,%20int)>
 pub fn[T : IsRecyclerView] RecyclerView_LayoutManager::on_items_updated(self : RecyclerView_LayoutManager, recycler_view : T, position_start : Int, item_count : Int) -> Unit {
-  let args = m_recycler_view_layout_manager__on_items_updated.borrow_args(3)
-  let held0 = recycler_view.as_recycler_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, position_start)
-  args.set_i32(2, item_count)
-  m_recycler_view_layout_manager__on_items_updated.invoke_void(self.0, args)
-  m_recycler_view_layout_manager__on_items_updated.release_args()
-  @JniRuntime.keepalive(held0)
+  m_recycler_view_layout_manager__on_items_updated.invoke_void_obj_i32_i32(self.0, recycler_view.as_recycler_view().as_jobject(), position_start, item_count)
 }
 
 let m_recycler_view_layout_manager__on_items_updated_object : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView$LayoutManager", b"onItemsUpdated", b"(Landroidx/recyclerview/widget/RecyclerView;IILjava/lang/Object;)V", false)
@@ -1182,15 +1067,7 @@ let m_recycler_view_layout_manager__on_layout_children : @JniRuntime.MemberCell 
 /// Lay out all relevant child views from the given adapter.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.LayoutManager#onLayoutChildren(androidx.recyclerview.widget.RecyclerView.Recycler,%20androidx.recyclerview.widget.RecyclerView.State)>
 pub fn[T0 : IsRecyclerView_Recycler, T1 : IsRecyclerView_State] RecyclerView_LayoutManager::on_layout_children(self : RecyclerView_LayoutManager, recycler : T0, state : T1) -> Unit {
-  let args = m_recycler_view_layout_manager__on_layout_children.borrow_args(2)
-  let held0 = recycler.as_recycler_view_recycler().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = state.as_recycler_view_state().as_jobject()
-  args.set_obj(1, held1)
-  m_recycler_view_layout_manager__on_layout_children.invoke_void(self.0, args)
-  m_recycler_view_layout_manager__on_layout_children.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_recycler_view_layout_manager__on_layout_children.invoke_void_obj_obj(self.0, recycler.as_recycler_view_recycler().as_jobject(), state.as_recycler_view_state().as_jobject())
 }
 
 let m_recycler_view_layout_manager__on_layout_completed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView$LayoutManager", b"onLayoutCompleted", b"(Landroidx/recyclerview/widget/RecyclerView$State;)V", false)
@@ -1410,28 +1287,14 @@ let m_recycler_view_layout_manager__remove_and_recycle_view : @JniRuntime.Member
 /// Remove a child view and recycle it using the given Recycler.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.LayoutManager#removeAndRecycleView(android.view.View,%20androidx.recyclerview.widget.RecyclerView.Recycler)>
 pub fn[T0 : @AndroidView.IsView, T1 : IsRecyclerView_Recycler] RecyclerView_LayoutManager::remove_and_recycle_view(self : RecyclerView_LayoutManager, child : T0, recycler : T1) -> Unit {
-  let args = m_recycler_view_layout_manager__remove_and_recycle_view.borrow_args(2)
-  let held0 = child.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = recycler.as_recycler_view_recycler().as_jobject()
-  args.set_obj(1, held1)
-  m_recycler_view_layout_manager__remove_and_recycle_view.invoke_void(self.0, args)
-  m_recycler_view_layout_manager__remove_and_recycle_view.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_recycler_view_layout_manager__remove_and_recycle_view.invoke_void_obj_obj(self.0, child.as_view().as_jobject(), recycler.as_recycler_view_recycler().as_jobject())
 }
 
 let m_recycler_view_layout_manager__remove_and_recycle_view_at : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView$LayoutManager", b"removeAndRecycleViewAt", b"(ILandroidx/recyclerview/widget/RecyclerView$Recycler;)V", false)
 /// Remove a child view and recycle it using the given Recycler.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.LayoutManager#removeAndRecycleViewAt(int,%20androidx.recyclerview.widget.RecyclerView.Recycler)>
 pub fn[T : IsRecyclerView_Recycler] RecyclerView_LayoutManager::remove_and_recycle_view_at(self : RecyclerView_LayoutManager, index : Int, recycler : T) -> Unit {
-  let args = m_recycler_view_layout_manager__remove_and_recycle_view_at.borrow_args(2)
-  args.set_i32(0, index)
-  let held1 = recycler.as_recycler_view_recycler().as_jobject()
-  args.set_obj(1, held1)
-  m_recycler_view_layout_manager__remove_and_recycle_view_at.invoke_void(self.0, args)
-  m_recycler_view_layout_manager__remove_and_recycle_view_at.release_args()
-  @JniRuntime.keepalive(held1)
+  m_recycler_view_layout_manager__remove_and_recycle_view_at.invoke_void_i32_obj(self.0, index, recycler.as_recycler_view_recycler().as_jobject())
 }
 
 let m_recycler_view_layout_manager__remove_callbacks : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView$LayoutManager", b"removeCallbacks", b"(Ljava/lang/Runnable;)Z", false)
@@ -1577,25 +1440,14 @@ let m_recycler_view_layout_manager__set_measured_dimension : @JniRuntime.MemberC
 /// `View#setMeasuredDimension(int, int) Set the measured dimensions` of the host RecyclerView.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.LayoutManager#setMeasuredDimension(int,%20int)>
 pub fn RecyclerView_LayoutManager::set_measured_dimension(self : RecyclerView_LayoutManager, width_size : Int, height_size : Int) -> Unit {
-  let args = m_recycler_view_layout_manager__set_measured_dimension.borrow_args(2)
-  args.set_i32(0, width_size)
-  args.set_i32(1, height_size)
-  m_recycler_view_layout_manager__set_measured_dimension.invoke_void(self.0, args)
-  m_recycler_view_layout_manager__set_measured_dimension.release_args()
+  m_recycler_view_layout_manager__set_measured_dimension.invoke_void_i32_i32(self.0, width_size, height_size)
 }
 
 let m_recycler_view_layout_manager__set_measured_dimension_rect_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView$LayoutManager", b"setMeasuredDimension", b"(Landroid/graphics/Rect;II)V", false)
 /// Sets the measured dimensions from the given bounding box of the children and the measurement specs that were passed into `RecyclerView#onMeasure(int, int)`.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.LayoutManager#setMeasuredDimension(android.graphics.Rect,%20int,%20int)>
 pub fn[T : @AndroidGraphics.IsRect] RecyclerView_LayoutManager::set_measured_dimension_rect_int_int(self : RecyclerView_LayoutManager, children_bounds : T, w_spec : Int, h_spec : Int) -> Unit {
-  let args = m_recycler_view_layout_manager__set_measured_dimension_rect_int_int.borrow_args(3)
-  let held0 = children_bounds.as_rect().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, w_spec)
-  args.set_i32(2, h_spec)
-  m_recycler_view_layout_manager__set_measured_dimension_rect_int_int.invoke_void(self.0, args)
-  m_recycler_view_layout_manager__set_measured_dimension_rect_int_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_recycler_view_layout_manager__set_measured_dimension_rect_int_int.invoke_void_obj_i32_i32(self.0, children_bounds.as_rect().as_jobject(), w_spec, h_spec)
 }
 
 let m_recycler_view_layout_manager__set_measurement_cache_enabled : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView$LayoutManager", b"setMeasurementCacheEnabled", b"(Z)V", false)

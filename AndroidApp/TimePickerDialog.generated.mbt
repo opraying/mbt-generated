@@ -159,13 +159,7 @@ pub fn[T0 : @AndroidContent.IsContext, T2 : IsTimePickerDialog_OnTimeSetListener
 let m_time_picker_dialog__on_click : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/TimePickerDialog", b"onClick", b"(Landroid/content/DialogInterface;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/app/TimePickerDialog#onClick(android.content.DialogInterface,%20int)>
 pub fn[T : @AndroidContent.IsDialogInterface] TimePickerDialog::on_click(self : TimePickerDialog, dialog : T, which : Int) -> Unit {
-  let args = m_time_picker_dialog__on_click.borrow_args(2)
-  let held0 = dialog.as_dialog_interface().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, which)
-  m_time_picker_dialog__on_click.invoke_void(self.0, args)
-  m_time_picker_dialog__on_click.release_args()
-  @JniRuntime.keepalive(held0)
+  m_time_picker_dialog__on_click.invoke_void_obj_i32(self.0, dialog.as_dialog_interface().as_jobject(), which)
 }
 
 let m_time_picker_dialog__on_restore_instance_state : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/TimePickerDialog", b"onRestoreInstanceState", b"(Landroid/os/Bundle;)V", false)
@@ -187,14 +181,7 @@ pub fn TimePickerDialog::on_save_instance_state(self : TimePickerDialog) -> @And
 let m_time_picker_dialog__on_time_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/TimePickerDialog", b"onTimeChanged", b"(Landroid/widget/TimePicker;II)V", false)
 /// Docs: <https://developer.android.com/reference/android/app/TimePickerDialog#onTimeChanged(android.widget.TimePicker,%20int,%20int)>
 pub fn[T : @AndroidWidget.IsTimePicker] TimePickerDialog::on_time_changed(self : TimePickerDialog, view : T, hour_of_day : Int, minute : Int) -> Unit {
-  let args = m_time_picker_dialog__on_time_changed.borrow_args(3)
-  let held0 = view.as_time_picker().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, hour_of_day)
-  args.set_i32(2, minute)
-  m_time_picker_dialog__on_time_changed.invoke_void(self.0, args)
-  m_time_picker_dialog__on_time_changed.release_args()
-  @JniRuntime.keepalive(held0)
+  m_time_picker_dialog__on_time_changed.invoke_void_obj_i32_i32(self.0, view.as_time_picker().as_jobject(), hour_of_day, minute)
 }
 
 let m_time_picker_dialog__show : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/TimePickerDialog", b"show", b"()V", false)
@@ -207,11 +194,7 @@ let m_time_picker_dialog__update_time : @JniRuntime.MemberCell = @JniRuntime.Mem
 /// Sets the current time.
 /// Docs: <https://developer.android.com/reference/android/app/TimePickerDialog#updateTime(int,%20int)>
 pub fn TimePickerDialog::update_time(self : TimePickerDialog, hour_of_day : Int, minute_of_hour : Int) -> Unit {
-  let args = m_time_picker_dialog__update_time.borrow_args(2)
-  args.set_i32(0, hour_of_day)
-  args.set_i32(1, minute_of_hour)
-  m_time_picker_dialog__update_time.invoke_void(self.0, args)
-  m_time_picker_dialog__update_time.release_args()
+  m_time_picker_dialog__update_time.invoke_void_i32_i32(self.0, hour_of_day, minute_of_hour)
 }
 
 pub fn[T : @JniRuntime.JavaObject] TimePickerDialog::cast(obj : T) -> TimePickerDialog? {

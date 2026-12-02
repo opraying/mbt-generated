@@ -61,30 +61,14 @@ let m_menu_item_hover_listener__on_item_hover_enter : @JniRuntime.MemberCell = @
 /// Called when hover enters a menu item.
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/MenuItemHoverListener#onItemHoverEnter(androidx.appcompat.view.menu.MenuBuilder,%20android.view.MenuItem)>
 pub fn[T0 : @AndroidxAppcompatViewMenu.IsMenuBuilder, T1 : @AndroidView.IsMenuItem] MenuItemHoverListener::on_item_hover_enter(self : MenuItemHoverListener, menu : T0, item : T1) -> Unit {
-  let args = m_menu_item_hover_listener__on_item_hover_enter.borrow_args(2)
-  let held0 = menu.as_menu_builder().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = item.as_menu_item().as_jobject()
-  args.set_obj(1, held1)
-  m_menu_item_hover_listener__on_item_hover_enter.invoke_void(self.0, args)
-  m_menu_item_hover_listener__on_item_hover_enter.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_menu_item_hover_listener__on_item_hover_enter.invoke_void_obj_obj(self.0, menu.as_menu_builder().as_jobject(), item.as_menu_item().as_jobject())
 }
 
 let m_menu_item_hover_listener__on_item_hover_exit : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/MenuItemHoverListener", b"onItemHoverExit", b"(Landroidx/appcompat/view/menu/MenuBuilder;Landroid/view/MenuItem;)V", false)
 /// Called when hover exits a menu item.
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/MenuItemHoverListener#onItemHoverExit(androidx.appcompat.view.menu.MenuBuilder,%20android.view.MenuItem)>
 pub fn[T0 : @AndroidxAppcompatViewMenu.IsMenuBuilder, T1 : @AndroidView.IsMenuItem] MenuItemHoverListener::on_item_hover_exit(self : MenuItemHoverListener, menu : T0, item : T1) -> Unit {
-  let args = m_menu_item_hover_listener__on_item_hover_exit.borrow_args(2)
-  let held0 = menu.as_menu_builder().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = item.as_menu_item().as_jobject()
-  args.set_obj(1, held1)
-  m_menu_item_hover_listener__on_item_hover_exit.invoke_void(self.0, args)
-  m_menu_item_hover_listener__on_item_hover_exit.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_menu_item_hover_listener__on_item_hover_exit.invoke_void_obj_obj(self.0, menu.as_menu_builder().as_jobject(), item.as_menu_item().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] MenuItemHoverListener::cast(obj : T) -> MenuItemHoverListener? {

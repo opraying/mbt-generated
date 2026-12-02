@@ -126,13 +126,7 @@ let m_list__add_int_object : @JniRuntime.MemberCell = @JniRuntime.MemberCell::ma
 /// signature: (ITE;)V
 /// Docs: <https://developer.android.com/reference/java/util/List#add(int,%20java.lang.Object)>
 pub fn[E : @JniRuntime.JavaObject] List::add_int_object(self : List[E], index : Int, element : E) -> Unit {
-  let args = m_list__add_int_object.borrow_args(2)
-  args.set_i32(0, index)
-  let held1 = element.as_jobject()
-  args.set_obj(1, held1)
-  m_list__add_int_object.invoke_void(self.0, args)
-  m_list__add_int_object.release_args()
-  @JniRuntime.keepalive(held1)
+  m_list__add_int_object.invoke_void_i32_obj(self.0, index, element.as_jobject())
 }
 
 let m_list__add_last : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/util/List", b"addLast", b"(Ljava/lang/Object;)V", false)
@@ -862,13 +856,7 @@ let m_list__set : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/u
 /// signature: (ITE;)TE;
 /// Docs: <https://developer.android.com/reference/java/util/List#set(int,%20java.lang.Object)>
 pub fn[E : @JniRuntime.JavaObject] List::set(self : List[E], index : Int, element : E) -> E? {
-  let args = m_list__set.borrow_args(2)
-  args.set_i32(0, index)
-  let held1 = element.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_list__set.invoke_obj(self.0, args)
-  m_list__set.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_list__set.invoke_obj_i32_obj(self.0, index, element.as_jobject())
   match value {
     None => None
     Some(obj) => Some(E::from_jobject(obj))
@@ -915,11 +903,7 @@ let m_list__sub_list : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"j
 /// signature: (II)Ljava/util/List<TE;>;
 /// Docs: <https://developer.android.com/reference/java/util/List#subList(int,%20int)>
 pub fn[E] List::sub_list(self : List[E], from_index : Int, to_index : Int) -> List[E] {
-  let args = m_list__sub_list.borrow_args(2)
-  args.set_i32(0, from_index)
-  args.set_i32(1, to_index)
-  let value = m_list__sub_list.invoke_obj(self.0, args)
-  m_list__sub_list.release_args()
+  let value = m_list__sub_list.invoke_obj_i32_i32(self.0, from_index, to_index)
   match value {
     None => {
       @JniRuntime.abort_null()

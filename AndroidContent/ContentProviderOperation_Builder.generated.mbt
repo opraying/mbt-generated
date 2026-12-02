@@ -232,11 +232,7 @@ let m_content_provider_operation_builder__with_selection_back_reference : @JniRu
 /// Configure the given selection argument to be dynamically overwritten using the result of a previous operation.
 /// Docs: <https://developer.android.com/reference/android/content/ContentProviderOperation.Builder#withSelectionBackReference(int,%20int)>
 pub fn ContentProviderOperation_Builder::with_selection_back_reference(self : ContentProviderOperation_Builder, index : Int, from_index : Int) -> ContentProviderOperation_Builder {
-  let args = m_content_provider_operation_builder__with_selection_back_reference.borrow_args(2)
-  args.set_i32(0, index)
-  args.set_i32(1, from_index)
-  let value = m_content_provider_operation_builder__with_selection_back_reference.invoke_obj(self.0, args)
-  m_content_provider_operation_builder__with_selection_back_reference.release_args()
+  let value = m_content_provider_operation_builder__with_selection_back_reference.invoke_obj_i32_i32(self.0, index, from_index)
   match value {
     None => {
       @JniRuntime.abort_null()

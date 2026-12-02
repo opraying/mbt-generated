@@ -1291,13 +1291,7 @@ let m_intent__fill_in : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"
 /// Copy the contents of other in to this object, but only where fields are not defined by this object.
 /// Docs: <https://developer.android.com/reference/android/content/Intent#fillIn(android.content.Intent,%20int)>
 pub fn[T : IsIntent] Intent::fill_in(self : Intent, other : T, flags : Int) -> Int {
-  let args = m_intent__fill_in.borrow_args(2)
-  let held0 = other.as_intent().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  let value = m_intent__fill_in.invoke_i32(self.0, args)
-  m_intent__fill_in.release_args()
-  @JniRuntime.keepalive(held0)
+  let value = m_intent__fill_in.invoke_i32_obj_i32(self.0, other.as_intent().as_jobject(), flags)
   value
 }
 
@@ -2960,15 +2954,7 @@ let m_intent__set_class : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
 /// signature: (Landroid/content/Context;Ljava/lang/Class<*>;)Landroid/content/Intent;
 /// Docs: <https://developer.android.com/reference/android/content/Intent#setClass(android.content.Context,%20java.lang.Class)>
 pub fn[T0 : IsContext, T1 : @JavaLang.IsClass] Intent::set_class(self : Intent, package_context : T0, cls : T1) -> Intent {
-  let args = m_intent__set_class.borrow_args(2)
-  let held0 = package_context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = cls.as_class().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_intent__set_class.invoke_obj(self.0, args)
-  m_intent__set_class.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_intent__set_class.invoke_obj_obj_obj(self.0, package_context.as_context().as_jobject(), cls.as_class().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -3285,13 +3271,7 @@ pub fn Intent::to_uri_string(self : Intent, flags : Int) -> String? {
 let m_intent__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/Intent", b"writeToParcel", b"(Landroid/os/Parcel;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/content/Intent#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] Intent::write_to_parcel(self : Intent, out : T, flags : Int) -> Unit {
-  let args = m_intent__write_to_parcel.borrow_args(2)
-  let held0 = out.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_intent__write_to_parcel.invoke_void(self.0, args)
-  m_intent__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_intent__write_to_parcel.invoke_void_obj_i32(self.0, out.as_parcel().as_jobject(), flags)
 }
 
 pub fn[T : @JniRuntime.JavaObject] Intent::cast(obj : T) -> Intent? {

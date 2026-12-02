@@ -305,11 +305,7 @@ let m_key_protection_builder__set_user_authentication_parameters : @JniRuntime.M
 /// Docs: <https://developer.android.com/reference/android/security/keystore/KeyProtection.Builder#setUserAuthenticationParameters(int,%20int)>
 pub fn KeyProtection_Builder::set_user_authentication_parameters(self : KeyProtection_Builder, timeout : Int, type_ : Int) -> KeyProtection_Builder raise @JniRuntime.JniError {
   @JniRuntime.require_api(30)
-  let args = m_key_protection_builder__set_user_authentication_parameters.borrow_args(2)
-  args.set_i32(0, timeout)
-  args.set_i32(1, type_)
-  let value = m_key_protection_builder__set_user_authentication_parameters.invoke_obj(self.0, args)
-  m_key_protection_builder__set_user_authentication_parameters.release_args()
+  let value = m_key_protection_builder__set_user_authentication_parameters.invoke_obj_i32_i32(self.0, timeout, type_)
   match value {
     None => {
       @JniRuntime.abort_null()

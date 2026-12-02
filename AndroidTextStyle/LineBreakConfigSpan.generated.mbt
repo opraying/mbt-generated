@@ -225,13 +225,7 @@ let m_line_break_config_span__write_to_parcel : @JniRuntime.MemberCell = @JniRun
 /// Docs: <https://developer.android.com/reference/android/text/style/LineBreakConfigSpan#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] LineBreakConfigSpan::write_to_parcel(self : LineBreakConfigSpan, dest : T, flags : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_line_break_config_span__write_to_parcel.borrow_args(2)
-  let held0 = dest.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_line_break_config_span__write_to_parcel.invoke_void(self.0, args)
-  m_line_break_config_span__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_line_break_config_span__write_to_parcel.invoke_void_obj_i32(self.0, dest.as_parcel().as_jobject(), flags)
 }
 pub fn LineBreakConfigSpan::write_to_parcel_available() -> Bool {
   @JniRuntime.api_available(35)

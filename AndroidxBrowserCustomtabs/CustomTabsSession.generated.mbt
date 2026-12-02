@@ -131,15 +131,7 @@ let m_custom_tabs_session__prefetch : @JniRuntime.MemberCell = @JniRuntime.Membe
 /// Request the browser to start navigational prefetch to the page that will be used for future navigations.
 /// Docs: <https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsSession#prefetch(android.net.Uri,%20androidx.browser.customtabs.PrefetchOptions)>
 pub fn[T0 : @AndroidNet.IsUri, T1 : IsPrefetchOptions] CustomTabsSession::prefetch(self : CustomTabsSession, url : T0, options : T1) -> Unit {
-  let args = m_custom_tabs_session__prefetch.borrow_args(2)
-  let held0 = url.as_uri().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = options.as_prefetch_options().as_jobject()
-  args.set_obj(1, held1)
-  m_custom_tabs_session__prefetch.invoke_void(self.0, args)
-  m_custom_tabs_session__prefetch.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_custom_tabs_session__prefetch.invoke_void_obj_obj(self.0, url.as_uri().as_jobject(), options.as_prefetch_options().as_jobject())
 }
 
 let m_custom_tabs_session__prefetch_list_prefetch_options : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/browser/customtabs/CustomTabsSession", b"prefetch", b"(Ljava/util/List;Landroidx/browser/customtabs/PrefetchOptions;)V", false)
@@ -147,15 +139,7 @@ let m_custom_tabs_session__prefetch_list_prefetch_options : @JniRuntime.MemberCe
 /// signature: (Ljava/util/List<Landroid/net/Uri;>;Landroidx/browser/customtabs/PrefetchOptions;)V
 /// Docs: <https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsSession#prefetch(java.util.List,%20androidx.browser.customtabs.PrefetchOptions)>
 pub fn[T0 : @JavaUtil.IsList, T1 : IsPrefetchOptions] CustomTabsSession::prefetch_list_prefetch_options(self : CustomTabsSession, urls : T0, options : T1) -> Unit {
-  let args = m_custom_tabs_session__prefetch_list_prefetch_options.borrow_args(2)
-  let held0 = urls.as_list().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = options.as_prefetch_options().as_jobject()
-  args.set_obj(1, held1)
-  m_custom_tabs_session__prefetch_list_prefetch_options.invoke_void(self.0, args)
-  m_custom_tabs_session__prefetch_list_prefetch_options.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_custom_tabs_session__prefetch_list_prefetch_options.invoke_void_obj_obj(self.0, urls.as_list().as_jobject(), options.as_prefetch_options().as_jobject())
 }
 
 let m_custom_tabs_session__receive_file : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/browser/customtabs/CustomTabsSession", b"receiveFile", b"(Landroid/net/Uri;ILandroid/os/Bundle;)Z", false)

@@ -78,15 +78,7 @@ let m_snap_helper__calculate_distance_to_final_snap : @JniRuntime.MemberCell = @
 /// Override this method to snap to a particular point within the target view or the container view on any axis.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/SnapHelper#calculateDistanceToFinalSnap(androidx.recyclerview.widget.RecyclerView.LayoutManager,%20android.view.View)>
 pub fn[T0 : IsRecyclerView_LayoutManager, T1 : @AndroidView.IsView] SnapHelper::calculate_distance_to_final_snap(self : SnapHelper, layout_manager : T0, target_view : T1) -> @JniRuntime.JIntArray? {
-  let args = m_snap_helper__calculate_distance_to_final_snap.borrow_args(2)
-  let held0 = layout_manager.as_recycler_view_layout_manager().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = target_view.as_view().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_snap_helper__calculate_distance_to_final_snap.invoke_obj(self.0, args)
-  m_snap_helper__calculate_distance_to_final_snap.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_snap_helper__calculate_distance_to_final_snap.invoke_obj_obj_obj(self.0, layout_manager.as_recycler_view_layout_manager().as_jobject(), target_view.as_view().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@JniRuntime.JIntArray::from_jobject(obj))
@@ -97,11 +89,7 @@ let m_snap_helper__calculate_scroll_distance : @JniRuntime.MemberCell = @JniRunt
 /// Calculated the estimated scroll distance in each direction given velocities on both axes.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/SnapHelper#calculateScrollDistance(int,%20int)>
 pub fn SnapHelper::calculate_scroll_distance(self : SnapHelper, velocity_x : Int, velocity_y : Int) -> @JniRuntime.JIntArray? {
-  let args = m_snap_helper__calculate_scroll_distance.borrow_args(2)
-  args.set_i32(0, velocity_x)
-  args.set_i32(1, velocity_y)
-  let value = m_snap_helper__calculate_scroll_distance.invoke_obj(self.0, args)
-  m_snap_helper__calculate_scroll_distance.release_args()
+  let value = m_snap_helper__calculate_scroll_distance.invoke_obj_i32_i32(self.0, velocity_x, velocity_y)
   match value {
     None => None
     Some(obj) => Some(@JniRuntime.JIntArray::from_jobject(obj))

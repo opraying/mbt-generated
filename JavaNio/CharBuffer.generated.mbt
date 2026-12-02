@@ -281,13 +281,7 @@ let m_char_buffer__get_int_array_char : @JniRuntime.MemberCell = @JniRuntime.Mem
 /// Docs: <https://developer.android.com/reference/java/nio/CharBuffer#get(int,%20char[])>
 pub fn CharBuffer::get_int_array_char(self : CharBuffer, index : Int, dst : @JniRuntime.JCharArray) -> CharBuffer? raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_char_buffer__get_int_array_char.borrow_args(2)
-  args.set_i32(0, index)
-  let held1 = dst.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_char_buffer__get_int_array_char.invoke_obj(self.0, args)
-  m_char_buffer__get_int_array_char.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_char_buffer__get_int_array_char.invoke_obj_i32_obj(self.0, index, dst.as_jobject())
   match value {
     None => None
     Some(obj) => Some(CharBuffer::from_jobject(obj))
@@ -481,13 +475,7 @@ let m_char_buffer__put_int_array_char : @JniRuntime.MemberCell = @JniRuntime.Mem
 /// Docs: <https://developer.android.com/reference/java/nio/CharBuffer#put(int,%20char[])>
 pub fn CharBuffer::put_int_array_char(self : CharBuffer, index : Int, src : @JniRuntime.JCharArray) -> CharBuffer? raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_char_buffer__put_int_array_char.borrow_args(2)
-  args.set_i32(0, index)
-  let held1 = src.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_char_buffer__put_int_array_char.invoke_obj(self.0, args)
-  m_char_buffer__put_int_array_char.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_char_buffer__put_int_array_char.invoke_obj_i32_obj(self.0, index, src.as_jobject())
   match value {
     None => None
     Some(obj) => Some(CharBuffer::from_jobject(obj))
@@ -616,11 +604,7 @@ let m_char_buffer__slice_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCe
 /// Docs: <https://developer.android.com/reference/java/nio/CharBuffer#slice(int,%20int)>
 pub fn CharBuffer::slice_int_int(self : CharBuffer, arg0 : Int, arg1 : Int) -> CharBuffer? raise @JniRuntime.JniError {
   @JniRuntime.require_api(34)
-  let args = m_char_buffer__slice_int_int.borrow_args(2)
-  args.set_i32(0, arg0)
-  args.set_i32(1, arg1)
-  let value = m_char_buffer__slice_int_int.invoke_obj(self.0, args)
-  m_char_buffer__slice_int_int.release_args()
+  let value = m_char_buffer__slice_int_int.invoke_obj_i32_i32(self.0, arg0, arg1)
   match value {
     None => None
     Some(obj) => Some(CharBuffer::from_jobject(obj))
@@ -633,11 +617,7 @@ pub fn CharBuffer::slice_int_int_available() -> Bool {
 let m_char_buffer__sub_sequence : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/nio/CharBuffer", b"subSequence", b"(II)Ljava/nio/CharBuffer;", false)
 /// Docs: <https://developer.android.com/reference/java/nio/CharBuffer#subSequence(int,%20int)>
 pub fn CharBuffer::sub_sequence(self : CharBuffer, arg0 : Int, arg1 : Int) -> CharBuffer? {
-  let args = m_char_buffer__sub_sequence.borrow_args(2)
-  args.set_i32(0, arg0)
-  args.set_i32(1, arg1)
-  let value = m_char_buffer__sub_sequence.invoke_obj(self.0, args)
-  m_char_buffer__sub_sequence.release_args()
+  let value = m_char_buffer__sub_sequence.invoke_obj_i32_i32(self.0, arg0, arg1)
   match value {
     None => None
     Some(obj) => Some(CharBuffer::from_jobject(obj))

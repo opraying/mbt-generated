@@ -263,15 +263,7 @@ let m_app_bar_layout_base_behavior__on_save_instance_state : @JniRuntime.MemberC
 /// signature: (Landroidx/coordinatorlayout/widget/CoordinatorLayout;TT;)Landroid/os/Parcelable;
 /// Docs: <https://developer.android.com/reference/com/google/android/material/appbar/AppBarLayout.BaseBehavior#onSaveInstanceState(androidx.coordinatorlayout.widget.CoordinatorLayout,%20com.google.android.material.appbar.AppBarLayout)>
 pub fn[T : @JniRuntime.JavaObject, W : @AndroidxCoordinatorlayoutWidget.IsCoordinatorLayout] AppBarLayout_BaseBehavior::on_save_instance_state(self : AppBarLayout_BaseBehavior[T], parent : W, abl : T) -> @AndroidOs.Parcelable? {
-  let args = m_app_bar_layout_base_behavior__on_save_instance_state.borrow_args(2)
-  let held0 = parent.as_coordinator_layout().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = abl.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_app_bar_layout_base_behavior__on_save_instance_state.invoke_obj(self.0, args)
-  m_app_bar_layout_base_behavior__on_save_instance_state.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_app_bar_layout_base_behavior__on_save_instance_state.invoke_obj_obj_obj(self.0, parent.as_coordinator_layout().as_jobject(), abl.as_jobject())
   match value {
     None => None
     Some(obj) => Some(@AndroidOs.Parcelable::from_jobject(obj))

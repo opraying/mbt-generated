@@ -104,15 +104,7 @@ let m_hex_format__format_hex_appendable_array_byte : @JniRuntime.MemberCell = @J
 /// Docs: <https://developer.android.com/reference/java/util/HexFormat#formatHex(java.lang.Appendable,%20byte[])>
 pub fn[A : @JniRuntime.JavaObject] HexFormat::format_hex_appendable_array_byte(self : HexFormat, out : A, bytes : @JniRuntime.JByteArray) -> A? raise @JniRuntime.JniError {
   @JniRuntime.require_api(34)
-  let args = m_hex_format__format_hex_appendable_array_byte.borrow_args(2)
-  let held0 = out.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = bytes.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_hex_format__format_hex_appendable_array_byte.invoke_obj(self.0, args)
-  m_hex_format__format_hex_appendable_array_byte.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_hex_format__format_hex_appendable_array_byte.invoke_obj_obj_obj(self.0, out.as_jobject(), bytes.as_jobject())
   match value {
     None => None
     Some(obj) => Some(A::from_jobject(obj))

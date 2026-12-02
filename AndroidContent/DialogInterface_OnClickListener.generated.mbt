@@ -61,13 +61,7 @@ let m_dialog_interface_on_click_listener__on_click : @JniRuntime.MemberCell = @J
 /// This method will be invoked when a button in the dialog is clicked.
 /// Docs: <https://developer.android.com/reference/android/content/DialogInterface.OnClickListener#onClick(android.content.DialogInterface,%20int)>
 pub fn[T : IsDialogInterface] DialogInterface_OnClickListener::on_click(self : DialogInterface_OnClickListener, dialog : T, which : Int) -> Unit {
-  let args = m_dialog_interface_on_click_listener__on_click.borrow_args(2)
-  let held0 = dialog.as_dialog_interface().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, which)
-  m_dialog_interface_on_click_listener__on_click.invoke_void(self.0, args)
-  m_dialog_interface_on_click_listener__on_click.release_args()
-  @JniRuntime.keepalive(held0)
+  m_dialog_interface_on_click_listener__on_click.invoke_void_obj_i32(self.0, dialog.as_dialog_interface().as_jobject(), which)
 }
 
 pub fn[T : @JniRuntime.JavaObject] DialogInterface_OnClickListener::cast(obj : T) -> DialogInterface_OnClickListener? {

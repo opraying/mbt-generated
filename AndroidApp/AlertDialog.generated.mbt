@@ -217,73 +217,33 @@ let m_alert_dialog__set_button : @JniRuntime.MemberCell = @JniRuntime.MemberCell
 /// Set a listener to be invoked when button 1 of the dialog is pressed.
 /// Docs: <https://developer.android.com/reference/android/app/AlertDialog#setButton(java.lang.CharSequence,%20android.content.DialogInterface.OnClickListener)>
 pub fn[T0 : @JavaLang.ToCharSequence, T1 : @AndroidContent.IsDialogInterface_OnClickListener] AlertDialog::set_button(self : AlertDialog, text : T0, listener : T1) -> Unit {
-  let args = m_alert_dialog__set_button.borrow_args(2)
-  let held0 = text.to_char_sequence()
-  args.set_obj(0, held0)
-  let held1 = listener.as_dialog_interface_on_click_listener().as_jobject()
-  args.set_obj(1, held1)
-  m_alert_dialog__set_button.invoke_void(self.0, args)
-  m_alert_dialog__set_button.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_alert_dialog__set_button.invoke_void_obj_obj(self.0, text.to_char_sequence(), listener.as_dialog_interface_on_click_listener().as_jobject())
 }
 
 let m_alert_dialog__set_button2 : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/AlertDialog", b"setButton2", b"(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)V", false)
 /// Set a listener to be invoked when button 2 of the dialog is pressed.
 /// Docs: <https://developer.android.com/reference/android/app/AlertDialog#setButton2(java.lang.CharSequence,%20android.content.DialogInterface.OnClickListener)>
 pub fn[T0 : @JavaLang.ToCharSequence, T1 : @AndroidContent.IsDialogInterface_OnClickListener] AlertDialog::set_button2(self : AlertDialog, text : T0, listener : T1) -> Unit {
-  let args = m_alert_dialog__set_button2.borrow_args(2)
-  let held0 = text.to_char_sequence()
-  args.set_obj(0, held0)
-  let held1 = listener.as_dialog_interface_on_click_listener().as_jobject()
-  args.set_obj(1, held1)
-  m_alert_dialog__set_button2.invoke_void(self.0, args)
-  m_alert_dialog__set_button2.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_alert_dialog__set_button2.invoke_void_obj_obj(self.0, text.to_char_sequence(), listener.as_dialog_interface_on_click_listener().as_jobject())
 }
 
 let m_alert_dialog__set_button2_message : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/AlertDialog", b"setButton2", b"(Ljava/lang/CharSequence;Landroid/os/Message;)V", false)
 /// Docs: <https://developer.android.com/reference/android/app/AlertDialog#setButton2(java.lang.CharSequence,%20android.os.Message)>
 pub fn[T0 : @JavaLang.ToCharSequence, T1 : @AndroidOs.IsMessage] AlertDialog::set_button2_message(self : AlertDialog, text : T0, msg : T1) -> Unit {
-  let args = m_alert_dialog__set_button2_message.borrow_args(2)
-  let held0 = text.to_char_sequence()
-  args.set_obj(0, held0)
-  let held1 = msg.as_message().as_jobject()
-  args.set_obj(1, held1)
-  m_alert_dialog__set_button2_message.invoke_void(self.0, args)
-  m_alert_dialog__set_button2_message.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_alert_dialog__set_button2_message.invoke_void_obj_obj(self.0, text.to_char_sequence(), msg.as_message().as_jobject())
 }
 
 let m_alert_dialog__set_button3 : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/AlertDialog", b"setButton3", b"(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)V", false)
 /// Set a listener to be invoked when button 3 of the dialog is pressed.
 /// Docs: <https://developer.android.com/reference/android/app/AlertDialog#setButton3(java.lang.CharSequence,%20android.content.DialogInterface.OnClickListener)>
 pub fn[T0 : @JavaLang.ToCharSequence, T1 : @AndroidContent.IsDialogInterface_OnClickListener] AlertDialog::set_button3(self : AlertDialog, text : T0, listener : T1) -> Unit {
-  let args = m_alert_dialog__set_button3.borrow_args(2)
-  let held0 = text.to_char_sequence()
-  args.set_obj(0, held0)
-  let held1 = listener.as_dialog_interface_on_click_listener().as_jobject()
-  args.set_obj(1, held1)
-  m_alert_dialog__set_button3.invoke_void(self.0, args)
-  m_alert_dialog__set_button3.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_alert_dialog__set_button3.invoke_void_obj_obj(self.0, text.to_char_sequence(), listener.as_dialog_interface_on_click_listener().as_jobject())
 }
 
 let m_alert_dialog__set_button3_message : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/AlertDialog", b"setButton3", b"(Ljava/lang/CharSequence;Landroid/os/Message;)V", false)
 /// Docs: <https://developer.android.com/reference/android/app/AlertDialog#setButton3(java.lang.CharSequence,%20android.os.Message)>
 pub fn[T0 : @JavaLang.ToCharSequence, T1 : @AndroidOs.IsMessage] AlertDialog::set_button3_message(self : AlertDialog, text : T0, msg : T1) -> Unit {
-  let args = m_alert_dialog__set_button3_message.borrow_args(2)
-  let held0 = text.to_char_sequence()
-  args.set_obj(0, held0)
-  let held1 = msg.as_message().as_jobject()
-  args.set_obj(1, held1)
-  m_alert_dialog__set_button3_message.invoke_void(self.0, args)
-  m_alert_dialog__set_button3_message.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_alert_dialog__set_button3_message.invoke_void_obj_obj(self.0, text.to_char_sequence(), msg.as_message().as_jobject())
 }
 
 let m_alert_dialog__set_button_int_char_sequence_message : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/AlertDialog", b"setButton", b"(ILjava/lang/CharSequence;Landroid/os/Message;)V", false)
@@ -321,15 +281,7 @@ pub fn[T1 : @JavaLang.ToCharSequence, T2 : @AndroidContent.IsDialogInterface_OnC
 let m_alert_dialog__set_button_message : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/AlertDialog", b"setButton", b"(Ljava/lang/CharSequence;Landroid/os/Message;)V", false)
 /// Docs: <https://developer.android.com/reference/android/app/AlertDialog#setButton(java.lang.CharSequence,%20android.os.Message)>
 pub fn[T0 : @JavaLang.ToCharSequence, T1 : @AndroidOs.IsMessage] AlertDialog::set_button_message(self : AlertDialog, text : T0, msg : T1) -> Unit {
-  let args = m_alert_dialog__set_button_message.borrow_args(2)
-  let held0 = text.to_char_sequence()
-  args.set_obj(0, held0)
-  let held1 = msg.as_message().as_jobject()
-  args.set_obj(1, held1)
-  m_alert_dialog__set_button_message.invoke_void(self.0, args)
-  m_alert_dialog__set_button_message.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_alert_dialog__set_button_message.invoke_void_obj_obj(self.0, text.to_char_sequence(), msg.as_message().as_jobject())
 }
 
 let m_alert_dialog__set_custom_title : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/AlertDialog", b"setCustomTitle", b"(Landroid/view/View;)V", false)

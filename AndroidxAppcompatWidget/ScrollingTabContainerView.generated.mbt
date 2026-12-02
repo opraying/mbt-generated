@@ -227,11 +227,7 @@ pub fn[T0 : @AndroidWidget.IsAdapterView, T1 : @AndroidView.IsView] ScrollingTab
 let m_scrolling_tab_container_view__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/ScrollingTabContainerView", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/ScrollingTabContainerView#onMeasure(int,%20int)>
 pub fn ScrollingTabContainerView::on_measure(self : ScrollingTabContainerView, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_scrolling_tab_container_view__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_scrolling_tab_container_view__on_measure.invoke_void(self.0, args)
-  m_scrolling_tab_container_view__on_measure.release_args()
+  m_scrolling_tab_container_view__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_scrolling_tab_container_view__on_nothing_selected : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/ScrollingTabContainerView", b"onNothingSelected", b"(Landroid/widget/AdapterView;)V", false)

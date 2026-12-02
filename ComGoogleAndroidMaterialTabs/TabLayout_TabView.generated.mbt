@@ -141,11 +141,7 @@ pub fn[T : @AndroidViewAccessibility.IsAccessibilityNodeInfo] TabLayout_TabView:
 let m_tab_layout_tab_view__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/tabs/TabLayout$TabView", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/com/google/android/material/tabs/TabLayout.TabView#onMeasure(int,%20int)>
 pub fn TabLayout_TabView::on_measure(self : TabLayout_TabView, orig_width_measure_spec : Int, orig_height_measure_spec : Int) -> Unit {
-  let args = m_tab_layout_tab_view__on_measure.borrow_args(2)
-  args.set_i32(0, orig_width_measure_spec)
-  args.set_i32(1, orig_height_measure_spec)
-  m_tab_layout_tab_view__on_measure.invoke_void(self.0, args)
-  m_tab_layout_tab_view__on_measure.release_args()
+  m_tab_layout_tab_view__on_measure.invoke_void_i32_i32(self.0, orig_width_measure_spec, orig_height_measure_spec)
 }
 
 let m_tab_layout_tab_view__perform_click : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/tabs/TabLayout$TabView", b"performClick", b"()Z", false)

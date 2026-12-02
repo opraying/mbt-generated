@@ -292,11 +292,7 @@ let m_calendar__add : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"ja
 /// Adds or subtracts the specified amount of time to the given calendar field, based on the calendar's rules.
 /// Docs: <https://developer.android.com/reference/java/util/Calendar#add(int,%20int)>
 pub fn Calendar::add(self : Calendar, field : Int, amount : Int) -> Unit {
-  let args = m_calendar__add.borrow_args(2)
-  args.set_i32(0, field)
-  args.set_i32(1, amount)
-  m_calendar__add.invoke_void(self.0, args)
-  m_calendar__add.release_args()
+  m_calendar__add.invoke_void_i32_i32(self.0, field, amount)
 }
 
 let m_calendar__after : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/util/Calendar", b"after", b"(Ljava/lang/Object;)Z", false)
@@ -685,11 +681,7 @@ let m_calendar__roll : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"j
 /// Adds the specified (signed) amount to the specified calendar field without changing larger fields.
 /// Docs: <https://developer.android.com/reference/java/util/Calendar#roll(int,%20int)>
 pub fn Calendar::roll(self : Calendar, field : Int, amount : Int) -> Unit {
-  let args = m_calendar__roll.borrow_args(2)
-  args.set_i32(0, field)
-  args.set_i32(1, amount)
-  m_calendar__roll.invoke_void(self.0, args)
-  m_calendar__roll.release_args()
+  m_calendar__roll.invoke_void_i32_i32(self.0, field, amount)
 }
 
 let m_calendar__roll_bool : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/util/Calendar", b"roll", b"(IZ)V", false)
@@ -707,11 +699,7 @@ let m_calendar__set : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"ja
 /// Sets the given calendar field to the given value.
 /// Docs: <https://developer.android.com/reference/java/util/Calendar#set(int,%20int)>
 pub fn Calendar::set(self : Calendar, field : Int, value : Int) -> Unit {
-  let args = m_calendar__set.borrow_args(2)
-  args.set_i32(0, field)
-  args.set_i32(1, value)
-  m_calendar__set.invoke_void(self.0, args)
-  m_calendar__set.release_args()
+  m_calendar__set.invoke_void_i32_i32(self.0, field, value)
 }
 
 let m_calendar__set_first_day_of_week : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/util/Calendar", b"setFirstDayOfWeek", b"(I)V", false)

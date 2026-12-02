@@ -173,11 +173,7 @@ pub fn[T : @JavaLang.ToCharSequence] UnicodeSet::add_all_char_sequence(self : Un
 let m_unicode_set__add_all_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/UnicodeSet", b"addAll", b"(II)Landroid/icu/text/UnicodeSet;", false)
 /// Docs: <https://developer.android.com/reference/android/icu/text/UnicodeSet#addAll(int,%20int)>
 pub fn UnicodeSet::add_all_int_int(self : UnicodeSet, start : Int, end : Int) -> UnicodeSet? {
-  let args = m_unicode_set__add_all_int_int.borrow_args(2)
-  args.set_i32(0, start)
-  args.set_i32(1, end)
-  let value = m_unicode_set__add_all_int_int.invoke_obj(self.0, args)
-  m_unicode_set__add_all_int_int.release_args()
+  let value = m_unicode_set__add_all_int_int.invoke_obj_i32_i32(self.0, start, end)
   match value {
     None => None
     Some(obj) => Some(UnicodeSet::from_jobject(obj))
@@ -219,11 +215,7 @@ pub fn UnicodeSet::add_int(self : UnicodeSet, c : Int) -> UnicodeSet? {
 let m_unicode_set__add_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/UnicodeSet", b"add", b"(II)Landroid/icu/text/UnicodeSet;", false)
 /// Docs: <https://developer.android.com/reference/android/icu/text/UnicodeSet#add(int,%20int)>
 pub fn UnicodeSet::add_int_int(self : UnicodeSet, start : Int, end : Int) -> UnicodeSet? {
-  let args = m_unicode_set__add_int_int.borrow_args(2)
-  args.set_i32(0, start)
-  args.set_i32(1, end)
-  let value = m_unicode_set__add_int_int.invoke_obj(self.0, args)
-  m_unicode_set__add_int_int.release_args()
+  let value = m_unicode_set__add_int_int.invoke_obj_i32_i32(self.0, start, end)
   match value {
     None => None
     Some(obj) => Some(UnicodeSet::from_jobject(obj))
@@ -250,11 +242,7 @@ pub fn[T : IsUnicodeSet] UnicodeSet::add_match_set_to(self : UnicodeSet, to_unio
 let m_unicode_set__apply_int_property_value : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/UnicodeSet", b"applyIntPropertyValue", b"(II)Landroid/icu/text/UnicodeSet;", false)
 /// Docs: <https://developer.android.com/reference/android/icu/text/UnicodeSet#applyIntPropertyValue(int,%20int)>
 pub fn UnicodeSet::apply_int_property_value(self : UnicodeSet, prop : Int, value : Int) -> UnicodeSet? {
-  let args = m_unicode_set__apply_int_property_value.borrow_args(2)
-  args.set_i32(0, prop)
-  args.set_i32(1, value)
-  let value = m_unicode_set__apply_int_property_value.invoke_obj(self.0, args)
-  m_unicode_set__apply_int_property_value.release_args()
+  let value = m_unicode_set__apply_int_property_value.invoke_obj_i32_i32(self.0, prop, value)
   match value {
     None => None
     Some(obj) => Some(UnicodeSet::from_jobject(obj))
@@ -478,11 +466,7 @@ pub fn UnicodeSet::complement_int(self : UnicodeSet, c : Int) -> UnicodeSet? {
 let m_unicode_set__complement_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/UnicodeSet", b"complement", b"(II)Landroid/icu/text/UnicodeSet;", false)
 /// Docs: <https://developer.android.com/reference/android/icu/text/UnicodeSet#complement(int,%20int)>
 pub fn UnicodeSet::complement_int_int(self : UnicodeSet, start : Int, end : Int) -> UnicodeSet? {
-  let args = m_unicode_set__complement_int_int.borrow_args(2)
-  args.set_i32(0, start)
-  args.set_i32(1, end)
-  let value = m_unicode_set__complement_int_int.invoke_obj(self.0, args)
-  m_unicode_set__complement_int_int.release_args()
+  let value = m_unicode_set__complement_int_int.invoke_obj_i32_i32(self.0, start, end)
   match value {
     None => None
     Some(obj) => Some(UnicodeSet::from_jobject(obj))
@@ -1003,11 +987,7 @@ pub fn UnicodeSet::remove_int(self : UnicodeSet, c : Int) -> UnicodeSet? {
 let m_unicode_set__remove_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/UnicodeSet", b"remove", b"(II)Landroid/icu/text/UnicodeSet;", false)
 /// Docs: <https://developer.android.com/reference/android/icu/text/UnicodeSet#remove(int,%20int)>
 pub fn UnicodeSet::remove_int_int(self : UnicodeSet, start : Int, end : Int) -> UnicodeSet? {
-  let args = m_unicode_set__remove_int_int.borrow_args(2)
-  args.set_i32(0, start)
-  args.set_i32(1, end)
-  let value = m_unicode_set__remove_int_int.invoke_obj(self.0, args)
-  m_unicode_set__remove_int_int.release_args()
+  let value = m_unicode_set__remove_int_int.invoke_obj_i32_i32(self.0, start, end)
   match value {
     None => None
     Some(obj) => Some(UnicodeSet::from_jobject(obj))
@@ -1068,11 +1048,7 @@ pub fn UnicodeSet::retain_int(self : UnicodeSet, c : Int) -> UnicodeSet? {
 let m_unicode_set__retain_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/UnicodeSet", b"retain", b"(II)Landroid/icu/text/UnicodeSet;", false)
 /// Docs: <https://developer.android.com/reference/android/icu/text/UnicodeSet#retain(int,%20int)>
 pub fn UnicodeSet::retain_int_int(self : UnicodeSet, start : Int, end : Int) -> UnicodeSet? {
-  let args = m_unicode_set__retain_int_int.borrow_args(2)
-  args.set_i32(0, start)
-  args.set_i32(1, end)
-  let value = m_unicode_set__retain_int_int.invoke_obj(self.0, args)
-  m_unicode_set__retain_int_int.release_args()
+  let value = m_unicode_set__retain_int_int.invoke_obj_i32_i32(self.0, start, end)
   match value {
     None => None
     Some(obj) => Some(UnicodeSet::from_jobject(obj))
@@ -1092,11 +1068,7 @@ pub fn[T : IsUnicodeSet] UnicodeSet::set(self : UnicodeSet, other : T) -> Unicod
 let m_unicode_set__set_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/UnicodeSet", b"set", b"(II)Landroid/icu/text/UnicodeSet;", false)
 /// Docs: <https://developer.android.com/reference/android/icu/text/UnicodeSet#set(int,%20int)>
 pub fn UnicodeSet::set_int_int(self : UnicodeSet, start : Int, end : Int) -> UnicodeSet? {
-  let args = m_unicode_set__set_int_int.borrow_args(2)
-  args.set_i32(0, start)
-  args.set_i32(1, end)
-  let value = m_unicode_set__set_int_int.invoke_obj(self.0, args)
-  m_unicode_set__set_int_int.release_args()
+  let value = m_unicode_set__set_int_int.invoke_obj_i32_i32(self.0, start, end)
   match value {
     None => None
     Some(obj) => Some(UnicodeSet::from_jobject(obj))

@@ -259,13 +259,7 @@ let m_view_structure__set_autofill_id_int : @JniRuntime.MemberCell = @JniRuntime
 /// Sets the `AutofillId` for this virtual node.
 /// Docs: <https://developer.android.com/reference/android/view/ViewStructure#setAutofillId(android.view.autofill.AutofillId,%20int)>
 pub fn[T : @AndroidViewAutofill.IsAutofillId] ViewStructure::set_autofill_id_int(self : ViewStructure, parent_id : T, virtual_id : Int) -> Unit {
-  let args = m_view_structure__set_autofill_id_int.borrow_args(2)
-  let held0 = parent_id.as_autofill_id().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, virtual_id)
-  m_view_structure__set_autofill_id_int.invoke_void(self.0, args)
-  m_view_structure__set_autofill_id_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_view_structure__set_autofill_id_int.invoke_void_obj_i32(self.0, parent_id.as_autofill_id().as_jobject(), virtual_id)
 }
 
 let m_view_structure__set_autofill_options : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/ViewStructure", b"setAutofillOptions", b"([Ljava/lang/CharSequence;)V", false)
@@ -519,15 +513,7 @@ let m_view_structure__set_pending_credential_request : @JniRuntime.MemberCell = 
 /// Docs: <https://developer.android.com/reference/android/view/ViewStructure#setPendingCredentialRequest(android.credentials.GetCredentialRequest,%20android.os.OutcomeReceiver)>
 pub fn[T0 : @AndroidCredentials.IsGetCredentialRequest, T1 : @AndroidOs.IsOutcomeReceiver] ViewStructure::set_pending_credential_request(self : ViewStructure, request : T0, callback : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_view_structure__set_pending_credential_request.borrow_args(2)
-  let held0 = request.as_get_credential_request().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = callback.as_outcome_receiver().as_jobject()
-  args.set_obj(1, held1)
-  m_view_structure__set_pending_credential_request.invoke_void(self.0, args)
-  m_view_structure__set_pending_credential_request.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_view_structure__set_pending_credential_request.invoke_void_obj_obj(self.0, request.as_get_credential_request().as_jobject(), callback.as_outcome_receiver().as_jobject())
 }
 pub fn ViewStructure::set_pending_credential_request_available() -> Bool {
   @JniRuntime.api_available(35)
@@ -583,29 +569,14 @@ let m_view_structure__set_text_int_int : @JniRuntime.MemberCell = @JniRuntime.Me
 /// Like `#setText(CharSequence)` but with an active selection extending from selectionStart through selectionEnd.
 /// Docs: <https://developer.android.com/reference/android/view/ViewStructure#setText(java.lang.CharSequence,%20int,%20int)>
 pub fn[T : @JavaLang.ToCharSequence] ViewStructure::set_text_int_int(self : ViewStructure, text : T, selection_start : Int, selection_end : Int) -> Unit {
-  let args = m_view_structure__set_text_int_int.borrow_args(3)
-  let held0 = text.to_char_sequence()
-  args.set_obj(0, held0)
-  args.set_i32(1, selection_start)
-  args.set_i32(2, selection_end)
-  m_view_structure__set_text_int_int.invoke_void(self.0, args)
-  m_view_structure__set_text_int_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_view_structure__set_text_int_int.invoke_void_obj_i32_i32(self.0, text.to_char_sequence(), selection_start, selection_end)
 }
 
 let m_view_structure__set_text_lines : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/ViewStructure", b"setTextLines", b"([I[I)V", false)
 /// Set line information for test that was previously supplied through `#setText(CharSequence)`.
 /// Docs: <https://developer.android.com/reference/android/view/ViewStructure#setTextLines(int[],%20int[])>
 pub fn ViewStructure::set_text_lines(self : ViewStructure, char_offsets : @JniRuntime.JIntArray, baselines : @JniRuntime.JIntArray) -> Unit {
-  let args = m_view_structure__set_text_lines.borrow_args(2)
-  let held0 = char_offsets.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = baselines.as_jobject()
-  args.set_obj(1, held1)
-  m_view_structure__set_text_lines.invoke_void(self.0, args)
-  m_view_structure__set_text_lines.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_view_structure__set_text_lines.invoke_void_obj_obj(self.0, char_offsets.as_jobject(), baselines.as_jobject())
 }
 
 let m_view_structure__set_text_style : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/ViewStructure", b"setTextStyle", b"(FIII)V", false)

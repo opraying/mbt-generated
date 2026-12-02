@@ -170,11 +170,7 @@ pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] Guideli
 let m_guideline__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/Guideline", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/Guideline#onMeasure(int,%20int)>
 pub fn Guideline::on_measure(self : Guideline, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_guideline__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_guideline__on_measure.invoke_void(self.0, args)
-  m_guideline__on_measure.release_args()
+  m_guideline__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_guideline__set_filter_redundant_calls : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/Guideline", b"setFilterRedundantCalls", b"(Z)V", false)

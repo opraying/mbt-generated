@@ -490,23 +490,13 @@ pub fn[T : @AndroidView.IsKeyEvent] ListView::on_key_up(self : ListView, key_cod
 let m_list_view__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/ListView", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/ListView#onMeasure(int,%20int)>
 pub fn ListView::on_measure(self : ListView, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_list_view__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_list_view__on_measure.invoke_void(self.0, args)
-  m_list_view__on_measure.release_args()
+  m_list_view__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_list_view__on_size_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/ListView", b"onSizeChanged", b"(IIII)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/ListView#onSizeChanged(int,%20int,%20int,%20int)>
 pub fn ListView::on_size_changed(self : ListView, w : Int, h : Int, oldw : Int, oldh : Int) -> Unit {
-  let args = m_list_view__on_size_changed.borrow_args(4)
-  args.set_i32(0, w)
-  args.set_i32(1, h)
-  args.set_i32(2, oldw)
-  args.set_i32(3, oldh)
-  m_list_view__on_size_changed.invoke_void(self.0, args)
-  m_list_view__on_size_changed.release_args()
+  m_list_view__on_size_changed.invoke_void_i32_i32_i32_i32(self.0, w, h, oldw, oldh)
 }
 
 let m_list_view__overscroll_footer : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/ListView", b"getOverscrollFooter", b"()Landroid/graphics/drawable/Drawable;", false)

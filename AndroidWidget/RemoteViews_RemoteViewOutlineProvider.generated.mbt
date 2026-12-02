@@ -69,15 +69,7 @@ let m_remote_views_remote_view_outline_provider__get_outline : @JniRuntime.Membe
 /// Docs: <https://developer.android.com/reference/android/widget/RemoteViews.RemoteViewOutlineProvider#getOutline(android.view.View,%20android.graphics.Outline)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidGraphics.IsOutline] RemoteViews_RemoteViewOutlineProvider::get_outline(self : RemoteViews_RemoteViewOutlineProvider, view : T0, outline : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(31)
-  let args = m_remote_views_remote_view_outline_provider__get_outline.borrow_args(2)
-  let held0 = view.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = outline.as_outline().as_jobject()
-  args.set_obj(1, held1)
-  m_remote_views_remote_view_outline_provider__get_outline.invoke_void(self.0, args)
-  m_remote_views_remote_view_outline_provider__get_outline.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_remote_views_remote_view_outline_provider__get_outline.invoke_void_obj_obj(self.0, view.as_view().as_jobject(), outline.as_outline().as_jobject())
 }
 pub fn RemoteViews_RemoteViewOutlineProvider::get_outline_available() -> Bool {
   @JniRuntime.api_available(31)

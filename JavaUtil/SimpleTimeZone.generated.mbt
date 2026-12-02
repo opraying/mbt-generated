@@ -305,13 +305,7 @@ let m_simple_time_zone__set_end_rule_int : @JniRuntime.MemberCell = @JniRuntime.
 /// Sets the daylight saving time end rule.
 /// Docs: <https://developer.android.com/reference/java/util/SimpleTimeZone#setEndRule(int,%20int,%20int,%20int)>
 pub fn SimpleTimeZone::set_end_rule_int(self : SimpleTimeZone, end_month : Int, end_day : Int, end_day_of_week : Int, end_time : Int) -> Unit {
-  let args = m_simple_time_zone__set_end_rule_int.borrow_args(4)
-  args.set_i32(0, end_month)
-  args.set_i32(1, end_day)
-  args.set_i32(2, end_day_of_week)
-  args.set_i32(3, end_time)
-  m_simple_time_zone__set_end_rule_int.invoke_void(self.0, args)
-  m_simple_time_zone__set_end_rule_int.release_args()
+  m_simple_time_zone__set_end_rule_int.invoke_void_i32_i32_i32_i32(self.0, end_month, end_day, end_day_of_week, end_time)
 }
 
 let m_simple_time_zone__set_end_rule_int_bool : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/util/SimpleTimeZone", b"setEndRule", b"(IIIIZ)V", false)
@@ -351,13 +345,7 @@ let m_simple_time_zone__set_start_rule_int : @JniRuntime.MemberCell = @JniRuntim
 /// Sets the daylight saving time start rule.
 /// Docs: <https://developer.android.com/reference/java/util/SimpleTimeZone#setStartRule(int,%20int,%20int,%20int)>
 pub fn SimpleTimeZone::set_start_rule_int(self : SimpleTimeZone, start_month : Int, start_day : Int, start_day_of_week : Int, start_time : Int) -> Unit {
-  let args = m_simple_time_zone__set_start_rule_int.borrow_args(4)
-  args.set_i32(0, start_month)
-  args.set_i32(1, start_day)
-  args.set_i32(2, start_day_of_week)
-  args.set_i32(3, start_time)
-  m_simple_time_zone__set_start_rule_int.invoke_void(self.0, args)
-  m_simple_time_zone__set_start_rule_int.release_args()
+  m_simple_time_zone__set_start_rule_int.invoke_void_i32_i32_i32_i32(self.0, start_month, start_day, start_day_of_week, start_time)
 }
 
 let m_simple_time_zone__set_start_rule_int_bool : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/util/SimpleTimeZone", b"setStartRule", b"(IIIIZ)V", false)

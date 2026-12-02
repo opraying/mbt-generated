@@ -116,11 +116,7 @@ let m_boring_layout__ellipsized : @JniRuntime.MemberCell = @JniRuntime.MemberCel
 /// Callback for the ellipsizer to report what region it ellipsized.
 /// Docs: <https://developer.android.com/reference/android/text/BoringLayout#ellipsized(int,%20int)>
 pub fn BoringLayout::ellipsized(self : BoringLayout, start : Int, end : Int) -> Unit {
-  let args = m_boring_layout__ellipsized.borrow_args(2)
-  args.set_i32(0, start)
-  args.set_i32(1, end)
-  m_boring_layout__ellipsized.invoke_void(self.0, args)
-  m_boring_layout__ellipsized.release_args()
+  m_boring_layout__ellipsized.invoke_void_i32_i32(self.0, start, end)
 }
 
 let m_boring_layout__ellipsized_width : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/text/BoringLayout", b"getEllipsizedWidth", b"()I", false)

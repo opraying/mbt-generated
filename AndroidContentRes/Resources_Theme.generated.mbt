@@ -204,13 +204,7 @@ let m_resources_theme__obtain_styled_attributes_int_array_int : @JniRuntime.Memb
 /// Return a TypedArray holding the values defined by the style resource resid which are listed in attrs.
 /// Docs: <https://developer.android.com/reference/android/content/res/Resources.Theme#obtainStyledAttributes(int,%20int[])>
 pub fn Resources_Theme::obtain_styled_attributes_int_array_int(self : Resources_Theme, res_id : Int, attrs : @JniRuntime.JIntArray) -> TypedArray {
-  let args = m_resources_theme__obtain_styled_attributes_int_array_int.borrow_args(2)
-  args.set_i32(0, res_id)
-  let held1 = attrs.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_resources_theme__obtain_styled_attributes_int_array_int.invoke_obj(self.0, args)
-  m_resources_theme__obtain_styled_attributes_int_array_int.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_resources_theme__obtain_styled_attributes_int_array_int.invoke_obj_i32_obj(self.0, res_id, attrs.as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()

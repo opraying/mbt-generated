@@ -241,11 +241,7 @@ pub fn InputConnectionWrapper::get_surrounding_text_available() -> Bool {
 let m_input_connection_wrapper__get_text_after_cursor : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/inputmethod/InputConnectionWrapper", b"getTextAfterCursor", b"(II)Ljava/lang/CharSequence;", false)
 /// Docs: <https://developer.android.com/reference/android/view/inputmethod/InputConnectionWrapper#getTextAfterCursor(int,%20int)>
 pub fn InputConnectionWrapper::get_text_after_cursor(self : InputConnectionWrapper, n : Int, flags : Int) -> @JavaLang.CharSequence? {
-  let args = m_input_connection_wrapper__get_text_after_cursor.borrow_args(2)
-  args.set_i32(0, n)
-  args.set_i32(1, flags)
-  let value = m_input_connection_wrapper__get_text_after_cursor.invoke_obj(self.0, args)
-  m_input_connection_wrapper__get_text_after_cursor.release_args()
+  let value = m_input_connection_wrapper__get_text_after_cursor.invoke_obj_i32_i32(self.0, n, flags)
   match value {
     None => None
     Some(obj) => Some(@JavaLang.CharSequence::from_jobject(obj))
@@ -255,11 +251,7 @@ pub fn InputConnectionWrapper::get_text_after_cursor(self : InputConnectionWrapp
 let m_input_connection_wrapper__get_text_before_cursor : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/inputmethod/InputConnectionWrapper", b"getTextBeforeCursor", b"(II)Ljava/lang/CharSequence;", false)
 /// Docs: <https://developer.android.com/reference/android/view/inputmethod/InputConnectionWrapper#getTextBeforeCursor(int,%20int)>
 pub fn InputConnectionWrapper::get_text_before_cursor(self : InputConnectionWrapper, n : Int, flags : Int) -> @JavaLang.CharSequence? {
-  let args = m_input_connection_wrapper__get_text_before_cursor.borrow_args(2)
-  args.set_i32(0, n)
-  args.set_i32(1, flags)
-  let value = m_input_connection_wrapper__get_text_before_cursor.invoke_obj(self.0, args)
-  m_input_connection_wrapper__get_text_before_cursor.release_args()
+  let value = m_input_connection_wrapper__get_text_before_cursor.invoke_obj_i32_i32(self.0, n, flags)
   match value {
     None => None
     Some(obj) => Some(@JavaLang.CharSequence::from_jobject(obj))

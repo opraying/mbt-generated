@@ -69,15 +69,7 @@ let m_localized_number_range_formatter__format_range : @JniRuntime.MemberCell = 
 /// Docs: <https://developer.android.com/reference/android/icu/number/LocalizedNumberRangeFormatter#formatRange(java.lang.Number,%20java.lang.Number)>
 pub fn[T0 : @JavaLang.IsNumber, T1 : @JavaLang.IsNumber] LocalizedNumberRangeFormatter::format_range(self : LocalizedNumberRangeFormatter, first : T0, second : T1) -> FormattedNumberRange? raise @JniRuntime.JniError {
   @JniRuntime.require_api(30)
-  let args = m_localized_number_range_formatter__format_range.borrow_args(2)
-  let held0 = first.as_number().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = second.as_number().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_localized_number_range_formatter__format_range.invoke_obj(self.0, args)
-  m_localized_number_range_formatter__format_range.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_localized_number_range_formatter__format_range.invoke_obj_obj_obj(self.0, first.as_number().as_jobject(), second.as_number().as_jobject())
   match value {
     None => None
     Some(obj) => Some(FormattedNumberRange::from_jobject(obj))
@@ -111,11 +103,7 @@ let m_localized_number_range_formatter__format_range_int_int : @JniRuntime.Membe
 /// Docs: <https://developer.android.com/reference/android/icu/number/LocalizedNumberRangeFormatter#formatRange(int,%20int)>
 pub fn LocalizedNumberRangeFormatter::format_range_int_int(self : LocalizedNumberRangeFormatter, first : Int, second : Int) -> FormattedNumberRange? raise @JniRuntime.JniError {
   @JniRuntime.require_api(30)
-  let args = m_localized_number_range_formatter__format_range_int_int.borrow_args(2)
-  args.set_i32(0, first)
-  args.set_i32(1, second)
-  let value = m_localized_number_range_formatter__format_range_int_int.invoke_obj(self.0, args)
-  m_localized_number_range_formatter__format_range_int_int.release_args()
+  let value = m_localized_number_range_formatter__format_range_int_int.invoke_obj_i32_i32(self.0, first, second)
   match value {
     None => None
     Some(obj) => Some(FormattedNumberRange::from_jobject(obj))

@@ -156,11 +156,7 @@ let m_formatted_number__sub_sequence : @JniRuntime.MemberCell = @JniRuntime.Memb
 /// Docs: <https://developer.android.com/reference/android/icu/number/FormattedNumber#subSequence(int,%20int)>
 pub fn FormattedNumber::sub_sequence(self : FormattedNumber, start : Int, end : Int) -> @JavaLang.CharSequence? raise @JniRuntime.JniError {
   @JniRuntime.require_api(30)
-  let args = m_formatted_number__sub_sequence.borrow_args(2)
-  args.set_i32(0, start)
-  args.set_i32(1, end)
-  let value = m_formatted_number__sub_sequence.invoke_obj(self.0, args)
-  m_formatted_number__sub_sequence.release_args()
+  let value = m_formatted_number__sub_sequence.invoke_obj_i32_i32(self.0, start, end)
   match value {
     None => None
     Some(obj) => Some(@JavaLang.CharSequence::from_jobject(obj))

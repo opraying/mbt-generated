@@ -316,11 +316,7 @@ pub fn SwipeRefreshLayout::dispatch_nested_scroll_int_array_int(self : SwipeRefr
 let m_swipe_refresh_layout__get_child_drawing_order_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/swiperefreshlayout/widget/SwipeRefreshLayout", b"getChildDrawingOrder", b"(II)I", false)
 /// Docs: <https://developer.android.com/reference/androidx/swiperefreshlayout/widget/SwipeRefreshLayout#getChildDrawingOrder(int,%20int)>
 pub fn SwipeRefreshLayout::get_child_drawing_order_int(self : SwipeRefreshLayout, child_count : Int, i : Int) -> Int {
-  let args = m_swipe_refresh_layout__get_child_drawing_order_int.borrow_args(2)
-  args.set_i32(0, child_count)
-  args.set_i32(1, i)
-  let value = m_swipe_refresh_layout__get_child_drawing_order_int.invoke_i32(self.0, args)
-  m_swipe_refresh_layout__get_child_drawing_order_int.release_args()
+  let value = m_swipe_refresh_layout__get_child_drawing_order_int.invoke_i32_i32_i32(self.0, child_count, i)
   value
 }
 
@@ -427,11 +423,7 @@ pub fn SwipeRefreshLayout::on_layout(self : SwipeRefreshLayout, changed : Bool, 
 let m_swipe_refresh_layout__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/swiperefreshlayout/widget/SwipeRefreshLayout", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/swiperefreshlayout/widget/SwipeRefreshLayout#onMeasure(int,%20int)>
 pub fn SwipeRefreshLayout::on_measure(self : SwipeRefreshLayout, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_swipe_refresh_layout__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_swipe_refresh_layout__on_measure.invoke_void(self.0, args)
-  m_swipe_refresh_layout__on_measure.release_args()
+  m_swipe_refresh_layout__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_swipe_refresh_layout__on_nested_fling : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/swiperefreshlayout/widget/SwipeRefreshLayout", b"onNestedFling", b"(Landroid/view/View;FFZ)Z", false)
@@ -638,13 +630,7 @@ pub fn[T : @AndroidView.IsView] SwipeRefreshLayout::on_stop_nested_scroll(self :
 let m_swipe_refresh_layout__on_stop_nested_scroll_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/swiperefreshlayout/widget/SwipeRefreshLayout", b"onStopNestedScroll", b"(Landroid/view/View;I)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/swiperefreshlayout/widget/SwipeRefreshLayout#onStopNestedScroll(android.view.View,%20int)>
 pub fn[T : @AndroidView.IsView] SwipeRefreshLayout::on_stop_nested_scroll_int(self : SwipeRefreshLayout, target : T, type_ : Int) -> Unit {
-  let args = m_swipe_refresh_layout__on_stop_nested_scroll_int.borrow_args(2)
-  let held0 = target.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, type_)
-  m_swipe_refresh_layout__on_stop_nested_scroll_int.invoke_void(self.0, args)
-  m_swipe_refresh_layout__on_stop_nested_scroll_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_swipe_refresh_layout__on_stop_nested_scroll_int.invoke_void_obj_i32(self.0, target.as_view().as_jobject(), type_)
 }
 
 let m_swipe_refresh_layout__on_touch_event : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/swiperefreshlayout/widget/SwipeRefreshLayout", b"onTouchEvent", b"(Landroid/view/MotionEvent;)Z", false)

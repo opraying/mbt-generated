@@ -70,14 +70,7 @@ pub fn Parcel::get_string_creator() -> Parcelable_Creator[@JniRuntime.JObject]? 
 let m_parcel__append_from : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/os/Parcel", b"appendFrom", b"(Landroid/os/Parcel;II)V", false)
 /// Docs: <https://developer.android.com/reference/android/os/Parcel#appendFrom(android.os.Parcel,%20int,%20int)>
 pub fn[T : IsParcel] Parcel::append_from(self : Parcel, parcel : T, offset : Int, length : Int) -> Unit {
-  let args = m_parcel__append_from.borrow_args(3)
-  let held0 = parcel.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, offset)
-  args.set_i32(2, length)
-  m_parcel__append_from.invoke_void(self.0, args)
-  m_parcel__append_from.release_args()
-  @JniRuntime.keepalive(held0)
+  m_parcel__append_from.invoke_void_obj_i32_i32(self.0, parcel.as_parcel().as_jobject(), offset, length)
 }
 
 let m_parcel__create_binder_array : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/os/Parcel", b"createBinderArray", b"()[Landroid/os/IBinder;", false)
@@ -150,15 +143,7 @@ let m_parcel__create_fixed_array : @JniRuntime.MemberCell = @JniRuntime.MemberCe
 /// Docs: <https://developer.android.com/reference/android/os/Parcel#createFixedArray(java.lang.Class,%20int[])>
 pub fn[T : @JniRuntime.JavaObject] Parcel::create_fixed_array(self : Parcel, cls : @JavaLang.Class[T], dimensions : @JniRuntime.JIntArray) -> T? raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_parcel__create_fixed_array.borrow_args(2)
-  let held0 = cls.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = dimensions.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_parcel__create_fixed_array.invoke_obj(self.0, args)
-  m_parcel__create_fixed_array.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_parcel__create_fixed_array.invoke_obj_obj_obj(self.0, cls.as_jobject(), dimensions.as_jobject())
   match value {
     None => None
     Some(obj) => Some(T::from_jobject(obj))
@@ -251,15 +236,7 @@ let m_parcel__create_interface_array : @JniRuntime.MemberCell = @JniRuntime.Memb
 /// Docs: <https://developer.android.com/reference/android/os/Parcel#createInterfaceArray(java.util.function.IntFunction,%20java.util.function.Function)>
 pub fn[T] Parcel::create_interface_array(self : Parcel, new_array : @JavaUtilFunction.IntFunction[@JniRuntime.JObject], as_interface : @JavaUtilFunction.Function[IBinder, T]) -> @JniRuntime.JObjectArray[T]? raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_parcel__create_interface_array.borrow_args(2)
-  let held0 = new_array.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = as_interface.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_parcel__create_interface_array.invoke_obj(self.0, args)
-  m_parcel__create_interface_array.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_parcel__create_interface_array.invoke_obj_obj_obj(self.0, new_array.as_jobject(), as_interface.as_jobject())
   match value {
     None => None
     Some(obj) => Some(@JniRuntime.JObjectArray::from_jobject(obj))
@@ -529,18 +506,11 @@ let m_parcel__read_array_class : @JniRuntime.MemberCell = @JniRuntime.MemberCell
 /// Docs: <https://developer.android.com/reference/android/os/Parcel#readArray(java.lang.ClassLoader,%20java.lang.Class)>
 pub fn[T, W : @JavaLang.IsClassLoader] Parcel::read_array_class(self : Parcel, loader : W?, clazz : @JavaLang.Class[T]) -> @JniRuntime.JObjectArray[T]? raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_parcel__read_array_class.borrow_args(2)
   let held0 = match loader {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_class_loader().as_jobject()
   }
-  args.set_obj(0, held0)
-  let held1 = clazz.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_parcel__read_array_class.invoke_obj(self.0, args)
-  m_parcel__read_array_class.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_parcel__read_array_class.invoke_obj_obj_obj(self.0, held0, clazz.as_jobject())
   match value {
     None => None
     Some(obj) => Some(@JniRuntime.JObjectArray::from_jobject(obj))
@@ -572,18 +542,11 @@ let m_parcel__read_array_list_class : @JniRuntime.MemberCell = @JniRuntime.Membe
 /// Docs: <https://developer.android.com/reference/android/os/Parcel#readArrayList(java.lang.ClassLoader,%20java.lang.Class)>
 pub fn[T0 : @JavaLang.IsClassLoader, T1 : @JavaLang.IsClass] Parcel::read_array_list_class(self : Parcel, loader : T0?, clazz : T1) -> @JavaUtil.ArrayList[@JniRuntime.JObject]? raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_parcel__read_array_list_class.borrow_args(2)
   let held0 = match loader {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_class_loader().as_jobject()
   }
-  args.set_obj(0, held0)
-  let held1 = clazz.as_class().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_parcel__read_array_list_class.invoke_obj(self.0, args)
-  m_parcel__read_array_list_class.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_parcel__read_array_list_class.invoke_obj_obj_obj(self.0, held0, clazz.as_class().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@JavaUtil.ArrayList::from_jobject(obj))
@@ -753,15 +716,7 @@ let m_parcel__read_fixed_array_creator : @JniRuntime.MemberCell = @JniRuntime.Me
 /// Docs: <https://developer.android.com/reference/android/os/Parcel#readFixedArray(java.lang.Object,%20android.os.Parcelable.Creator)>
 pub fn[T : @JniRuntime.JavaObject, W : IsParcelable_Creator] Parcel::read_fixed_array_creator(self : Parcel, val : T, c : W) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_parcel__read_fixed_array_creator.borrow_args(2)
-  let held0 = val.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = c.as_parcelable_creator().as_jobject()
-  args.set_obj(1, held1)
-  m_parcel__read_fixed_array_creator.invoke_void(self.0, args)
-  m_parcel__read_fixed_array_creator.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_parcel__read_fixed_array_creator.invoke_void_obj_obj(self.0, val.as_jobject(), c.as_parcelable_creator().as_jobject())
 }
 pub fn Parcel::read_fixed_array_creator_available() -> Bool {
   @JniRuntime.api_available(33)
@@ -774,15 +729,7 @@ let m_parcel__read_fixed_array_function : @JniRuntime.MemberCell = @JniRuntime.M
 /// Docs: <https://developer.android.com/reference/android/os/Parcel#readFixedArray(java.lang.Object,%20java.util.function.Function)>
 pub fn[T : @JniRuntime.JavaObject, W : @JavaUtilFunction.IsFunction] Parcel::read_fixed_array_function(self : Parcel, val : T, as_interface : W) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_parcel__read_fixed_array_function.borrow_args(2)
-  let held0 = val.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = as_interface.as_function().as_jobject()
-  args.set_obj(1, held1)
-  m_parcel__read_fixed_array_function.invoke_void(self.0, args)
-  m_parcel__read_fixed_array_function.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_parcel__read_fixed_array_function.invoke_void_obj_obj(self.0, val.as_jobject(), as_interface.as_function().as_jobject())
 }
 pub fn Parcel::read_fixed_array_function_available() -> Bool {
   @JniRuntime.api_available(33)
@@ -869,15 +816,7 @@ let m_parcel__read_interface_array : @JniRuntime.MemberCell = @JniRuntime.Member
 /// Docs: <https://developer.android.com/reference/android/os/Parcel#readInterfaceArray(android.os.IInterface[],%20java.util.function.Function)>
 pub fn[W : @JavaUtilFunction.IsFunction] Parcel::read_interface_array(self : Parcel, val : @JniRuntime.JObjectArray[IInterface], as_interface : W) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_parcel__read_interface_array.borrow_args(2)
-  let held0 = val.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = as_interface.as_function().as_jobject()
-  args.set_obj(1, held1)
-  m_parcel__read_interface_array.invoke_void(self.0, args)
-  m_parcel__read_interface_array.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_parcel__read_interface_array.invoke_void_obj_obj(self.0, val.as_jobject(), as_interface.as_function().as_jobject())
 }
 pub fn Parcel::read_interface_array_available() -> Bool {
   @JniRuntime.api_available(33)
@@ -890,15 +829,7 @@ let m_parcel__read_interface_list : @JniRuntime.MemberCell = @JniRuntime.MemberC
 /// Docs: <https://developer.android.com/reference/android/os/Parcel#readInterfaceList(java.util.List,%20java.util.function.Function)>
 pub fn[T0 : @JavaUtil.IsList, T1 : @JavaUtilFunction.IsFunction] Parcel::read_interface_list(self : Parcel, list : T0, as_interface : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_parcel__read_interface_list.borrow_args(2)
-  let held0 = list.as_list().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = as_interface.as_function().as_jobject()
-  args.set_obj(1, held1)
-  m_parcel__read_interface_list.invoke_void(self.0, args)
-  m_parcel__read_interface_list.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_parcel__read_interface_list.invoke_void_obj_obj(self.0, list.as_list().as_jobject(), as_interface.as_function().as_jobject())
 }
 pub fn Parcel::read_interface_list_available() -> Bool {
   @JniRuntime.api_available(33)
@@ -908,18 +839,11 @@ let m_parcel__read_list : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
 /// Read into an existing List object from the parcel at the current dataPosition(), using the given class loader to load any enclosed Parcelables.
 /// Docs: <https://developer.android.com/reference/android/os/Parcel#readList(java.util.List,%20java.lang.ClassLoader)>
 pub fn[T0 : @JavaUtil.IsList, T1 : @JavaLang.IsClassLoader] Parcel::read_list(self : Parcel, out_val : T0, loader : T1?) -> Unit {
-  let args = m_parcel__read_list.borrow_args(2)
-  let held0 = out_val.as_list().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match loader {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_class_loader().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_parcel__read_list.invoke_void(self.0, args)
-  m_parcel__read_list.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_parcel__read_list.invoke_void_obj_obj(self.0, out_val.as_list().as_jobject(), held1)
 }
 
 let m_parcel__read_list_class : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/os/Parcel", b"readList", b"(Ljava/util/List;Ljava/lang/ClassLoader;Ljava/lang/Class;)V", false)
@@ -967,18 +891,11 @@ let m_parcel__read_map : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b
 /// Please use `#readBundle(ClassLoader)` instead (whose data must have been written with `#writeBundle`.
 /// Docs: <https://developer.android.com/reference/android/os/Parcel#readMap(java.util.Map,%20java.lang.ClassLoader)>
 pub fn[T0 : @JavaUtil.IsMap, T1 : @JavaLang.IsClassLoader] Parcel::read_map(self : Parcel, out_val : T0, loader : T1?) -> Unit {
-  let args = m_parcel__read_map.borrow_args(2)
-  let held0 = out_val.as_map().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match loader {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_class_loader().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_parcel__read_map.invoke_void(self.0, args)
-  m_parcel__read_map.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_parcel__read_map.invoke_void_obj_obj(self.0, out_val.as_map().as_jobject(), held1)
 }
 
 let m_parcel__read_map_class_class : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/os/Parcel", b"readMap", b"(Ljava/util/Map;Ljava/lang/ClassLoader;Ljava/lang/Class;Ljava/lang/Class;)V", false)
@@ -1049,18 +966,11 @@ let m_parcel__read_parcelable_array_class : @JniRuntime.MemberCell = @JniRuntime
 /// Docs: <https://developer.android.com/reference/android/os/Parcel#readParcelableArray(java.lang.ClassLoader,%20java.lang.Class)>
 pub fn[T, W : @JavaLang.IsClassLoader] Parcel::read_parcelable_array_class(self : Parcel, loader : W?, clazz : @JavaLang.Class[T]) -> @JniRuntime.JObjectArray[T]? raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_parcel__read_parcelable_array_class.borrow_args(2)
   let held0 = match loader {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_class_loader().as_jobject()
   }
-  args.set_obj(0, held0)
-  let held1 = clazz.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_parcel__read_parcelable_array_class.invoke_obj(self.0, args)
-  m_parcel__read_parcelable_array_class.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_parcel__read_parcelable_array_class.invoke_obj_obj_obj(self.0, held0, clazz.as_jobject())
   match value {
     None => None
     Some(obj) => Some(@JniRuntime.JObjectArray::from_jobject(obj))
@@ -1077,18 +987,11 @@ let m_parcel__read_parcelable_class : @JniRuntime.MemberCell = @JniRuntime.Membe
 /// Docs: <https://developer.android.com/reference/android/os/Parcel#readParcelable(java.lang.ClassLoader,%20java.lang.Class)>
 pub fn[T : @JniRuntime.JavaObject, W : @JavaLang.IsClassLoader] Parcel::read_parcelable_class(self : Parcel, loader : W?, clazz : @JavaLang.Class[T]) -> T? raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_parcel__read_parcelable_class.borrow_args(2)
   let held0 = match loader {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_class_loader().as_jobject()
   }
-  args.set_obj(0, held0)
-  let held1 = clazz.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_parcel__read_parcelable_class.invoke_obj(self.0, args)
-  m_parcel__read_parcelable_class.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_parcel__read_parcelable_class.invoke_obj_obj_obj(self.0, held0, clazz.as_jobject())
   match value {
     None => None
     Some(obj) => Some(T::from_jobject(obj))
@@ -1126,18 +1029,11 @@ let m_parcel__read_parcelable_creator_class : @JniRuntime.MemberCell = @JniRunti
 /// Docs: <https://developer.android.com/reference/android/os/Parcel#readParcelableCreator(java.lang.ClassLoader,%20java.lang.Class)>
 pub fn[T, W : @JavaLang.IsClassLoader] Parcel::read_parcelable_creator_class(self : Parcel, loader : W?, clazz : @JavaLang.Class[T]) -> Parcelable_Creator[T]? raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_parcel__read_parcelable_creator_class.borrow_args(2)
   let held0 = match loader {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_class_loader().as_jobject()
   }
-  args.set_obj(0, held0)
-  let held1 = clazz.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_parcel__read_parcelable_creator_class.invoke_obj(self.0, args)
-  m_parcel__read_parcelable_creator_class.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_parcel__read_parcelable_creator_class.invoke_obj_obj_obj(self.0, held0, clazz.as_jobject())
   match value {
     None => None
     Some(obj) => Some(Parcelable_Creator::from_jobject(obj))
@@ -1154,18 +1050,11 @@ let m_parcel__read_parcelable_list : @JniRuntime.MemberCell = @JniRuntime.Member
 /// Docs: <https://developer.android.com/reference/android/os/Parcel#readParcelableList(java.util.List,%20java.lang.ClassLoader)>
 pub fn[T, W : @JavaLang.IsClassLoader] Parcel::read_parcelable_list(self : Parcel, list : @JavaUtil.List[T], cl : W?) -> @JavaUtil.List[T] raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_parcel__read_parcelable_list.borrow_args(2)
-  let held0 = list.as_jobject()
-  args.set_obj(0, held0)
   let held1 = match cl {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_class_loader().as_jobject()
   }
-  args.set_obj(1, held1)
-  let value = m_parcel__read_parcelable_list.invoke_obj(self.0, args)
-  m_parcel__read_parcelable_list.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_parcel__read_parcelable_list.invoke_obj_obj_obj(self.0, list.as_jobject(), held1)
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -1256,18 +1145,11 @@ let m_parcel__read_serializable_class_loader_class : @JniRuntime.MemberCell = @J
 /// Docs: <https://developer.android.com/reference/android/os/Parcel#readSerializable(java.lang.ClassLoader,%20java.lang.Class)>
 pub fn[T : @JniRuntime.JavaObject, W : @JavaLang.IsClassLoader] Parcel::read_serializable_class_loader_class(self : Parcel, loader : W?, clazz : @JavaLang.Class[T]) -> T? raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_parcel__read_serializable_class_loader_class.borrow_args(2)
   let held0 = match loader {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_class_loader().as_jobject()
   }
-  args.set_obj(0, held0)
-  let held1 = clazz.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_parcel__read_serializable_class_loader_class.invoke_obj(self.0, args)
-  m_parcel__read_serializable_class_loader_class.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_parcel__read_serializable_class_loader_class.invoke_obj_obj_obj(self.0, held0, clazz.as_jobject())
   match value {
     None => None
     Some(obj) => Some(T::from_jobject(obj))
@@ -1328,18 +1210,11 @@ let m_parcel__read_sparse_array_class : @JniRuntime.MemberCell = @JniRuntime.Mem
 /// Docs: <https://developer.android.com/reference/android/os/Parcel#readSparseArray(java.lang.ClassLoader,%20java.lang.Class)>
 pub fn[T0 : @JavaLang.IsClassLoader, T1 : @JavaLang.IsClass] Parcel::read_sparse_array_class(self : Parcel, loader : T0?, clazz : T1) -> @AndroidUtil.SparseArray[@JniRuntime.JObject]? raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_parcel__read_sparse_array_class.borrow_args(2)
   let held0 = match loader {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_class_loader().as_jobject()
   }
-  args.set_obj(0, held0)
-  let held1 = clazz.as_class().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_parcel__read_sparse_array_class.invoke_obj(self.0, args)
-  m_parcel__read_sparse_array_class.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_parcel__read_sparse_array_class.invoke_obj_obj_obj(self.0, held0, clazz.as_class().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@AndroidUtil.SparseArray::from_jobject(obj))
@@ -1397,15 +1272,7 @@ let m_parcel__read_typed_array : @JniRuntime.MemberCell = @JniRuntime.MemberCell
 /// signature: <T:Ljava/lang/Object;>([TT;Landroid/os/Parcelable$Creator<TT;>;)V
 /// Docs: <https://developer.android.com/reference/android/os/Parcel#readTypedArray(java.lang.Object[],%20android.os.Parcelable.Creator)>
 pub fn[W : IsParcelable_Creator] Parcel::read_typed_array(self : Parcel, val : @JniRuntime.JObjectArray[@JavaLang.Object], c : W) -> Unit {
-  let args = m_parcel__read_typed_array.borrow_args(2)
-  let held0 = val.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = c.as_parcelable_creator().as_jobject()
-  args.set_obj(1, held1)
-  m_parcel__read_typed_array.invoke_void(self.0, args)
-  m_parcel__read_typed_array.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_parcel__read_typed_array.invoke_void_obj_obj(self.0, val.as_jobject(), c.as_parcelable_creator().as_jobject())
 }
 
 let m_parcel__read_typed_list : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/os/Parcel", b"readTypedList", b"(Ljava/util/List;Landroid/os/Parcelable$Creator;)V", false)
@@ -1413,15 +1280,7 @@ let m_parcel__read_typed_list : @JniRuntime.MemberCell = @JniRuntime.MemberCell:
 /// signature: <T:Ljava/lang/Object;>(Ljava/util/List<TT;>;Landroid/os/Parcelable$Creator<TT;>;)V
 /// Docs: <https://developer.android.com/reference/android/os/Parcel#readTypedList(java.util.List,%20android.os.Parcelable.Creator)>
 pub fn[T0 : @JavaUtil.IsList, T1 : IsParcelable_Creator] Parcel::read_typed_list(self : Parcel, list : T0, c : T1) -> Unit {
-  let args = m_parcel__read_typed_list.borrow_args(2)
-  let held0 = list.as_list().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = c.as_parcelable_creator().as_jobject()
-  args.set_obj(1, held1)
-  m_parcel__read_typed_list.invoke_void(self.0, args)
-  m_parcel__read_typed_list.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_parcel__read_typed_list.invoke_void_obj_obj(self.0, list.as_list().as_jobject(), c.as_parcelable_creator().as_jobject())
 }
 
 let m_parcel__read_typed_object : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/os/Parcel", b"readTypedObject", b"(Landroid/os/Parcelable$Creator;)Ljava/lang/Object;", false)
@@ -1495,14 +1354,7 @@ let m_parcel__unmarshall : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make
 /// Fills the raw bytes of this Parcel with the supplied data.
 /// Docs: <https://developer.android.com/reference/android/os/Parcel#unmarshall(byte[],%20int,%20int)>
 pub fn Parcel::unmarshall(self : Parcel, data : @JniRuntime.JByteArray, offset : Int, length : Int) -> Unit {
-  let args = m_parcel__unmarshall.borrow_args(3)
-  let held0 = data.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, offset)
-  args.set_i32(2, length)
-  m_parcel__unmarshall.invoke_void(self.0, args)
-  m_parcel__unmarshall.release_args()
-  @JniRuntime.keepalive(held0)
+  m_parcel__unmarshall.invoke_void_obj_i32_i32(self.0, data.as_jobject(), offset, length)
 }
 
 let m_parcel__write_array : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/os/Parcel", b"writeArray", b"([Ljava/lang/Object;)V", false)
@@ -1560,17 +1412,11 @@ let m_parcel__write_blob_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCe
 /// Docs: <https://developer.android.com/reference/android/os/Parcel#writeBlob(byte[],%20int,%20int)>
 pub fn Parcel::write_blob_int_int(self : Parcel, b : @JniRuntime.JByteArray?, offset : Int, len : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_parcel__write_blob_int_int.borrow_args(3)
   let held0 = match b {
     None => @JniRuntime.null_object()
     Some(arr) => arr.as_jobject()
   }
-  args.set_obj(0, held0)
-  args.set_i32(1, offset)
-  args.set_i32(2, len)
-  m_parcel__write_blob_int_int.invoke_void(self.0, args)
-  m_parcel__write_blob_int_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_parcel__write_blob_int_int.invoke_void_obj_i32_i32(self.0, held0, offset, len)
 }
 pub fn Parcel::write_blob_int_int_available() -> Bool {
   @JniRuntime.api_available(33)
@@ -1634,17 +1480,11 @@ let m_parcel__write_byte_array_int_int : @JniRuntime.MemberCell = @JniRuntime.Me
 /// Write a byte array into the parcel at the current `#dataPosition`, growing `#dataCapacity` if needed.
 /// Docs: <https://developer.android.com/reference/android/os/Parcel#writeByteArray(byte[],%20int,%20int)>
 pub fn Parcel::write_byte_array_int_int(self : Parcel, b : @JniRuntime.JByteArray?, offset : Int, len : Int) -> Unit {
-  let args = m_parcel__write_byte_array_int_int.borrow_args(3)
   let held0 = match b {
     None => @JniRuntime.null_object()
     Some(arr) => arr.as_jobject()
   }
-  args.set_obj(0, held0)
-  args.set_i32(1, offset)
-  args.set_i32(2, len)
-  m_parcel__write_byte_array_int_int.invoke_void(self.0, args)
-  m_parcel__write_byte_array_int_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_parcel__write_byte_array_int_int.invoke_void_obj_i32_i32(self.0, held0, offset, len)
 }
 
 let m_parcel__write_char_array : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/os/Parcel", b"writeCharArray", b"([C)V", false)
@@ -1842,16 +1682,11 @@ let m_parcel__write_parcelable : @JniRuntime.MemberCell = @JniRuntime.MemberCell
 /// Flatten the name of the class of the Parcelable and its contents into the parcel.
 /// Docs: <https://developer.android.com/reference/android/os/Parcel#writeParcelable(android.os.Parcelable,%20int)>
 pub fn[T : IsParcelable] Parcel::write_parcelable(self : Parcel, p : T?, parcelable_flags : Int) -> Unit {
-  let args = m_parcel__write_parcelable.borrow_args(2)
   let held0 = match p {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_parcelable().as_jobject()
   }
-  args.set_obj(0, held0)
-  args.set_i32(1, parcelable_flags)
-  m_parcel__write_parcelable.invoke_void(self.0, args)
-  m_parcel__write_parcelable.release_args()
-  @JniRuntime.keepalive(held0)
+  m_parcel__write_parcelable.invoke_void_obj_i32(self.0, held0, parcelable_flags)
 }
 
 let m_parcel__write_parcelable_array : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/os/Parcel", b"writeParcelableArray", b"([Landroid/os/Parcelable;I)V", false)
@@ -1859,16 +1694,11 @@ let m_parcel__write_parcelable_array : @JniRuntime.MemberCell = @JniRuntime.Memb
 /// signature: <T::Landroid/os/Parcelable;>([TT;I)V
 /// Docs: <https://developer.android.com/reference/android/os/Parcel#writeParcelableArray(android.os.Parcelable[],%20int)>
 pub fn Parcel::write_parcelable_array(self : Parcel, value : @JniRuntime.JObjectArray[Parcelable]?, parcelable_flags : Int) -> Unit {
-  let args = m_parcel__write_parcelable_array.borrow_args(2)
   let held0 = match value {
     None => @JniRuntime.null_object()
     Some(arr) => arr.as_jobject()
   }
-  args.set_obj(0, held0)
-  args.set_i32(1, parcelable_flags)
-  m_parcel__write_parcelable_array.invoke_void(self.0, args)
-  m_parcel__write_parcelable_array.release_args()
-  @JniRuntime.keepalive(held0)
+  m_parcel__write_parcelable_array.invoke_void_obj_i32(self.0, held0, parcelable_flags)
 }
 
 let m_parcel__write_parcelable_creator : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/os/Parcel", b"writeParcelableCreator", b"(Landroid/os/Parcelable;)V", false)
@@ -1890,16 +1720,11 @@ let m_parcel__write_parcelable_list : @JniRuntime.MemberCell = @JniRuntime.Membe
 /// Docs: <https://developer.android.com/reference/android/os/Parcel#writeParcelableList(java.util.List,%20int)>
 pub fn[W : @JavaUtil.IsList] Parcel::write_parcelable_list(self : Parcel, val : W?, flags : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_parcel__write_parcelable_list.borrow_args(2)
   let held0 = match val {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_list().as_jobject()
   }
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_parcel__write_parcelable_list.invoke_void(self.0, args)
-  m_parcel__write_parcelable_list.release_args()
-  @JniRuntime.keepalive(held0)
+  m_parcel__write_parcelable_list.invoke_void_obj_i32(self.0, held0, flags)
 }
 pub fn Parcel::write_parcelable_list_available() -> Bool {
   @JniRuntime.api_available(29)
@@ -2015,16 +1840,11 @@ let m_parcel__write_typed_array : @JniRuntime.MemberCell = @JniRuntime.MemberCel
 /// signature: <T::Landroid/os/Parcelable;>([TT;I)V
 /// Docs: <https://developer.android.com/reference/android/os/Parcel#writeTypedArray(android.os.Parcelable[],%20int)>
 pub fn Parcel::write_typed_array(self : Parcel, val : @JniRuntime.JObjectArray[Parcelable]?, parcelable_flags : Int) -> Unit {
-  let args = m_parcel__write_typed_array.borrow_args(2)
   let held0 = match val {
     None => @JniRuntime.null_object()
     Some(arr) => arr.as_jobject()
   }
-  args.set_obj(0, held0)
-  args.set_i32(1, parcelable_flags)
-  m_parcel__write_typed_array.invoke_void(self.0, args)
-  m_parcel__write_typed_array.release_args()
-  @JniRuntime.keepalive(held0)
+  m_parcel__write_typed_array.invoke_void_obj_i32(self.0, held0, parcelable_flags)
 }
 
 let m_parcel__write_typed_array_map : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/os/Parcel", b"writeTypedArrayMap", b"(Landroid/util/ArrayMap;I)V", false)
@@ -2034,16 +1854,11 @@ let m_parcel__write_typed_array_map : @JniRuntime.MemberCell = @JniRuntime.Membe
 /// Docs: <https://developer.android.com/reference/android/os/Parcel#writeTypedArrayMap(android.util.ArrayMap,%20int)>
 pub fn[W : @AndroidUtil.IsArrayMap] Parcel::write_typed_array_map(self : Parcel, val : W?, parcelable_flags : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_parcel__write_typed_array_map.borrow_args(2)
   let held0 = match val {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_array_map().as_jobject()
   }
-  args.set_obj(0, held0)
-  args.set_i32(1, parcelable_flags)
-  m_parcel__write_typed_array_map.invoke_void(self.0, args)
-  m_parcel__write_typed_array_map.release_args()
-  @JniRuntime.keepalive(held0)
+  m_parcel__write_typed_array_map.invoke_void_obj_i32(self.0, held0, parcelable_flags)
 }
 pub fn Parcel::write_typed_array_map_available() -> Bool {
   @JniRuntime.api_available(29)
@@ -2068,16 +1883,11 @@ let m_parcel__write_typed_list_int : @JniRuntime.MemberCell = @JniRuntime.Member
 /// Docs: <https://developer.android.com/reference/android/os/Parcel#writeTypedList(java.util.List,%20int)>
 pub fn[W : @JavaUtil.IsList] Parcel::write_typed_list_int(self : Parcel, val : W?, parcelable_flags : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(34)
-  let args = m_parcel__write_typed_list_int.borrow_args(2)
   let held0 = match val {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_list().as_jobject()
   }
-  args.set_obj(0, held0)
-  args.set_i32(1, parcelable_flags)
-  m_parcel__write_typed_list_int.invoke_void(self.0, args)
-  m_parcel__write_typed_list_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_parcel__write_typed_list_int.invoke_void_obj_i32(self.0, held0, parcelable_flags)
 }
 pub fn Parcel::write_typed_list_int_available() -> Bool {
   @JniRuntime.api_available(34)
@@ -2088,16 +1898,11 @@ let m_parcel__write_typed_object : @JniRuntime.MemberCell = @JniRuntime.MemberCe
 /// signature: <T::Landroid/os/Parcelable;>(TT;I)V
 /// Docs: <https://developer.android.com/reference/android/os/Parcel#writeTypedObject(android.os.Parcelable,%20int)>
 pub fn[T : @JniRuntime.JavaObject] Parcel::write_typed_object(self : Parcel, val : T?, parcelable_flags : Int) -> Unit {
-  let args = m_parcel__write_typed_object.borrow_args(2)
   let held0 = match val {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_jobject()
   }
-  args.set_obj(0, held0)
-  args.set_i32(1, parcelable_flags)
-  m_parcel__write_typed_object.invoke_void(self.0, args)
-  m_parcel__write_typed_object.release_args()
-  @JniRuntime.keepalive(held0)
+  m_parcel__write_typed_object.invoke_void_obj_i32(self.0, held0, parcelable_flags)
 }
 
 let m_parcel__write_typed_sparse_array : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/os/Parcel", b"writeTypedSparseArray", b"(Landroid/util/SparseArray;I)V", false)
@@ -2107,16 +1912,11 @@ let m_parcel__write_typed_sparse_array : @JniRuntime.MemberCell = @JniRuntime.Me
 /// Docs: <https://developer.android.com/reference/android/os/Parcel#writeTypedSparseArray(android.util.SparseArray,%20int)>
 pub fn[W : @AndroidUtil.IsSparseArray] Parcel::write_typed_sparse_array(self : Parcel, val : W?, parcelable_flags : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_parcel__write_typed_sparse_array.borrow_args(2)
   let held0 = match val {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_sparse_array().as_jobject()
   }
-  args.set_obj(0, held0)
-  args.set_i32(1, parcelable_flags)
-  m_parcel__write_typed_sparse_array.invoke_void(self.0, args)
-  m_parcel__write_typed_sparse_array.release_args()
-  @JniRuntime.keepalive(held0)
+  m_parcel__write_typed_sparse_array.invoke_void_obj_i32(self.0, held0, parcelable_flags)
 }
 pub fn Parcel::write_typed_sparse_array_available() -> Bool {
   @JniRuntime.api_available(29)

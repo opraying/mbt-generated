@@ -202,11 +202,7 @@ pub fn[T : @AndroidGraphics.IsCanvas] MediaRouteButton::on_draw(self : MediaRout
 let m_media_route_button__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/MediaRouteButton", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/app/MediaRouteButton#onMeasure(int,%20int)>
 pub fn MediaRouteButton::on_measure(self : MediaRouteButton, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_media_route_button__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_media_route_button__on_measure.invoke_void(self.0, args)
-  m_media_route_button__on_measure.release_args()
+  m_media_route_button__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_media_route_button__perform_click : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/MediaRouteButton", b"performClick", b"()Z", false)

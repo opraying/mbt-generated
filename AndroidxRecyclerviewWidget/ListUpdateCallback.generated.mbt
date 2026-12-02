@@ -78,33 +78,21 @@ let m_list_update_callback__on_inserted : @JniRuntime.MemberCell = @JniRuntime.M
 /// Called when `count` number of items are inserted at the given position.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/ListUpdateCallback#onInserted(int,%20int)>
 pub fn ListUpdateCallback::on_inserted(self : ListUpdateCallback, position : Int, count : Int) -> Unit {
-  let args = m_list_update_callback__on_inserted.borrow_args(2)
-  args.set_i32(0, position)
-  args.set_i32(1, count)
-  m_list_update_callback__on_inserted.invoke_void(self.0, args)
-  m_list_update_callback__on_inserted.release_args()
+  m_list_update_callback__on_inserted.invoke_void_i32_i32(self.0, position, count)
 }
 
 let m_list_update_callback__on_moved : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/ListUpdateCallback", b"onMoved", b"(II)V", false)
 /// Called when an item changes its position in the list.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/ListUpdateCallback#onMoved(int,%20int)>
 pub fn ListUpdateCallback::on_moved(self : ListUpdateCallback, from_position : Int, to_position : Int) -> Unit {
-  let args = m_list_update_callback__on_moved.borrow_args(2)
-  args.set_i32(0, from_position)
-  args.set_i32(1, to_position)
-  m_list_update_callback__on_moved.invoke_void(self.0, args)
-  m_list_update_callback__on_moved.release_args()
+  m_list_update_callback__on_moved.invoke_void_i32_i32(self.0, from_position, to_position)
 }
 
 let m_list_update_callback__on_removed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/ListUpdateCallback", b"onRemoved", b"(II)V", false)
 /// Called when `count` number of items are removed from the given position.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/ListUpdateCallback#onRemoved(int,%20int)>
 pub fn ListUpdateCallback::on_removed(self : ListUpdateCallback, position : Int, count : Int) -> Unit {
-  let args = m_list_update_callback__on_removed.borrow_args(2)
-  args.set_i32(0, position)
-  args.set_i32(1, count)
-  m_list_update_callback__on_removed.invoke_void(self.0, args)
-  m_list_update_callback__on_removed.release_args()
+  m_list_update_callback__on_removed.invoke_void_i32_i32(self.0, position, count)
 }
 
 pub fn[T : @JniRuntime.JavaObject] ListUpdateCallback::cast(obj : T) -> ListUpdateCallback? {

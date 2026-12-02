@@ -61,13 +61,7 @@ let m_recycler_view_recycler__bind_view_to_position : @JniRuntime.MemberCell = @
 /// Binds the given View to the position.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.Recycler#bindViewToPosition(android.view.View,%20int)>
 pub fn[T : @AndroidView.IsView] RecyclerView_Recycler::bind_view_to_position(self : RecyclerView_Recycler, view : T, position : Int) -> Unit {
-  let args = m_recycler_view_recycler__bind_view_to_position.borrow_args(2)
-  let held0 = view.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, position)
-  m_recycler_view_recycler__bind_view_to_position.invoke_void(self.0, args)
-  m_recycler_view_recycler__bind_view_to_position.release_args()
-  @JniRuntime.keepalive(held0)
+  m_recycler_view_recycler__bind_view_to_position.invoke_void_obj_i32(self.0, view.as_view().as_jobject(), position)
 }
 
 let m_recycler_view_recycler__clear : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView$Recycler", b"clear", b"()V", false)

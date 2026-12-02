@@ -298,11 +298,7 @@ pub fn AppCompatTextView::on_layout(self : AppCompatTextView, changed : Bool, le
 let m_app_compat_text_view__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/AppCompatTextView", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/AppCompatTextView#onMeasure(int,%20int)>
 pub fn AppCompatTextView::on_measure(self : AppCompatTextView, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_app_compat_text_view__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_app_compat_text_view__on_measure.invoke_void(self.0, args)
-  m_app_compat_text_view__on_measure.release_args()
+  m_app_compat_text_view__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_app_compat_text_view__on_text_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/AppCompatTextView", b"onTextChanged", b"(Ljava/lang/CharSequence;III)V", false)
@@ -329,26 +325,14 @@ let m_app_compat_text_view__set_auto_size_text_type_uniform_with_configuration :
 /// This should be accessed via `androidx.core.widget.TextViewCompat#setAutoSizeTextTypeUniformWithConfiguration(` TextView, int, int, int, int)}
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/AppCompatTextView#setAutoSizeTextTypeUniformWithConfiguration(int,%20int,%20int,%20int)>
 pub fn AppCompatTextView::set_auto_size_text_type_uniform_with_configuration(self : AppCompatTextView, auto_size_min_text_size : Int, auto_size_max_text_size : Int, auto_size_step_granularity : Int, unit : Int) -> Unit {
-  let args = m_app_compat_text_view__set_auto_size_text_type_uniform_with_configuration.borrow_args(4)
-  args.set_i32(0, auto_size_min_text_size)
-  args.set_i32(1, auto_size_max_text_size)
-  args.set_i32(2, auto_size_step_granularity)
-  args.set_i32(3, unit)
-  m_app_compat_text_view__set_auto_size_text_type_uniform_with_configuration.invoke_void(self.0, args)
-  m_app_compat_text_view__set_auto_size_text_type_uniform_with_configuration.release_args()
+  m_app_compat_text_view__set_auto_size_text_type_uniform_with_configuration.invoke_void_i32_i32_i32_i32(self.0, auto_size_min_text_size, auto_size_max_text_size, auto_size_step_granularity, unit)
 }
 
 let m_app_compat_text_view__set_auto_size_text_type_uniform_with_preset_sizes : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/AppCompatTextView", b"setAutoSizeTextTypeUniformWithPresetSizes", b"([II)V", false)
 /// This should be accessed via `androidx.core.widget.TextViewCompat#setAutoSizeTextTypeUniformWithPresetSizes(` TextView, int[], int)}
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/AppCompatTextView#setAutoSizeTextTypeUniformWithPresetSizes(int[],%20int)>
 pub fn AppCompatTextView::set_auto_size_text_type_uniform_with_preset_sizes(self : AppCompatTextView, preset_sizes : @JniRuntime.JIntArray, unit : Int) -> Unit {
-  let args = m_app_compat_text_view__set_auto_size_text_type_uniform_with_preset_sizes.borrow_args(2)
-  let held0 = preset_sizes.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, unit)
-  m_app_compat_text_view__set_auto_size_text_type_uniform_with_preset_sizes.invoke_void(self.0, args)
-  m_app_compat_text_view__set_auto_size_text_type_uniform_with_preset_sizes.release_args()
-  @JniRuntime.keepalive(held0)
+  m_app_compat_text_view__set_auto_size_text_type_uniform_with_preset_sizes.invoke_void_obj_i32(self.0, preset_sizes.as_jobject(), unit)
 }
 
 let m_app_compat_text_view__set_auto_size_text_type_with_defaults : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/AppCompatTextView", b"setAutoSizeTextTypeWithDefaults", b"(I)V", false)
@@ -473,13 +457,7 @@ pub fn[T0 : @AndroidGraphicsDrawable.IsDrawable, T1 : @AndroidGraphicsDrawable.I
 let m_app_compat_text_view__set_compound_drawables_relative_with_intrinsic_bounds_int_int_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/AppCompatTextView", b"setCompoundDrawablesRelativeWithIntrinsicBounds", b"(IIII)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/AppCompatTextView#setCompoundDrawablesRelativeWithIntrinsicBounds(int,%20int,%20int,%20int)>
 pub fn AppCompatTextView::set_compound_drawables_relative_with_intrinsic_bounds_int_int_int_int(self : AppCompatTextView, start : Int, top : Int, end : Int, bottom : Int) -> Unit {
-  let args = m_app_compat_text_view__set_compound_drawables_relative_with_intrinsic_bounds_int_int_int_int.borrow_args(4)
-  args.set_i32(0, start)
-  args.set_i32(1, top)
-  args.set_i32(2, end)
-  args.set_i32(3, bottom)
-  m_app_compat_text_view__set_compound_drawables_relative_with_intrinsic_bounds_int_int_int_int.invoke_void(self.0, args)
-  m_app_compat_text_view__set_compound_drawables_relative_with_intrinsic_bounds_int_int_int_int.release_args()
+  m_app_compat_text_view__set_compound_drawables_relative_with_intrinsic_bounds_int_int_int_int.invoke_void_i32_i32_i32_i32(self.0, start, top, end, bottom)
 }
 
 let m_app_compat_text_view__set_compound_drawables_with_intrinsic_bounds : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/AppCompatTextView", b"setCompoundDrawablesWithIntrinsicBounds", b"(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V", false)
@@ -517,13 +495,7 @@ pub fn[T0 : @AndroidGraphicsDrawable.IsDrawable, T1 : @AndroidGraphicsDrawable.I
 let m_app_compat_text_view__set_compound_drawables_with_intrinsic_bounds_int_int_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/AppCompatTextView", b"setCompoundDrawablesWithIntrinsicBounds", b"(IIII)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/AppCompatTextView#setCompoundDrawablesWithIntrinsicBounds(int,%20int,%20int,%20int)>
 pub fn AppCompatTextView::set_compound_drawables_with_intrinsic_bounds_int_int_int_int(self : AppCompatTextView, left : Int, top : Int, right : Int, bottom : Int) -> Unit {
-  let args = m_app_compat_text_view__set_compound_drawables_with_intrinsic_bounds_int_int_int_int.borrow_args(4)
-  args.set_i32(0, left)
-  args.set_i32(1, top)
-  args.set_i32(2, right)
-  args.set_i32(3, bottom)
-  m_app_compat_text_view__set_compound_drawables_with_intrinsic_bounds_int_int_int_int.invoke_void(self.0, args)
-  m_app_compat_text_view__set_compound_drawables_with_intrinsic_bounds_int_int_int_int.release_args()
+  m_app_compat_text_view__set_compound_drawables_with_intrinsic_bounds_int_int_int_int.invoke_void_i32_i32_i32_i32(self.0, left, top, right, bottom)
 }
 
 let m_app_compat_text_view__set_custom_selection_action_mode_callback : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/AppCompatTextView", b"setCustomSelectionActionModeCallback", b"(Landroid/view/ActionMode$Callback;)V", false)
@@ -582,11 +554,7 @@ pub fn AppCompatTextView::set_line_height(self : AppCompatTextView, line_height 
 let m_app_compat_text_view__set_line_height_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/AppCompatTextView", b"setLineHeight", b"(IF)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/AppCompatTextView#setLineHeight(int,%20float)>
 pub fn AppCompatTextView::set_line_height_float(self : AppCompatTextView, unit : Int, line_height : Float) -> Unit {
-  let args = m_app_compat_text_view__set_line_height_float.borrow_args(2)
-  args.set_i32(0, unit)
-  args.set_f32(1, line_height)
-  m_app_compat_text_view__set_line_height_float.invoke_void(self.0, args)
-  m_app_compat_text_view__set_line_height_float.release_args()
+  m_app_compat_text_view__set_line_height_float.invoke_void_i32_f32(self.0, unit, line_height)
 }
 
 let m_app_compat_text_view__set_precomputed_text : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/AppCompatTextView", b"setPrecomputedText", b"(Landroidx/core/text/PrecomputedTextCompat;)V", false)
@@ -643,13 +611,7 @@ pub fn[T : @AndroidGraphics.IsPorterDuff_Mode] AppCompatTextView::set_support_co
 let m_app_compat_text_view__set_text_appearance_context_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/AppCompatTextView", b"setTextAppearance", b"(Landroid/content/Context;I)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/AppCompatTextView#setTextAppearance(android.content.Context,%20int)>
 pub fn[T : @AndroidContent.IsContext] AppCompatTextView::set_text_appearance_context_int(self : AppCompatTextView, context : T, res_id : Int) -> Unit {
-  let args = m_app_compat_text_view__set_text_appearance_context_int.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, res_id)
-  m_app_compat_text_view__set_text_appearance_context_int.invoke_void(self.0, args)
-  m_app_compat_text_view__set_text_appearance_context_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_app_compat_text_view__set_text_appearance_context_int.invoke_void_obj_i32(self.0, context.as_context().as_jobject(), res_id)
 }
 
 let m_app_compat_text_view__set_text_classifier : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/AppCompatTextView", b"setTextClassifier", b"(Landroid/view/textclassifier/TextClassifier;)V", false)
@@ -685,11 +647,7 @@ pub fn[T : @AndroidxCoreText.IsPrecomputedTextCompat_Params] AppCompatTextView::
 let m_app_compat_text_view__set_text_size_int_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/AppCompatTextView", b"setTextSize", b"(IF)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/AppCompatTextView#setTextSize(int,%20float)>
 pub fn AppCompatTextView::set_text_size_int_float(self : AppCompatTextView, unit : Int, size : Float) -> Unit {
-  let args = m_app_compat_text_view__set_text_size_int_float.borrow_args(2)
-  args.set_i32(0, unit)
-  args.set_f32(1, size)
-  m_app_compat_text_view__set_text_size_int_float.invoke_void(self.0, args)
-  m_app_compat_text_view__set_text_size_int_float.release_args()
+  m_app_compat_text_view__set_text_size_int_float.invoke_void_i32_f32(self.0, unit, size)
 }
 
 let m_app_compat_text_view__set_typeface : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/AppCompatTextView", b"setTypeface", b"(Landroid/graphics/Typeface;)V", false)
@@ -705,16 +663,11 @@ pub fn[T : @AndroidGraphics.IsTypeface] AppCompatTextView::set_typeface(self : A
 let m_app_compat_text_view__set_typeface_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/AppCompatTextView", b"setTypeface", b"(Landroid/graphics/Typeface;I)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/AppCompatTextView#setTypeface(android.graphics.Typeface,%20int)>
 pub fn[T : @AndroidGraphics.IsTypeface] AppCompatTextView::set_typeface_int(self : AppCompatTextView, tf : T?, style : Int) -> Unit {
-  let args = m_app_compat_text_view__set_typeface_int.borrow_args(2)
   let held0 = match tf {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_typeface().as_jobject()
   }
-  args.set_obj(0, held0)
-  args.set_i32(1, style)
-  m_app_compat_text_view__set_typeface_int.invoke_void(self.0, args)
-  m_app_compat_text_view__set_typeface_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_app_compat_text_view__set_typeface_int.invoke_void_obj_i32(self.0, held0, style)
 }
 
 let m_app_compat_text_view__support_background_tint_list : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/AppCompatTextView", b"getSupportBackgroundTintList", b"()Landroid/content/res/ColorStateList;", false)

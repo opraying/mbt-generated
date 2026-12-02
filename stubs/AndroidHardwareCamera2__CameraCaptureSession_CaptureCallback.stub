@@ -1,0 +1,5 @@
+class mbt/sub/android/hardware/camera2/CameraCaptureSession$CaptureCallback
+super android/hardware/camera2/CameraCaptureSession$CaptureCallback
+ctor ()V
+method onCaptureCompleted (Landroid/hardware/camera2/CameraCaptureSession;Landroid/hardware/camera2/CaptureRequest;Landroid/hardware/camera2/TotalCaptureResult;)V on_capture_completed super
+method onCaptureFailed (Landroid/hardware/camera2/CameraCaptureSession;Landroid/hardware/camera2/CaptureRequest;Landroid/hardware/camera2/CaptureFailure;)V on_capture_failed super

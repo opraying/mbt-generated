@@ -582,18 +582,11 @@ let m_content_resolver__insert : @JniRuntime.MemberCell = @JniRuntime.MemberCell
 /// Inserts a row into a table at the given URL.
 /// Docs: <https://developer.android.com/reference/android/content/ContentResolver#insert(android.net.Uri,%20android.content.ContentValues)>
 pub fn[T0 : @AndroidNet.IsUri, T1 : IsContentValues] ContentResolver::insert(self : ContentResolver, url : T0, values : T1?) -> @AndroidNet.Uri? {
-  let args = m_content_resolver__insert.borrow_args(2)
-  let held0 = url.as_uri().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match values {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_content_values().as_jobject()
   }
-  args.set_obj(1, held1)
-  let value = m_content_resolver__insert.invoke_obj(self.0, args)
-  m_content_resolver__insert.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_content_resolver__insert.invoke_obj_obj_obj(self.0, url.as_uri().as_jobject(), held1)
   match value {
     None => None
     Some(obj) => Some(@AndroidNet.Uri::from_jobject(obj))
@@ -727,18 +720,11 @@ let m_content_resolver__notify_change : @JniRuntime.MemberCell = @JniRuntime.Mem
 /// Notify registered observers that a row was updated and attempt to sync changes to the network.
 /// Docs: <https://developer.android.com/reference/android/content/ContentResolver#notifyChange(android.net.Uri,%20android.database.ContentObserver)>
 pub fn[T : @AndroidNet.IsUri] ContentResolver::notify_change(self : ContentResolver, uri : T, observer : @JniRuntime.JObject?) -> Unit {
-  let args = m_content_resolver__notify_change.borrow_args(2)
-  let held0 = uri.as_uri().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match observer {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_jobject()
   }
-  args.set_obj(1, held1)
-  m_content_resolver__notify_change.invoke_void(self.0, args)
-  m_content_resolver__notify_change.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_content_resolver__notify_change.invoke_void_obj_obj(self.0, uri.as_uri().as_jobject(), held1)
 }
 
 let m_content_resolver__notify_change_bool : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/ContentResolver", b"notifyChange", b"(Landroid/net/Uri;Landroid/database/ContentObserver;Z)V", false)
@@ -1261,13 +1247,7 @@ let m_content_resolver__release_persistable_uri_permission : @JniRuntime.MemberC
 /// Relinquish a persisted URI permission grant.
 /// Docs: <https://developer.android.com/reference/android/content/ContentResolver#releasePersistableUriPermission(android.net.Uri,%20int)>
 pub fn[T : @AndroidNet.IsUri] ContentResolver::release_persistable_uri_permission(self : ContentResolver, uri : T, mode_flags : Int) -> Unit {
-  let args = m_content_resolver__release_persistable_uri_permission.borrow_args(2)
-  let held0 = uri.as_uri().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, mode_flags)
-  m_content_resolver__release_persistable_uri_permission.invoke_void(self.0, args)
-  m_content_resolver__release_persistable_uri_permission.release_args()
-  @JniRuntime.keepalive(held0)
+  m_content_resolver__release_persistable_uri_permission.invoke_void_obj_i32(self.0, uri.as_uri().as_jobject(), mode_flags)
 }
 
 let m_content_resolver__remove_periodic_sync : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/ContentResolver", b"removePeriodicSync", b"(Landroid/accounts/Account;Ljava/lang/String;Landroid/os/Bundle;)V", true)
@@ -1362,15 +1342,7 @@ let m_content_resolver__start_sync : @JniRuntime.MemberCell = @JniRuntime.Member
 /// Start an asynchronous sync operation.
 /// Docs: <https://developer.android.com/reference/android/content/ContentResolver#startSync(android.net.Uri,%20android.os.Bundle)>
 pub fn[T0 : @AndroidNet.IsUri, T1 : @AndroidOs.IsBundle] ContentResolver::start_sync(self : ContentResolver, uri : T0, extras : T1) -> Unit {
-  let args = m_content_resolver__start_sync.borrow_args(2)
-  let held0 = uri.as_uri().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = extras.as_bundle().as_jobject()
-  args.set_obj(1, held1)
-  m_content_resolver__start_sync.invoke_void(self.0, args)
-  m_content_resolver__start_sync.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_content_resolver__start_sync.invoke_void_obj_obj(self.0, uri.as_uri().as_jobject(), extras.as_bundle().as_jobject())
 }
 
 let m_content_resolver__sync_adapter_types : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/ContentResolver", b"getSyncAdapterTypes", b"()[Landroid/content/SyncAdapterType;", true)
@@ -1388,13 +1360,7 @@ let m_content_resolver__take_persistable_uri_permission : @JniRuntime.MemberCell
 /// Take a persistable URI permission grant that has been offered.
 /// Docs: <https://developer.android.com/reference/android/content/ContentResolver#takePersistableUriPermission(android.net.Uri,%20int)>
 pub fn[T : @AndroidNet.IsUri] ContentResolver::take_persistable_uri_permission(self : ContentResolver, uri : T, mode_flags : Int) -> Unit {
-  let args = m_content_resolver__take_persistable_uri_permission.borrow_args(2)
-  let held0 = uri.as_uri().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, mode_flags)
-  m_content_resolver__take_persistable_uri_permission.invoke_void(self.0, args)
-  m_content_resolver__take_persistable_uri_permission.release_args()
-  @JniRuntime.keepalive(held0)
+  m_content_resolver__take_persistable_uri_permission.invoke_void_obj_i32(self.0, uri.as_uri().as_jobject(), mode_flags)
 }
 
 let m_content_resolver__uncanonicalize : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/ContentResolver", b"uncanonicalize", b"(Landroid/net/Uri;)Landroid/net/Uri;", false)

@@ -60,14 +60,7 @@ pub extend TimePicker_OnTimeChangedListener with @JavaLang.IsObject::{as_object}
 let m_time_picker_on_time_changed_listener__on_time_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/TimePicker$OnTimeChangedListener", b"onTimeChanged", b"(Landroid/widget/TimePicker;II)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/TimePicker.OnTimeChangedListener#onTimeChanged(android.widget.TimePicker,%20int,%20int)>
 pub fn[T : IsTimePicker] TimePicker_OnTimeChangedListener::on_time_changed(self : TimePicker_OnTimeChangedListener, view : T, hour_of_day : Int, minute : Int) -> Unit {
-  let args = m_time_picker_on_time_changed_listener__on_time_changed.borrow_args(3)
-  let held0 = view.as_time_picker().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, hour_of_day)
-  args.set_i32(2, minute)
-  m_time_picker_on_time_changed_listener__on_time_changed.invoke_void(self.0, args)
-  m_time_picker_on_time_changed_listener__on_time_changed.release_args()
-  @JniRuntime.keepalive(held0)
+  m_time_picker_on_time_changed_listener__on_time_changed.invoke_void_obj_i32_i32(self.0, view.as_time_picker().as_jobject(), hour_of_day, minute)
 }
 
 pub fn[T : @JniRuntime.JavaObject] TimePicker_OnTimeChangedListener::cast(obj : T) -> TimePicker_OnTimeChangedListener? {

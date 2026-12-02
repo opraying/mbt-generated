@@ -87,11 +87,7 @@ let m_media_codec_crypto_info_pattern__set : @JniRuntime.MemberCell = @JniRuntim
 /// Set the number of blocks to encrypt and skip in a sample encryption pattern.
 /// Docs: <https://developer.android.com/reference/android/media/MediaCodec.CryptoInfo.Pattern#set(int,%20int)>
 pub fn MediaCodec_CryptoInfo_Pattern::set(self : MediaCodec_CryptoInfo_Pattern, blocks_to_encrypt : Int, blocks_to_skip : Int) -> Unit {
-  let args = m_media_codec_crypto_info_pattern__set.borrow_args(2)
-  args.set_i32(0, blocks_to_encrypt)
-  args.set_i32(1, blocks_to_skip)
-  m_media_codec_crypto_info_pattern__set.invoke_void(self.0, args)
-  m_media_codec_crypto_info_pattern__set.release_args()
+  m_media_codec_crypto_info_pattern__set.invoke_void_i32_i32(self.0, blocks_to_encrypt, blocks_to_skip)
 }
 
 let m_media_codec_crypto_info_pattern__skip_blocks : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/MediaCodec$CryptoInfo$Pattern", b"getSkipBlocks", b"()I", false)

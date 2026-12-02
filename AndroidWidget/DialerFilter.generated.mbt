@@ -265,11 +265,7 @@ let m_dialer_filter__on_mode_change : @JniRuntime.MemberCell = @JniRuntime.Membe
 /// Called right after the mode changes to give subclasses the option to restyle, etc.
 /// Docs: <https://developer.android.com/reference/android/widget/DialerFilter#onModeChange(int,%20int)>
 pub fn DialerFilter::on_mode_change(self : DialerFilter, old_mode : Int, new_mode : Int) -> Unit {
-  let args = m_dialer_filter__on_mode_change.borrow_args(2)
-  args.set_i32(0, old_mode)
-  args.set_i32(1, new_mode)
-  m_dialer_filter__on_mode_change.invoke_void(self.0, args)
-  m_dialer_filter__on_mode_change.release_args()
+  m_dialer_filter__on_mode_change.invoke_void_i32_i32(self.0, old_mode, new_mode)
 }
 
 let m_dialer_filter__remove_filter_watcher : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/DialerFilter", b"removeFilterWatcher", b"(Landroid/text/TextWatcher;)V", false)

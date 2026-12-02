@@ -175,13 +175,7 @@ pub fn[T : @AndroidOs.IsBundle] AppCompatDialogFragment::on_create_dialog(self :
 let m_app_compat_dialog_fragment__setup_dialog : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/app/AppCompatDialogFragment", b"setupDialog", b"(Landroid/app/Dialog;I)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/app/AppCompatDialogFragment#setupDialog(android.app.Dialog,%20int)>
 pub fn[T : @AndroidApp.IsDialog] AppCompatDialogFragment::setup_dialog(self : AppCompatDialogFragment, dialog : T, style : Int) -> Unit {
-  let args = m_app_compat_dialog_fragment__setup_dialog.borrow_args(2)
-  let held0 = dialog.as_dialog().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, style)
-  m_app_compat_dialog_fragment__setup_dialog.invoke_void(self.0, args)
-  m_app_compat_dialog_fragment__setup_dialog.release_args()
-  @JniRuntime.keepalive(held0)
+  m_app_compat_dialog_fragment__setup_dialog.invoke_void_obj_i32(self.0, dialog.as_dialog().as_jobject(), style)
 }
 
 pub fn[T : @JniRuntime.JavaObject] AppCompatDialogFragment::cast(obj : T) -> AppCompatDialogFragment? {

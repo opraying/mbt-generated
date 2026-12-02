@@ -94,11 +94,7 @@ pub fn[T2, T : IsRecyclerView_Adapter] SortedListAdapterCallback::new(adapter : 
 let m_sorted_list_adapter_callback__on_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/SortedListAdapterCallback", b"onChanged", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/SortedListAdapterCallback#onChanged(int,%20int)>
 pub fn[T2] SortedListAdapterCallback::on_changed(self : SortedListAdapterCallback[T2], position : Int, count : Int) -> Unit {
-  let args = m_sorted_list_adapter_callback__on_changed.borrow_args(2)
-  args.set_i32(0, position)
-  args.set_i32(1, count)
-  m_sorted_list_adapter_callback__on_changed.invoke_void(self.0, args)
-  m_sorted_list_adapter_callback__on_changed.release_args()
+  m_sorted_list_adapter_callback__on_changed.invoke_void_i32_i32(self.0, position, count)
 }
 
 let m_sorted_list_adapter_callback__on_changed_object : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/SortedListAdapterCallback", b"onChanged", b"(IILjava/lang/Object;)V", false)
@@ -117,31 +113,19 @@ pub fn[T2, T : @JavaLang.IsObject] SortedListAdapterCallback::on_changed_object(
 let m_sorted_list_adapter_callback__on_inserted : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/SortedListAdapterCallback", b"onInserted", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/SortedListAdapterCallback#onInserted(int,%20int)>
 pub fn[T2] SortedListAdapterCallback::on_inserted(self : SortedListAdapterCallback[T2], position : Int, count : Int) -> Unit {
-  let args = m_sorted_list_adapter_callback__on_inserted.borrow_args(2)
-  args.set_i32(0, position)
-  args.set_i32(1, count)
-  m_sorted_list_adapter_callback__on_inserted.invoke_void(self.0, args)
-  m_sorted_list_adapter_callback__on_inserted.release_args()
+  m_sorted_list_adapter_callback__on_inserted.invoke_void_i32_i32(self.0, position, count)
 }
 
 let m_sorted_list_adapter_callback__on_moved : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/SortedListAdapterCallback", b"onMoved", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/SortedListAdapterCallback#onMoved(int,%20int)>
 pub fn[T2] SortedListAdapterCallback::on_moved(self : SortedListAdapterCallback[T2], from_position : Int, to_position : Int) -> Unit {
-  let args = m_sorted_list_adapter_callback__on_moved.borrow_args(2)
-  args.set_i32(0, from_position)
-  args.set_i32(1, to_position)
-  m_sorted_list_adapter_callback__on_moved.invoke_void(self.0, args)
-  m_sorted_list_adapter_callback__on_moved.release_args()
+  m_sorted_list_adapter_callback__on_moved.invoke_void_i32_i32(self.0, from_position, to_position)
 }
 
 let m_sorted_list_adapter_callback__on_removed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/SortedListAdapterCallback", b"onRemoved", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/SortedListAdapterCallback#onRemoved(int,%20int)>
 pub fn[T2] SortedListAdapterCallback::on_removed(self : SortedListAdapterCallback[T2], position : Int, count : Int) -> Unit {
-  let args = m_sorted_list_adapter_callback__on_removed.borrow_args(2)
-  args.set_i32(0, position)
-  args.set_i32(1, count)
-  m_sorted_list_adapter_callback__on_removed.invoke_void(self.0, args)
-  m_sorted_list_adapter_callback__on_removed.release_args()
+  m_sorted_list_adapter_callback__on_removed.invoke_void_i32_i32(self.0, position, count)
 }
 
 pub fn[T : @JniRuntime.JavaObject, T2] SortedListAdapterCallback::cast(obj : T) -> SortedListAdapterCallback[T2]? {

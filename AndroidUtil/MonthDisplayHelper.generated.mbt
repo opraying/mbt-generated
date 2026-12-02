@@ -74,11 +74,7 @@ pub fn MonthDisplayHelper::get_column_of(self : MonthDisplayHelper, day : Int) -
 let m_month_display_helper__get_day_at : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/util/MonthDisplayHelper", b"getDayAt", b"(II)I", false)
 /// Docs: <https://developer.android.com/reference/android/util/MonthDisplayHelper#getDayAt(int,%20int)>
 pub fn MonthDisplayHelper::get_day_at(self : MonthDisplayHelper, row : Int, column : Int) -> Int {
-  let args = m_month_display_helper__get_day_at.borrow_args(2)
-  args.set_i32(0, row)
-  args.set_i32(1, column)
-  let value = m_month_display_helper__get_day_at.invoke_i32(self.0, args)
-  m_month_display_helper__get_day_at.release_args()
+  let value = m_month_display_helper__get_day_at.invoke_i32_i32_i32(self.0, row, column)
   value
 }
 

@@ -122,11 +122,7 @@ let m_texture_view__get_bitmap_int_int : @JniRuntime.MemberCell = @JniRuntime.Me
 /// Returns a `android.graphics.Bitmap` representation of the content of the associated surface texture.
 /// Docs: <https://developer.android.com/reference/android/view/TextureView#getBitmap(int,%20int)>
 pub fn TextureView::get_bitmap_int_int(self : TextureView, width : Int, height : Int) -> @AndroidGraphics.Bitmap? {
-  let args = m_texture_view__get_bitmap_int_int.borrow_args(2)
-  args.set_i32(0, width)
-  args.set_i32(1, height)
-  let value = m_texture_view__get_bitmap_int_int.invoke_obj(self.0, args)
-  m_texture_view__get_bitmap_int_int.release_args()
+  let value = m_texture_view__get_bitmap_int_int.invoke_obj_i32_i32(self.0, width, height)
   match value {
     None => None
     Some(obj) => Some(@AndroidGraphics.Bitmap::from_jobject(obj))
@@ -308,25 +304,13 @@ pub fn[T : @AndroidGraphics.IsCanvas] TextureView::on_draw(self : TextureView, c
 let m_texture_view__on_size_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/TextureView", b"onSizeChanged", b"(IIII)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/TextureView#onSizeChanged(int,%20int,%20int,%20int)>
 pub fn TextureView::on_size_changed(self : TextureView, w : Int, h : Int, oldw : Int, oldh : Int) -> Unit {
-  let args = m_texture_view__on_size_changed.borrow_args(4)
-  args.set_i32(0, w)
-  args.set_i32(1, h)
-  args.set_i32(2, oldw)
-  args.set_i32(3, oldh)
-  m_texture_view__on_size_changed.invoke_void(self.0, args)
-  m_texture_view__on_size_changed.release_args()
+  m_texture_view__on_size_changed.invoke_void_i32_i32_i32_i32(self.0, w, h, oldw, oldh)
 }
 
 let m_texture_view__on_visibility_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/TextureView", b"onVisibilityChanged", b"(Landroid/view/View;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/TextureView#onVisibilityChanged(android.view.View,%20int)>
 pub fn[T : IsView] TextureView::on_visibility_changed(self : TextureView, changed_view : T, visibility : Int) -> Unit {
-  let args = m_texture_view__on_visibility_changed.borrow_args(2)
-  let held0 = changed_view.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, visibility)
-  m_texture_view__on_visibility_changed.invoke_void(self.0, args)
-  m_texture_view__on_visibility_changed.release_args()
-  @JniRuntime.keepalive(held0)
+  m_texture_view__on_visibility_changed.invoke_void_obj_i32(self.0, changed_view.as_view().as_jobject(), visibility)
 }
 
 let m_texture_view__set_background_drawable : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/TextureView", b"setBackgroundDrawable", b"(Landroid/graphics/drawable/Drawable;)V", false)
@@ -355,16 +339,11 @@ let m_texture_view__set_layer_type : @JniRuntime.MemberCell = @JniRuntime.Member
 /// The layer type of a TextureView is ignored since a TextureView is always considered to act as a hardware layer.
 /// Docs: <https://developer.android.com/reference/android/view/TextureView#setLayerType(int,%20android.graphics.Paint)>
 pub fn[T : @AndroidGraphics.IsPaint] TextureView::set_layer_type(self : TextureView, layer_type : Int, paint : T?) -> Unit {
-  let args = m_texture_view__set_layer_type.borrow_args(2)
-  args.set_i32(0, layer_type)
   let held1 = match paint {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_paint().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_texture_view__set_layer_type.invoke_void(self.0, args)
-  m_texture_view__set_layer_type.release_args()
-  @JniRuntime.keepalive(held1)
+  m_texture_view__set_layer_type.invoke_void_i32_obj(self.0, layer_type, held1)
 }
 
 let m_texture_view__set_opaque : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/TextureView", b"setOpaque", b"(Z)V", false)

@@ -213,11 +213,7 @@ let m_material_button_group__get_child_drawing_order_int : @JniRuntime.MemberCel
 /// We keep track of which views are pressed and checked to draw them last.
 /// Docs: <https://developer.android.com/reference/com/google/android/material/button/MaterialButtonGroup#getChildDrawingOrder(int,%20int)>
 pub fn MaterialButtonGroup::get_child_drawing_order_int(self : MaterialButtonGroup, child_count : Int, i : Int) -> Int {
-  let args = m_material_button_group__get_child_drawing_order_int.borrow_args(2)
-  args.set_i32(0, child_count)
-  args.set_i32(1, i)
-  let value = m_material_button_group__get_child_drawing_order_int.invoke_i32(self.0, args)
-  m_material_button_group__get_child_drawing_order_int.release_args()
+  let value = m_material_button_group__get_child_drawing_order_int.invoke_i32_i32_i32(self.0, child_count, i)
   value
 }
 
@@ -341,11 +337,7 @@ pub fn MaterialButtonGroup::on_layout(self : MaterialButtonGroup, changed : Bool
 let m_material_button_group__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/button/MaterialButtonGroup", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/com/google/android/material/button/MaterialButtonGroup#onMeasure(int,%20int)>
 pub fn MaterialButtonGroup::on_measure(self : MaterialButtonGroup, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_material_button_group__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_material_button_group__on_measure.invoke_void(self.0, args)
-  m_material_button_group__on_measure.release_args()
+  m_material_button_group__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_material_button_group__on_view_removed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/button/MaterialButtonGroup", b"onViewRemoved", b"(Landroid/view/View;)V", false)

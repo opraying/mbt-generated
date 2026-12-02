@@ -222,13 +222,7 @@ let m_vibrator__vibrate_array_long_int : @JniRuntime.MemberCell = @JniRuntime.Me
 /// Vibrate with a given pattern.
 /// Docs: <https://developer.android.com/reference/android/os/Vibrator#vibrate(long[],%20int)>
 pub fn Vibrator::vibrate_array_long_int(self : Vibrator, pattern : @JniRuntime.JLongArray, repeat : Int) -> Unit {
-  let args = m_vibrator__vibrate_array_long_int.borrow_args(2)
-  let held0 = pattern.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, repeat)
-  m_vibrator__vibrate_array_long_int.invoke_void(self.0, args)
-  m_vibrator__vibrate_array_long_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_vibrator__vibrate_array_long_int.invoke_void_obj_i32(self.0, pattern.as_jobject(), repeat)
 }
 
 let m_vibrator__vibrate_array_long_int_audio_attributes : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/os/Vibrator", b"vibrate", b"([JILandroid/media/AudioAttributes;)V", false)
@@ -271,15 +265,7 @@ let m_vibrator__vibrate_vibration_effect_audio_attributes : @JniRuntime.MemberCe
 /// Vibrate with a given effect.
 /// Docs: <https://developer.android.com/reference/android/os/Vibrator#vibrate(android.os.VibrationEffect,%20android.media.AudioAttributes)>
 pub fn[T : IsVibrationEffect] Vibrator::vibrate_vibration_effect_audio_attributes(self : Vibrator, vibe : T, attributes : @JniRuntime.JObject) -> Unit {
-  let args = m_vibrator__vibrate_vibration_effect_audio_attributes.borrow_args(2)
-  let held0 = vibe.as_vibration_effect().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = attributes.as_jobject()
-  args.set_obj(1, held1)
-  m_vibrator__vibrate_vibration_effect_audio_attributes.invoke_void(self.0, args)
-  m_vibrator__vibrate_vibration_effect_audio_attributes.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_vibrator__vibrate_vibration_effect_audio_attributes.invoke_void_obj_obj(self.0, vibe.as_vibration_effect().as_jobject(), attributes.as_jobject())
 }
 
 let m_vibrator__vibrate_vibration_effect_vibration_attributes : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/os/Vibrator", b"vibrate", b"(Landroid/os/VibrationEffect;Landroid/os/VibrationAttributes;)V", false)
@@ -288,15 +274,7 @@ let m_vibrator__vibrate_vibration_effect_vibration_attributes : @JniRuntime.Memb
 /// Docs: <https://developer.android.com/reference/android/os/Vibrator#vibrate(android.os.VibrationEffect,%20android.os.VibrationAttributes)>
 pub fn[T0 : IsVibrationEffect, T1 : IsVibrationAttributes] Vibrator::vibrate_vibration_effect_vibration_attributes(self : Vibrator, vibe : T0, attributes : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_vibrator__vibrate_vibration_effect_vibration_attributes.borrow_args(2)
-  let held0 = vibe.as_vibration_effect().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = attributes.as_vibration_attributes().as_jobject()
-  args.set_obj(1, held1)
-  m_vibrator__vibrate_vibration_effect_vibration_attributes.invoke_void(self.0, args)
-  m_vibrator__vibrate_vibration_effect_vibration_attributes.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_vibrator__vibrate_vibration_effect_vibration_attributes.invoke_void_obj_obj(self.0, vibe.as_vibration_effect().as_jobject(), attributes.as_vibration_attributes().as_jobject())
 }
 pub fn Vibrator::vibrate_vibration_effect_vibration_attributes_available() -> Bool {
   @JniRuntime.api_available(33)

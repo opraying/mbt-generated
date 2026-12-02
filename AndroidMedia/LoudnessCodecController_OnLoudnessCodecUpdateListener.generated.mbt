@@ -64,15 +64,7 @@ let m_loudness_codec_controller_on_loudness_codec_update_listener__on_loudness_c
 /// Docs: <https://developer.android.com/reference/android/media/LoudnessCodecController.OnLoudnessCodecUpdateListener#onLoudnessCodecUpdate(android.media.MediaCodec,%20android.os.Bundle)>
 pub fn[T0 : IsMediaCodec, T1 : @AndroidOs.IsBundle] LoudnessCodecController_OnLoudnessCodecUpdateListener::on_loudness_codec_update(self : LoudnessCodecController_OnLoudnessCodecUpdateListener, media_codec : T0, codec_values : T1) -> @AndroidOs.Bundle raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_loudness_codec_controller_on_loudness_codec_update_listener__on_loudness_codec_update.borrow_args(2)
-  let held0 = media_codec.as_media_codec().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = codec_values.as_bundle().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_loudness_codec_controller_on_loudness_codec_update_listener__on_loudness_codec_update.invoke_obj(self.0, args)
-  m_loudness_codec_controller_on_loudness_codec_update_listener__on_loudness_codec_update.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_loudness_codec_controller_on_loudness_codec_update_listener__on_loudness_codec_update.invoke_obj_obj_obj(self.0, media_codec.as_media_codec().as_jobject(), codec_values.as_bundle().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()

@@ -180,11 +180,7 @@ pub fn DrawableContainer_DrawableContainerState::get_child(self : DrawableContai
 let m_drawable_container_drawable_container_state__grow_array : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/DrawableContainer$DrawableContainerState", b"growArray", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/DrawableContainer.DrawableContainerState#growArray(int,%20int)>
 pub fn DrawableContainer_DrawableContainerState::grow_array(self : DrawableContainer_DrawableContainerState, old_size : Int, new_size : Int) -> Unit {
-  let args = m_drawable_container_drawable_container_state__grow_array.borrow_args(2)
-  args.set_i32(0, old_size)
-  args.set_i32(1, new_size)
-  m_drawable_container_drawable_container_state__grow_array.invoke_void(self.0, args)
-  m_drawable_container_drawable_container_state__grow_array.release_args()
+  m_drawable_container_drawable_container_state__grow_array.invoke_void_i32_i32(self.0, old_size, new_size)
 }
 
 let m_drawable_container_drawable_container_state__is_constant_size : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/DrawableContainer$DrawableContainerState", b"isConstantSize", b"()Z", false)

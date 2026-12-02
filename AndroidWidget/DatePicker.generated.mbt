@@ -167,13 +167,7 @@ pub fn DatePicker::day_of_month(self : DatePicker) -> Int {
 let m_date_picker__dispatch_provide_autofill_structure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/DatePicker", b"dispatchProvideAutofillStructure", b"(Landroid/view/ViewStructure;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/DatePicker#dispatchProvideAutofillStructure(android.view.ViewStructure,%20int)>
 pub fn[T : @AndroidView.IsViewStructure] DatePicker::dispatch_provide_autofill_structure(self : DatePicker, structure : T, flags : Int) -> Unit {
-  let args = m_date_picker__dispatch_provide_autofill_structure.borrow_args(2)
-  let held0 = structure.as_view_structure().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_date_picker__dispatch_provide_autofill_structure.invoke_void(self.0, args)
-  m_date_picker__dispatch_provide_autofill_structure.release_args()
-  @JniRuntime.keepalive(held0)
+  m_date_picker__dispatch_provide_autofill_structure.invoke_void_obj_i32(self.0, structure.as_view_structure().as_jobject(), flags)
 }
 
 let m_date_picker__dispatch_restore_instance_state : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/DatePicker", b"dispatchRestoreInstanceState", b"(Landroid/util/SparseArray;)V", false)

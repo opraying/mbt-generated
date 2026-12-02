@@ -288,11 +288,7 @@ pub fn JSONArray::opt_int(self : JSONArray, index : Int) -> Int {
 let m_json_array__opt_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"org/json/JSONArray", b"optInt", b"(II)I", false)
 /// Docs: <https://developer.android.com/reference/org/json/JSONArray#optInt(int,%20int)>
 pub fn JSONArray::opt_int_int(self : JSONArray, index : Int, fallback : Int) -> Int {
-  let args = m_json_array__opt_int_int.borrow_args(2)
-  args.set_i32(0, index)
-  args.set_i32(1, fallback)
-  let value = m_json_array__opt_int_int.invoke_i32(self.0, args)
-  m_json_array__opt_int_int.release_args()
+  let value = m_json_array__opt_int_int.invoke_i32_i32_i32(self.0, index, fallback)
   value
 }
 
@@ -433,11 +429,7 @@ pub fn JSONArray::put_int_double(self : JSONArray, index : Int, value : Double) 
 let m_json_array__put_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"org/json/JSONArray", b"put", b"(II)Lorg/json/JSONArray;", false)
 /// Docs: <https://developer.android.com/reference/org/json/JSONArray#put(int,%20int)>
 pub fn JSONArray::put_int_int(self : JSONArray, index : Int, value : Int) -> JSONArray? raise @JniRuntime.JniError {
-  let args = m_json_array__put_int_int.borrow_args(2)
-  args.set_i32(0, index)
-  args.set_i32(1, value)
-  let value = m_json_array__put_int_int.invoke_obj(self.0, args)
-  m_json_array__put_int_int.release_args()
+  let value = m_json_array__put_int_int.invoke_obj_i32_i32(self.0, index, value)
   @JniRuntime.check_jni()
   match value {
     None => None
@@ -463,13 +455,7 @@ pub fn JSONArray::put_int_long(self : JSONArray, index : Int, value : Int64) -> 
 let m_json_array__put_int_object : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"org/json/JSONArray", b"put", b"(ILjava/lang/Object;)Lorg/json/JSONArray;", false)
 /// Docs: <https://developer.android.com/reference/org/json/JSONArray#put(int,%20java.lang.Object)>
 pub fn[T : @JavaLang.IsObject] JSONArray::put_int_object(self : JSONArray, index : Int, value : T) -> JSONArray? raise @JniRuntime.JniError {
-  let args = m_json_array__put_int_object.borrow_args(2)
-  args.set_i32(0, index)
-  let held1 = value.as_object().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_json_array__put_int_object.invoke_obj(self.0, args)
-  m_json_array__put_int_object.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_json_array__put_int_object.invoke_obj_i32_obj(self.0, index, value.as_object().as_jobject())
   @JniRuntime.check_jni()
   match value {
     None => None

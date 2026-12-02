@@ -1,0 +1,6 @@
+class mbt/sub/android/bluetooth/le/ScanCallback
+super android/bluetooth/le/ScanCallback
+ctor ()V
+method onScanResult (ILandroid/bluetooth/le/ScanResult;)V on_scan_result super
+method onBatchScanResults (Ljava/util/List;)V on_batch_scan_results super
+method onScanFailed (I)V on_scan_failed super

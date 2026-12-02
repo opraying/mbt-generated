@@ -149,15 +149,7 @@ let m_range__extend_comparable_comparable : @JniRuntime.MemberCell = @JniRuntime
 /// signature: (TT;TT;)Landroid/util/Range<TT;>;
 /// Docs: <https://developer.android.com/reference/android/util/Range#extend(java.lang.Comparable,%20java.lang.Comparable)>
 pub fn[T : @JniRuntime.JavaObject] Range::extend_comparable_comparable(self : Range[T], lower : T, upper : T) -> Range[T]? {
-  let args = m_range__extend_comparable_comparable.borrow_args(2)
-  let held0 = lower.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = upper.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_range__extend_comparable_comparable.invoke_obj(self.0, args)
-  m_range__extend_comparable_comparable.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_range__extend_comparable_comparable.invoke_obj_obj_obj(self.0, lower.as_jobject(), upper.as_jobject())
   match value {
     None => None
     Some(obj) => Some(Range::from_jobject(obj))
@@ -188,15 +180,7 @@ let m_range__intersect_comparable_comparable : @JniRuntime.MemberCell = @JniRunt
 /// signature: (TT;TT;)Landroid/util/Range<TT;>;
 /// Docs: <https://developer.android.com/reference/android/util/Range#intersect(java.lang.Comparable,%20java.lang.Comparable)>
 pub fn[T : @JniRuntime.JavaObject] Range::intersect_comparable_comparable(self : Range[T], lower : T, upper : T) -> Range[T]? {
-  let args = m_range__intersect_comparable_comparable.borrow_args(2)
-  let held0 = lower.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = upper.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_range__intersect_comparable_comparable.invoke_obj(self.0, args)
-  m_range__intersect_comparable_comparable.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_range__intersect_comparable_comparable.invoke_obj_obj_obj(self.0, lower.as_jobject(), upper.as_jobject())
   match value {
     None => None
     Some(obj) => Some(Range::from_jobject(obj))

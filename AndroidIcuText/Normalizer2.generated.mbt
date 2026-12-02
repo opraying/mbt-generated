@@ -59,15 +59,7 @@ pub extend Normalizer2 with @JavaLang.IsObject::{as_object}
 let m_normalizer2__append : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/Normalizer2", b"append", b"(Ljava/lang/StringBuilder;Ljava/lang/CharSequence;)Ljava/lang/StringBuilder;", false)
 /// Docs: <https://developer.android.com/reference/android/icu/text/Normalizer2#append(java.lang.StringBuilder,%20java.lang.CharSequence)>
 pub fn[T0 : @JavaLang.IsStringBuilder, T1 : @JavaLang.ToCharSequence] Normalizer2::append(self : Normalizer2, arg0 : T0, arg1 : T1) -> @JavaLang.StringBuilder? {
-  let args = m_normalizer2__append.borrow_args(2)
-  let held0 = arg0.as_string_builder().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = arg1.to_char_sequence()
-  args.set_obj(1, held1)
-  let value = m_normalizer2__append.invoke_obj(self.0, args)
-  m_normalizer2__append.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_normalizer2__append.invoke_obj_obj_obj(self.0, arg0.as_string_builder().as_jobject(), arg1.to_char_sequence())
   match value {
     None => None
     Some(obj) => Some(@JavaLang.StringBuilder::from_jobject(obj))
@@ -77,11 +69,7 @@ pub fn[T0 : @JavaLang.IsStringBuilder, T1 : @JavaLang.ToCharSequence] Normalizer
 let m_normalizer2__compose_pair : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/Normalizer2", b"composePair", b"(II)I", false)
 /// Docs: <https://developer.android.com/reference/android/icu/text/Normalizer2#composePair(int,%20int)>
 pub fn Normalizer2::compose_pair(self : Normalizer2, a : Int, b : Int) -> Int {
-  let args = m_normalizer2__compose_pair.borrow_args(2)
-  args.set_i32(0, a)
-  args.set_i32(1, b)
-  let value = m_normalizer2__compose_pair.invoke_i32(self.0, args)
-  m_normalizer2__compose_pair.release_args()
+  let value = m_normalizer2__compose_pair.invoke_i32_i32_i32(self.0, a, b)
   value
 }
 
@@ -214,15 +202,7 @@ pub fn[T : @JavaLang.ToCharSequence] Normalizer2::normalize(self : Normalizer2, 
 let m_normalizer2__normalize_appendable : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/Normalizer2", b"normalize", b"(Ljava/lang/CharSequence;Ljava/lang/Appendable;)Ljava/lang/Appendable;", false)
 /// Docs: <https://developer.android.com/reference/android/icu/text/Normalizer2#normalize(java.lang.CharSequence,%20java.lang.Appendable)>
 pub fn[T0 : @JavaLang.ToCharSequence, T1 : @JavaLang.IsAppendable] Normalizer2::normalize_appendable(self : Normalizer2, arg0 : T0, arg1 : T1) -> @JavaLang.Appendable? {
-  let args = m_normalizer2__normalize_appendable.borrow_args(2)
-  let held0 = arg0.to_char_sequence()
-  args.set_obj(0, held0)
-  let held1 = arg1.as_appendable().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_normalizer2__normalize_appendable.invoke_obj(self.0, args)
-  m_normalizer2__normalize_appendable.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_normalizer2__normalize_appendable.invoke_obj_obj_obj(self.0, arg0.to_char_sequence(), arg1.as_appendable().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@JavaLang.Appendable::from_jobject(obj))
@@ -232,15 +212,7 @@ pub fn[T0 : @JavaLang.ToCharSequence, T1 : @JavaLang.IsAppendable] Normalizer2::
 let m_normalizer2__normalize_second_and_append : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/Normalizer2", b"normalizeSecondAndAppend", b"(Ljava/lang/StringBuilder;Ljava/lang/CharSequence;)Ljava/lang/StringBuilder;", false)
 /// Docs: <https://developer.android.com/reference/android/icu/text/Normalizer2#normalizeSecondAndAppend(java.lang.StringBuilder,%20java.lang.CharSequence)>
 pub fn[T0 : @JavaLang.IsStringBuilder, T1 : @JavaLang.ToCharSequence] Normalizer2::normalize_second_and_append(self : Normalizer2, arg0 : T0, arg1 : T1) -> @JavaLang.StringBuilder? {
-  let args = m_normalizer2__normalize_second_and_append.borrow_args(2)
-  let held0 = arg0.as_string_builder().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = arg1.to_char_sequence()
-  args.set_obj(1, held1)
-  let value = m_normalizer2__normalize_second_and_append.invoke_obj(self.0, args)
-  m_normalizer2__normalize_second_and_append.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_normalizer2__normalize_second_and_append.invoke_obj_obj_obj(self.0, arg0.as_string_builder().as_jobject(), arg1.to_char_sequence())
   match value {
     None => None
     Some(obj) => Some(@JavaLang.StringBuilder::from_jobject(obj))
@@ -250,15 +222,7 @@ pub fn[T0 : @JavaLang.IsStringBuilder, T1 : @JavaLang.ToCharSequence] Normalizer
 let m_normalizer2__normalize_string_builder : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/Normalizer2", b"normalize", b"(Ljava/lang/CharSequence;Ljava/lang/StringBuilder;)Ljava/lang/StringBuilder;", false)
 /// Docs: <https://developer.android.com/reference/android/icu/text/Normalizer2#normalize(java.lang.CharSequence,%20java.lang.StringBuilder)>
 pub fn[T0 : @JavaLang.ToCharSequence, T1 : @JavaLang.IsStringBuilder] Normalizer2::normalize_string_builder(self : Normalizer2, arg0 : T0, arg1 : T1) -> @JavaLang.StringBuilder? {
-  let args = m_normalizer2__normalize_string_builder.borrow_args(2)
-  let held0 = arg0.to_char_sequence()
-  args.set_obj(0, held0)
-  let held1 = arg1.as_string_builder().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_normalizer2__normalize_string_builder.invoke_obj(self.0, args)
-  m_normalizer2__normalize_string_builder.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_normalizer2__normalize_string_builder.invoke_obj_obj_obj(self.0, arg0.to_char_sequence(), arg1.as_string_builder().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@JavaLang.StringBuilder::from_jobject(obj))

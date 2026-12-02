@@ -68,15 +68,7 @@ let m_menu_host_helper__add_menu_provider_lifecycle_owner : @JniRuntime.MemberCe
 /// Adds the given `MenuProvider` to the helper.
 /// Docs: <https://developer.android.com/reference/androidx/core/view/MenuHostHelper#addMenuProvider(androidx.core.view.MenuProvider,%20androidx.lifecycle.LifecycleOwner)>
 pub fn[T0 : IsMenuProvider, T1 : @AndroidxLifecycle.IsLifecycleOwner] MenuHostHelper::add_menu_provider_lifecycle_owner(self : MenuHostHelper, provider : T0, owner : T1) -> Unit {
-  let args = m_menu_host_helper__add_menu_provider_lifecycle_owner.borrow_args(2)
-  let held0 = provider.as_menu_provider().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = owner.as_lifecycle_owner().as_jobject()
-  args.set_obj(1, held1)
-  m_menu_host_helper__add_menu_provider_lifecycle_owner.invoke_void(self.0, args)
-  m_menu_host_helper__add_menu_provider_lifecycle_owner.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_menu_host_helper__add_menu_provider_lifecycle_owner.invoke_void_obj_obj(self.0, provider.as_menu_provider().as_jobject(), owner.as_lifecycle_owner().as_jobject())
 }
 
 let m_menu_host_helper__add_menu_provider_lifecycle_owner_state : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/core/view/MenuHostHelper", b"addMenuProvider", b"(Landroidx/core/view/MenuProvider;Landroidx/lifecycle/LifecycleOwner;Landroidx/lifecycle/Lifecycle$State;)V", false)
@@ -115,15 +107,7 @@ let m_menu_host_helper__on_create_menu : @JniRuntime.MemberCell = @JniRuntime.Me
 /// Inflates the entire `Menu`, which will include all `MenuItem`s provided by all current `MenuProvider`s.
 /// Docs: <https://developer.android.com/reference/androidx/core/view/MenuHostHelper#onCreateMenu(android.view.Menu,%20android.view.MenuInflater)>
 pub fn[T0 : @AndroidView.IsMenu, T1 : @AndroidView.IsMenuInflater] MenuHostHelper::on_create_menu(self : MenuHostHelper, menu : T0, menu_inflater : T1) -> Unit {
-  let args = m_menu_host_helper__on_create_menu.borrow_args(2)
-  let held0 = menu.as_menu().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = menu_inflater.as_menu_inflater().as_jobject()
-  args.set_obj(1, held1)
-  m_menu_host_helper__on_create_menu.invoke_void(self.0, args)
-  m_menu_host_helper__on_create_menu.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_menu_host_helper__on_create_menu.invoke_void_obj_obj(self.0, menu.as_menu().as_jobject(), menu_inflater.as_menu_inflater().as_jobject())
 }
 
 let m_menu_host_helper__on_menu_closed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/core/view/MenuHostHelper", b"onMenuClosed", b"(Landroid/view/Menu;)V", false)

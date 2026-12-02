@@ -134,16 +134,11 @@ pub fn ActivityResultContracts_CreateDocument::new_string(mime_type : String) ->
 let m_activity_result_contracts_create_document__parse_result : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/activity/result/contract/ActivityResultContracts$CreateDocument", b"parseResult", b"(ILandroid/content/Intent;)Landroid/net/Uri;", false)
 /// Docs: <https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContracts.CreateDocument#parseResult(int,%20android.content.Intent)>
 pub fn[T : @AndroidContent.IsIntent] ActivityResultContracts_CreateDocument::parse_result(self : ActivityResultContracts_CreateDocument, result_code : Int, intent : T?) -> @AndroidNet.Uri? {
-  let args = m_activity_result_contracts_create_document__parse_result.borrow_args(2)
-  args.set_i32(0, result_code)
   let held1 = match intent {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_intent().as_jobject()
   }
-  args.set_obj(1, held1)
-  let value = m_activity_result_contracts_create_document__parse_result.invoke_obj(self.0, args)
-  m_activity_result_contracts_create_document__parse_result.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_activity_result_contracts_create_document__parse_result.invoke_obj_i32_obj(self.0, result_code, held1)
   match value {
     None => None
     Some(obj) => Some(@AndroidNet.Uri::from_jobject(obj))

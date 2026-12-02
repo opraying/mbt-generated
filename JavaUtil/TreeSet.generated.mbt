@@ -455,15 +455,7 @@ let m_tree_set__sub_set : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
 /// signature: (TE;TE;)Ljava/util/SortedSet<TE;>;
 /// Docs: <https://developer.android.com/reference/java/util/TreeSet#subSet(java.lang.Object,%20java.lang.Object)>
 pub fn[E : @JniRuntime.JavaObject] TreeSet::sub_set(self : TreeSet[E], from_element : E, to_element : E) -> SortedSet[E]? {
-  let args = m_tree_set__sub_set.borrow_args(2)
-  let held0 = from_element.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = to_element.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_tree_set__sub_set.invoke_obj(self.0, args)
-  m_tree_set__sub_set.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_tree_set__sub_set.invoke_obj_obj_obj(self.0, from_element.as_jobject(), to_element.as_jobject())
   match value {
     None => None
     Some(obj) => Some(SortedSet::from_jobject(obj))

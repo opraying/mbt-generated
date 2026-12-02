@@ -92,11 +92,7 @@ let m_byte_buffer__alignment_offset : @JniRuntime.MemberCell = @JniRuntime.Membe
 /// Docs: <https://developer.android.com/reference/java/nio/ByteBuffer#alignmentOffset(int,%20int)>
 pub fn ByteBuffer::alignment_offset(self : ByteBuffer, index : Int, unit_size : Int) -> Int raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_byte_buffer__alignment_offset.borrow_args(2)
-  args.set_i32(0, index)
-  args.set_i32(1, unit_size)
-  let value = m_byte_buffer__alignment_offset.invoke_i32(self.0, args)
-  m_byte_buffer__alignment_offset.release_args()
+  let value = m_byte_buffer__alignment_offset.invoke_i32_i32_i32(self.0, index, unit_size)
   value
 }
 pub fn ByteBuffer::alignment_offset_available() -> Bool {
@@ -407,13 +403,7 @@ let m_byte_buffer__get_int_array_byte : @JniRuntime.MemberCell = @JniRuntime.Mem
 /// Docs: <https://developer.android.com/reference/java/nio/ByteBuffer#get(int,%20byte[])>
 pub fn ByteBuffer::get_int_array_byte(self : ByteBuffer, index : Int, dst : @JniRuntime.JByteArray) -> ByteBuffer raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_byte_buffer__get_int_array_byte.borrow_args(2)
-  args.set_i32(0, index)
-  let held1 = dst.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_byte_buffer__get_int_array_byte.invoke_obj(self.0, args)
-  m_byte_buffer__get_int_array_byte.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_byte_buffer__get_int_array_byte.invoke_obj_i32_obj(self.0, index, dst.as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -767,13 +757,7 @@ let m_byte_buffer__put_int_array_byte : @JniRuntime.MemberCell = @JniRuntime.Mem
 /// Docs: <https://developer.android.com/reference/java/nio/ByteBuffer#put(int,%20byte[])>
 pub fn ByteBuffer::put_int_array_byte(self : ByteBuffer, index : Int, src : @JniRuntime.JByteArray) -> ByteBuffer raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_byte_buffer__put_int_array_byte.borrow_args(2)
-  args.set_i32(0, index)
-  let held1 = src.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_byte_buffer__put_int_array_byte.invoke_obj(self.0, args)
-  m_byte_buffer__put_int_array_byte.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_byte_buffer__put_int_array_byte.invoke_obj_i32_obj(self.0, index, src.as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -858,11 +842,7 @@ pub fn ByteBuffer::put_int_byte_buffer_int_int_available() -> Bool {
 let m_byte_buffer__put_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/nio/ByteBuffer", b"putInt", b"(II)Ljava/nio/ByteBuffer;", false)
 /// Docs: <https://developer.android.com/reference/java/nio/ByteBuffer#putInt(int,%20int)>
 pub fn ByteBuffer::put_int_int(self : ByteBuffer, arg0 : Int, arg1 : Int) -> ByteBuffer {
-  let args = m_byte_buffer__put_int_int.borrow_args(2)
-  args.set_i32(0, arg0)
-  args.set_i32(1, arg1)
-  let value = m_byte_buffer__put_int_int.invoke_obj(self.0, args)
-  m_byte_buffer__put_int_int.release_args()
+  let value = m_byte_buffer__put_int_int.invoke_obj_i32_i32(self.0, arg0, arg1)
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -986,11 +966,7 @@ let m_byte_buffer__slice_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCe
 /// Docs: <https://developer.android.com/reference/java/nio/ByteBuffer#slice(int,%20int)>
 pub fn ByteBuffer::slice_int_int(self : ByteBuffer, arg0 : Int, arg1 : Int) -> ByteBuffer raise @JniRuntime.JniError {
   @JniRuntime.require_api(34)
-  let args = m_byte_buffer__slice_int_int.borrow_args(2)
-  args.set_i32(0, arg0)
-  args.set_i32(1, arg1)
-  let value = m_byte_buffer__slice_int_int.invoke_obj(self.0, args)
-  m_byte_buffer__slice_int_int.release_args()
+  let value = m_byte_buffer__slice_int_int.invoke_obj_i32_i32(self.0, arg0, arg1)
   match value {
     None => {
       @JniRuntime.abort_null()

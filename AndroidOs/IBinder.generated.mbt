@@ -85,18 +85,11 @@ let m_i_binder__dump : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"a
 /// Print the object's state into the given stream.
 /// Docs: <https://developer.android.com/reference/android/os/IBinder#dump(java.io.FileDescriptor,%20java.lang.String[])>
 pub fn[T : @JavaIo.IsFileDescriptor] IBinder::dump(self : IBinder, fd : T, args_ : @JniRuntime.JObjectArray[@JavaLang.JString]?) -> Unit raise @JniRuntime.JniError {
-  let args = m_i_binder__dump.borrow_args(2)
-  let held0 = fd.as_file_descriptor().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match args_ {
     None => @JniRuntime.null_object()
     Some(arr) => arr.as_jobject()
   }
-  args.set_obj(1, held1)
-  m_i_binder__dump.invoke_void(self.0, args)
-  m_i_binder__dump.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_i_binder__dump.invoke_void_obj_obj(self.0, fd.as_file_descriptor().as_jobject(), held1)
   @JniRuntime.check_jni()
 }
 
@@ -104,18 +97,11 @@ let m_i_binder__dump_async : @JniRuntime.MemberCell = @JniRuntime.MemberCell::ma
 /// Like `#dump(FileDescriptor, String[])` but always executes asynchronously.
 /// Docs: <https://developer.android.com/reference/android/os/IBinder#dumpAsync(java.io.FileDescriptor,%20java.lang.String[])>
 pub fn[T : @JavaIo.IsFileDescriptor] IBinder::dump_async(self : IBinder, fd : T, args_ : @JniRuntime.JObjectArray[@JavaLang.JString]?) -> Unit raise @JniRuntime.JniError {
-  let args = m_i_binder__dump_async.borrow_args(2)
-  let held0 = fd.as_file_descriptor().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match args_ {
     None => @JniRuntime.null_object()
     Some(arr) => arr.as_jobject()
   }
-  args.set_obj(1, held1)
-  m_i_binder__dump_async.invoke_void(self.0, args)
-  m_i_binder__dump_async.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_i_binder__dump_async.invoke_void_obj_obj(self.0, fd.as_file_descriptor().as_jobject(), held1)
   @JniRuntime.check_jni()
 }
 
@@ -140,13 +126,7 @@ let m_i_binder__link_to_death : @JniRuntime.MemberCell = @JniRuntime.MemberCell:
 /// Register the recipient for a notification if this binder goes away.
 /// Docs: <https://developer.android.com/reference/android/os/IBinder#linkToDeath(android.os.IBinder.DeathRecipient,%20int)>
 pub fn[T : IsIBinder_DeathRecipient] IBinder::link_to_death(self : IBinder, recipient : T, flags : Int) -> Unit raise @JniRuntime.JniError {
-  let args = m_i_binder__link_to_death.borrow_args(2)
-  let held0 = recipient.as_i_binder_death_recipient().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_i_binder__link_to_death.invoke_void(self.0, args)
-  m_i_binder__link_to_death.release_args()
-  @JniRuntime.keepalive(held0)
+  m_i_binder__link_to_death.invoke_void_obj_i32(self.0, recipient.as_i_binder_death_recipient().as_jobject(), flags)
   @JniRuntime.check_jni()
 }
 

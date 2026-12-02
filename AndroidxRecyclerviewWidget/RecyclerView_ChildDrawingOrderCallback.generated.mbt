@@ -61,11 +61,7 @@ let m_recycler_view_child_drawing_order_callback__on_get_child_drawing_order : @
 /// Returns the index of the child to draw for this iteration.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.ChildDrawingOrderCallback#onGetChildDrawingOrder(int,%20int)>
 pub fn RecyclerView_ChildDrawingOrderCallback::on_get_child_drawing_order(self : RecyclerView_ChildDrawingOrderCallback, child_count : Int, i : Int) -> Int {
-  let args = m_recycler_view_child_drawing_order_callback__on_get_child_drawing_order.borrow_args(2)
-  args.set_i32(0, child_count)
-  args.set_i32(1, i)
-  let value = m_recycler_view_child_drawing_order_callback__on_get_child_drawing_order.invoke_i32(self.0, args)
-  m_recycler_view_child_drawing_order_callback__on_get_child_drawing_order.release_args()
+  let value = m_recycler_view_child_drawing_order_callback__on_get_child_drawing_order.invoke_i32_i32_i32(self.0, child_count, i)
   value
 }
 

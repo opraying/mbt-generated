@@ -154,42 +154,30 @@ let m_media_sync__set_callback : @JniRuntime.MemberCell = @JniRuntime.MemberCell
 /// Sets an asynchronous callback for actionable MediaSync events.
 /// Docs: <https://developer.android.com/reference/android/media/MediaSync#setCallback(android.media.MediaSync.Callback,%20android.os.Handler)>
 pub fn[T0 : IsMediaSync_Callback, T1 : @AndroidOs.IsHandler] MediaSync::set_callback(self : MediaSync, cb : T0?, handler : T1?) -> Unit {
-  let args = m_media_sync__set_callback.borrow_args(2)
   let held0 = match cb {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_media_sync_callback().as_jobject()
   }
-  args.set_obj(0, held0)
   let held1 = match handler {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_handler().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_media_sync__set_callback.invoke_void(self.0, args)
-  m_media_sync__set_callback.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_sync__set_callback.invoke_void_obj_obj(self.0, held0, held1)
 }
 
 let m_media_sync__set_on_error_listener : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/MediaSync", b"setOnErrorListener", b"(Landroid/media/MediaSync$OnErrorListener;Landroid/os/Handler;)V", false)
 /// Sets an asynchronous callback for error events.
 /// Docs: <https://developer.android.com/reference/android/media/MediaSync#setOnErrorListener(android.media.MediaSync.OnErrorListener,%20android.os.Handler)>
 pub fn[T0 : IsMediaSync_OnErrorListener, T1 : @AndroidOs.IsHandler] MediaSync::set_on_error_listener(self : MediaSync, listener : T0?, handler : T1?) -> Unit {
-  let args = m_media_sync__set_on_error_listener.borrow_args(2)
   let held0 = match listener {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_media_sync_on_error_listener().as_jobject()
   }
-  args.set_obj(0, held0)
   let held1 = match handler {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_handler().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_media_sync__set_on_error_listener.invoke_void(self.0, args)
-  m_media_sync__set_on_error_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_sync__set_on_error_listener.invoke_void_obj_obj(self.0, held0, held1)
 }
 
 let m_media_sync__set_playback_params : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/MediaSync", b"setPlaybackParams", b"(Landroid/media/PlaybackParams;)V", false)

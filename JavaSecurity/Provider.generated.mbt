@@ -88,15 +88,7 @@ let m_provider__compute : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
 /// signature: (Ljava/lang/Object;Ljava/util/function/BiFunction<-Ljava/lang/Object;-Ljava/lang/Object;*>;)Ljava/lang/Object;
 /// Docs: <https://developer.android.com/reference/java/security/Provider#compute(java.lang.Object,%20java.util.function.BiFunction)>
 pub fn[T : @JavaUtilFunction.IsBiFunction] Provider::compute(self : Provider, key : @JniRuntime.JObject, remapping_function : T) -> @JniRuntime.JObject? {
-  let args = m_provider__compute.borrow_args(2)
-  let held0 = key.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = remapping_function.as_bi_function().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_provider__compute.invoke_obj(self.0, args)
-  m_provider__compute.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_provider__compute.invoke_obj_obj_obj(self.0, key.as_jobject(), remapping_function.as_bi_function().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@JniRuntime.JObject::from_jobject(obj))
@@ -107,15 +99,7 @@ let m_provider__compute_if_absent : @JniRuntime.MemberCell = @JniRuntime.MemberC
 /// signature: (Ljava/lang/Object;Ljava/util/function/Function<-Ljava/lang/Object;*>;)Ljava/lang/Object;
 /// Docs: <https://developer.android.com/reference/java/security/Provider#computeIfAbsent(java.lang.Object,%20java.util.function.Function)>
 pub fn[T : @JavaUtilFunction.IsFunction] Provider::compute_if_absent(self : Provider, key : @JniRuntime.JObject, mapping_function : T) -> @JniRuntime.JObject? {
-  let args = m_provider__compute_if_absent.borrow_args(2)
-  let held0 = key.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = mapping_function.as_function().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_provider__compute_if_absent.invoke_obj(self.0, args)
-  m_provider__compute_if_absent.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_provider__compute_if_absent.invoke_obj_obj_obj(self.0, key.as_jobject(), mapping_function.as_function().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@JniRuntime.JObject::from_jobject(obj))
@@ -126,15 +110,7 @@ let m_provider__compute_if_present : @JniRuntime.MemberCell = @JniRuntime.Member
 /// signature: (Ljava/lang/Object;Ljava/util/function/BiFunction<-Ljava/lang/Object;-Ljava/lang/Object;*>;)Ljava/lang/Object;
 /// Docs: <https://developer.android.com/reference/java/security/Provider#computeIfPresent(java.lang.Object,%20java.util.function.BiFunction)>
 pub fn[T : @JavaUtilFunction.IsBiFunction] Provider::compute_if_present(self : Provider, key : @JniRuntime.JObject, remapping_function : T) -> @JniRuntime.JObject? {
-  let args = m_provider__compute_if_present.borrow_args(2)
-  let held0 = key.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = remapping_function.as_bi_function().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_provider__compute_if_present.invoke_obj(self.0, args)
-  m_provider__compute_if_present.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_provider__compute_if_present.invoke_obj_obj_obj(self.0, key.as_jobject(), remapping_function.as_bi_function().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@JniRuntime.JObject::from_jobject(obj))
@@ -183,15 +159,7 @@ pub fn Provider::get(self : Provider, key : @JniRuntime.JObject) -> @JniRuntime.
 let m_provider__get_or_default : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/security/Provider", b"getOrDefault", b"(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", false)
 /// Docs: <https://developer.android.com/reference/java/security/Provider#getOrDefault(java.lang.Object,%20java.lang.Object)>
 pub fn Provider::get_or_default(self : Provider, key : @JniRuntime.JObject, default_value : @JniRuntime.JObject) -> @JniRuntime.JObject? {
-  let args = m_provider__get_or_default.borrow_args(2)
-  let held0 = key.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = default_value.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_provider__get_or_default.invoke_obj(self.0, args)
-  m_provider__get_or_default.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_provider__get_or_default.invoke_obj_obj_obj(self.0, key.as_jobject(), default_value.as_jobject())
   match value {
     None => None
     Some(obj) => Some(@JniRuntime.JObject::from_jobject(obj))
@@ -311,15 +279,7 @@ pub fn Provider::new(name : String, version : Double, info : String) -> Provider
 let m_provider__put : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/security/Provider", b"put", b"(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", false)
 /// Docs: <https://developer.android.com/reference/java/security/Provider#put(java.lang.Object,%20java.lang.Object)>
 pub fn Provider::put(self : Provider, key : @JniRuntime.JObject, value : @JniRuntime.JObject) -> @JniRuntime.JObject? {
-  let args = m_provider__put.borrow_args(2)
-  let held0 = key.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = value.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_provider__put.invoke_obj(self.0, args)
-  m_provider__put.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_provider__put.invoke_obj_obj_obj(self.0, key.as_jobject(), value.as_jobject())
   match value {
     None => None
     Some(obj) => Some(@JniRuntime.JObject::from_jobject(obj))
@@ -336,15 +296,7 @@ pub fn Provider::put_all(self : Provider, t : @JniRuntime.JObject) -> Unit {
 let m_provider__put_if_absent : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/security/Provider", b"putIfAbsent", b"(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", false)
 /// Docs: <https://developer.android.com/reference/java/security/Provider#putIfAbsent(java.lang.Object,%20java.lang.Object)>
 pub fn Provider::put_if_absent(self : Provider, key : @JniRuntime.JObject, value : @JniRuntime.JObject) -> @JniRuntime.JObject? {
-  let args = m_provider__put_if_absent.borrow_args(2)
-  let held0 = key.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = value.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_provider__put_if_absent.invoke_obj(self.0, args)
-  m_provider__put_if_absent.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_provider__put_if_absent.invoke_obj_obj_obj(self.0, key.as_jobject(), value.as_jobject())
   match value {
     None => None
     Some(obj) => Some(@JniRuntime.JObject::from_jobject(obj))
@@ -391,15 +343,7 @@ pub fn[T : IsProvider_Service] Provider::remove_service(self : Provider, s : T) 
 let m_provider__replace : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/security/Provider", b"replace", b"(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", false)
 /// Docs: <https://developer.android.com/reference/java/security/Provider#replace(java.lang.Object,%20java.lang.Object)>
 pub fn Provider::replace(self : Provider, key : @JniRuntime.JObject, value : @JniRuntime.JObject) -> @JniRuntime.JObject? {
-  let args = m_provider__replace.borrow_args(2)
-  let held0 = key.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = value.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_provider__replace.invoke_obj(self.0, args)
-  m_provider__replace.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_provider__replace.invoke_obj_obj_obj(self.0, key.as_jobject(), value.as_jobject())
   match value {
     None => None
     Some(obj) => Some(@JniRuntime.JObject::from_jobject(obj))

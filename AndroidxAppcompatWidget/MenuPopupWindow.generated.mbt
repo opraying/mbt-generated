@@ -104,29 +104,13 @@ pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] MenuPop
 let m_menu_popup_window__on_item_hover_enter : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/MenuPopupWindow", b"onItemHoverEnter", b"(Landroidx/appcompat/view/menu/MenuBuilder;Landroid/view/MenuItem;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/MenuPopupWindow#onItemHoverEnter(androidx.appcompat.view.menu.MenuBuilder,%20android.view.MenuItem)>
 pub fn[T0 : @AndroidxAppcompatViewMenu.IsMenuBuilder, T1 : @AndroidView.IsMenuItem] MenuPopupWindow::on_item_hover_enter(self : MenuPopupWindow, menu : T0, item : T1) -> Unit {
-  let args = m_menu_popup_window__on_item_hover_enter.borrow_args(2)
-  let held0 = menu.as_menu_builder().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = item.as_menu_item().as_jobject()
-  args.set_obj(1, held1)
-  m_menu_popup_window__on_item_hover_enter.invoke_void(self.0, args)
-  m_menu_popup_window__on_item_hover_enter.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_menu_popup_window__on_item_hover_enter.invoke_void_obj_obj(self.0, menu.as_menu_builder().as_jobject(), item.as_menu_item().as_jobject())
 }
 
 let m_menu_popup_window__on_item_hover_exit : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/MenuPopupWindow", b"onItemHoverExit", b"(Landroidx/appcompat/view/menu/MenuBuilder;Landroid/view/MenuItem;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/MenuPopupWindow#onItemHoverExit(androidx.appcompat.view.menu.MenuBuilder,%20android.view.MenuItem)>
 pub fn[T0 : @AndroidxAppcompatViewMenu.IsMenuBuilder, T1 : @AndroidView.IsMenuItem] MenuPopupWindow::on_item_hover_exit(self : MenuPopupWindow, menu : T0, item : T1) -> Unit {
-  let args = m_menu_popup_window__on_item_hover_exit.borrow_args(2)
-  let held0 = menu.as_menu_builder().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = item.as_menu_item().as_jobject()
-  args.set_obj(1, held1)
-  m_menu_popup_window__on_item_hover_exit.invoke_void(self.0, args)
-  m_menu_popup_window__on_item_hover_exit.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_menu_popup_window__on_item_hover_exit.invoke_void_obj_obj(self.0, menu.as_menu_builder().as_jobject(), item.as_menu_item().as_jobject())
 }
 
 let m_menu_popup_window__set_enter_transition : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/MenuPopupWindow", b"setEnterTransition", b"(Ljava/lang/Object;)V", false)

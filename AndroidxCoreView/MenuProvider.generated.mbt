@@ -61,15 +61,7 @@ let m_menu_provider__on_create_menu : @JniRuntime.MemberCell = @JniRuntime.Membe
 /// Called by the `MenuHost` to allow the `MenuProvider` to inflate `MenuItem`s into the menu.
 /// Docs: <https://developer.android.com/reference/androidx/core/view/MenuProvider#onCreateMenu(android.view.Menu,%20android.view.MenuInflater)>
 pub fn[T0 : @AndroidView.IsMenu, T1 : @AndroidView.IsMenuInflater] MenuProvider::on_create_menu(self : MenuProvider, menu : T0, menu_inflater : T1) -> Unit {
-  let args = m_menu_provider__on_create_menu.borrow_args(2)
-  let held0 = menu.as_menu().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = menu_inflater.as_menu_inflater().as_jobject()
-  args.set_obj(1, held1)
-  m_menu_provider__on_create_menu.invoke_void(self.0, args)
-  m_menu_provider__on_create_menu.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_menu_provider__on_create_menu.invoke_void_obj_obj(self.0, menu.as_menu().as_jobject(), menu_inflater.as_menu_inflater().as_jobject())
 }
 
 let m_menu_provider__on_menu_closed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/core/view/MenuProvider", b"onMenuClosed", b"(Landroid/view/Menu;)V", false)

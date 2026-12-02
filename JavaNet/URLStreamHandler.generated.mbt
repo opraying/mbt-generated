@@ -137,15 +137,7 @@ pub fn[T : IsURL] URLStreamHandler::open_connection(self : URLStreamHandler, url
 let m_url_stream_handler__open_connection_proxy : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/net/URLStreamHandler", b"openConnection", b"(Ljava/net/URL;Ljava/net/Proxy;)Ljava/net/URLConnection;", false)
 /// Docs: <https://developer.android.com/reference/java/net/URLStreamHandler#openConnection(java.net.URL,%20java.net.Proxy)>
 pub fn[T0 : IsURL, T1 : IsProxy] URLStreamHandler::open_connection_proxy(self : URLStreamHandler, u : T0, p : T1) -> URLConnection? raise @JniRuntime.JniError {
-  let args = m_url_stream_handler__open_connection_proxy.borrow_args(2)
-  let held0 = u.as_url().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = p.as_proxy().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_url_stream_handler__open_connection_proxy.invoke_obj(self.0, args)
-  m_url_stream_handler__open_connection_proxy.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_url_stream_handler__open_connection_proxy.invoke_obj_obj_obj(self.0, u.as_url().as_jobject(), p.as_proxy().as_jobject())
   @JniRuntime.check_jni()
   match value {
     None => None

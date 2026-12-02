@@ -654,13 +654,7 @@ let m_accessibility_node_info_accessibility_action__write_to_parcel : @JniRuntim
 /// Docs: <https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo.AccessibilityAction#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] AccessibilityNodeInfo_AccessibilityAction::write_to_parcel(self : AccessibilityNodeInfo_AccessibilityAction, out : T, flags : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(30)
-  let args = m_accessibility_node_info_accessibility_action__write_to_parcel.borrow_args(2)
-  let held0 = out.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_accessibility_node_info_accessibility_action__write_to_parcel.invoke_void(self.0, args)
-  m_accessibility_node_info_accessibility_action__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_accessibility_node_info_accessibility_action__write_to_parcel.invoke_void_obj_i32(self.0, out.as_parcel().as_jobject(), flags)
 }
 pub fn AccessibilityNodeInfo_AccessibilityAction::write_to_parcel_available() -> Bool {
   @JniRuntime.api_available(30)

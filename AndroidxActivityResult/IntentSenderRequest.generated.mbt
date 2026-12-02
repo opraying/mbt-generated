@@ -173,13 +173,7 @@ pub fn[T0 : @AndroidContent.IsIntentSender, T1 : @AndroidContent.IsIntent] Inten
 let m_intent_sender_request__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/activity/result/IntentSenderRequest", b"writeToParcel", b"(Landroid/os/Parcel;I)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/activity/result/IntentSenderRequest#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] IntentSenderRequest::write_to_parcel(self : IntentSenderRequest, dest : T, flags : Int) -> Unit {
-  let args = m_intent_sender_request__write_to_parcel.borrow_args(2)
-  let held0 = dest.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_intent_sender_request__write_to_parcel.invoke_void(self.0, args)
-  m_intent_sender_request__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_intent_sender_request__write_to_parcel.invoke_void_obj_i32(self.0, dest.as_parcel().as_jobject(), flags)
 }
 
 pub fn[T : @JniRuntime.JavaObject] IntentSenderRequest::cast(obj : T) -> IntentSenderRequest? {

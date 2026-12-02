@@ -236,15 +236,7 @@ let m_path__register : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"j
 /// signature: (Ljava/nio/file/WatchService;[Ljava/nio/file/WatchEvent$Kind<*>;)Ljava/nio/file/WatchKey;
 /// Docs: <https://developer.android.com/reference/java/nio/file/Path#register(java.nio.file.WatchService,%20java.nio.file.WatchEvent.Kind[])>
 pub fn[T : IsWatchService] Path::register(self : Path, arg0 : T, arg1 : @JniRuntime.JObjectArray[WatchEvent_Kind[@JniRuntime.JObject]]) -> WatchKey? raise @JniRuntime.JniError {
-  let args = m_path__register.borrow_args(2)
-  let held0 = arg0.as_watch_service().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = arg1.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_path__register.invoke_obj(self.0, args)
-  m_path__register.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_path__register.invoke_obj_obj_obj(self.0, arg0.as_watch_service().as_jobject(), arg1.as_jobject())
   @JniRuntime.check_jni()
   match value {
     None => None
@@ -364,11 +356,7 @@ pub fn[T : IsPath] Path::starts_with_path(self : Path, arg0 : T) -> Bool {
 let m_path__subpath : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/nio/file/Path", b"subpath", b"(II)Ljava/nio/file/Path;", false)
 /// Docs: <https://developer.android.com/reference/java/nio/file/Path#subpath(int,%20int)>
 pub fn Path::subpath(self : Path, arg0 : Int, arg1 : Int) -> Path? {
-  let args = m_path__subpath.borrow_args(2)
-  args.set_i32(0, arg0)
-  args.set_i32(1, arg1)
-  let value = m_path__subpath.invoke_obj(self.0, args)
-  m_path__subpath.release_args()
+  let value = m_path__subpath.invoke_obj_i32_i32(self.0, arg0, arg1)
   match value {
     None => None
     Some(obj) => Some(Path::from_jobject(obj))

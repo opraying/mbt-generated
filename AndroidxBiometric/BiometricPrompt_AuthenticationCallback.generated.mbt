@@ -74,13 +74,7 @@ let m_biometric_prompt_authentication_callback__on_authentication_error : @JniRu
 /// Called when an unrecoverable error has been encountered and authentication has stopped.
 /// Docs: <https://developer.android.com/reference/androidx/biometric/BiometricPrompt.AuthenticationCallback#onAuthenticationError(int,%20java.lang.CharSequence)>
 pub fn[T : @JavaLang.ToCharSequence] BiometricPrompt_AuthenticationCallback::on_authentication_error(self : BiometricPrompt_AuthenticationCallback, error_code : Int, err_string : T) -> Unit {
-  let args = m_biometric_prompt_authentication_callback__on_authentication_error.borrow_args(2)
-  args.set_i32(0, error_code)
-  let held1 = err_string.to_char_sequence()
-  args.set_obj(1, held1)
-  m_biometric_prompt_authentication_callback__on_authentication_error.invoke_void(self.0, args)
-  m_biometric_prompt_authentication_callback__on_authentication_error.release_args()
-  @JniRuntime.keepalive(held1)
+  m_biometric_prompt_authentication_callback__on_authentication_error.invoke_void_i32_obj(self.0, error_code, err_string.to_char_sequence())
 }
 
 let m_biometric_prompt_authentication_callback__on_authentication_failed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/biometric/BiometricPrompt$AuthenticationCallback", b"onAuthenticationFailed", b"()V", false)

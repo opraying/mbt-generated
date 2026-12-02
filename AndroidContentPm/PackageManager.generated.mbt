@@ -905,11 +905,7 @@ pub fn PackageManager::check_signatures(self : PackageManager, arg0 : String, ar
 let m_package_manager__check_signatures_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/pm/PackageManager", b"checkSignatures", b"(II)I", false)
 /// Docs: <https://developer.android.com/reference/android/content/pm/PackageManager#checkSignatures(int,%20int)>
 pub fn PackageManager::check_signatures_int_int(self : PackageManager, arg0 : Int, arg1 : Int) -> Int {
-  let args = m_package_manager__check_signatures_int_int.borrow_args(2)
-  args.set_i32(0, arg0)
-  args.set_i32(1, arg1)
-  let value = m_package_manager__check_signatures_int_int.invoke_i32(self.0, args)
-  m_package_manager__check_signatures_int_int.release_args()
+  let value = m_package_manager__check_signatures_int_int.invoke_i32_i32_i32(self.0, arg0, arg1)
   value
 }
 
@@ -1038,15 +1034,7 @@ let m_package_manager__get_activity_info_component_info_flags : @JniRuntime.Memb
 /// Docs: <https://developer.android.com/reference/android/content/pm/PackageManager#getActivityInfo(android.content.ComponentName,%20android.content.pm.PackageManager.ComponentInfoFlags)>
 pub fn[T0 : @AndroidContent.IsComponentName, T1 : IsPackageManager_ComponentInfoFlags] PackageManager::get_activity_info_component_info_flags(self : PackageManager, component : T0, flags : T1) -> ActivityInfo raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_package_manager__get_activity_info_component_info_flags.borrow_args(2)
-  let held0 = component.as_component_name().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = flags.as_package_manager_component_info_flags().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_package_manager__get_activity_info_component_info_flags.invoke_obj(self.0, args)
-  m_package_manager__get_activity_info_component_info_flags.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_package_manager__get_activity_info_component_info_flags.invoke_obj_obj_obj(self.0, component.as_component_name().as_jobject(), flags.as_package_manager_component_info_flags().as_jobject())
   @JniRuntime.check_jni()
   match value {
     None => {
@@ -1723,15 +1711,7 @@ let m_package_manager__get_package_info_versioned_package_package_info_flags : @
 /// Docs: <https://developer.android.com/reference/android/content/pm/PackageManager#getPackageInfo(android.content.pm.VersionedPackage,%20android.content.pm.PackageManager.PackageInfoFlags)>
 pub fn[T0 : IsVersionedPackage, T1 : IsPackageManager_PackageInfoFlags] PackageManager::get_package_info_versioned_package_package_info_flags(self : PackageManager, versioned_package : T0, flags : T1) -> PackageInfo raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_package_manager__get_package_info_versioned_package_package_info_flags.borrow_args(2)
-  let held0 = versioned_package.as_versioned_package().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = flags.as_package_manager_package_info_flags().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_package_manager__get_package_info_versioned_package_package_info_flags.invoke_obj(self.0, args)
-  m_package_manager__get_package_info_versioned_package_package_info_flags.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_package_manager__get_package_info_versioned_package_package_info_flags.invoke_obj_obj_obj(self.0, versioned_package.as_versioned_package().as_jobject(), flags.as_package_manager_package_info_flags().as_jobject())
   @JniRuntime.check_jni()
   match value {
     None => {
@@ -1814,15 +1794,7 @@ let m_package_manager__get_packages_holding_permissions_package_info_flags : @Jn
 /// Docs: <https://developer.android.com/reference/android/content/pm/PackageManager#getPackagesHoldingPermissions(java.lang.String[],%20android.content.pm.PackageManager.PackageInfoFlags)>
 pub fn[T : IsPackageManager_PackageInfoFlags] PackageManager::get_packages_holding_permissions_package_info_flags(self : PackageManager, permissions : @JniRuntime.JObjectArray[@JavaLang.JString], flags : T) -> @JavaUtil.List[PackageInfo] raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_package_manager__get_packages_holding_permissions_package_info_flags.borrow_args(2)
-  let held0 = permissions.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = flags.as_package_manager_package_info_flags().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_package_manager__get_packages_holding_permissions_package_info_flags.invoke_obj(self.0, args)
-  m_package_manager__get_packages_holding_permissions_package_info_flags.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_package_manager__get_packages_holding_permissions_package_info_flags.invoke_obj_obj_obj(self.0, permissions.as_jobject(), flags.as_package_manager_package_info_flags().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -1999,15 +1971,7 @@ let m_package_manager__get_provider_info_component_info_flags : @JniRuntime.Memb
 /// Docs: <https://developer.android.com/reference/android/content/pm/PackageManager#getProviderInfo(android.content.ComponentName,%20android.content.pm.PackageManager.ComponentInfoFlags)>
 pub fn[T0 : @AndroidContent.IsComponentName, T1 : IsPackageManager_ComponentInfoFlags] PackageManager::get_provider_info_component_info_flags(self : PackageManager, component : T0, flags : T1) -> ProviderInfo raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_package_manager__get_provider_info_component_info_flags.borrow_args(2)
-  let held0 = component.as_component_name().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = flags.as_package_manager_component_info_flags().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_package_manager__get_provider_info_component_info_flags.invoke_obj(self.0, args)
-  m_package_manager__get_provider_info_component_info_flags.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_package_manager__get_provider_info_component_info_flags.invoke_obj_obj_obj(self.0, component.as_component_name().as_jobject(), flags.as_package_manager_component_info_flags().as_jobject())
   @JniRuntime.check_jni()
   match value {
     None => {
@@ -2046,15 +2010,7 @@ let m_package_manager__get_receiver_info_component_info_flags : @JniRuntime.Memb
 /// Docs: <https://developer.android.com/reference/android/content/pm/PackageManager#getReceiverInfo(android.content.ComponentName,%20android.content.pm.PackageManager.ComponentInfoFlags)>
 pub fn[T0 : @AndroidContent.IsComponentName, T1 : IsPackageManager_ComponentInfoFlags] PackageManager::get_receiver_info_component_info_flags(self : PackageManager, component : T0, flags : T1) -> ActivityInfo raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_package_manager__get_receiver_info_component_info_flags.borrow_args(2)
-  let held0 = component.as_component_name().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = flags.as_package_manager_component_info_flags().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_package_manager__get_receiver_info_component_info_flags.invoke_obj(self.0, args)
-  m_package_manager__get_receiver_info_component_info_flags.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_package_manager__get_receiver_info_component_info_flags.invoke_obj_obj_obj(self.0, component.as_component_name().as_jobject(), flags.as_package_manager_component_info_flags().as_jobject())
   @JniRuntime.check_jni()
   match value {
     None => {
@@ -2101,18 +2057,11 @@ let m_package_manager__get_resources_for_application_configuration : @JniRuntime
 /// Docs: <https://developer.android.com/reference/android/content/pm/PackageManager#getResourcesForApplication(android.content.pm.ApplicationInfo,%20android.content.res.Configuration)>
 pub fn[T0 : IsApplicationInfo, T1 : @AndroidContentRes.IsConfiguration] PackageManager::get_resources_for_application_configuration(self : PackageManager, app : T0, configuration : T1?) -> @AndroidContentRes.Resources raise @JniRuntime.JniError {
   @JniRuntime.require_api(31)
-  let args = m_package_manager__get_resources_for_application_configuration.borrow_args(2)
-  let held0 = app.as_application_info().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match configuration {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_configuration().as_jobject()
   }
-  args.set_obj(1, held1)
-  let value = m_package_manager__get_resources_for_application_configuration.invoke_obj(self.0, args)
-  m_package_manager__get_resources_for_application_configuration.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_package_manager__get_resources_for_application_configuration.invoke_obj_obj_obj(self.0, app.as_application_info().as_jobject(), held1)
   @JniRuntime.check_jni()
   match value {
     None => {
@@ -2169,15 +2118,7 @@ let m_package_manager__get_service_info_component_info_flags : @JniRuntime.Membe
 /// Docs: <https://developer.android.com/reference/android/content/pm/PackageManager#getServiceInfo(android.content.ComponentName,%20android.content.pm.PackageManager.ComponentInfoFlags)>
 pub fn[T0 : @AndroidContent.IsComponentName, T1 : IsPackageManager_ComponentInfoFlags] PackageManager::get_service_info_component_info_flags(self : PackageManager, component : T0, flags : T1) -> ServiceInfo raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_package_manager__get_service_info_component_info_flags.borrow_args(2)
-  let held0 = component.as_component_name().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = flags.as_package_manager_component_info_flags().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_package_manager__get_service_info_component_info_flags.invoke_obj(self.0, args)
-  m_package_manager__get_service_info_component_info_flags.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_package_manager__get_service_info_component_info_flags.invoke_obj_obj_obj(self.0, component.as_component_name().as_jobject(), flags.as_package_manager_component_info_flags().as_jobject())
   @JniRuntime.check_jni()
   match value {
     None => {
@@ -2309,15 +2250,7 @@ pub fn[T0 : @AndroidGraphicsDrawable.IsDrawable, T1 : @AndroidOs.IsUserHandle, T
 let m_package_manager__get_user_badged_icon : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/pm/PackageManager", b"getUserBadgedIcon", b"(Landroid/graphics/drawable/Drawable;Landroid/os/UserHandle;)Landroid/graphics/drawable/Drawable;", false)
 /// Docs: <https://developer.android.com/reference/android/content/pm/PackageManager#getUserBadgedIcon(android.graphics.drawable.Drawable,%20android.os.UserHandle)>
 pub fn[T0 : @AndroidGraphicsDrawable.IsDrawable, T1 : @AndroidOs.IsUserHandle] PackageManager::get_user_badged_icon(self : PackageManager, arg0 : T0, arg1 : T1) -> @AndroidGraphicsDrawable.Drawable {
-  let args = m_package_manager__get_user_badged_icon.borrow_args(2)
-  let held0 = arg0.as_drawable().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = arg1.as_user_handle().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_package_manager__get_user_badged_icon.invoke_obj(self.0, args)
-  m_package_manager__get_user_badged_icon.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_package_manager__get_user_badged_icon.invoke_obj_obj_obj(self.0, arg0.as_drawable().as_jobject(), arg1.as_user_handle().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -2330,15 +2263,7 @@ pub fn[T0 : @AndroidGraphicsDrawable.IsDrawable, T1 : @AndroidOs.IsUserHandle] P
 let m_package_manager__get_user_badged_label : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/pm/PackageManager", b"getUserBadgedLabel", b"(Ljava/lang/CharSequence;Landroid/os/UserHandle;)Ljava/lang/CharSequence;", false)
 /// Docs: <https://developer.android.com/reference/android/content/pm/PackageManager#getUserBadgedLabel(java.lang.CharSequence,%20android.os.UserHandle)>
 pub fn[T0 : @JavaLang.ToCharSequence, T1 : @AndroidOs.IsUserHandle] PackageManager::get_user_badged_label(self : PackageManager, arg0 : T0, arg1 : T1) -> @JavaLang.CharSequence {
-  let args = m_package_manager__get_user_badged_label.borrow_args(2)
-  let held0 = arg0.to_char_sequence()
-  args.set_obj(0, held0)
-  let held1 = arg1.as_user_handle().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_package_manager__get_user_badged_label.invoke_obj(self.0, args)
-  m_package_manager__get_user_badged_label.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_package_manager__get_user_badged_label.invoke_obj_obj_obj(self.0, arg0.to_char_sequence(), arg1.as_user_handle().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -2659,15 +2584,7 @@ let m_package_manager__parse_android_manifest : @JniRuntime.MemberCell = @JniRun
 /// Docs: <https://developer.android.com/reference/android/content/pm/PackageManager#parseAndroidManifest(java.io.File,%20java.util.function.Function)>
 pub fn[T : @JniRuntime.JavaObject, W : @JavaIo.IsFile] PackageManager::parse_android_manifest(self : PackageManager, apk_file : W, parser_function : @JavaUtilFunction.Function[@AndroidContentRes.XmlResourceParser, T]) -> T? raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_package_manager__parse_android_manifest.borrow_args(2)
-  let held0 = apk_file.as_file().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = parser_function.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_package_manager__parse_android_manifest.invoke_obj(self.0, args)
-  m_package_manager__parse_android_manifest.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_package_manager__parse_android_manifest.invoke_obj_obj_obj(self.0, apk_file.as_file().as_jobject(), parser_function.as_jobject())
   @JniRuntime.check_jni()
   match value {
     None => None
@@ -2750,15 +2667,7 @@ let m_package_manager__query_broadcast_receivers_resolve_info_flags : @JniRuntim
 /// Docs: <https://developer.android.com/reference/android/content/pm/PackageManager#queryBroadcastReceivers(android.content.Intent,%20android.content.pm.PackageManager.ResolveInfoFlags)>
 pub fn[T0 : @AndroidContent.IsIntent, T1 : IsPackageManager_ResolveInfoFlags] PackageManager::query_broadcast_receivers_resolve_info_flags(self : PackageManager, intent : T0, flags : T1) -> @JavaUtil.List[ResolveInfo] raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_package_manager__query_broadcast_receivers_resolve_info_flags.borrow_args(2)
-  let held0 = intent.as_intent().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = flags.as_package_manager_resolve_info_flags().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_package_manager__query_broadcast_receivers_resolve_info_flags.invoke_obj(self.0, args)
-  m_package_manager__query_broadcast_receivers_resolve_info_flags.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_package_manager__query_broadcast_receivers_resolve_info_flags.invoke_obj_obj_obj(self.0, intent.as_intent().as_jobject(), flags.as_package_manager_resolve_info_flags().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -2863,15 +2772,7 @@ let m_package_manager__query_intent_activities_resolve_info_flags : @JniRuntime.
 /// Docs: <https://developer.android.com/reference/android/content/pm/PackageManager#queryIntentActivities(android.content.Intent,%20android.content.pm.PackageManager.ResolveInfoFlags)>
 pub fn[T0 : @AndroidContent.IsIntent, T1 : IsPackageManager_ResolveInfoFlags] PackageManager::query_intent_activities_resolve_info_flags(self : PackageManager, intent : T0, flags : T1) -> @JavaUtil.List[ResolveInfo] raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_package_manager__query_intent_activities_resolve_info_flags.borrow_args(2)
-  let held0 = intent.as_intent().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = flags.as_package_manager_resolve_info_flags().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_package_manager__query_intent_activities_resolve_info_flags.invoke_obj(self.0, args)
-  m_package_manager__query_intent_activities_resolve_info_flags.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_package_manager__query_intent_activities_resolve_info_flags.invoke_obj_obj_obj(self.0, intent.as_intent().as_jobject(), flags.as_package_manager_resolve_info_flags().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -2981,15 +2882,7 @@ let m_package_manager__query_intent_content_providers_resolve_info_flags : @JniR
 /// Docs: <https://developer.android.com/reference/android/content/pm/PackageManager#queryIntentContentProviders(android.content.Intent,%20android.content.pm.PackageManager.ResolveInfoFlags)>
 pub fn[T0 : @AndroidContent.IsIntent, T1 : IsPackageManager_ResolveInfoFlags] PackageManager::query_intent_content_providers_resolve_info_flags(self : PackageManager, intent : T0, flags : T1) -> @JavaUtil.List[ResolveInfo] raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_package_manager__query_intent_content_providers_resolve_info_flags.borrow_args(2)
-  let held0 = intent.as_intent().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = flags.as_package_manager_resolve_info_flags().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_package_manager__query_intent_content_providers_resolve_info_flags.invoke_obj(self.0, args)
-  m_package_manager__query_intent_content_providers_resolve_info_flags.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_package_manager__query_intent_content_providers_resolve_info_flags.invoke_obj_obj_obj(self.0, intent.as_intent().as_jobject(), flags.as_package_manager_resolve_info_flags().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -3028,15 +2921,7 @@ let m_package_manager__query_intent_services_resolve_info_flags : @JniRuntime.Me
 /// Docs: <https://developer.android.com/reference/android/content/pm/PackageManager#queryIntentServices(android.content.Intent,%20android.content.pm.PackageManager.ResolveInfoFlags)>
 pub fn[T0 : @AndroidContent.IsIntent, T1 : IsPackageManager_ResolveInfoFlags] PackageManager::query_intent_services_resolve_info_flags(self : PackageManager, intent : T0, flags : T1) -> @JavaUtil.List[ResolveInfo] raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_package_manager__query_intent_services_resolve_info_flags.borrow_args(2)
-  let held0 = intent.as_intent().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = flags.as_package_manager_resolve_info_flags().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_package_manager__query_intent_services_resolve_info_flags.invoke_obj(self.0, args)
-  m_package_manager__query_intent_services_resolve_info_flags.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_package_manager__query_intent_services_resolve_info_flags.invoke_obj_obj_obj(self.0, intent.as_intent().as_jobject(), flags.as_package_manager_resolve_info_flags().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -3237,15 +3122,7 @@ let m_package_manager__resolve_activity_resolve_info_flags : @JniRuntime.MemberC
 /// Docs: <https://developer.android.com/reference/android/content/pm/PackageManager#resolveActivity(android.content.Intent,%20android.content.pm.PackageManager.ResolveInfoFlags)>
 pub fn[T0 : @AndroidContent.IsIntent, T1 : IsPackageManager_ResolveInfoFlags] PackageManager::resolve_activity_resolve_info_flags(self : PackageManager, intent : T0, flags : T1) -> ResolveInfo? raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_package_manager__resolve_activity_resolve_info_flags.borrow_args(2)
-  let held0 = intent.as_intent().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = flags.as_package_manager_resolve_info_flags().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_package_manager__resolve_activity_resolve_info_flags.invoke_obj(self.0, args)
-  m_package_manager__resolve_activity_resolve_info_flags.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_package_manager__resolve_activity_resolve_info_flags.invoke_obj_obj_obj(self.0, intent.as_intent().as_jobject(), flags.as_package_manager_resolve_info_flags().as_jobject())
   match value {
     None => None
     Some(obj) => Some(ResolveInfo::from_jobject(obj))
@@ -3313,15 +3190,7 @@ let m_package_manager__resolve_service_resolve_info_flags : @JniRuntime.MemberCe
 /// Docs: <https://developer.android.com/reference/android/content/pm/PackageManager#resolveService(android.content.Intent,%20android.content.pm.PackageManager.ResolveInfoFlags)>
 pub fn[T0 : @AndroidContent.IsIntent, T1 : IsPackageManager_ResolveInfoFlags] PackageManager::resolve_service_resolve_info_flags(self : PackageManager, intent : T0, flags : T1) -> ResolveInfo? raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_package_manager__resolve_service_resolve_info_flags.borrow_args(2)
-  let held0 = intent.as_intent().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = flags.as_package_manager_resolve_info_flags().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_package_manager__resolve_service_resolve_info_flags.invoke_obj(self.0, args)
-  m_package_manager__resolve_service_resolve_info_flags.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_package_manager__resolve_service_resolve_info_flags.invoke_obj_obj_obj(self.0, intent.as_intent().as_jobject(), flags.as_package_manager_resolve_info_flags().as_jobject())
   match value {
     None => None
     Some(obj) => Some(ResolveInfo::from_jobject(obj))
@@ -3374,14 +3243,7 @@ pub fn PackageManager::set_auto_revoke_whitelisted_available() -> Bool {
 let m_package_manager__set_component_enabled_setting : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/pm/PackageManager", b"setComponentEnabledSetting", b"(Landroid/content/ComponentName;II)V", false)
 /// Docs: <https://developer.android.com/reference/android/content/pm/PackageManager#setComponentEnabledSetting(android.content.ComponentName,%20int,%20int)>
 pub fn[T : @AndroidContent.IsComponentName] PackageManager::set_component_enabled_setting(self : PackageManager, arg0 : T, arg1 : Int, arg2 : Int) -> Unit {
-  let args = m_package_manager__set_component_enabled_setting.borrow_args(3)
-  let held0 = arg0.as_component_name().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, arg1)
-  args.set_i32(2, arg2)
-  m_package_manager__set_component_enabled_setting.invoke_void(self.0, args)
-  m_package_manager__set_component_enabled_setting.release_args()
-  @JniRuntime.keepalive(held0)
+  m_package_manager__set_component_enabled_setting.invoke_void_obj_i32_i32(self.0, arg0.as_component_name().as_jobject(), arg1, arg2)
 }
 
 let m_package_manager__set_component_enabled_settings : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/pm/PackageManager", b"setComponentEnabledSettings", b"(Ljava/util/List;)V", false)
@@ -3477,11 +3339,7 @@ pub fn PackageManager::update_instant_app_cookie(self : PackageManager, arg0 : @
 let m_package_manager__verify_pending_install : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/pm/PackageManager", b"verifyPendingInstall", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/content/pm/PackageManager#verifyPendingInstall(int,%20int)>
 pub fn PackageManager::verify_pending_install(self : PackageManager, arg0 : Int, arg1 : Int) -> Unit {
-  let args = m_package_manager__verify_pending_install.borrow_args(2)
-  args.set_i32(0, arg0)
-  args.set_i32(1, arg1)
-  m_package_manager__verify_pending_install.invoke_void(self.0, args)
-  m_package_manager__verify_pending_install.release_args()
+  m_package_manager__verify_pending_install.invoke_void_i32_i32(self.0, arg0, arg1)
 }
 
 pub fn[T : @JniRuntime.JavaObject] PackageManager::cast(obj : T) -> PackageManager? {

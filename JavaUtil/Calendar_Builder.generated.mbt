@@ -89,11 +89,7 @@ let m_calendar_builder__set : @JniRuntime.MemberCell = @JniRuntime.MemberCell::m
 /// Sets the `field` parameter to the given `value`.
 /// Docs: <https://developer.android.com/reference/java/util/Calendar.Builder#set(int,%20int)>
 pub fn Calendar_Builder::set(self : Calendar_Builder, field : Int, value : Int) -> Calendar_Builder {
-  let args = m_calendar_builder__set.borrow_args(2)
-  args.set_i32(0, field)
-  args.set_i32(1, value)
-  let value = m_calendar_builder__set.invoke_obj(self.0, args)
-  m_calendar_builder__set.release_args()
+  let value = m_calendar_builder__set.invoke_obj_i32_i32(self.0, field, value)
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -289,11 +285,7 @@ let m_calendar_builder__set_week_definition : @JniRuntime.MemberCell = @JniRunti
 /// Sets the week definition parameters to the values given by `firstDayOfWeek` and `minimalDaysInFirstWeek` that are used to determine the first week of a year.
 /// Docs: <https://developer.android.com/reference/java/util/Calendar.Builder#setWeekDefinition(int,%20int)>
 pub fn Calendar_Builder::set_week_definition(self : Calendar_Builder, first_day_of_week : Int, minimal_days_in_first_week : Int) -> Calendar_Builder {
-  let args = m_calendar_builder__set_week_definition.borrow_args(2)
-  args.set_i32(0, first_day_of_week)
-  args.set_i32(1, minimal_days_in_first_week)
-  let value = m_calendar_builder__set_week_definition.invoke_obj(self.0, args)
-  m_calendar_builder__set_week_definition.release_args()
+  let value = m_calendar_builder__set_week_definition.invoke_obj_i32_i32(self.0, first_day_of_week, minimal_days_in_first_week)
   match value {
     None => {
       @JniRuntime.abort_null()

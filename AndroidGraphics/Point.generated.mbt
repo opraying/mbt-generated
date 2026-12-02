@@ -184,11 +184,7 @@ let m_point__offset : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"an
 /// Offset the point's coordinates by dx, dy
 /// Docs: <https://developer.android.com/reference/android/graphics/Point#offset(int,%20int)>
 pub fn Point::offset(self : Point, dx : Int, dy : Int) -> Unit {
-  let args = m_point__offset.borrow_args(2)
-  args.set_i32(0, dx)
-  args.set_i32(1, dy)
-  m_point__offset.invoke_void(self.0, args)
-  m_point__offset.release_args()
+  m_point__offset.invoke_void_i32_i32(self.0, dx, dy)
 }
 
 let m_point__read_from_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Point", b"readFromParcel", b"(Landroid/os/Parcel;)V", false)
@@ -202,11 +198,7 @@ let m_point__set : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"andro
 /// Set the point's x and y coordinates
 /// Docs: <https://developer.android.com/reference/android/graphics/Point#set(int,%20int)>
 pub fn Point::set(self : Point, x : Int, y : Int) -> Unit {
-  let args = m_point__set.borrow_args(2)
-  args.set_i32(0, x)
-  args.set_i32(1, y)
-  m_point__set.invoke_void(self.0, args)
-  m_point__set.release_args()
+  m_point__set.invoke_void_i32_i32(self.0, x, y)
 }
 
 let m_point__to_string_ : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Point", b"toString", b"()Ljava/lang/String;", false)
@@ -220,13 +212,7 @@ let m_point__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::
 /// Write this point to the specified parcel.
 /// Docs: <https://developer.android.com/reference/android/graphics/Point#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] Point::write_to_parcel(self : Point, out : T, flags : Int) -> Unit {
-  let args = m_point__write_to_parcel.borrow_args(2)
-  let held0 = out.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_point__write_to_parcel.invoke_void(self.0, args)
-  m_point__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_point__write_to_parcel.invoke_void_obj_i32(self.0, out.as_parcel().as_jobject(), flags)
 }
 
 pub fn[T : @JniRuntime.JavaObject] Point::cast(obj : T) -> Point? {

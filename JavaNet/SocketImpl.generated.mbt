@@ -126,13 +126,7 @@ pub fn SocketImpl::available(self : SocketImpl) -> Int raise @JniRuntime.JniErro
 let m_socket_impl__bind : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/net/SocketImpl", b"bind", b"(Ljava/net/InetAddress;I)V", false)
 /// Docs: <https://developer.android.com/reference/java/net/SocketImpl#bind(java.net.InetAddress,%20int)>
 pub fn[T : IsInetAddress] SocketImpl::bind(self : SocketImpl, arg0 : T, arg1 : Int) -> Unit raise @JniRuntime.JniError {
-  let args = m_socket_impl__bind.borrow_args(2)
-  let held0 = arg0.as_inet_address().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, arg1)
-  m_socket_impl__bind.invoke_void(self.0, args)
-  m_socket_impl__bind.release_args()
-  @JniRuntime.keepalive(held0)
+  m_socket_impl__bind.invoke_void_obj_i32(self.0, arg0.as_inet_address().as_jobject(), arg1)
   @JniRuntime.check_jni()
 }
 
@@ -158,26 +152,14 @@ pub fn SocketImpl::connect(self : SocketImpl, arg0 : String, arg1 : Int) -> Unit
 let m_socket_impl__connect_inet_address_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/net/SocketImpl", b"connect", b"(Ljava/net/InetAddress;I)V", false)
 /// Docs: <https://developer.android.com/reference/java/net/SocketImpl#connect(java.net.InetAddress,%20int)>
 pub fn[T : IsInetAddress] SocketImpl::connect_inet_address_int(self : SocketImpl, arg0 : T, arg1 : Int) -> Unit raise @JniRuntime.JniError {
-  let args = m_socket_impl__connect_inet_address_int.borrow_args(2)
-  let held0 = arg0.as_inet_address().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, arg1)
-  m_socket_impl__connect_inet_address_int.invoke_void(self.0, args)
-  m_socket_impl__connect_inet_address_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_socket_impl__connect_inet_address_int.invoke_void_obj_i32(self.0, arg0.as_inet_address().as_jobject(), arg1)
   @JniRuntime.check_jni()
 }
 
 let m_socket_impl__connect_socket_address_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/net/SocketImpl", b"connect", b"(Ljava/net/SocketAddress;I)V", false)
 /// Docs: <https://developer.android.com/reference/java/net/SocketImpl#connect(java.net.SocketAddress,%20int)>
 pub fn[T : IsSocketAddress] SocketImpl::connect_socket_address_int(self : SocketImpl, arg0 : T, arg1 : Int) -> Unit raise @JniRuntime.JniError {
-  let args = m_socket_impl__connect_socket_address_int.borrow_args(2)
-  let held0 = arg0.as_socket_address().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, arg1)
-  m_socket_impl__connect_socket_address_int.invoke_void(self.0, args)
-  m_socket_impl__connect_socket_address_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_socket_impl__connect_socket_address_int.invoke_void_obj_i32(self.0, arg0.as_socket_address().as_jobject(), arg1)
   @JniRuntime.check_jni()
 }
 
@@ -294,15 +276,7 @@ let m_socket_impl__set_option_socket_option_object : @JniRuntime.MemberCell = @J
 /// Docs: <https://developer.android.com/reference/java/net/SocketImpl#setOption(java.net.SocketOption,%20java.lang.Object)>
 pub fn[T : @JniRuntime.JavaObject, W : IsSocketOption] SocketImpl::set_option_socket_option_object(self : SocketImpl, name : W, value : T) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_socket_impl__set_option_socket_option_object.borrow_args(2)
-  let held0 = name.as_socket_option().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = value.as_jobject()
-  args.set_obj(1, held1)
-  m_socket_impl__set_option_socket_option_object.invoke_void(self.0, args)
-  m_socket_impl__set_option_socket_option_object.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_socket_impl__set_option_socket_option_object.invoke_void_obj_obj(self.0, name.as_socket_option().as_jobject(), value.as_jobject())
   @JniRuntime.check_jni()
 }
 pub fn SocketImpl::set_option_socket_option_object_available() -> Bool {

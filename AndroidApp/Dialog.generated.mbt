@@ -96,18 +96,11 @@ let m_dialog__add_content_view : @JniRuntime.MemberCell = @JniRuntime.MemberCell
 /// Add an additional content view to the screen.
 /// Docs: <https://developer.android.com/reference/android/app/Dialog#addContentView(android.view.View,%20android.view.ViewGroup.LayoutParams)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsViewGroup_LayoutParams] Dialog::add_content_view(self : Dialog, view : T0, params : T1?) -> Unit {
-  let args = m_dialog__add_content_view.borrow_args(2)
-  let held0 = view.as_view().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match params {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_view_group_layout_params().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_dialog__add_content_view.invoke_void(self.0, args)
-  m_dialog__add_content_view.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_dialog__add_content_view.invoke_void_obj_obj(self.0, view.as_view().as_jobject(), held1)
 }
 
 let m_dialog__cancel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Dialog", b"cancel", b"()V", false)
@@ -560,13 +553,7 @@ pub fn[T : @AndroidView.IsMenu] Dialog::on_options_menu_closed(self : Dialog, me
 let m_dialog__on_panel_closed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Dialog", b"onPanelClosed", b"(ILandroid/view/Menu;)V", false)
 /// Docs: <https://developer.android.com/reference/android/app/Dialog#onPanelClosed(int,%20android.view.Menu)>
 pub fn[T : @AndroidView.IsMenu] Dialog::on_panel_closed(self : Dialog, feature_id : Int, menu : T) -> Unit {
-  let args = m_dialog__on_panel_closed.borrow_args(2)
-  args.set_i32(0, feature_id)
-  let held1 = menu.as_menu().as_jobject()
-  args.set_obj(1, held1)
-  m_dialog__on_panel_closed.invoke_void(self.0, args)
-  m_dialog__on_panel_closed.release_args()
-  @JniRuntime.keepalive(held1)
+  m_dialog__on_panel_closed.invoke_void_i32_obj(self.0, feature_id, menu.as_menu().as_jobject())
 }
 
 let m_dialog__on_prepare_options_menu : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Dialog", b"onPrepareOptionsMenu", b"(Landroid/view/Menu;)Z", false)
@@ -812,18 +799,11 @@ let m_dialog__set_content_view_layout_params : @JniRuntime.MemberCell = @JniRunt
 /// Set the screen content to an explicit view.
 /// Docs: <https://developer.android.com/reference/android/app/Dialog#setContentView(android.view.View,%20android.view.ViewGroup.LayoutParams)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsViewGroup_LayoutParams] Dialog::set_content_view_layout_params(self : Dialog, view : T0, params : T1?) -> Unit {
-  let args = m_dialog__set_content_view_layout_params.borrow_args(2)
-  let held0 = view.as_view().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match params {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_view_group_layout_params().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_dialog__set_content_view_layout_params.invoke_void(self.0, args)
-  m_dialog__set_content_view_layout_params.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_dialog__set_content_view_layout_params.invoke_void_obj_obj(self.0, view.as_view().as_jobject(), held1)
 }
 
 let m_dialog__set_dismiss_message : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Dialog", b"setDismissMessage", b"(Landroid/os/Message;)V", false)
@@ -841,54 +821,36 @@ let m_dialog__set_feature_drawable : @JniRuntime.MemberCell = @JniRuntime.Member
 /// Convenience for calling `android.view.Window#setFeatureDrawable(int, Drawable)`.
 /// Docs: <https://developer.android.com/reference/android/app/Dialog#setFeatureDrawable(int,%20android.graphics.drawable.Drawable)>
 pub fn[T : @AndroidGraphicsDrawable.IsDrawable] Dialog::set_feature_drawable(self : Dialog, feature_id : Int, drawable : T?) -> Unit {
-  let args = m_dialog__set_feature_drawable.borrow_args(2)
-  args.set_i32(0, feature_id)
   let held1 = match drawable {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_drawable().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_dialog__set_feature_drawable.invoke_void(self.0, args)
-  m_dialog__set_feature_drawable.release_args()
-  @JniRuntime.keepalive(held1)
+  m_dialog__set_feature_drawable.invoke_void_i32_obj(self.0, feature_id, held1)
 }
 
 let m_dialog__set_feature_drawable_alpha : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Dialog", b"setFeatureDrawableAlpha", b"(II)V", false)
 /// Convenience for calling `android.view.Window#setFeatureDrawableAlpha`.
 /// Docs: <https://developer.android.com/reference/android/app/Dialog#setFeatureDrawableAlpha(int,%20int)>
 pub fn Dialog::set_feature_drawable_alpha(self : Dialog, feature_id : Int, alpha : Int) -> Unit {
-  let args = m_dialog__set_feature_drawable_alpha.borrow_args(2)
-  args.set_i32(0, feature_id)
-  args.set_i32(1, alpha)
-  m_dialog__set_feature_drawable_alpha.invoke_void(self.0, args)
-  m_dialog__set_feature_drawable_alpha.release_args()
+  m_dialog__set_feature_drawable_alpha.invoke_void_i32_i32(self.0, feature_id, alpha)
 }
 
 let m_dialog__set_feature_drawable_resource : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Dialog", b"setFeatureDrawableResource", b"(II)V", false)
 /// Convenience for calling `android.view.Window#setFeatureDrawableResource`.
 /// Docs: <https://developer.android.com/reference/android/app/Dialog#setFeatureDrawableResource(int,%20int)>
 pub fn Dialog::set_feature_drawable_resource(self : Dialog, feature_id : Int, res_id : Int) -> Unit {
-  let args = m_dialog__set_feature_drawable_resource.borrow_args(2)
-  args.set_i32(0, feature_id)
-  args.set_i32(1, res_id)
-  m_dialog__set_feature_drawable_resource.invoke_void(self.0, args)
-  m_dialog__set_feature_drawable_resource.release_args()
+  m_dialog__set_feature_drawable_resource.invoke_void_i32_i32(self.0, feature_id, res_id)
 }
 
 let m_dialog__set_feature_drawable_uri : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Dialog", b"setFeatureDrawableUri", b"(ILandroid/net/Uri;)V", false)
 /// Convenience for calling `android.view.Window#setFeatureDrawableUri`.
 /// Docs: <https://developer.android.com/reference/android/app/Dialog#setFeatureDrawableUri(int,%20android.net.Uri)>
 pub fn[T : @AndroidNet.IsUri] Dialog::set_feature_drawable_uri(self : Dialog, feature_id : Int, uri : T?) -> Unit {
-  let args = m_dialog__set_feature_drawable_uri.borrow_args(2)
-  args.set_i32(0, feature_id)
   let held1 = match uri {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_uri().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_dialog__set_feature_drawable_uri.invoke_void(self.0, args)
-  m_dialog__set_feature_drawable_uri.release_args()
-  @JniRuntime.keepalive(held1)
+  m_dialog__set_feature_drawable_uri.invoke_void_i32_obj(self.0, feature_id, held1)
 }
 
 let m_dialog__set_on_cancel_listener : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Dialog", b"setOnCancelListener", b"(Landroid/content/DialogInterface$OnCancelListener;)V", false)

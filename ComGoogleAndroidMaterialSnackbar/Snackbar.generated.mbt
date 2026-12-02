@@ -166,18 +166,11 @@ let m_snackbar__set_action : @JniRuntime.MemberCell = @JniRuntime.MemberCell::ma
 /// Set the action to be displayed in this `BaseTransientBottomBar`.
 /// Docs: <https://developer.android.com/reference/com/google/android/material/snackbar/Snackbar#setAction(java.lang.CharSequence,%20android.view.View.OnClickListener)>
 pub fn[T0 : @JavaLang.ToCharSequence, T1 : @AndroidView.IsView_OnClickListener] Snackbar::set_action(self : Snackbar, text : T0, listener : T1?) -> Snackbar {
-  let args = m_snackbar__set_action.borrow_args(2)
-  let held0 = text.to_char_sequence()
-  args.set_obj(0, held0)
   let held1 = match listener {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_view_on_click_listener().as_jobject()
   }
-  args.set_obj(1, held1)
-  let value = m_snackbar__set_action.invoke_obj(self.0, args)
-  m_snackbar__set_action.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_snackbar__set_action.invoke_obj_obj_obj(self.0, text.to_char_sequence(), held1)
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -191,13 +184,7 @@ let m_snackbar__set_action_int_on_click_listener : @JniRuntime.MemberCell = @Jni
 /// Set the action to be displayed in this `BaseTransientBottomBar`.
 /// Docs: <https://developer.android.com/reference/com/google/android/material/snackbar/Snackbar#setAction(int,%20android.view.View.OnClickListener)>
 pub fn[T : @AndroidView.IsView_OnClickListener] Snackbar::set_action_int_on_click_listener(self : Snackbar, res_id : Int, listener : T) -> Snackbar {
-  let args = m_snackbar__set_action_int_on_click_listener.borrow_args(2)
-  args.set_i32(0, res_id)
-  let held1 = listener.as_view_on_click_listener().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_snackbar__set_action_int_on_click_listener.invoke_obj(self.0, args)
-  m_snackbar__set_action_int_on_click_listener.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_snackbar__set_action_int_on_click_listener.invoke_obj_i32_obj(self.0, res_id, listener.as_view_on_click_listener().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()

@@ -150,18 +150,11 @@ let m_font__get_metrics : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
 /// Docs: <https://developer.android.com/reference/android/graphics/fonts/Font#getMetrics(android.graphics.Paint,%20android.graphics.Paint.FontMetrics)>
 pub fn[T0 : @AndroidGraphics.IsPaint, T1 : @AndroidGraphics.IsPaint_FontMetrics] Font::get_metrics(self : Font, paint : T0, out_metrics : T1?) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(31)
-  let args = m_font__get_metrics.borrow_args(2)
-  let held0 = paint.as_paint().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match out_metrics {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_paint_font_metrics().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_font__get_metrics.invoke_void(self.0, args)
-  m_font__get_metrics.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_font__get_metrics.invoke_void_obj_obj(self.0, paint.as_paint().as_jobject(), held1)
 }
 pub fn Font::get_metrics_available() -> Bool {
   @JniRuntime.api_available(31)

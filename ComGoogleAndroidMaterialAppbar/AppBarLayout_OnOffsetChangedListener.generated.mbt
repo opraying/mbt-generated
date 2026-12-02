@@ -67,13 +67,7 @@ pub extend AppBarLayout_OnOffsetChangedListener with @JavaLang.IsObject::{as_obj
 let m_app_bar_layout_on_offset_changed_listener__on_offset_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/appbar/AppBarLayout$OnOffsetChangedListener", b"onOffsetChanged", b"(Lcom/google/android/material/appbar/AppBarLayout;I)V", false)
 /// Docs: <https://developer.android.com/reference/com/google/android/material/appbar/AppBarLayout.OnOffsetChangedListener#onOffsetChanged(com.google.android.material.appbar.AppBarLayout,%20int)>
 pub fn[T : IsAppBarLayout] AppBarLayout_OnOffsetChangedListener::on_offset_changed(self : AppBarLayout_OnOffsetChangedListener, layout : T, verticalOffset : Int) -> Unit {
-  let args = m_app_bar_layout_on_offset_changed_listener__on_offset_changed.borrow_args(2)
-  let held0 = layout.as_app_bar_layout().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, verticalOffset)
-  m_app_bar_layout_on_offset_changed_listener__on_offset_changed.invoke_void(self.0, args)
-  m_app_bar_layout_on_offset_changed_listener__on_offset_changed.release_args()
-  @JniRuntime.keepalive(held0)
+  m_app_bar_layout_on_offset_changed_listener__on_offset_changed.invoke_void_obj_i32(self.0, layout.as_app_bar_layout().as_jobject(), verticalOffset)
 }
 
 pub fn[T : @JniRuntime.JavaObject] AppBarLayout_OnOffsetChangedListener::cast(obj : T) -> AppBarLayout_OnOffsetChangedListener? {

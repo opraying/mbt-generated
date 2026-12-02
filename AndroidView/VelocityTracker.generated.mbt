@@ -82,11 +82,7 @@ let m_velocity_tracker__compute_current_velocity_float : @JniRuntime.MemberCell 
 /// Compute the current velocity based on the points that have been collected.
 /// Docs: <https://developer.android.com/reference/android/view/VelocityTracker#computeCurrentVelocity(int,%20float)>
 pub fn VelocityTracker::compute_current_velocity_float(self : VelocityTracker, units : Int, max_velocity : Float) -> Unit {
-  let args = m_velocity_tracker__compute_current_velocity_float.borrow_args(2)
-  args.set_i32(0, units)
-  args.set_f32(1, max_velocity)
-  m_velocity_tracker__compute_current_velocity_float.invoke_void(self.0, args)
-  m_velocity_tracker__compute_current_velocity_float.release_args()
+  m_velocity_tracker__compute_current_velocity_float.invoke_void_i32_f32(self.0, units, max_velocity)
 }
 
 let m_velocity_tracker__finalize : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/VelocityTracker", b"finalize", b"()V", false)

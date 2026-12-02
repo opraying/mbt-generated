@@ -64,15 +64,7 @@ let m_media_drm_on_session_lost_state_listener__on_session_lost_state : @JniRunt
 /// Docs: <https://developer.android.com/reference/android/media/MediaDrm.OnSessionLostStateListener#onSessionLostState(android.media.MediaDrm,%20byte[])>
 pub fn[T : IsMediaDrm] MediaDrm_OnSessionLostStateListener::on_session_lost_state(self : MediaDrm_OnSessionLostStateListener, md : T, session_id : @JniRuntime.JByteArray) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_media_drm_on_session_lost_state_listener__on_session_lost_state.borrow_args(2)
-  let held0 = md.as_media_drm().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = session_id.as_jobject()
-  args.set_obj(1, held1)
-  m_media_drm_on_session_lost_state_listener__on_session_lost_state.invoke_void(self.0, args)
-  m_media_drm_on_session_lost_state_listener__on_session_lost_state.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_drm_on_session_lost_state_listener__on_session_lost_state.invoke_void_obj_obj(self.0, md.as_media_drm().as_jobject(), session_id.as_jobject())
 }
 pub fn MediaDrm_OnSessionLostStateListener::on_session_lost_state_available() -> Bool {
   @JniRuntime.api_available(29)

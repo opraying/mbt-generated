@@ -95,15 +95,7 @@ pub fn[T : IsInetAddress] MulticastSocket::join_group(self : MulticastSocket, mc
 let m_multicast_socket__join_group_socket_address_network_interface : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/net/MulticastSocket", b"joinGroup", b"(Ljava/net/SocketAddress;Ljava/net/NetworkInterface;)V", false)
 /// Docs: <https://developer.android.com/reference/java/net/MulticastSocket#joinGroup(java.net.SocketAddress,%20java.net.NetworkInterface)>
 pub fn[T0 : IsSocketAddress, T1 : IsNetworkInterface] MulticastSocket::join_group_socket_address_network_interface(self : MulticastSocket, mcastaddr : T0, net_if : T1) -> Unit raise @JniRuntime.JniError {
-  let args = m_multicast_socket__join_group_socket_address_network_interface.borrow_args(2)
-  let held0 = mcastaddr.as_socket_address().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = net_if.as_network_interface().as_jobject()
-  args.set_obj(1, held1)
-  m_multicast_socket__join_group_socket_address_network_interface.invoke_void(self.0, args)
-  m_multicast_socket__join_group_socket_address_network_interface.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_multicast_socket__join_group_socket_address_network_interface.invoke_void_obj_obj(self.0, mcastaddr.as_socket_address().as_jobject(), net_if.as_network_interface().as_jobject())
   @JniRuntime.check_jni()
 }
 
@@ -117,15 +109,7 @@ pub fn[T : IsInetAddress] MulticastSocket::leave_group(self : MulticastSocket, m
 let m_multicast_socket__leave_group_socket_address_network_interface : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/net/MulticastSocket", b"leaveGroup", b"(Ljava/net/SocketAddress;Ljava/net/NetworkInterface;)V", false)
 /// Docs: <https://developer.android.com/reference/java/net/MulticastSocket#leaveGroup(java.net.SocketAddress,%20java.net.NetworkInterface)>
 pub fn[T0 : IsSocketAddress, T1 : IsNetworkInterface] MulticastSocket::leave_group_socket_address_network_interface(self : MulticastSocket, mcastaddr : T0, net_if : T1) -> Unit raise @JniRuntime.JniError {
-  let args = m_multicast_socket__leave_group_socket_address_network_interface.borrow_args(2)
-  let held0 = mcastaddr.as_socket_address().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = net_if.as_network_interface().as_jobject()
-  args.set_obj(1, held1)
-  m_multicast_socket__leave_group_socket_address_network_interface.invoke_void(self.0, args)
-  m_multicast_socket__leave_group_socket_address_network_interface.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_multicast_socket__leave_group_socket_address_network_interface.invoke_void_obj_obj(self.0, mcastaddr.as_socket_address().as_jobject(), net_if.as_network_interface().as_jobject())
   @JniRuntime.check_jni()
 }
 

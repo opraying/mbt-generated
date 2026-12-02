@@ -165,11 +165,7 @@ pub fn CursorTreeAdapter::filter_query_provider(self : CursorTreeAdapter) -> Fil
 let m_cursor_tree_adapter__get_child : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/CursorTreeAdapter", b"getChild", b"(II)Landroid/database/Cursor;", false)
 /// Docs: <https://developer.android.com/reference/android/widget/CursorTreeAdapter#getChild(int,%20int)>
 pub fn CursorTreeAdapter::get_child(self : CursorTreeAdapter, group_position : Int, child_position : Int) -> @AndroidDatabase.Cursor? {
-  let args = m_cursor_tree_adapter__get_child.borrow_args(2)
-  args.set_i32(0, group_position)
-  args.set_i32(1, child_position)
-  let value = m_cursor_tree_adapter__get_child.invoke_obj(self.0, args)
-  m_cursor_tree_adapter__get_child.release_args()
+  let value = m_cursor_tree_adapter__get_child.invoke_obj_i32_i32(self.0, group_position, child_position)
   match value {
     None => None
     Some(obj) => Some(@AndroidDatabase.Cursor::from_jobject(obj))
@@ -418,13 +414,7 @@ let m_cursor_tree_adapter__set_children_cursor : @JniRuntime.MemberCell = @JniRu
 /// Sets the children Cursor for a particular group.
 /// Docs: <https://developer.android.com/reference/android/widget/CursorTreeAdapter#setChildrenCursor(int,%20android.database.Cursor)>
 pub fn[T : @AndroidDatabase.IsCursor] CursorTreeAdapter::set_children_cursor(self : CursorTreeAdapter, group_position : Int, children_cursor : T) -> Unit {
-  let args = m_cursor_tree_adapter__set_children_cursor.borrow_args(2)
-  args.set_i32(0, group_position)
-  let held1 = children_cursor.as_cursor().as_jobject()
-  args.set_obj(1, held1)
-  m_cursor_tree_adapter__set_children_cursor.invoke_void(self.0, args)
-  m_cursor_tree_adapter__set_children_cursor.release_args()
-  @JniRuntime.keepalive(held1)
+  m_cursor_tree_adapter__set_children_cursor.invoke_void_i32_obj(self.0, group_position, children_cursor.as_cursor().as_jobject())
 }
 
 let m_cursor_tree_adapter__set_filter_query_provider : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/CursorTreeAdapter", b"setFilterQueryProvider", b"(Landroid/widget/FilterQueryProvider;)V", false)

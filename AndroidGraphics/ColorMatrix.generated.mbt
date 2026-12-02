@@ -156,15 +156,7 @@ let m_color_matrix__set_concat : @JniRuntime.MemberCell = @JniRuntime.MemberCell
 /// Set this colormatrix to the concatenation of the two specified colormatrices, such that the resulting colormatrix has the same effect as applying matB and then applying matA.
 /// Docs: <https://developer.android.com/reference/android/graphics/ColorMatrix#setConcat(android.graphics.ColorMatrix,%20android.graphics.ColorMatrix)>
 pub fn[T0 : IsColorMatrix, T1 : IsColorMatrix] ColorMatrix::set_concat(self : ColorMatrix, mat_a : T0, mat_b : T1) -> Unit {
-  let args = m_color_matrix__set_concat.borrow_args(2)
-  let held0 = mat_a.as_color_matrix().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = mat_b.as_color_matrix().as_jobject()
-  args.set_obj(1, held1)
-  m_color_matrix__set_concat.invoke_void(self.0, args)
-  m_color_matrix__set_concat.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_color_matrix__set_concat.invoke_void_obj_obj(self.0, mat_a.as_color_matrix().as_jobject(), mat_b.as_color_matrix().as_jobject())
 }
 
 let m_color_matrix__set_rgb2yuv : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/ColorMatrix", b"setRGB2YUV", b"()V", false)
@@ -178,11 +170,7 @@ let m_color_matrix__set_rotate : @JniRuntime.MemberCell = @JniRuntime.MemberCell
 /// Set the rotation on a color axis by the specified values.
 /// Docs: <https://developer.android.com/reference/android/graphics/ColorMatrix#setRotate(int,%20float)>
 pub fn ColorMatrix::set_rotate(self : ColorMatrix, axis : Int, degrees : Float) -> Unit {
-  let args = m_color_matrix__set_rotate.borrow_args(2)
-  args.set_i32(0, axis)
-  args.set_f32(1, degrees)
-  m_color_matrix__set_rotate.invoke_void(self.0, args)
-  m_color_matrix__set_rotate.release_args()
+  m_color_matrix__set_rotate.invoke_void_i32_f32(self.0, axis, degrees)
 }
 
 let m_color_matrix__set_saturation : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/ColorMatrix", b"setSaturation", b"(F)V", false)
@@ -196,13 +184,7 @@ let m_color_matrix__set_scale : @JniRuntime.MemberCell = @JniRuntime.MemberCell:
 /// Set this colormatrix to scale by the specified values.
 /// Docs: <https://developer.android.com/reference/android/graphics/ColorMatrix#setScale(float,%20float,%20float,%20float)>
 pub fn ColorMatrix::set_scale(self : ColorMatrix, r_scale : Float, g_scale : Float, b_scale : Float, a_scale : Float) -> Unit {
-  let args = m_color_matrix__set_scale.borrow_args(4)
-  args.set_f32(0, r_scale)
-  args.set_f32(1, g_scale)
-  args.set_f32(2, b_scale)
-  args.set_f32(3, a_scale)
-  m_color_matrix__set_scale.invoke_void(self.0, args)
-  m_color_matrix__set_scale.release_args()
+  m_color_matrix__set_scale.invoke_void_f32_f32_f32_f32(self.0, r_scale, g_scale, b_scale, a_scale)
 }
 
 let m_color_matrix__set_yuv2rgb : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/ColorMatrix", b"setYUV2RGB", b"()V", false)

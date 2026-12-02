@@ -59,13 +59,7 @@ pub extend AppCompatImageHelper with @JavaLang.IsObject::{as_object}
 let m_app_compat_image_helper__load_from_attributes : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/AppCompatImageHelper", b"loadFromAttributes", b"(Landroid/util/AttributeSet;I)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/AppCompatImageHelper#loadFromAttributes(android.util.AttributeSet,%20int)>
 pub fn[T : @AndroidUtil.IsAttributeSet] AppCompatImageHelper::load_from_attributes(self : AppCompatImageHelper, attrs : T, def_style_attr : Int) -> Unit {
-  let args = m_app_compat_image_helper__load_from_attributes.borrow_args(2)
-  let held0 = attrs.as_attribute_set().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, def_style_attr)
-  m_app_compat_image_helper__load_from_attributes.invoke_void(self.0, args)
-  m_app_compat_image_helper__load_from_attributes.release_args()
-  @JniRuntime.keepalive(held0)
+  m_app_compat_image_helper__load_from_attributes.invoke_void_obj_i32(self.0, attrs.as_attribute_set().as_jobject(), def_style_attr)
 }
 
 let m_app_compat_image_helper__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/AppCompatImageHelper", b"<init>", b"(Landroid/widget/ImageView;)V", false)

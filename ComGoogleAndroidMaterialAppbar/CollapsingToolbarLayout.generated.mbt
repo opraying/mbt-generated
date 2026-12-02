@@ -495,23 +495,13 @@ pub fn CollapsingToolbarLayout::on_layout(self : CollapsingToolbarLayout, change
 let m_collapsing_toolbar_layout__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/appbar/CollapsingToolbarLayout", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/com/google/android/material/appbar/CollapsingToolbarLayout#onMeasure(int,%20int)>
 pub fn CollapsingToolbarLayout::on_measure(self : CollapsingToolbarLayout, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_collapsing_toolbar_layout__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_collapsing_toolbar_layout__on_measure.invoke_void(self.0, args)
-  m_collapsing_toolbar_layout__on_measure.release_args()
+  m_collapsing_toolbar_layout__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_collapsing_toolbar_layout__on_size_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/appbar/CollapsingToolbarLayout", b"onSizeChanged", b"(IIII)V", false)
 /// Docs: <https://developer.android.com/reference/com/google/android/material/appbar/CollapsingToolbarLayout#onSizeChanged(int,%20int,%20int,%20int)>
 pub fn CollapsingToolbarLayout::on_size_changed(self : CollapsingToolbarLayout, w : Int, h : Int, oldw : Int, oldh : Int) -> Unit {
-  let args = m_collapsing_toolbar_layout__on_size_changed.borrow_args(4)
-  args.set_i32(0, w)
-  args.set_i32(1, h)
-  args.set_i32(2, oldw)
-  args.set_i32(3, oldh)
-  m_collapsing_toolbar_layout__on_size_changed.invoke_void(self.0, args)
-  m_collapsing_toolbar_layout__on_size_changed.release_args()
+  m_collapsing_toolbar_layout__on_size_changed.invoke_void_i32_i32_i32_i32(self.0, w, h, oldw, oldh)
 }
 
 let m_collapsing_toolbar_layout__scrim_animation_duration : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/appbar/CollapsingToolbarLayout", b"getScrimAnimationDuration", b"()J", false)
@@ -697,13 +687,7 @@ let m_collapsing_toolbar_layout__set_expanded_title_margin : @JniRuntime.MemberC
 /// Sets the expanded title margins.
 /// Docs: <https://developer.android.com/reference/com/google/android/material/appbar/CollapsingToolbarLayout#setExpandedTitleMargin(int,%20int,%20int,%20int)>
 pub fn CollapsingToolbarLayout::set_expanded_title_margin(self : CollapsingToolbarLayout, start : Int, top : Int, end : Int, bottom : Int) -> Unit {
-  let args = m_collapsing_toolbar_layout__set_expanded_title_margin.borrow_args(4)
-  args.set_i32(0, start)
-  args.set_i32(1, top)
-  args.set_i32(2, end)
-  args.set_i32(3, bottom)
-  m_collapsing_toolbar_layout__set_expanded_title_margin.invoke_void(self.0, args)
-  m_collapsing_toolbar_layout__set_expanded_title_margin.release_args()
+  m_collapsing_toolbar_layout__set_expanded_title_margin.invoke_void_i32_i32_i32_i32(self.0, start, top, end, bottom)
 }
 
 let m_collapsing_toolbar_layout__set_expanded_title_margin_bottom : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/appbar/CollapsingToolbarLayout", b"setExpandedTitleMarginBottom", b"(I)V", false)

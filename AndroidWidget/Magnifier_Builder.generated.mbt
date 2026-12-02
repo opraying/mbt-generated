@@ -146,11 +146,7 @@ let m_magnifier_builder__set_default_source_to_magnifier_offset : @JniRuntime.Me
 /// Docs: <https://developer.android.com/reference/android/widget/Magnifier.Builder#setDefaultSourceToMagnifierOffset(int,%20int)>
 pub fn Magnifier_Builder::set_default_source_to_magnifier_offset(self : Magnifier_Builder, horizontal_offset : Int, vertical_offset : Int) -> Magnifier_Builder raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_magnifier_builder__set_default_source_to_magnifier_offset.borrow_args(2)
-  args.set_i32(0, horizontal_offset)
-  args.set_i32(1, vertical_offset)
-  let value = m_magnifier_builder__set_default_source_to_magnifier_offset.invoke_obj(self.0, args)
-  m_magnifier_builder__set_default_source_to_magnifier_offset.release_args()
+  let value = m_magnifier_builder__set_default_source_to_magnifier_offset.invoke_obj_i32_i32(self.0, horizontal_offset, vertical_offset)
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -236,11 +232,7 @@ let m_magnifier_builder__set_size : @JniRuntime.MemberCell = @JniRuntime.MemberC
 /// Docs: <https://developer.android.com/reference/android/widget/Magnifier.Builder#setSize(int,%20int)>
 pub fn Magnifier_Builder::set_size(self : Magnifier_Builder, width : Int, height : Int) -> Magnifier_Builder raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_magnifier_builder__set_size.borrow_args(2)
-  args.set_i32(0, width)
-  args.set_i32(1, height)
-  let value = m_magnifier_builder__set_size.invoke_obj(self.0, args)
-  m_magnifier_builder__set_size.release_args()
+  let value = m_magnifier_builder__set_size.invoke_obj_i32_i32(self.0, width, height)
   match value {
     None => {
       @JniRuntime.abort_null()

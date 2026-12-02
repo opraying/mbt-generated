@@ -61,14 +61,7 @@ let m_number_picker_on_value_change_listener__on_value_change : @JniRuntime.Memb
 /// Called upon a change of the current value.
 /// Docs: <https://developer.android.com/reference/android/widget/NumberPicker.OnValueChangeListener#onValueChange(android.widget.NumberPicker,%20int,%20int)>
 pub fn[T : IsNumberPicker] NumberPicker_OnValueChangeListener::on_value_change(self : NumberPicker_OnValueChangeListener, picker : T, old_val : Int, new_val : Int) -> Unit {
-  let args = m_number_picker_on_value_change_listener__on_value_change.borrow_args(3)
-  let held0 = picker.as_number_picker().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, old_val)
-  args.set_i32(2, new_val)
-  m_number_picker_on_value_change_listener__on_value_change.invoke_void(self.0, args)
-  m_number_picker_on_value_change_listener__on_value_change.release_args()
-  @JniRuntime.keepalive(held0)
+  m_number_picker_on_value_change_listener__on_value_change.invoke_void_obj_i32_i32(self.0, picker.as_number_picker().as_jobject(), old_val, new_val)
 }
 
 pub fn[T : @JniRuntime.JavaObject] NumberPicker_OnValueChangeListener::cast(obj : T) -> NumberPicker_OnValueChangeListener? {

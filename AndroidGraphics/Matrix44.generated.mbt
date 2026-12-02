@@ -187,16 +187,7 @@ let m_matrix44__map_array_float : @JniRuntime.MemberCell = @JniRuntime.MemberCel
 /// Docs: <https://developer.android.com/reference/android/graphics/Matrix44#map(float,%20float,%20float,%20float,%20float[])>
 pub fn Matrix44::map_array_float(self : Matrix44, x : Float, y : Float, z : Float, w : Float, dst : @JniRuntime.JFloatArray) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_matrix44__map_array_float.borrow_args(5)
-  args.set_f32(0, x)
-  args.set_f32(1, y)
-  args.set_f32(2, z)
-  args.set_f32(3, w)
-  let held4 = dst.as_jobject()
-  args.set_obj(4, held4)
-  m_matrix44__map_array_float.invoke_void(self.0, args)
-  m_matrix44__map_array_float.release_args()
-  @JniRuntime.keepalive(held4)
+  m_matrix44__map_array_float.invoke_void_f32_f32_f32_f32_obj(self.0, x, y, z, w, dst.as_jobject())
 }
 pub fn Matrix44::map_array_float_available() -> Bool {
   @JniRuntime.api_available(35)

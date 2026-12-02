@@ -102,13 +102,7 @@ pub fn CpuUsageInfo::total(self : CpuUsageInfo) -> Int64 {
 let m_cpu_usage_info__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/os/CpuUsageInfo", b"writeToParcel", b"(Landroid/os/Parcel;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/os/CpuUsageInfo#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : IsParcel] CpuUsageInfo::write_to_parcel(self : CpuUsageInfo, out : T, flags : Int) -> Unit {
-  let args = m_cpu_usage_info__write_to_parcel.borrow_args(2)
-  let held0 = out.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_cpu_usage_info__write_to_parcel.invoke_void(self.0, args)
-  m_cpu_usage_info__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_cpu_usage_info__write_to_parcel.invoke_void_obj_i32(self.0, out.as_parcel().as_jobject(), flags)
 }
 
 pub fn[T : @JniRuntime.JavaObject] CpuUsageInfo::cast(obj : T) -> CpuUsageInfo? {

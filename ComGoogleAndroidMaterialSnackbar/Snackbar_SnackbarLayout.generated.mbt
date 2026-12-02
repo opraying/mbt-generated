@@ -147,11 +147,7 @@ pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] Snackba
 let m_snackbar_snackbar_layout__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/snackbar/Snackbar$SnackbarLayout", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/com/google/android/material/snackbar/Snackbar.SnackbarLayout#onMeasure(int,%20int)>
 pub fn Snackbar_SnackbarLayout::on_measure(self : Snackbar_SnackbarLayout, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_snackbar_snackbar_layout__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_snackbar_snackbar_layout__on_measure.invoke_void(self.0, args)
-  m_snackbar_snackbar_layout__on_measure.release_args()
+  m_snackbar_snackbar_layout__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 pub fn[T : @JniRuntime.JavaObject] Snackbar_SnackbarLayout::cast(obj : T) -> Snackbar_SnackbarLayout? {

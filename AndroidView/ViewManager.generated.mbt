@@ -61,15 +61,7 @@ let m_view_manager__add_view : @JniRuntime.MemberCell = @JniRuntime.MemberCell::
 /// Assign the passed LayoutParams to the passed View and add the view to the window.
 /// Docs: <https://developer.android.com/reference/android/view/ViewManager#addView(android.view.View,%20android.view.ViewGroup.LayoutParams)>
 pub fn[T0 : IsView, T1 : IsViewGroup_LayoutParams] ViewManager::add_view(self : ViewManager, view : T0, params : T1) -> Unit {
-  let args = m_view_manager__add_view.borrow_args(2)
-  let held0 = view.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = params.as_view_group_layout_params().as_jobject()
-  args.set_obj(1, held1)
-  m_view_manager__add_view.invoke_void(self.0, args)
-  m_view_manager__add_view.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_view_manager__add_view.invoke_void_obj_obj(self.0, view.as_view().as_jobject(), params.as_view_group_layout_params().as_jobject())
 }
 
 let m_view_manager__remove_view : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/ViewManager", b"removeView", b"(Landroid/view/View;)V", false)
@@ -81,15 +73,7 @@ pub fn[T : IsView] ViewManager::remove_view(self : ViewManager, view : T) -> Uni
 let m_view_manager__update_view_layout : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/ViewManager", b"updateViewLayout", b"(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/ViewManager#updateViewLayout(android.view.View,%20android.view.ViewGroup.LayoutParams)>
 pub fn[T0 : IsView, T1 : IsViewGroup_LayoutParams] ViewManager::update_view_layout(self : ViewManager, view : T0, params : T1) -> Unit {
-  let args = m_view_manager__update_view_layout.borrow_args(2)
-  let held0 = view.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = params.as_view_group_layout_params().as_jobject()
-  args.set_obj(1, held1)
-  m_view_manager__update_view_layout.invoke_void(self.0, args)
-  m_view_manager__update_view_layout.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_view_manager__update_view_layout.invoke_void_obj_obj(self.0, view.as_view().as_jobject(), params.as_view_group_layout_params().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] ViewManager::cast(obj : T) -> ViewManager? {

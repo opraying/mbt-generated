@@ -94,15 +94,7 @@ let m_media_router2_transfer_callback__on_transfer : @JniRuntime.MemberCell = @J
 /// Docs: <https://developer.android.com/reference/android/media/MediaRouter2.TransferCallback#onTransfer(android.media.MediaRouter2.RoutingController,%20android.media.MediaRouter2.RoutingController)>
 pub fn[T0 : IsMediaRouter2_RoutingController, T1 : IsMediaRouter2_RoutingController] MediaRouter2_TransferCallback::on_transfer(self : MediaRouter2_TransferCallback, old_controller : T0, new_controller : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(30)
-  let args = m_media_router2_transfer_callback__on_transfer.borrow_args(2)
-  let held0 = old_controller.as_media_router2_routing_controller().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = new_controller.as_media_router2_routing_controller().as_jobject()
-  args.set_obj(1, held1)
-  m_media_router2_transfer_callback__on_transfer.invoke_void(self.0, args)
-  m_media_router2_transfer_callback__on_transfer.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_router2_transfer_callback__on_transfer.invoke_void_obj_obj(self.0, old_controller.as_media_router2_routing_controller().as_jobject(), new_controller.as_media_router2_routing_controller().as_jobject())
 }
 pub fn MediaRouter2_TransferCallback::on_transfer_available() -> Bool {
   @JniRuntime.api_available(30)

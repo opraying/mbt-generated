@@ -175,14 +175,7 @@ let m_table_layout_layout_params__set_base_attributes : @JniRuntime.MemberCell =
 /// Fixes the row's width to `android.view.ViewGroup.LayoutParams#MATCH_PARENT`; the row's height is fixed to `android.view.ViewGroup.LayoutParams#WRAP_CONTENT` if no layout height is specified.
 /// Docs: <https://developer.android.com/reference/android/widget/TableLayout.LayoutParams#setBaseAttributes(android.content.res.TypedArray,%20int,%20int)>
 pub fn[T : @AndroidContentRes.IsTypedArray] TableLayout_LayoutParams::set_base_attributes(self : TableLayout_LayoutParams, a : T, width_attr : Int, height_attr : Int) -> Unit {
-  let args = m_table_layout_layout_params__set_base_attributes.borrow_args(3)
-  let held0 = a.as_typed_array().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, width_attr)
-  args.set_i32(2, height_attr)
-  m_table_layout_layout_params__set_base_attributes.invoke_void(self.0, args)
-  m_table_layout_layout_params__set_base_attributes.release_args()
-  @JniRuntime.keepalive(held0)
+  m_table_layout_layout_params__set_base_attributes.invoke_void_obj_i32_i32(self.0, a.as_typed_array().as_jobject(), width_attr, height_attr)
 }
 
 pub fn[T : @JniRuntime.JavaObject] TableLayout_LayoutParams::cast(obj : T) -> TableLayout_LayoutParams? {

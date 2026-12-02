@@ -200,11 +200,7 @@ pub fn CompoundButton::compound_padding_right(self : CompoundButton) -> Int {
 let m_compound_button__drawable_hotspot_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/CompoundButton", b"drawableHotspotChanged", b"(FF)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/CompoundButton#drawableHotspotChanged(float,%20float)>
 pub fn CompoundButton::drawable_hotspot_changed(self : CompoundButton, x : Float, y : Float) -> Unit {
-  let args = m_compound_button__drawable_hotspot_changed.borrow_args(2)
-  args.set_f32(0, x)
-  args.set_f32(1, y)
-  m_compound_button__drawable_hotspot_changed.invoke_void(self.0, args)
-  m_compound_button__drawable_hotspot_changed.release_args()
+  m_compound_button__drawable_hotspot_changed.invoke_void_f32_f32(self.0, x, y)
 }
 
 let m_compound_button__drawable_state_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/CompoundButton", b"drawableStateChanged", b"()V", false)

@@ -116,13 +116,7 @@ pub fn Cipher::do_final_array_byte(self : Cipher, input : @JniRuntime.JByteArray
 let m_cipher__do_final_array_byte_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"javax/crypto/Cipher", b"doFinal", b"([BI)I", false)
 /// Docs: <https://developer.android.com/reference/javax/crypto/Cipher#doFinal(byte[],%20int)>
 pub fn Cipher::do_final_array_byte_int(self : Cipher, output_ : @JniRuntime.JByteArray, output_offset : Int) -> Int raise @JniRuntime.JniError {
-  let args = m_cipher__do_final_array_byte_int.borrow_args(2)
-  let held0 = output_.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, output_offset)
-  let value = m_cipher__do_final_array_byte_int.invoke_i32(self.0, args)
-  m_cipher__do_final_array_byte_int.release_args()
-  @JniRuntime.keepalive(held0)
+  let value = m_cipher__do_final_array_byte_int.invoke_i32_obj_i32(self.0, output_.as_jobject(), output_offset)
   @JniRuntime.check_jni()
   value
 }
@@ -294,13 +288,7 @@ pub fn Cipher::get_output_size(self : Cipher, input_len : Int) -> Int {
 let m_cipher__init : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"javax/crypto/Cipher", b"init", b"(ILjava/security/Key;)V", false)
 /// Docs: <https://developer.android.com/reference/javax/crypto/Cipher#init(int,%20java.security.Key)>
 pub fn[T : @JavaSecurity.IsKey] Cipher::init(self : Cipher, opmode : Int, key : T) -> Unit raise @JniRuntime.JniError {
-  let args = m_cipher__init.borrow_args(2)
-  args.set_i32(0, opmode)
-  let held1 = key.as_key().as_jobject()
-  args.set_obj(1, held1)
-  m_cipher__init.invoke_void(self.0, args)
-  m_cipher__init.release_args()
-  @JniRuntime.keepalive(held1)
+  m_cipher__init.invoke_void_i32_obj(self.0, opmode, key.as_key().as_jobject())
   @JniRuntime.check_jni()
 }
 
@@ -377,13 +365,7 @@ pub fn[T1 : @JavaSecurity.IsKey, T2 : @JavaSecurity.IsAlgorithmParameters, T3 : 
 let m_cipher__init_certificate : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"javax/crypto/Cipher", b"init", b"(ILjava/security/cert/Certificate;)V", false)
 /// Docs: <https://developer.android.com/reference/javax/crypto/Cipher#init(int,%20java.security.cert.Certificate)>
 pub fn[T : @JavaSecurityCert.IsCertificate] Cipher::init_certificate(self : Cipher, opmode : Int, certificate : T) -> Unit raise @JniRuntime.JniError {
-  let args = m_cipher__init_certificate.borrow_args(2)
-  args.set_i32(0, opmode)
-  let held1 = certificate.as_certificate().as_jobject()
-  args.set_obj(1, held1)
-  m_cipher__init_certificate.invoke_void(self.0, args)
-  m_cipher__init_certificate.release_args()
-  @JniRuntime.keepalive(held1)
+  m_cipher__init_certificate.invoke_void_i32_obj(self.0, opmode, certificate.as_certificate().as_jobject())
   @JniRuntime.check_jni()
 }
 
@@ -516,14 +498,7 @@ pub fn Cipher::update_aad_array_byte(self : Cipher, src : @JniRuntime.JByteArray
 let m_cipher__update_aad_array_byte_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"javax/crypto/Cipher", b"updateAAD", b"([BII)V", false)
 /// Docs: <https://developer.android.com/reference/javax/crypto/Cipher#updateAAD(byte[],%20int,%20int)>
 pub fn Cipher::update_aad_array_byte_int_int(self : Cipher, src : @JniRuntime.JByteArray, offset : Int, len : Int) -> Unit {
-  let args = m_cipher__update_aad_array_byte_int_int.borrow_args(3)
-  let held0 = src.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, offset)
-  args.set_i32(2, len)
-  m_cipher__update_aad_array_byte_int_int.invoke_void(self.0, args)
-  m_cipher__update_aad_array_byte_int_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_cipher__update_aad_array_byte_int_int.invoke_void_obj_i32_i32(self.0, src.as_jobject(), offset, len)
 }
 
 let m_cipher__update_byte_buffer_byte_buffer : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"javax/crypto/Cipher", b"update", b"(Ljava/nio/ByteBuffer;Ljava/nio/ByteBuffer;)I", false)

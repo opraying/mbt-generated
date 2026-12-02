@@ -184,15 +184,7 @@ let m_bidi_formatter__unicode_wrap_char_sequence_text_direction_heuristic : @Jni
 /// Operates like `#unicodeWrap(CharSequence, TextDirectionHeuristic, boolean)`, but assumes `isolate` is true.
 /// Docs: <https://developer.android.com/reference/android/text/BidiFormatter#unicodeWrap(java.lang.CharSequence,%20android.text.TextDirectionHeuristic)>
 pub fn[T0 : @JavaLang.ToCharSequence, T1 : IsTextDirectionHeuristic] BidiFormatter::unicode_wrap_char_sequence_text_direction_heuristic(self : BidiFormatter, str : T0, heuristic : T1) -> @JavaLang.CharSequence? {
-  let args = m_bidi_formatter__unicode_wrap_char_sequence_text_direction_heuristic.borrow_args(2)
-  let held0 = str.to_char_sequence()
-  args.set_obj(0, held0)
-  let held1 = heuristic.as_text_direction_heuristic().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_bidi_formatter__unicode_wrap_char_sequence_text_direction_heuristic.invoke_obj(self.0, args)
-  m_bidi_formatter__unicode_wrap_char_sequence_text_direction_heuristic.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_bidi_formatter__unicode_wrap_char_sequence_text_direction_heuristic.invoke_obj_obj_obj(self.0, str.to_char_sequence(), heuristic.as_text_direction_heuristic().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@JavaLang.CharSequence::from_jobject(obj))

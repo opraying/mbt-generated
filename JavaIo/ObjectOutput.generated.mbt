@@ -99,14 +99,7 @@ pub fn ObjectOutput::write_int(self : ObjectOutput, arg0 : Int) -> Unit raise @J
 let m_object_output__write_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/io/ObjectOutput", b"write", b"([BII)V", false)
 /// Docs: <https://developer.android.com/reference/java/io/ObjectOutput#write(byte[],%20int,%20int)>
 pub fn ObjectOutput::write_int_int(self : ObjectOutput, arg0 : @JniRuntime.JByteArray, arg1 : Int, arg2 : Int) -> Unit raise @JniRuntime.JniError {
-  let args = m_object_output__write_int_int.borrow_args(3)
-  let held0 = arg0.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, arg1)
-  args.set_i32(2, arg2)
-  m_object_output__write_int_int.invoke_void(self.0, args)
-  m_object_output__write_int_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_object_output__write_int_int.invoke_void_obj_i32_i32(self.0, arg0.as_jobject(), arg1, arg2)
   @JniRuntime.check_jni()
 }
 

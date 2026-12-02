@@ -299,15 +299,7 @@ let m_thread_group__uncaught_exception : @JniRuntime.MemberCell = @JniRuntime.Me
 /// Called by the Java Virtual Machine when a thread in this thread group stops because of an uncaught exception, and the thread does not have a specific `Thread.UncaughtExceptionHandler` installed.
 /// Docs: <https://developer.android.com/reference/java/lang/ThreadGroup#uncaughtException(java.lang.Thread,%20java.lang.Throwable)>
 pub fn[T0 : IsThread, T1 : IsThrowable] ThreadGroup::uncaught_exception(self : ThreadGroup, t : T0, e : T1) -> Unit {
-  let args = m_thread_group__uncaught_exception.borrow_args(2)
-  let held0 = t.as_thread().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = e.as_throwable().as_jobject()
-  args.set_obj(1, held1)
-  m_thread_group__uncaught_exception.invoke_void(self.0, args)
-  m_thread_group__uncaught_exception.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_thread_group__uncaught_exception.invoke_void_obj_obj(self.0, t.as_thread().as_jobject(), e.as_throwable().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] ThreadGroup::cast(obj : T) -> ThreadGroup? {

@@ -165,14 +165,7 @@ let m_virtual_layout__on_measure_virtual_layout_int_int : @JniRuntime.MemberCell
 /// called to measure layout
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/VirtualLayout#onMeasure(androidx.constraintlayout.core.widgets.VirtualLayout,%20int,%20int)>
 pub fn[T : @AndroidxConstraintlayoutCoreWidgets.IsVirtualLayout] VirtualLayout::on_measure_virtual_layout_int_int(self : VirtualLayout, layout : T, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_virtual_layout__on_measure_virtual_layout_int_int.borrow_args(3)
-  let held0 = layout.as_virtual_layout().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, width_measure_spec)
-  args.set_i32(2, height_measure_spec)
-  m_virtual_layout__on_measure_virtual_layout_int_int.invoke_void(self.0, args)
-  m_virtual_layout__on_measure_virtual_layout_int_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_virtual_layout__on_measure_virtual_layout_int_int.invoke_void_obj_i32_i32(self.0, layout.as_virtual_layout().as_jobject(), width_measure_spec, height_measure_spec)
 }
 
 let m_virtual_layout__set_elevation : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/VirtualLayout", b"setElevation", b"(F)V", false)

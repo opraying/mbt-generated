@@ -175,15 +175,7 @@ pub fn PostMessageServiceConnection::on_post_message_service_disconnected(self :
 let m_post_message_service_connection__on_service_connected : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/browser/customtabs/PostMessageServiceConnection", b"onServiceConnected", b"(Landroid/content/ComponentName;Landroid/os/IBinder;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/browser/customtabs/PostMessageServiceConnection#onServiceConnected(android.content.ComponentName,%20android.os.IBinder)>
 pub fn[T0 : @AndroidContent.IsComponentName, T1 : @AndroidOs.IsIBinder] PostMessageServiceConnection::on_service_connected(self : PostMessageServiceConnection, name : T0, service : T1) -> Unit {
-  let args = m_post_message_service_connection__on_service_connected.borrow_args(2)
-  let held0 = name.as_component_name().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = service.as_i_binder().as_jobject()
-  args.set_obj(1, held1)
-  m_post_message_service_connection__on_service_connected.invoke_void(self.0, args)
-  m_post_message_service_connection__on_service_connected.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_post_message_service_connection__on_service_connected.invoke_void_obj_obj(self.0, name.as_component_name().as_jobject(), service.as_i_binder().as_jobject())
 }
 
 let m_post_message_service_connection__on_service_disconnected : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/browser/customtabs/PostMessageServiceConnection", b"onServiceDisconnected", b"(Landroid/content/ComponentName;)V", false)

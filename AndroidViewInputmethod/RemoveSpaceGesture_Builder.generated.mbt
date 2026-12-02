@@ -120,15 +120,7 @@ let m_remove_space_gesture_builder__set_points : @JniRuntime.MemberCell = @JniRu
 /// Docs: <https://developer.android.com/reference/android/view/inputmethod/RemoveSpaceGesture.Builder#setPoints(android.graphics.PointF,%20android.graphics.PointF)>
 pub fn[T0 : @AndroidGraphics.IsPointF, T1 : @AndroidGraphics.IsPointF] RemoveSpaceGesture_Builder::set_points(self : RemoveSpaceGesture_Builder, start_point : T0, end_point : T1) -> RemoveSpaceGesture_Builder raise @JniRuntime.JniError {
   @JniRuntime.require_api(34)
-  let args = m_remove_space_gesture_builder__set_points.borrow_args(2)
-  let held0 = start_point.as_point_f().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = end_point.as_point_f().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_remove_space_gesture_builder__set_points.invoke_obj(self.0, args)
-  m_remove_space_gesture_builder__set_points.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_remove_space_gesture_builder__set_points.invoke_obj_obj_obj(self.0, start_point.as_point_f().as_jobject(), end_point.as_point_f().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()

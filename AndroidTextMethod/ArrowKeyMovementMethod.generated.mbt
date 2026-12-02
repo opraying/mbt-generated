@@ -158,15 +158,7 @@ pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] ArrowKeyMo
 let m_arrow_key_movement_method__initialize : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/text/method/ArrowKeyMovementMethod", b"initialize", b"(Landroid/widget/TextView;Landroid/text/Spannable;)V", false)
 /// Docs: <https://developer.android.com/reference/android/text/method/ArrowKeyMovementMethod#initialize(android.widget.TextView,%20android.text.Spannable)>
 pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] ArrowKeyMovementMethod::initialize(self : ArrowKeyMovementMethod, widget : T0, text : T1) -> Unit {
-  let args = m_arrow_key_movement_method__initialize.borrow_args(2)
-  let held0 = widget.as_text_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = text.as_spannable().as_jobject()
-  args.set_obj(1, held1)
-  m_arrow_key_movement_method__initialize.invoke_void(self.0, args)
-  m_arrow_key_movement_method__initialize.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_arrow_key_movement_method__initialize.invoke_void_obj_obj(self.0, widget.as_text_view().as_jobject(), text.as_spannable().as_jobject())
 }
 
 let m_arrow_key_movement_method__instance : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/text/method/ArrowKeyMovementMethod", b"getInstance", b"()Landroid/text/method/MovementMethod;", true)

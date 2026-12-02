@@ -197,11 +197,7 @@ let m_rect_f__inset : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"an
 /// Inset the rectangle by (dx,dy).
 /// Docs: <https://developer.android.com/reference/android/graphics/RectF#inset(float,%20float)>
 pub fn RectF::inset(self : RectF, dx : Float, dy : Float) -> Unit {
-  let args = m_rect_f__inset.borrow_args(2)
-  args.set_f32(0, dx)
-  args.set_f32(1, dy)
-  m_rect_f__inset.invoke_void(self.0, args)
-  m_rect_f__inset.release_args()
+  m_rect_f__inset.invoke_void_f32_f32(self.0, dx, dy)
 }
 
 let m_rect_f__intersect : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/RectF", b"intersect", b"(Landroid/graphics/RectF;)Z", false)
@@ -337,22 +333,14 @@ let m_rect_f__offset : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"a
 /// Offset the rectangle by adding dx to its left and right coordinates, and adding dy to its top and bottom coordinates.
 /// Docs: <https://developer.android.com/reference/android/graphics/RectF#offset(float,%20float)>
 pub fn RectF::offset(self : RectF, dx : Float, dy : Float) -> Unit {
-  let args = m_rect_f__offset.borrow_args(2)
-  args.set_f32(0, dx)
-  args.set_f32(1, dy)
-  m_rect_f__offset.invoke_void(self.0, args)
-  m_rect_f__offset.release_args()
+  m_rect_f__offset.invoke_void_f32_f32(self.0, dx, dy)
 }
 
 let m_rect_f__offset_to : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/RectF", b"offsetTo", b"(FF)V", false)
 /// Offset the rectangle to a specific (left, top) position, keeping its width and height the same.
 /// Docs: <https://developer.android.com/reference/android/graphics/RectF#offsetTo(float,%20float)>
 pub fn RectF::offset_to(self : RectF, new_left : Float, new_top : Float) -> Unit {
-  let args = m_rect_f__offset_to.borrow_args(2)
-  args.set_f32(0, new_left)
-  args.set_f32(1, new_top)
-  m_rect_f__offset_to.invoke_void(self.0, args)
-  m_rect_f__offset_to.release_args()
+  m_rect_f__offset_to.invoke_void_f32_f32(self.0, new_left, new_top)
 }
 
 let m_rect_f__read_from_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/RectF", b"readFromParcel", b"(Landroid/os/Parcel;)V", false)
@@ -394,13 +382,7 @@ let m_rect_f__set_float_float_float_float : @JniRuntime.MemberCell = @JniRuntime
 /// Set the rectangle's coordinates to the specified values.
 /// Docs: <https://developer.android.com/reference/android/graphics/RectF#set(float,%20float,%20float,%20float)>
 pub fn RectF::set_float_float_float_float(self : RectF, left : Float, top : Float, right : Float, bottom : Float) -> Unit {
-  let args = m_rect_f__set_float_float_float_float.borrow_args(4)
-  args.set_f32(0, left)
-  args.set_f32(1, top)
-  args.set_f32(2, right)
-  args.set_f32(3, bottom)
-  m_rect_f__set_float_float_float_float.invoke_void(self.0, args)
-  m_rect_f__set_float_float_float_float.release_args()
+  m_rect_f__set_float_float_float_float.invoke_void_f32_f32_f32_f32(self.0, left, top, right, bottom)
 }
 
 let m_rect_f__set_intersect : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/RectF", b"setIntersect", b"(Landroid/graphics/RectF;Landroid/graphics/RectF;)Z", false)
@@ -465,24 +447,14 @@ let m_rect_f__union_float_float : @JniRuntime.MemberCell = @JniRuntime.MemberCel
 /// Update this Rect to enclose itself and the [x,y] coordinate.
 /// Docs: <https://developer.android.com/reference/android/graphics/RectF#union(float,%20float)>
 pub fn RectF::union_float_float(self : RectF, x : Float, y : Float) -> Unit {
-  let args = m_rect_f__union_float_float.borrow_args(2)
-  args.set_f32(0, x)
-  args.set_f32(1, y)
-  m_rect_f__union_float_float.invoke_void(self.0, args)
-  m_rect_f__union_float_float.release_args()
+  m_rect_f__union_float_float.invoke_void_f32_f32(self.0, x, y)
 }
 
 let m_rect_f__union_float_float_float_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/RectF", b"union", b"(FFFF)V", false)
 /// Update this Rect to enclose itself and the specified rectangle.
 /// Docs: <https://developer.android.com/reference/android/graphics/RectF#union(float,%20float,%20float,%20float)>
 pub fn RectF::union_float_float_float_float(self : RectF, left : Float, top : Float, right : Float, bottom : Float) -> Unit {
-  let args = m_rect_f__union_float_float_float_float.borrow_args(4)
-  args.set_f32(0, left)
-  args.set_f32(1, top)
-  args.set_f32(2, right)
-  args.set_f32(3, bottom)
-  m_rect_f__union_float_float_float_float.invoke_void(self.0, args)
-  m_rect_f__union_float_float_float_float.release_args()
+  m_rect_f__union_float_float_float_float.invoke_void_f32_f32_f32_f32(self.0, left, top, right, bottom)
 }
 
 let m_rect_f__width : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/RectF", b"width", b"()F", false)
@@ -496,13 +468,7 @@ let m_rect_f__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell:
 /// Write this rectangle to the specified parcel.
 /// Docs: <https://developer.android.com/reference/android/graphics/RectF#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] RectF::write_to_parcel(self : RectF, out : T, flags : Int) -> Unit {
-  let args = m_rect_f__write_to_parcel.borrow_args(2)
-  let held0 = out.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_rect_f__write_to_parcel.invoke_void(self.0, args)
-  m_rect_f__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_rect_f__write_to_parcel.invoke_void_obj_i32(self.0, out.as_parcel().as_jobject(), flags)
 }
 
 pub fn[T : @JniRuntime.JavaObject] RectF::cast(obj : T) -> RectF? {

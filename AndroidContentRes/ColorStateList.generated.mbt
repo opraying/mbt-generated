@@ -155,16 +155,11 @@ let m_color_state_list__get_color_for_state : @JniRuntime.MemberCell = @JniRunti
 /// Return the color associated with the given set of `android.view.View` states.
 /// Docs: <https://developer.android.com/reference/android/content/res/ColorStateList#getColorForState(int[],%20int)>
 pub fn ColorStateList::get_color_for_state(self : ColorStateList, state_set : @JniRuntime.JIntArray?, default_color : Int) -> Int {
-  let args = m_color_state_list__get_color_for_state.borrow_args(2)
   let held0 = match state_set {
     None => @JniRuntime.null_object()
     Some(arr) => arr.as_jobject()
   }
-  args.set_obj(0, held0)
-  args.set_i32(1, default_color)
-  let value = m_color_state_list__get_color_for_state.invoke_i32(self.0, args)
-  m_color_state_list__get_color_for_state.release_args()
-  @JniRuntime.keepalive(held0)
+  let value = m_color_state_list__get_color_for_state.invoke_i32_obj_i32(self.0, held0, default_color)
   value
 }
 
@@ -265,13 +260,7 @@ pub fn ColorStateList::with_l_star_available() -> Bool {
 let m_color_state_list__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/res/ColorStateList", b"writeToParcel", b"(Landroid/os/Parcel;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/content/res/ColorStateList#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] ColorStateList::write_to_parcel(self : ColorStateList, dest : T, flags : Int) -> Unit {
-  let args = m_color_state_list__write_to_parcel.borrow_args(2)
-  let held0 = dest.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_color_state_list__write_to_parcel.invoke_void(self.0, args)
-  m_color_state_list__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_color_state_list__write_to_parcel.invoke_void_obj_i32(self.0, dest.as_parcel().as_jobject(), flags)
 }
 
 pub fn[T : @JniRuntime.JavaObject] ColorStateList::cast(obj : T) -> ColorStateList? {

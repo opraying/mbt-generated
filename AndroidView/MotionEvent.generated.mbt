@@ -828,13 +828,7 @@ let m_motion_event__get_pointer_coords : @JniRuntime.MemberCell = @JniRuntime.Me
 /// Populates a `PointerCoords` object with pointer coordinate data for the specified pointer index.
 /// Docs: <https://developer.android.com/reference/android/view/MotionEvent#getPointerCoords(int,%20android.view.MotionEvent.PointerCoords)>
 pub fn[T : IsMotionEvent_PointerCoords] MotionEvent::get_pointer_coords(self : MotionEvent, pointer_index : Int, out_pointer_coords : T) -> Unit {
-  let args = m_motion_event__get_pointer_coords.borrow_args(2)
-  args.set_i32(0, pointer_index)
-  let held1 = out_pointer_coords.as_motion_event_pointer_coords().as_jobject()
-  args.set_obj(1, held1)
-  m_motion_event__get_pointer_coords.invoke_void(self.0, args)
-  m_motion_event__get_pointer_coords.release_args()
-  @JniRuntime.keepalive(held1)
+  m_motion_event__get_pointer_coords.invoke_void_i32_obj(self.0, pointer_index, out_pointer_coords.as_motion_event_pointer_coords().as_jobject())
 }
 
 let m_motion_event__get_pointer_id : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/MotionEvent", b"getPointerId", b"(I)I", false)
@@ -849,13 +843,7 @@ let m_motion_event__get_pointer_properties : @JniRuntime.MemberCell = @JniRuntim
 /// Populates a `PointerProperties` object with pointer properties for the specified pointer index.
 /// Docs: <https://developer.android.com/reference/android/view/MotionEvent#getPointerProperties(int,%20android.view.MotionEvent.PointerProperties)>
 pub fn[T : IsMotionEvent_PointerProperties] MotionEvent::get_pointer_properties(self : MotionEvent, pointer_index : Int, out_pointer_properties : T) -> Unit {
-  let args = m_motion_event__get_pointer_properties.borrow_args(2)
-  args.set_i32(0, pointer_index)
-  let held1 = out_pointer_properties.as_motion_event_pointer_properties().as_jobject()
-  args.set_obj(1, held1)
-  m_motion_event__get_pointer_properties.invoke_void(self.0, args)
-  m_motion_event__get_pointer_properties.release_args()
-  @JniRuntime.keepalive(held1)
+  m_motion_event__get_pointer_properties.invoke_void_i32_obj(self.0, pointer_index, out_pointer_properties.as_motion_event_pointer_properties().as_jobject())
 }
 
 let m_motion_event__get_pressure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/MotionEvent", b"getPressure", b"(I)F", false)
@@ -1175,11 +1163,7 @@ let m_motion_event__offset_location : @JniRuntime.MemberCell = @JniRuntime.Membe
 /// Adjust this event's location.
 /// Docs: <https://developer.android.com/reference/android/view/MotionEvent#offsetLocation(float,%20float)>
 pub fn MotionEvent::offset_location(self : MotionEvent, delta_x : Float, delta_y : Float) -> Unit {
-  let args = m_motion_event__offset_location.borrow_args(2)
-  args.set_f32(0, delta_x)
-  args.set_f32(1, delta_y)
-  m_motion_event__offset_location.invoke_void(self.0, args)
-  m_motion_event__offset_location.release_args()
+  m_motion_event__offset_location.invoke_void_f32_f32(self.0, delta_x, delta_y)
 }
 
 let m_motion_event__orientation : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/MotionEvent", b"getOrientation", b"()F", false)
@@ -1247,11 +1231,7 @@ let m_motion_event__set_location : @JniRuntime.MemberCell = @JniRuntime.MemberCe
 /// Set this event's location.
 /// Docs: <https://developer.android.com/reference/android/view/MotionEvent#setLocation(float,%20float)>
 pub fn MotionEvent::set_location(self : MotionEvent, x : Float, y : Float) -> Unit {
-  let args = m_motion_event__set_location.borrow_args(2)
-  args.set_f32(0, x)
-  args.set_f32(1, y)
-  m_motion_event__set_location.invoke_void(self.0, args)
-  m_motion_event__set_location.release_args()
+  m_motion_event__set_location.invoke_void_f32_f32(self.0, x, y)
 }
 
 let m_motion_event__set_source : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/MotionEvent", b"setSource", b"(I)V", false)
@@ -1324,13 +1304,7 @@ pub fn[T : @AndroidGraphics.IsMatrix] MotionEvent::transform(self : MotionEvent,
 let m_motion_event__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/MotionEvent", b"writeToParcel", b"(Landroid/os/Parcel;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/MotionEvent#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] MotionEvent::write_to_parcel(self : MotionEvent, out : T, flags : Int) -> Unit {
-  let args = m_motion_event__write_to_parcel.borrow_args(2)
-  let held0 = out.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_motion_event__write_to_parcel.invoke_void(self.0, args)
-  m_motion_event__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_motion_event__write_to_parcel.invoke_void_obj_i32(self.0, out.as_parcel().as_jobject(), flags)
 }
 
 let m_motion_event__x : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/MotionEvent", b"getX", b"()F", false)

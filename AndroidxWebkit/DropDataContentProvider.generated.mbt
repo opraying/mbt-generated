@@ -126,18 +126,11 @@ pub fn[T : @AndroidNet.IsUri] DropDataContentProvider::get_type(self : DropDataC
 let m_drop_data_content_provider__insert_ret_uri : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/webkit/DropDataContentProvider", b"insert", b"(Landroid/net/Uri;Landroid/content/ContentValues;)Landroid/net/Uri;", false)
 /// Docs: <https://developer.android.com/reference/androidx/webkit/DropDataContentProvider#insert(android.net.Uri,%20android.content.ContentValues)>
 pub fn[T0 : @AndroidNet.IsUri, T1 : @AndroidContent.IsContentValues] DropDataContentProvider::insert_ret_uri(self : DropDataContentProvider, uri : T0, content_values : T1?) -> @AndroidNet.Uri? {
-  let args = m_drop_data_content_provider__insert_ret_uri.borrow_args(2)
-  let held0 = uri.as_uri().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match content_values {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_content_values().as_jobject()
   }
-  args.set_obj(1, held1)
-  let value = m_drop_data_content_provider__insert_ret_uri.invoke_obj(self.0, args)
-  m_drop_data_content_provider__insert_ret_uri.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_drop_data_content_provider__insert_ret_uri.invoke_obj_obj_obj(self.0, uri.as_uri().as_jobject(), held1)
   match value {
     None => None
     Some(obj) => Some(@AndroidNet.Uri::from_jobject(obj))

@@ -123,15 +123,7 @@ pub fn[T0 : @JavaNio.IsCharBuffer, T1 : @JavaNio.IsByteBuffer] CharsetEncoder::e
 let m_charset_encoder__encode_loop : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/nio/charset/CharsetEncoder", b"encodeLoop", b"(Ljava/nio/CharBuffer;Ljava/nio/ByteBuffer;)Ljava/nio/charset/CoderResult;", false)
 /// Docs: <https://developer.android.com/reference/java/nio/charset/CharsetEncoder#encodeLoop(java.nio.CharBuffer,%20java.nio.ByteBuffer)>
 pub fn[T0 : @JavaNio.IsCharBuffer, T1 : @JavaNio.IsByteBuffer] CharsetEncoder::encode_loop(self : CharsetEncoder, arg0 : T0, arg1 : T1) -> CoderResult? {
-  let args = m_charset_encoder__encode_loop.borrow_args(2)
-  let held0 = arg0.as_char_buffer().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = arg1.as_byte_buffer().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_charset_encoder__encode_loop.invoke_obj(self.0, args)
-  m_charset_encoder__encode_loop.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_charset_encoder__encode_loop.invoke_obj_obj_obj(self.0, arg0.as_char_buffer().as_jobject(), arg1.as_byte_buffer().as_jobject())
   match value {
     None => None
     Some(obj) => Some(CoderResult::from_jobject(obj))

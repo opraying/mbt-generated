@@ -400,11 +400,7 @@ pub fn[T : @AndroidxCoreView.IsWindowInsetsCompat] NavigationView::on_insets_cha
 let m_navigation_view__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/navigation/NavigationView", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/com/google/android/material/navigation/NavigationView#onMeasure(int,%20int)>
 pub fn NavigationView::on_measure(self : NavigationView, width_spec : Int, height_spec : Int) -> Unit {
-  let args = m_navigation_view__on_measure.borrow_args(2)
-  args.set_i32(0, width_spec)
-  args.set_i32(1, height_spec)
-  m_navigation_view__on_measure.invoke_void(self.0, args)
-  m_navigation_view__on_measure.release_args()
+  m_navigation_view__on_measure.invoke_void_i32_i32(self.0, width_spec, height_spec)
 }
 
 let m_navigation_view__on_restore_instance_state : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/navigation/NavigationView", b"onRestoreInstanceState", b"(Landroid/os/Parcelable;)V", false)
@@ -426,13 +422,7 @@ pub fn NavigationView::on_save_instance_state(self : NavigationView) -> @Android
 let m_navigation_view__on_size_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/navigation/NavigationView", b"onSizeChanged", b"(IIII)V", false)
 /// Docs: <https://developer.android.com/reference/com/google/android/material/navigation/NavigationView#onSizeChanged(int,%20int,%20int,%20int)>
 pub fn NavigationView::on_size_changed(self : NavigationView, w : Int, h : Int, oldw : Int, oldh : Int) -> Unit {
-  let args = m_navigation_view__on_size_changed.borrow_args(4)
-  args.set_i32(0, w)
-  args.set_i32(1, h)
-  args.set_i32(2, oldw)
-  args.set_i32(3, oldh)
-  m_navigation_view__on_size_changed.invoke_void(self.0, args)
-  m_navigation_view__on_size_changed.release_args()
+  m_navigation_view__on_size_changed.invoke_void_i32_i32_i32_i32(self.0, w, h, oldw, oldh)
 }
 
 let m_navigation_view__remove_header_view : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/navigation/NavigationView", b"removeHeaderView", b"(Landroid/view/View;)V", false)

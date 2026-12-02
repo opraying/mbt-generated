@@ -61,15 +61,7 @@ let m_application_on_provide_assist_data_listener__on_provide_assist_data : @Jni
 /// This is called when the user is requesting an assist, to build a full `Intent#ACTION_ASSIST` Intent with all of the context of the current application.
 /// Docs: <https://developer.android.com/reference/android/app/Application.OnProvideAssistDataListener#onProvideAssistData(android.app.Activity,%20android.os.Bundle)>
 pub fn[T0 : IsActivity, T1 : @AndroidOs.IsBundle] Application_OnProvideAssistDataListener::on_provide_assist_data(self : Application_OnProvideAssistDataListener, activity : T0, data : T1) -> Unit {
-  let args = m_application_on_provide_assist_data_listener__on_provide_assist_data.borrow_args(2)
-  let held0 = activity.as_activity().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = data.as_bundle().as_jobject()
-  args.set_obj(1, held1)
-  m_application_on_provide_assist_data_listener__on_provide_assist_data.invoke_void(self.0, args)
-  m_application_on_provide_assist_data_listener__on_provide_assist_data.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_application_on_provide_assist_data_listener__on_provide_assist_data.invoke_void_obj_obj(self.0, activity.as_activity().as_jobject(), data.as_bundle().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] Application_OnProvideAssistDataListener::cast(obj : T) -> Application_OnProvideAssistDataListener? {

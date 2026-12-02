@@ -88,15 +88,7 @@ let m_audio_metadata_map__set : @JniRuntime.MemberCell = @JniRuntime.MemberCell:
 /// Docs: <https://developer.android.com/reference/android/media/AudioMetadataMap#set(android.media.AudioMetadata.Key,%20java.lang.Object)>
 pub fn[T : @JniRuntime.JavaObject] AudioMetadataMap::set(self : AudioMetadataMap, key : AudioMetadata_Key[T], value : T) -> T? raise @JniRuntime.JniError {
   @JniRuntime.require_api(30)
-  let args = m_audio_metadata_map__set.borrow_args(2)
-  let held0 = key.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = value.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_audio_metadata_map__set.invoke_obj(self.0, args)
-  m_audio_metadata_map__set.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_audio_metadata_map__set.invoke_obj_obj_obj(self.0, key.as_jobject(), value.as_jobject())
   match value {
     None => None
     Some(obj) => Some(T::from_jobject(obj))

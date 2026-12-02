@@ -639,11 +639,7 @@ let m_image_decoder__set_target_size : @JniRuntime.MemberCell = @JniRuntime.Memb
 /// Docs: <https://developer.android.com/reference/android/graphics/ImageDecoder#setTargetSize(int,%20int)>
 pub fn ImageDecoder::set_target_size(self : ImageDecoder, width : Int, height : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(28)
-  let args = m_image_decoder__set_target_size.borrow_args(2)
-  args.set_i32(0, width)
-  args.set_i32(1, height)
-  m_image_decoder__set_target_size.invoke_void(self.0, args)
-  m_image_decoder__set_target_size.release_args()
+  m_image_decoder__set_target_size.invoke_void_i32_i32(self.0, width, height)
 }
 pub fn ImageDecoder::set_target_size_available() -> Bool {
   @JniRuntime.api_available(28)

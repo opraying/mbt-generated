@@ -91,13 +91,7 @@ let m_animation_drawable__add_frame : @JniRuntime.MemberCell = @JniRuntime.Membe
 /// Adds a frame to the animation
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/AnimationDrawable#addFrame(android.graphics.drawable.Drawable,%20int)>
 pub fn[T : IsDrawable] AnimationDrawable::add_frame(self : AnimationDrawable, frame : T, duration : Int) -> Unit {
-  let args = m_animation_drawable__add_frame.borrow_args(2)
-  let held0 = frame.as_drawable().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, duration)
-  m_animation_drawable__add_frame.invoke_void(self.0, args)
-  m_animation_drawable__add_frame.release_args()
-  @JniRuntime.keepalive(held0)
+  m_animation_drawable__add_frame.invoke_void_obj_i32(self.0, frame.as_drawable().as_jobject(), duration)
 }
 
 let m_animation_drawable__get_duration : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/AnimationDrawable", b"getDuration", b"(I)I", false)

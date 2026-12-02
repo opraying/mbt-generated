@@ -346,11 +346,7 @@ pub fn StringBuffer::code_point_before(self : StringBuffer, index : Int) -> Int 
 let m_string_buffer__code_point_count : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/StringBuffer", b"codePointCount", b"(II)I", false)
 /// Docs: <https://developer.android.com/reference/java/lang/StringBuffer#codePointCount(int,%20int)>
 pub fn StringBuffer::code_point_count(self : StringBuffer, begin_index : Int, end_index : Int) -> Int {
-  let args = m_string_buffer__code_point_count.borrow_args(2)
-  args.set_i32(0, begin_index)
-  args.set_i32(1, end_index)
-  let value = m_string_buffer__code_point_count.invoke_i32(self.0, args)
-  m_string_buffer__code_point_count.release_args()
+  let value = m_string_buffer__code_point_count.invoke_i32_i32_i32(self.0, begin_index, end_index)
   value
 }
 
@@ -383,11 +379,7 @@ pub fn StringBuffer::compare_to_available() -> Bool {
 let m_string_buffer__delete : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/StringBuffer", b"delete", b"(II)Ljava/lang/StringBuffer;", false)
 /// Docs: <https://developer.android.com/reference/java/lang/StringBuffer#delete(int,%20int)>
 pub fn StringBuffer::delete(self : StringBuffer, start : Int, end : Int) -> StringBuffer {
-  let args = m_string_buffer__delete.borrow_args(2)
-  args.set_i32(0, start)
-  args.set_i32(1, end)
-  let value = m_string_buffer__delete.invoke_obj(self.0, args)
-  m_string_buffer__delete.release_args()
+  let value = m_string_buffer__delete.invoke_obj_i32_i32(self.0, start, end)
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -456,13 +448,7 @@ pub fn StringBuffer::index_of_int(self : StringBuffer, str : String, from_index 
 let m_string_buffer__insert : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/StringBuffer", b"insert", b"(ILjava/lang/CharSequence;)Ljava/lang/StringBuffer;", false)
 /// Docs: <https://developer.android.com/reference/java/lang/StringBuffer#insert(int,%20java.lang.CharSequence)>
 pub fn[T : ToCharSequence] StringBuffer::insert(self : StringBuffer, dst_offset : Int, s : T) -> StringBuffer {
-  let args = m_string_buffer__insert.borrow_args(2)
-  args.set_i32(0, dst_offset)
-  let held1 = s.to_char_sequence()
-  args.set_obj(1, held1)
-  let value = m_string_buffer__insert.invoke_obj(self.0, args)
-  m_string_buffer__insert.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_string_buffer__insert.invoke_obj_i32_obj(self.0, dst_offset, s.to_char_sequence())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -475,13 +461,7 @@ pub fn[T : ToCharSequence] StringBuffer::insert(self : StringBuffer, dst_offset 
 let m_string_buffer__insert_array_char : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/StringBuffer", b"insert", b"(I[C)Ljava/lang/StringBuffer;", false)
 /// Docs: <https://developer.android.com/reference/java/lang/StringBuffer#insert(int,%20char[])>
 pub fn StringBuffer::insert_array_char(self : StringBuffer, offset : Int, str : @JniRuntime.JCharArray) -> StringBuffer {
-  let args = m_string_buffer__insert_array_char.borrow_args(2)
-  args.set_i32(0, offset)
-  let held1 = str.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_string_buffer__insert_array_char.invoke_obj(self.0, args)
-  m_string_buffer__insert_array_char.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_string_buffer__insert_array_char.invoke_obj_i32_obj(self.0, offset, str.as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -583,11 +563,7 @@ pub fn StringBuffer::insert_float(self : StringBuffer, offset : Int, f : Float) 
 let m_string_buffer__insert_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/StringBuffer", b"insert", b"(II)Ljava/lang/StringBuffer;", false)
 /// Docs: <https://developer.android.com/reference/java/lang/StringBuffer#insert(int,%20int)>
 pub fn StringBuffer::insert_int(self : StringBuffer, offset : Int, i : Int) -> StringBuffer {
-  let args = m_string_buffer__insert_int.borrow_args(2)
-  args.set_i32(0, offset)
-  args.set_i32(1, i)
-  let value = m_string_buffer__insert_int.invoke_obj(self.0, args)
-  m_string_buffer__insert_int.release_args()
+  let value = m_string_buffer__insert_int.invoke_obj_i32_i32(self.0, offset, i)
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -638,16 +614,11 @@ pub fn StringBuffer::insert_long(self : StringBuffer, offset : Int, l : Int64) -
 let m_string_buffer__insert_object : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/StringBuffer", b"insert", b"(ILjava/lang/Object;)Ljava/lang/StringBuffer;", false)
 /// Docs: <https://developer.android.com/reference/java/lang/StringBuffer#insert(int,%20java.lang.Object)>
 pub fn[T : IsObject] StringBuffer::insert_object(self : StringBuffer, offset : Int, obj : T?) -> StringBuffer {
-  let args = m_string_buffer__insert_object.borrow_args(2)
-  args.set_i32(0, offset)
   let held1 = match obj {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_object().as_jobject()
   }
-  args.set_obj(1, held1)
-  let value = m_string_buffer__insert_object.invoke_obj(self.0, args)
-  m_string_buffer__insert_object.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_string_buffer__insert_object.invoke_obj_i32_obj(self.0, offset, held1)
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -768,11 +739,7 @@ pub fn StringBuffer::new_string(str : String) -> StringBuffer {
 let m_string_buffer__offset_by_code_points : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/StringBuffer", b"offsetByCodePoints", b"(II)I", false)
 /// Docs: <https://developer.android.com/reference/java/lang/StringBuffer#offsetByCodePoints(int,%20int)>
 pub fn StringBuffer::offset_by_code_points(self : StringBuffer, index : Int, code_point_offset : Int) -> Int {
-  let args = m_string_buffer__offset_by_code_points.borrow_args(2)
-  args.set_i32(0, index)
-  args.set_i32(1, code_point_offset)
-  let value = m_string_buffer__offset_by_code_points.invoke_i32(self.0, args)
-  m_string_buffer__offset_by_code_points.release_args()
+  let value = m_string_buffer__offset_by_code_points.invoke_i32_i32_i32(self.0, index, code_point_offset)
   value
 }
 
@@ -827,11 +794,7 @@ pub fn StringBuffer::set_length(self : StringBuffer, new_length : Int) -> Unit {
 let m_string_buffer__sub_sequence : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/StringBuffer", b"subSequence", b"(II)Ljava/lang/CharSequence;", false)
 /// Docs: <https://developer.android.com/reference/java/lang/StringBuffer#subSequence(int,%20int)>
 pub fn StringBuffer::sub_sequence(self : StringBuffer, start : Int, end : Int) -> CharSequence {
-  let args = m_string_buffer__sub_sequence.borrow_args(2)
-  args.set_i32(0, start)
-  args.set_i32(1, end)
-  let value = m_string_buffer__sub_sequence.invoke_obj(self.0, args)
-  m_string_buffer__sub_sequence.release_args()
+  let value = m_string_buffer__sub_sequence.invoke_obj_i32_i32(self.0, start, end)
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -857,11 +820,7 @@ pub fn StringBuffer::substring(self : StringBuffer, start : Int) -> String {
 let m_string_buffer__substring_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/StringBuffer", b"substring", b"(II)Ljava/lang/String;", false)
 /// Docs: <https://developer.android.com/reference/java/lang/StringBuffer#substring(int,%20int)>
 pub fn StringBuffer::substring_int(self : StringBuffer, start : Int, end : Int) -> String {
-  let args = m_string_buffer__substring_int.borrow_args(2)
-  args.set_i32(0, start)
-  args.set_i32(1, end)
-  let value = m_string_buffer__substring_int.invoke_string(self.0, args)
-  m_string_buffer__substring_int.release_args()
+  let value = m_string_buffer__substring_int.invoke_string_i32_i32(self.0, start, end)
   match value {
     None => {
       @JniRuntime.abort_null()

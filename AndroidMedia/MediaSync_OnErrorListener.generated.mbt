@@ -61,14 +61,7 @@ let m_media_sync_on_error_listener__on_error : @JniRuntime.MemberCell = @JniRunt
 /// Called to indicate an error.
 /// Docs: <https://developer.android.com/reference/android/media/MediaSync.OnErrorListener#onError(android.media.MediaSync,%20int,%20int)>
 pub fn[T : IsMediaSync] MediaSync_OnErrorListener::on_error(self : MediaSync_OnErrorListener, sync : T, what : Int, extra : Int) -> Unit {
-  let args = m_media_sync_on_error_listener__on_error.borrow_args(3)
-  let held0 = sync.as_media_sync().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, what)
-  args.set_i32(2, extra)
-  m_media_sync_on_error_listener__on_error.invoke_void(self.0, args)
-  m_media_sync_on_error_listener__on_error.release_args()
-  @JniRuntime.keepalive(held0)
+  m_media_sync_on_error_listener__on_error.invoke_void_obj_i32_i32(self.0, sync.as_media_sync().as_jobject(), what, extra)
 }
 
 pub fn[T : @JniRuntime.JavaObject] MediaSync_OnErrorListener::cast(obj : T) -> MediaSync_OnErrorListener? {

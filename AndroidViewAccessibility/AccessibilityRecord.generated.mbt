@@ -460,16 +460,11 @@ pub fn[T : @AndroidView.IsView] AccessibilityRecord::set_source(self : Accessibi
 let m_accessibility_record__set_source_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/accessibility/AccessibilityRecord", b"setSource", b"(Landroid/view/View;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/accessibility/AccessibilityRecord#setSource(android.view.View,%20int)>
 pub fn[T : @AndroidView.IsView] AccessibilityRecord::set_source_int(self : AccessibilityRecord, root : T?, virtual_descendant_id : Int) -> Unit {
-  let args = m_accessibility_record__set_source_int.borrow_args(2)
   let held0 = match root {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_view().as_jobject()
   }
-  args.set_obj(0, held0)
-  args.set_i32(1, virtual_descendant_id)
-  m_accessibility_record__set_source_int.invoke_void(self.0, args)
-  m_accessibility_record__set_source_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_accessibility_record__set_source_int.invoke_void_obj_i32(self.0, held0, virtual_descendant_id)
 }
 
 let m_accessibility_record__set_to_index : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/accessibility/AccessibilityRecord", b"setToIndex", b"(I)V", false)

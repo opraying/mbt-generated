@@ -314,15 +314,7 @@ pub fn ToolbarWidgetWrapper::set_display_options(self : ToolbarWidgetWrapper, ne
 let m_toolbar_widget_wrapper__set_dropdown_params : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/ToolbarWidgetWrapper", b"setDropdownParams", b"(Landroid/widget/SpinnerAdapter;Landroid/widget/AdapterView$OnItemSelectedListener;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/ToolbarWidgetWrapper#setDropdownParams(android.widget.SpinnerAdapter,%20android.widget.AdapterView.OnItemSelectedListener)>
 pub fn[T0 : @AndroidWidget.IsSpinnerAdapter, T1 : @AndroidWidget.IsAdapterView_OnItemSelectedListener] ToolbarWidgetWrapper::set_dropdown_params(self : ToolbarWidgetWrapper, adapter : T0, listener : T1) -> Unit {
-  let args = m_toolbar_widget_wrapper__set_dropdown_params.borrow_args(2)
-  let held0 = adapter.as_spinner_adapter().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = listener.as_adapter_view_on_item_selected_listener().as_jobject()
-  args.set_obj(1, held1)
-  m_toolbar_widget_wrapper__set_dropdown_params.invoke_void(self.0, args)
-  m_toolbar_widget_wrapper__set_dropdown_params.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_toolbar_widget_wrapper__set_dropdown_params.invoke_void_obj_obj(self.0, adapter.as_spinner_adapter().as_jobject(), listener.as_adapter_view_on_item_selected_listener().as_jobject())
 }
 
 let m_toolbar_widget_wrapper__set_dropdown_selected_position : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/ToolbarWidgetWrapper", b"setDropdownSelectedPosition", b"(I)V", false)
@@ -370,29 +362,13 @@ pub fn ToolbarWidgetWrapper::set_logo_int(self : ToolbarWidgetWrapper, res_id : 
 let m_toolbar_widget_wrapper__set_menu : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/ToolbarWidgetWrapper", b"setMenu", b"(Landroid/view/Menu;Landroidx/appcompat/view/menu/MenuPresenter$Callback;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/ToolbarWidgetWrapper#setMenu(android.view.Menu,%20androidx.appcompat.view.menu.MenuPresenter.Callback)>
 pub fn[T0 : @AndroidView.IsMenu, T1 : @AndroidxAppcompatViewMenu.IsMenuPresenter_Callback] ToolbarWidgetWrapper::set_menu(self : ToolbarWidgetWrapper, menu : T0, cb : T1) -> Unit {
-  let args = m_toolbar_widget_wrapper__set_menu.borrow_args(2)
-  let held0 = menu.as_menu().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = cb.as_menu_presenter_callback().as_jobject()
-  args.set_obj(1, held1)
-  m_toolbar_widget_wrapper__set_menu.invoke_void(self.0, args)
-  m_toolbar_widget_wrapper__set_menu.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_toolbar_widget_wrapper__set_menu.invoke_void_obj_obj(self.0, menu.as_menu().as_jobject(), cb.as_menu_presenter_callback().as_jobject())
 }
 
 let m_toolbar_widget_wrapper__set_menu_callbacks : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/ToolbarWidgetWrapper", b"setMenuCallbacks", b"(Landroidx/appcompat/view/menu/MenuPresenter$Callback;Landroidx/appcompat/view/menu/MenuBuilder$Callback;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/ToolbarWidgetWrapper#setMenuCallbacks(androidx.appcompat.view.menu.MenuPresenter.Callback,%20androidx.appcompat.view.menu.MenuBuilder.Callback)>
 pub fn[T0 : @AndroidxAppcompatViewMenu.IsMenuPresenter_Callback, T1 : @AndroidxAppcompatViewMenu.IsMenuBuilder_Callback] ToolbarWidgetWrapper::set_menu_callbacks(self : ToolbarWidgetWrapper, action_menu_presenter_callback : T0, menu_builder_callback : T1) -> Unit {
-  let args = m_toolbar_widget_wrapper__set_menu_callbacks.borrow_args(2)
-  let held0 = action_menu_presenter_callback.as_menu_presenter_callback().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = menu_builder_callback.as_menu_builder_callback().as_jobject()
-  args.set_obj(1, held1)
-  m_toolbar_widget_wrapper__set_menu_callbacks.invoke_void(self.0, args)
-  m_toolbar_widget_wrapper__set_menu_callbacks.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_toolbar_widget_wrapper__set_menu_callbacks.invoke_void_obj_obj(self.0, action_menu_presenter_callback.as_menu_presenter_callback().as_jobject(), menu_builder_callback.as_menu_builder_callback().as_jobject())
 }
 
 let m_toolbar_widget_wrapper__set_menu_prepared : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/ToolbarWidgetWrapper", b"setMenuPrepared", b"()V", false)

@@ -183,11 +183,7 @@ pub fn FragmentBreadCrumbs::on_layout(self : FragmentBreadCrumbs, changed : Bool
 let m_fragment_bread_crumbs__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/FragmentBreadCrumbs", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/app/FragmentBreadCrumbs#onMeasure(int,%20int)>
 pub fn FragmentBreadCrumbs::on_measure(self : FragmentBreadCrumbs, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_fragment_bread_crumbs__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_fragment_bread_crumbs__on_measure.invoke_void(self.0, args)
-  m_fragment_bread_crumbs__on_measure.release_args()
+  m_fragment_bread_crumbs__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_fragment_bread_crumbs__set_activity : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/FragmentBreadCrumbs", b"setActivity", b"(Landroid/app/Activity;)V", false)
@@ -233,15 +229,7 @@ let m_fragment_bread_crumbs__set_title : @JniRuntime.MemberCell = @JniRuntime.Me
 /// Set a custom title for the bread crumbs.
 /// Docs: <https://developer.android.com/reference/android/app/FragmentBreadCrumbs#setTitle(java.lang.CharSequence,%20java.lang.CharSequence)>
 pub fn[T0 : @JavaLang.ToCharSequence, T1 : @JavaLang.ToCharSequence] FragmentBreadCrumbs::set_title(self : FragmentBreadCrumbs, title : T0, short_title : T1) -> Unit {
-  let args = m_fragment_bread_crumbs__set_title.borrow_args(2)
-  let held0 = title.to_char_sequence()
-  args.set_obj(0, held0)
-  let held1 = short_title.to_char_sequence()
-  args.set_obj(1, held1)
-  m_fragment_bread_crumbs__set_title.invoke_void(self.0, args)
-  m_fragment_bread_crumbs__set_title.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_fragment_bread_crumbs__set_title.invoke_void_obj_obj(self.0, title.to_char_sequence(), short_title.to_char_sequence())
 }
 
 pub fn[T : @JniRuntime.JavaObject] FragmentBreadCrumbs::cast(obj : T) -> FragmentBreadCrumbs? {

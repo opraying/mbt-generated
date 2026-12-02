@@ -74,15 +74,7 @@ pub const LayoutTransition_DISAPPEARING : Int = 3
 let m_layout_transition__add_child : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/animation/LayoutTransition", b"addChild", b"(Landroid/view/ViewGroup;Landroid/view/View;)V", false)
 /// Docs: <https://developer.android.com/reference/android/animation/LayoutTransition#addChild(android.view.ViewGroup,%20android.view.View)>
 pub fn[T0 : @AndroidView.IsViewGroup, T1 : @AndroidView.IsView] LayoutTransition::add_child(self : LayoutTransition, parent : T0, child : T1) -> Unit {
-  let args = m_layout_transition__add_child.borrow_args(2)
-  let held0 = parent.as_view_group().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = child.as_view().as_jobject()
-  args.set_obj(1, held1)
-  m_layout_transition__add_child.invoke_void(self.0, args)
-  m_layout_transition__add_child.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_layout_transition__add_child.invoke_void_obj_obj(self.0, parent.as_view_group().as_jobject(), child.as_view().as_jobject())
 }
 
 let m_layout_transition__add_transition_listener : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/animation/LayoutTransition", b"addTransitionListener", b"(Landroid/animation/LayoutTransition$TransitionListener;)V", false)
@@ -147,15 +139,7 @@ pub fn LayoutTransition::get_start_delay(self : LayoutTransition, transition_typ
 let m_layout_transition__hide_child : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/animation/LayoutTransition", b"hideChild", b"(Landroid/view/ViewGroup;Landroid/view/View;)V", false)
 /// Docs: <https://developer.android.com/reference/android/animation/LayoutTransition#hideChild(android.view.ViewGroup,%20android.view.View)>
 pub fn[T0 : @AndroidView.IsViewGroup, T1 : @AndroidView.IsView] LayoutTransition::hide_child(self : LayoutTransition, parent : T0, child : T1) -> Unit {
-  let args = m_layout_transition__hide_child.borrow_args(2)
-  let held0 = parent.as_view_group().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = child.as_view().as_jobject()
-  args.set_obj(1, held1)
-  m_layout_transition__hide_child.invoke_void(self.0, args)
-  m_layout_transition__hide_child.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_layout_transition__hide_child.invoke_void_obj_obj(self.0, parent.as_view_group().as_jobject(), child.as_view().as_jobject())
 }
 
 let m_layout_transition__hide_child_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/animation/LayoutTransition", b"hideChild", b"(Landroid/view/ViewGroup;Landroid/view/View;I)V", false)
@@ -210,15 +194,7 @@ pub fn LayoutTransition::new() -> LayoutTransition {
 let m_layout_transition__remove_child : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/animation/LayoutTransition", b"removeChild", b"(Landroid/view/ViewGroup;Landroid/view/View;)V", false)
 /// Docs: <https://developer.android.com/reference/android/animation/LayoutTransition#removeChild(android.view.ViewGroup,%20android.view.View)>
 pub fn[T0 : @AndroidView.IsViewGroup, T1 : @AndroidView.IsView] LayoutTransition::remove_child(self : LayoutTransition, parent : T0, child : T1) -> Unit {
-  let args = m_layout_transition__remove_child.borrow_args(2)
-  let held0 = parent.as_view_group().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = child.as_view().as_jobject()
-  args.set_obj(1, held1)
-  m_layout_transition__remove_child.invoke_void(self.0, args)
-  m_layout_transition__remove_child.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_layout_transition__remove_child.invoke_void_obj_obj(self.0, parent.as_view_group().as_jobject(), child.as_view().as_jobject())
 }
 
 let m_layout_transition__remove_transition_listener : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/animation/LayoutTransition", b"removeTransitionListener", b"(Landroid/animation/LayoutTransition$TransitionListener;)V", false)
@@ -236,13 +212,7 @@ pub fn LayoutTransition::set_animate_parent_hierarchy(self : LayoutTransition, a
 let m_layout_transition__set_animator : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/animation/LayoutTransition", b"setAnimator", b"(ILandroid/animation/Animator;)V", false)
 /// Docs: <https://developer.android.com/reference/android/animation/LayoutTransition#setAnimator(int,%20android.animation.Animator)>
 pub fn[T : IsAnimator] LayoutTransition::set_animator(self : LayoutTransition, transition_type : Int, animator : T) -> Unit {
-  let args = m_layout_transition__set_animator.borrow_args(2)
-  args.set_i32(0, transition_type)
-  let held1 = animator.as_animator().as_jobject()
-  args.set_obj(1, held1)
-  m_layout_transition__set_animator.invoke_void(self.0, args)
-  m_layout_transition__set_animator.release_args()
-  @JniRuntime.keepalive(held1)
+  m_layout_transition__set_animator.invoke_void_i32_obj(self.0, transition_type, animator.as_animator().as_jobject())
 }
 
 let m_layout_transition__set_duration : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/animation/LayoutTransition", b"setDuration", b"(J)V", false)
@@ -264,13 +234,7 @@ pub fn LayoutTransition::set_duration_int_long(self : LayoutTransition, transiti
 let m_layout_transition__set_interpolator : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/animation/LayoutTransition", b"setInterpolator", b"(ILandroid/animation/TimeInterpolator;)V", false)
 /// Docs: <https://developer.android.com/reference/android/animation/LayoutTransition#setInterpolator(int,%20android.animation.TimeInterpolator)>
 pub fn[T : IsTimeInterpolator] LayoutTransition::set_interpolator(self : LayoutTransition, transition_type : Int, interpolator : T) -> Unit {
-  let args = m_layout_transition__set_interpolator.borrow_args(2)
-  args.set_i32(0, transition_type)
-  let held1 = interpolator.as_time_interpolator().as_jobject()
-  args.set_obj(1, held1)
-  m_layout_transition__set_interpolator.invoke_void(self.0, args)
-  m_layout_transition__set_interpolator.release_args()
-  @JniRuntime.keepalive(held1)
+  m_layout_transition__set_interpolator.invoke_void_i32_obj(self.0, transition_type, interpolator.as_time_interpolator().as_jobject())
 }
 
 let m_layout_transition__set_stagger : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/animation/LayoutTransition", b"setStagger", b"(IJ)V", false)
@@ -296,15 +260,7 @@ pub fn LayoutTransition::set_start_delay(self : LayoutTransition, transition_typ
 let m_layout_transition__show_child : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/animation/LayoutTransition", b"showChild", b"(Landroid/view/ViewGroup;Landroid/view/View;)V", false)
 /// Docs: <https://developer.android.com/reference/android/animation/LayoutTransition#showChild(android.view.ViewGroup,%20android.view.View)>
 pub fn[T0 : @AndroidView.IsViewGroup, T1 : @AndroidView.IsView] LayoutTransition::show_child(self : LayoutTransition, parent : T0, child : T1) -> Unit {
-  let args = m_layout_transition__show_child.borrow_args(2)
-  let held0 = parent.as_view_group().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = child.as_view().as_jobject()
-  args.set_obj(1, held1)
-  m_layout_transition__show_child.invoke_void(self.0, args)
-  m_layout_transition__show_child.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_layout_transition__show_child.invoke_void_obj_obj(self.0, parent.as_view_group().as_jobject(), child.as_view().as_jobject())
 }
 
 let m_layout_transition__show_child_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/animation/LayoutTransition", b"showChild", b"(Landroid/view/ViewGroup;Landroid/view/View;I)V", false)

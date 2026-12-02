@@ -120,43 +120,21 @@ let m_connectivity_manager_network_callback__on_capabilities_changed : @JniRunti
 /// Called when the network corresponding to this request changes capabilities but still satisfies the requested criteria.
 /// Docs: <https://developer.android.com/reference/android/net/ConnectivityManager.NetworkCallback#onCapabilitiesChanged(android.net.Network,%20android.net.NetworkCapabilities)>
 pub fn[T0 : IsNetwork, T1 : IsNetworkCapabilities] ConnectivityManager_NetworkCallback::on_capabilities_changed(self : ConnectivityManager_NetworkCallback, network : T0, network_capabilities : T1) -> Unit {
-  let args = m_connectivity_manager_network_callback__on_capabilities_changed.borrow_args(2)
-  let held0 = network.as_network().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = network_capabilities.as_network_capabilities().as_jobject()
-  args.set_obj(1, held1)
-  m_connectivity_manager_network_callback__on_capabilities_changed.invoke_void(self.0, args)
-  m_connectivity_manager_network_callback__on_capabilities_changed.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_connectivity_manager_network_callback__on_capabilities_changed.invoke_void_obj_obj(self.0, network.as_network().as_jobject(), network_capabilities.as_network_capabilities().as_jobject())
 }
 
 let m_connectivity_manager_network_callback__on_link_properties_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/net/ConnectivityManager$NetworkCallback", b"onLinkPropertiesChanged", b"(Landroid/net/Network;Landroid/net/LinkProperties;)V", false)
 /// Called when the network corresponding to this request changes `LinkProperties`.
 /// Docs: <https://developer.android.com/reference/android/net/ConnectivityManager.NetworkCallback#onLinkPropertiesChanged(android.net.Network,%20android.net.LinkProperties)>
 pub fn[T0 : IsNetwork, T1 : IsLinkProperties] ConnectivityManager_NetworkCallback::on_link_properties_changed(self : ConnectivityManager_NetworkCallback, network : T0, link_properties : T1) -> Unit {
-  let args = m_connectivity_manager_network_callback__on_link_properties_changed.borrow_args(2)
-  let held0 = network.as_network().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = link_properties.as_link_properties().as_jobject()
-  args.set_obj(1, held1)
-  m_connectivity_manager_network_callback__on_link_properties_changed.invoke_void(self.0, args)
-  m_connectivity_manager_network_callback__on_link_properties_changed.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_connectivity_manager_network_callback__on_link_properties_changed.invoke_void_obj_obj(self.0, network.as_network().as_jobject(), link_properties.as_link_properties().as_jobject())
 }
 
 let m_connectivity_manager_network_callback__on_losing : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/net/ConnectivityManager$NetworkCallback", b"onLosing", b"(Landroid/net/Network;I)V", false)
 /// Called when the network is about to be lost, typically because there are no outstanding requests left for it.
 /// Docs: <https://developer.android.com/reference/android/net/ConnectivityManager.NetworkCallback#onLosing(android.net.Network,%20int)>
 pub fn[T : IsNetwork] ConnectivityManager_NetworkCallback::on_losing(self : ConnectivityManager_NetworkCallback, network : T, max_ms_to_live : Int) -> Unit {
-  let args = m_connectivity_manager_network_callback__on_losing.borrow_args(2)
-  let held0 = network.as_network().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, max_ms_to_live)
-  m_connectivity_manager_network_callback__on_losing.invoke_void(self.0, args)
-  m_connectivity_manager_network_callback__on_losing.release_args()
-  @JniRuntime.keepalive(held0)
+  m_connectivity_manager_network_callback__on_losing.invoke_void_obj_i32(self.0, network.as_network().as_jobject(), max_ms_to_live)
 }
 
 let m_connectivity_manager_network_callback__on_lost : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/net/ConnectivityManager$NetworkCallback", b"onLost", b"(Landroid/net/Network;)V", false)

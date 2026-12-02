@@ -418,11 +418,7 @@ let m_editor_info__get_initial_text_after_cursor : @JniRuntime.MemberCell = @Jni
 /// Docs: <https://developer.android.com/reference/android/view/inputmethod/EditorInfo#getInitialTextAfterCursor(int,%20int)>
 pub fn EditorInfo::get_initial_text_after_cursor(self : EditorInfo, length : Int, flags : Int) -> @JavaLang.CharSequence? raise @JniRuntime.JniError {
   @JniRuntime.require_api(30)
-  let args = m_editor_info__get_initial_text_after_cursor.borrow_args(2)
-  args.set_i32(0, length)
-  args.set_i32(1, flags)
-  let value = m_editor_info__get_initial_text_after_cursor.invoke_obj(self.0, args)
-  m_editor_info__get_initial_text_after_cursor.release_args()
+  let value = m_editor_info__get_initial_text_after_cursor.invoke_obj_i32_i32(self.0, length, flags)
   match value {
     None => None
     Some(obj) => Some(@JavaLang.CharSequence::from_jobject(obj))
@@ -437,11 +433,7 @@ let m_editor_info__get_initial_text_before_cursor : @JniRuntime.MemberCell = @Jn
 /// Docs: <https://developer.android.com/reference/android/view/inputmethod/EditorInfo#getInitialTextBeforeCursor(int,%20int)>
 pub fn EditorInfo::get_initial_text_before_cursor(self : EditorInfo, length : Int, flags : Int) -> @JavaLang.CharSequence? raise @JniRuntime.JniError {
   @JniRuntime.require_api(30)
-  let args = m_editor_info__get_initial_text_before_cursor.borrow_args(2)
-  args.set_i32(0, length)
-  args.set_i32(1, flags)
-  let value = m_editor_info__get_initial_text_before_cursor.invoke_obj(self.0, args)
-  m_editor_info__get_initial_text_before_cursor.release_args()
+  let value = m_editor_info__get_initial_text_before_cursor.invoke_obj_i32_i32(self.0, length, flags)
   match value {
     None => None
     Some(obj) => Some(@JavaLang.CharSequence::from_jobject(obj))
@@ -499,13 +491,7 @@ let m_editor_info__set_initial_surrounding_sub_text : @JniRuntime.MemberCell = @
 /// Docs: <https://developer.android.com/reference/android/view/inputmethod/EditorInfo#setInitialSurroundingSubText(java.lang.CharSequence,%20int)>
 pub fn[T : @JavaLang.ToCharSequence] EditorInfo::set_initial_surrounding_sub_text(self : EditorInfo, sub_text : T, sub_text_start : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(30)
-  let args = m_editor_info__set_initial_surrounding_sub_text.borrow_args(2)
-  let held0 = sub_text.to_char_sequence()
-  args.set_obj(0, held0)
-  args.set_i32(1, sub_text_start)
-  m_editor_info__set_initial_surrounding_sub_text.invoke_void(self.0, args)
-  m_editor_info__set_initial_surrounding_sub_text.release_args()
-  @JniRuntime.keepalive(held0)
+  m_editor_info__set_initial_surrounding_sub_text.invoke_void_obj_i32(self.0, sub_text.to_char_sequence(), sub_text_start)
 }
 pub fn EditorInfo::set_initial_surrounding_sub_text_available() -> Bool {
   @JniRuntime.api_available(30)
@@ -609,13 +595,7 @@ pub fn EditorInfo::supported_handwriting_gestures_available() -> Bool {
 let m_editor_info__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/inputmethod/EditorInfo", b"writeToParcel", b"(Landroid/os/Parcel;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/inputmethod/EditorInfo#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] EditorInfo::write_to_parcel(self : EditorInfo, dest : T, flags : Int) -> Unit {
-  let args = m_editor_info__write_to_parcel.borrow_args(2)
-  let held0 = dest.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_editor_info__write_to_parcel.invoke_void(self.0, args)
-  m_editor_info__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_editor_info__write_to_parcel.invoke_void_obj_i32(self.0, dest.as_parcel().as_jobject(), flags)
 }
 
 pub fn[T : @JniRuntime.JavaObject] EditorInfo::cast(obj : T) -> EditorInfo? {

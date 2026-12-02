@@ -77,15 +77,7 @@ pub extend SavedStateHandleController with @JavaLang.IsObject::{as_object}
 let m_saved_state_handle_controller__attach_to_lifecycle : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/lifecycle/SavedStateHandleController", b"attachToLifecycle", b"(Landroidx/savedstate/SavedStateRegistry;Landroidx/lifecycle/Lifecycle;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/lifecycle/SavedStateHandleController#attachToLifecycle(androidx.savedstate.SavedStateRegistry,%20androidx.lifecycle.Lifecycle)>
 pub fn[T0 : @AndroidxSavedstate.IsSavedStateRegistry, T1 : IsLifecycle] SavedStateHandleController::attach_to_lifecycle(self : SavedStateHandleController, registry : T0, lifecycle : T1) -> Unit {
-  let args = m_saved_state_handle_controller__attach_to_lifecycle.borrow_args(2)
-  let held0 = registry.as_saved_state_registry().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = lifecycle.as_lifecycle().as_jobject()
-  args.set_obj(1, held1)
-  m_saved_state_handle_controller__attach_to_lifecycle.invoke_void(self.0, args)
-  m_saved_state_handle_controller__attach_to_lifecycle.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_saved_state_handle_controller__attach_to_lifecycle.invoke_void_obj_obj(self.0, registry.as_saved_state_registry().as_jobject(), lifecycle.as_lifecycle().as_jobject())
 }
 
 let m_saved_state_handle_controller__close : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/lifecycle/SavedStateHandleController", b"close", b"()V", false)
@@ -137,15 +129,7 @@ pub fn[T : IsSavedStateHandle] SavedStateHandleController::new(key : String, han
 let m_saved_state_handle_controller__on_state_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/lifecycle/SavedStateHandleController", b"onStateChanged", b"(Landroidx/lifecycle/LifecycleOwner;Landroidx/lifecycle/Lifecycle$Event;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/lifecycle/SavedStateHandleController#onStateChanged(androidx.lifecycle.LifecycleOwner,%20androidx.lifecycle.Lifecycle.Event)>
 pub fn[T0 : IsLifecycleOwner, T1 : IsLifecycle_Event] SavedStateHandleController::on_state_changed(self : SavedStateHandleController, source : T0, event : T1) -> Unit {
-  let args = m_saved_state_handle_controller__on_state_changed.borrow_args(2)
-  let held0 = source.as_lifecycle_owner().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = event.as_lifecycle_event().as_jobject()
-  args.set_obj(1, held1)
-  m_saved_state_handle_controller__on_state_changed.invoke_void(self.0, args)
-  m_saved_state_handle_controller__on_state_changed.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_saved_state_handle_controller__on_state_changed.invoke_void_obj_obj(self.0, source.as_lifecycle_owner().as_jobject(), event.as_lifecycle_event().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] SavedStateHandleController::cast(obj : T) -> SavedStateHandleController? {

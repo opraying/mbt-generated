@@ -68,15 +68,7 @@ let m_case_map_lower__apply : @JniRuntime.MemberCell = @JniRuntime.MemberCell::m
 /// Docs: <https://developer.android.com/reference/android/icu/text/CaseMap.Lower#apply(java.util.Locale,%20java.lang.CharSequence)>
 pub fn[T0 : @JavaUtil.IsLocale, T1 : @JavaLang.ToCharSequence] CaseMap_Lower::apply(self : CaseMap_Lower, locale : T0, src : T1) -> String? raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_case_map_lower__apply.borrow_args(2)
-  let held0 = locale.as_locale().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = src.to_char_sequence()
-  args.set_obj(1, held1)
-  let value = m_case_map_lower__apply.invoke_string(self.0, args)
-  m_case_map_lower__apply.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_case_map_lower__apply.invoke_string_obj_obj(self.0, locale.as_locale().as_jobject(), src.to_char_sequence())
   value
 }
 pub fn CaseMap_Lower::apply_available() -> Bool {

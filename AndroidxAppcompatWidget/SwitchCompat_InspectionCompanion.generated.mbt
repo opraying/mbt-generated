@@ -85,15 +85,7 @@ pub fn SwitchCompat_InspectionCompanion::new() -> SwitchCompat_InspectionCompani
 let m_switch_compat_inspection_companion__read_properties : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/SwitchCompat$InspectionCompanion", b"readProperties", b"(Landroidx/appcompat/widget/SwitchCompat;Landroid/view/inspector/PropertyReader;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/SwitchCompat.InspectionCompanion#readProperties(androidx.appcompat.widget.SwitchCompat,%20android.view.inspector.PropertyReader)>
 pub fn[T0 : IsSwitchCompat, T1 : @AndroidViewInspector.IsPropertyReader] SwitchCompat_InspectionCompanion::read_properties(self : SwitchCompat_InspectionCompanion, switch_compat : T0, property_reader : T1) -> Unit {
-  let args = m_switch_compat_inspection_companion__read_properties.borrow_args(2)
-  let held0 = switch_compat.as_switch_compat().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = property_reader.as_property_reader().as_jobject()
-  args.set_obj(1, held1)
-  m_switch_compat_inspection_companion__read_properties.invoke_void(self.0, args)
-  m_switch_compat_inspection_companion__read_properties.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_switch_compat_inspection_companion__read_properties.invoke_void_obj_obj(self.0, switch_compat.as_switch_compat().as_jobject(), property_reader.as_property_reader().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] SwitchCompat_InspectionCompanion::cast(obj : T) -> SwitchCompat_InspectionCompanion? {

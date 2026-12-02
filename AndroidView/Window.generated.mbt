@@ -148,15 +148,7 @@ let m_window__add_content_view : @JniRuntime.MemberCell = @JniRuntime.MemberCell
 /// Variation on `#setContentView(View, android.view.ViewGroup.LayoutParams)` to add an additional content view to the screen.
 /// Docs: <https://developer.android.com/reference/android/view/Window#addContentView(android.view.View,%20android.view.ViewGroup.LayoutParams)>
 pub fn[T0 : IsView, T1 : IsViewGroup_LayoutParams] Window::add_content_view(self : Window, view : T0, params : T1) -> Unit {
-  let args = m_window__add_content_view.borrow_args(2)
-  let held0 = view.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = params.as_view_group_layout_params().as_jobject()
-  args.set_obj(1, held1)
-  m_window__add_content_view.invoke_void(self.0, args)
-  m_window__add_content_view.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_window__add_content_view.invoke_void_obj_obj(self.0, view.as_view().as_jobject(), params.as_view_group_layout_params().as_jobject())
 }
 
 let m_window__add_flags : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/Window", b"addFlags", b"(I)V", false)
@@ -170,15 +162,7 @@ let m_window__add_on_frame_metrics_available_listener : @JniRuntime.MemberCell =
 /// Set an observer to collect frame stats for each frame rendered in this window.
 /// Docs: <https://developer.android.com/reference/android/view/Window#addOnFrameMetricsAvailableListener(android.view.Window.OnFrameMetricsAvailableListener,%20android.os.Handler)>
 pub fn[T0 : IsWindow_OnFrameMetricsAvailableListener, T1 : @AndroidOs.IsHandler] Window::add_on_frame_metrics_available_listener(self : Window, listener : T0, handler : T1) -> Unit {
-  let args = m_window__add_on_frame_metrics_available_listener.borrow_args(2)
-  let held0 = listener.as_window_on_frame_metrics_available_listener().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = handler.as_handler().as_jobject()
-  args.set_obj(1, held1)
-  m_window__add_on_frame_metrics_available_listener.invoke_void(self.0, args)
-  m_window__add_on_frame_metrics_available_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_window__add_on_frame_metrics_available_listener.invoke_void_obj_obj(self.0, listener.as_window_on_frame_metrics_available_listener().as_jobject(), handler.as_handler().as_jobject())
 }
 
 let m_window__allow_enter_transition_overlap : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/Window", b"getAllowEnterTransitionOverlap", b"()Z", false)
@@ -627,13 +611,7 @@ pub fn[T : @AndroidContentRes.IsConfiguration] Window::on_configuration_changed(
 let m_window__open_panel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/Window", b"openPanel", b"(ILandroid/view/KeyEvent;)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/Window#openPanel(int,%20android.view.KeyEvent)>
 pub fn[T : IsKeyEvent] Window::open_panel(self : Window, feature_id : Int, event : T) -> Unit {
-  let args = m_window__open_panel.borrow_args(2)
-  args.set_i32(0, feature_id)
-  let held1 = event.as_key_event().as_jobject()
-  args.set_obj(1, held1)
-  m_window__open_panel.invoke_void(self.0, args)
-  m_window__open_panel.release_args()
-  @JniRuntime.keepalive(held1)
+  m_window__open_panel.invoke_void_i32_obj(self.0, feature_id, event.as_key_event().as_jobject())
 }
 
 let m_window__peek_decor_view : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/Window", b"peekDecorView", b"()Landroid/view/View;", false)
@@ -843,23 +821,13 @@ pub fn[T : IsWindow_Callback] Window::set_callback(self : Window, callback : T) 
 let m_window__set_child_drawable : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/Window", b"setChildDrawable", b"(ILandroid/graphics/drawable/Drawable;)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/Window#setChildDrawable(int,%20android.graphics.drawable.Drawable)>
 pub fn[T : @AndroidGraphicsDrawable.IsDrawable] Window::set_child_drawable(self : Window, feature_id : Int, drawable : T) -> Unit {
-  let args = m_window__set_child_drawable.borrow_args(2)
-  args.set_i32(0, feature_id)
-  let held1 = drawable.as_drawable().as_jobject()
-  args.set_obj(1, held1)
-  m_window__set_child_drawable.invoke_void(self.0, args)
-  m_window__set_child_drawable.release_args()
-  @JniRuntime.keepalive(held1)
+  m_window__set_child_drawable.invoke_void_i32_obj(self.0, feature_id, drawable.as_drawable().as_jobject())
 }
 
 let m_window__set_child_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/Window", b"setChildInt", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/Window#setChildInt(int,%20int)>
 pub fn Window::set_child_int(self : Window, feature_id : Int, value : Int) -> Unit {
-  let args = m_window__set_child_int.borrow_args(2)
-  args.set_i32(0, feature_id)
-  args.set_i32(1, value)
-  m_window__set_child_int.invoke_void(self.0, args)
-  m_window__set_child_int.release_args()
+  m_window__set_child_int.invoke_void_i32_i32(self.0, feature_id, value)
 }
 
 let m_window__set_clip_to_outline : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/Window", b"setClipToOutline", b"(Z)V", false)
@@ -901,15 +869,7 @@ let m_window__set_content_view_layout_params : @JniRuntime.MemberCell = @JniRunt
 /// Set the screen content to an explicit view.
 /// Docs: <https://developer.android.com/reference/android/view/Window#setContentView(android.view.View,%20android.view.ViewGroup.LayoutParams)>
 pub fn[T0 : IsView, T1 : IsViewGroup_LayoutParams] Window::set_content_view_layout_params(self : Window, view : T0, params : T1) -> Unit {
-  let args = m_window__set_content_view_layout_params.borrow_args(2)
-  let held0 = view.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = params.as_view_group_layout_params().as_jobject()
-  args.set_obj(1, held1)
-  m_window__set_content_view_layout_params.invoke_void(self.0, args)
-  m_window__set_content_view_layout_params.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_window__set_content_view_layout_params.invoke_void_obj_obj(self.0, view.as_view().as_jobject(), params.as_view_group_layout_params().as_jobject())
 }
 
 let m_window__set_decor_caption_shade : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/Window", b"setDecorCaptionShade", b"(I)V", false)
@@ -982,70 +942,42 @@ let m_window__set_feature_drawable : @JniRuntime.MemberCell = @JniRuntime.Member
 /// Set an explicit Drawable value for feature of this window.
 /// Docs: <https://developer.android.com/reference/android/view/Window#setFeatureDrawable(int,%20android.graphics.drawable.Drawable)>
 pub fn[T : @AndroidGraphicsDrawable.IsDrawable] Window::set_feature_drawable(self : Window, feature_id : Int, drawable : T) -> Unit {
-  let args = m_window__set_feature_drawable.borrow_args(2)
-  args.set_i32(0, feature_id)
-  let held1 = drawable.as_drawable().as_jobject()
-  args.set_obj(1, held1)
-  m_window__set_feature_drawable.invoke_void(self.0, args)
-  m_window__set_feature_drawable.release_args()
-  @JniRuntime.keepalive(held1)
+  m_window__set_feature_drawable.invoke_void_i32_obj(self.0, feature_id, drawable.as_drawable().as_jobject())
 }
 
 let m_window__set_feature_drawable_alpha : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/Window", b"setFeatureDrawableAlpha", b"(II)V", false)
 /// Set a custom alpha value for the given drawable feature, controlling how much the background is visible through it.
 /// Docs: <https://developer.android.com/reference/android/view/Window#setFeatureDrawableAlpha(int,%20int)>
 pub fn Window::set_feature_drawable_alpha(self : Window, feature_id : Int, alpha : Int) -> Unit {
-  let args = m_window__set_feature_drawable_alpha.borrow_args(2)
-  args.set_i32(0, feature_id)
-  args.set_i32(1, alpha)
-  m_window__set_feature_drawable_alpha.invoke_void(self.0, args)
-  m_window__set_feature_drawable_alpha.release_args()
+  m_window__set_feature_drawable_alpha.invoke_void_i32_i32(self.0, feature_id, alpha)
 }
 
 let m_window__set_feature_drawable_resource : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/Window", b"setFeatureDrawableResource", b"(II)V", false)
 /// Set the value for a drawable feature of this window, from a resource identifier.
 /// Docs: <https://developer.android.com/reference/android/view/Window#setFeatureDrawableResource(int,%20int)>
 pub fn Window::set_feature_drawable_resource(self : Window, feature_id : Int, res_id : Int) -> Unit {
-  let args = m_window__set_feature_drawable_resource.borrow_args(2)
-  args.set_i32(0, feature_id)
-  args.set_i32(1, res_id)
-  m_window__set_feature_drawable_resource.invoke_void(self.0, args)
-  m_window__set_feature_drawable_resource.release_args()
+  m_window__set_feature_drawable_resource.invoke_void_i32_i32(self.0, feature_id, res_id)
 }
 
 let m_window__set_feature_drawable_uri : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/Window", b"setFeatureDrawableUri", b"(ILandroid/net/Uri;)V", false)
 /// Set the value for a drawable feature of this window, from a URI.
 /// Docs: <https://developer.android.com/reference/android/view/Window#setFeatureDrawableUri(int,%20android.net.Uri)>
 pub fn[T : @AndroidNet.IsUri] Window::set_feature_drawable_uri(self : Window, feature_id : Int, uri : T) -> Unit {
-  let args = m_window__set_feature_drawable_uri.borrow_args(2)
-  args.set_i32(0, feature_id)
-  let held1 = uri.as_uri().as_jobject()
-  args.set_obj(1, held1)
-  m_window__set_feature_drawable_uri.invoke_void(self.0, args)
-  m_window__set_feature_drawable_uri.release_args()
-  @JniRuntime.keepalive(held1)
+  m_window__set_feature_drawable_uri.invoke_void_i32_obj(self.0, feature_id, uri.as_uri().as_jobject())
 }
 
 let m_window__set_feature_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/Window", b"setFeatureInt", b"(II)V", false)
 /// Set the integer value for a feature.
 /// Docs: <https://developer.android.com/reference/android/view/Window#setFeatureInt(int,%20int)>
 pub fn Window::set_feature_int(self : Window, feature_id : Int, value : Int) -> Unit {
-  let args = m_window__set_feature_int.borrow_args(2)
-  args.set_i32(0, feature_id)
-  args.set_i32(1, value)
-  m_window__set_feature_int.invoke_void(self.0, args)
-  m_window__set_feature_int.release_args()
+  m_window__set_feature_int.invoke_void_i32_i32(self.0, feature_id, value)
 }
 
 let m_window__set_flags : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/Window", b"setFlags", b"(II)V", false)
 /// Set the flags of the window, as per the `WindowManager.LayoutParams WindowManager.LayoutParams` flags.
 /// Docs: <https://developer.android.com/reference/android/view/Window#setFlags(int,%20int)>
 pub fn Window::set_flags(self : Window, flags : Int, mask : Int) -> Unit {
-  let args = m_window__set_flags.borrow_args(2)
-  args.set_i32(0, flags)
-  args.set_i32(1, mask)
-  m_window__set_flags.invoke_void(self.0, args)
-  m_window__set_flags.release_args()
+  m_window__set_flags.invoke_void_i32_i32(self.0, flags, mask)
 }
 
 let m_window__set_format : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/Window", b"setFormat", b"(I)V", false)
@@ -1109,11 +1041,7 @@ let m_window__set_layout : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make
 /// Set the width and height layout parameters of the window.
 /// Docs: <https://developer.android.com/reference/android/view/Window#setLayout(int,%20int)>
 pub fn Window::set_layout(self : Window, width : Int, height : Int) -> Unit {
-  let args = m_window__set_layout.borrow_args(2)
-  args.set_i32(0, width)
-  args.set_i32(1, height)
-  m_window__set_layout.invoke_void(self.0, args)
-  m_window__set_layout.release_args()
+  m_window__set_layout.invoke_void_i32_i32(self.0, width, height)
 }
 
 let m_window__set_local_focus : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/Window", b"setLocalFocus", b"(ZZ)V", false)
@@ -1336,11 +1264,7 @@ let m_window__set_ui_options_int : @JniRuntime.MemberCell = @JniRuntime.MemberCe
 /// Set extra options that will influence the UI for this window.
 /// Docs: <https://developer.android.com/reference/android/view/Window#setUiOptions(int,%20int)>
 pub fn Window::set_ui_options_int(self : Window, ui_options : Int, mask : Int) -> Unit {
-  let args = m_window__set_ui_options_int.borrow_args(2)
-  args.set_i32(0, ui_options)
-  args.set_i32(1, mask)
-  m_window__set_ui_options_int.invoke_void(self.0, args)
-  m_window__set_ui_options_int.release_args()
+  m_window__set_ui_options_int.invoke_void_i32_i32(self.0, ui_options, mask)
 }
 
 let m_window__set_volume_control_stream : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/Window", b"setVolumeControlStream", b"(I)V", false)
@@ -1534,13 +1458,7 @@ pub fn[T : IsSurfaceHolder_Callback2] Window::take_surface(self : Window, callba
 let m_window__toggle_panel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/Window", b"togglePanel", b"(ILandroid/view/KeyEvent;)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/Window#togglePanel(int,%20android.view.KeyEvent)>
 pub fn[T : IsKeyEvent] Window::toggle_panel(self : Window, feature_id : Int, event : T) -> Unit {
-  let args = m_window__toggle_panel.borrow_args(2)
-  args.set_i32(0, feature_id)
-  let held1 = event.as_key_event().as_jobject()
-  args.set_obj(1, held1)
-  m_window__toggle_panel.invoke_void(self.0, args)
-  m_window__toggle_panel.release_args()
-  @JniRuntime.keepalive(held1)
+  m_window__toggle_panel.invoke_void_i32_obj(self.0, feature_id, event.as_key_event().as_jobject())
 }
 
 let m_window__transition_background_fade_duration : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/Window", b"getTransitionBackgroundFadeDuration", b"()J", false)

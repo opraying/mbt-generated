@@ -74,27 +74,14 @@ let m_recycler_view_on_scroll_listener__on_scroll_state_changed : @JniRuntime.Me
 /// Callback method to be invoked when RecyclerView's scroll state changes.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.OnScrollListener#onScrollStateChanged(androidx.recyclerview.widget.RecyclerView,%20int)>
 pub fn[T : IsRecyclerView] RecyclerView_OnScrollListener::on_scroll_state_changed(self : RecyclerView_OnScrollListener, recycler_view : T, new_state : Int) -> Unit {
-  let args = m_recycler_view_on_scroll_listener__on_scroll_state_changed.borrow_args(2)
-  let held0 = recycler_view.as_recycler_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, new_state)
-  m_recycler_view_on_scroll_listener__on_scroll_state_changed.invoke_void(self.0, args)
-  m_recycler_view_on_scroll_listener__on_scroll_state_changed.release_args()
-  @JniRuntime.keepalive(held0)
+  m_recycler_view_on_scroll_listener__on_scroll_state_changed.invoke_void_obj_i32(self.0, recycler_view.as_recycler_view().as_jobject(), new_state)
 }
 
 let m_recycler_view_on_scroll_listener__on_scrolled : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView$OnScrollListener", b"onScrolled", b"(Landroidx/recyclerview/widget/RecyclerView;II)V", false)
 /// Callback method to be invoked when the RecyclerView has been scrolled.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.OnScrollListener#onScrolled(androidx.recyclerview.widget.RecyclerView,%20int,%20int)>
 pub fn[T : IsRecyclerView] RecyclerView_OnScrollListener::on_scrolled(self : RecyclerView_OnScrollListener, recycler_view : T, dx : Int, dy : Int) -> Unit {
-  let args = m_recycler_view_on_scroll_listener__on_scrolled.borrow_args(3)
-  let held0 = recycler_view.as_recycler_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, dx)
-  args.set_i32(2, dy)
-  m_recycler_view_on_scroll_listener__on_scrolled.invoke_void(self.0, args)
-  m_recycler_view_on_scroll_listener__on_scrolled.release_args()
-  @JniRuntime.keepalive(held0)
+  m_recycler_view_on_scroll_listener__on_scrolled.invoke_void_obj_i32_i32(self.0, recycler_view.as_recycler_view().as_jobject(), dx, dy)
 }
 
 pub fn[T : @JniRuntime.JavaObject] RecyclerView_OnScrollListener::cast(obj : T) -> RecyclerView_OnScrollListener? {

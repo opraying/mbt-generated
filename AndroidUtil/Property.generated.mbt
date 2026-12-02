@@ -147,15 +147,7 @@ let m_property__set : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"an
 /// signature: (TT;TV;)V
 /// Docs: <https://developer.android.com/reference/android/util/Property#set(java.lang.Object,%20java.lang.Object)>
 pub fn[T : @JniRuntime.JavaObject, V : @JniRuntime.JavaObject] Property::set(self : Property[T, V], object : T, value : V) -> Unit {
-  let args = m_property__set.borrow_args(2)
-  let held0 = object.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = value.as_jobject()
-  args.set_obj(1, held1)
-  m_property__set.invoke_void(self.0, args)
-  m_property__set.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_property__set.invoke_void_obj_obj(self.0, object.as_jobject(), value.as_jobject())
 }
 
 pub fn[W : @JniRuntime.JavaObject, T, V] Property::cast(obj : W) -> Property[T, V]? {

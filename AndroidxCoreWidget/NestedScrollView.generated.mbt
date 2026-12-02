@@ -191,15 +191,7 @@ pub fn[T0 : @AndroidView.IsView, T2 : @AndroidView.IsViewGroup_LayoutParams] Nes
 let m_nested_scroll_view__add_view_layout_params_void : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/core/widget/NestedScrollView", b"addView", b"(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/core/widget/NestedScrollView#addView(android.view.View,%20android.view.ViewGroup.LayoutParams)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsViewGroup_LayoutParams] NestedScrollView::add_view_layout_params_void(self : NestedScrollView, child : T0, params : T1) -> Unit {
-  let args = m_nested_scroll_view__add_view_layout_params_void.borrow_args(2)
-  let held0 = child.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = params.as_view_group_layout_params().as_jobject()
-  args.set_obj(1, held1)
-  m_nested_scroll_view__add_view_layout_params_void.invoke_void(self.0, args)
-  m_nested_scroll_view__add_view_layout_params_void.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_nested_scroll_view__add_view_layout_params_void.invoke_void_obj_obj(self.0, child.as_view().as_jobject(), params.as_view_group_layout_params().as_jobject())
 }
 
 let m_nested_scroll_view__add_view_ret_void : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/core/widget/NestedScrollView", b"addView", b"(Landroid/view/View;)V", false)
@@ -211,13 +203,7 @@ pub fn[T : @AndroidView.IsView] NestedScrollView::add_view_ret_void(self : Neste
 let m_nested_scroll_view__add_view_ret_void_void : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/core/widget/NestedScrollView", b"addView", b"(Landroid/view/View;I)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/core/widget/NestedScrollView#addView(android.view.View,%20int)>
 pub fn[T : @AndroidView.IsView] NestedScrollView::add_view_ret_void_void(self : NestedScrollView, child : T, index : Int) -> Unit {
-  let args = m_nested_scroll_view__add_view_ret_void_void.borrow_args(2)
-  let held0 = child.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, index)
-  m_nested_scroll_view__add_view_ret_void_void.invoke_void(self.0, args)
-  m_nested_scroll_view__add_view_ret_void_void.release_args()
-  @JniRuntime.keepalive(held0)
+  m_nested_scroll_view__add_view_ret_void_void.invoke_void_obj_i32(self.0, child.as_view().as_jobject(), index)
 }
 
 let m_nested_scroll_view__arrow_scroll : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/core/widget/NestedScrollView", b"arrowScroll", b"(I)Z", false)
@@ -505,14 +491,7 @@ pub fn NestedScrollView::max_scroll_amount(self : NestedScrollView) -> Int {
 let m_nested_scroll_view__measure_child : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/core/widget/NestedScrollView", b"measureChild", b"(Landroid/view/View;II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/core/widget/NestedScrollView#measureChild(android.view.View,%20int,%20int)>
 pub fn[T : @AndroidView.IsView] NestedScrollView::measure_child(self : NestedScrollView, child : T, parent_width_measure_spec : Int, parent_height_measure_spec : Int) -> Unit {
-  let args = m_nested_scroll_view__measure_child.borrow_args(3)
-  let held0 = child.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, parent_width_measure_spec)
-  args.set_i32(2, parent_height_measure_spec)
-  m_nested_scroll_view__measure_child.invoke_void(self.0, args)
-  m_nested_scroll_view__measure_child.release_args()
-  @JniRuntime.keepalive(held0)
+  m_nested_scroll_view__measure_child.invoke_void_obj_i32_i32(self.0, child.as_view().as_jobject(), parent_width_measure_spec, parent_height_measure_spec)
 }
 
 let m_nested_scroll_view__measure_child_with_margins : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/core/widget/NestedScrollView", b"measureChildWithMargins", b"(Landroid/view/View;IIII)V", false)
@@ -635,11 +614,7 @@ pub fn NestedScrollView::on_layout(self : NestedScrollView, changed : Bool, l : 
 let m_nested_scroll_view__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/core/widget/NestedScrollView", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/core/widget/NestedScrollView#onMeasure(int,%20int)>
 pub fn NestedScrollView::on_measure(self : NestedScrollView, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_nested_scroll_view__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_nested_scroll_view__on_measure.invoke_void(self.0, args)
-  m_nested_scroll_view__on_measure.release_args()
+  m_nested_scroll_view__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_nested_scroll_view__on_nested_fling : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/core/widget/NestedScrollView", b"onNestedFling", b"(Landroid/view/View;FFZ)Z", false)
@@ -833,25 +808,13 @@ pub fn NestedScrollView::on_save_instance_state(self : NestedScrollView) -> @And
 let m_nested_scroll_view__on_scroll_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/core/widget/NestedScrollView", b"onScrollChanged", b"(IIII)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/core/widget/NestedScrollView#onScrollChanged(int,%20int,%20int,%20int)>
 pub fn NestedScrollView::on_scroll_changed(self : NestedScrollView, l : Int, t : Int, oldl : Int, oldt : Int) -> Unit {
-  let args = m_nested_scroll_view__on_scroll_changed.borrow_args(4)
-  args.set_i32(0, l)
-  args.set_i32(1, t)
-  args.set_i32(2, oldl)
-  args.set_i32(3, oldt)
-  m_nested_scroll_view__on_scroll_changed.invoke_void(self.0, args)
-  m_nested_scroll_view__on_scroll_changed.release_args()
+  m_nested_scroll_view__on_scroll_changed.invoke_void_i32_i32_i32_i32(self.0, l, t, oldl, oldt)
 }
 
 let m_nested_scroll_view__on_size_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/core/widget/NestedScrollView", b"onSizeChanged", b"(IIII)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/core/widget/NestedScrollView#onSizeChanged(int,%20int,%20int,%20int)>
 pub fn NestedScrollView::on_size_changed(self : NestedScrollView, w : Int, h : Int, oldw : Int, oldh : Int) -> Unit {
-  let args = m_nested_scroll_view__on_size_changed.borrow_args(4)
-  args.set_i32(0, w)
-  args.set_i32(1, h)
-  args.set_i32(2, oldw)
-  args.set_i32(3, oldh)
-  m_nested_scroll_view__on_size_changed.invoke_void(self.0, args)
-  m_nested_scroll_view__on_size_changed.release_args()
+  m_nested_scroll_view__on_size_changed.invoke_void_i32_i32_i32_i32(self.0, w, h, oldw, oldh)
 }
 
 let m_nested_scroll_view__on_start_nested_scroll : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/core/widget/NestedScrollView", b"onStartNestedScroll", b"(Landroid/view/View;Landroid/view/View;I)Z", false)
@@ -896,13 +859,7 @@ pub fn[T : @AndroidView.IsView] NestedScrollView::on_stop_nested_scroll(self : N
 let m_nested_scroll_view__on_stop_nested_scroll_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/core/widget/NestedScrollView", b"onStopNestedScroll", b"(Landroid/view/View;I)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/core/widget/NestedScrollView#onStopNestedScroll(android.view.View,%20int)>
 pub fn[T : @AndroidView.IsView] NestedScrollView::on_stop_nested_scroll_int(self : NestedScrollView, target : T, type_ : Int) -> Unit {
-  let args = m_nested_scroll_view__on_stop_nested_scroll_int.borrow_args(2)
-  let held0 = target.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, type_)
-  m_nested_scroll_view__on_stop_nested_scroll_int.invoke_void(self.0, args)
-  m_nested_scroll_view__on_stop_nested_scroll_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_nested_scroll_view__on_stop_nested_scroll_int.invoke_void_obj_i32(self.0, target.as_view().as_jobject(), type_)
 }
 
 let m_nested_scroll_view__on_touch_event : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/core/widget/NestedScrollView", b"onTouchEvent", b"(Landroid/view/MotionEvent;)Z", false)
@@ -923,15 +880,7 @@ pub fn NestedScrollView::page_scroll(self : NestedScrollView, direction : Int) -
 let m_nested_scroll_view__request_child_focus : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/core/widget/NestedScrollView", b"requestChildFocus", b"(Landroid/view/View;Landroid/view/View;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/core/widget/NestedScrollView#requestChildFocus(android.view.View,%20android.view.View)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsView] NestedScrollView::request_child_focus(self : NestedScrollView, child : T0, focused : T1) -> Unit {
-  let args = m_nested_scroll_view__request_child_focus.borrow_args(2)
-  let held0 = child.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = focused.as_view().as_jobject()
-  args.set_obj(1, held1)
-  m_nested_scroll_view__request_child_focus.invoke_void(self.0, args)
-  m_nested_scroll_view__request_child_focus.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_nested_scroll_view__request_child_focus.invoke_void_obj_obj(self.0, child.as_view().as_jobject(), focused.as_view().as_jobject())
 }
 
 let m_nested_scroll_view__request_child_rectangle_on_screen : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/core/widget/NestedScrollView", b"requestChildRectangleOnScreen", b"(Landroid/view/View;Landroid/graphics/Rect;Z)Z", false)
@@ -966,11 +915,7 @@ let m_nested_scroll_view__scroll_to : @JniRuntime.MemberCell = @JniRuntime.Membe
 /// This version also clamps the scrolling to the bounds of our child.
 /// Docs: <https://developer.android.com/reference/androidx/core/widget/NestedScrollView#scrollTo(int,%20int)>
 pub fn NestedScrollView::scroll_to(self : NestedScrollView, x : Int, y : Int) -> Unit {
-  let args = m_nested_scroll_view__scroll_to.borrow_args(2)
-  args.set_i32(0, x)
-  args.set_i32(1, y)
-  m_nested_scroll_view__scroll_to.invoke_void(self.0, args)
-  m_nested_scroll_view__scroll_to.release_args()
+  m_nested_scroll_view__scroll_to.invoke_void_i32_i32(self.0, x, y)
 }
 
 let m_nested_scroll_view__set_fill_viewport : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/core/widget/NestedScrollView", b"setFillViewport", b"(Z)V", false)
@@ -1011,11 +956,7 @@ let m_nested_scroll_view__smooth_scroll_by : @JniRuntime.MemberCell = @JniRuntim
 /// Like `View#scrollBy`, but scroll smoothly instead of immediately.
 /// Docs: <https://developer.android.com/reference/androidx/core/widget/NestedScrollView#smoothScrollBy(int,%20int)>
 pub fn NestedScrollView::smooth_scroll_by(self : NestedScrollView, dx : Int, dy : Int) -> Unit {
-  let args = m_nested_scroll_view__smooth_scroll_by.borrow_args(2)
-  args.set_i32(0, dx)
-  args.set_i32(1, dy)
-  m_nested_scroll_view__smooth_scroll_by.invoke_void(self.0, args)
-  m_nested_scroll_view__smooth_scroll_by.release_args()
+  m_nested_scroll_view__smooth_scroll_by.invoke_void_i32_i32(self.0, dx, dy)
 }
 
 let m_nested_scroll_view__smooth_scroll_by_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/core/widget/NestedScrollView", b"smoothScrollBy", b"(III)V", false)
@@ -1034,11 +975,7 @@ let m_nested_scroll_view__smooth_scroll_to : @JniRuntime.MemberCell = @JniRuntim
 /// Like `#scrollTo`, but scroll smoothly instead of immediately.
 /// Docs: <https://developer.android.com/reference/androidx/core/widget/NestedScrollView#smoothScrollTo(int,%20int)>
 pub fn NestedScrollView::smooth_scroll_to(self : NestedScrollView, x : Int, y : Int) -> Unit {
-  let args = m_nested_scroll_view__smooth_scroll_to.borrow_args(2)
-  args.set_i32(0, x)
-  args.set_i32(1, y)
-  m_nested_scroll_view__smooth_scroll_to.invoke_void(self.0, args)
-  m_nested_scroll_view__smooth_scroll_to.release_args()
+  m_nested_scroll_view__smooth_scroll_to.invoke_void_i32_i32(self.0, x, y)
 }
 
 let m_nested_scroll_view__smooth_scroll_to_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/core/widget/NestedScrollView", b"smoothScrollTo", b"(III)V", false)

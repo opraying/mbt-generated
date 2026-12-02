@@ -103,13 +103,7 @@ pub fn Mac::do_final_array_byte(self : Mac, input : @JniRuntime.JByteArray) -> @
 let m_mac__do_final_array_byte_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"javax/crypto/Mac", b"doFinal", b"([BI)V", false)
 /// Docs: <https://developer.android.com/reference/javax/crypto/Mac#doFinal(byte[],%20int)>
 pub fn Mac::do_final_array_byte_int(self : Mac, output_ : @JniRuntime.JByteArray, out_offset : Int) -> Unit raise @JniRuntime.JniError {
-  let args = m_mac__do_final_array_byte_int.borrow_args(2)
-  let held0 = output_.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, out_offset)
-  m_mac__do_final_array_byte_int.invoke_void(self.0, args)
-  m_mac__do_final_array_byte_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_mac__do_final_array_byte_int.invoke_void_obj_i32(self.0, output_.as_jobject(), out_offset)
   @JniRuntime.check_jni()
 }
 
@@ -172,15 +166,7 @@ pub fn[T : @JavaSecurity.IsKey] Mac::init(self : Mac, key : T) -> Unit raise @Jn
 let m_mac__init_algorithm_parameter_spec : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"javax/crypto/Mac", b"init", b"(Ljava/security/Key;Ljava/security/spec/AlgorithmParameterSpec;)V", false)
 /// Docs: <https://developer.android.com/reference/javax/crypto/Mac#init(java.security.Key,%20java.security.spec.AlgorithmParameterSpec)>
 pub fn[T0 : @JavaSecurity.IsKey, T1 : @JavaSecuritySpec.IsAlgorithmParameterSpec] Mac::init_algorithm_parameter_spec(self : Mac, key : T0, params : T1) -> Unit raise @JniRuntime.JniError {
-  let args = m_mac__init_algorithm_parameter_spec.borrow_args(2)
-  let held0 = key.as_key().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = params.as_algorithm_parameter_spec().as_jobject()
-  args.set_obj(1, held1)
-  m_mac__init_algorithm_parameter_spec.invoke_void(self.0, args)
-  m_mac__init_algorithm_parameter_spec.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_mac__init_algorithm_parameter_spec.invoke_void_obj_obj(self.0, key.as_key().as_jobject(), params.as_algorithm_parameter_spec().as_jobject())
   @JniRuntime.check_jni()
 }
 
@@ -245,14 +231,7 @@ pub fn Mac::update_array_byte(self : Mac, input : @JniRuntime.JByteArray) -> Uni
 let m_mac__update_array_byte_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"javax/crypto/Mac", b"update", b"([BII)V", false)
 /// Docs: <https://developer.android.com/reference/javax/crypto/Mac#update(byte[],%20int,%20int)>
 pub fn Mac::update_array_byte_int_int(self : Mac, input : @JniRuntime.JByteArray, offset : Int, len : Int) -> Unit {
-  let args = m_mac__update_array_byte_int_int.borrow_args(3)
-  let held0 = input.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, offset)
-  args.set_i32(2, len)
-  m_mac__update_array_byte_int_int.invoke_void(self.0, args)
-  m_mac__update_array_byte_int_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_mac__update_array_byte_int_int.invoke_void_obj_i32_i32(self.0, input.as_jobject(), offset, len)
 }
 
 let m_mac__update_byte : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"javax/crypto/Mac", b"update", b"(B)V", false)

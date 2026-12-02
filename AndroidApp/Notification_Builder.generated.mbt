@@ -999,11 +999,7 @@ let m_notification_builder__set_small_icon_int : @JniRuntime.MemberCell = @JniRu
 /// A variant of `#setSmallIcon(int) setSmallIcon(int)` that takes an additional level parameter for when the icon is a `android.graphics.drawable.LevelListDrawable` LevelListDrawable}.
 /// Docs: <https://developer.android.com/reference/android/app/Notification.Builder#setSmallIcon(int,%20int)>
 pub fn Notification_Builder::set_small_icon_int(self : Notification_Builder, icon : Int, level : Int) -> Notification_Builder {
-  let args = m_notification_builder__set_small_icon_int.borrow_args(2)
-  args.set_i32(0, icon)
-  args.set_i32(1, level)
-  let value = m_notification_builder__set_small_icon_int.invoke_obj(self.0, args)
-  m_notification_builder__set_small_icon_int.release_args()
+  let value = m_notification_builder__set_small_icon_int.invoke_obj_i32_i32(self.0, icon, level)
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -1049,15 +1045,7 @@ let m_notification_builder__set_sound_audio_attributes : @JniRuntime.MemberCell 
 /// Set the sound to play, along with specific `AudioAttributes audio attributes` to use during playback.
 /// Docs: <https://developer.android.com/reference/android/app/Notification.Builder#setSound(android.net.Uri,%20android.media.AudioAttributes)>
 pub fn[T0 : @AndroidNet.IsUri, T1 : @AndroidMedia.IsAudioAttributes] Notification_Builder::set_sound_audio_attributes(self : Notification_Builder, sound : T0, audio_attributes : T1) -> Notification_Builder {
-  let args = m_notification_builder__set_sound_audio_attributes.borrow_args(2)
-  let held0 = sound.as_uri().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = audio_attributes.as_audio_attributes().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_notification_builder__set_sound_audio_attributes.invoke_obj(self.0, args)
-  m_notification_builder__set_sound_audio_attributes.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_notification_builder__set_sound_audio_attributes.invoke_obj_obj_obj(self.0, sound.as_uri().as_jobject(), audio_attributes.as_audio_attributes().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -1133,15 +1121,7 @@ let m_notification_builder__set_ticker_remote_views : @JniRuntime.MemberCell = @
 /// Obsolete version of `#setTicker(CharSequence)`.
 /// Docs: <https://developer.android.com/reference/android/app/Notification.Builder#setTicker(java.lang.CharSequence,%20android.widget.RemoteViews)>
 pub fn[T0 : @JavaLang.ToCharSequence, T1 : @AndroidWidget.IsRemoteViews] Notification_Builder::set_ticker_remote_views(self : Notification_Builder, ticker_text : T0, views : T1) -> Notification_Builder {
-  let args = m_notification_builder__set_ticker_remote_views.borrow_args(2)
-  let held0 = ticker_text.to_char_sequence()
-  args.set_obj(0, held0)
-  let held1 = views.as_remote_views().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_notification_builder__set_ticker_remote_views.invoke_obj(self.0, args)
-  m_notification_builder__set_ticker_remote_views.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_notification_builder__set_ticker_remote_views.invoke_obj_obj_obj(self.0, ticker_text.to_char_sequence(), views.as_remote_views().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()

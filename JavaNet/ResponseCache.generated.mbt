@@ -104,15 +104,7 @@ pub fn ResponseCache::new() -> ResponseCache {
 let m_response_cache__put : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/net/ResponseCache", b"put", b"(Ljava/net/URI;Ljava/net/URLConnection;)Ljava/net/CacheRequest;", false)
 /// Docs: <https://developer.android.com/reference/java/net/ResponseCache#put(java.net.URI,%20java.net.URLConnection)>
 pub fn[T0 : IsURI, T1 : IsURLConnection] ResponseCache::put(self : ResponseCache, arg0 : T0, arg1 : T1) -> CacheRequest? raise @JniRuntime.JniError {
-  let args = m_response_cache__put.borrow_args(2)
-  let held0 = arg0.as_uri().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = arg1.as_url_connection().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_response_cache__put.invoke_obj(self.0, args)
-  m_response_cache__put.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_response_cache__put.invoke_obj_obj_obj(self.0, arg0.as_uri().as_jobject(), arg1.as_url_connection().as_jobject())
   @JniRuntime.check_jni()
   match value {
     None => None

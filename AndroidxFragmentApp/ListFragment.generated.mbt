@@ -205,18 +205,11 @@ let m_list_fragment__on_view_created : @JniRuntime.MemberCell = @JniRuntime.Memb
 /// Attach to list view once the view hierarchy has been created.
 /// Docs: <https://developer.android.com/reference/androidx/fragment/app/ListFragment#onViewCreated(android.view.View,%20android.os.Bundle)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidOs.IsBundle] ListFragment::on_view_created(self : ListFragment, view : T0, saved_instance_state : T1?) -> Unit {
-  let args = m_list_fragment__on_view_created.borrow_args(2)
-  let held0 = view.as_view().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match saved_instance_state {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_bundle().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_list_fragment__on_view_created.invoke_void(self.0, args)
-  m_list_fragment__on_view_created.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_list_fragment__on_view_created.invoke_void_obj_obj(self.0, view.as_view().as_jobject(), held1)
 }
 
 let m_list_fragment__require_list_adapter : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/fragment/app/ListFragment", b"requireListAdapter", b"()Landroid/widget/ListAdapter;", false)

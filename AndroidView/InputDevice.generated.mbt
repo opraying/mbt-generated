@@ -276,11 +276,7 @@ let m_input_device__get_motion_range_int : @JniRuntime.MemberCell = @JniRuntime.
 /// Gets information about the range of values for a particular `MotionEvent` axis used by a particular source on the device.
 /// Docs: <https://developer.android.com/reference/android/view/InputDevice#getMotionRange(int,%20int)>
 pub fn InputDevice::get_motion_range_int(self : InputDevice, axis : Int, source : Int) -> InputDevice_MotionRange? {
-  let args = m_input_device__get_motion_range_int.borrow_args(2)
-  args.set_i32(0, axis)
-  args.set_i32(1, source)
-  let value = m_input_device__get_motion_range_int.invoke_obj(self.0, args)
-  m_input_device__get_motion_range_int.release_args()
+  let value = m_input_device__get_motion_range_int.invoke_obj_i32_i32(self.0, axis, source)
   match value {
     None => None
     Some(obj) => Some(InputDevice_MotionRange::from_jobject(obj))
@@ -497,13 +493,7 @@ pub fn InputDevice::vibrator_manager_available() -> Bool {
 let m_input_device__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/InputDevice", b"writeToParcel", b"(Landroid/os/Parcel;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/InputDevice#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] InputDevice::write_to_parcel(self : InputDevice, out : T, flags : Int) -> Unit {
-  let args = m_input_device__write_to_parcel.borrow_args(2)
-  let held0 = out.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_input_device__write_to_parcel.invoke_void(self.0, args)
-  m_input_device__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_input_device__write_to_parcel.invoke_void_obj_i32(self.0, out.as_parcel().as_jobject(), flags)
 }
 
 pub fn[T : @JniRuntime.JavaObject] InputDevice::cast(obj : T) -> InputDevice? {

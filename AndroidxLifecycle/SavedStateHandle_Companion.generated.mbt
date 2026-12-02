@@ -59,21 +59,15 @@ pub extend SavedStateHandle_Companion with @JavaLang.IsObject::{as_object}
 let m_saved_state_handle_companion__create_handle : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/lifecycle/SavedStateHandle$Companion", b"createHandle", b"(Landroid/os/Bundle;Landroid/os/Bundle;)Landroidx/lifecycle/SavedStateHandle;", false)
 /// Docs: <https://developer.android.com/reference/androidx/lifecycle/SavedStateHandle.Companion#createHandle(android.os.Bundle,%20android.os.Bundle)>
 pub fn[T0 : @AndroidOs.IsBundle, T1 : @AndroidOs.IsBundle] SavedStateHandle_Companion::create_handle(self : SavedStateHandle_Companion, restored_state : T0?, default_state : T1?) -> SavedStateHandle {
-  let args = m_saved_state_handle_companion__create_handle.borrow_args(2)
   let held0 = match restored_state {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_bundle().as_jobject()
   }
-  args.set_obj(0, held0)
   let held1 = match default_state {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_bundle().as_jobject()
   }
-  args.set_obj(1, held1)
-  let value = m_saved_state_handle_companion__create_handle.invoke_obj(self.0, args)
-  m_saved_state_handle_companion__create_handle.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_saved_state_handle_companion__create_handle.invoke_obj_obj_obj(self.0, held0, held1)
   match value {
     None => {
       @JniRuntime.abort_null()

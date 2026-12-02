@@ -656,15 +656,7 @@ pub fn NumberFormat::parse(self : NumberFormat, text : String) -> @JavaLang.Numb
 let m_number_format__parse_currency : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/NumberFormat", b"parseCurrency", b"(Ljava/lang/CharSequence;Ljava/text/ParsePosition;)Landroid/icu/util/CurrencyAmount;", false)
 /// Docs: <https://developer.android.com/reference/android/icu/text/NumberFormat#parseCurrency(java.lang.CharSequence,%20java.text.ParsePosition)>
 pub fn[T0 : @JavaLang.ToCharSequence, T1 : @JavaText.IsParsePosition] NumberFormat::parse_currency(self : NumberFormat, text : T0, pos : T1) -> @AndroidIcuUtil.CurrencyAmount? {
-  let args = m_number_format__parse_currency.borrow_args(2)
-  let held0 = text.to_char_sequence()
-  args.set_obj(0, held0)
-  let held1 = pos.as_parse_position().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_number_format__parse_currency.invoke_obj(self.0, args)
-  m_number_format__parse_currency.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_number_format__parse_currency.invoke_obj_obj_obj(self.0, text.to_char_sequence(), pos.as_parse_position().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@AndroidIcuUtil.CurrencyAmount::from_jobject(obj))

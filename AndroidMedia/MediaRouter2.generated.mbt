@@ -167,15 +167,7 @@ let m_media_router2__register_controller_callback : @JniRuntime.MemberCell = @Jn
 /// Docs: <https://developer.android.com/reference/android/media/MediaRouter2#registerControllerCallback(java.util.concurrent.Executor,%20android.media.MediaRouter2.ControllerCallback)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsMediaRouter2_ControllerCallback] MediaRouter2::register_controller_callback(self : MediaRouter2, executor : T0, callback : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(30)
-  let args = m_media_router2__register_controller_callback.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = callback.as_media_router2_controller_callback().as_jobject()
-  args.set_obj(1, held1)
-  m_media_router2__register_controller_callback.invoke_void(self.0, args)
-  m_media_router2__register_controller_callback.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_router2__register_controller_callback.invoke_void_obj_obj(self.0, executor.as_executor().as_jobject(), callback.as_media_router2_controller_callback().as_jobject())
 }
 pub fn MediaRouter2::register_controller_callback_available() -> Bool {
   @JniRuntime.api_available(30)
@@ -211,15 +203,7 @@ let m_media_router2__register_route_listing_preference_updated_callback : @JniRu
 /// Docs: <https://developer.android.com/reference/android/media/MediaRouter2#registerRouteListingPreferenceUpdatedCallback(java.util.concurrent.Executor,%20java.util.function.Consumer)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : @JavaUtilFunction.IsConsumer] MediaRouter2::register_route_listing_preference_updated_callback(self : MediaRouter2, executor : T0, route_listing_preference_callback : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_media_router2__register_route_listing_preference_updated_callback.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = route_listing_preference_callback.as_consumer().as_jobject()
-  args.set_obj(1, held1)
-  m_media_router2__register_route_listing_preference_updated_callback.invoke_void(self.0, args)
-  m_media_router2__register_route_listing_preference_updated_callback.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_router2__register_route_listing_preference_updated_callback.invoke_void_obj_obj(self.0, executor.as_executor().as_jobject(), route_listing_preference_callback.as_consumer().as_jobject())
 }
 pub fn MediaRouter2::register_route_listing_preference_updated_callback_available() -> Bool {
   @JniRuntime.api_available(35)
@@ -231,15 +215,7 @@ let m_media_router2__register_transfer_callback : @JniRuntime.MemberCell = @JniR
 /// Docs: <https://developer.android.com/reference/android/media/MediaRouter2#registerTransferCallback(java.util.concurrent.Executor,%20android.media.MediaRouter2.TransferCallback)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsMediaRouter2_TransferCallback] MediaRouter2::register_transfer_callback(self : MediaRouter2, executor : T0, callback : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(30)
-  let args = m_media_router2__register_transfer_callback.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = callback.as_media_router2_transfer_callback().as_jobject()
-  args.set_obj(1, held1)
-  m_media_router2__register_transfer_callback.invoke_void(self.0, args)
-  m_media_router2__register_transfer_callback.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_router2__register_transfer_callback.invoke_void_obj_obj(self.0, executor.as_executor().as_jobject(), callback.as_media_router2_transfer_callback().as_jobject())
 }
 pub fn MediaRouter2::register_transfer_callback_available() -> Bool {
   @JniRuntime.api_available(30)
@@ -338,13 +314,7 @@ let m_media_router2__set_route_volume : @JniRuntime.MemberCell = @JniRuntime.Mem
 /// Docs: <https://developer.android.com/reference/android/media/MediaRouter2#setRouteVolume(android.media.MediaRoute2Info,%20int)>
 pub fn[T : IsMediaRoute2Info] MediaRouter2::set_route_volume(self : MediaRouter2, route : T, volume : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_media_router2__set_route_volume.borrow_args(2)
-  let held0 = route.as_media_route2info().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, volume)
-  m_media_router2__set_route_volume.invoke_void(self.0, args)
-  m_media_router2__set_route_volume.release_args()
-  @JniRuntime.keepalive(held0)
+  m_media_router2__set_route_volume.invoke_void_obj_i32(self.0, route.as_media_route2info().as_jobject(), volume)
 }
 pub fn MediaRouter2::set_route_volume_available() -> Bool {
   @JniRuntime.api_available(35)

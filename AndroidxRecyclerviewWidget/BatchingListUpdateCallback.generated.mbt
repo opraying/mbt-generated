@@ -99,31 +99,19 @@ pub fn[T : @JavaLang.IsObject] BatchingListUpdateCallback::on_changed(self : Bat
 let m_batching_list_update_callback__on_inserted : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/BatchingListUpdateCallback", b"onInserted", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/BatchingListUpdateCallback#onInserted(int,%20int)>
 pub fn BatchingListUpdateCallback::on_inserted(self : BatchingListUpdateCallback, position : Int, count : Int) -> Unit {
-  let args = m_batching_list_update_callback__on_inserted.borrow_args(2)
-  args.set_i32(0, position)
-  args.set_i32(1, count)
-  m_batching_list_update_callback__on_inserted.invoke_void(self.0, args)
-  m_batching_list_update_callback__on_inserted.release_args()
+  m_batching_list_update_callback__on_inserted.invoke_void_i32_i32(self.0, position, count)
 }
 
 let m_batching_list_update_callback__on_moved : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/BatchingListUpdateCallback", b"onMoved", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/BatchingListUpdateCallback#onMoved(int,%20int)>
 pub fn BatchingListUpdateCallback::on_moved(self : BatchingListUpdateCallback, from_position : Int, to_position : Int) -> Unit {
-  let args = m_batching_list_update_callback__on_moved.borrow_args(2)
-  args.set_i32(0, from_position)
-  args.set_i32(1, to_position)
-  m_batching_list_update_callback__on_moved.invoke_void(self.0, args)
-  m_batching_list_update_callback__on_moved.release_args()
+  m_batching_list_update_callback__on_moved.invoke_void_i32_i32(self.0, from_position, to_position)
 }
 
 let m_batching_list_update_callback__on_removed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/BatchingListUpdateCallback", b"onRemoved", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/BatchingListUpdateCallback#onRemoved(int,%20int)>
 pub fn BatchingListUpdateCallback::on_removed(self : BatchingListUpdateCallback, position : Int, count : Int) -> Unit {
-  let args = m_batching_list_update_callback__on_removed.borrow_args(2)
-  args.set_i32(0, position)
-  args.set_i32(1, count)
-  m_batching_list_update_callback__on_removed.invoke_void(self.0, args)
-  m_batching_list_update_callback__on_removed.release_args()
+  m_batching_list_update_callback__on_removed.invoke_void_i32_i32(self.0, position, count)
 }
 
 pub fn[T : @JniRuntime.JavaObject] BatchingListUpdateCallback::cast(obj : T) -> BatchingListUpdateCallback? {

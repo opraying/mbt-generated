@@ -203,11 +203,7 @@ let m_circular_progress_drawable__set_arrow_dimensions : @JniRuntime.MemberCell 
 /// Sets the dimensions of the arrow at the end of the spinner in pixels.
 /// Docs: <https://developer.android.com/reference/androidx/swiperefreshlayout/widget/CircularProgressDrawable#setArrowDimensions(float,%20float)>
 pub fn CircularProgressDrawable::set_arrow_dimensions(self : CircularProgressDrawable, width : Float, height : Float) -> Unit {
-  let args = m_circular_progress_drawable__set_arrow_dimensions.borrow_args(2)
-  args.set_f32(0, width)
-  args.set_f32(1, height)
-  m_circular_progress_drawable__set_arrow_dimensions.invoke_void(self.0, args)
-  m_circular_progress_drawable__set_arrow_dimensions.release_args()
+  m_circular_progress_drawable__set_arrow_dimensions.invoke_void_f32_f32(self.0, width, height)
 }
 
 let m_circular_progress_drawable__set_arrow_enabled : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/swiperefreshlayout/widget/CircularProgressDrawable", b"setArrowEnabled", b"(Z)V", false)
@@ -262,11 +258,7 @@ let m_circular_progress_drawable__set_start_end_trim : @JniRuntime.MemberCell = 
 /// Sets the start and end trim for the progress spinner arc.
 /// Docs: <https://developer.android.com/reference/androidx/swiperefreshlayout/widget/CircularProgressDrawable#setStartEndTrim(float,%20float)>
 pub fn CircularProgressDrawable::set_start_end_trim(self : CircularProgressDrawable, start : Float, end : Float) -> Unit {
-  let args = m_circular_progress_drawable__set_start_end_trim.borrow_args(2)
-  args.set_f32(0, start)
-  args.set_f32(1, end)
-  m_circular_progress_drawable__set_start_end_trim.invoke_void(self.0, args)
-  m_circular_progress_drawable__set_start_end_trim.release_args()
+  m_circular_progress_drawable__set_start_end_trim.invoke_void_f32_f32(self.0, start, end)
 }
 
 let m_circular_progress_drawable__set_stroke_cap : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/swiperefreshlayout/widget/CircularProgressDrawable", b"setStrokeCap", b"(Landroid/graphics/Paint$Cap;)V", false)

@@ -339,11 +339,7 @@ pub fn RelativeLayout::on_layout(self : RelativeLayout, changed : Bool, l : Int,
 let m_relative_layout__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/RelativeLayout", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/RelativeLayout#onMeasure(int,%20int)>
 pub fn RelativeLayout::on_measure(self : RelativeLayout, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_relative_layout__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_relative_layout__on_measure.invoke_void(self.0, args)
-  m_relative_layout__on_measure.release_args()
+  m_relative_layout__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_relative_layout__request_layout : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/RelativeLayout", b"requestLayout", b"()V", false)

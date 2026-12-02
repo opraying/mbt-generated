@@ -116,26 +116,14 @@ let m_item_touch_helper_callback__clear_view : @JniRuntime.MemberCell = @JniRunt
 /// Called by the ItemTouchHelper when the user interaction with an element is over and it also completed its animation.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/ItemTouchHelper.Callback#clearView(androidx.recyclerview.widget.RecyclerView,%20androidx.recyclerview.widget.RecyclerView.ViewHolder)>
 pub fn[T0 : IsRecyclerView, T1 : IsRecyclerView_ViewHolder] ItemTouchHelper_Callback::clear_view(self : ItemTouchHelper_Callback, recycler_view : T0, view_holder : T1) -> Unit {
-  let args = m_item_touch_helper_callback__clear_view.borrow_args(2)
-  let held0 = recycler_view.as_recycler_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = view_holder.as_recycler_view_view_holder().as_jobject()
-  args.set_obj(1, held1)
-  m_item_touch_helper_callback__clear_view.invoke_void(self.0, args)
-  m_item_touch_helper_callback__clear_view.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_item_touch_helper_callback__clear_view.invoke_void_obj_obj(self.0, recycler_view.as_recycler_view().as_jobject(), view_holder.as_recycler_view_view_holder().as_jobject())
 }
 
 let m_item_touch_helper_callback__convert_to_absolute_direction : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/ItemTouchHelper$Callback", b"convertToAbsoluteDirection", b"(II)I", false)
 /// Converts a given set of flags to absolution direction which means `#START` and `#END` are replaced with `#LEFT` and `#RIGHT` depending on the layout direction.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/ItemTouchHelper.Callback#convertToAbsoluteDirection(int,%20int)>
 pub fn ItemTouchHelper_Callback::convert_to_absolute_direction(self : ItemTouchHelper_Callback, flags : Int, layout_direction : Int) -> Int {
-  let args = m_item_touch_helper_callback__convert_to_absolute_direction.borrow_args(2)
-  args.set_i32(0, flags)
-  args.set_i32(1, layout_direction)
-  let value = m_item_touch_helper_callback__convert_to_absolute_direction.invoke_i32(self.0, args)
-  m_item_touch_helper_callback__convert_to_absolute_direction.release_args()
+  let value = m_item_touch_helper_callback__convert_to_absolute_direction.invoke_i32_i32_i32(self.0, flags, layout_direction)
   value
 }
 
@@ -403,29 +391,18 @@ let m_item_touch_helper_callback__on_selected_changed : @JniRuntime.MemberCell =
 /// Called when the ViewHolder swiped or dragged by the ItemTouchHelper is changed.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/ItemTouchHelper.Callback#onSelectedChanged(androidx.recyclerview.widget.RecyclerView.ViewHolder,%20int)>
 pub fn[T : IsRecyclerView_ViewHolder] ItemTouchHelper_Callback::on_selected_changed(self : ItemTouchHelper_Callback, view_holder : T?, action_state : Int) -> Unit {
-  let args = m_item_touch_helper_callback__on_selected_changed.borrow_args(2)
   let held0 = match view_holder {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_recycler_view_view_holder().as_jobject()
   }
-  args.set_obj(0, held0)
-  args.set_i32(1, action_state)
-  m_item_touch_helper_callback__on_selected_changed.invoke_void(self.0, args)
-  m_item_touch_helper_callback__on_selected_changed.release_args()
-  @JniRuntime.keepalive(held0)
+  m_item_touch_helper_callback__on_selected_changed.invoke_void_obj_i32(self.0, held0, action_state)
 }
 
 let m_item_touch_helper_callback__on_swiped : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/ItemTouchHelper$Callback", b"onSwiped", b"(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;I)V", false)
 /// Called when a ViewHolder is swiped by the user.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/ItemTouchHelper.Callback#onSwiped(androidx.recyclerview.widget.RecyclerView.ViewHolder,%20int)>
 pub fn[T : IsRecyclerView_ViewHolder] ItemTouchHelper_Callback::on_swiped(self : ItemTouchHelper_Callback, view_holder : T, direction : Int) -> Unit {
-  let args = m_item_touch_helper_callback__on_swiped.borrow_args(2)
-  let held0 = view_holder.as_recycler_view_view_holder().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, direction)
-  m_item_touch_helper_callback__on_swiped.invoke_void(self.0, args)
-  m_item_touch_helper_callback__on_swiped.release_args()
-  @JniRuntime.keepalive(held0)
+  m_item_touch_helper_callback__on_swiped.invoke_void_obj_i32(self.0, view_holder.as_recycler_view_view_holder().as_jobject(), direction)
 }
 
 pub fn[T : @JniRuntime.JavaObject] ItemTouchHelper_Callback::cast(obj : T) -> ItemTouchHelper_Callback? {

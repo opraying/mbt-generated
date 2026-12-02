@@ -288,16 +288,11 @@ let m_array_adapter__insert : @JniRuntime.MemberCell = @JniRuntime.MemberCell::m
 /// signature: (TT;I)V
 /// Docs: <https://developer.android.com/reference/android/widget/ArrayAdapter#insert(java.lang.Object,%20int)>
 pub fn[T : @JniRuntime.JavaObject] ArrayAdapter::insert(self : ArrayAdapter[T], object : T?, index : Int) -> Unit {
-  let args = m_array_adapter__insert.borrow_args(2)
   let held0 = match object {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_jobject()
   }
-  args.set_obj(0, held0)
-  args.set_i32(1, index)
-  m_array_adapter__insert.invoke_void(self.0, args)
-  m_array_adapter__insert.release_args()
-  @JniRuntime.keepalive(held0)
+  m_array_adapter__insert.invoke_void_obj_i32(self.0, held0, index)
 }
 
 let m_array_adapter__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/ArrayAdapter", b"<init>", b"(Landroid/content/Context;I)V", false)

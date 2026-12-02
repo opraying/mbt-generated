@@ -66,15 +66,7 @@ pub fn MovementMethod::can_select_arbitrarily(self : MovementMethod) -> Bool {
 let m_movement_method__initialize : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/text/method/MovementMethod", b"initialize", b"(Landroid/widget/TextView;Landroid/text/Spannable;)V", false)
 /// Docs: <https://developer.android.com/reference/android/text/method/MovementMethod#initialize(android.widget.TextView,%20android.text.Spannable)>
 pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] MovementMethod::initialize(self : MovementMethod, arg0 : T0, arg1 : T1) -> Unit {
-  let args = m_movement_method__initialize.borrow_args(2)
-  let held0 = arg0.as_text_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = arg1.as_spannable().as_jobject()
-  args.set_obj(1, held1)
-  m_movement_method__initialize.invoke_void(self.0, args)
-  m_movement_method__initialize.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_movement_method__initialize.invoke_void_obj_obj(self.0, arg0.as_text_view().as_jobject(), arg1.as_spannable().as_jobject())
 }
 
 let m_movement_method__on_generic_motion_event : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/text/method/MovementMethod", b"onGenericMotionEvent", b"(Landroid/widget/TextView;Landroid/text/Spannable;Landroid/view/MotionEvent;)Z", false)

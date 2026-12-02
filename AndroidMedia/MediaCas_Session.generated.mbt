@@ -90,14 +90,7 @@ let m_media_cas_session__process_ecm_int_int : @JniRuntime.MemberCell = @JniRunt
 /// Send a received ECM packet to the specified session of the CA system.
 /// Docs: <https://developer.android.com/reference/android/media/MediaCas.Session#processEcm(byte[],%20int,%20int)>
 pub fn MediaCas_Session::process_ecm_int_int(self : MediaCas_Session, data : @JniRuntime.JByteArray, offset : Int, length : Int) -> Unit raise @JniRuntime.JniError {
-  let args = m_media_cas_session__process_ecm_int_int.borrow_args(3)
-  let held0 = data.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, offset)
-  args.set_i32(2, length)
-  m_media_cas_session__process_ecm_int_int.invoke_void(self.0, args)
-  m_media_cas_session__process_ecm_int_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_media_cas_session__process_ecm_int_int.invoke_void_obj_i32_i32(self.0, data.as_jobject(), offset, length)
   @JniRuntime.check_jni()
 }
 

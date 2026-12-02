@@ -158,15 +158,7 @@ let m_alarm_manager__set_alarm_clock : @JniRuntime.MemberCell = @JniRuntime.Memb
 /// Schedule an alarm that represents an alarm clock, which will be used to notify the user when it goes off.
 /// Docs: <https://developer.android.com/reference/android/app/AlarmManager#setAlarmClock(android.app.AlarmManager.AlarmClockInfo,%20android.app.PendingIntent)>
 pub fn[T0 : IsAlarmManager_AlarmClockInfo, T1 : IsPendingIntent] AlarmManager::set_alarm_clock(self : AlarmManager, info : T0, operation : T1) -> Unit {
-  let args = m_alarm_manager__set_alarm_clock.borrow_args(2)
-  let held0 = info.as_alarm_manager_alarm_clock_info().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = operation.as_pending_intent().as_jobject()
-  args.set_obj(1, held1)
-  m_alarm_manager__set_alarm_clock.invoke_void(self.0, args)
-  m_alarm_manager__set_alarm_clock.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_alarm_manager__set_alarm_clock.invoke_void_obj_obj(self.0, info.as_alarm_manager_alarm_clock_info().as_jobject(), operation.as_pending_intent().as_jobject())
 }
 
 let m_alarm_manager__set_and_allow_while_idle : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/AlarmManager", b"setAndAllowWhileIdle", b"(IJLandroid/app/PendingIntent;)V", false)

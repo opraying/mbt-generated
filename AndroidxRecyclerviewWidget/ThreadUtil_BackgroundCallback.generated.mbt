@@ -60,11 +60,7 @@ pub extend ThreadUtil_BackgroundCallback with @JavaLang.IsObject::{as_object}
 let m_thread_util_background_callback__load_tile : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/ThreadUtil$BackgroundCallback", b"loadTile", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/ThreadUtil.BackgroundCallback#loadTile(int,%20int)>
 pub fn[T] ThreadUtil_BackgroundCallback::load_tile(self : ThreadUtil_BackgroundCallback[T], position : Int, scroll_hint : Int) -> Unit {
-  let args = m_thread_util_background_callback__load_tile.borrow_args(2)
-  args.set_i32(0, position)
-  args.set_i32(1, scroll_hint)
-  m_thread_util_background_callback__load_tile.invoke_void(self.0, args)
-  m_thread_util_background_callback__load_tile.release_args()
+  m_thread_util_background_callback__load_tile.invoke_void_i32_i32(self.0, position, scroll_hint)
 }
 
 let m_thread_util_background_callback__recycle_tile : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/ThreadUtil$BackgroundCallback", b"recycleTile", b"(Landroidx/recyclerview/widget/TileList$Tile;)V", false)

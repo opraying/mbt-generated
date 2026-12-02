@@ -65,15 +65,7 @@ let m_hardware_buffer_renderer_render_request__draw : @JniRuntime.MemberCell = @
 /// Docs: <https://developer.android.com/reference/android/graphics/HardwareBufferRenderer.RenderRequest#draw(java.util.concurrent.Executor,%20java.util.function.Consumer)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : @JavaUtilFunction.IsConsumer] HardwareBufferRenderer_RenderRequest::draw(self : HardwareBufferRenderer_RenderRequest, executor : T0, render_callback : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(34)
-  let args = m_hardware_buffer_renderer_render_request__draw.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = render_callback.as_consumer().as_jobject()
-  args.set_obj(1, held1)
-  m_hardware_buffer_renderer_render_request__draw.invoke_void(self.0, args)
-  m_hardware_buffer_renderer_render_request__draw.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_hardware_buffer_renderer_render_request__draw.invoke_void_obj_obj(self.0, executor.as_executor().as_jobject(), render_callback.as_consumer().as_jobject())
 }
 pub fn HardwareBufferRenderer_RenderRequest::draw_available() -> Bool {
   @JniRuntime.api_available(34)

@@ -195,14 +195,7 @@ pub fn StringWriter::write(self : StringWriter, str : String) -> Unit {
 let m_string_writer__write_array_char_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/io/StringWriter", b"write", b"([CII)V", false)
 /// Docs: <https://developer.android.com/reference/java/io/StringWriter#write(char[],%20int,%20int)>
 pub fn StringWriter::write_array_char_int_int(self : StringWriter, cbuf : @JniRuntime.JCharArray, off : Int, len : Int) -> Unit {
-  let args = m_string_writer__write_array_char_int_int.borrow_args(3)
-  let held0 = cbuf.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, off)
-  args.set_i32(2, len)
-  m_string_writer__write_array_char_int_int.invoke_void(self.0, args)
-  m_string_writer__write_array_char_int_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_string_writer__write_array_char_int_int.invoke_void_obj_i32_i32(self.0, cbuf.as_jobject(), off, len)
 }
 
 let m_string_writer__write_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/io/StringWriter", b"write", b"(I)V", false)

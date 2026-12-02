@@ -119,15 +119,7 @@ pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable, T4 : @Andr
 let m_link_movement_method__initialize : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/text/method/LinkMovementMethod", b"initialize", b"(Landroid/widget/TextView;Landroid/text/Spannable;)V", false)
 /// Docs: <https://developer.android.com/reference/android/text/method/LinkMovementMethod#initialize(android.widget.TextView,%20android.text.Spannable)>
 pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] LinkMovementMethod::initialize(self : LinkMovementMethod, widget : T0, text : T1) -> Unit {
-  let args = m_link_movement_method__initialize.borrow_args(2)
-  let held0 = widget.as_text_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = text.as_spannable().as_jobject()
-  args.set_obj(1, held1)
-  m_link_movement_method__initialize.invoke_void(self.0, args)
-  m_link_movement_method__initialize.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_link_movement_method__initialize.invoke_void_obj_obj(self.0, widget.as_text_view().as_jobject(), text.as_spannable().as_jobject())
 }
 
 let m_link_movement_method__instance : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/text/method/LinkMovementMethod", b"getInstance", b"()Landroid/text/method/MovementMethod;", true)

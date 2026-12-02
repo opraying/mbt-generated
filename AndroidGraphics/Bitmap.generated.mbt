@@ -636,18 +636,11 @@ let m_bitmap__extract_alpha_paint_array_int : @JniRuntime.MemberCell = @JniRunti
 /// Returns a new bitmap that captures the alpha values of the original.
 /// Docs: <https://developer.android.com/reference/android/graphics/Bitmap#extractAlpha(android.graphics.Paint,%20int[])>
 pub fn[T : IsPaint] Bitmap::extract_alpha_paint_array_int(self : Bitmap, paint : T?, offset_xy : @JniRuntime.JIntArray) -> Bitmap {
-  let args = m_bitmap__extract_alpha_paint_array_int.borrow_args(2)
   let held0 = match paint {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_paint().as_jobject()
   }
-  args.set_obj(0, held0)
-  let held1 = offset_xy.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_bitmap__extract_alpha_paint_array_int.invoke_obj(self.0, args)
-  m_bitmap__extract_alpha_paint_array_int.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_bitmap__extract_alpha_paint_array_int.invoke_obj_obj_obj(self.0, held0, offset_xy.as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -687,11 +680,7 @@ let m_bitmap__get_color : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
 /// Docs: <https://developer.android.com/reference/android/graphics/Bitmap#getColor(int,%20int)>
 pub fn Bitmap::get_color(self : Bitmap, x : Int, y : Int) -> Color raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_bitmap__get_color.borrow_args(2)
-  args.set_i32(0, x)
-  args.set_i32(1, y)
-  let value = m_bitmap__get_color.invoke_obj(self.0, args)
-  m_bitmap__get_color.release_args()
+  let value = m_bitmap__get_color.invoke_obj_i32_i32(self.0, x, y)
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -708,11 +697,7 @@ let m_bitmap__get_pixel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
 /// Returns the `Color` at the specified location.
 /// Docs: <https://developer.android.com/reference/android/graphics/Bitmap#getPixel(int,%20int)>
 pub fn Bitmap::get_pixel(self : Bitmap, x : Int, y : Int) -> Int {
-  let args = m_bitmap__get_pixel.borrow_args(2)
-  args.set_i32(0, x)
-  args.set_i32(1, y)
-  let value = m_bitmap__get_pixel.invoke_i32(self.0, args)
-  m_bitmap__get_pixel.release_args()
+  let value = m_bitmap__get_pixel.invoke_i32_i32_i32(self.0, x, y)
   value
 }
 
@@ -1066,13 +1051,7 @@ let m_bitmap__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell:
 /// Write the bitmap and its pixels to the parcel.
 /// Docs: <https://developer.android.com/reference/android/graphics/Bitmap#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] Bitmap::write_to_parcel(self : Bitmap, p : T, flags : Int) -> Unit {
-  let args = m_bitmap__write_to_parcel.borrow_args(2)
-  let held0 = p.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_bitmap__write_to_parcel.invoke_void(self.0, args)
-  m_bitmap__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_bitmap__write_to_parcel.invoke_void_obj_i32(self.0, p.as_parcel().as_jobject(), flags)
 }
 
 pub fn[T : @JniRuntime.JavaObject] Bitmap::cast(obj : T) -> Bitmap? {

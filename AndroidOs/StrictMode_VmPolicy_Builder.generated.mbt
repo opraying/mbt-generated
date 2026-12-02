@@ -378,15 +378,7 @@ let m_strict_mode_vm_policy_builder__penalty_listener : @JniRuntime.MemberCell =
 /// Docs: <https://developer.android.com/reference/android/os/StrictMode.VmPolicy.Builder#penaltyListener(java.util.concurrent.Executor,%20android.os.StrictMode.OnVmViolationListener)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsStrictMode_OnVmViolationListener] StrictMode_VmPolicy_Builder::penalty_listener(self : StrictMode_VmPolicy_Builder, executor : T0, listener : T1) -> StrictMode_VmPolicy_Builder raise @JniRuntime.JniError {
   @JniRuntime.require_api(28)
-  let args = m_strict_mode_vm_policy_builder__penalty_listener.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = listener.as_strict_mode_on_vm_violation_listener().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_strict_mode_vm_policy_builder__penalty_listener.invoke_obj(self.0, args)
-  m_strict_mode_vm_policy_builder__penalty_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_strict_mode_vm_policy_builder__penalty_listener.invoke_obj_obj_obj(self.0, executor.as_executor().as_jobject(), listener.as_strict_mode_on_vm_violation_listener().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()

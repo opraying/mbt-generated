@@ -174,15 +174,7 @@ let m_locale_display_names__get_ui_list_compare_whole_items : @JniRuntime.Member
 /// signature: (Ljava/util/Set<Landroid/icu/util/ULocale;>;Ljava/util/Comparator<Landroid/icu/text/LocaleDisplayNames$UiListItem;>;)Ljava/util/List<Landroid/icu/text/LocaleDisplayNames$UiListItem;>;
 /// Docs: <https://developer.android.com/reference/android/icu/text/LocaleDisplayNames#getUiListCompareWholeItems(java.util.Set,%20java.util.Comparator)>
 pub fn[T0 : @JavaUtil.IsSet, T1 : @JavaUtil.IsComparator] LocaleDisplayNames::get_ui_list_compare_whole_items(self : LocaleDisplayNames, arg0 : T0, arg1 : T1) -> @JavaUtil.List[LocaleDisplayNames_UiListItem]? {
-  let args = m_locale_display_names__get_ui_list_compare_whole_items.borrow_args(2)
-  let held0 = arg0.as_set().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = arg1.as_comparator().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_locale_display_names__get_ui_list_compare_whole_items.invoke_obj(self.0, args)
-  m_locale_display_names__get_ui_list_compare_whole_items.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_locale_display_names__get_ui_list_compare_whole_items.invoke_obj_obj_obj(self.0, arg0.as_set().as_jobject(), arg1.as_comparator().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@JavaUtil.List::from_jobject(obj))

@@ -160,13 +160,7 @@ let m_popup_window__get_max_available_height_int : @JniRuntime.MemberCell = @Jni
 /// Returns the maximum height that is available for the popup to be completely shown.
 /// Docs: <https://developer.android.com/reference/android/widget/PopupWindow#getMaxAvailableHeight(android.view.View,%20int)>
 pub fn[T : @AndroidView.IsView] PopupWindow::get_max_available_height_int(self : PopupWindow, anchor : T, y_offset : Int) -> Int {
-  let args = m_popup_window__get_max_available_height_int.borrow_args(2)
-  let held0 = anchor.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, y_offset)
-  let value = m_popup_window__get_max_available_height_int.invoke_i32(self.0, args)
-  m_popup_window__get_max_available_height_int.release_args()
-  @JniRuntime.keepalive(held0)
+  let value = m_popup_window__get_max_available_height_int.invoke_i32_obj_i32(self.0, anchor.as_view().as_jobject(), y_offset)
   value
 }
 
@@ -688,11 +682,7 @@ let m_popup_window__set_window_layout_mode : @JniRuntime.MemberCell = @JniRuntim
 /// Change the width and height measure specs that are given to the window manager by the popup.
 /// Docs: <https://developer.android.com/reference/android/widget/PopupWindow#setWindowLayoutMode(int,%20int)>
 pub fn PopupWindow::set_window_layout_mode(self : PopupWindow, width_spec : Int, height_spec : Int) -> Unit {
-  let args = m_popup_window__set_window_layout_mode.borrow_args(2)
-  args.set_i32(0, width_spec)
-  args.set_i32(1, height_spec)
-  m_popup_window__set_window_layout_mode.invoke_void(self.0, args)
-  m_popup_window__set_window_layout_mode.release_args()
+  m_popup_window__set_window_layout_mode.invoke_void_i32_i32(self.0, width_spec, height_spec)
 }
 
 let m_popup_window__set_window_layout_type : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/PopupWindow", b"setWindowLayoutType", b"(I)V", false)
@@ -713,14 +703,7 @@ let m_popup_window__show_as_drop_down_int_int : @JniRuntime.MemberCell = @JniRun
 /// Display the content view in a popup window anchored to the bottom-left corner of the anchor view offset by the specified x and y coordinates.
 /// Docs: <https://developer.android.com/reference/android/widget/PopupWindow#showAsDropDown(android.view.View,%20int,%20int)>
 pub fn[T : @AndroidView.IsView] PopupWindow::show_as_drop_down_int_int(self : PopupWindow, anchor : T, xoff : Int, yoff : Int) -> Unit {
-  let args = m_popup_window__show_as_drop_down_int_int.borrow_args(3)
-  let held0 = anchor.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, xoff)
-  args.set_i32(2, yoff)
-  m_popup_window__show_as_drop_down_int_int.invoke_void(self.0, args)
-  m_popup_window__show_as_drop_down_int_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_popup_window__show_as_drop_down_int_int.invoke_void_obj_i32_i32(self.0, anchor.as_view().as_jobject(), xoff, yoff)
 }
 
 let m_popup_window__show_as_drop_down_int_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/PopupWindow", b"showAsDropDown", b"(Landroid/view/View;III)V", false)
@@ -765,38 +748,21 @@ let m_popup_window__update : @JniRuntime.MemberCell = @JniRuntime.MemberCell::ma
 /// Updates the position and the dimension of the popup window.
 /// Docs: <https://developer.android.com/reference/android/widget/PopupWindow#update(android.view.View,%20int,%20int)>
 pub fn[T : @AndroidView.IsView] PopupWindow::update(self : PopupWindow, anchor : T, width : Int, height : Int) -> Unit {
-  let args = m_popup_window__update.borrow_args(3)
-  let held0 = anchor.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, width)
-  args.set_i32(2, height)
-  m_popup_window__update.invoke_void(self.0, args)
-  m_popup_window__update.release_args()
-  @JniRuntime.keepalive(held0)
+  m_popup_window__update.invoke_void_obj_i32_i32(self.0, anchor.as_view().as_jobject(), width, height)
 }
 
 let m_popup_window__update_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/PopupWindow", b"update", b"(II)V", false)
 /// Updates the dimension of the popup window.
 /// Docs: <https://developer.android.com/reference/android/widget/PopupWindow#update(int,%20int)>
 pub fn PopupWindow::update_int_int(self : PopupWindow, width : Int, height : Int) -> Unit {
-  let args = m_popup_window__update_int_int.borrow_args(2)
-  args.set_i32(0, width)
-  args.set_i32(1, height)
-  m_popup_window__update_int_int.invoke_void(self.0, args)
-  m_popup_window__update_int_int.release_args()
+  m_popup_window__update_int_int.invoke_void_i32_i32(self.0, width, height)
 }
 
 let m_popup_window__update_int_int_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/PopupWindow", b"update", b"(IIII)V", false)
 /// Updates the position and the dimension of the popup window.
 /// Docs: <https://developer.android.com/reference/android/widget/PopupWindow#update(int,%20int,%20int,%20int)>
 pub fn PopupWindow::update_int_int_int_int(self : PopupWindow, x : Int, y : Int, width : Int, height : Int) -> Unit {
-  let args = m_popup_window__update_int_int_int_int.borrow_args(4)
-  args.set_i32(0, x)
-  args.set_i32(1, y)
-  args.set_i32(2, width)
-  args.set_i32(3, height)
-  m_popup_window__update_int_int_int_int.invoke_void(self.0, args)
-  m_popup_window__update_int_int_int_int.release_args()
+  m_popup_window__update_int_int_int_int.invoke_void_i32_i32_i32_i32(self.0, x, y, width, height)
 }
 
 let m_popup_window__update_int_int_int_int_bool : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/PopupWindow", b"update", b"(IIIIZ)V", false)

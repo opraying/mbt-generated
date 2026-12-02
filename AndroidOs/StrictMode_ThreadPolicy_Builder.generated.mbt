@@ -289,15 +289,7 @@ let m_strict_mode_thread_policy_builder__penalty_listener : @JniRuntime.MemberCe
 /// Docs: <https://developer.android.com/reference/android/os/StrictMode.ThreadPolicy.Builder#penaltyListener(java.util.concurrent.Executor,%20android.os.StrictMode.OnThreadViolationListener)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsStrictMode_OnThreadViolationListener] StrictMode_ThreadPolicy_Builder::penalty_listener(self : StrictMode_ThreadPolicy_Builder, executor : T0, listener : T1) -> StrictMode_ThreadPolicy_Builder raise @JniRuntime.JniError {
   @JniRuntime.require_api(28)
-  let args = m_strict_mode_thread_policy_builder__penalty_listener.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = listener.as_strict_mode_on_thread_violation_listener().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_strict_mode_thread_policy_builder__penalty_listener.invoke_obj(self.0, args)
-  m_strict_mode_thread_policy_builder__penalty_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_strict_mode_thread_policy_builder__penalty_listener.invoke_obj_obj_obj(self.0, executor.as_executor().as_jobject(), listener.as_strict_mode_on_thread_violation_listener().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()

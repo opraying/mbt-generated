@@ -89,13 +89,7 @@ pub fn[T : IsSocketAddress] ServerSocket::bind(self : ServerSocket, endpoint : T
 let m_server_socket__bind_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/net/ServerSocket", b"bind", b"(Ljava/net/SocketAddress;I)V", false)
 /// Docs: <https://developer.android.com/reference/java/net/ServerSocket#bind(java.net.SocketAddress,%20int)>
 pub fn[T : IsSocketAddress] ServerSocket::bind_int(self : ServerSocket, endpoint : T, backlog : Int) -> Unit raise @JniRuntime.JniError {
-  let args = m_server_socket__bind_int.borrow_args(2)
-  let held0 = endpoint.as_socket_address().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, backlog)
-  m_server_socket__bind_int.invoke_void(self.0, args)
-  m_server_socket__bind_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_server_socket__bind_int.invoke_void_obj_i32(self.0, endpoint.as_socket_address().as_jobject(), backlog)
   @JniRuntime.check_jni()
 }
 
@@ -258,15 +252,7 @@ let m_server_socket__set_option : @JniRuntime.MemberCell = @JniRuntime.MemberCel
 /// Docs: <https://developer.android.com/reference/java/net/ServerSocket#setOption(java.net.SocketOption,%20java.lang.Object)>
 pub fn[T : @JniRuntime.JavaObject, W : IsSocketOption] ServerSocket::set_option(self : ServerSocket, name : W, value : T) -> ServerSocket? raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_server_socket__set_option.borrow_args(2)
-  let held0 = name.as_socket_option().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = value.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_server_socket__set_option.invoke_obj(self.0, args)
-  m_server_socket__set_option.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_server_socket__set_option.invoke_obj_obj_obj(self.0, name.as_socket_option().as_jobject(), value.as_jobject())
   @JniRuntime.check_jni()
   match value {
     None => None

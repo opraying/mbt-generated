@@ -102,11 +102,7 @@ let m_surface_control_builder__set_buffer_size : @JniRuntime.MemberCell = @JniRu
 /// Docs: <https://developer.android.com/reference/android/view/SurfaceControl.Builder#setBufferSize(int,%20int)>
 pub fn SurfaceControl_Builder::set_buffer_size(self : SurfaceControl_Builder, width : Int, height : Int) -> SurfaceControl_Builder raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_surface_control_builder__set_buffer_size.borrow_args(2)
-  args.set_i32(0, width)
-  args.set_i32(1, height)
-  let value = m_surface_control_builder__set_buffer_size.invoke_obj(self.0, args)
-  m_surface_control_builder__set_buffer_size.release_args()
+  let value = m_surface_control_builder__set_buffer_size.invoke_obj_i32_i32(self.0, width, height)
   match value {
     None => {
       @JniRuntime.abort_null()

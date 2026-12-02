@@ -342,13 +342,7 @@ pub fn TextInputLayout::default_hint_text_color(self : TextInputLayout) -> @Andr
 let m_text_input_layout__dispatch_provide_autofill_structure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/textfield/TextInputLayout", b"dispatchProvideAutofillStructure", b"(Landroid/view/ViewStructure;I)V", false)
 /// Docs: <https://developer.android.com/reference/com/google/android/material/textfield/TextInputLayout#dispatchProvideAutofillStructure(android.view.ViewStructure,%20int)>
 pub fn[T : @AndroidView.IsViewStructure] TextInputLayout::dispatch_provide_autofill_structure(self : TextInputLayout, structure : T, flags : Int) -> Unit {
-  let args = m_text_input_layout__dispatch_provide_autofill_structure.borrow_args(2)
-  let held0 = structure.as_view_structure().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_text_input_layout__dispatch_provide_autofill_structure.invoke_void(self.0, args)
-  m_text_input_layout__dispatch_provide_autofill_structure.release_args()
-  @JniRuntime.keepalive(held0)
+  m_text_input_layout__dispatch_provide_autofill_structure.invoke_void_obj_i32(self.0, structure.as_view_structure().as_jobject(), flags)
 }
 
 let m_text_input_layout__dispatch_restore_instance_state : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/textfield/TextInputLayout", b"dispatchRestoreInstanceState", b"(Landroid/util/SparseArray;)V", false)
@@ -763,11 +757,7 @@ pub fn TextInputLayout::on_layout(self : TextInputLayout, changed : Bool, left :
 let m_text_input_layout__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/textfield/TextInputLayout", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/com/google/android/material/textfield/TextInputLayout#onMeasure(int,%20int)>
 pub fn TextInputLayout::on_measure(self : TextInputLayout, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_text_input_layout__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_text_input_layout__on_measure.invoke_void(self.0, args)
-  m_text_input_layout__on_measure.release_args()
+  m_text_input_layout__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_text_input_layout__on_restore_instance_state : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/textfield/TextInputLayout", b"onRestoreInstanceState", b"(Landroid/os/Parcelable;)V", false)
@@ -972,26 +962,14 @@ let m_text_input_layout__set_box_corner_radii : @JniRuntime.MemberCell = @JniRun
 /// Set the box's corner radii.
 /// Docs: <https://developer.android.com/reference/com/google/android/material/textfield/TextInputLayout#setBoxCornerRadii(float,%20float,%20float,%20float)>
 pub fn TextInputLayout::set_box_corner_radii(self : TextInputLayout, box_corner_radius_top_start : Float, box_corner_radius_top_end : Float, box_corner_radius_bottom_start : Float, box_corner_radius_bottom_end : Float) -> Unit {
-  let args = m_text_input_layout__set_box_corner_radii.borrow_args(4)
-  args.set_f32(0, box_corner_radius_top_start)
-  args.set_f32(1, box_corner_radius_top_end)
-  args.set_f32(2, box_corner_radius_bottom_start)
-  args.set_f32(3, box_corner_radius_bottom_end)
-  m_text_input_layout__set_box_corner_radii.invoke_void(self.0, args)
-  m_text_input_layout__set_box_corner_radii.release_args()
+  m_text_input_layout__set_box_corner_radii.invoke_void_f32_f32_f32_f32(self.0, box_corner_radius_top_start, box_corner_radius_top_end, box_corner_radius_bottom_start, box_corner_radius_bottom_end)
 }
 
 let m_text_input_layout__set_box_corner_radii_resources : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/textfield/TextInputLayout", b"setBoxCornerRadiiResources", b"(IIII)V", false)
 /// Set the resources used for the box's corner radii.
 /// Docs: <https://developer.android.com/reference/com/google/android/material/textfield/TextInputLayout#setBoxCornerRadiiResources(int,%20int,%20int,%20int)>
 pub fn TextInputLayout::set_box_corner_radii_resources(self : TextInputLayout, box_corner_radius_top_start_id : Int, box_corner_radius_top_end_id : Int, box_corner_radius_bottom_end_id : Int, box_corner_radius_bottom_start_id : Int) -> Unit {
-  let args = m_text_input_layout__set_box_corner_radii_resources.borrow_args(4)
-  args.set_i32(0, box_corner_radius_top_start_id)
-  args.set_i32(1, box_corner_radius_top_end_id)
-  args.set_i32(2, box_corner_radius_bottom_end_id)
-  args.set_i32(3, box_corner_radius_bottom_start_id)
-  m_text_input_layout__set_box_corner_radii_resources.invoke_void(self.0, args)
-  m_text_input_layout__set_box_corner_radii_resources.release_args()
+  m_text_input_layout__set_box_corner_radii_resources.invoke_void_i32_i32_i32_i32(self.0, box_corner_radius_top_start_id, box_corner_radius_top_end_id, box_corner_radius_bottom_end_id, box_corner_radius_bottom_start_id)
 }
 
 let m_text_input_layout__set_box_stroke_color : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/textfield/TextInputLayout", b"setBoxStrokeColor", b"(I)V", false)

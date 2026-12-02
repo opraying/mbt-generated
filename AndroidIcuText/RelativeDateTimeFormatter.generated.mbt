@@ -81,15 +81,7 @@ pub fn RelativeDateTimeFormatter::combine_date_and_time(self : RelativeDateTimeF
 let m_relative_date_time_formatter__format : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/RelativeDateTimeFormatter", b"format", b"(Landroid/icu/text/RelativeDateTimeFormatter$Direction;Landroid/icu/text/RelativeDateTimeFormatter$AbsoluteUnit;)Ljava/lang/String;", false)
 /// Docs: <https://developer.android.com/reference/android/icu/text/RelativeDateTimeFormatter#format(android.icu.text.RelativeDateTimeFormatter.Direction,%20android.icu.text.RelativeDateTimeFormatter.AbsoluteUnit)>
 pub fn[T0 : IsRelativeDateTimeFormatter_Direction, T1 : IsRelativeDateTimeFormatter_AbsoluteUnit] RelativeDateTimeFormatter::format(self : RelativeDateTimeFormatter, direction : T0, unit : T1) -> String? {
-  let args = m_relative_date_time_formatter__format.borrow_args(2)
-  let held0 = direction.as_relative_date_time_formatter_direction().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = unit.as_relative_date_time_formatter_absolute_unit().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_relative_date_time_formatter__format.invoke_string(self.0, args)
-  m_relative_date_time_formatter__format.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_relative_date_time_formatter__format.invoke_string_obj_obj(self.0, direction.as_relative_date_time_formatter_direction().as_jobject(), unit.as_relative_date_time_formatter_absolute_unit().as_jobject())
   value
 }
 
@@ -181,15 +173,7 @@ let m_relative_date_time_formatter__format_to_value : @JniRuntime.MemberCell = @
 /// Docs: <https://developer.android.com/reference/android/icu/text/RelativeDateTimeFormatter#formatToValue(android.icu.text.RelativeDateTimeFormatter.Direction,%20android.icu.text.RelativeDateTimeFormatter.AbsoluteUnit)>
 pub fn[T0 : IsRelativeDateTimeFormatter_Direction, T1 : IsRelativeDateTimeFormatter_AbsoluteUnit] RelativeDateTimeFormatter::format_to_value(self : RelativeDateTimeFormatter, direction : T0, unit : T1) -> RelativeDateTimeFormatter_FormattedRelativeDateTime? raise @JniRuntime.JniError {
   @JniRuntime.require_api(31)
-  let args = m_relative_date_time_formatter__format_to_value.borrow_args(2)
-  let held0 = direction.as_relative_date_time_formatter_direction().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = unit.as_relative_date_time_formatter_absolute_unit().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_relative_date_time_formatter__format_to_value.invoke_obj(self.0, args)
-  m_relative_date_time_formatter__format_to_value.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_relative_date_time_formatter__format_to_value.invoke_obj_obj_obj(self.0, direction.as_relative_date_time_formatter_direction().as_jobject(), unit.as_relative_date_time_formatter_absolute_unit().as_jobject())
   match value {
     None => None
     Some(obj) => Some(RelativeDateTimeFormatter_FormattedRelativeDateTime::from_jobject(obj))

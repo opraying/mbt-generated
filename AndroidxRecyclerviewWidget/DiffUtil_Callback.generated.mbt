@@ -85,11 +85,7 @@ let m_diff_util_callback__get_change_payload : @JniRuntime.MemberCell = @JniRunt
 /// When `#areItemsTheSame(int, int)` returns `true` for two items and `#areContentsTheSame(int, int)` returns false for them, DiffUtil calls this method to get a payload about the change.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/DiffUtil.Callback#getChangePayload(int,%20int)>
 pub fn DiffUtil_Callback::get_change_payload(self : DiffUtil_Callback, old_item_position : Int, new_item_position : Int) -> @JavaLang.Object? {
-  let args = m_diff_util_callback__get_change_payload.borrow_args(2)
-  args.set_i32(0, old_item_position)
-  args.set_i32(1, new_item_position)
-  let value = m_diff_util_callback__get_change_payload.invoke_obj(self.0, args)
-  m_diff_util_callback__get_change_payload.release_args()
+  let value = m_diff_util_callback__get_change_payload.invoke_obj_i32_i32(self.0, old_item_position, new_item_position)
   match value {
     None => None
     Some(obj) => Some(@JavaLang.Object::from_jobject(obj))

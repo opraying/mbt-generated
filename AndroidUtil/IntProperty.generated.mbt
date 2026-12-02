@@ -85,15 +85,7 @@ let m_int_property__set : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
 /// signature: (TT;Ljava/lang/Integer;)V
 /// Docs: <https://developer.android.com/reference/android/util/IntProperty#set(java.lang.Object,%20java.lang.Integer)>
 pub fn[T : @JniRuntime.JavaObject, W : @JavaLang.IsInteger] IntProperty::set(self : IntProperty[T], object : T, value : W) -> Unit {
-  let args = m_int_property__set.borrow_args(2)
-  let held0 = object.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = value.as_integer().as_jobject()
-  args.set_obj(1, held1)
-  m_int_property__set.invoke_void(self.0, args)
-  m_int_property__set.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_int_property__set.invoke_void_obj_obj(self.0, object.as_jobject(), value.as_integer().as_jobject())
 }
 
 let m_int_property__set_value : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/util/IntProperty", b"setValue", b"(Ljava/lang/Object;I)V", false)
@@ -101,13 +93,7 @@ let m_int_property__set_value : @JniRuntime.MemberCell = @JniRuntime.MemberCell:
 /// signature: (TT;I)V
 /// Docs: <https://developer.android.com/reference/android/util/IntProperty#setValue(java.lang.Object,%20int)>
 pub fn[T : @JniRuntime.JavaObject] IntProperty::set_value(self : IntProperty[T], object : T, value : Int) -> Unit {
-  let args = m_int_property__set_value.borrow_args(2)
-  let held0 = object.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, value)
-  m_int_property__set_value.invoke_void(self.0, args)
-  m_int_property__set_value.release_args()
-  @JniRuntime.keepalive(held0)
+  m_int_property__set_value.invoke_void_obj_i32(self.0, object.as_jobject(), value)
 }
 
 pub fn[W : @JniRuntime.JavaObject, T] IntProperty::cast(obj : W) -> IntProperty[T]? {

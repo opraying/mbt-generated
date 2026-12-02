@@ -136,15 +136,7 @@ pub fn NavigationBarPresenter::id(self : NavigationBarPresenter) -> Int {
 let m_navigation_bar_presenter__init_for_menu : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/navigation/NavigationBarPresenter", b"initForMenu", b"(Landroid/content/Context;Landroidx/appcompat/view/menu/MenuBuilder;)V", false)
 /// Docs: <https://developer.android.com/reference/com/google/android/material/navigation/NavigationBarPresenter#initForMenu(android.content.Context,%20androidx.appcompat.view.menu.MenuBuilder)>
 pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidxAppcompatViewMenu.IsMenuBuilder] NavigationBarPresenter::init_for_menu(self : NavigationBarPresenter, context : T0, menu : T1) -> Unit {
-  let args = m_navigation_bar_presenter__init_for_menu.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = menu.as_menu_builder().as_jobject()
-  args.set_obj(1, held1)
-  m_navigation_bar_presenter__init_for_menu.invoke_void(self.0, args)
-  m_navigation_bar_presenter__init_for_menu.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_navigation_bar_presenter__init_for_menu.invoke_void_obj_obj(self.0, context.as_context().as_jobject(), menu.as_menu_builder().as_jobject())
 }
 
 let m_navigation_bar_presenter__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/navigation/NavigationBarPresenter", b"<init>", b"()V", false)

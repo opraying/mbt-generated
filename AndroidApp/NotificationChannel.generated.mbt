@@ -473,15 +473,7 @@ let m_notification_channel__set_sound : @JniRuntime.MemberCell = @JniRuntime.Mem
 /// Sets the sound that should be played for notifications posted to this channel and its audio attributes.
 /// Docs: <https://developer.android.com/reference/android/app/NotificationChannel#setSound(android.net.Uri,%20android.media.AudioAttributes)>
 pub fn[T0 : @AndroidNet.IsUri, T1 : @AndroidMedia.IsAudioAttributes] NotificationChannel::set_sound(self : NotificationChannel, sound : T0, audio_attributes : T1) -> Unit {
-  let args = m_notification_channel__set_sound.borrow_args(2)
-  let held0 = sound.as_uri().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = audio_attributes.as_audio_attributes().as_jobject()
-  args.set_obj(1, held1)
-  m_notification_channel__set_sound.invoke_void(self.0, args)
-  m_notification_channel__set_sound.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_notification_channel__set_sound.invoke_void_obj_obj(self.0, sound.as_uri().as_jobject(), audio_attributes.as_audio_attributes().as_jobject())
 }
 
 let m_notification_channel__set_vibration_effect : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/NotificationChannel", b"setVibrationEffect", b"(Landroid/os/VibrationEffect;)V", false)
@@ -571,13 +563,7 @@ pub fn NotificationChannel::vibration_pattern(self : NotificationChannel) -> @Jn
 let m_notification_channel__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/NotificationChannel", b"writeToParcel", b"(Landroid/os/Parcel;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/app/NotificationChannel#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] NotificationChannel::write_to_parcel(self : NotificationChannel, dest : T, flags : Int) -> Unit {
-  let args = m_notification_channel__write_to_parcel.borrow_args(2)
-  let held0 = dest.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_notification_channel__write_to_parcel.invoke_void(self.0, args)
-  m_notification_channel__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_notification_channel__write_to_parcel.invoke_void_obj_i32(self.0, dest.as_parcel().as_jobject(), flags)
 }
 
 pub fn[T : @JniRuntime.JavaObject] NotificationChannel::cast(obj : T) -> NotificationChannel? {

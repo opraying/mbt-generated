@@ -217,11 +217,7 @@ pub fn[T : @JavaLang.IsObject] SpannableString::set_span(self : SpannableString,
 let m_spannable_string__sub_sequence : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/text/SpannableString", b"subSequence", b"(II)Ljava/lang/CharSequence;", false)
 /// Docs: <https://developer.android.com/reference/android/text/SpannableString#subSequence(int,%20int)>
 pub fn SpannableString::sub_sequence(self : SpannableString, start : Int, end : Int) -> @JavaLang.CharSequence? {
-  let args = m_spannable_string__sub_sequence.borrow_args(2)
-  args.set_i32(0, start)
-  args.set_i32(1, end)
-  let value = m_spannable_string__sub_sequence.invoke_obj(self.0, args)
-  m_spannable_string__sub_sequence.release_args()
+  let value = m_spannable_string__sub_sequence.invoke_obj_i32_i32(self.0, start, end)
   match value {
     None => None
     Some(obj) => Some(@JavaLang.CharSequence::from_jobject(obj))

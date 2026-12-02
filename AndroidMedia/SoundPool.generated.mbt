@@ -94,13 +94,7 @@ let m_sound_pool__load_asset_file_descriptor_int : @JniRuntime.MemberCell = @Jni
 /// Load the sound from an asset file descriptor.
 /// Docs: <https://developer.android.com/reference/android/media/SoundPool#load(android.content.res.AssetFileDescriptor,%20int)>
 pub fn[T : @AndroidContentRes.IsAssetFileDescriptor] SoundPool::load_asset_file_descriptor_int(self : SoundPool, afd : T, priority : Int) -> Int {
-  let args = m_sound_pool__load_asset_file_descriptor_int.borrow_args(2)
-  let held0 = afd.as_asset_file_descriptor().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, priority)
-  let value = m_sound_pool__load_asset_file_descriptor_int.invoke_i32(self.0, args)
-  m_sound_pool__load_asset_file_descriptor_int.release_args()
-  @JniRuntime.keepalive(held0)
+  let value = m_sound_pool__load_asset_file_descriptor_int.invoke_i32_obj_i32(self.0, afd.as_asset_file_descriptor().as_jobject(), priority)
   value
 }
 
@@ -195,11 +189,7 @@ let m_sound_pool__set_loop : @JniRuntime.MemberCell = @JniRuntime.MemberCell::ma
 /// Set loop mode. Change the loop mode.
 /// Docs: <https://developer.android.com/reference/android/media/SoundPool#setLoop(int,%20int)>
 pub fn SoundPool::set_loop(self : SoundPool, stream_id : Int, loop_ : Int) -> Unit {
-  let args = m_sound_pool__set_loop.borrow_args(2)
-  args.set_i32(0, stream_id)
-  args.set_i32(1, loop_)
-  m_sound_pool__set_loop.invoke_void(self.0, args)
-  m_sound_pool__set_loop.release_args()
+  m_sound_pool__set_loop.invoke_void_i32_i32(self.0, stream_id, loop_)
 }
 
 let m_sound_pool__set_on_load_complete_listener : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/SoundPool", b"setOnLoadCompleteListener", b"(Landroid/media/SoundPool$OnLoadCompleteListener;)V", false)
@@ -213,22 +203,14 @@ let m_sound_pool__set_priority : @JniRuntime.MemberCell = @JniRuntime.MemberCell
 /// Change stream priority.
 /// Docs: <https://developer.android.com/reference/android/media/SoundPool#setPriority(int,%20int)>
 pub fn SoundPool::set_priority(self : SoundPool, stream_id : Int, priority : Int) -> Unit {
-  let args = m_sound_pool__set_priority.borrow_args(2)
-  args.set_i32(0, stream_id)
-  args.set_i32(1, priority)
-  m_sound_pool__set_priority.invoke_void(self.0, args)
-  m_sound_pool__set_priority.release_args()
+  m_sound_pool__set_priority.invoke_void_i32_i32(self.0, stream_id, priority)
 }
 
 let m_sound_pool__set_rate : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/SoundPool", b"setRate", b"(IF)V", false)
 /// Change playback rate.
 /// Docs: <https://developer.android.com/reference/android/media/SoundPool#setRate(int,%20float)>
 pub fn SoundPool::set_rate(self : SoundPool, stream_id : Int, rate : Float) -> Unit {
-  let args = m_sound_pool__set_rate.borrow_args(2)
-  args.set_i32(0, stream_id)
-  args.set_f32(1, rate)
-  m_sound_pool__set_rate.invoke_void(self.0, args)
-  m_sound_pool__set_rate.release_args()
+  m_sound_pool__set_rate.invoke_void_i32_f32(self.0, stream_id, rate)
 }
 
 let m_sound_pool__set_volume : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/SoundPool", b"setVolume", b"(IFF)V", false)

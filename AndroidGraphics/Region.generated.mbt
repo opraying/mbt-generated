@@ -441,11 +441,7 @@ let m_region__translate : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
 /// Translate the region by [dx, dy].
 /// Docs: <https://developer.android.com/reference/android/graphics/Region#translate(int,%20int)>
 pub fn Region::translate(self : Region, dx : Int, dy : Int) -> Unit {
-  let args = m_region__translate.borrow_args(2)
-  args.set_i32(0, dx)
-  args.set_i32(1, dy)
-  m_region__translate.invoke_void(self.0, args)
-  m_region__translate.release_args()
+  m_region__translate.invoke_void_i32_i32(self.0, dx, dy)
 }
 
 let m_region__translate_region : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Region", b"translate", b"(IILandroid/graphics/Region;)V", false)
@@ -473,13 +469,7 @@ let m_region__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell:
 /// Write the region and its pixels to the parcel.
 /// Docs: <https://developer.android.com/reference/android/graphics/Region#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] Region::write_to_parcel(self : Region, p : T, flags : Int) -> Unit {
-  let args = m_region__write_to_parcel.borrow_args(2)
-  let held0 = p.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_region__write_to_parcel.invoke_void(self.0, args)
-  m_region__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_region__write_to_parcel.invoke_void_obj_i32(self.0, p.as_parcel().as_jobject(), flags)
 }
 
 pub fn[T : @JniRuntime.JavaObject] Region::cast(obj : T) -> Region? {

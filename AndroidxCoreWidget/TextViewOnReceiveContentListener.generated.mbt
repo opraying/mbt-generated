@@ -79,15 +79,7 @@ pub fn TextViewOnReceiveContentListener::new() -> TextViewOnReceiveContentListen
 let m_text_view_on_receive_content_listener__on_receive_content : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/core/widget/TextViewOnReceiveContentListener", b"onReceiveContent", b"(Landroid/view/View;Landroidx/core/view/ContentInfoCompat;)Landroidx/core/view/ContentInfoCompat;", false)
 /// Docs: <https://developer.android.com/reference/androidx/core/widget/TextViewOnReceiveContentListener#onReceiveContent(android.view.View,%20androidx.core.view.ContentInfoCompat)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidxCoreView.IsContentInfoCompat] TextViewOnReceiveContentListener::on_receive_content(self : TextViewOnReceiveContentListener, view : T0, payload : T1) -> @AndroidxCoreView.ContentInfoCompat? {
-  let args = m_text_view_on_receive_content_listener__on_receive_content.borrow_args(2)
-  let held0 = view.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = payload.as_content_info_compat().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_text_view_on_receive_content_listener__on_receive_content.invoke_obj(self.0, args)
-  m_text_view_on_receive_content_listener__on_receive_content.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_text_view_on_receive_content_listener__on_receive_content.invoke_obj_obj_obj(self.0, view.as_view().as_jobject(), payload.as_content_info_compat().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@AndroidxCoreView.ContentInfoCompat::from_jobject(obj))

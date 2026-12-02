@@ -206,13 +206,7 @@ let m_long_buffer__get_int_array_long : @JniRuntime.MemberCell = @JniRuntime.Mem
 /// Docs: <https://developer.android.com/reference/java/nio/LongBuffer#get(int,%20long[])>
 pub fn LongBuffer::get_int_array_long(self : LongBuffer, index : Int, dst : @JniRuntime.JLongArray) -> LongBuffer? raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_long_buffer__get_int_array_long.borrow_args(2)
-  args.set_i32(0, index)
-  let held1 = dst.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_long_buffer__get_int_array_long.invoke_obj(self.0, args)
-  m_long_buffer__get_int_array_long.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_long_buffer__get_int_array_long.invoke_obj_i32_obj(self.0, index, dst.as_jobject())
   match value {
     None => None
     Some(obj) => Some(LongBuffer::from_jobject(obj))
@@ -360,13 +354,7 @@ let m_long_buffer__put_int_array_long : @JniRuntime.MemberCell = @JniRuntime.Mem
 /// Docs: <https://developer.android.com/reference/java/nio/LongBuffer#put(int,%20long[])>
 pub fn LongBuffer::put_int_array_long(self : LongBuffer, index : Int, src : @JniRuntime.JLongArray) -> LongBuffer? raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_long_buffer__put_int_array_long.borrow_args(2)
-  args.set_i32(0, index)
-  let held1 = src.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_long_buffer__put_int_array_long.invoke_obj(self.0, args)
-  m_long_buffer__put_int_array_long.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_long_buffer__put_int_array_long.invoke_obj_i32_obj(self.0, index, src.as_jobject())
   match value {
     None => None
     Some(obj) => Some(LongBuffer::from_jobject(obj))
@@ -481,11 +469,7 @@ let m_long_buffer__slice_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCe
 /// Docs: <https://developer.android.com/reference/java/nio/LongBuffer#slice(int,%20int)>
 pub fn LongBuffer::slice_int_int(self : LongBuffer, arg0 : Int, arg1 : Int) -> LongBuffer? raise @JniRuntime.JniError {
   @JniRuntime.require_api(34)
-  let args = m_long_buffer__slice_int_int.borrow_args(2)
-  args.set_i32(0, arg0)
-  args.set_i32(1, arg1)
-  let value = m_long_buffer__slice_int_int.invoke_obj(self.0, args)
-  m_long_buffer__slice_int_int.release_args()
+  let value = m_long_buffer__slice_int_int.invoke_obj_i32_i32(self.0, arg0, arg1)
   match value {
     None => None
     Some(obj) => Some(LongBuffer::from_jobject(obj))

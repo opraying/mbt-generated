@@ -133,15 +133,7 @@ pub fn[T0 : @AndroidView.IsView, T2 : @AndroidView.IsViewGroup_LayoutParams] Hor
 let m_horizontal_scroll_view__add_view_layout_params_void : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/HorizontalScrollView", b"addView", b"(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/HorizontalScrollView#addView(android.view.View,%20android.view.ViewGroup.LayoutParams)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsViewGroup_LayoutParams] HorizontalScrollView::add_view_layout_params_void(self : HorizontalScrollView, child : T0, params : T1) -> Unit {
-  let args = m_horizontal_scroll_view__add_view_layout_params_void.borrow_args(2)
-  let held0 = child.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = params.as_view_group_layout_params().as_jobject()
-  args.set_obj(1, held1)
-  m_horizontal_scroll_view__add_view_layout_params_void.invoke_void(self.0, args)
-  m_horizontal_scroll_view__add_view_layout_params_void.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_horizontal_scroll_view__add_view_layout_params_void.invoke_void_obj_obj(self.0, child.as_view().as_jobject(), params.as_view_group_layout_params().as_jobject())
 }
 
 let m_horizontal_scroll_view__add_view_ret_void : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/HorizontalScrollView", b"addView", b"(Landroid/view/View;)V", false)
@@ -153,13 +145,7 @@ pub fn[T : @AndroidView.IsView] HorizontalScrollView::add_view_ret_void(self : H
 let m_horizontal_scroll_view__add_view_ret_void_void : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/HorizontalScrollView", b"addView", b"(Landroid/view/View;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/HorizontalScrollView#addView(android.view.View,%20int)>
 pub fn[T : @AndroidView.IsView] HorizontalScrollView::add_view_ret_void_void(self : HorizontalScrollView, child : T, index : Int) -> Unit {
-  let args = m_horizontal_scroll_view__add_view_ret_void_void.borrow_args(2)
-  let held0 = child.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, index)
-  m_horizontal_scroll_view__add_view_ret_void_void.invoke_void(self.0, args)
-  m_horizontal_scroll_view__add_view_ret_void_void.release_args()
-  @JniRuntime.keepalive(held0)
+  m_horizontal_scroll_view__add_view_ret_void_void.invoke_void_obj_i32(self.0, child.as_view().as_jobject(), index)
 }
 
 let m_horizontal_scroll_view__arrow_scroll : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/HorizontalScrollView", b"arrowScroll", b"(I)Z", false)
@@ -280,14 +266,7 @@ pub fn HorizontalScrollView::max_scroll_amount(self : HorizontalScrollView) -> I
 let m_horizontal_scroll_view__measure_child : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/HorizontalScrollView", b"measureChild", b"(Landroid/view/View;II)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/HorizontalScrollView#measureChild(android.view.View,%20int,%20int)>
 pub fn[T : @AndroidView.IsView] HorizontalScrollView::measure_child(self : HorizontalScrollView, child : T, parent_width_measure_spec : Int, parent_height_measure_spec : Int) -> Unit {
-  let args = m_horizontal_scroll_view__measure_child.borrow_args(3)
-  let held0 = child.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, parent_width_measure_spec)
-  args.set_i32(2, parent_height_measure_spec)
-  m_horizontal_scroll_view__measure_child.invoke_void(self.0, args)
-  m_horizontal_scroll_view__measure_child.release_args()
-  @JniRuntime.keepalive(held0)
+  m_horizontal_scroll_view__measure_child.invoke_void_obj_i32_i32(self.0, child.as_view().as_jobject(), parent_width_measure_spec, parent_height_measure_spec)
 }
 
 let m_horizontal_scroll_view__measure_child_with_margins : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/HorizontalScrollView", b"measureChildWithMargins", b"(Landroid/view/View;IIII)V", false)
@@ -414,11 +393,7 @@ pub fn HorizontalScrollView::on_layout(self : HorizontalScrollView, changed : Bo
 let m_horizontal_scroll_view__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/HorizontalScrollView", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/HorizontalScrollView#onMeasure(int,%20int)>
 pub fn HorizontalScrollView::on_measure(self : HorizontalScrollView, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_horizontal_scroll_view__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_horizontal_scroll_view__on_measure.invoke_void(self.0, args)
-  m_horizontal_scroll_view__on_measure.release_args()
+  m_horizontal_scroll_view__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_horizontal_scroll_view__on_over_scrolled : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/HorizontalScrollView", b"onOverScrolled", b"(IIZZ)V", false)
@@ -466,13 +441,7 @@ pub fn HorizontalScrollView::on_save_instance_state(self : HorizontalScrollView)
 let m_horizontal_scroll_view__on_size_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/HorizontalScrollView", b"onSizeChanged", b"(IIII)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/HorizontalScrollView#onSizeChanged(int,%20int,%20int,%20int)>
 pub fn HorizontalScrollView::on_size_changed(self : HorizontalScrollView, w : Int, h : Int, oldw : Int, oldh : Int) -> Unit {
-  let args = m_horizontal_scroll_view__on_size_changed.borrow_args(4)
-  args.set_i32(0, w)
-  args.set_i32(1, h)
-  args.set_i32(2, oldw)
-  args.set_i32(3, oldh)
-  m_horizontal_scroll_view__on_size_changed.invoke_void(self.0, args)
-  m_horizontal_scroll_view__on_size_changed.release_args()
+  m_horizontal_scroll_view__on_size_changed.invoke_void_i32_i32_i32_i32(self.0, w, h, oldw, oldh)
 }
 
 let m_horizontal_scroll_view__on_touch_event : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/HorizontalScrollView", b"onTouchEvent", b"(Landroid/view/MotionEvent;)Z", false)
@@ -493,15 +462,7 @@ pub fn HorizontalScrollView::page_scroll(self : HorizontalScrollView, direction 
 let m_horizontal_scroll_view__request_child_focus : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/HorizontalScrollView", b"requestChildFocus", b"(Landroid/view/View;Landroid/view/View;)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/HorizontalScrollView#requestChildFocus(android.view.View,%20android.view.View)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsView] HorizontalScrollView::request_child_focus(self : HorizontalScrollView, child : T0, focused : T1) -> Unit {
-  let args = m_horizontal_scroll_view__request_child_focus.borrow_args(2)
-  let held0 = child.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = focused.as_view().as_jobject()
-  args.set_obj(1, held1)
-  m_horizontal_scroll_view__request_child_focus.invoke_void(self.0, args)
-  m_horizontal_scroll_view__request_child_focus.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_horizontal_scroll_view__request_child_focus.invoke_void_obj_obj(self.0, child.as_view().as_jobject(), focused.as_view().as_jobject())
 }
 
 let m_horizontal_scroll_view__request_child_rectangle_on_screen : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/HorizontalScrollView", b"requestChildRectangleOnScreen", b"(Landroid/view/View;Landroid/graphics/Rect;Z)Z", false)
@@ -556,11 +517,7 @@ let m_horizontal_scroll_view__scroll_to : @JniRuntime.MemberCell = @JniRuntime.M
 /// This version also clamps the scrolling to the bounds of our child.
 /// Docs: <https://developer.android.com/reference/android/widget/HorizontalScrollView#scrollTo(int,%20int)>
 pub fn HorizontalScrollView::scroll_to(self : HorizontalScrollView, x : Int, y : Int) -> Unit {
-  let args = m_horizontal_scroll_view__scroll_to.borrow_args(2)
-  args.set_i32(0, x)
-  args.set_i32(1, y)
-  m_horizontal_scroll_view__scroll_to.invoke_void(self.0, args)
-  m_horizontal_scroll_view__scroll_to.release_args()
+  m_horizontal_scroll_view__scroll_to.invoke_void_i32_i32(self.0, x, y)
 }
 
 let m_horizontal_scroll_view__set_edge_effect_color : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/HorizontalScrollView", b"setEdgeEffectColor", b"(I)V", false)
@@ -624,22 +581,14 @@ let m_horizontal_scroll_view__smooth_scroll_by : @JniRuntime.MemberCell = @JniRu
 /// Like `View#scrollBy`, but scroll smoothly instead of immediately.
 /// Docs: <https://developer.android.com/reference/android/widget/HorizontalScrollView#smoothScrollBy(int,%20int)>
 pub fn HorizontalScrollView::smooth_scroll_by(self : HorizontalScrollView, dx : Int, dy : Int) -> Unit {
-  let args = m_horizontal_scroll_view__smooth_scroll_by.borrow_args(2)
-  args.set_i32(0, dx)
-  args.set_i32(1, dy)
-  m_horizontal_scroll_view__smooth_scroll_by.invoke_void(self.0, args)
-  m_horizontal_scroll_view__smooth_scroll_by.release_args()
+  m_horizontal_scroll_view__smooth_scroll_by.invoke_void_i32_i32(self.0, dx, dy)
 }
 
 let m_horizontal_scroll_view__smooth_scroll_to : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/HorizontalScrollView", b"smoothScrollTo", b"(II)V", false)
 /// Like `#scrollTo`, but scroll smoothly instead of immediately.
 /// Docs: <https://developer.android.com/reference/android/widget/HorizontalScrollView#smoothScrollTo(int,%20int)>
 pub fn HorizontalScrollView::smooth_scroll_to(self : HorizontalScrollView, x : Int, y : Int) -> Unit {
-  let args = m_horizontal_scroll_view__smooth_scroll_to.borrow_args(2)
-  args.set_i32(0, x)
-  args.set_i32(1, y)
-  m_horizontal_scroll_view__smooth_scroll_to.invoke_void(self.0, args)
-  m_horizontal_scroll_view__smooth_scroll_to.release_args()
+  m_horizontal_scroll_view__smooth_scroll_to.invoke_void_i32_i32(self.0, x, y)
 }
 
 pub fn[T : @JniRuntime.JavaObject] HorizontalScrollView::cast(obj : T) -> HorizontalScrollView? {

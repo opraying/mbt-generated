@@ -111,11 +111,7 @@ let m_interpolator__reset_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell:
 /// Reset the Interpolator to have the specified number of values and keyFrames.
 /// Docs: <https://developer.android.com/reference/android/graphics/Interpolator#reset(int,%20int)>
 pub fn Interpolator::reset_int(self : Interpolator, value_count : Int, frame_count : Int) -> Unit {
-  let args = m_interpolator__reset_int.borrow_args(2)
-  args.set_i32(0, value_count)
-  args.set_i32(1, frame_count)
-  m_interpolator__reset_int.invoke_void(self.0, args)
-  m_interpolator__reset_int.release_args()
+  m_interpolator__reset_int.invoke_void_i32_i32(self.0, value_count, frame_count)
 }
 
 let m_interpolator__set_key_frame : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Interpolator", b"setKeyFrame", b"(II[F)V", false)
@@ -175,13 +171,7 @@ let m_interpolator__time_to_values_int_array_float : @JniRuntime.MemberCell = @J
 /// Given a millisecond time value (msec), return the interpolated values and return whether the specified time was within the range of key times (NORMAL), was before the first key time
 /// Docs: <https://developer.android.com/reference/android/graphics/Interpolator#timeToValues(int,%20float[])>
 pub fn Interpolator::time_to_values_int_array_float(self : Interpolator, msec : Int, values : @JniRuntime.JFloatArray) -> Interpolator_Result? {
-  let args = m_interpolator__time_to_values_int_array_float.borrow_args(2)
-  args.set_i32(0, msec)
-  let held1 = values.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_interpolator__time_to_values_int_array_float.invoke_obj(self.0, args)
-  m_interpolator__time_to_values_int_array_float.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_interpolator__time_to_values_int_array_float.invoke_obj_i32_obj(self.0, msec, values.as_jobject())
   match value {
     None => None
     Some(obj) => Some(Interpolator_Result::from_jobject(obj))

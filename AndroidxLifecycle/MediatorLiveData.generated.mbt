@@ -73,15 +73,7 @@ let m_mediator_live_data__add_source : @JniRuntime.MemberCell = @JniRuntime.Memb
 /// signature: <S:Ljava/lang/Object;>(Landroidx/lifecycle/LiveData<TS;>;Landroidx/lifecycle/Observer<-TS;>;)V
 /// Docs: <https://developer.android.com/reference/androidx/lifecycle/MediatorLiveData#addSource(androidx.lifecycle.LiveData,%20androidx.lifecycle.Observer)>
 pub fn[T, T0 : IsLiveData, T1 : IsObserver] MediatorLiveData::add_source(self : MediatorLiveData[T], source : T0, on_changed : T1) -> Unit {
-  let args = m_mediator_live_data__add_source.borrow_args(2)
-  let held0 = source.as_live_data().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = on_changed.as_observer().as_jobject()
-  args.set_obj(1, held1)
-  m_mediator_live_data__add_source.invoke_void(self.0, args)
-  m_mediator_live_data__add_source.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_mediator_live_data__add_source.invoke_void_obj_obj(self.0, source.as_live_data().as_jobject(), on_changed.as_observer().as_jobject())
 }
 
 let m_mediator_live_data__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/lifecycle/MediatorLiveData", b"<init>", b"()V", false)

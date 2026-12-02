@@ -377,11 +377,7 @@ let m_bidi__create_line_bidi : @JniRuntime.MemberCell = @JniRuntime.MemberCell::
 /// Docs: <https://developer.android.com/reference/android/icu/text/Bidi#createLineBidi(int,%20int)>
 pub fn Bidi::create_line_bidi(self : Bidi, line_start : Int, line_limit : Int) -> Bidi? raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_bidi__create_line_bidi.borrow_args(2)
-  args.set_i32(0, line_start)
-  args.set_i32(1, line_limit)
-  let value = m_bidi__create_line_bidi.invoke_obj(self.0, args)
-  m_bidi__create_line_bidi.release_args()
+  let value = m_bidi__create_line_bidi.invoke_obj_i32_i32(self.0, line_start, line_limit)
   match value {
     None => None
     Some(obj) => Some(Bidi::from_jobject(obj))
@@ -1019,11 +1015,7 @@ let m_bidi__set_line : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"a
 /// Docs: <https://developer.android.com/reference/android/icu/text/Bidi#setLine(int,%20int)>
 pub fn Bidi::set_line(self : Bidi, start : Int, limit : Int) -> Bidi? raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_bidi__set_line.borrow_args(2)
-  args.set_i32(0, start)
-  args.set_i32(1, limit)
-  let value = m_bidi__set_line.invoke_obj(self.0, args)
-  m_bidi__set_line.release_args()
+  let value = m_bidi__set_line.invoke_obj_i32_i32(self.0, start, limit)
   match value {
     None => None
     Some(obj) => Some(Bidi::from_jobject(obj))

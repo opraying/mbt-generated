@@ -61,11 +61,7 @@ let m_picture__begin_recording : @JniRuntime.MemberCell = @JniRuntime.MemberCell
 /// To record a picture, call beginRecording() and then draw into the Canvas that is returned.
 /// Docs: <https://developer.android.com/reference/android/graphics/Picture#beginRecording(int,%20int)>
 pub fn Picture::begin_recording(self : Picture, width : Int, height : Int) -> Canvas {
-  let args = m_picture__begin_recording.borrow_args(2)
-  args.set_i32(0, width)
-  args.set_i32(1, height)
-  let value = m_picture__begin_recording.invoke_obj(self.0, args)
-  m_picture__begin_recording.release_args()
+  let value = m_picture__begin_recording.invoke_obj_i32_i32(self.0, width, height)
   match value {
     None => {
       @JniRuntime.abort_null()

@@ -300,21 +300,13 @@ pub fn[T : @AndroidView.IsView] FragmentContainerView::remove_view_in_layout(sel
 let m_fragment_container_view__remove_views : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/fragment/app/FragmentContainerView", b"removeViews", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/fragment/app/FragmentContainerView#removeViews(int,%20int)>
 pub fn FragmentContainerView::remove_views(self : FragmentContainerView, start : Int, count : Int) -> Unit {
-  let args = m_fragment_container_view__remove_views.borrow_args(2)
-  args.set_i32(0, start)
-  args.set_i32(1, count)
-  m_fragment_container_view__remove_views.invoke_void(self.0, args)
-  m_fragment_container_view__remove_views.release_args()
+  m_fragment_container_view__remove_views.invoke_void_i32_i32(self.0, start, count)
 }
 
 let m_fragment_container_view__remove_views_in_layout : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/fragment/app/FragmentContainerView", b"removeViewsInLayout", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/fragment/app/FragmentContainerView#removeViewsInLayout(int,%20int)>
 pub fn FragmentContainerView::remove_views_in_layout(self : FragmentContainerView, start : Int, count : Int) -> Unit {
-  let args = m_fragment_container_view__remove_views_in_layout.borrow_args(2)
-  args.set_i32(0, start)
-  args.set_i32(1, count)
-  m_fragment_container_view__remove_views_in_layout.invoke_void(self.0, args)
-  m_fragment_container_view__remove_views_in_layout.release_args()
+  m_fragment_container_view__remove_views_in_layout.invoke_void_i32_i32(self.0, start, count)
 }
 
 let m_fragment_container_view__set_draw_disappearing_views_last : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/fragment/app/FragmentContainerView", b"setDrawDisappearingViewsLast", b"(Z)V", false)

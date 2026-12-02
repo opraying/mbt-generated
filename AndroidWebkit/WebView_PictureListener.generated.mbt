@@ -61,18 +61,11 @@ let m_web_view_picture_listener__on_new_picture : @JniRuntime.MemberCell = @JniR
 /// Used to provide notification that the WebView's picture has changed.
 /// Docs: <https://developer.android.com/reference/android/webkit/WebView.PictureListener#onNewPicture(android.webkit.WebView,%20android.graphics.Picture)>
 pub fn[T0 : IsWebView, T1 : @AndroidGraphics.IsPicture] WebView_PictureListener::on_new_picture(self : WebView_PictureListener, view : T0, picture : T1?) -> Unit {
-  let args = m_web_view_picture_listener__on_new_picture.borrow_args(2)
-  let held0 = view.as_web_view().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match picture {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_picture().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_web_view_picture_listener__on_new_picture.invoke_void(self.0, args)
-  m_web_view_picture_listener__on_new_picture.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_web_view_picture_listener__on_new_picture.invoke_void_obj_obj(self.0, view.as_web_view().as_jobject(), held1)
 }
 
 pub fn[T : @JniRuntime.JavaObject] WebView_PictureListener::cast(obj : T) -> WebView_PictureListener? {

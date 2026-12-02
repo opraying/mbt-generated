@@ -109,11 +109,7 @@ let m_bit_set__clear_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::
 /// Sets the bits from the specified `fromIndex` (inclusive) to the specified `toIndex` (exclusive) to `false`.
 /// Docs: <https://developer.android.com/reference/java/util/BitSet#clear(int,%20int)>
 pub fn BitSet::clear_int_int(self : BitSet, from_index : Int, to_index : Int) -> Unit {
-  let args = m_bit_set__clear_int_int.borrow_args(2)
-  args.set_i32(0, from_index)
-  args.set_i32(1, to_index)
-  m_bit_set__clear_int_int.invoke_void(self.0, args)
-  m_bit_set__clear_int_int.release_args()
+  m_bit_set__clear_int_int.invoke_void_i32_i32(self.0, from_index, to_index)
 }
 
 let m_bit_set__clone : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/util/BitSet", b"clone", b"()Ljava/lang/Object;", false)
@@ -146,11 +142,7 @@ let m_bit_set__flip_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
 /// Sets each bit from the specified `fromIndex` (inclusive) to the specified `toIndex` (exclusive) to the complement of its current value.
 /// Docs: <https://developer.android.com/reference/java/util/BitSet#flip(int,%20int)>
 pub fn BitSet::flip_int(self : BitSet, from_index : Int, to_index : Int) -> Unit {
-  let args = m_bit_set__flip_int.borrow_args(2)
-  args.set_i32(0, from_index)
-  args.set_i32(1, to_index)
-  m_bit_set__flip_int.invoke_void(self.0, args)
-  m_bit_set__flip_int.release_args()
+  m_bit_set__flip_int.invoke_void_i32_i32(self.0, from_index, to_index)
 }
 
 let m_bit_set__get : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/util/BitSet", b"get", b"(I)Z", false)
@@ -165,11 +157,7 @@ let m_bit_set__get_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b
 /// Returns a new `BitSet` composed of bits from this `BitSet` from `fromIndex` (inclusive) to `toIndex` (exclusive).
 /// Docs: <https://developer.android.com/reference/java/util/BitSet#get(int,%20int)>
 pub fn BitSet::get_int(self : BitSet, from_index : Int, to_index : Int) -> BitSet? {
-  let args = m_bit_set__get_int.borrow_args(2)
-  args.set_i32(0, from_index)
-  args.set_i32(1, to_index)
-  let value = m_bit_set__get_int.invoke_obj(self.0, args)
-  m_bit_set__get_int.release_args()
+  let value = m_bit_set__get_int.invoke_obj_i32_i32(self.0, from_index, to_index)
   match value {
     None => None
     Some(obj) => Some(BitSet::from_jobject(obj))
@@ -297,11 +285,7 @@ let m_bit_set__set_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b
 /// Sets the bits from the specified `fromIndex` (inclusive) to the specified `toIndex` (exclusive) to `true`.
 /// Docs: <https://developer.android.com/reference/java/util/BitSet#set(int,%20int)>
 pub fn BitSet::set_int(self : BitSet, from_index : Int, to_index : Int) -> Unit {
-  let args = m_bit_set__set_int.borrow_args(2)
-  args.set_i32(0, from_index)
-  args.set_i32(1, to_index)
-  m_bit_set__set_int.invoke_void(self.0, args)
-  m_bit_set__set_int.release_args()
+  m_bit_set__set_int.invoke_void_i32_i32(self.0, from_index, to_index)
 }
 
 let m_bit_set__set_int_bool : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/util/BitSet", b"set", b"(IIZ)V", false)

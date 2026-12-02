@@ -170,15 +170,7 @@ pub fn[T : IsPrivateKey] Signature::init_sign(self : Signature, private_key : T)
 let m_signature__init_sign_secure_random : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/security/Signature", b"initSign", b"(Ljava/security/PrivateKey;Ljava/security/SecureRandom;)V", false)
 /// Docs: <https://developer.android.com/reference/java/security/Signature#initSign(java.security.PrivateKey,%20java.security.SecureRandom)>
 pub fn[T0 : IsPrivateKey, T1 : IsSecureRandom] Signature::init_sign_secure_random(self : Signature, private_key : T0, random : T1) -> Unit raise @JniRuntime.JniError {
-  let args = m_signature__init_sign_secure_random.borrow_args(2)
-  let held0 = private_key.as_private_key().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = random.as_secure_random().as_jobject()
-  args.set_obj(1, held1)
-  m_signature__init_sign_secure_random.invoke_void(self.0, args)
-  m_signature__init_sign_secure_random.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_signature__init_sign_secure_random.invoke_void_obj_obj(self.0, private_key.as_private_key().as_jobject(), random.as_secure_random().as_jobject())
   @JniRuntime.check_jni()
 }
 
@@ -303,14 +295,7 @@ pub fn Signature::update_array_byte(self : Signature, data : @JniRuntime.JByteAr
 let m_signature__update_array_byte_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/security/Signature", b"update", b"([BII)V", false)
 /// Docs: <https://developer.android.com/reference/java/security/Signature#update(byte[],%20int,%20int)>
 pub fn Signature::update_array_byte_int_int(self : Signature, data : @JniRuntime.JByteArray, off : Int, len : Int) -> Unit raise @JniRuntime.JniError {
-  let args = m_signature__update_array_byte_int_int.borrow_args(3)
-  let held0 = data.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, off)
-  args.set_i32(2, len)
-  m_signature__update_array_byte_int_int.invoke_void(self.0, args)
-  m_signature__update_array_byte_int_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_signature__update_array_byte_int_int.invoke_void_obj_i32_i32(self.0, data.as_jobject(), off, len)
   @JniRuntime.check_jni()
 }
 

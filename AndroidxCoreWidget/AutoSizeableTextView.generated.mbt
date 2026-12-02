@@ -106,26 +106,14 @@ let m_auto_sizeable_text_view__set_auto_size_text_type_uniform_with_configuratio
 /// Specify whether this widget should automatically scale the text to try to perfectly fit within the layout bounds.
 /// Docs: <https://developer.android.com/reference/androidx/core/widget/AutoSizeableTextView#setAutoSizeTextTypeUniformWithConfiguration(int,%20int,%20int,%20int)>
 pub fn AutoSizeableTextView::set_auto_size_text_type_uniform_with_configuration(self : AutoSizeableTextView, auto_size_min_text_size : Int, auto_size_max_text_size : Int, auto_size_step_granularity : Int, unit : Int) -> Unit {
-  let args = m_auto_sizeable_text_view__set_auto_size_text_type_uniform_with_configuration.borrow_args(4)
-  args.set_i32(0, auto_size_min_text_size)
-  args.set_i32(1, auto_size_max_text_size)
-  args.set_i32(2, auto_size_step_granularity)
-  args.set_i32(3, unit)
-  m_auto_sizeable_text_view__set_auto_size_text_type_uniform_with_configuration.invoke_void(self.0, args)
-  m_auto_sizeable_text_view__set_auto_size_text_type_uniform_with_configuration.release_args()
+  m_auto_sizeable_text_view__set_auto_size_text_type_uniform_with_configuration.invoke_void_i32_i32_i32_i32(self.0, auto_size_min_text_size, auto_size_max_text_size, auto_size_step_granularity, unit)
 }
 
 let m_auto_sizeable_text_view__set_auto_size_text_type_uniform_with_preset_sizes : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/core/widget/AutoSizeableTextView", b"setAutoSizeTextTypeUniformWithPresetSizes", b"([II)V", false)
 /// Specify whether this widget should automatically scale the text to try to perfectly fit within the layout bounds.
 /// Docs: <https://developer.android.com/reference/androidx/core/widget/AutoSizeableTextView#setAutoSizeTextTypeUniformWithPresetSizes(int[],%20int)>
 pub fn AutoSizeableTextView::set_auto_size_text_type_uniform_with_preset_sizes(self : AutoSizeableTextView, preset_sizes : @JniRuntime.JIntArray, unit : Int) -> Unit {
-  let args = m_auto_sizeable_text_view__set_auto_size_text_type_uniform_with_preset_sizes.borrow_args(2)
-  let held0 = preset_sizes.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, unit)
-  m_auto_sizeable_text_view__set_auto_size_text_type_uniform_with_preset_sizes.invoke_void(self.0, args)
-  m_auto_sizeable_text_view__set_auto_size_text_type_uniform_with_preset_sizes.release_args()
-  @JniRuntime.keepalive(held0)
+  m_auto_sizeable_text_view__set_auto_size_text_type_uniform_with_preset_sizes.invoke_void_obj_i32(self.0, preset_sizes.as_jobject(), unit)
 }
 
 let m_auto_sizeable_text_view__set_auto_size_text_type_with_defaults : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/core/widget/AutoSizeableTextView", b"setAutoSizeTextTypeWithDefaults", b"(I)V", false)

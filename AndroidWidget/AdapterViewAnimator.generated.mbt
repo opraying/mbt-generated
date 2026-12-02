@@ -285,11 +285,7 @@ pub fn AdapterViewAnimator::on_layout(self : AdapterViewAnimator, changed : Bool
 let m_adapter_view_animator__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/AdapterViewAnimator", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/AdapterViewAnimator#onMeasure(int,%20int)>
 pub fn AdapterViewAnimator::on_measure(self : AdapterViewAnimator, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_adapter_view_animator__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_adapter_view_animator__on_measure.invoke_void(self.0, args)
-  m_adapter_view_animator__on_measure.release_args()
+  m_adapter_view_animator__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_adapter_view_animator__on_remote_adapter_connected : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/AdapterViewAnimator", b"onRemoteAdapterConnected", b"()Z", false)
@@ -382,13 +378,7 @@ let m_adapter_view_animator__set_in_animation_context_int : @JniRuntime.MemberCe
 /// Specifies the animation used to animate a View that enters the screen.
 /// Docs: <https://developer.android.com/reference/android/widget/AdapterViewAnimator#setInAnimation(android.content.Context,%20int)>
 pub fn[T : @AndroidContent.IsContext] AdapterViewAnimator::set_in_animation_context_int(self : AdapterViewAnimator, context : T, resource_id : Int) -> Unit {
-  let args = m_adapter_view_animator__set_in_animation_context_int.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, resource_id)
-  m_adapter_view_animator__set_in_animation_context_int.invoke_void(self.0, args)
-  m_adapter_view_animator__set_in_animation_context_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_adapter_view_animator__set_in_animation_context_int.invoke_void_obj_i32(self.0, context.as_context().as_jobject(), resource_id)
 }
 
 let m_adapter_view_animator__set_out_animation : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/AdapterViewAnimator", b"setOutAnimation", b"(Landroid/animation/ObjectAnimator;)V", false)
@@ -402,13 +392,7 @@ let m_adapter_view_animator__set_out_animation_context_int : @JniRuntime.MemberC
 /// Specifies the animation used to animate a View that exit the screen.
 /// Docs: <https://developer.android.com/reference/android/widget/AdapterViewAnimator#setOutAnimation(android.content.Context,%20int)>
 pub fn[T : @AndroidContent.IsContext] AdapterViewAnimator::set_out_animation_context_int(self : AdapterViewAnimator, context : T, resource_id : Int) -> Unit {
-  let args = m_adapter_view_animator__set_out_animation_context_int.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, resource_id)
-  m_adapter_view_animator__set_out_animation_context_int.invoke_void(self.0, args)
-  m_adapter_view_animator__set_out_animation_context_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_adapter_view_animator__set_out_animation_context_int.invoke_void_obj_i32(self.0, context.as_context().as_jobject(), resource_id)
 }
 
 let m_adapter_view_animator__set_remote_views_adapter : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/AdapterViewAnimator", b"setRemoteViewsAdapter", b"(Landroid/content/Intent;)V", false)

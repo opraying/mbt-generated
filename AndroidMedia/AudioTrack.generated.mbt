@@ -165,15 +165,7 @@ let m_audio_track__add_on_codec_format_changed_listener : @JniRuntime.MemberCell
 /// Docs: <https://developer.android.com/reference/android/media/AudioTrack#addOnCodecFormatChangedListener(java.util.concurrent.Executor,%20android.media.AudioTrack.OnCodecFormatChangedListener)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsAudioTrack_OnCodecFormatChangedListener] AudioTrack::add_on_codec_format_changed_listener(self : AudioTrack, executor : T0, listener : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(30)
-  let args = m_audio_track__add_on_codec_format_changed_listener.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = listener.as_audio_track_on_codec_format_changed_listener().as_jobject()
-  args.set_obj(1, held1)
-  m_audio_track__add_on_codec_format_changed_listener.invoke_void(self.0, args)
-  m_audio_track__add_on_codec_format_changed_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_audio_track__add_on_codec_format_changed_listener.invoke_void_obj_obj(self.0, executor.as_executor().as_jobject(), listener.as_audio_track_on_codec_format_changed_listener().as_jobject())
 }
 pub fn AudioTrack::add_on_codec_format_changed_listener_available() -> Bool {
   @JniRuntime.api_available(30)
@@ -182,30 +174,14 @@ pub fn AudioTrack::add_on_codec_format_changed_listener_available() -> Bool {
 let m_audio_track__add_on_routing_changed_listener : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/AudioTrack", b"addOnRoutingChangedListener", b"(Landroid/media/AudioTrack$OnRoutingChangedListener;Landroid/os/Handler;)V", false)
 /// Docs: <https://developer.android.com/reference/android/media/AudioTrack#addOnRoutingChangedListener(android.media.AudioTrack.OnRoutingChangedListener,%20android.os.Handler)>
 pub fn[T0 : IsAudioTrack_OnRoutingChangedListener, T1 : @AndroidOs.IsHandler] AudioTrack::add_on_routing_changed_listener(self : AudioTrack, listener : T0, handler : T1) -> Unit {
-  let args = m_audio_track__add_on_routing_changed_listener.borrow_args(2)
-  let held0 = listener.as_audio_track_on_routing_changed_listener().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = handler.as_handler().as_jobject()
-  args.set_obj(1, held1)
-  m_audio_track__add_on_routing_changed_listener.invoke_void(self.0, args)
-  m_audio_track__add_on_routing_changed_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_audio_track__add_on_routing_changed_listener.invoke_void_obj_obj(self.0, listener.as_audio_track_on_routing_changed_listener().as_jobject(), handler.as_handler().as_jobject())
 }
 
 let m_audio_track__add_on_routing_changed_listener_on_routing_changed_listener_handler : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/AudioTrack", b"addOnRoutingChangedListener", b"(Landroid/media/AudioRouting$OnRoutingChangedListener;Landroid/os/Handler;)V", false)
 /// Adds an `AudioRouting.OnRoutingChangedListener` to receive notifications of routing changes on this AudioTrack.
 /// Docs: <https://developer.android.com/reference/android/media/AudioTrack#addOnRoutingChangedListener(android.media.AudioRouting.OnRoutingChangedListener,%20android.os.Handler)>
 pub fn[T0 : IsAudioRouting_OnRoutingChangedListener, T1 : @AndroidOs.IsHandler] AudioTrack::add_on_routing_changed_listener_on_routing_changed_listener_handler(self : AudioTrack, listener : T0, handler : T1) -> Unit {
-  let args = m_audio_track__add_on_routing_changed_listener_on_routing_changed_listener_handler.borrow_args(2)
-  let held0 = listener.as_audio_routing_on_routing_changed_listener().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = handler.as_handler().as_jobject()
-  args.set_obj(1, held1)
-  m_audio_track__add_on_routing_changed_listener_on_routing_changed_listener_handler.invoke_void(self.0, args)
-  m_audio_track__add_on_routing_changed_listener_on_routing_changed_listener_handler.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_audio_track__add_on_routing_changed_listener_on_routing_changed_listener_handler.invoke_void_obj_obj(self.0, listener.as_audio_routing_on_routing_changed_listener().as_jobject(), handler.as_handler().as_jobject())
 }
 
 let m_audio_track__attach_aux_effect : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/AudioTrack", b"attachAuxEffect", b"(I)I", false)
@@ -663,15 +639,7 @@ let m_audio_track__register_stream_event_callback : @JniRuntime.MemberCell = @Jn
 /// Docs: <https://developer.android.com/reference/android/media/AudioTrack#registerStreamEventCallback(java.util.concurrent.Executor,%20android.media.AudioTrack.StreamEventCallback)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsAudioTrack_StreamEventCallback] AudioTrack::register_stream_event_callback(self : AudioTrack, executor : T0, event_callback : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_audio_track__register_stream_event_callback.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = event_callback.as_audio_track_stream_event_callback().as_jobject()
-  args.set_obj(1, held1)
-  m_audio_track__register_stream_event_callback.invoke_void(self.0, args)
-  m_audio_track__register_stream_event_callback.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_audio_track__register_stream_event_callback.invoke_void_obj_obj(self.0, executor.as_executor().as_jobject(), event_callback.as_audio_track_stream_event_callback().as_jobject())
 }
 pub fn AudioTrack::register_stream_event_callback_available() -> Bool {
   @JniRuntime.api_available(29)
@@ -823,11 +791,7 @@ let m_audio_track__set_offload_delay_padding : @JniRuntime.MemberCell = @JniRunt
 /// Docs: <https://developer.android.com/reference/android/media/AudioTrack#setOffloadDelayPadding(int,%20int)>
 pub fn AudioTrack::set_offload_delay_padding(self : AudioTrack, delay_in_frames : Int, padding_in_frames : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_audio_track__set_offload_delay_padding.borrow_args(2)
-  args.set_i32(0, delay_in_frames)
-  args.set_i32(1, padding_in_frames)
-  m_audio_track__set_offload_delay_padding.invoke_void(self.0, args)
-  m_audio_track__set_offload_delay_padding.release_args()
+  m_audio_track__set_offload_delay_padding.invoke_void_i32_i32(self.0, delay_in_frames, padding_in_frames)
 }
 pub fn AudioTrack::set_offload_delay_padding_available() -> Bool {
   @JniRuntime.api_available(29)
@@ -871,15 +835,7 @@ let m_audio_track__set_playback_position_update_listener_handler : @JniRuntime.M
 /// Sets the listener the AudioTrack notifies when a previously set marker is reached or for each periodic playback head position update.
 /// Docs: <https://developer.android.com/reference/android/media/AudioTrack#setPlaybackPositionUpdateListener(android.media.AudioTrack.OnPlaybackPositionUpdateListener,%20android.os.Handler)>
 pub fn[T0 : IsAudioTrack_OnPlaybackPositionUpdateListener, T1 : @AndroidOs.IsHandler] AudioTrack::set_playback_position_update_listener_handler(self : AudioTrack, listener : T0, handler : T1) -> Unit {
-  let args = m_audio_track__set_playback_position_update_listener_handler.borrow_args(2)
-  let held0 = listener.as_audio_track_on_playback_position_update_listener().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = handler.as_handler().as_jobject()
-  args.set_obj(1, held1)
-  m_audio_track__set_playback_position_update_listener_handler.invoke_void(self.0, args)
-  m_audio_track__set_playback_position_update_listener_handler.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_audio_track__set_playback_position_update_listener_handler.invoke_void_obj_obj(self.0, listener.as_audio_track_on_playback_position_update_listener().as_jobject(), handler.as_handler().as_jobject())
 }
 
 let m_audio_track__set_playback_rate : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/AudioTrack", b"setPlaybackRate", b"(I)I", false)

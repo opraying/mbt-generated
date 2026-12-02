@@ -149,11 +149,7 @@ pub fn TabWidget::focus_current_tab(self : TabWidget, index : Int) -> Unit {
 let m_tab_widget__get_child_drawing_order : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/TabWidget", b"getChildDrawingOrder", b"(II)I", false)
 /// Docs: <https://developer.android.com/reference/android/widget/TabWidget#getChildDrawingOrder(int,%20int)>
 pub fn TabWidget::get_child_drawing_order(self : TabWidget, child_count : Int, i : Int) -> Int {
-  let args = m_tab_widget__get_child_drawing_order.borrow_args(2)
-  args.set_i32(0, child_count)
-  args.set_i32(1, i)
-  let value = m_tab_widget__get_child_drawing_order.invoke_i32(self.0, args)
-  m_tab_widget__get_child_drawing_order.release_args()
+  let value = m_tab_widget__get_child_drawing_order.invoke_i32_i32_i32(self.0, child_count, i)
   value
 }
 
@@ -296,13 +292,7 @@ pub fn[T : @AndroidView.IsMotionEvent] TabWidget::on_resolve_pointer_icon(self :
 let m_tab_widget__on_size_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/TabWidget", b"onSizeChanged", b"(IIII)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/TabWidget#onSizeChanged(int,%20int,%20int,%20int)>
 pub fn TabWidget::on_size_changed(self : TabWidget, w : Int, h : Int, oldw : Int, oldh : Int) -> Unit {
-  let args = m_tab_widget__on_size_changed.borrow_args(4)
-  args.set_i32(0, w)
-  args.set_i32(1, h)
-  args.set_i32(2, oldw)
-  args.set_i32(3, oldh)
-  m_tab_widget__on_size_changed.invoke_void(self.0, args)
-  m_tab_widget__on_size_changed.release_args()
+  m_tab_widget__on_size_changed.invoke_void_i32_i32_i32_i32(self.0, w, h, oldw, oldh)
 }
 
 let m_tab_widget__remove_all_views : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/TabWidget", b"removeAllViews", b"()V", false)

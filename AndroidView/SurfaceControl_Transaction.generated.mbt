@@ -101,15 +101,7 @@ let m_surface_control_transaction__add_transaction_committed_listener : @JniRunt
 /// Docs: <https://developer.android.com/reference/android/view/SurfaceControl.Transaction#addTransactionCommittedListener(java.util.concurrent.Executor,%20android.view.SurfaceControl.TransactionCommittedListener)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsSurfaceControl_TransactionCommittedListener] SurfaceControl_Transaction::add_transaction_committed_listener(self : SurfaceControl_Transaction, executor : T0, listener : T1) -> SurfaceControl_Transaction raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_surface_control_transaction__add_transaction_committed_listener.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = listener.as_surface_control_transaction_committed_listener().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_surface_control_transaction__add_transaction_committed_listener.invoke_obj(self.0, args)
-  m_surface_control_transaction__add_transaction_committed_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_surface_control_transaction__add_transaction_committed_listener.invoke_obj_obj_obj(self.0, executor.as_executor().as_jobject(), listener.as_surface_control_transaction_committed_listener().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -129,15 +121,7 @@ let m_surface_control_transaction__add_transaction_completed_listener : @JniRunt
 /// Docs: <https://developer.android.com/reference/android/view/SurfaceControl.Transaction#addTransactionCompletedListener(java.util.concurrent.Executor,%20java.util.function.Consumer)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : @JavaUtilFunction.IsConsumer] SurfaceControl_Transaction::add_transaction_completed_listener(self : SurfaceControl_Transaction, executor : T0, listener : T1) -> SurfaceControl_Transaction raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_surface_control_transaction__add_transaction_completed_listener.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = listener.as_consumer().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_surface_control_transaction__add_transaction_completed_listener.invoke_obj(self.0, args)
-  m_surface_control_transaction__add_transaction_completed_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_surface_control_transaction__add_transaction_completed_listener.invoke_obj_obj_obj(self.0, executor.as_executor().as_jobject(), listener.as_consumer().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -268,18 +252,11 @@ let m_surface_control_transaction__reparent : @JniRuntime.MemberCell = @JniRunti
 /// Docs: <https://developer.android.com/reference/android/view/SurfaceControl.Transaction#reparent(android.view.SurfaceControl,%20android.view.SurfaceControl)>
 pub fn[T0 : IsSurfaceControl, T1 : IsSurfaceControl] SurfaceControl_Transaction::reparent(self : SurfaceControl_Transaction, sc : T0, new_parent : T1?) -> SurfaceControl_Transaction raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_surface_control_transaction__reparent.borrow_args(2)
-  let held0 = sc.as_surface_control().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match new_parent {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_surface_control().as_jobject()
   }
-  args.set_obj(1, held1)
-  let value = m_surface_control_transaction__reparent.invoke_obj(self.0, args)
-  m_surface_control_transaction__reparent.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_surface_control_transaction__reparent.invoke_obj_obj_obj(self.0, sc.as_surface_control().as_jobject(), held1)
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -323,18 +300,11 @@ let m_surface_control_transaction__set_buffer : @JniRuntime.MemberCell = @JniRun
 /// Docs: <https://developer.android.com/reference/android/view/SurfaceControl.Transaction#setBuffer(android.view.SurfaceControl,%20android.hardware.HardwareBuffer)>
 pub fn[T0 : IsSurfaceControl, T1 : @AndroidHardware.IsHardwareBuffer] SurfaceControl_Transaction::set_buffer(self : SurfaceControl_Transaction, sc : T0, buffer : T1?) -> SurfaceControl_Transaction raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_surface_control_transaction__set_buffer.borrow_args(2)
-  let held0 = sc.as_surface_control().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match buffer {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_hardware_buffer().as_jobject()
   }
-  args.set_obj(1, held1)
-  let value = m_surface_control_transaction__set_buffer.invoke_obj(self.0, args)
-  m_surface_control_transaction__set_buffer.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_surface_control_transaction__set_buffer.invoke_obj_obj_obj(self.0, sc.as_surface_control().as_jobject(), held1)
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -483,18 +453,11 @@ let m_surface_control_transaction__set_crop : @JniRuntime.MemberCell = @JniRunti
 /// Docs: <https://developer.android.com/reference/android/view/SurfaceControl.Transaction#setCrop(android.view.SurfaceControl,%20android.graphics.Rect)>
 pub fn[T0 : IsSurfaceControl, T1 : @AndroidGraphics.IsRect] SurfaceControl_Transaction::set_crop(self : SurfaceControl_Transaction, sc : T0, crop : T1?) -> SurfaceControl_Transaction raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_surface_control_transaction__set_crop.borrow_args(2)
-  let held0 = sc.as_surface_control().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match crop {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_rect().as_jobject()
   }
-  args.set_obj(1, held1)
-  let value = m_surface_control_transaction__set_crop.invoke_obj(self.0, args)
-  m_surface_control_transaction__set_crop.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_surface_control_transaction__set_crop.invoke_obj_obj_obj(self.0, sc.as_surface_control().as_jobject(), held1)
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -513,18 +476,11 @@ let m_surface_control_transaction__set_damage_region : @JniRuntime.MemberCell = 
 /// Docs: <https://developer.android.com/reference/android/view/SurfaceControl.Transaction#setDamageRegion(android.view.SurfaceControl,%20android.graphics.Region)>
 pub fn[T0 : IsSurfaceControl, T1 : @AndroidGraphics.IsRegion] SurfaceControl_Transaction::set_damage_region(self : SurfaceControl_Transaction, sc : T0, region : T1?) -> SurfaceControl_Transaction raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_surface_control_transaction__set_damage_region.borrow_args(2)
-  let held0 = sc.as_surface_control().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match region {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_region().as_jobject()
   }
-  args.set_obj(1, held1)
-  let value = m_surface_control_transaction__set_damage_region.invoke_obj(self.0, args)
-  m_surface_control_transaction__set_damage_region.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_surface_control_transaction__set_damage_region.invoke_obj_obj_obj(self.0, sc.as_surface_control().as_jobject(), held1)
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -908,13 +864,7 @@ let m_surface_control_transaction__write_to_parcel : @JniRuntime.MemberCell = @J
 /// Docs: <https://developer.android.com/reference/android/view/SurfaceControl.Transaction#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] SurfaceControl_Transaction::write_to_parcel(self : SurfaceControl_Transaction, dest : T, flags : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(30)
-  let args = m_surface_control_transaction__write_to_parcel.borrow_args(2)
-  let held0 = dest.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_surface_control_transaction__write_to_parcel.invoke_void(self.0, args)
-  m_surface_control_transaction__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_surface_control_transaction__write_to_parcel.invoke_void_obj_i32(self.0, dest.as_parcel().as_jobject(), flags)
 }
 pub fn SurfaceControl_Transaction::write_to_parcel_available() -> Bool {
   @JniRuntime.api_available(30)

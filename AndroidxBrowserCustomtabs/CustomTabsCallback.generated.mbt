@@ -200,16 +200,11 @@ let m_custom_tabs_callback__on_navigation_event : @JniRuntime.MemberCell = @JniR
 /// To be called when a navigation event happens.
 /// Docs: <https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsCallback#onNavigationEvent(int,%20android.os.Bundle)>
 pub fn[T : @AndroidOs.IsBundle] CustomTabsCallback::on_navigation_event(self : CustomTabsCallback, navigation_event : Int, extras : T?) -> Unit {
-  let args = m_custom_tabs_callback__on_navigation_event.borrow_args(2)
-  args.set_i32(0, navigation_event)
   let held1 = match extras {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_bundle().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_custom_tabs_callback__on_navigation_event.invoke_void(self.0, args)
-  m_custom_tabs_callback__on_navigation_event.release_args()
-  @JniRuntime.keepalive(held1)
+  m_custom_tabs_callback__on_navigation_event.invoke_void_i32_obj(self.0, navigation_event, held1)
 }
 
 let m_custom_tabs_callback__on_post_message : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/browser/customtabs/CustomTabsCallback", b"onPostMessage", b"(Ljava/lang/String;Landroid/os/Bundle;)V", false)

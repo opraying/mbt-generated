@@ -105,15 +105,7 @@ let m_tab_host_tab_spec__set_indicator_drawable : @JniRuntime.MemberCell = @JniR
 /// Specify a label and icon as the tab indicator.
 /// Docs: <https://developer.android.com/reference/android/widget/TabHost.TabSpec#setIndicator(java.lang.CharSequence,%20android.graphics.drawable.Drawable)>
 pub fn[T0 : @JavaLang.ToCharSequence, T1 : @AndroidGraphicsDrawable.IsDrawable] TabHost_TabSpec::set_indicator_drawable(self : TabHost_TabSpec, label : T0, icon : T1) -> TabHost_TabSpec? {
-  let args = m_tab_host_tab_spec__set_indicator_drawable.borrow_args(2)
-  let held0 = label.to_char_sequence()
-  args.set_obj(0, held0)
-  let held1 = icon.as_drawable().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_tab_host_tab_spec__set_indicator_drawable.invoke_obj(self.0, args)
-  m_tab_host_tab_spec__set_indicator_drawable.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_tab_host_tab_spec__set_indicator_drawable.invoke_obj_obj_obj(self.0, label.to_char_sequence(), icon.as_drawable().as_jobject())
   match value {
     None => None
     Some(obj) => Some(TabHost_TabSpec::from_jobject(obj))

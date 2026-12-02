@@ -318,13 +318,7 @@ let m_shape_drawable__set_padding_int_int_int_int : @JniRuntime.MemberCell = @Jn
 /// Sets padding for the shape.
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/ShapeDrawable#setPadding(int,%20int,%20int,%20int)>
 pub fn ShapeDrawable::set_padding_int_int_int_int(self : ShapeDrawable, left : Int, top : Int, right : Int, bottom : Int) -> Unit {
-  let args = m_shape_drawable__set_padding_int_int_int_int.borrow_args(4)
-  args.set_i32(0, left)
-  args.set_i32(1, top)
-  args.set_i32(2, right)
-  args.set_i32(3, bottom)
-  m_shape_drawable__set_padding_int_int_int_int.invoke_void(self.0, args)
-  m_shape_drawable__set_padding_int_int_int_int.release_args()
+  m_shape_drawable__set_padding_int_int_int_int.invoke_void_i32_i32_i32_i32(self.0, left, top, right, bottom)
 }
 
 let m_shape_drawable__set_shader_factory : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/ShapeDrawable", b"setShaderFactory", b"(Landroid/graphics/drawable/ShapeDrawable$ShaderFactory;)V", false)

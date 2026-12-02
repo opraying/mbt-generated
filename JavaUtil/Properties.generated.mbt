@@ -121,15 +121,7 @@ let m_properties__compute : @JniRuntime.MemberCell = @JniRuntime.MemberCell::mak
 /// signature: (Ljava/lang/Object;Ljava/util/function/BiFunction<-Ljava/lang/Object;-Ljava/lang/Object;*>;)Ljava/lang/Object;
 /// Docs: <https://developer.android.com/reference/java/util/Properties#compute(java.lang.Object,%20java.util.function.BiFunction)>
 pub fn[T0 : @JavaLang.IsObject, T1 : @JavaUtilFunction.IsBiFunction] Properties::compute(self : Properties, key : T0, remapping_function : T1) -> @JavaLang.Object? {
-  let args = m_properties__compute.borrow_args(2)
-  let held0 = key.as_object().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = remapping_function.as_bi_function().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_properties__compute.invoke_obj(self.0, args)
-  m_properties__compute.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_properties__compute.invoke_obj_obj_obj(self.0, key.as_object().as_jobject(), remapping_function.as_bi_function().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@JavaLang.Object::from_jobject(obj))
@@ -140,15 +132,7 @@ let m_properties__compute_if_absent : @JniRuntime.MemberCell = @JniRuntime.Membe
 /// signature: (Ljava/lang/Object;Ljava/util/function/Function<-Ljava/lang/Object;*>;)Ljava/lang/Object;
 /// Docs: <https://developer.android.com/reference/java/util/Properties#computeIfAbsent(java.lang.Object,%20java.util.function.Function)>
 pub fn[T0 : @JavaLang.IsObject, T1 : @JavaUtilFunction.IsFunction] Properties::compute_if_absent(self : Properties, key : T0, mapping_function : T1) -> @JavaLang.Object? {
-  let args = m_properties__compute_if_absent.borrow_args(2)
-  let held0 = key.as_object().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = mapping_function.as_function().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_properties__compute_if_absent.invoke_obj(self.0, args)
-  m_properties__compute_if_absent.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_properties__compute_if_absent.invoke_obj_obj_obj(self.0, key.as_object().as_jobject(), mapping_function.as_function().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@JavaLang.Object::from_jobject(obj))
@@ -159,15 +143,7 @@ let m_properties__compute_if_present : @JniRuntime.MemberCell = @JniRuntime.Memb
 /// signature: (Ljava/lang/Object;Ljava/util/function/BiFunction<-Ljava/lang/Object;-Ljava/lang/Object;*>;)Ljava/lang/Object;
 /// Docs: <https://developer.android.com/reference/java/util/Properties#computeIfPresent(java.lang.Object,%20java.util.function.BiFunction)>
 pub fn[T0 : @JavaLang.IsObject, T1 : @JavaUtilFunction.IsBiFunction] Properties::compute_if_present(self : Properties, key : T0, remapping_function : T1) -> @JavaLang.Object? {
-  let args = m_properties__compute_if_present.borrow_args(2)
-  let held0 = key.as_object().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = remapping_function.as_bi_function().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_properties__compute_if_present.invoke_obj(self.0, args)
-  m_properties__compute_if_present.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_properties__compute_if_present.invoke_obj_obj_obj(self.0, key.as_object().as_jobject(), remapping_function.as_bi_function().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@JavaLang.Object::from_jobject(obj))
@@ -244,15 +220,7 @@ pub fn[T : @JavaLang.IsObject] Properties::get(self : Properties, key : T) -> @J
 let m_properties__get_or_default : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/util/Properties", b"getOrDefault", b"(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", false)
 /// Docs: <https://developer.android.com/reference/java/util/Properties#getOrDefault(java.lang.Object,%20java.lang.Object)>
 pub fn[T0 : @JavaLang.IsObject, T1 : @JavaLang.IsObject] Properties::get_or_default(self : Properties, key : T0, default_value : T1) -> @JavaLang.Object? {
-  let args = m_properties__get_or_default.borrow_args(2)
-  let held0 = key.as_object().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = default_value.as_object().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_properties__get_or_default.invoke_obj(self.0, args)
-  m_properties__get_or_default.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_properties__get_or_default.invoke_obj_obj_obj(self.0, key.as_object().as_jobject(), default_value.as_object().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@JavaLang.Object::from_jobject(obj))
@@ -442,15 +410,7 @@ pub fn Properties::property_names(self : Properties) -> Enumeration[@JniRuntime.
 let m_properties__put : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/util/Properties", b"put", b"(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", false)
 /// Docs: <https://developer.android.com/reference/java/util/Properties#put(java.lang.Object,%20java.lang.Object)>
 pub fn[T0 : @JavaLang.IsObject, T1 : @JavaLang.IsObject] Properties::put(self : Properties, key : T0, value : T1) -> @JavaLang.Object? {
-  let args = m_properties__put.borrow_args(2)
-  let held0 = key.as_object().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = value.as_object().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_properties__put.invoke_obj(self.0, args)
-  m_properties__put.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_properties__put.invoke_obj_obj_obj(self.0, key.as_object().as_jobject(), value.as_object().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@JavaLang.Object::from_jobject(obj))
@@ -467,15 +427,7 @@ pub fn[T : IsMap] Properties::put_all(self : Properties, t : T) -> Unit {
 let m_properties__put_if_absent : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/util/Properties", b"putIfAbsent", b"(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", false)
 /// Docs: <https://developer.android.com/reference/java/util/Properties#putIfAbsent(java.lang.Object,%20java.lang.Object)>
 pub fn[T0 : @JavaLang.IsObject, T1 : @JavaLang.IsObject] Properties::put_if_absent(self : Properties, key : T0, value : T1) -> @JavaLang.Object? {
-  let args = m_properties__put_if_absent.borrow_args(2)
-  let held0 = key.as_object().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = value.as_object().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_properties__put_if_absent.invoke_obj(self.0, args)
-  m_properties__put_if_absent.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_properties__put_if_absent.invoke_obj_obj_obj(self.0, key.as_object().as_jobject(), value.as_object().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@JavaLang.Object::from_jobject(obj))
@@ -516,15 +468,7 @@ pub fn[T0 : @JavaLang.IsObject, T1 : @JavaLang.IsObject] Properties::remove_obje
 let m_properties__replace : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/util/Properties", b"replace", b"(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", false)
 /// Docs: <https://developer.android.com/reference/java/util/Properties#replace(java.lang.Object,%20java.lang.Object)>
 pub fn[T0 : @JavaLang.IsObject, T1 : @JavaLang.IsObject] Properties::replace(self : Properties, key : T0, value : T1) -> @JavaLang.Object? {
-  let args = m_properties__replace.borrow_args(2)
-  let held0 = key.as_object().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = value.as_object().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_properties__replace.invoke_obj(self.0, args)
-  m_properties__replace.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_properties__replace.invoke_obj_obj_obj(self.0, key.as_object().as_jobject(), value.as_object().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@JavaLang.Object::from_jobject(obj))

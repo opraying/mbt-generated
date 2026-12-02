@@ -170,13 +170,7 @@ let m_cloud_media_provider_cloud_media_surface_controller__on_surface_changed : 
 /// Docs: <https://developer.android.com/reference/android/provider/CloudMediaProvider.CloudMediaSurfaceController#onSurfaceChanged(int,%20int,%20int,%20int)>
 pub fn CloudMediaProvider_CloudMediaSurfaceController::on_surface_changed(self : CloudMediaProvider_CloudMediaSurfaceController, surface_id : Int, format : Int, width : Int, height : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_cloud_media_provider_cloud_media_surface_controller__on_surface_changed.borrow_args(4)
-  args.set_i32(0, surface_id)
-  args.set_i32(1, format)
-  args.set_i32(2, width)
-  args.set_i32(3, height)
-  m_cloud_media_provider_cloud_media_surface_controller__on_surface_changed.invoke_void(self.0, args)
-  m_cloud_media_provider_cloud_media_surface_controller__on_surface_changed.release_args()
+  m_cloud_media_provider_cloud_media_surface_controller__on_surface_changed.invoke_void_i32_i32_i32_i32(self.0, surface_id, format, width, height)
 }
 pub fn CloudMediaProvider_CloudMediaSurfaceController::on_surface_changed_available() -> Bool {
   @JniRuntime.api_available(33)

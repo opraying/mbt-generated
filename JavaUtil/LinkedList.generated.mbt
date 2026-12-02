@@ -170,13 +170,7 @@ let m_linked_list__add_int_object : @JniRuntime.MemberCell = @JniRuntime.MemberC
 /// signature: (ITE;)V
 /// Docs: <https://developer.android.com/reference/java/util/LinkedList#add(int,%20java.lang.Object)>
 pub fn[E : @JniRuntime.JavaObject] LinkedList::add_int_object(self : LinkedList[E], index : Int, element : E) -> Unit {
-  let args = m_linked_list__add_int_object.borrow_args(2)
-  args.set_i32(0, index)
-  let held1 = element.as_jobject()
-  args.set_obj(1, held1)
-  m_linked_list__add_int_object.invoke_void(self.0, args)
-  m_linked_list__add_int_object.release_args()
-  @JniRuntime.keepalive(held1)
+  m_linked_list__add_int_object.invoke_void_i32_obj(self.0, index, element.as_jobject())
 }
 
 let m_linked_list__add_last : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/util/LinkedList", b"addLast", b"(Ljava/lang/Object;)V", false)
@@ -578,13 +572,7 @@ let m_linked_list__set : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b
 /// signature: (ITE;)TE;
 /// Docs: <https://developer.android.com/reference/java/util/LinkedList#set(int,%20java.lang.Object)>
 pub fn[E : @JniRuntime.JavaObject] LinkedList::set(self : LinkedList[E], index : Int, element : E) -> E? {
-  let args = m_linked_list__set.borrow_args(2)
-  args.set_i32(0, index)
-  let held1 = element.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_linked_list__set.invoke_obj(self.0, args)
-  m_linked_list__set.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_linked_list__set.invoke_obj_i32_obj(self.0, index, element.as_jobject())
   match value {
     None => None
     Some(obj) => Some(E::from_jobject(obj))

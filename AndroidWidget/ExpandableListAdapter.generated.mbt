@@ -68,11 +68,7 @@ let m_expandable_list_adapter__get_child : @JniRuntime.MemberCell = @JniRuntime.
 /// Gets the data associated with the given child within the given group.
 /// Docs: <https://developer.android.com/reference/android/widget/ExpandableListAdapter#getChild(int,%20int)>
 pub fn ExpandableListAdapter::get_child(self : ExpandableListAdapter, group_position : Int, child_position : Int) -> @JavaLang.Object? {
-  let args = m_expandable_list_adapter__get_child.borrow_args(2)
-  args.set_i32(0, group_position)
-  args.set_i32(1, child_position)
-  let value = m_expandable_list_adapter__get_child.invoke_obj(self.0, args)
-  m_expandable_list_adapter__get_child.release_args()
+  let value = m_expandable_list_adapter__get_child.invoke_obj_i32_i32(self.0, group_position, child_position)
   match value {
     None => None
     Some(obj) => Some(@JavaLang.Object::from_jobject(obj))

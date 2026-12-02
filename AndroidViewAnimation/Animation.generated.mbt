@@ -232,13 +232,7 @@ pub fn Animation::has_started(self : Animation) -> Bool {
 let m_animation__initialize : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/animation/Animation", b"initialize", b"(IIII)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/animation/Animation#initialize(int,%20int,%20int,%20int)>
 pub fn Animation::initialize(self : Animation, width : Int, height : Int, parent_width : Int, parent_height : Int) -> Unit {
-  let args = m_animation__initialize.borrow_args(4)
-  args.set_i32(0, width)
-  args.set_i32(1, height)
-  args.set_i32(2, parent_width)
-  args.set_i32(3, parent_height)
-  m_animation__initialize.invoke_void(self.0, args)
-  m_animation__initialize.release_args()
+  m_animation__initialize.invoke_void_i32_i32_i32_i32(self.0, width, height, parent_width, parent_height)
 }
 
 let m_animation__interpolator : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/animation/Animation", b"getInterpolator", b"()Landroid/view/animation/Interpolator;", false)
@@ -413,13 +407,7 @@ pub fn[T : IsInterpolator] Animation::set_interpolator(self : Animation, i : T) 
 let m_animation__set_interpolator_context_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/animation/Animation", b"setInterpolator", b"(Landroid/content/Context;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/animation/Animation#setInterpolator(android.content.Context,%20int)>
 pub fn[T : @AndroidContent.IsContext] Animation::set_interpolator_context_int(self : Animation, context : T, res_id : Int) -> Unit {
-  let args = m_animation__set_interpolator_context_int.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, res_id)
-  m_animation__set_interpolator_context_int.invoke_void(self.0, args)
-  m_animation__set_interpolator_context_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_animation__set_interpolator_context_int.invoke_void_obj_i32(self.0, context.as_context().as_jobject(), res_id)
 }
 
 let m_animation__set_repeat_count : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/animation/Animation", b"setRepeatCount", b"(I)V", false)

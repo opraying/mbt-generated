@@ -220,11 +220,7 @@ let m_magnifier__show : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"
 /// Docs: <https://developer.android.com/reference/android/widget/Magnifier#show(float,%20float)>
 pub fn Magnifier::show(self : Magnifier, source_center_x : Float, source_center_y : Float) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(28)
-  let args = m_magnifier__show.borrow_args(2)
-  args.set_f32(0, source_center_x)
-  args.set_f32(1, source_center_y)
-  m_magnifier__show.invoke_void(self.0, args)
-  m_magnifier__show.release_args()
+  m_magnifier__show.invoke_void_f32_f32(self.0, source_center_x, source_center_y)
 }
 pub fn Magnifier::show_available() -> Bool {
   @JniRuntime.api_available(28)
@@ -236,13 +232,7 @@ let m_magnifier__show_float_float : @JniRuntime.MemberCell = @JniRuntime.MemberC
 /// Docs: <https://developer.android.com/reference/android/widget/Magnifier#show(float,%20float,%20float,%20float)>
 pub fn Magnifier::show_float_float(self : Magnifier, source_center_x : Float, source_center_y : Float, magnifier_center_x : Float, magnifier_center_y : Float) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_magnifier__show_float_float.borrow_args(4)
-  args.set_f32(0, source_center_x)
-  args.set_f32(1, source_center_y)
-  args.set_f32(2, magnifier_center_x)
-  args.set_f32(3, magnifier_center_y)
-  m_magnifier__show_float_float.invoke_void(self.0, args)
-  m_magnifier__show_float_float.release_args()
+  m_magnifier__show_float_float.invoke_void_f32_f32_f32_f32(self.0, source_center_x, source_center_y, magnifier_center_x, magnifier_center_y)
 }
 pub fn Magnifier::show_float_float_available() -> Bool {
   @JniRuntime.api_available(29)

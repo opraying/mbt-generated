@@ -241,14 +241,7 @@ pub fn ObjectInputStream::read_fully(self : ObjectInputStream, buf : @JniRuntime
 let m_object_input_stream__read_fully_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/io/ObjectInputStream", b"readFully", b"([BII)V", false)
 /// Docs: <https://developer.android.com/reference/java/io/ObjectInputStream#readFully(byte[],%20int,%20int)>
 pub fn ObjectInputStream::read_fully_int_int(self : ObjectInputStream, buf : @JniRuntime.JByteArray, off : Int, len : Int) -> Unit raise @JniRuntime.JniError {
-  let args = m_object_input_stream__read_fully_int_int.borrow_args(3)
-  let held0 = buf.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, off)
-  args.set_i32(2, len)
-  m_object_input_stream__read_fully_int_int.invoke_void(self.0, args)
-  m_object_input_stream__read_fully_int_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_object_input_stream__read_fully_int_int.invoke_void_obj_i32_i32(self.0, buf.as_jobject(), off, len)
   @JniRuntime.check_jni()
 }
 
@@ -351,13 +344,7 @@ pub fn ObjectInputStream::read_utf(self : ObjectInputStream) -> String? raise @J
 let m_object_input_stream__register_validation : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/io/ObjectInputStream", b"registerValidation", b"(Ljava/io/ObjectInputValidation;I)V", false)
 /// Docs: <https://developer.android.com/reference/java/io/ObjectInputStream#registerValidation(java.io.ObjectInputValidation,%20int)>
 pub fn[T : IsObjectInputValidation] ObjectInputStream::register_validation(self : ObjectInputStream, obj : T, prio : Int) -> Unit raise @JniRuntime.JniError {
-  let args = m_object_input_stream__register_validation.borrow_args(2)
-  let held0 = obj.as_object_input_validation().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, prio)
-  m_object_input_stream__register_validation.invoke_void(self.0, args)
-  m_object_input_stream__register_validation.release_args()
-  @JniRuntime.keepalive(held0)
+  m_object_input_stream__register_validation.invoke_void_obj_i32(self.0, obj.as_object_input_validation().as_jobject(), prio)
   @JniRuntime.check_jni()
 }
 

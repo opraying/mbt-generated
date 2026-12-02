@@ -121,14 +121,7 @@ pub fn AssetFileDescriptor_AutoCloseOutputStream::write_int(self : AssetFileDesc
 let m_asset_file_descriptor_auto_close_output_stream__write_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/res/AssetFileDescriptor$AutoCloseOutputStream", b"write", b"([BII)V", false)
 /// Docs: <https://developer.android.com/reference/android/content/res/AssetFileDescriptor.AutoCloseOutputStream#write(byte[],%20int,%20int)>
 pub fn AssetFileDescriptor_AutoCloseOutputStream::write_int_int(self : AssetFileDescriptor_AutoCloseOutputStream, buffer : @JniRuntime.JByteArray, offset : Int, count : Int) -> Unit raise @JniRuntime.JniError {
-  let args = m_asset_file_descriptor_auto_close_output_stream__write_int_int.borrow_args(3)
-  let held0 = buffer.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, offset)
-  args.set_i32(2, count)
-  m_asset_file_descriptor_auto_close_output_stream__write_int_int.invoke_void(self.0, args)
-  m_asset_file_descriptor_auto_close_output_stream__write_int_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_asset_file_descriptor_auto_close_output_stream__write_int_int.invoke_void_obj_i32_i32(self.0, buffer.as_jobject(), offset, count)
   @JniRuntime.check_jni()
 }
 

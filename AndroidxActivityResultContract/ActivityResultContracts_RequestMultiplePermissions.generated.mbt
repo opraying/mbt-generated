@@ -87,15 +87,7 @@ pub const ActivityResultContracts_RequestMultiplePermissions_EXTRA_PERMISSION_GR
 let m_activity_result_contracts_request_multiple_permissions__create_intent : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/activity/result/contract/ActivityResultContracts$RequestMultiplePermissions", b"createIntent", b"(Landroid/content/Context;[Ljava/lang/String;)Landroid/content/Intent;", false)
 /// Docs: <https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContracts.RequestMultiplePermissions#createIntent(android.content.Context,%20java.lang.String[])>
 pub fn[T : @AndroidContent.IsContext] ActivityResultContracts_RequestMultiplePermissions::create_intent(self : ActivityResultContracts_RequestMultiplePermissions, context : T, input : @JniRuntime.JObjectArray[@JavaLang.JString]) -> @AndroidContent.Intent {
-  let args = m_activity_result_contracts_request_multiple_permissions__create_intent.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = input.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_activity_result_contracts_request_multiple_permissions__create_intent.invoke_obj(self.0, args)
-  m_activity_result_contracts_request_multiple_permissions__create_intent.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_activity_result_contracts_request_multiple_permissions__create_intent.invoke_obj_obj_obj(self.0, context.as_context().as_jobject(), input.as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -109,15 +101,7 @@ let m_activity_result_contracts_request_multiple_permissions__get_synchronous_re
 /// signature: (Landroid/content/Context;[Ljava/lang/String;)Landroidx/activity/result/contract/ActivityResultContract$SynchronousResult<Ljava/util/Map<Ljava/lang/String;Ljava/lang/Boolean;>;>;
 /// Docs: <https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContracts.RequestMultiplePermissions#getSynchronousResult(android.content.Context,%20java.lang.String[])>
 pub fn[T : @AndroidContent.IsContext] ActivityResultContracts_RequestMultiplePermissions::get_synchronous_result(self : ActivityResultContracts_RequestMultiplePermissions, context : T, input : @JniRuntime.JObjectArray[@JavaLang.JString]) -> ActivityResultContract_SynchronousResult[@JavaUtil.Map[@JavaLang.JString, @JavaLang.Boolean]]? {
-  let args = m_activity_result_contracts_request_multiple_permissions__get_synchronous_result.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = input.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_activity_result_contracts_request_multiple_permissions__get_synchronous_result.invoke_obj(self.0, args)
-  m_activity_result_contracts_request_multiple_permissions__get_synchronous_result.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_activity_result_contracts_request_multiple_permissions__get_synchronous_result.invoke_obj_obj_obj(self.0, context.as_context().as_jobject(), input.as_jobject())
   match value {
     None => None
     Some(obj) => Some(ActivityResultContract_SynchronousResult::from_jobject(obj))
@@ -141,16 +125,11 @@ let m_activity_result_contracts_request_multiple_permissions__parse_result : @Jn
 /// signature: (ILandroid/content/Intent;)Ljava/util/Map<Ljava/lang/String;Ljava/lang/Boolean;>;
 /// Docs: <https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContracts.RequestMultiplePermissions#parseResult(int,%20android.content.Intent)>
 pub fn[T : @AndroidContent.IsIntent] ActivityResultContracts_RequestMultiplePermissions::parse_result(self : ActivityResultContracts_RequestMultiplePermissions, result_code : Int, intent : T?) -> @JavaUtil.Map[@JavaLang.JString, @JavaLang.Boolean] {
-  let args = m_activity_result_contracts_request_multiple_permissions__parse_result.borrow_args(2)
-  args.set_i32(0, result_code)
   let held1 = match intent {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_intent().as_jobject()
   }
-  args.set_obj(1, held1)
-  let value = m_activity_result_contracts_request_multiple_permissions__parse_result.invoke_obj(self.0, args)
-  m_activity_result_contracts_request_multiple_permissions__parse_result.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_activity_result_contracts_request_multiple_permissions__parse_result.invoke_obj_i32_obj(self.0, result_code, held1)
   match value {
     None => {
       @JniRuntime.abort_null()

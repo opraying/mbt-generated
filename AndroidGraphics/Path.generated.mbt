@@ -105,31 +105,14 @@ let m_path__add_oval : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"a
 /// Add a closed oval contour to the path
 /// Docs: <https://developer.android.com/reference/android/graphics/Path#addOval(android.graphics.RectF,%20android.graphics.Path.Direction)>
 pub fn[T0 : IsRectF, T1 : IsPath_Direction] Path::add_oval(self : Path, oval : T0, dir : T1) -> Unit {
-  let args = m_path__add_oval.borrow_args(2)
-  let held0 = oval.as_rect_f().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = dir.as_path_direction().as_jobject()
-  args.set_obj(1, held1)
-  m_path__add_oval.invoke_void(self.0, args)
-  m_path__add_oval.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_path__add_oval.invoke_void_obj_obj(self.0, oval.as_rect_f().as_jobject(), dir.as_path_direction().as_jobject())
 }
 
 let m_path__add_oval_float_float_float_float_direction : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Path", b"addOval", b"(FFFFLandroid/graphics/Path$Direction;)V", false)
 /// Add a closed oval contour to the path
 /// Docs: <https://developer.android.com/reference/android/graphics/Path#addOval(float,%20float,%20float,%20float,%20android.graphics.Path.Direction)>
 pub fn[T : IsPath_Direction] Path::add_oval_float_float_float_float_direction(self : Path, left : Float, top : Float, right : Float, bottom : Float, dir : T) -> Unit {
-  let args = m_path__add_oval_float_float_float_float_direction.borrow_args(5)
-  args.set_f32(0, left)
-  args.set_f32(1, top)
-  args.set_f32(2, right)
-  args.set_f32(3, bottom)
-  let held4 = dir.as_path_direction().as_jobject()
-  args.set_obj(4, held4)
-  m_path__add_oval_float_float_float_float_direction.invoke_void(self.0, args)
-  m_path__add_oval_float_float_float_float_direction.release_args()
-  @JniRuntime.keepalive(held4)
+  m_path__add_oval_float_float_float_float_direction.invoke_void_f32_f32_f32_f32_obj(self.0, left, top, right, bottom, dir.as_path_direction().as_jobject())
 }
 
 let m_path__add_path : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Path", b"addPath", b"(Landroid/graphics/Path;)V", false)
@@ -157,46 +140,21 @@ let m_path__add_path_matrix : @JniRuntime.MemberCell = @JniRuntime.MemberCell::m
 /// Add a copy of src to the path, transformed by matrix
 /// Docs: <https://developer.android.com/reference/android/graphics/Path#addPath(android.graphics.Path,%20android.graphics.Matrix)>
 pub fn[T0 : IsPath, T1 : IsMatrix] Path::add_path_matrix(self : Path, src : T0, matrix : T1) -> Unit {
-  let args = m_path__add_path_matrix.borrow_args(2)
-  let held0 = src.as_path().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = matrix.as_matrix().as_jobject()
-  args.set_obj(1, held1)
-  m_path__add_path_matrix.invoke_void(self.0, args)
-  m_path__add_path_matrix.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_path__add_path_matrix.invoke_void_obj_obj(self.0, src.as_path().as_jobject(), matrix.as_matrix().as_jobject())
 }
 
 let m_path__add_rect : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Path", b"addRect", b"(Landroid/graphics/RectF;Landroid/graphics/Path$Direction;)V", false)
 /// Add a closed rectangle contour to the path
 /// Docs: <https://developer.android.com/reference/android/graphics/Path#addRect(android.graphics.RectF,%20android.graphics.Path.Direction)>
 pub fn[T0 : IsRectF, T1 : IsPath_Direction] Path::add_rect(self : Path, rect : T0, dir : T1) -> Unit {
-  let args = m_path__add_rect.borrow_args(2)
-  let held0 = rect.as_rect_f().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = dir.as_path_direction().as_jobject()
-  args.set_obj(1, held1)
-  m_path__add_rect.invoke_void(self.0, args)
-  m_path__add_rect.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_path__add_rect.invoke_void_obj_obj(self.0, rect.as_rect_f().as_jobject(), dir.as_path_direction().as_jobject())
 }
 
 let m_path__add_rect_float_float_float_float_direction : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Path", b"addRect", b"(FFFFLandroid/graphics/Path$Direction;)V", false)
 /// Add a closed rectangle contour to the path
 /// Docs: <https://developer.android.com/reference/android/graphics/Path#addRect(float,%20float,%20float,%20float,%20android.graphics.Path.Direction)>
 pub fn[T : IsPath_Direction] Path::add_rect_float_float_float_float_direction(self : Path, left : Float, top : Float, right : Float, bottom : Float, dir : T) -> Unit {
-  let args = m_path__add_rect_float_float_float_float_direction.borrow_args(5)
-  args.set_f32(0, left)
-  args.set_f32(1, top)
-  args.set_f32(2, right)
-  args.set_f32(3, bottom)
-  let held4 = dir.as_path_direction().as_jobject()
-  args.set_obj(4, held4)
-  m_path__add_rect_float_float_float_float_direction.invoke_void(self.0, args)
-  m_path__add_rect_float_float_float_float_direction.release_args()
-  @JniRuntime.keepalive(held4)
+  m_path__add_rect_float_float_float_float_direction.invoke_void_f32_f32_f32_f32_obj(self.0, left, top, right, bottom, dir.as_path_direction().as_jobject())
 }
 
 let m_path__add_round_rect : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Path", b"addRoundRect", b"(Landroid/graphics/RectF;[FLandroid/graphics/Path$Direction;)V", false)
@@ -496,22 +454,14 @@ let m_path__line_to : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"an
 /// Add a line from the last point to the specified point (x,y).
 /// Docs: <https://developer.android.com/reference/android/graphics/Path#lineTo(float,%20float)>
 pub fn Path::line_to(self : Path, x : Float, y : Float) -> Unit {
-  let args = m_path__line_to.borrow_args(2)
-  args.set_f32(0, x)
-  args.set_f32(1, y)
-  m_path__line_to.invoke_void(self.0, args)
-  m_path__line_to.release_args()
+  m_path__line_to.invoke_void_f32_f32(self.0, x, y)
 }
 
 let m_path__move_to : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Path", b"moveTo", b"(FF)V", false)
 /// Set the beginning of the next contour to the point (x,y).
 /// Docs: <https://developer.android.com/reference/android/graphics/Path#moveTo(float,%20float)>
 pub fn Path::move_to(self : Path, x : Float, y : Float) -> Unit {
-  let args = m_path__move_to.borrow_args(2)
-  args.set_f32(0, x)
-  args.set_f32(1, y)
-  m_path__move_to.invoke_void(self.0, args)
-  m_path__move_to.release_args()
+  m_path__move_to.invoke_void_f32_f32(self.0, x, y)
 }
 
 let m_path__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Path", b"<init>", b"()V", false)
@@ -550,11 +500,7 @@ let m_path__offset : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"and
 /// Offset the path by (dx,dy)
 /// Docs: <https://developer.android.com/reference/android/graphics/Path#offset(float,%20float)>
 pub fn Path::offset(self : Path, dx : Float, dy : Float) -> Unit {
-  let args = m_path__offset.borrow_args(2)
-  args.set_f32(0, dx)
-  args.set_f32(1, dy)
-  m_path__offset.invoke_void(self.0, args)
-  m_path__offset.release_args()
+  m_path__offset.invoke_void_f32_f32(self.0, dx, dy)
 }
 
 let m_path__offset_path : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Path", b"offset", b"(FFLandroid/graphics/Path;)V", false)
@@ -632,13 +578,7 @@ let m_path__quad_to : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"an
 /// Add a quadratic bezier from the last point, approaching control point (x1,y1), and ending at (x2,y2).
 /// Docs: <https://developer.android.com/reference/android/graphics/Path#quadTo(float,%20float,%20float,%20float)>
 pub fn Path::quad_to(self : Path, x1 : Float, y1 : Float, x2 : Float, y2 : Float) -> Unit {
-  let args = m_path__quad_to.borrow_args(4)
-  args.set_f32(0, x1)
-  args.set_f32(1, y1)
-  args.set_f32(2, x2)
-  args.set_f32(3, y2)
-  m_path__quad_to.invoke_void(self.0, args)
-  m_path__quad_to.release_args()
+  m_path__quad_to.invoke_void_f32_f32_f32_f32(self.0, x1, y1, x2, y2)
 }
 
 let m_path__r_conic_to : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Path", b"rConicTo", b"(FFFFF)V", false)
@@ -679,35 +619,21 @@ let m_path__r_line_to : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"
 /// Same as lineTo, but the coordinates are considered relative to the last point on this contour.
 /// Docs: <https://developer.android.com/reference/android/graphics/Path#rLineTo(float,%20float)>
 pub fn Path::r_line_to(self : Path, dx : Float, dy : Float) -> Unit {
-  let args = m_path__r_line_to.borrow_args(2)
-  args.set_f32(0, dx)
-  args.set_f32(1, dy)
-  m_path__r_line_to.invoke_void(self.0, args)
-  m_path__r_line_to.release_args()
+  m_path__r_line_to.invoke_void_f32_f32(self.0, dx, dy)
 }
 
 let m_path__r_move_to : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Path", b"rMoveTo", b"(FF)V", false)
 /// Set the beginning of the next contour relative to the last point on the previous contour.
 /// Docs: <https://developer.android.com/reference/android/graphics/Path#rMoveTo(float,%20float)>
 pub fn Path::r_move_to(self : Path, dx : Float, dy : Float) -> Unit {
-  let args = m_path__r_move_to.borrow_args(2)
-  args.set_f32(0, dx)
-  args.set_f32(1, dy)
-  m_path__r_move_to.invoke_void(self.0, args)
-  m_path__r_move_to.release_args()
+  m_path__r_move_to.invoke_void_f32_f32(self.0, dx, dy)
 }
 
 let m_path__r_quad_to : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Path", b"rQuadTo", b"(FFFF)V", false)
 /// Same as quadTo, but the coordinates are considered relative to the last point on this contour.
 /// Docs: <https://developer.android.com/reference/android/graphics/Path#rQuadTo(float,%20float,%20float,%20float)>
 pub fn Path::r_quad_to(self : Path, dx1 : Float, dy1 : Float, dx2 : Float, dy2 : Float) -> Unit {
-  let args = m_path__r_quad_to.borrow_args(4)
-  args.set_f32(0, dx1)
-  args.set_f32(1, dy1)
-  args.set_f32(2, dx2)
-  args.set_f32(3, dy2)
-  m_path__r_quad_to.invoke_void(self.0, args)
-  m_path__r_quad_to.release_args()
+  m_path__r_quad_to.invoke_void_f32_f32_f32_f32(self.0, dx1, dy1, dx2, dy2)
 }
 
 let m_path__reset : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Path", b"reset", b"()V", false)
@@ -742,11 +668,7 @@ let m_path__set_last_point : @JniRuntime.MemberCell = @JniRuntime.MemberCell::ma
 /// Sets the last point of the path.
 /// Docs: <https://developer.android.com/reference/android/graphics/Path#setLastPoint(float,%20float)>
 pub fn Path::set_last_point(self : Path, dx : Float, dy : Float) -> Unit {
-  let args = m_path__set_last_point.borrow_args(2)
-  args.set_f32(0, dx)
-  args.set_f32(1, dy)
-  m_path__set_last_point.invoke_void(self.0, args)
-  m_path__set_last_point.release_args()
+  m_path__set_last_point.invoke_void_f32_f32(self.0, dx, dy)
 }
 
 let m_path__toggle_inverse_fill_type : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Path", b"toggleInverseFillType", b"()V", false)
@@ -767,18 +689,11 @@ let m_path__transform_path : @JniRuntime.MemberCell = @JniRuntime.MemberCell::ma
 /// Transform the points in this path by matrix, and write the answer into dst.
 /// Docs: <https://developer.android.com/reference/android/graphics/Path#transform(android.graphics.Matrix,%20android.graphics.Path)>
 pub fn[T0 : IsMatrix, T1 : IsPath] Path::transform_path(self : Path, matrix : T0, dst : T1?) -> Unit {
-  let args = m_path__transform_path.borrow_args(2)
-  let held0 = matrix.as_matrix().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match dst {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_path().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_path__transform_path.invoke_void(self.0, args)
-  m_path__transform_path.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_path__transform_path.invoke_void_obj_obj(self.0, matrix.as_matrix().as_jobject(), held1)
 }
 
 pub fn[T : @JniRuntime.JavaObject] Path::cast(obj : T) -> Path? {

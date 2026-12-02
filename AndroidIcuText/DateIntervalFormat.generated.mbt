@@ -196,15 +196,7 @@ let m_date_interval_format__format_to_value_calendar_calendar : @JniRuntime.Memb
 /// Docs: <https://developer.android.com/reference/android/icu/text/DateIntervalFormat#formatToValue(android.icu.util.Calendar,%20android.icu.util.Calendar)>
 pub fn[T0 : @AndroidIcuUtil.IsCalendar, T1 : @AndroidIcuUtil.IsCalendar] DateIntervalFormat::format_to_value_calendar_calendar(self : DateIntervalFormat, from_calendar : T0, to_calendar : T1) -> DateIntervalFormat_FormattedDateInterval? raise @JniRuntime.JniError {
   @JniRuntime.require_api(31)
-  let args = m_date_interval_format__format_to_value_calendar_calendar.borrow_args(2)
-  let held0 = from_calendar.as_calendar().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = to_calendar.as_calendar().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_date_interval_format__format_to_value_calendar_calendar.invoke_obj(self.0, args)
-  m_date_interval_format__format_to_value_calendar_calendar.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_date_interval_format__format_to_value_calendar_calendar.invoke_obj_obj_obj(self.0, from_calendar.as_calendar().as_jobject(), to_calendar.as_calendar().as_jobject())
   match value {
     None => None
     Some(obj) => Some(DateIntervalFormat_FormattedDateInterval::from_jobject(obj))

@@ -424,13 +424,7 @@ let m_parcel_file_descriptor__write_to_parcel : @JniRuntime.MemberCell = @JniRun
 /// If `Parcelable#PARCELABLE_WRITE_RETURN_VALUE` is set in flags, the file descriptor will be closed after a copy is written to the Parcel.
 /// Docs: <https://developer.android.com/reference/android/os/ParcelFileDescriptor#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : IsParcel] ParcelFileDescriptor::write_to_parcel(self : ParcelFileDescriptor, out : T, flags : Int) -> Unit {
-  let args = m_parcel_file_descriptor__write_to_parcel.borrow_args(2)
-  let held0 = out.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_parcel_file_descriptor__write_to_parcel.invoke_void(self.0, args)
-  m_parcel_file_descriptor__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_parcel_file_descriptor__write_to_parcel.invoke_void_obj_i32(self.0, out.as_parcel().as_jobject(), flags)
 }
 
 pub fn[T : @JniRuntime.JavaObject] ParcelFileDescriptor::cast(obj : T) -> ParcelFileDescriptor? {

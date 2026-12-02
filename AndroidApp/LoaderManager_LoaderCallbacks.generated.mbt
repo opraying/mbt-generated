@@ -63,13 +63,7 @@ let m_loader_manager_loader_callbacks__on_create_loader : @JniRuntime.MemberCell
 /// signature: (ILandroid/os/Bundle;)Landroid/content/Loader<TD;>;
 /// Docs: <https://developer.android.com/reference/android/app/LoaderManager.LoaderCallbacks#onCreateLoader(int,%20android.os.Bundle)>
 pub fn[D, T : @AndroidOs.IsBundle] LoaderManager_LoaderCallbacks::on_create_loader(self : LoaderManager_LoaderCallbacks[D], id : Int, args_ : T) -> @AndroidContent.Loader[D]? {
-  let args = m_loader_manager_loader_callbacks__on_create_loader.borrow_args(2)
-  args.set_i32(0, id)
-  let held1 = args_.as_bundle().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_loader_manager_loader_callbacks__on_create_loader.invoke_obj(self.0, args)
-  m_loader_manager_loader_callbacks__on_create_loader.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_loader_manager_loader_callbacks__on_create_loader.invoke_obj_i32_obj(self.0, id, args_.as_bundle().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@AndroidContent.Loader::from_jobject(obj))
@@ -81,15 +75,7 @@ let m_loader_manager_loader_callbacks__on_load_finished : @JniRuntime.MemberCell
 /// signature: (Landroid/content/Loader<TD;>;TD;)V
 /// Docs: <https://developer.android.com/reference/android/app/LoaderManager.LoaderCallbacks#onLoadFinished(android.content.Loader,%20java.lang.Object)>
 pub fn[D : @JniRuntime.JavaObject, T : @AndroidContent.IsLoader] LoaderManager_LoaderCallbacks::on_load_finished(self : LoaderManager_LoaderCallbacks[D], loader : T, data : D) -> Unit {
-  let args = m_loader_manager_loader_callbacks__on_load_finished.borrow_args(2)
-  let held0 = loader.as_loader().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = data.as_jobject()
-  args.set_obj(1, held1)
-  m_loader_manager_loader_callbacks__on_load_finished.invoke_void(self.0, args)
-  m_loader_manager_loader_callbacks__on_load_finished.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_loader_manager_loader_callbacks__on_load_finished.invoke_void_obj_obj(self.0, loader.as_loader().as_jobject(), data.as_jobject())
 }
 
 let m_loader_manager_loader_callbacks__on_loader_reset : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/LoaderManager$LoaderCallbacks", b"onLoaderReset", b"(Landroid/content/Loader;)V", false)

@@ -269,11 +269,7 @@ let m_dialog_fragment__set_style : @JniRuntime.MemberCell = @JniRuntime.MemberCe
 /// Call to customize the basic appearance and behavior of the fragment's dialog.
 /// Docs: <https://developer.android.com/reference/android/app/DialogFragment#setStyle(int,%20int)>
 pub fn DialogFragment::set_style(self : DialogFragment, style : Int, theme : Int) -> Unit {
-  let args = m_dialog_fragment__set_style.borrow_args(2)
-  args.set_i32(0, style)
-  args.set_i32(1, theme)
-  m_dialog_fragment__set_style.invoke_void(self.0, args)
-  m_dialog_fragment__set_style.release_args()
+  m_dialog_fragment__set_style.invoke_void_i32_i32(self.0, style, theme)
 }
 
 let m_dialog_fragment__show : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/DialogFragment", b"show", b"(Landroid/app/FragmentManager;Ljava/lang/String;)V", false)

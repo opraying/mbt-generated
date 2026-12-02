@@ -59,11 +59,7 @@ pub extend SystemBarStyle_Companion with @JavaLang.IsObject::{as_object}
 let m_system_bar_style_companion__auto : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/activity/SystemBarStyle$Companion", b"auto", b"(II)Landroidx/activity/SystemBarStyle;", false)
 /// Docs: <https://developer.android.com/reference/androidx/activity/SystemBarStyle.Companion#auto(int,%20int)>
 pub fn SystemBarStyle_Companion::auto(self : SystemBarStyle_Companion, light_scrim : Int, dark_scrim : Int) -> SystemBarStyle {
-  let args = m_system_bar_style_companion__auto.borrow_args(2)
-  args.set_i32(0, light_scrim)
-  args.set_i32(1, dark_scrim)
-  let value = m_system_bar_style_companion__auto.invoke_obj(self.0, args)
-  m_system_bar_style_companion__auto.release_args()
+  let value = m_system_bar_style_companion__auto.invoke_obj_i32_i32(self.0, light_scrim, dark_scrim)
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -110,11 +106,7 @@ pub fn SystemBarStyle_Companion::dark(self : SystemBarStyle_Companion, scrim : I
 let m_system_bar_style_companion__light : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/activity/SystemBarStyle$Companion", b"light", b"(II)Landroidx/activity/SystemBarStyle;", false)
 /// Docs: <https://developer.android.com/reference/androidx/activity/SystemBarStyle.Companion#light(int,%20int)>
 pub fn SystemBarStyle_Companion::light(self : SystemBarStyle_Companion, scrim : Int, dark_scrim : Int) -> SystemBarStyle {
-  let args = m_system_bar_style_companion__light.borrow_args(2)
-  args.set_i32(0, scrim)
-  args.set_i32(1, dark_scrim)
-  let value = m_system_bar_style_companion__light.invoke_obj(self.0, args)
-  m_system_bar_style_companion__light.release_args()
+  let value = m_system_bar_style_companion__light.invoke_obj_i32_i32(self.0, scrim, dark_scrim)
   match value {
     None => {
       @JniRuntime.abort_null()

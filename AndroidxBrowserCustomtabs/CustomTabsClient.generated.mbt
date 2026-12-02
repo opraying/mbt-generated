@@ -287,21 +287,15 @@ let m_custom_tabs_client__new_auth_tab_session : @JniRuntime.MemberCell = @JniRu
 /// Creates a new session through an ICustomTabsService with the optional callback.
 /// Docs: <https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsClient#newAuthTabSession(androidx.browser.auth.AuthTabCallback,%20java.util.concurrent.Executor)>
 pub fn[T0 : @AndroidxBrowserAuth.IsAuthTabCallback, T1 : @JavaUtilConcurrent.IsExecutor] CustomTabsClient::new_auth_tab_session(self : CustomTabsClient, callback : T0?, executor : T1?) -> @AndroidxBrowserAuth.AuthTabSession? {
-  let args = m_custom_tabs_client__new_auth_tab_session.borrow_args(2)
   let held0 = match callback {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_auth_tab_callback().as_jobject()
   }
-  args.set_obj(0, held0)
   let held1 = match executor {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_executor().as_jobject()
   }
-  args.set_obj(1, held1)
-  let value = m_custom_tabs_client__new_auth_tab_session.invoke_obj(self.0, args)
-  m_custom_tabs_client__new_auth_tab_session.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_custom_tabs_client__new_auth_tab_session.invoke_obj_obj_obj(self.0, held0, held1)
   match value {
     None => None
     Some(obj) => Some(@AndroidxBrowserAuth.AuthTabSession::from_jobject(obj))

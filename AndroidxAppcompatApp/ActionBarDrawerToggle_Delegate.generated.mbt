@@ -86,13 +86,7 @@ let m_action_bar_drawer_toggle_delegate__set_action_bar_up_indicator : @JniRunti
 /// Set the Action Bar's up indicator drawable and content description.
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/app/ActionBarDrawerToggle.Delegate#setActionBarUpIndicator(android.graphics.drawable.Drawable,%20int)>
 pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ActionBarDrawerToggle_Delegate::set_action_bar_up_indicator(self : ActionBarDrawerToggle_Delegate, up_drawable : T, content_desc_res : Int) -> Unit {
-  let args = m_action_bar_drawer_toggle_delegate__set_action_bar_up_indicator.borrow_args(2)
-  let held0 = up_drawable.as_drawable().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, content_desc_res)
-  m_action_bar_drawer_toggle_delegate__set_action_bar_up_indicator.invoke_void(self.0, args)
-  m_action_bar_drawer_toggle_delegate__set_action_bar_up_indicator.release_args()
-  @JniRuntime.keepalive(held0)
+  m_action_bar_drawer_toggle_delegate__set_action_bar_up_indicator.invoke_void_obj_i32(self.0, up_drawable.as_drawable().as_jobject(), content_desc_res)
 }
 
 let m_action_bar_drawer_toggle_delegate__theme_up_indicator : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/app/ActionBarDrawerToggle$Delegate", b"getThemeUpIndicator", b"()Landroid/graphics/drawable/Drawable;", false)

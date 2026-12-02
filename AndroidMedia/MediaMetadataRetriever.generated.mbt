@@ -267,13 +267,7 @@ let m_media_metadata_retriever__get_frame_at_index_bitmap_params : @JniRuntime.M
 /// Docs: <https://developer.android.com/reference/android/media/MediaMetadataRetriever#getFrameAtIndex(int,%20android.media.MediaMetadataRetriever.BitmapParams)>
 pub fn[T : IsMediaMetadataRetriever_BitmapParams] MediaMetadataRetriever::get_frame_at_index_bitmap_params(self : MediaMetadataRetriever, frame_index : Int, params : T) -> @AndroidGraphics.Bitmap? raise @JniRuntime.JniError {
   @JniRuntime.require_api(28)
-  let args = m_media_metadata_retriever__get_frame_at_index_bitmap_params.borrow_args(2)
-  args.set_i32(0, frame_index)
-  let held1 = params.as_media_metadata_retriever_bitmap_params().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_media_metadata_retriever__get_frame_at_index_bitmap_params.invoke_obj(self.0, args)
-  m_media_metadata_retriever__get_frame_at_index_bitmap_params.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_media_metadata_retriever__get_frame_at_index_bitmap_params.invoke_obj_i32_obj(self.0, frame_index, params.as_media_metadata_retriever_bitmap_params().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@AndroidGraphics.Bitmap::from_jobject(obj))
@@ -339,11 +333,7 @@ let m_media_metadata_retriever__get_frames_at_index : @JniRuntime.MemberCell = @
 /// Docs: <https://developer.android.com/reference/android/media/MediaMetadataRetriever#getFramesAtIndex(int,%20int)>
 pub fn MediaMetadataRetriever::get_frames_at_index(self : MediaMetadataRetriever, frame_index : Int, num_frames : Int) -> @JavaUtil.List[@AndroidGraphics.Bitmap] raise @JniRuntime.JniError {
   @JniRuntime.require_api(28)
-  let args = m_media_metadata_retriever__get_frames_at_index.borrow_args(2)
-  args.set_i32(0, frame_index)
-  args.set_i32(1, num_frames)
-  let value = m_media_metadata_retriever__get_frames_at_index.invoke_obj(self.0, args)
-  m_media_metadata_retriever__get_frames_at_index.release_args()
+  let value = m_media_metadata_retriever__get_frames_at_index.invoke_obj_i32_i32(self.0, frame_index, num_frames)
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -405,13 +395,7 @@ let m_media_metadata_retriever__get_image_at_index_bitmap_params : @JniRuntime.M
 /// Docs: <https://developer.android.com/reference/android/media/MediaMetadataRetriever#getImageAtIndex(int,%20android.media.MediaMetadataRetriever.BitmapParams)>
 pub fn[T : IsMediaMetadataRetriever_BitmapParams] MediaMetadataRetriever::get_image_at_index_bitmap_params(self : MediaMetadataRetriever, image_index : Int, params : T) -> @AndroidGraphics.Bitmap? raise @JniRuntime.JniError {
   @JniRuntime.require_api(28)
-  let args = m_media_metadata_retriever__get_image_at_index_bitmap_params.borrow_args(2)
-  args.set_i32(0, image_index)
-  let held1 = params.as_media_metadata_retriever_bitmap_params().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_media_metadata_retriever__get_image_at_index_bitmap_params.invoke_obj(self.0, args)
-  m_media_metadata_retriever__get_image_at_index_bitmap_params.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_media_metadata_retriever__get_image_at_index_bitmap_params.invoke_obj_i32_obj(self.0, image_index, params.as_media_metadata_retriever_bitmap_params().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@AndroidGraphics.Bitmap::from_jobject(obj))
@@ -532,15 +516,7 @@ let m_media_metadata_retriever__set_data_source_context_uri : @JniRuntime.Member
 /// Sets the data source as a content Uri.
 /// Docs: <https://developer.android.com/reference/android/media/MediaMetadataRetriever#setDataSource(android.content.Context,%20android.net.Uri)>
 pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidNet.IsUri] MediaMetadataRetriever::set_data_source_context_uri(self : MediaMetadataRetriever, context : T0, uri : T1) -> Unit {
-  let args = m_media_metadata_retriever__set_data_source_context_uri.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = uri.as_uri().as_jobject()
-  args.set_obj(1, held1)
-  m_media_metadata_retriever__set_data_source_context_uri.invoke_void(self.0, args)
-  m_media_metadata_retriever__set_data_source_context_uri.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_metadata_retriever__set_data_source_context_uri.invoke_void_obj_obj(self.0, context.as_context().as_jobject(), uri.as_uri().as_jobject())
 }
 
 let m_media_metadata_retriever__set_data_source_long_long : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/MediaMetadataRetriever", b"setDataSource", b"(Ljava/io/FileDescriptor;JJ)V", false)

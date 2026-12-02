@@ -281,18 +281,11 @@ let m_content_provider_client__insert : @JniRuntime.MemberCell = @JniRuntime.Mem
 /// See `ContentProvider#insert ContentProvider.insert`
 /// Docs: <https://developer.android.com/reference/android/content/ContentProviderClient#insert(android.net.Uri,%20android.content.ContentValues)>
 pub fn[T0 : @AndroidNet.IsUri, T1 : IsContentValues] ContentProviderClient::insert(self : ContentProviderClient, url : T0, initial_values : T1?) -> @AndroidNet.Uri? raise @JniRuntime.JniError {
-  let args = m_content_provider_client__insert.borrow_args(2)
-  let held0 = url.as_uri().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match initial_values {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_content_values().as_jobject()
   }
-  args.set_obj(1, held1)
-  let value = m_content_provider_client__insert.invoke_obj(self.0, args)
-  m_content_provider_client__insert.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_content_provider_client__insert.invoke_obj_obj_obj(self.0, url.as_uri().as_jobject(), held1)
   @JniRuntime.check_jni()
   match value {
     None => None

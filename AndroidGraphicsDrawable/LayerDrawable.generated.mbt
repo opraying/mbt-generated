@@ -486,13 +486,7 @@ let m_layer_drawable__set_drawable : @JniRuntime.MemberCell = @JniRuntime.Member
 /// Sets the drawable for the layer at the specified index.
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/LayerDrawable#setDrawable(int,%20android.graphics.drawable.Drawable)>
 pub fn[T : IsDrawable] LayerDrawable::set_drawable(self : LayerDrawable, index : Int, drawable : T) -> Unit {
-  let args = m_layer_drawable__set_drawable.borrow_args(2)
-  args.set_i32(0, index)
-  let held1 = drawable.as_drawable().as_jobject()
-  args.set_obj(1, held1)
-  m_layer_drawable__set_drawable.invoke_void(self.0, args)
-  m_layer_drawable__set_drawable.release_args()
-  @JniRuntime.keepalive(held1)
+  m_layer_drawable__set_drawable.invoke_void_i32_obj(self.0, index, drawable.as_drawable().as_jobject())
 }
 
 let m_layer_drawable__set_drawable_by_layer_id : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/LayerDrawable", b"setDrawableByLayerId", b"(ILandroid/graphics/drawable/Drawable;)Z", false)
@@ -512,55 +506,33 @@ pub fn[T : IsDrawable] LayerDrawable::set_drawable_by_layer_id(self : LayerDrawa
 let m_layer_drawable__set_hotspot : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/LayerDrawable", b"setHotspot", b"(FF)V", false)
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/LayerDrawable#setHotspot(float,%20float)>
 pub fn LayerDrawable::set_hotspot(self : LayerDrawable, x : Float, y : Float) -> Unit {
-  let args = m_layer_drawable__set_hotspot.borrow_args(2)
-  args.set_f32(0, x)
-  args.set_f32(1, y)
-  m_layer_drawable__set_hotspot.invoke_void(self.0, args)
-  m_layer_drawable__set_hotspot.release_args()
+  m_layer_drawable__set_hotspot.invoke_void_f32_f32(self.0, x, y)
 }
 
 let m_layer_drawable__set_hotspot_bounds : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/LayerDrawable", b"setHotspotBounds", b"(IIII)V", false)
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/LayerDrawable#setHotspotBounds(int,%20int,%20int,%20int)>
 pub fn LayerDrawable::set_hotspot_bounds(self : LayerDrawable, left : Int, top : Int, right : Int, bottom : Int) -> Unit {
-  let args = m_layer_drawable__set_hotspot_bounds.borrow_args(4)
-  args.set_i32(0, left)
-  args.set_i32(1, top)
-  args.set_i32(2, right)
-  args.set_i32(3, bottom)
-  m_layer_drawable__set_hotspot_bounds.invoke_void(self.0, args)
-  m_layer_drawable__set_hotspot_bounds.release_args()
+  m_layer_drawable__set_hotspot_bounds.invoke_void_i32_i32_i32_i32(self.0, left, top, right, bottom)
 }
 
 let m_layer_drawable__set_id : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/LayerDrawable", b"setId", b"(II)V", false)
 /// Sets the ID of a layer.
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/LayerDrawable#setId(int,%20int)>
 pub fn LayerDrawable::set_id(self : LayerDrawable, index : Int, id : Int) -> Unit {
-  let args = m_layer_drawable__set_id.borrow_args(2)
-  args.set_i32(0, index)
-  args.set_i32(1, id)
-  m_layer_drawable__set_id.invoke_void(self.0, args)
-  m_layer_drawable__set_id.release_args()
+  m_layer_drawable__set_id.invoke_void_i32_i32(self.0, index, id)
 }
 
 let m_layer_drawable__set_layer_gravity : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/LayerDrawable", b"setLayerGravity", b"(II)V", false)
 /// Sets the gravity used to position or stretch the specified layer within its container.
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/LayerDrawable#setLayerGravity(int,%20int)>
 pub fn LayerDrawable::set_layer_gravity(self : LayerDrawable, index : Int, gravity : Int) -> Unit {
-  let args = m_layer_drawable__set_layer_gravity.borrow_args(2)
-  args.set_i32(0, index)
-  args.set_i32(1, gravity)
-  m_layer_drawable__set_layer_gravity.invoke_void(self.0, args)
-  m_layer_drawable__set_layer_gravity.release_args()
+  m_layer_drawable__set_layer_gravity.invoke_void_i32_i32(self.0, index, gravity)
 }
 
 let m_layer_drawable__set_layer_height : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/LayerDrawable", b"setLayerHeight", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/LayerDrawable#setLayerHeight(int,%20int)>
 pub fn LayerDrawable::set_layer_height(self : LayerDrawable, index : Int, h : Int) -> Unit {
-  let args = m_layer_drawable__set_layer_height.borrow_args(2)
-  args.set_i32(0, index)
-  args.set_i32(1, h)
-  m_layer_drawable__set_layer_height.invoke_void(self.0, args)
-  m_layer_drawable__set_layer_height.release_args()
+  m_layer_drawable__set_layer_height.invoke_void_i32_i32(self.0, index, h)
 }
 
 let m_layer_drawable__set_layer_inset : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/LayerDrawable", b"setLayerInset", b"(IIIII)V", false)
@@ -580,31 +552,19 @@ pub fn LayerDrawable::set_layer_inset(self : LayerDrawable, index : Int, l : Int
 let m_layer_drawable__set_layer_inset_bottom : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/LayerDrawable", b"setLayerInsetBottom", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/LayerDrawable#setLayerInsetBottom(int,%20int)>
 pub fn LayerDrawable::set_layer_inset_bottom(self : LayerDrawable, index : Int, b : Int) -> Unit {
-  let args = m_layer_drawable__set_layer_inset_bottom.borrow_args(2)
-  args.set_i32(0, index)
-  args.set_i32(1, b)
-  m_layer_drawable__set_layer_inset_bottom.invoke_void(self.0, args)
-  m_layer_drawable__set_layer_inset_bottom.release_args()
+  m_layer_drawable__set_layer_inset_bottom.invoke_void_i32_i32(self.0, index, b)
 }
 
 let m_layer_drawable__set_layer_inset_end : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/LayerDrawable", b"setLayerInsetEnd", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/LayerDrawable#setLayerInsetEnd(int,%20int)>
 pub fn LayerDrawable::set_layer_inset_end(self : LayerDrawable, index : Int, e : Int) -> Unit {
-  let args = m_layer_drawable__set_layer_inset_end.borrow_args(2)
-  args.set_i32(0, index)
-  args.set_i32(1, e)
-  m_layer_drawable__set_layer_inset_end.invoke_void(self.0, args)
-  m_layer_drawable__set_layer_inset_end.release_args()
+  m_layer_drawable__set_layer_inset_end.invoke_void_i32_i32(self.0, index, e)
 }
 
 let m_layer_drawable__set_layer_inset_left : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/LayerDrawable", b"setLayerInsetLeft", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/LayerDrawable#setLayerInsetLeft(int,%20int)>
 pub fn LayerDrawable::set_layer_inset_left(self : LayerDrawable, index : Int, l : Int) -> Unit {
-  let args = m_layer_drawable__set_layer_inset_left.borrow_args(2)
-  args.set_i32(0, index)
-  args.set_i32(1, l)
-  m_layer_drawable__set_layer_inset_left.invoke_void(self.0, args)
-  m_layer_drawable__set_layer_inset_left.release_args()
+  m_layer_drawable__set_layer_inset_left.invoke_void_i32_i32(self.0, index, l)
 }
 
 let m_layer_drawable__set_layer_inset_relative : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/LayerDrawable", b"setLayerInsetRelative", b"(IIIII)V", false)
@@ -624,31 +584,19 @@ pub fn LayerDrawable::set_layer_inset_relative(self : LayerDrawable, index : Int
 let m_layer_drawable__set_layer_inset_right : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/LayerDrawable", b"setLayerInsetRight", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/LayerDrawable#setLayerInsetRight(int,%20int)>
 pub fn LayerDrawable::set_layer_inset_right(self : LayerDrawable, index : Int, r : Int) -> Unit {
-  let args = m_layer_drawable__set_layer_inset_right.borrow_args(2)
-  args.set_i32(0, index)
-  args.set_i32(1, r)
-  m_layer_drawable__set_layer_inset_right.invoke_void(self.0, args)
-  m_layer_drawable__set_layer_inset_right.release_args()
+  m_layer_drawable__set_layer_inset_right.invoke_void_i32_i32(self.0, index, r)
 }
 
 let m_layer_drawable__set_layer_inset_start : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/LayerDrawable", b"setLayerInsetStart", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/LayerDrawable#setLayerInsetStart(int,%20int)>
 pub fn LayerDrawable::set_layer_inset_start(self : LayerDrawable, index : Int, s : Int) -> Unit {
-  let args = m_layer_drawable__set_layer_inset_start.borrow_args(2)
-  args.set_i32(0, index)
-  args.set_i32(1, s)
-  m_layer_drawable__set_layer_inset_start.invoke_void(self.0, args)
-  m_layer_drawable__set_layer_inset_start.release_args()
+  m_layer_drawable__set_layer_inset_start.invoke_void_i32_i32(self.0, index, s)
 }
 
 let m_layer_drawable__set_layer_inset_top : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/LayerDrawable", b"setLayerInsetTop", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/LayerDrawable#setLayerInsetTop(int,%20int)>
 pub fn LayerDrawable::set_layer_inset_top(self : LayerDrawable, index : Int, t : Int) -> Unit {
-  let args = m_layer_drawable__set_layer_inset_top.borrow_args(2)
-  args.set_i32(0, index)
-  args.set_i32(1, t)
-  m_layer_drawable__set_layer_inset_top.invoke_void(self.0, args)
-  m_layer_drawable__set_layer_inset_top.release_args()
+  m_layer_drawable__set_layer_inset_top.invoke_void_i32_i32(self.0, index, t)
 }
 
 let m_layer_drawable__set_layer_size : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/LayerDrawable", b"setLayerSize", b"(III)V", false)
@@ -666,11 +614,7 @@ pub fn LayerDrawable::set_layer_size(self : LayerDrawable, index : Int, w : Int,
 let m_layer_drawable__set_layer_width : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/LayerDrawable", b"setLayerWidth", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/LayerDrawable#setLayerWidth(int,%20int)>
 pub fn LayerDrawable::set_layer_width(self : LayerDrawable, index : Int, w : Int) -> Unit {
-  let args = m_layer_drawable__set_layer_width.borrow_args(2)
-  args.set_i32(0, index)
-  args.set_i32(1, w)
-  m_layer_drawable__set_layer_width.invoke_void(self.0, args)
-  m_layer_drawable__set_layer_width.release_args()
+  m_layer_drawable__set_layer_width.invoke_void_i32_i32(self.0, index, w)
 }
 
 let m_layer_drawable__set_opacity : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/LayerDrawable", b"setOpacity", b"(I)V", false)
@@ -684,13 +628,7 @@ let m_layer_drawable__set_padding : @JniRuntime.MemberCell = @JniRuntime.MemberC
 /// Sets the absolute padding.
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/LayerDrawable#setPadding(int,%20int,%20int,%20int)>
 pub fn LayerDrawable::set_padding(self : LayerDrawable, left : Int, top : Int, right : Int, bottom : Int) -> Unit {
-  let args = m_layer_drawable__set_padding.borrow_args(4)
-  args.set_i32(0, left)
-  args.set_i32(1, top)
-  args.set_i32(2, right)
-  args.set_i32(3, bottom)
-  m_layer_drawable__set_padding.invoke_void(self.0, args)
-  m_layer_drawable__set_padding.release_args()
+  m_layer_drawable__set_padding.invoke_void_i32_i32_i32_i32(self.0, left, top, right, bottom)
 }
 
 let m_layer_drawable__set_padding_mode : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/LayerDrawable", b"setPaddingMode", b"(I)V", false)
@@ -704,13 +642,7 @@ let m_layer_drawable__set_padding_relative : @JniRuntime.MemberCell = @JniRuntim
 /// Sets the relative padding.
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/LayerDrawable#setPaddingRelative(int,%20int,%20int,%20int)>
 pub fn LayerDrawable::set_padding_relative(self : LayerDrawable, start : Int, top : Int, end : Int, bottom : Int) -> Unit {
-  let args = m_layer_drawable__set_padding_relative.borrow_args(4)
-  args.set_i32(0, start)
-  args.set_i32(1, top)
-  args.set_i32(2, end)
-  args.set_i32(3, bottom)
-  m_layer_drawable__set_padding_relative.invoke_void(self.0, args)
-  m_layer_drawable__set_padding_relative.release_args()
+  m_layer_drawable__set_padding_relative.invoke_void_i32_i32_i32_i32(self.0, start, top, end, bottom)
 }
 
 let m_layer_drawable__set_tint_blend_mode : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/LayerDrawable", b"setTintBlendMode", b"(Landroid/graphics/BlendMode;)V", false)
@@ -760,15 +692,7 @@ pub fn LayerDrawable::top_padding(self : LayerDrawable) -> Int {
 let m_layer_drawable__unschedule_drawable : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/drawable/LayerDrawable", b"unscheduleDrawable", b"(Landroid/graphics/drawable/Drawable;Ljava/lang/Runnable;)V", false)
 /// Docs: <https://developer.android.com/reference/android/graphics/drawable/LayerDrawable#unscheduleDrawable(android.graphics.drawable.Drawable,%20java.lang.Runnable)>
 pub fn[T0 : IsDrawable, T1 : @JavaLang.IsRunnable] LayerDrawable::unschedule_drawable(self : LayerDrawable, who : T0, what : T1) -> Unit {
-  let args = m_layer_drawable__unschedule_drawable.borrow_args(2)
-  let held0 = who.as_drawable().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = what.as_runnable().as_jobject()
-  args.set_obj(1, held1)
-  m_layer_drawable__unschedule_drawable.invoke_void(self.0, args)
-  m_layer_drawable__unschedule_drawable.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_layer_drawable__unschedule_drawable.invoke_void_obj_obj(self.0, who.as_drawable().as_jobject(), what.as_runnable().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] LayerDrawable::cast(obj : T) -> LayerDrawable? {

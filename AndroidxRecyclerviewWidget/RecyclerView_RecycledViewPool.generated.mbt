@@ -107,11 +107,7 @@ let m_recycler_view_recycled_view_pool__set_max_recycled_views : @JniRuntime.Mem
 /// Sets the maximum number of ViewHolders to hold in the pool before discarding.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.RecycledViewPool#setMaxRecycledViews(int,%20int)>
 pub fn RecyclerView_RecycledViewPool::set_max_recycled_views(self : RecyclerView_RecycledViewPool, view_type : Int, max : Int) -> Unit {
-  let args = m_recycler_view_recycled_view_pool__set_max_recycled_views.borrow_args(2)
-  args.set_i32(0, view_type)
-  args.set_i32(1, max)
-  m_recycler_view_recycled_view_pool__set_max_recycled_views.invoke_void(self.0, args)
-  m_recycler_view_recycled_view_pool__set_max_recycled_views.release_args()
+  m_recycler_view_recycled_view_pool__set_max_recycled_views.invoke_void_i32_i32(self.0, view_type, max)
 }
 
 pub fn[T : @JniRuntime.JavaObject] RecyclerView_RecycledViewPool::cast(obj : T) -> RecyclerView_RecycledViewPool? {

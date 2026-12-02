@@ -83,14 +83,7 @@ let m_media_cas_event_listener__on_plugin_status_update : @JniRuntime.MemberCell
 /// Docs: <https://developer.android.com/reference/android/media/MediaCas.EventListener#onPluginStatusUpdate(android.media.MediaCas,%20int,%20int)>
 pub fn[T : IsMediaCas] MediaCas_EventListener::on_plugin_status_update(self : MediaCas_EventListener, media_cas : T, status : Int, arg : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(30)
-  let args = m_media_cas_event_listener__on_plugin_status_update.borrow_args(3)
-  let held0 = media_cas.as_media_cas().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, status)
-  args.set_i32(2, arg)
-  m_media_cas_event_listener__on_plugin_status_update.invoke_void(self.0, args)
-  m_media_cas_event_listener__on_plugin_status_update.release_args()
-  @JniRuntime.keepalive(held0)
+  m_media_cas_event_listener__on_plugin_status_update.invoke_void_obj_i32_i32(self.0, media_cas.as_media_cas().as_jobject(), status, arg)
 }
 pub fn MediaCas_EventListener::on_plugin_status_update_available() -> Bool {
   @JniRuntime.api_available(30)

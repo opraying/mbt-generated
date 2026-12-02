@@ -126,11 +126,7 @@ let m_relative_date_time_formatter_formatted_relative_date_time__sub_sequence : 
 /// Docs: <https://developer.android.com/reference/android/icu/text/RelativeDateTimeFormatter.FormattedRelativeDateTime#subSequence(int,%20int)>
 pub fn RelativeDateTimeFormatter_FormattedRelativeDateTime::sub_sequence(self : RelativeDateTimeFormatter_FormattedRelativeDateTime, start : Int, end : Int) -> @JavaLang.CharSequence? raise @JniRuntime.JniError {
   @JniRuntime.require_api(31)
-  let args = m_relative_date_time_formatter_formatted_relative_date_time__sub_sequence.borrow_args(2)
-  args.set_i32(0, start)
-  args.set_i32(1, end)
-  let value = m_relative_date_time_formatter_formatted_relative_date_time__sub_sequence.invoke_obj(self.0, args)
-  m_relative_date_time_formatter_formatted_relative_date_time__sub_sequence.release_args()
+  let value = m_relative_date_time_formatter_formatted_relative_date_time__sub_sequence.invoke_obj_i32_i32(self.0, start, end)
   match value {
     None => None
     Some(obj) => Some(@JavaLang.CharSequence::from_jobject(obj))

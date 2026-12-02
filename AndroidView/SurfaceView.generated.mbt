@@ -270,11 +270,7 @@ pub fn[T : @AndroidGraphics.IsRect] SurfaceView::on_focus_changed(self : Surface
 let m_surface_view__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/SurfaceView", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/SurfaceView#onMeasure(int,%20int)>
 pub fn SurfaceView::on_measure(self : SurfaceView, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_surface_view__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_surface_view__on_measure.invoke_void(self.0, args)
-  m_surface_view__on_measure.release_args()
+  m_surface_view__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_surface_view__on_set_alpha : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/SurfaceView", b"onSetAlpha", b"(I)Z", false)

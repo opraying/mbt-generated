@@ -339,15 +339,7 @@ pub fn[T : IsKeyStore_LoadStoreParameter] KeyStore::load(self : KeyStore, param 
 let m_key_store__load_input_stream_array_char : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/security/KeyStore", b"load", b"(Ljava/io/InputStream;[C)V", false)
 /// Docs: <https://developer.android.com/reference/java/security/KeyStore#load(java.io.InputStream,%20char[])>
 pub fn KeyStore::load_input_stream_array_char(self : KeyStore, stream : @JniRuntime.JObject, password : @JniRuntime.JCharArray) -> Unit raise @JniRuntime.JniError {
-  let args = m_key_store__load_input_stream_array_char.borrow_args(2)
-  let held0 = stream.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = password.as_jobject()
-  args.set_obj(1, held1)
-  m_key_store__load_input_stream_array_char.invoke_void(self.0, args)
-  m_key_store__load_input_stream_array_char.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_key_store__load_input_stream_array_char.invoke_void_obj_obj(self.0, stream.as_jobject(), password.as_jobject())
   @JniRuntime.check_jni()
 }
 
@@ -470,15 +462,7 @@ pub fn[T : IsKeyStore_LoadStoreParameter] KeyStore::store(self : KeyStore, param
 let m_key_store__store_output_stream_array_char : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/security/KeyStore", b"store", b"(Ljava/io/OutputStream;[C)V", false)
 /// Docs: <https://developer.android.com/reference/java/security/KeyStore#store(java.io.OutputStream,%20char[])>
 pub fn KeyStore::store_output_stream_array_char(self : KeyStore, stream : @JniRuntime.JObject, password : @JniRuntime.JCharArray) -> Unit raise @JniRuntime.JniError {
-  let args = m_key_store__store_output_stream_array_char.borrow_args(2)
-  let held0 = stream.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = password.as_jobject()
-  args.set_obj(1, held1)
-  m_key_store__store_output_stream_array_char.invoke_void(self.0, args)
-  m_key_store__store_output_stream_array_char.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_key_store__store_output_stream_array_char.invoke_void_obj_obj(self.0, stream.as_jobject(), password.as_jobject())
   @JniRuntime.check_jni()
 }
 

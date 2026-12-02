@@ -80,18 +80,11 @@ let m_view_model_store__get_or_put : @JniRuntime.MemberCell = @JniRuntime.Member
 /// signature: <T:Landroidx/lifecycle/ViewModel;>(Ljava/lang/Object;Lkotlin/jvm/functions/Function0<+TT;>;)TT;
 /// Docs: <https://developer.android.com/reference/androidx/lifecycle/ViewModelStore#getOrPut(java.lang.Object,%20kotlin.jvm.functions.Function0)>
 pub fn[T0 : @JavaLang.IsObject, T1 : @KotlinJvmFunctions.IsFunction0] ViewModelStore::get_or_put(self : ViewModelStore, key : T0?, default_value : T1) -> ViewModel {
-  let args = m_view_model_store__get_or_put.borrow_args(2)
   let held0 = match key {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_object().as_jobject()
   }
-  args.set_obj(0, held0)
-  let held1 = default_value.as_function0().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_view_model_store__get_or_put.invoke_obj(self.0, args)
-  m_view_model_store__get_or_put.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_view_model_store__get_or_put.invoke_obj_obj_obj(self.0, held0, default_value.as_function0().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -131,18 +124,11 @@ pub fn ViewModelStore::new() -> ViewModelStore {
 let m_view_model_store__put : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/lifecycle/ViewModelStore", b"put", b"(Ljava/lang/Object;Landroidx/lifecycle/ViewModel;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/lifecycle/ViewModelStore#put(java.lang.Object,%20androidx.lifecycle.ViewModel)>
 pub fn[T0 : @JavaLang.IsObject, T1 : IsViewModel] ViewModelStore::put(self : ViewModelStore, key : T0?, view_model : T1) -> Unit {
-  let args = m_view_model_store__put.borrow_args(2)
   let held0 = match key {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_object().as_jobject()
   }
-  args.set_obj(0, held0)
-  let held1 = view_model.as_view_model().as_jobject()
-  args.set_obj(1, held1)
-  m_view_model_store__put.invoke_void(self.0, args)
-  m_view_model_store__put.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_view_model_store__put.invoke_void_obj_obj(self.0, held0, view_model.as_view_model().as_jobject())
 }
 
 let m_view_model_store__to_string_ : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/lifecycle/ViewModelStore", b"toString", b"()Ljava/lang/String;", false)

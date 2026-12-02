@@ -197,13 +197,7 @@ let m_window_callback__on_panel_closed : @JniRuntime.MemberCell = @JniRuntime.Me
 /// Called when a panel is being closed.
 /// Docs: <https://developer.android.com/reference/android/view/Window.Callback#onPanelClosed(int,%20android.view.Menu)>
 pub fn[T : IsMenu] Window_Callback::on_panel_closed(self : Window_Callback, feature_id : Int, menu : T) -> Unit {
-  let args = m_window_callback__on_panel_closed.borrow_args(2)
-  args.set_i32(0, feature_id)
-  let held1 = menu.as_menu().as_jobject()
-  args.set_obj(1, held1)
-  m_window_callback__on_panel_closed.invoke_void(self.0, args)
-  m_window_callback__on_panel_closed.release_args()
-  @JniRuntime.keepalive(held1)
+  m_window_callback__on_panel_closed.invoke_void_i32_obj(self.0, feature_id, menu.as_menu().as_jobject())
 }
 
 let m_window_callback__on_pointer_capture_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/Window$Callback", b"onPointerCaptureChanged", b"(Z)V", false)

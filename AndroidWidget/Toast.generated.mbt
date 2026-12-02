@@ -199,11 +199,7 @@ let m_toast__set_margin : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
 /// Set the margins of the view.
 /// Docs: <https://developer.android.com/reference/android/widget/Toast#setMargin(float,%20float)>
 pub fn Toast::set_margin(self : Toast, horizontal_margin : Float, vertical_margin : Float) -> Unit {
-  let args = m_toast__set_margin.borrow_args(2)
-  args.set_f32(0, horizontal_margin)
-  args.set_f32(1, vertical_margin)
-  m_toast__set_margin.invoke_void(self.0, args)
-  m_toast__set_margin.release_args()
+  m_toast__set_margin.invoke_void_f32_f32(self.0, horizontal_margin, vertical_margin)
 }
 
 let m_toast__set_text : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/Toast", b"setText", b"(Ljava/lang/CharSequence;)V", false)

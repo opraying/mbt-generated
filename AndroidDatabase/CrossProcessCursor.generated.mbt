@@ -77,13 +77,7 @@ pub extend CrossProcessCursor with @JavaLang.IsObject::{as_object}
 let m_cross_process_cursor__fill_window : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/database/CrossProcessCursor", b"fillWindow", b"(ILandroid/database/CursorWindow;)V", false)
 /// Docs: <https://developer.android.com/reference/android/database/CrossProcessCursor#fillWindow(int,%20android.database.CursorWindow)>
 pub fn[T : IsCursorWindow] CrossProcessCursor::fill_window(self : CrossProcessCursor, arg0 : Int, arg1 : T) -> Unit {
-  let args = m_cross_process_cursor__fill_window.borrow_args(2)
-  args.set_i32(0, arg0)
-  let held1 = arg1.as_cursor_window().as_jobject()
-  args.set_obj(1, held1)
-  m_cross_process_cursor__fill_window.invoke_void(self.0, args)
-  m_cross_process_cursor__fill_window.release_args()
-  @JniRuntime.keepalive(held1)
+  m_cross_process_cursor__fill_window.invoke_void_i32_obj(self.0, arg0, arg1.as_cursor_window().as_jobject())
 }
 
 let m_cross_process_cursor__on_move : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/database/CrossProcessCursor", b"onMove", b"(II)Z", false)

@@ -142,11 +142,7 @@ let m_surface_control_view_host__relayout : @JniRuntime.MemberCell = @JniRuntime
 /// Docs: <https://developer.android.com/reference/android/view/SurfaceControlViewHost#relayout(int,%20int)>
 pub fn SurfaceControlViewHost::relayout(self : SurfaceControlViewHost, width : Int, height : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(30)
-  let args = m_surface_control_view_host__relayout.borrow_args(2)
-  args.set_i32(0, width)
-  args.set_i32(1, height)
-  m_surface_control_view_host__relayout.invoke_void(self.0, args)
-  m_surface_control_view_host__relayout.release_args()
+  m_surface_control_view_host__relayout.invoke_void_i32_i32(self.0, width, height)
 }
 pub fn SurfaceControlViewHost::relayout_available() -> Bool {
   @JniRuntime.api_available(30)
@@ -170,14 +166,7 @@ let m_surface_control_view_host__set_view : @JniRuntime.MemberCell = @JniRuntime
 /// Docs: <https://developer.android.com/reference/android/view/SurfaceControlViewHost#setView(android.view.View,%20int,%20int)>
 pub fn[T : IsView] SurfaceControlViewHost::set_view(self : SurfaceControlViewHost, view : T, width : Int, height : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(30)
-  let args = m_surface_control_view_host__set_view.borrow_args(3)
-  let held0 = view.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, width)
-  args.set_i32(2, height)
-  m_surface_control_view_host__set_view.invoke_void(self.0, args)
-  m_surface_control_view_host__set_view.release_args()
-  @JniRuntime.keepalive(held0)
+  m_surface_control_view_host__set_view.invoke_void_obj_i32_i32(self.0, view.as_view().as_jobject(), width, height)
 }
 pub fn SurfaceControlViewHost::set_view_available() -> Bool {
   @JniRuntime.api_available(30)

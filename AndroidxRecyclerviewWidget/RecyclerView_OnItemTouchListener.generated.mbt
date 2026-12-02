@@ -84,15 +84,7 @@ let m_recycler_view_on_item_touch_listener__on_touch_event : @JniRuntime.MemberC
 /// Process a touch event as part of a gesture that was claimed by returning true from a previous call to `#onInterceptTouchEvent`.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.OnItemTouchListener#onTouchEvent(androidx.recyclerview.widget.RecyclerView,%20android.view.MotionEvent)>
 pub fn[T0 : IsRecyclerView, T1 : @AndroidView.IsMotionEvent] RecyclerView_OnItemTouchListener::on_touch_event(self : RecyclerView_OnItemTouchListener, rv : T0, e : T1) -> Unit {
-  let args = m_recycler_view_on_item_touch_listener__on_touch_event.borrow_args(2)
-  let held0 = rv.as_recycler_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = e.as_motion_event().as_jobject()
-  args.set_obj(1, held1)
-  m_recycler_view_on_item_touch_listener__on_touch_event.invoke_void(self.0, args)
-  m_recycler_view_on_item_touch_listener__on_touch_event.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_recycler_view_on_item_touch_listener__on_touch_event.invoke_void_obj_obj(self.0, rv.as_recycler_view().as_jobject(), e.as_motion_event().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] RecyclerView_OnItemTouchListener::cast(obj : T) -> RecyclerView_OnItemTouchListener? {

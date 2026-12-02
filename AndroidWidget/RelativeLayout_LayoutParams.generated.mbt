@@ -90,11 +90,7 @@ let m_relative_layout_layout_params__add_rule_int : @JniRuntime.MemberCell = @Jn
 /// Adds a layout rule to be interpreted by the RelativeLayout.
 /// Docs: <https://developer.android.com/reference/android/widget/RelativeLayout.LayoutParams#addRule(int,%20int)>
 pub fn RelativeLayout_LayoutParams::add_rule_int(self : RelativeLayout_LayoutParams, verb : Int, subject : Int) -> Unit {
-  let args = m_relative_layout_layout_params__add_rule_int.borrow_args(2)
-  args.set_i32(0, verb)
-  args.set_i32(1, subject)
-  m_relative_layout_layout_params__add_rule_int.invoke_void(self.0, args)
-  m_relative_layout_layout_params__add_rule_int.release_args()
+  m_relative_layout_layout_params__add_rule_int.invoke_void_i32_i32(self.0, verb, subject)
 }
 
 let m_relative_layout_layout_params__debug : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/RelativeLayout$LayoutParams", b"debug", b"(Ljava/lang/String;)Ljava/lang/String;", false)

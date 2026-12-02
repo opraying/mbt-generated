@@ -489,22 +489,14 @@ let m_expandable_list_view__set_child_indicator_bounds : @JniRuntime.MemberCell 
 /// Sets the drawing bounds for the child indicator.
 /// Docs: <https://developer.android.com/reference/android/widget/ExpandableListView#setChildIndicatorBounds(int,%20int)>
 pub fn ExpandableListView::set_child_indicator_bounds(self : ExpandableListView, left : Int, right : Int) -> Unit {
-  let args = m_expandable_list_view__set_child_indicator_bounds.borrow_args(2)
-  args.set_i32(0, left)
-  args.set_i32(1, right)
-  m_expandable_list_view__set_child_indicator_bounds.invoke_void(self.0, args)
-  m_expandable_list_view__set_child_indicator_bounds.release_args()
+  m_expandable_list_view__set_child_indicator_bounds.invoke_void_i32_i32(self.0, left, right)
 }
 
 let m_expandable_list_view__set_child_indicator_bounds_relative : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/ExpandableListView", b"setChildIndicatorBoundsRelative", b"(II)V", false)
 /// Sets the relative drawing bounds for the child indicator.
 /// Docs: <https://developer.android.com/reference/android/widget/ExpandableListView#setChildIndicatorBoundsRelative(int,%20int)>
 pub fn ExpandableListView::set_child_indicator_bounds_relative(self : ExpandableListView, start : Int, end : Int) -> Unit {
-  let args = m_expandable_list_view__set_child_indicator_bounds_relative.borrow_args(2)
-  args.set_i32(0, start)
-  args.set_i32(1, end)
-  m_expandable_list_view__set_child_indicator_bounds_relative.invoke_void(self.0, args)
-  m_expandable_list_view__set_child_indicator_bounds_relative.release_args()
+  m_expandable_list_view__set_child_indicator_bounds_relative.invoke_void_i32_i32(self.0, start, end)
 }
 
 let m_expandable_list_view__set_group_indicator : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/ExpandableListView", b"setGroupIndicator", b"(Landroid/graphics/drawable/Drawable;)V", false)
@@ -518,22 +510,14 @@ let m_expandable_list_view__set_indicator_bounds : @JniRuntime.MemberCell = @Jni
 /// Sets the drawing bounds for the indicators (at minimum, the group indicator is affected by this; the child indicator is affected by this if the child indicator bounds are set to inherit).
 /// Docs: <https://developer.android.com/reference/android/widget/ExpandableListView#setIndicatorBounds(int,%20int)>
 pub fn ExpandableListView::set_indicator_bounds(self : ExpandableListView, left : Int, right : Int) -> Unit {
-  let args = m_expandable_list_view__set_indicator_bounds.borrow_args(2)
-  args.set_i32(0, left)
-  args.set_i32(1, right)
-  m_expandable_list_view__set_indicator_bounds.invoke_void(self.0, args)
-  m_expandable_list_view__set_indicator_bounds.release_args()
+  m_expandable_list_view__set_indicator_bounds.invoke_void_i32_i32(self.0, left, right)
 }
 
 let m_expandable_list_view__set_indicator_bounds_relative : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/ExpandableListView", b"setIndicatorBoundsRelative", b"(II)V", false)
 /// Sets the relative drawing bounds for the indicators (at minimum, the group indicator is affected by this; the child indicator is affected by this if the child indicator bounds are set
 /// Docs: <https://developer.android.com/reference/android/widget/ExpandableListView#setIndicatorBoundsRelative(int,%20int)>
 pub fn ExpandableListView::set_indicator_bounds_relative(self : ExpandableListView, start : Int, end : Int) -> Unit {
-  let args = m_expandable_list_view__set_indicator_bounds_relative.borrow_args(2)
-  args.set_i32(0, start)
-  args.set_i32(1, end)
-  m_expandable_list_view__set_indicator_bounds_relative.invoke_void(self.0, args)
-  m_expandable_list_view__set_indicator_bounds_relative.release_args()
+  m_expandable_list_view__set_indicator_bounds_relative.invoke_void_i32_i32(self.0, start, end)
 }
 
 let m_expandable_list_view__set_on_child_click_listener : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/ExpandableListView", b"setOnChildClickListener", b"(Landroid/widget/ExpandableListView$OnChildClickListener;)V", false)

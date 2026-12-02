@@ -79,15 +79,7 @@ let m_file_provider__attach_info : @JniRuntime.MemberCell = @JniRuntime.MemberCe
 /// After the FileProvider is instantiated, this method is called to provide the system with information about the provider.
 /// Docs: <https://developer.android.com/reference/androidx/core/content/FileProvider#attachInfo(android.content.Context,%20android.content.pm.ProviderInfo)>
 pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidContentPm.IsProviderInfo] FileProvider::attach_info(self : FileProvider, context : T0, info : T1) -> Unit {
-  let args = m_file_provider__attach_info.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = info.as_provider_info().as_jobject()
-  args.set_obj(1, held1)
-  m_file_provider__attach_info.invoke_void(self.0, args)
-  m_file_provider__attach_info.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_file_provider__attach_info.invoke_void_obj_obj(self.0, context.as_context().as_jobject(), info.as_provider_info().as_jobject())
 }
 
 let m_file_provider__delete_string_array_string : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/core/content/FileProvider", b"delete", b"(Landroid/net/Uri;Ljava/lang/String;[Ljava/lang/String;)I", false)
@@ -177,15 +169,7 @@ let m_file_provider__insert_ret_uri : @JniRuntime.MemberCell = @JniRuntime.Membe
 /// By default, this method throws an `UnsupportedOperationException`.
 /// Docs: <https://developer.android.com/reference/androidx/core/content/FileProvider#insert(android.net.Uri,%20android.content.ContentValues)>
 pub fn[T0 : @AndroidNet.IsUri, T1 : @AndroidContent.IsContentValues] FileProvider::insert_ret_uri(self : FileProvider, uri : T0, values : T1) -> @AndroidNet.Uri? {
-  let args = m_file_provider__insert_ret_uri.borrow_args(2)
-  let held0 = uri.as_uri().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = values.as_content_values().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_file_provider__insert_ret_uri.invoke_obj(self.0, args)
-  m_file_provider__insert_ret_uri.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_file_provider__insert_ret_uri.invoke_obj_obj_obj(self.0, uri.as_uri().as_jobject(), values.as_content_values().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@AndroidNet.Uri::from_jobject(obj))

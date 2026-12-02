@@ -124,13 +124,7 @@ let m_path_iterator__next_array_float_int : @JniRuntime.MemberCell = @JniRuntime
 /// Docs: <https://developer.android.com/reference/android/graphics/PathIterator#next(float[],%20int)>
 pub fn PathIterator::next_array_float_int(self : PathIterator, points : @JniRuntime.JFloatArray, offset : Int) -> Int raise @JniRuntime.JniError {
   @JniRuntime.require_api(34)
-  let args = m_path_iterator__next_array_float_int.borrow_args(2)
-  let held0 = points.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, offset)
-  let value = m_path_iterator__next_array_float_int.invoke_i32(self.0, args)
-  m_path_iterator__next_array_float_int.release_args()
-  @JniRuntime.keepalive(held0)
+  let value = m_path_iterator__next_array_float_int.invoke_i32_obj_i32(self.0, points.as_jobject(), offset)
   value
 }
 pub fn PathIterator::next_array_float_int_available() -> Bool {

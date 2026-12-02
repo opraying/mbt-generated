@@ -180,16 +180,11 @@ let m_layout_inflater__inflate : @JniRuntime.MemberCell = @JniRuntime.MemberCell
 /// Inflate a new view hierarchy from the specified xml resource.
 /// Docs: <https://developer.android.com/reference/android/view/LayoutInflater#inflate(int,%20android.view.ViewGroup)>
 pub fn[T : IsViewGroup] LayoutInflater::inflate(self : LayoutInflater, resource : Int, root : T?) -> View? {
-  let args = m_layout_inflater__inflate.borrow_args(2)
-  args.set_i32(0, resource)
   let held1 = match root {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_view_group().as_jobject()
   }
-  args.set_obj(1, held1)
-  let value = m_layout_inflater__inflate.invoke_obj(self.0, args)
-  m_layout_inflater__inflate.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_layout_inflater__inflate.invoke_obj_i32_obj(self.0, resource, held1)
   match value {
     None => None
     Some(obj) => Some(View::from_jobject(obj))
@@ -221,18 +216,11 @@ let m_layout_inflater__inflate_xml_pull_parser_view_group : @JniRuntime.MemberCe
 /// Inflate a new view hierarchy from the specified xml node.
 /// Docs: <https://developer.android.com/reference/android/view/LayoutInflater#inflate(org.xmlpull.v1.XmlPullParser,%20android.view.ViewGroup)>
 pub fn[T0 : @OrgXmlpullV1.IsXmlPullParser, T1 : IsViewGroup] LayoutInflater::inflate_xml_pull_parser_view_group(self : LayoutInflater, parser : T0, root : T1?) -> View? {
-  let args = m_layout_inflater__inflate_xml_pull_parser_view_group.borrow_args(2)
-  let held0 = parser.as_xml_pull_parser().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match root {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_view_group().as_jobject()
   }
-  args.set_obj(1, held1)
-  let value = m_layout_inflater__inflate_xml_pull_parser_view_group.invoke_obj(self.0, args)
-  m_layout_inflater__inflate_xml_pull_parser_view_group.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_layout_inflater__inflate_xml_pull_parser_view_group.invoke_obj_obj_obj(self.0, parser.as_xml_pull_parser().as_jobject(), held1)
   match value {
     None => None
     Some(obj) => Some(View::from_jobject(obj))

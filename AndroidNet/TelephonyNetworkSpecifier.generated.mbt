@@ -159,13 +159,7 @@ let m_telephony_network_specifier__write_to_parcel : @JniRuntime.MemberCell = @J
 /// Docs: <https://developer.android.com/reference/android/net/TelephonyNetworkSpecifier#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] TelephonyNetworkSpecifier::write_to_parcel(self : TelephonyNetworkSpecifier, dest : T, flags : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(30)
-  let args = m_telephony_network_specifier__write_to_parcel.borrow_args(2)
-  let held0 = dest.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_telephony_network_specifier__write_to_parcel.invoke_void(self.0, args)
-  m_telephony_network_specifier__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_telephony_network_specifier__write_to_parcel.invoke_void_obj_i32(self.0, dest.as_parcel().as_jobject(), flags)
 }
 pub fn TelephonyNetworkSpecifier::write_to_parcel_available() -> Bool {
   @JniRuntime.api_available(30)

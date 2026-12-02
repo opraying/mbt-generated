@@ -260,13 +260,7 @@ let m_sorted_list__update_item_at : @JniRuntime.MemberCell = @JniRuntime.MemberC
 /// signature: (ITT;)V
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/SortedList#updateItemAt(int,%20java.lang.Object)>
 pub fn[T : @JniRuntime.JavaObject] SortedList::update_item_at(self : SortedList[T], index : Int, item : T) -> Unit {
-  let args = m_sorted_list__update_item_at.borrow_args(2)
-  args.set_i32(0, index)
-  let held1 = item.as_jobject()
-  args.set_obj(1, held1)
-  m_sorted_list__update_item_at.invoke_void(self.0, args)
-  m_sorted_list__update_item_at.release_args()
-  @JniRuntime.keepalive(held1)
+  m_sorted_list__update_item_at.invoke_void_i32_obj(self.0, index, item.as_jobject())
 }
 
 pub fn[W : @JniRuntime.JavaObject, T] SortedList::cast(obj : W) -> SortedList[T]? {

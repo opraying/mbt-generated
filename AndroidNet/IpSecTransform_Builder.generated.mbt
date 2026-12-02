@@ -64,15 +64,7 @@ let m_ip_sec_transform_builder__build_transport_mode_transform : @JniRuntime.Mem
 /// Docs: <https://developer.android.com/reference/android/net/IpSecTransform.Builder#buildTransportModeTransform(java.net.InetAddress,%20android.net.IpSecManager.SecurityParameterIndex)>
 pub fn[T0 : @JavaNet.IsInetAddress, T1 : IsIpSecManager_SecurityParameterIndex] IpSecTransform_Builder::build_transport_mode_transform(self : IpSecTransform_Builder, source_address : T0, spi : T1) -> IpSecTransform raise @JniRuntime.JniError {
   @JniRuntime.require_api(28)
-  let args = m_ip_sec_transform_builder__build_transport_mode_transform.borrow_args(2)
-  let held0 = source_address.as_inet_address().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = spi.as_ip_sec_manager_security_parameter_index().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_ip_sec_transform_builder__build_transport_mode_transform.invoke_obj(self.0, args)
-  m_ip_sec_transform_builder__build_transport_mode_transform.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_ip_sec_transform_builder__build_transport_mode_transform.invoke_obj_obj_obj(self.0, source_address.as_inet_address().as_jobject(), spi.as_ip_sec_manager_security_parameter_index().as_jobject())
   @JniRuntime.check_jni()
   match value {
     None => {

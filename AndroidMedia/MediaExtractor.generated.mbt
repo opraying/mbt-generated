@@ -228,13 +228,7 @@ let m_media_extractor__read_sample_data : @JniRuntime.MemberCell = @JniRuntime.M
 /// Retrieve the current encoded sample and store it in the byte buffer starting at the given offset.
 /// Docs: <https://developer.android.com/reference/android/media/MediaExtractor#readSampleData(java.nio.ByteBuffer,%20int)>
 pub fn[T : @JavaNio.IsByteBuffer] MediaExtractor::read_sample_data(self : MediaExtractor, byte_buf : T, offset : Int) -> Int {
-  let args = m_media_extractor__read_sample_data.borrow_args(2)
-  let held0 = byte_buf.as_byte_buffer().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, offset)
-  let value = m_media_extractor__read_sample_data.invoke_i32(self.0, args)
-  m_media_extractor__read_sample_data.release_args()
-  @JniRuntime.keepalive(held0)
+  let value = m_media_extractor__read_sample_data.invoke_i32_obj_i32(self.0, byte_buf.as_byte_buffer().as_jobject(), offset)
   value
 }
 

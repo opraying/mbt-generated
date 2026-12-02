@@ -117,13 +117,7 @@ pub fn[T : IsLocalSocketAddress] LocalSocket::connect(self : LocalSocket, endpoi
 let m_local_socket__connect_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/net/LocalSocket", b"connect", b"(Landroid/net/LocalSocketAddress;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/net/LocalSocket#connect(android.net.LocalSocketAddress,%20int)>
 pub fn[T : IsLocalSocketAddress] LocalSocket::connect_int(self : LocalSocket, endpoint : T, timeout : Int) -> Unit raise @JniRuntime.JniError {
-  let args = m_local_socket__connect_int.borrow_args(2)
-  let held0 = endpoint.as_local_socket_address().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, timeout)
-  m_local_socket__connect_int.invoke_void(self.0, args)
-  m_local_socket__connect_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_local_socket__connect_int.invoke_void_obj_i32(self.0, endpoint.as_local_socket_address().as_jobject(), timeout)
   @JniRuntime.check_jni()
 }
 

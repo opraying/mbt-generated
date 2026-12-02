@@ -62,15 +62,7 @@ let m_intent_sanitizer__sanitize : @JniRuntime.MemberCell = @JniRuntime.MemberCe
 /// signature: (Landroid/content/Intent;Landroidx/core/util/Consumer<Ljava/lang/String;>;)Landroid/content/Intent;
 /// Docs: <https://developer.android.com/reference/androidx/core/content/IntentSanitizer#sanitize(android.content.Intent,%20androidx.core.util.Consumer)>
 pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidxCoreUtil.IsConsumer] IntentSanitizer::sanitize(self : IntentSanitizer, in_ : T0, penalty : T1) -> @AndroidContent.Intent {
-  let args = m_intent_sanitizer__sanitize.borrow_args(2)
-  let held0 = in_.as_intent().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = penalty.as_consumer().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_intent_sanitizer__sanitize.invoke_obj(self.0, args)
-  m_intent_sanitizer__sanitize.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_intent_sanitizer__sanitize.invoke_obj_obj_obj(self.0, in_.as_intent().as_jobject(), penalty.as_consumer().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()

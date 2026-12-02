@@ -60,15 +60,7 @@ pub extend AppCompatViewInflater with @JavaLang.IsObject::{as_object}
 let m_app_compat_view_inflater__create_auto_complete_text_view : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/app/AppCompatViewInflater", b"createAutoCompleteTextView", b"(Landroid/content/Context;Landroid/util/AttributeSet;)Landroidx/appcompat/widget/AppCompatAutoCompleteTextView;", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/app/AppCompatViewInflater#createAutoCompleteTextView(android.content.Context,%20android.util.AttributeSet)>
 pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] AppCompatViewInflater::create_auto_complete_text_view(self : AppCompatViewInflater, context : T0, attrs : T1) -> @AndroidxAppcompatWidget.AppCompatAutoCompleteTextView {
-  let args = m_app_compat_view_inflater__create_auto_complete_text_view.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = attrs.as_attribute_set().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_app_compat_view_inflater__create_auto_complete_text_view.invoke_obj(self.0, args)
-  m_app_compat_view_inflater__create_auto_complete_text_view.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_app_compat_view_inflater__create_auto_complete_text_view.invoke_obj_obj_obj(self.0, context.as_context().as_jobject(), attrs.as_attribute_set().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -81,15 +73,7 @@ pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] AppComp
 let m_app_compat_view_inflater__create_button : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/app/AppCompatViewInflater", b"createButton", b"(Landroid/content/Context;Landroid/util/AttributeSet;)Landroidx/appcompat/widget/AppCompatButton;", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/app/AppCompatViewInflater#createButton(android.content.Context,%20android.util.AttributeSet)>
 pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] AppCompatViewInflater::create_button(self : AppCompatViewInflater, context : T0, attrs : T1) -> @AndroidxAppcompatWidget.AppCompatButton {
-  let args = m_app_compat_view_inflater__create_button.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = attrs.as_attribute_set().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_app_compat_view_inflater__create_button.invoke_obj(self.0, args)
-  m_app_compat_view_inflater__create_button.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_app_compat_view_inflater__create_button.invoke_obj_obj_obj(self.0, context.as_context().as_jobject(), attrs.as_attribute_set().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -102,15 +86,7 @@ pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] AppComp
 let m_app_compat_view_inflater__create_check_box : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/app/AppCompatViewInflater", b"createCheckBox", b"(Landroid/content/Context;Landroid/util/AttributeSet;)Landroidx/appcompat/widget/AppCompatCheckBox;", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/app/AppCompatViewInflater#createCheckBox(android.content.Context,%20android.util.AttributeSet)>
 pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] AppCompatViewInflater::create_check_box(self : AppCompatViewInflater, context : T0, attrs : T1) -> @AndroidxAppcompatWidget.AppCompatCheckBox {
-  let args = m_app_compat_view_inflater__create_check_box.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = attrs.as_attribute_set().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_app_compat_view_inflater__create_check_box.invoke_obj(self.0, args)
-  m_app_compat_view_inflater__create_check_box.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_app_compat_view_inflater__create_check_box.invoke_obj_obj_obj(self.0, context.as_context().as_jobject(), attrs.as_attribute_set().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -123,15 +99,7 @@ pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] AppComp
 let m_app_compat_view_inflater__create_checked_text_view : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/app/AppCompatViewInflater", b"createCheckedTextView", b"(Landroid/content/Context;Landroid/util/AttributeSet;)Landroidx/appcompat/widget/AppCompatCheckedTextView;", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/app/AppCompatViewInflater#createCheckedTextView(android.content.Context,%20android.util.AttributeSet)>
 pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] AppCompatViewInflater::create_checked_text_view(self : AppCompatViewInflater, context : T0, attrs : T1) -> @AndroidxAppcompatWidget.AppCompatCheckedTextView {
-  let args = m_app_compat_view_inflater__create_checked_text_view.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = attrs.as_attribute_set().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_app_compat_view_inflater__create_checked_text_view.invoke_obj(self.0, args)
-  m_app_compat_view_inflater__create_checked_text_view.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_app_compat_view_inflater__create_checked_text_view.invoke_obj_obj_obj(self.0, context.as_context().as_jobject(), attrs.as_attribute_set().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -144,15 +112,7 @@ pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] AppComp
 let m_app_compat_view_inflater__create_edit_text : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/app/AppCompatViewInflater", b"createEditText", b"(Landroid/content/Context;Landroid/util/AttributeSet;)Landroidx/appcompat/widget/AppCompatEditText;", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/app/AppCompatViewInflater#createEditText(android.content.Context,%20android.util.AttributeSet)>
 pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] AppCompatViewInflater::create_edit_text(self : AppCompatViewInflater, context : T0, attrs : T1) -> @AndroidxAppcompatWidget.AppCompatEditText {
-  let args = m_app_compat_view_inflater__create_edit_text.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = attrs.as_attribute_set().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_app_compat_view_inflater__create_edit_text.invoke_obj(self.0, args)
-  m_app_compat_view_inflater__create_edit_text.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_app_compat_view_inflater__create_edit_text.invoke_obj_obj_obj(self.0, context.as_context().as_jobject(), attrs.as_attribute_set().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -165,15 +125,7 @@ pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] AppComp
 let m_app_compat_view_inflater__create_image_button : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/app/AppCompatViewInflater", b"createImageButton", b"(Landroid/content/Context;Landroid/util/AttributeSet;)Landroidx/appcompat/widget/AppCompatImageButton;", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/app/AppCompatViewInflater#createImageButton(android.content.Context,%20android.util.AttributeSet)>
 pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] AppCompatViewInflater::create_image_button(self : AppCompatViewInflater, context : T0, attrs : T1) -> @AndroidxAppcompatWidget.AppCompatImageButton {
-  let args = m_app_compat_view_inflater__create_image_button.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = attrs.as_attribute_set().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_app_compat_view_inflater__create_image_button.invoke_obj(self.0, args)
-  m_app_compat_view_inflater__create_image_button.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_app_compat_view_inflater__create_image_button.invoke_obj_obj_obj(self.0, context.as_context().as_jobject(), attrs.as_attribute_set().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -186,15 +138,7 @@ pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] AppComp
 let m_app_compat_view_inflater__create_image_view : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/app/AppCompatViewInflater", b"createImageView", b"(Landroid/content/Context;Landroid/util/AttributeSet;)Landroidx/appcompat/widget/AppCompatImageView;", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/app/AppCompatViewInflater#createImageView(android.content.Context,%20android.util.AttributeSet)>
 pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] AppCompatViewInflater::create_image_view(self : AppCompatViewInflater, context : T0, attrs : T1) -> @AndroidxAppcompatWidget.AppCompatImageView {
-  let args = m_app_compat_view_inflater__create_image_view.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = attrs.as_attribute_set().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_app_compat_view_inflater__create_image_view.invoke_obj(self.0, args)
-  m_app_compat_view_inflater__create_image_view.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_app_compat_view_inflater__create_image_view.invoke_obj_obj_obj(self.0, context.as_context().as_jobject(), attrs.as_attribute_set().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -207,15 +151,7 @@ pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] AppComp
 let m_app_compat_view_inflater__create_multi_auto_complete_text_view : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/app/AppCompatViewInflater", b"createMultiAutoCompleteTextView", b"(Landroid/content/Context;Landroid/util/AttributeSet;)Landroidx/appcompat/widget/AppCompatMultiAutoCompleteTextView;", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/app/AppCompatViewInflater#createMultiAutoCompleteTextView(android.content.Context,%20android.util.AttributeSet)>
 pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] AppCompatViewInflater::create_multi_auto_complete_text_view(self : AppCompatViewInflater, context : T0, attrs : T1) -> @AndroidxAppcompatWidget.AppCompatMultiAutoCompleteTextView {
-  let args = m_app_compat_view_inflater__create_multi_auto_complete_text_view.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = attrs.as_attribute_set().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_app_compat_view_inflater__create_multi_auto_complete_text_view.invoke_obj(self.0, args)
-  m_app_compat_view_inflater__create_multi_auto_complete_text_view.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_app_compat_view_inflater__create_multi_auto_complete_text_view.invoke_obj_obj_obj(self.0, context.as_context().as_jobject(), attrs.as_attribute_set().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -228,15 +164,7 @@ pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] AppComp
 let m_app_compat_view_inflater__create_radio_button : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/app/AppCompatViewInflater", b"createRadioButton", b"(Landroid/content/Context;Landroid/util/AttributeSet;)Landroidx/appcompat/widget/AppCompatRadioButton;", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/app/AppCompatViewInflater#createRadioButton(android.content.Context,%20android.util.AttributeSet)>
 pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] AppCompatViewInflater::create_radio_button(self : AppCompatViewInflater, context : T0, attrs : T1) -> @AndroidxAppcompatWidget.AppCompatRadioButton {
-  let args = m_app_compat_view_inflater__create_radio_button.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = attrs.as_attribute_set().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_app_compat_view_inflater__create_radio_button.invoke_obj(self.0, args)
-  m_app_compat_view_inflater__create_radio_button.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_app_compat_view_inflater__create_radio_button.invoke_obj_obj_obj(self.0, context.as_context().as_jobject(), attrs.as_attribute_set().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -249,15 +177,7 @@ pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] AppComp
 let m_app_compat_view_inflater__create_rating_bar : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/app/AppCompatViewInflater", b"createRatingBar", b"(Landroid/content/Context;Landroid/util/AttributeSet;)Landroidx/appcompat/widget/AppCompatRatingBar;", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/app/AppCompatViewInflater#createRatingBar(android.content.Context,%20android.util.AttributeSet)>
 pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] AppCompatViewInflater::create_rating_bar(self : AppCompatViewInflater, context : T0, attrs : T1) -> @AndroidxAppcompatWidget.AppCompatRatingBar {
-  let args = m_app_compat_view_inflater__create_rating_bar.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = attrs.as_attribute_set().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_app_compat_view_inflater__create_rating_bar.invoke_obj(self.0, args)
-  m_app_compat_view_inflater__create_rating_bar.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_app_compat_view_inflater__create_rating_bar.invoke_obj_obj_obj(self.0, context.as_context().as_jobject(), attrs.as_attribute_set().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -270,15 +190,7 @@ pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] AppComp
 let m_app_compat_view_inflater__create_seek_bar : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/app/AppCompatViewInflater", b"createSeekBar", b"(Landroid/content/Context;Landroid/util/AttributeSet;)Landroidx/appcompat/widget/AppCompatSeekBar;", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/app/AppCompatViewInflater#createSeekBar(android.content.Context,%20android.util.AttributeSet)>
 pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] AppCompatViewInflater::create_seek_bar(self : AppCompatViewInflater, context : T0, attrs : T1) -> @AndroidxAppcompatWidget.AppCompatSeekBar {
-  let args = m_app_compat_view_inflater__create_seek_bar.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = attrs.as_attribute_set().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_app_compat_view_inflater__create_seek_bar.invoke_obj(self.0, args)
-  m_app_compat_view_inflater__create_seek_bar.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_app_compat_view_inflater__create_seek_bar.invoke_obj_obj_obj(self.0, context.as_context().as_jobject(), attrs.as_attribute_set().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -291,15 +203,7 @@ pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] AppComp
 let m_app_compat_view_inflater__create_spinner : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/app/AppCompatViewInflater", b"createSpinner", b"(Landroid/content/Context;Landroid/util/AttributeSet;)Landroidx/appcompat/widget/AppCompatSpinner;", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/app/AppCompatViewInflater#createSpinner(android.content.Context,%20android.util.AttributeSet)>
 pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] AppCompatViewInflater::create_spinner(self : AppCompatViewInflater, context : T0, attrs : T1) -> @AndroidxAppcompatWidget.AppCompatSpinner {
-  let args = m_app_compat_view_inflater__create_spinner.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = attrs.as_attribute_set().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_app_compat_view_inflater__create_spinner.invoke_obj(self.0, args)
-  m_app_compat_view_inflater__create_spinner.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_app_compat_view_inflater__create_spinner.invoke_obj_obj_obj(self.0, context.as_context().as_jobject(), attrs.as_attribute_set().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -312,15 +216,7 @@ pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] AppComp
 let m_app_compat_view_inflater__create_text_view : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/app/AppCompatViewInflater", b"createTextView", b"(Landroid/content/Context;Landroid/util/AttributeSet;)Landroidx/appcompat/widget/AppCompatTextView;", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/app/AppCompatViewInflater#createTextView(android.content.Context,%20android.util.AttributeSet)>
 pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] AppCompatViewInflater::create_text_view(self : AppCompatViewInflater, context : T0, attrs : T1) -> @AndroidxAppcompatWidget.AppCompatTextView {
-  let args = m_app_compat_view_inflater__create_text_view.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = attrs.as_attribute_set().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_app_compat_view_inflater__create_text_view.invoke_obj(self.0, args)
-  m_app_compat_view_inflater__create_text_view.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_app_compat_view_inflater__create_text_view.invoke_obj_obj_obj(self.0, context.as_context().as_jobject(), attrs.as_attribute_set().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -333,15 +229,7 @@ pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] AppComp
 let m_app_compat_view_inflater__create_toggle_button : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/app/AppCompatViewInflater", b"createToggleButton", b"(Landroid/content/Context;Landroid/util/AttributeSet;)Landroidx/appcompat/widget/AppCompatToggleButton;", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/app/AppCompatViewInflater#createToggleButton(android.content.Context,%20android.util.AttributeSet)>
 pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] AppCompatViewInflater::create_toggle_button(self : AppCompatViewInflater, context : T0, attrs : T1) -> @AndroidxAppcompatWidget.AppCompatToggleButton {
-  let args = m_app_compat_view_inflater__create_toggle_button.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = attrs.as_attribute_set().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_app_compat_view_inflater__create_toggle_button.invoke_obj(self.0, args)
-  m_app_compat_view_inflater__create_toggle_button.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_app_compat_view_inflater__create_toggle_button.invoke_obj_obj_obj(self.0, context.as_context().as_jobject(), attrs.as_attribute_set().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()

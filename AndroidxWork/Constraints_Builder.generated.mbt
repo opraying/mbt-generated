@@ -117,15 +117,7 @@ pub fn[T : IsConstraints] Constraints_Builder::new_constraints(constraints : T) 
 let m_constraints_builder__set_required_network_request : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/work/Constraints$Builder", b"setRequiredNetworkRequest", b"(Landroid/net/NetworkRequest;Landroidx/work/NetworkType;)Landroidx/work/Constraints$Builder;", false)
 /// Docs: <https://developer.android.com/reference/androidx/work/Constraints.Builder#setRequiredNetworkRequest(android.net.NetworkRequest,%20androidx.work.NetworkType)>
 pub fn[T0 : @AndroidNet.IsNetworkRequest, T1 : IsNetworkType] Constraints_Builder::set_required_network_request(self : Constraints_Builder, network_request : T0, network_type : T1) -> Constraints_Builder {
-  let args = m_constraints_builder__set_required_network_request.borrow_args(2)
-  let held0 = network_request.as_network_request().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = network_type.as_network_type().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_constraints_builder__set_required_network_request.invoke_obj(self.0, args)
-  m_constraints_builder__set_required_network_request.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_constraints_builder__set_required_network_request.invoke_obj_obj_obj(self.0, network_request.as_network_request().as_jobject(), network_type.as_network_type().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()

@@ -129,28 +129,14 @@ let m_remote_views__add_view : @JniRuntime.MemberCell = @JniRuntime.MemberCell::
 /// Equivalent to calling `ViewGroup#addView(View)` after inflating the given `RemoteViews`.
 /// Docs: <https://developer.android.com/reference/android/widget/RemoteViews#addView(int,%20android.widget.RemoteViews)>
 pub fn[T : IsRemoteViews] RemoteViews::add_view(self : RemoteViews, view_id : Int, nested_view : T) -> Unit {
-  let args = m_remote_views__add_view.borrow_args(2)
-  args.set_i32(0, view_id)
-  let held1 = nested_view.as_remote_views().as_jobject()
-  args.set_obj(1, held1)
-  m_remote_views__add_view.invoke_void(self.0, args)
-  m_remote_views__add_view.release_args()
-  @JniRuntime.keepalive(held1)
+  m_remote_views__add_view.invoke_void_i32_obj(self.0, view_id, nested_view.as_remote_views().as_jobject())
 }
 
 let m_remote_views__apply : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/RemoteViews", b"apply", b"(Landroid/content/Context;Landroid/view/ViewGroup;)Landroid/view/View;", false)
 /// Inflates the view hierarchy represented by this object and applies all of the actions.
 /// Docs: <https://developer.android.com/reference/android/widget/RemoteViews#apply(android.content.Context,%20android.view.ViewGroup)>
 pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidView.IsViewGroup] RemoteViews::apply(self : RemoteViews, context : T0, parent : T1) -> @AndroidView.View? {
-  let args = m_remote_views__apply.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = parent.as_view_group().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_remote_views__apply.invoke_obj(self.0, args)
-  m_remote_views__apply.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_remote_views__apply.invoke_obj_obj_obj(self.0, context.as_context().as_jobject(), parent.as_view_group().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@AndroidView.View::from_jobject(obj))
@@ -340,15 +326,7 @@ let m_remote_views__reapply : @JniRuntime.MemberCell = @JniRuntime.MemberCell::m
 /// Applies all of the actions to the provided view.
 /// Docs: <https://developer.android.com/reference/android/widget/RemoteViews#reapply(android.content.Context,%20android.view.View)>
 pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidView.IsView] RemoteViews::reapply(self : RemoteViews, context : T0, v : T1) -> Unit {
-  let args = m_remote_views__reapply.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = v.as_view().as_jobject()
-  args.set_obj(1, held1)
-  m_remote_views__reapply.invoke_void(self.0, args)
-  m_remote_views__reapply.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_remote_views__reapply.invoke_void_obj_obj(self.0, context.as_context().as_jobject(), v.as_view().as_jobject())
 }
 
 let m_remote_views__remove_all_views : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/RemoteViews", b"removeAllViews", b"(I)V", false)
@@ -362,22 +340,14 @@ let m_remote_views__set_accessibility_traversal_after : @JniRuntime.MemberCell =
 /// Equivalent to calling `android.view.View#setAccessibilityTraversalAfter(int)`.
 /// Docs: <https://developer.android.com/reference/android/widget/RemoteViews#setAccessibilityTraversalAfter(int,%20int)>
 pub fn RemoteViews::set_accessibility_traversal_after(self : RemoteViews, view_id : Int, next_id : Int) -> Unit {
-  let args = m_remote_views__set_accessibility_traversal_after.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_i32(1, next_id)
-  m_remote_views__set_accessibility_traversal_after.invoke_void(self.0, args)
-  m_remote_views__set_accessibility_traversal_after.release_args()
+  m_remote_views__set_accessibility_traversal_after.invoke_void_i32_i32(self.0, view_id, next_id)
 }
 
 let m_remote_views__set_accessibility_traversal_before : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/RemoteViews", b"setAccessibilityTraversalBefore", b"(II)V", false)
 /// Equivalent to calling `android.view.View#setAccessibilityTraversalBefore(int)`.
 /// Docs: <https://developer.android.com/reference/android/widget/RemoteViews#setAccessibilityTraversalBefore(int,%20int)>
 pub fn RemoteViews::set_accessibility_traversal_before(self : RemoteViews, view_id : Int, next_id : Int) -> Unit {
-  let args = m_remote_views__set_accessibility_traversal_before.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_i32(1, next_id)
-  m_remote_views__set_accessibility_traversal_before.invoke_void(self.0, args)
-  m_remote_views__set_accessibility_traversal_before.release_args()
+  m_remote_views__set_accessibility_traversal_before.invoke_void_i32_i32(self.0, view_id, next_id)
 }
 
 let m_remote_views__set_bitmap : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/RemoteViews", b"setBitmap", b"(ILjava/lang/String;Landroid/graphics/Bitmap;)V", false)
@@ -711,24 +681,14 @@ let m_remote_views__set_content_description : @JniRuntime.MemberCell = @JniRunti
 /// Equivalent to calling View.setContentDescription(CharSequence).
 /// Docs: <https://developer.android.com/reference/android/widget/RemoteViews#setContentDescription(int,%20java.lang.CharSequence)>
 pub fn[T : @JavaLang.ToCharSequence] RemoteViews::set_content_description(self : RemoteViews, view_id : Int, content_description : T) -> Unit {
-  let args = m_remote_views__set_content_description.borrow_args(2)
-  args.set_i32(0, view_id)
-  let held1 = content_description.to_char_sequence()
-  args.set_obj(1, held1)
-  m_remote_views__set_content_description.invoke_void(self.0, args)
-  m_remote_views__set_content_description.release_args()
-  @JniRuntime.keepalive(held1)
+  m_remote_views__set_content_description.invoke_void_i32_obj(self.0, view_id, content_description.to_char_sequence())
 }
 
 let m_remote_views__set_displayed_child : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/RemoteViews", b"setDisplayedChild", b"(II)V", false)
 /// Equivalent to calling `AdapterViewAnimator#setDisplayedChild(int)`
 /// Docs: <https://developer.android.com/reference/android/widget/RemoteViews#setDisplayedChild(int,%20int)>
 pub fn RemoteViews::set_displayed_child(self : RemoteViews, view_id : Int, child_index : Int) -> Unit {
-  let args = m_remote_views__set_displayed_child.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_i32(1, child_index)
-  m_remote_views__set_displayed_child.invoke_void(self.0, args)
-  m_remote_views__set_displayed_child.release_args()
+  m_remote_views__set_displayed_child.invoke_void_i32_i32(self.0, view_id, child_index)
 }
 
 let m_remote_views__set_double : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/RemoteViews", b"setDouble", b"(ILjava/lang/String;D)V", false)
@@ -748,11 +708,7 @@ let m_remote_views__set_empty_view : @JniRuntime.MemberCell = @JniRuntime.Member
 /// Equivalent to calling `AdapterView#setEmptyView(View)`
 /// Docs: <https://developer.android.com/reference/android/widget/RemoteViews#setEmptyView(int,%20int)>
 pub fn RemoteViews::set_empty_view(self : RemoteViews, view_id : Int, empty_view_id : Int) -> Unit {
-  let args = m_remote_views__set_empty_view.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_i32(1, empty_view_id)
-  m_remote_views__set_empty_view.invoke_void(self.0, args)
-  m_remote_views__set_empty_view.release_args()
+  m_remote_views__set_empty_view.invoke_void_i32_i32(self.0, view_id, empty_view_id)
 }
 
 let m_remote_views__set_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/RemoteViews", b"setFloat", b"(ILjava/lang/String;F)V", false)
@@ -871,50 +827,28 @@ let m_remote_views__set_image_view_bitmap : @JniRuntime.MemberCell = @JniRuntime
 /// Equivalent to calling `ImageView#setImageBitmap(Bitmap)`
 /// Docs: <https://developer.android.com/reference/android/widget/RemoteViews#setImageViewBitmap(int,%20android.graphics.Bitmap)>
 pub fn[T : @AndroidGraphics.IsBitmap] RemoteViews::set_image_view_bitmap(self : RemoteViews, view_id : Int, bitmap : T) -> Unit {
-  let args = m_remote_views__set_image_view_bitmap.borrow_args(2)
-  args.set_i32(0, view_id)
-  let held1 = bitmap.as_bitmap().as_jobject()
-  args.set_obj(1, held1)
-  m_remote_views__set_image_view_bitmap.invoke_void(self.0, args)
-  m_remote_views__set_image_view_bitmap.release_args()
-  @JniRuntime.keepalive(held1)
+  m_remote_views__set_image_view_bitmap.invoke_void_i32_obj(self.0, view_id, bitmap.as_bitmap().as_jobject())
 }
 
 let m_remote_views__set_image_view_icon : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/RemoteViews", b"setImageViewIcon", b"(ILandroid/graphics/drawable/Icon;)V", false)
 /// Equivalent to calling `ImageView#setImageIcon(Icon)`
 /// Docs: <https://developer.android.com/reference/android/widget/RemoteViews#setImageViewIcon(int,%20android.graphics.drawable.Icon)>
 pub fn[T : @AndroidGraphicsDrawable.IsIcon] RemoteViews::set_image_view_icon(self : RemoteViews, view_id : Int, icon : T) -> Unit {
-  let args = m_remote_views__set_image_view_icon.borrow_args(2)
-  args.set_i32(0, view_id)
-  let held1 = icon.as_icon().as_jobject()
-  args.set_obj(1, held1)
-  m_remote_views__set_image_view_icon.invoke_void(self.0, args)
-  m_remote_views__set_image_view_icon.release_args()
-  @JniRuntime.keepalive(held1)
+  m_remote_views__set_image_view_icon.invoke_void_i32_obj(self.0, view_id, icon.as_icon().as_jobject())
 }
 
 let m_remote_views__set_image_view_resource : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/RemoteViews", b"setImageViewResource", b"(II)V", false)
 /// Equivalent to calling `ImageView#setImageResource(int)`
 /// Docs: <https://developer.android.com/reference/android/widget/RemoteViews#setImageViewResource(int,%20int)>
 pub fn RemoteViews::set_image_view_resource(self : RemoteViews, view_id : Int, src_id : Int) -> Unit {
-  let args = m_remote_views__set_image_view_resource.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_i32(1, src_id)
-  m_remote_views__set_image_view_resource.invoke_void(self.0, args)
-  m_remote_views__set_image_view_resource.release_args()
+  m_remote_views__set_image_view_resource.invoke_void_i32_i32(self.0, view_id, src_id)
 }
 
 let m_remote_views__set_image_view_uri : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/RemoteViews", b"setImageViewUri", b"(ILandroid/net/Uri;)V", false)
 /// Equivalent to calling `ImageView#setImageURI(Uri)`
 /// Docs: <https://developer.android.com/reference/android/widget/RemoteViews#setImageViewUri(int,%20android.net.Uri)>
 pub fn[T : @AndroidNet.IsUri] RemoteViews::set_image_view_uri(self : RemoteViews, view_id : Int, uri : T) -> Unit {
-  let args = m_remote_views__set_image_view_uri.borrow_args(2)
-  args.set_i32(0, view_id)
-  let held1 = uri.as_uri().as_jobject()
-  args.set_obj(1, held1)
-  m_remote_views__set_image_view_uri.invoke_void(self.0, args)
-  m_remote_views__set_image_view_uri.release_args()
-  @JniRuntime.keepalive(held1)
+  m_remote_views__set_image_view_uri.invoke_void_i32_obj(self.0, view_id, uri.as_uri().as_jobject())
 }
 
 let m_remote_views__set_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/RemoteViews", b"setInt", b"(ILjava/lang/String;I)V", false)
@@ -1004,11 +938,7 @@ let m_remote_views__set_label_for : @JniRuntime.MemberCell = @JniRuntime.MemberC
 /// Equivalent to calling `View#setLabelFor(int)`.
 /// Docs: <https://developer.android.com/reference/android/widget/RemoteViews#setLabelFor(int,%20int)>
 pub fn RemoteViews::set_label_for(self : RemoteViews, view_id : Int, labeled_id : Int) -> Unit {
-  let args = m_remote_views__set_label_for.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_i32(1, labeled_id)
-  m_remote_views__set_label_for.invoke_void(self.0, args)
-  m_remote_views__set_label_for.release_args()
+  m_remote_views__set_label_for.invoke_void_i32_i32(self.0, view_id, labeled_id)
 }
 
 let m_remote_views__set_light_background_layout_id : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/RemoteViews", b"setLightBackgroundLayoutId", b"(I)V", false)
@@ -1042,13 +972,7 @@ let m_remote_views__set_on_checked_change_response : @JniRuntime.MemberCell = @J
 /// Docs: <https://developer.android.com/reference/android/widget/RemoteViews#setOnCheckedChangeResponse(int,%20android.widget.RemoteViews.RemoteResponse)>
 pub fn[T : IsRemoteViews_RemoteResponse] RemoteViews::set_on_checked_change_response(self : RemoteViews, view_id : Int, response : T) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(31)
-  let args = m_remote_views__set_on_checked_change_response.borrow_args(2)
-  args.set_i32(0, view_id)
-  let held1 = response.as_remote_views_remote_response().as_jobject()
-  args.set_obj(1, held1)
-  m_remote_views__set_on_checked_change_response.invoke_void(self.0, args)
-  m_remote_views__set_on_checked_change_response.release_args()
-  @JniRuntime.keepalive(held1)
+  m_remote_views__set_on_checked_change_response.invoke_void_i32_obj(self.0, view_id, response.as_remote_views_remote_response().as_jobject())
 }
 pub fn RemoteViews::set_on_checked_change_response_available() -> Bool {
   @JniRuntime.api_available(31)
@@ -1058,26 +982,14 @@ let m_remote_views__set_on_click_fill_in_intent : @JniRuntime.MemberCell = @JniR
 /// When using collections (eg.
 /// Docs: <https://developer.android.com/reference/android/widget/RemoteViews#setOnClickFillInIntent(int,%20android.content.Intent)>
 pub fn[T : @AndroidContent.IsIntent] RemoteViews::set_on_click_fill_in_intent(self : RemoteViews, view_id : Int, fill_in_intent : T) -> Unit {
-  let args = m_remote_views__set_on_click_fill_in_intent.borrow_args(2)
-  args.set_i32(0, view_id)
-  let held1 = fill_in_intent.as_intent().as_jobject()
-  args.set_obj(1, held1)
-  m_remote_views__set_on_click_fill_in_intent.invoke_void(self.0, args)
-  m_remote_views__set_on_click_fill_in_intent.release_args()
-  @JniRuntime.keepalive(held1)
+  m_remote_views__set_on_click_fill_in_intent.invoke_void_i32_obj(self.0, view_id, fill_in_intent.as_intent().as_jobject())
 }
 
 let m_remote_views__set_on_click_pending_intent : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/RemoteViews", b"setOnClickPendingIntent", b"(ILandroid/app/PendingIntent;)V", false)
 /// Equivalent to calling `android.view.View#setOnClickListener(android.view.View.OnClickListener)` to launch the provided `PendingIntent`.
 /// Docs: <https://developer.android.com/reference/android/widget/RemoteViews#setOnClickPendingIntent(int,%20android.app.PendingIntent)>
 pub fn RemoteViews::set_on_click_pending_intent(self : RemoteViews, view_id : Int, pending_intent : @JniRuntime.JObject) -> Unit {
-  let args = m_remote_views__set_on_click_pending_intent.borrow_args(2)
-  args.set_i32(0, view_id)
-  let held1 = pending_intent.as_jobject()
-  args.set_obj(1, held1)
-  m_remote_views__set_on_click_pending_intent.invoke_void(self.0, args)
-  m_remote_views__set_on_click_pending_intent.release_args()
-  @JniRuntime.keepalive(held1)
+  m_remote_views__set_on_click_pending_intent.invoke_void_i32_obj(self.0, view_id, pending_intent.as_jobject())
 }
 
 let m_remote_views__set_on_click_response : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/RemoteViews", b"setOnClickResponse", b"(ILandroid/widget/RemoteViews$RemoteResponse;)V", false)
@@ -1086,13 +998,7 @@ let m_remote_views__set_on_click_response : @JniRuntime.MemberCell = @JniRuntime
 /// Docs: <https://developer.android.com/reference/android/widget/RemoteViews#setOnClickResponse(int,%20android.widget.RemoteViews.RemoteResponse)>
 pub fn[T : IsRemoteViews_RemoteResponse] RemoteViews::set_on_click_response(self : RemoteViews, view_id : Int, response : T) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_remote_views__set_on_click_response.borrow_args(2)
-  args.set_i32(0, view_id)
-  let held1 = response.as_remote_views_remote_response().as_jobject()
-  args.set_obj(1, held1)
-  m_remote_views__set_on_click_response.invoke_void(self.0, args)
-  m_remote_views__set_on_click_response.release_args()
-  @JniRuntime.keepalive(held1)
+  m_remote_views__set_on_click_response.invoke_void_i32_obj(self.0, view_id, response.as_remote_views_remote_response().as_jobject())
 }
 pub fn RemoteViews::set_on_click_response_available() -> Bool {
   @JniRuntime.api_available(29)
@@ -1104,16 +1010,11 @@ let m_remote_views__set_on_stylus_handwriting_pending_intent : @JniRuntime.Membe
 /// Docs: <https://developer.android.com/reference/android/widget/RemoteViews#setOnStylusHandwritingPendingIntent(int,%20android.app.PendingIntent)>
 pub fn RemoteViews::set_on_stylus_handwriting_pending_intent(self : RemoteViews, view_id : Int, pending_intent : @JniRuntime.JObject?) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_remote_views__set_on_stylus_handwriting_pending_intent.borrow_args(2)
-  args.set_i32(0, view_id)
   let held1 = match pending_intent {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_jobject()
   }
-  args.set_obj(1, held1)
-  m_remote_views__set_on_stylus_handwriting_pending_intent.invoke_void(self.0, args)
-  m_remote_views__set_on_stylus_handwriting_pending_intent.release_args()
-  @JniRuntime.keepalive(held1)
+  m_remote_views__set_on_stylus_handwriting_pending_intent.invoke_void_i32_obj(self.0, view_id, held1)
 }
 pub fn RemoteViews::set_on_stylus_handwriting_pending_intent_available() -> Bool {
   @JniRuntime.api_available(35)
@@ -1123,13 +1024,7 @@ let m_remote_views__set_pending_intent_template : @JniRuntime.MemberCell = @JniR
 /// When using collections (eg.
 /// Docs: <https://developer.android.com/reference/android/widget/RemoteViews#setPendingIntentTemplate(int,%20android.app.PendingIntent)>
 pub fn RemoteViews::set_pending_intent_template(self : RemoteViews, view_id : Int, pending_intent_template : @JniRuntime.JObject) -> Unit {
-  let args = m_remote_views__set_pending_intent_template.borrow_args(2)
-  args.set_i32(0, view_id)
-  let held1 = pending_intent_template.as_jobject()
-  args.set_obj(1, held1)
-  m_remote_views__set_pending_intent_template.invoke_void(self.0, args)
-  m_remote_views__set_pending_intent_template.release_args()
-  @JniRuntime.keepalive(held1)
+  m_remote_views__set_pending_intent_template.invoke_void_i32_obj(self.0, view_id, pending_intent_template.as_jobject())
 }
 
 let m_remote_views__set_progress_bar : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/RemoteViews", b"setProgressBar", b"(IIIZ)V", false)
@@ -1151,11 +1046,7 @@ let m_remote_views__set_radio_group_checked : @JniRuntime.MemberCell = @JniRunti
 /// Docs: <https://developer.android.com/reference/android/widget/RemoteViews#setRadioGroupChecked(int,%20int)>
 pub fn RemoteViews::set_radio_group_checked(self : RemoteViews, view_id : Int, checked_id : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(31)
-  let args = m_remote_views__set_radio_group_checked.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_i32(1, checked_id)
-  m_remote_views__set_radio_group_checked.invoke_void(self.0, args)
-  m_remote_views__set_radio_group_checked.release_args()
+  m_remote_views__set_radio_group_checked.invoke_void_i32_i32(self.0, view_id, checked_id)
 }
 pub fn RemoteViews::set_radio_group_checked_available() -> Bool {
   @JniRuntime.api_available(31)
@@ -1165,11 +1056,7 @@ let m_remote_views__set_relative_scroll_position : @JniRuntime.MemberCell = @Jni
 /// Equivalent to calling `ListView#smoothScrollByOffset(int)`.
 /// Docs: <https://developer.android.com/reference/android/widget/RemoteViews#setRelativeScrollPosition(int,%20int)>
 pub fn RemoteViews::set_relative_scroll_position(self : RemoteViews, view_id : Int, offset : Int) -> Unit {
-  let args = m_remote_views__set_relative_scroll_position.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_i32(1, offset)
-  m_remote_views__set_relative_scroll_position.invoke_void(self.0, args)
-  m_remote_views__set_relative_scroll_position.release_args()
+  m_remote_views__set_relative_scroll_position.invoke_void_i32_i32(self.0, view_id, offset)
 }
 
 let m_remote_views__set_remote_adapter : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/RemoteViews", b"setRemoteAdapter", b"(IILandroid/content/Intent;)V", false)
@@ -1190,13 +1077,7 @@ let m_remote_views__set_remote_adapter_intent : @JniRuntime.MemberCell = @JniRun
 /// Equivalent to calling `android.widget.AbsListView#setRemoteViewsAdapter(Intent)`.
 /// Docs: <https://developer.android.com/reference/android/widget/RemoteViews#setRemoteAdapter(int,%20android.content.Intent)>
 pub fn[T : @AndroidContent.IsIntent] RemoteViews::set_remote_adapter_intent(self : RemoteViews, view_id : Int, intent : T) -> Unit {
-  let args = m_remote_views__set_remote_adapter_intent.borrow_args(2)
-  args.set_i32(0, view_id)
-  let held1 = intent.as_intent().as_jobject()
-  args.set_obj(1, held1)
-  m_remote_views__set_remote_adapter_intent.invoke_void(self.0, args)
-  m_remote_views__set_remote_adapter_intent.release_args()
-  @JniRuntime.keepalive(held1)
+  m_remote_views__set_remote_adapter_intent.invoke_void_i32_obj(self.0, view_id, intent.as_intent().as_jobject())
 }
 
 let m_remote_views__set_remote_adapter_remote_collection_items : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/RemoteViews", b"setRemoteAdapter", b"(ILandroid/widget/RemoteViews$RemoteCollectionItems;)V", false)
@@ -1205,13 +1086,7 @@ let m_remote_views__set_remote_adapter_remote_collection_items : @JniRuntime.Mem
 /// Docs: <https://developer.android.com/reference/android/widget/RemoteViews#setRemoteAdapter(int,%20android.widget.RemoteViews.RemoteCollectionItems)>
 pub fn[T : IsRemoteViews_RemoteCollectionItems] RemoteViews::set_remote_adapter_remote_collection_items(self : RemoteViews, view_id : Int, items : T) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(31)
-  let args = m_remote_views__set_remote_adapter_remote_collection_items.borrow_args(2)
-  args.set_i32(0, view_id)
-  let held1 = items.as_remote_views_remote_collection_items().as_jobject()
-  args.set_obj(1, held1)
-  m_remote_views__set_remote_adapter_remote_collection_items.invoke_void(self.0, args)
-  m_remote_views__set_remote_adapter_remote_collection_items.release_args()
-  @JniRuntime.keepalive(held1)
+  m_remote_views__set_remote_adapter_remote_collection_items.invoke_void_i32_obj(self.0, view_id, items.as_remote_views_remote_collection_items().as_jobject())
 }
 pub fn RemoteViews::set_remote_adapter_remote_collection_items_available() -> Bool {
   @JniRuntime.api_available(31)
@@ -1221,11 +1096,7 @@ let m_remote_views__set_scroll_position : @JniRuntime.MemberCell = @JniRuntime.M
 /// Equivalent to calling `ListView#smoothScrollToPosition(int)`.
 /// Docs: <https://developer.android.com/reference/android/widget/RemoteViews#setScrollPosition(int,%20int)>
 pub fn RemoteViews::set_scroll_position(self : RemoteViews, view_id : Int, position : Int) -> Unit {
-  let args = m_remote_views__set_scroll_position.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_i32(1, position)
-  m_remote_views__set_scroll_position.invoke_void(self.0, args)
-  m_remote_views__set_scroll_position.release_args()
+  m_remote_views__set_scroll_position.invoke_void_i32_i32(self.0, view_id, position)
 }
 
 let m_remote_views__set_short : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/RemoteViews", b"setShort", b"(ILjava/lang/String;S)V", false)
@@ -1258,11 +1129,7 @@ let m_remote_views__set_text_color : @JniRuntime.MemberCell = @JniRuntime.Member
 /// Equivalent to calling `android.widget.TextView#setTextColor(int)`.
 /// Docs: <https://developer.android.com/reference/android/widget/RemoteViews#setTextColor(int,%20int)>
 pub fn RemoteViews::set_text_color(self : RemoteViews, view_id : Int, color : Int) -> Unit {
-  let args = m_remote_views__set_text_color.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_i32(1, color)
-  m_remote_views__set_text_color.invoke_void(self.0, args)
-  m_remote_views__set_text_color.release_args()
+  m_remote_views__set_text_color.invoke_void_i32_i32(self.0, view_id, color)
 }
 
 let m_remote_views__set_text_view_compound_drawables : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/RemoteViews", b"setTextViewCompoundDrawables", b"(IIIII)V", false)
@@ -1297,13 +1164,7 @@ let m_remote_views__set_text_view_text : @JniRuntime.MemberCell = @JniRuntime.Me
 /// Equivalent to calling `TextView#setText(CharSequence)`
 /// Docs: <https://developer.android.com/reference/android/widget/RemoteViews#setTextViewText(int,%20java.lang.CharSequence)>
 pub fn[T : @JavaLang.ToCharSequence] RemoteViews::set_text_view_text(self : RemoteViews, view_id : Int, text : T) -> Unit {
-  let args = m_remote_views__set_text_view_text.borrow_args(2)
-  args.set_i32(0, view_id)
-  let held1 = text.to_char_sequence()
-  args.set_obj(1, held1)
-  m_remote_views__set_text_view_text.invoke_void(self.0, args)
-  m_remote_views__set_text_view_text.release_args()
-  @JniRuntime.keepalive(held1)
+  m_remote_views__set_text_view_text.invoke_void_i32_obj(self.0, view_id, text.to_char_sequence())
 }
 
 let m_remote_views__set_text_view_text_size : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/RemoteViews", b"setTextViewTextSize", b"(IIF)V", false)
@@ -1356,11 +1217,7 @@ let m_remote_views__set_view_layout_height_attr : @JniRuntime.MemberCell = @JniR
 /// Docs: <https://developer.android.com/reference/android/widget/RemoteViews#setViewLayoutHeightAttr(int,%20int)>
 pub fn RemoteViews::set_view_layout_height_attr(self : RemoteViews, view_id : Int, height_attr : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(31)
-  let args = m_remote_views__set_view_layout_height_attr.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_i32(1, height_attr)
-  m_remote_views__set_view_layout_height_attr.invoke_void(self.0, args)
-  m_remote_views__set_view_layout_height_attr.release_args()
+  m_remote_views__set_view_layout_height_attr.invoke_void_i32_i32(self.0, view_id, height_attr)
 }
 pub fn RemoteViews::set_view_layout_height_attr_available() -> Bool {
   @JniRuntime.api_available(31)
@@ -1372,11 +1229,7 @@ let m_remote_views__set_view_layout_height_dimen : @JniRuntime.MemberCell = @Jni
 /// Docs: <https://developer.android.com/reference/android/widget/RemoteViews#setViewLayoutHeightDimen(int,%20int)>
 pub fn RemoteViews::set_view_layout_height_dimen(self : RemoteViews, view_id : Int, height_dimen : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(31)
-  let args = m_remote_views__set_view_layout_height_dimen.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_i32(1, height_dimen)
-  m_remote_views__set_view_layout_height_dimen.invoke_void(self.0, args)
-  m_remote_views__set_view_layout_height_dimen.release_args()
+  m_remote_views__set_view_layout_height_dimen.invoke_void_i32_i32(self.0, view_id, height_dimen)
 }
 pub fn RemoteViews::set_view_layout_height_dimen_available() -> Bool {
   @JniRuntime.api_available(31)
@@ -1457,11 +1310,7 @@ let m_remote_views__set_view_layout_width_attr : @JniRuntime.MemberCell = @JniRu
 /// Docs: <https://developer.android.com/reference/android/widget/RemoteViews#setViewLayoutWidthAttr(int,%20int)>
 pub fn RemoteViews::set_view_layout_width_attr(self : RemoteViews, view_id : Int, width_attr : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(31)
-  let args = m_remote_views__set_view_layout_width_attr.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_i32(1, width_attr)
-  m_remote_views__set_view_layout_width_attr.invoke_void(self.0, args)
-  m_remote_views__set_view_layout_width_attr.release_args()
+  m_remote_views__set_view_layout_width_attr.invoke_void_i32_i32(self.0, view_id, width_attr)
 }
 pub fn RemoteViews::set_view_layout_width_attr_available() -> Bool {
   @JniRuntime.api_available(31)
@@ -1473,11 +1322,7 @@ let m_remote_views__set_view_layout_width_dimen : @JniRuntime.MemberCell = @JniR
 /// Docs: <https://developer.android.com/reference/android/widget/RemoteViews#setViewLayoutWidthDimen(int,%20int)>
 pub fn RemoteViews::set_view_layout_width_dimen(self : RemoteViews, view_id : Int, width_dimen : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(31)
-  let args = m_remote_views__set_view_layout_width_dimen.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_i32(1, width_dimen)
-  m_remote_views__set_view_layout_width_dimen.invoke_void(self.0, args)
-  m_remote_views__set_view_layout_width_dimen.release_args()
+  m_remote_views__set_view_layout_width_dimen.invoke_void_i32_i32(self.0, view_id, width_dimen)
 }
 pub fn RemoteViews::set_view_layout_width_dimen_available() -> Bool {
   @JniRuntime.api_available(31)
@@ -1506,11 +1351,7 @@ let m_remote_views__set_view_outline_preferred_radius_attr : @JniRuntime.MemberC
 /// Docs: <https://developer.android.com/reference/android/widget/RemoteViews#setViewOutlinePreferredRadiusAttr(int,%20int)>
 pub fn RemoteViews::set_view_outline_preferred_radius_attr(self : RemoteViews, view_id : Int, attr_id : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(31)
-  let args = m_remote_views__set_view_outline_preferred_radius_attr.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_i32(1, attr_id)
-  m_remote_views__set_view_outline_preferred_radius_attr.invoke_void(self.0, args)
-  m_remote_views__set_view_outline_preferred_radius_attr.release_args()
+  m_remote_views__set_view_outline_preferred_radius_attr.invoke_void_i32_i32(self.0, view_id, attr_id)
 }
 pub fn RemoteViews::set_view_outline_preferred_radius_attr_available() -> Bool {
   @JniRuntime.api_available(31)
@@ -1522,11 +1363,7 @@ let m_remote_views__set_view_outline_preferred_radius_dimen : @JniRuntime.Member
 /// Docs: <https://developer.android.com/reference/android/widget/RemoteViews#setViewOutlinePreferredRadiusDimen(int,%20int)>
 pub fn RemoteViews::set_view_outline_preferred_radius_dimen(self : RemoteViews, view_id : Int, res_id : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(31)
-  let args = m_remote_views__set_view_outline_preferred_radius_dimen.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_i32(1, res_id)
-  m_remote_views__set_view_outline_preferred_radius_dimen.invoke_void(self.0, args)
-  m_remote_views__set_view_outline_preferred_radius_dimen.release_args()
+  m_remote_views__set_view_outline_preferred_radius_dimen.invoke_void_i32_i32(self.0, view_id, res_id)
 }
 pub fn RemoteViews::set_view_outline_preferred_radius_dimen_available() -> Bool {
   @JniRuntime.api_available(31)
@@ -1550,11 +1387,7 @@ let m_remote_views__set_view_visibility : @JniRuntime.MemberCell = @JniRuntime.M
 /// Equivalent to calling `View#setVisibility(int)`
 /// Docs: <https://developer.android.com/reference/android/widget/RemoteViews#setViewVisibility(int,%20int)>
 pub fn RemoteViews::set_view_visibility(self : RemoteViews, view_id : Int, visibility : Int) -> Unit {
-  let args = m_remote_views__set_view_visibility.borrow_args(2)
-  args.set_i32(0, view_id)
-  args.set_i32(1, visibility)
-  m_remote_views__set_view_visibility.invoke_void(self.0, args)
-  m_remote_views__set_view_visibility.release_args()
+  m_remote_views__set_view_visibility.invoke_void_i32_i32(self.0, view_id, visibility)
 }
 
 let m_remote_views__show_next : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/RemoteViews", b"showNext", b"(I)V", false)
@@ -1587,13 +1420,7 @@ pub fn RemoteViews::view_id_available() -> Bool {
 let m_remote_views__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/RemoteViews", b"writeToParcel", b"(Landroid/os/Parcel;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/RemoteViews#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] RemoteViews::write_to_parcel(self : RemoteViews, dest : T, flags : Int) -> Unit {
-  let args = m_remote_views__write_to_parcel.borrow_args(2)
-  let held0 = dest.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_remote_views__write_to_parcel.invoke_void(self.0, args)
-  m_remote_views__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_remote_views__write_to_parcel.invoke_void_obj_i32(self.0, dest.as_parcel().as_jobject(), flags)
 }
 
 pub fn[T : @JniRuntime.JavaObject] RemoteViews::cast(obj : T) -> RemoteViews? {

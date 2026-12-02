@@ -165,13 +165,7 @@ let m_insert_mode_gesture__write_to_parcel : @JniRuntime.MemberCell = @JniRuntim
 /// Docs: <https://developer.android.com/reference/android/view/inputmethod/InsertModeGesture#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] InsertModeGesture::write_to_parcel(self : InsertModeGesture, dest : T, flags : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(34)
-  let args = m_insert_mode_gesture__write_to_parcel.borrow_args(2)
-  let held0 = dest.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_insert_mode_gesture__write_to_parcel.invoke_void(self.0, args)
-  m_insert_mode_gesture__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_insert_mode_gesture__write_to_parcel.invoke_void_obj_i32(self.0, dest.as_parcel().as_jobject(), flags)
 }
 pub fn InsertModeGesture::write_to_parcel_available() -> Bool {
   @JniRuntime.api_available(34)

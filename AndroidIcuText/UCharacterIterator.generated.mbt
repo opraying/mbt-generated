@@ -181,13 +181,7 @@ pub fn UCharacterIterator::get_text(self : UCharacterIterator, fill_in : @JniRun
 let m_u_character_iterator__get_text_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/UCharacterIterator", b"getText", b"([CI)I", false)
 /// Docs: <https://developer.android.com/reference/android/icu/text/UCharacterIterator#getText(char[],%20int)>
 pub fn UCharacterIterator::get_text_int(self : UCharacterIterator, arg0 : @JniRuntime.JCharArray, arg1 : Int) -> Int {
-  let args = m_u_character_iterator__get_text_int.borrow_args(2)
-  let held0 = arg0.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, arg1)
-  let value = m_u_character_iterator__get_text_int.invoke_i32(self.0, args)
-  m_u_character_iterator__get_text_int.release_args()
-  @JniRuntime.keepalive(held0)
+  let value = m_u_character_iterator__get_text_int.invoke_i32_obj_i32(self.0, arg0.as_jobject(), arg1)
   value
 }
 

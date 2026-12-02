@@ -171,13 +171,7 @@ let m_size_f__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell:
 /// Docs: <https://developer.android.com/reference/android/util/SizeF#writeToParcel(android.os.Parcel,%20int)>
 pub fn SizeF::write_to_parcel(self : SizeF, out : @JniRuntime.JObject, flags : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(31)
-  let args = m_size_f__write_to_parcel.borrow_args(2)
-  let held0 = out.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_size_f__write_to_parcel.invoke_void(self.0, args)
-  m_size_f__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_size_f__write_to_parcel.invoke_void_obj_i32(self.0, out.as_jobject(), flags)
 }
 pub fn SizeF::write_to_parcel_available() -> Bool {
   @JniRuntime.api_available(31)

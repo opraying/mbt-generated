@@ -119,15 +119,7 @@ pub fn[T : IsCipher] EncryptedPrivateKeyInfo::get_key_spec_cipher(self : Encrypt
 let m_encrypted_private_key_info__get_key_spec_provider : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"javax/crypto/EncryptedPrivateKeyInfo", b"getKeySpec", b"(Ljava/security/Key;Ljava/security/Provider;)Ljava/security/spec/PKCS8EncodedKeySpec;", false)
 /// Docs: <https://developer.android.com/reference/javax/crypto/EncryptedPrivateKeyInfo#getKeySpec(java.security.Key,%20java.security.Provider)>
 pub fn[T0 : @JavaSecurity.IsKey, T1 : @JavaSecurity.IsProvider] EncryptedPrivateKeyInfo::get_key_spec_provider(self : EncryptedPrivateKeyInfo, decrypt_key : T0, provider : T1) -> @JavaSecuritySpec.PKCS8EncodedKeySpec? raise @JniRuntime.JniError {
-  let args = m_encrypted_private_key_info__get_key_spec_provider.borrow_args(2)
-  let held0 = decrypt_key.as_key().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = provider.as_provider().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_encrypted_private_key_info__get_key_spec_provider.invoke_obj(self.0, args)
-  m_encrypted_private_key_info__get_key_spec_provider.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_encrypted_private_key_info__get_key_spec_provider.invoke_obj_obj_obj(self.0, decrypt_key.as_key().as_jobject(), provider.as_provider().as_jobject())
   @JniRuntime.check_jni()
   match value {
     None => None

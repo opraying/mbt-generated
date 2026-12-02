@@ -66,15 +66,7 @@ pub extend ActivityResultContracts_OpenMultipleDocuments with @JavaLang.IsObject
 let m_activity_result_contracts_open_multiple_documents__create_intent : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/activity/result/contract/ActivityResultContracts$OpenMultipleDocuments", b"createIntent", b"(Landroid/content/Context;[Ljava/lang/String;)Landroid/content/Intent;", false)
 /// Docs: <https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContracts.OpenMultipleDocuments#createIntent(android.content.Context,%20java.lang.String[])>
 pub fn[T : @AndroidContent.IsContext] ActivityResultContracts_OpenMultipleDocuments::create_intent(self : ActivityResultContracts_OpenMultipleDocuments, context : T, input : @JniRuntime.JObjectArray[@JavaLang.JString]) -> @AndroidContent.Intent {
-  let args = m_activity_result_contracts_open_multiple_documents__create_intent.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = input.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_activity_result_contracts_open_multiple_documents__create_intent.invoke_obj(self.0, args)
-  m_activity_result_contracts_open_multiple_documents__create_intent.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_activity_result_contracts_open_multiple_documents__create_intent.invoke_obj_obj_obj(self.0, context.as_context().as_jobject(), input.as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -88,15 +80,7 @@ let m_activity_result_contracts_open_multiple_documents__get_synchronous_result 
 /// signature: (Landroid/content/Context;[Ljava/lang/String;)Landroidx/activity/result/contract/ActivityResultContract$SynchronousResult<Ljava/util/List<Landroid/net/Uri;>;>;
 /// Docs: <https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContracts.OpenMultipleDocuments#getSynchronousResult(android.content.Context,%20java.lang.String[])>
 pub fn[T : @AndroidContent.IsContext] ActivityResultContracts_OpenMultipleDocuments::get_synchronous_result(self : ActivityResultContracts_OpenMultipleDocuments, context : T, input : @JniRuntime.JObjectArray[@JavaLang.JString]) -> ActivityResultContract_SynchronousResult[@JavaUtil.List[@AndroidNet.Uri]]? {
-  let args = m_activity_result_contracts_open_multiple_documents__get_synchronous_result.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = input.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_activity_result_contracts_open_multiple_documents__get_synchronous_result.invoke_obj(self.0, args)
-  m_activity_result_contracts_open_multiple_documents__get_synchronous_result.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_activity_result_contracts_open_multiple_documents__get_synchronous_result.invoke_obj_obj_obj(self.0, context.as_context().as_jobject(), input.as_jobject())
   match value {
     None => None
     Some(obj) => Some(ActivityResultContract_SynchronousResult::from_jobject(obj))
@@ -120,16 +104,11 @@ let m_activity_result_contracts_open_multiple_documents__parse_result : @JniRunt
 /// signature: (ILandroid/content/Intent;)Ljava/util/List<Landroid/net/Uri;>;
 /// Docs: <https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContracts.OpenMultipleDocuments#parseResult(int,%20android.content.Intent)>
 pub fn[T : @AndroidContent.IsIntent] ActivityResultContracts_OpenMultipleDocuments::parse_result(self : ActivityResultContracts_OpenMultipleDocuments, result_code : Int, intent : T?) -> @JavaUtil.List[@AndroidNet.Uri] {
-  let args = m_activity_result_contracts_open_multiple_documents__parse_result.borrow_args(2)
-  args.set_i32(0, result_code)
   let held1 = match intent {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_intent().as_jobject()
   }
-  args.set_obj(1, held1)
-  let value = m_activity_result_contracts_open_multiple_documents__parse_result.invoke_obj(self.0, args)
-  m_activity_result_contracts_open_multiple_documents__parse_result.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_activity_result_contracts_open_multiple_documents__parse_result.invoke_obj_i32_obj(self.0, result_code, held1)
   match value {
     None => {
       @JniRuntime.abort_null()

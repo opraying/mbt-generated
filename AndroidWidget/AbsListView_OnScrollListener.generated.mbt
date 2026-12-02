@@ -85,13 +85,7 @@ let m_abs_list_view_on_scroll_listener__on_scroll_state_changed : @JniRuntime.Me
 /// Callback method to be invoked while the list view or grid view is being scrolled.
 /// Docs: <https://developer.android.com/reference/android/widget/AbsListView.OnScrollListener#onScrollStateChanged(android.widget.AbsListView,%20int)>
 pub fn[T : IsAbsListView] AbsListView_OnScrollListener::on_scroll_state_changed(self : AbsListView_OnScrollListener, view : T, scroll_state : Int) -> Unit {
-  let args = m_abs_list_view_on_scroll_listener__on_scroll_state_changed.borrow_args(2)
-  let held0 = view.as_abs_list_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, scroll_state)
-  m_abs_list_view_on_scroll_listener__on_scroll_state_changed.invoke_void(self.0, args)
-  m_abs_list_view_on_scroll_listener__on_scroll_state_changed.release_args()
-  @JniRuntime.keepalive(held0)
+  m_abs_list_view_on_scroll_listener__on_scroll_state_changed.invoke_void_obj_i32(self.0, view.as_abs_list_view().as_jobject(), scroll_state)
 }
 
 pub fn[T : @JniRuntime.JavaObject] AbsListView_OnScrollListener::cast(obj : T) -> AbsListView_OnScrollListener? {

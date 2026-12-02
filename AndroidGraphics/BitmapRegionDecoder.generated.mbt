@@ -61,15 +61,7 @@ let m_bitmap_region_decoder__decode_region : @JniRuntime.MemberCell = @JniRuntim
 /// Decodes a rectangle region in the image specified by rect.
 /// Docs: <https://developer.android.com/reference/android/graphics/BitmapRegionDecoder#decodeRegion(android.graphics.Rect,%20android.graphics.BitmapFactory.Options)>
 pub fn[T0 : IsRect, T1 : IsBitmapFactory_Options] BitmapRegionDecoder::decode_region(self : BitmapRegionDecoder, rect : T0, options : T1) -> Bitmap? {
-  let args = m_bitmap_region_decoder__decode_region.borrow_args(2)
-  let held0 = rect.as_rect().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = options.as_bitmap_factory_options().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_bitmap_region_decoder__decode_region.invoke_obj(self.0, args)
-  m_bitmap_region_decoder__decode_region.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_bitmap_region_decoder__decode_region.invoke_obj_obj_obj(self.0, rect.as_rect().as_jobject(), options.as_bitmap_factory_options().as_jobject())
   match value {
     None => None
     Some(obj) => Some(Bitmap::from_jobject(obj))

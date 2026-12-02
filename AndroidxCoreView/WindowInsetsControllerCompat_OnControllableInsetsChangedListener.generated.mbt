@@ -61,13 +61,7 @@ let m_window_insets_controller_compat_on_controllable_insets_changed_listener__o
 /// Called when the set of controllable `WindowInsetsCompat.Type` changes.
 /// Docs: <https://developer.android.com/reference/androidx/core/view/WindowInsetsControllerCompat.OnControllableInsetsChangedListener#onControllableInsetsChanged(androidx.core.view.WindowInsetsControllerCompat,%20int)>
 pub fn[T : IsWindowInsetsControllerCompat] WindowInsetsControllerCompat_OnControllableInsetsChangedListener::on_controllable_insets_changed(self : WindowInsetsControllerCompat_OnControllableInsetsChangedListener, controller : T, type_mask : Int) -> Unit {
-  let args = m_window_insets_controller_compat_on_controllable_insets_changed_listener__on_controllable_insets_changed.borrow_args(2)
-  let held0 = controller.as_window_insets_controller_compat().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, type_mask)
-  m_window_insets_controller_compat_on_controllable_insets_changed_listener__on_controllable_insets_changed.invoke_void(self.0, args)
-  m_window_insets_controller_compat_on_controllable_insets_changed_listener__on_controllable_insets_changed.release_args()
-  @JniRuntime.keepalive(held0)
+  m_window_insets_controller_compat_on_controllable_insets_changed_listener__on_controllable_insets_changed.invoke_void_obj_i32(self.0, controller.as_window_insets_controller_compat().as_jobject(), type_mask)
 }
 
 pub fn[T : @JniRuntime.JavaObject] WindowInsetsControllerCompat_OnControllableInsetsChangedListener::cast(obj : T) -> WindowInsetsControllerCompat_OnControllableInsetsChangedListener? {

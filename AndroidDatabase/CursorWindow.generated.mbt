@@ -140,11 +140,7 @@ pub fn CursorWindow::free_last_row(self : CursorWindow) -> Unit {
 let m_cursor_window__get_blob : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/database/CursorWindow", b"getBlob", b"(II)[B", false)
 /// Docs: <https://developer.android.com/reference/android/database/CursorWindow#getBlob(int,%20int)>
 pub fn CursorWindow::get_blob(self : CursorWindow, row : Int, column : Int) -> @JniRuntime.JByteArray? {
-  let args = m_cursor_window__get_blob.borrow_args(2)
-  args.set_i32(0, row)
-  args.set_i32(1, column)
-  let value = m_cursor_window__get_blob.invoke_obj(self.0, args)
-  m_cursor_window__get_blob.release_args()
+  let value = m_cursor_window__get_blob.invoke_obj_i32_i32(self.0, row, column)
   match value {
     None => None
     Some(obj) => Some(@JniRuntime.JByteArray::from_jobject(obj))
@@ -176,11 +172,7 @@ pub fn CursorWindow::get_float(self : CursorWindow, row : Int, column : Int) -> 
 let m_cursor_window__get_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/database/CursorWindow", b"getInt", b"(II)I", false)
 /// Docs: <https://developer.android.com/reference/android/database/CursorWindow#getInt(int,%20int)>
 pub fn CursorWindow::get_int(self : CursorWindow, row : Int, column : Int) -> Int {
-  let args = m_cursor_window__get_int.borrow_args(2)
-  args.set_i32(0, row)
-  args.set_i32(1, column)
-  let value = m_cursor_window__get_int.invoke_i32(self.0, args)
-  m_cursor_window__get_int.release_args()
+  let value = m_cursor_window__get_int.invoke_i32_i32_i32(self.0, row, column)
   value
 }
 
@@ -209,22 +201,14 @@ pub fn CursorWindow::get_short(self : CursorWindow, row : Int, column : Int) -> 
 let m_cursor_window__get_string : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/database/CursorWindow", b"getString", b"(II)Ljava/lang/String;", false)
 /// Docs: <https://developer.android.com/reference/android/database/CursorWindow#getString(int,%20int)>
 pub fn CursorWindow::get_string(self : CursorWindow, row : Int, column : Int) -> String? {
-  let args = m_cursor_window__get_string.borrow_args(2)
-  args.set_i32(0, row)
-  args.set_i32(1, column)
-  let value = m_cursor_window__get_string.invoke_string(self.0, args)
-  m_cursor_window__get_string.release_args()
+  let value = m_cursor_window__get_string.invoke_string_i32_i32(self.0, row, column)
   value
 }
 
 let m_cursor_window__get_type : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/database/CursorWindow", b"getType", b"(II)I", false)
 /// Docs: <https://developer.android.com/reference/android/database/CursorWindow#getType(int,%20int)>
 pub fn CursorWindow::get_type(self : CursorWindow, row : Int, column : Int) -> Int {
-  let args = m_cursor_window__get_type.borrow_args(2)
-  args.set_i32(0, row)
-  args.set_i32(1, column)
-  let value = m_cursor_window__get_type.invoke_i32(self.0, args)
-  m_cursor_window__get_type.release_args()
+  let value = m_cursor_window__get_type.invoke_i32_i32_i32(self.0, row, column)
   value
 }
 
@@ -454,13 +438,7 @@ pub fn CursorWindow::to_string_(self : CursorWindow) -> String? {
 let m_cursor_window__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/database/CursorWindow", b"writeToParcel", b"(Landroid/os/Parcel;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/database/CursorWindow#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] CursorWindow::write_to_parcel(self : CursorWindow, dest : T, flags : Int) -> Unit {
-  let args = m_cursor_window__write_to_parcel.borrow_args(2)
-  let held0 = dest.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_cursor_window__write_to_parcel.invoke_void(self.0, args)
-  m_cursor_window__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_cursor_window__write_to_parcel.invoke_void_obj_i32(self.0, dest.as_parcel().as_jobject(), flags)
 }
 
 pub fn[T : @JniRuntime.JavaObject] CursorWindow::cast(obj : T) -> CursorWindow? {

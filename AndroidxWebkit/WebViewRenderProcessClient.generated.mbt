@@ -74,36 +74,22 @@ let m_web_view_render_process_client__on_render_process_responsive : @JniRuntime
 /// Called once when an unresponsive renderer currently associated with `view` becomes responsive.
 /// Docs: <https://developer.android.com/reference/androidx/webkit/WebViewRenderProcessClient#onRenderProcessResponsive(android.webkit.WebView,%20androidx.webkit.WebViewRenderProcess)>
 pub fn[T0 : @AndroidWebkit.IsWebView, T1 : IsWebViewRenderProcess] WebViewRenderProcessClient::on_render_process_responsive(self : WebViewRenderProcessClient, view : T0, renderer : T1?) -> Unit {
-  let args = m_web_view_render_process_client__on_render_process_responsive.borrow_args(2)
-  let held0 = view.as_web_view().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match renderer {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_web_view_render_process().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_web_view_render_process_client__on_render_process_responsive.invoke_void(self.0, args)
-  m_web_view_render_process_client__on_render_process_responsive.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_web_view_render_process_client__on_render_process_responsive.invoke_void_obj_obj(self.0, view.as_web_view().as_jobject(), held1)
 }
 
 let m_web_view_render_process_client__on_render_process_unresponsive : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/webkit/WebViewRenderProcessClient", b"onRenderProcessUnresponsive", b"(Landroid/webkit/WebView;Landroidx/webkit/WebViewRenderProcess;)V", false)
 /// Called when the renderer currently associated with `view` becomes unresponsive as a result of a long running blocking task such as the execution of JavaScript.
 /// Docs: <https://developer.android.com/reference/androidx/webkit/WebViewRenderProcessClient#onRenderProcessUnresponsive(android.webkit.WebView,%20androidx.webkit.WebViewRenderProcess)>
 pub fn[T0 : @AndroidWebkit.IsWebView, T1 : IsWebViewRenderProcess] WebViewRenderProcessClient::on_render_process_unresponsive(self : WebViewRenderProcessClient, view : T0, renderer : T1?) -> Unit {
-  let args = m_web_view_render_process_client__on_render_process_unresponsive.borrow_args(2)
-  let held0 = view.as_web_view().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match renderer {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_web_view_render_process().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_web_view_render_process_client__on_render_process_unresponsive.invoke_void(self.0, args)
-  m_web_view_render_process_client__on_render_process_unresponsive.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_web_view_render_process_client__on_render_process_unresponsive.invoke_void_obj_obj(self.0, view.as_web_view().as_jobject(), held1)
 }
 
 pub fn[T : @JniRuntime.JavaObject] WebViewRenderProcessClient::cast(obj : T) -> WebViewRenderProcessClient? {

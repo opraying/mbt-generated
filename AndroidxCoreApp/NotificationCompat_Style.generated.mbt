@@ -116,15 +116,7 @@ pub fn NotificationCompat_Style::build(self : NotificationCompat_Style) -> @Andr
 let m_notification_compat_style__build_into_remote_views : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/core/app/NotificationCompat$Style", b"buildIntoRemoteViews", b"(Landroid/widget/RemoteViews;Landroid/widget/RemoteViews;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/core/app/NotificationCompat.Style#buildIntoRemoteViews(android.widget.RemoteViews,%20android.widget.RemoteViews)>
 pub fn[T0 : @AndroidWidget.IsRemoteViews, T1 : @AndroidWidget.IsRemoteViews] NotificationCompat_Style::build_into_remote_views(self : NotificationCompat_Style, outer_view : T0, inner_view : T1) -> Unit {
-  let args = m_notification_compat_style__build_into_remote_views.borrow_args(2)
-  let held0 = outer_view.as_remote_views().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = inner_view.as_remote_views().as_jobject()
-  args.set_obj(1, held1)
-  m_notification_compat_style__build_into_remote_views.invoke_void(self.0, args)
-  m_notification_compat_style__build_into_remote_views.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_notification_compat_style__build_into_remote_views.invoke_void_obj_obj(self.0, outer_view.as_remote_views().as_jobject(), inner_view.as_remote_views().as_jobject())
 }
 
 let m_notification_compat_style__class_name : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/core/app/NotificationCompat$Style", b"getClassName", b"()Ljava/lang/String;", false)
@@ -144,11 +136,7 @@ let m_notification_compat_style__create_colored_bitmap : @JniRuntime.MemberCell 
 /// Create a bitmap using the given icon together with a color filter created from the given color.
 /// Docs: <https://developer.android.com/reference/androidx/core/app/NotificationCompat.Style#createColoredBitmap(int,%20int)>
 pub fn NotificationCompat_Style::create_colored_bitmap(self : NotificationCompat_Style, icon_id : Int, color : Int) -> @AndroidGraphics.Bitmap? {
-  let args = m_notification_compat_style__create_colored_bitmap.borrow_args(2)
-  args.set_i32(0, icon_id)
-  args.set_i32(1, color)
-  let value = m_notification_compat_style__create_colored_bitmap.invoke_obj(self.0, args)
-  m_notification_compat_style__create_colored_bitmap.release_args()
+  let value = m_notification_compat_style__create_colored_bitmap.invoke_obj_i32_i32(self.0, icon_id, color)
   match value {
     None => None
     Some(obj) => Some(@AndroidGraphics.Bitmap::from_jobject(obj))

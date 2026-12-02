@@ -90,15 +90,7 @@ let m_highlights_builder__add_ranges : @JniRuntime.MemberCell = @JniRuntime.Memb
 /// Docs: <https://developer.android.com/reference/android/text/Highlights.Builder#addRanges(android.graphics.Paint,%20int[])>
 pub fn[T : @AndroidGraphics.IsPaint] Highlights_Builder::add_ranges(self : Highlights_Builder, paint : T, ranges : @JniRuntime.JIntArray) -> Highlights_Builder raise @JniRuntime.JniError {
   @JniRuntime.require_api(34)
-  let args = m_highlights_builder__add_ranges.borrow_args(2)
-  let held0 = paint.as_paint().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = ranges.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_highlights_builder__add_ranges.invoke_obj(self.0, args)
-  m_highlights_builder__add_ranges.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_highlights_builder__add_ranges.invoke_obj_obj_obj(self.0, paint.as_paint().as_jobject(), ranges.as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()

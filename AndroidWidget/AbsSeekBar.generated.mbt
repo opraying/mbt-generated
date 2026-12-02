@@ -100,11 +100,7 @@ pub fn AbsSeekBar::accessibility_class_name(self : AbsSeekBar) -> @JavaLang.Char
 let m_abs_seek_bar__drawable_hotspot_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/AbsSeekBar", b"drawableHotspotChanged", b"(FF)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/AbsSeekBar#drawableHotspotChanged(float,%20float)>
 pub fn AbsSeekBar::drawable_hotspot_changed(self : AbsSeekBar, x : Float, y : Float) -> Unit {
-  let args = m_abs_seek_bar__drawable_hotspot_changed.borrow_args(2)
-  args.set_f32(0, x)
-  args.set_f32(1, y)
-  m_abs_seek_bar__drawable_hotspot_changed.invoke_void(self.0, args)
-  m_abs_seek_bar__drawable_hotspot_changed.release_args()
+  m_abs_seek_bar__drawable_hotspot_changed.invoke_void_f32_f32(self.0, x, y)
 }
 
 let m_abs_seek_bar__drawable_state_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/AbsSeekBar", b"drawableStateChanged", b"()V", false)
@@ -228,11 +224,7 @@ pub fn[T : @AndroidView.IsKeyEvent] AbsSeekBar::on_key_down(self : AbsSeekBar, k
 let m_abs_seek_bar__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/AbsSeekBar", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/AbsSeekBar#onMeasure(int,%20int)>
 pub fn AbsSeekBar::on_measure(self : AbsSeekBar, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_abs_seek_bar__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_abs_seek_bar__on_measure.invoke_void(self.0, args)
-  m_abs_seek_bar__on_measure.release_args()
+  m_abs_seek_bar__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_abs_seek_bar__on_rtl_properties_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/AbsSeekBar", b"onRtlPropertiesChanged", b"(I)V", false)
@@ -244,13 +236,7 @@ pub fn AbsSeekBar::on_rtl_properties_changed(self : AbsSeekBar, layout_direction
 let m_abs_seek_bar__on_size_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/AbsSeekBar", b"onSizeChanged", b"(IIII)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/AbsSeekBar#onSizeChanged(int,%20int,%20int,%20int)>
 pub fn AbsSeekBar::on_size_changed(self : AbsSeekBar, w : Int, h : Int, oldw : Int, oldh : Int) -> Unit {
-  let args = m_abs_seek_bar__on_size_changed.borrow_args(4)
-  args.set_i32(0, w)
-  args.set_i32(1, h)
-  args.set_i32(2, oldw)
-  args.set_i32(3, oldh)
-  m_abs_seek_bar__on_size_changed.invoke_void(self.0, args)
-  m_abs_seek_bar__on_size_changed.release_args()
+  m_abs_seek_bar__on_size_changed.invoke_void_i32_i32_i32_i32(self.0, w, h, oldw, oldh)
 }
 
 let m_abs_seek_bar__on_touch_event : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/AbsSeekBar", b"onTouchEvent", b"(Landroid/view/MotionEvent;)Z", false)

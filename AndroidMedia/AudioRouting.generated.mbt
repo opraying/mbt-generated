@@ -61,15 +61,7 @@ let m_audio_routing__add_on_routing_changed_listener : @JniRuntime.MemberCell = 
 /// Adds an `AudioRouting.OnRoutingChangedListener` to receive notifications of routing changes on this AudioTrack/AudioRecord.
 /// Docs: <https://developer.android.com/reference/android/media/AudioRouting#addOnRoutingChangedListener(android.media.AudioRouting.OnRoutingChangedListener,%20android.os.Handler)>
 pub fn[T0 : IsAudioRouting_OnRoutingChangedListener, T1 : @AndroidOs.IsHandler] AudioRouting::add_on_routing_changed_listener(self : AudioRouting, listener : T0, handler : T1) -> Unit {
-  let args = m_audio_routing__add_on_routing_changed_listener.borrow_args(2)
-  let held0 = listener.as_audio_routing_on_routing_changed_listener().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = handler.as_handler().as_jobject()
-  args.set_obj(1, held1)
-  m_audio_routing__add_on_routing_changed_listener.invoke_void(self.0, args)
-  m_audio_routing__add_on_routing_changed_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_audio_routing__add_on_routing_changed_listener.invoke_void_obj_obj(self.0, listener.as_audio_routing_on_routing_changed_listener().as_jobject(), handler.as_handler().as_jobject())
 }
 
 let m_audio_routing__preferred_device : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/AudioRouting", b"getPreferredDevice", b"()Landroid/media/AudioDeviceInfo;", false)

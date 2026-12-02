@@ -240,13 +240,7 @@ pub fn[T : @AndroidView.IsViewGroup_LayoutParams] ConstraintLayout::generate_lay
 let m_constraint_layout__get_design_information : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintLayout", b"getDesignInformation", b"(ILjava/lang/Object;)Ljava/lang/Object;", false)
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintLayout#getDesignInformation(int,%20java.lang.Object)>
 pub fn[T : @JavaLang.IsObject] ConstraintLayout::get_design_information(self : ConstraintLayout, type_ : Int, value : T) -> @JavaLang.Object? {
-  let args = m_constraint_layout__get_design_information.borrow_args(2)
-  args.set_i32(0, type_)
-  let held1 = value.as_object().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_constraint_layout__get_design_information.invoke_obj(self.0, args)
-  m_constraint_layout__get_design_information.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_constraint_layout__get_design_information.invoke_obj_i32_obj(self.0, type_, value.as_object().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@JavaLang.Object::from_jobject(obj))
@@ -422,11 +416,7 @@ pub fn ConstraintLayout::on_layout(self : ConstraintLayout, changed : Bool, left
 let m_constraint_layout__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintLayout", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintLayout#onMeasure(int,%20int)>
 pub fn ConstraintLayout::on_measure(self : ConstraintLayout, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_constraint_layout__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_constraint_layout__on_measure.invoke_void(self.0, args)
-  m_constraint_layout__on_measure.release_args()
+  m_constraint_layout__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_constraint_layout__on_view_added : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/constraintlayout/widget/ConstraintLayout", b"onViewAdded", b"(Landroid/view/View;)V", false)

@@ -126,15 +126,7 @@ pub extend AppCompatDialog with @JavaLang.IsObject::{as_object}
 let m_app_compat_dialog__add_content_view : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/app/AppCompatDialog", b"addContentView", b"(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/app/AppCompatDialog#addContentView(android.view.View,%20android.view.ViewGroup.LayoutParams)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsViewGroup_LayoutParams] AppCompatDialog::add_content_view(self : AppCompatDialog, view : T0, params : T1) -> Unit {
-  let args = m_app_compat_dialog__add_content_view.borrow_args(2)
-  let held0 = view.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = params.as_view_group_layout_params().as_jobject()
-  args.set_obj(1, held1)
-  m_app_compat_dialog__add_content_view.invoke_void(self.0, args)
-  m_app_compat_dialog__add_content_view.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_app_compat_dialog__add_content_view.invoke_void_obj_obj(self.0, view.as_view().as_jobject(), params.as_view_group_layout_params().as_jobject())
 }
 
 let m_app_compat_dialog__delegate : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/app/AppCompatDialog", b"getDelegate", b"()Landroidx/appcompat/app/AppCompatDelegate;", false)
@@ -283,15 +275,7 @@ pub fn AppCompatDialog::set_content_view_int(self : AppCompatDialog, layout_res_
 let m_app_compat_dialog__set_content_view_layout_params : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/app/AppCompatDialog", b"setContentView", b"(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/app/AppCompatDialog#setContentView(android.view.View,%20android.view.ViewGroup.LayoutParams)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsViewGroup_LayoutParams] AppCompatDialog::set_content_view_layout_params(self : AppCompatDialog, view : T0, params : T1) -> Unit {
-  let args = m_app_compat_dialog__set_content_view_layout_params.borrow_args(2)
-  let held0 = view.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = params.as_view_group_layout_params().as_jobject()
-  args.set_obj(1, held1)
-  m_app_compat_dialog__set_content_view_layout_params.invoke_void(self.0, args)
-  m_app_compat_dialog__set_content_view_layout_params.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_app_compat_dialog__set_content_view_layout_params.invoke_void_obj_obj(self.0, view.as_view().as_jobject(), params.as_view_group_layout_params().as_jobject())
 }
 
 let m_app_compat_dialog__set_title : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/app/AppCompatDialog", b"setTitle", b"(Ljava/lang/CharSequence;)V", false)

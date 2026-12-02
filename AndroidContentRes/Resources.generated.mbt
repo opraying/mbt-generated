@@ -184,16 +184,11 @@ let m_resources__get_color_state_list_theme : @JniRuntime.MemberCell = @JniRunti
 /// Returns a themed color state list associated with a particular resource ID.
 /// Docs: <https://developer.android.com/reference/android/content/res/Resources#getColorStateList(int,%20android.content.res.Resources.Theme)>
 pub fn[T : IsResources_Theme] Resources::get_color_state_list_theme(self : Resources, id : Int, theme : T?) -> ColorStateList {
-  let args = m_resources__get_color_state_list_theme.borrow_args(2)
-  args.set_i32(0, id)
   let held1 = match theme {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_resources_theme().as_jobject()
   }
-  args.set_obj(1, held1)
-  let value = m_resources__get_color_state_list_theme.invoke_obj(self.0, args)
-  m_resources__get_color_state_list_theme.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_resources__get_color_state_list_theme.invoke_obj_i32_obj(self.0, id, held1)
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -259,11 +254,7 @@ let m_resources__get_drawable_for_density : @JniRuntime.MemberCell = @JniRuntime
 /// Return a drawable object associated with a particular resource ID for the given screen density in DPI.
 /// Docs: <https://developer.android.com/reference/android/content/res/Resources#getDrawableForDensity(int,%20int)>
 pub fn Resources::get_drawable_for_density(self : Resources, id : Int, density : Int) -> @JniRuntime.JObject? {
-  let args = m_resources__get_drawable_for_density.borrow_args(2)
-  args.set_i32(0, id)
-  args.set_i32(1, density)
-  let value = m_resources__get_drawable_for_density.invoke_obj(self.0, args)
-  m_resources__get_drawable_for_density.release_args()
+  let value = m_resources__get_drawable_for_density.invoke_obj_i32_i32(self.0, id, density)
   match value {
     None => None
     Some(obj) => Some(@JniRuntime.JObject::from_jobject(obj))
@@ -295,16 +286,11 @@ let m_resources__get_drawable_theme : @JniRuntime.MemberCell = @JniRuntime.Membe
 /// Return a drawable object associated with a particular resource ID and styled for the specified theme.
 /// Docs: <https://developer.android.com/reference/android/content/res/Resources#getDrawable(int,%20android.content.res.Resources.Theme)>
 pub fn[T : IsResources_Theme] Resources::get_drawable_theme(self : Resources, id : Int, theme : T?) -> @JniRuntime.JObject? {
-  let args = m_resources__get_drawable_theme.borrow_args(2)
-  args.set_i32(0, id)
   let held1 = match theme {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_resources_theme().as_jobject()
   }
-  args.set_obj(1, held1)
-  let value = m_resources__get_drawable_theme.invoke_obj(self.0, args)
-  m_resources__get_drawable_theme.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_resources__get_drawable_theme.invoke_obj_i32_obj(self.0, id, held1)
   match value {
     None => None
     Some(obj) => Some(@JniRuntime.JObject::from_jobject(obj))
@@ -416,11 +402,7 @@ let m_resources__get_quantity_string : @JniRuntime.MemberCell = @JniRuntime.Memb
 /// Returns the string necessary for grammatically correct pluralization of the given resource ID for the given quantity.
 /// Docs: <https://developer.android.com/reference/android/content/res/Resources#getQuantityString(int,%20int)>
 pub fn Resources::get_quantity_string(self : Resources, id : Int, quantity : Int) -> String {
-  let args = m_resources__get_quantity_string.borrow_args(2)
-  args.set_i32(0, id)
-  args.set_i32(1, quantity)
-  let value = m_resources__get_quantity_string.invoke_string(self.0, args)
-  m_resources__get_quantity_string.release_args()
+  let value = m_resources__get_quantity_string.invoke_string_i32_i32(self.0, id, quantity)
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -455,11 +437,7 @@ let m_resources__get_quantity_text : @JniRuntime.MemberCell = @JniRuntime.Member
 /// Returns the character sequence necessary for grammatically correct pluralization of the given resource ID for the given quantity.
 /// Docs: <https://developer.android.com/reference/android/content/res/Resources#getQuantityText(int,%20int)>
 pub fn Resources::get_quantity_text(self : Resources, id : Int, quantity : Int) -> @JavaLang.CharSequence {
-  let args = m_resources__get_quantity_text.borrow_args(2)
-  args.set_i32(0, id)
-  args.set_i32(1, quantity)
-  let value = m_resources__get_quantity_text.invoke_obj(self.0, args)
-  m_resources__get_quantity_text.release_args()
+  let value = m_resources__get_quantity_text.invoke_obj_i32_i32(self.0, id, quantity)
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -581,13 +559,7 @@ let m_resources__get_text_char_sequence : @JniRuntime.MemberCell = @JniRuntime.M
 /// Return the string value associated with a particular resource ID.
 /// Docs: <https://developer.android.com/reference/android/content/res/Resources#getText(int,%20java.lang.CharSequence)>
 pub fn[T : @JavaLang.ToCharSequence] Resources::get_text_char_sequence(self : Resources, id : Int, def : T) -> @JavaLang.CharSequence? {
-  let args = m_resources__get_text_char_sequence.borrow_args(2)
-  args.set_i32(0, id)
-  let held1 = def.to_char_sequence()
-  args.set_obj(1, held1)
-  let value = m_resources__get_text_char_sequence.invoke_obj(self.0, args)
-  m_resources__get_text_char_sequence.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_resources__get_text_char_sequence.invoke_obj_i32_obj(self.0, id, def.to_char_sequence())
   match value {
     None => None
     Some(obj) => Some(@JavaLang.CharSequence::from_jobject(obj))
@@ -692,15 +664,7 @@ let m_resources__obtain_attributes : @JniRuntime.MemberCell = @JniRuntime.Member
 /// Retrieve a set of basic attribute values from an AttributeSet, not performing styling of them using a theme and/or style resources.
 /// Docs: <https://developer.android.com/reference/android/content/res/Resources#obtainAttributes(android.util.AttributeSet,%20int[])>
 pub fn[T : @AndroidUtil.IsAttributeSet] Resources::obtain_attributes(self : Resources, set : T, attrs : @JniRuntime.JIntArray) -> TypedArray? {
-  let args = m_resources__obtain_attributes.borrow_args(2)
-  let held0 = set.as_attribute_set().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = attrs.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_resources__obtain_attributes.invoke_obj(self.0, args)
-  m_resources__obtain_attributes.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_resources__obtain_attributes.invoke_obj_obj_obj(self.0, set.as_attribute_set().as_jobject(), attrs.as_jobject())
   match value {
     None => None
     Some(obj) => Some(TypedArray::from_jobject(obj))
@@ -750,13 +714,7 @@ let m_resources__open_raw_resource_typed_value : @JniRuntime.MemberCell = @JniRu
 /// Open a data stream for reading a raw resource.
 /// Docs: <https://developer.android.com/reference/android/content/res/Resources#openRawResource(int,%20android.util.TypedValue)>
 pub fn[T : @AndroidUtil.IsTypedValue] Resources::open_raw_resource_typed_value(self : Resources, id : Int, value : T) -> @JavaIo.InputStream {
-  let args = m_resources__open_raw_resource_typed_value.borrow_args(2)
-  args.set_i32(0, id)
-  let held1 = value.as_typed_value().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_resources__open_raw_resource_typed_value.invoke_obj(self.0, args)
-  m_resources__open_raw_resource_typed_value.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_resources__open_raw_resource_typed_value.invoke_obj_i32_obj(self.0, id, value.as_typed_value().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -788,15 +746,7 @@ let m_resources__parse_bundle_extras : @JniRuntime.MemberCell = @JniRuntime.Memb
 /// Parse a series of `android.R.styleable#Extra &lt;extra&gt;` tags from an XML file.
 /// Docs: <https://developer.android.com/reference/android/content/res/Resources#parseBundleExtras(android.content.res.XmlResourceParser,%20android.os.Bundle)>
 pub fn[T0 : IsXmlResourceParser, T1 : @AndroidOs.IsBundle] Resources::parse_bundle_extras(self : Resources, parser : T0, out_bundle : T1) -> Unit raise @JniRuntime.JniError {
-  let args = m_resources__parse_bundle_extras.borrow_args(2)
-  let held0 = parser.as_xml_resource_parser().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = out_bundle.as_bundle().as_jobject()
-  args.set_obj(1, held1)
-  m_resources__parse_bundle_extras.invoke_void(self.0, args)
-  m_resources__parse_bundle_extras.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_resources__parse_bundle_extras.invoke_void_obj_obj(self.0, parser.as_xml_resource_parser().as_jobject(), out_bundle.as_bundle().as_jobject())
   @JniRuntime.check_jni()
 }
 
@@ -846,15 +796,7 @@ let m_resources__update_configuration : @JniRuntime.MemberCell = @JniRuntime.Mem
 /// Store the newly updated configuration.
 /// Docs: <https://developer.android.com/reference/android/content/res/Resources#updateConfiguration(android.content.res.Configuration,%20android.util.DisplayMetrics)>
 pub fn[T0 : IsConfiguration, T1 : @AndroidUtil.IsDisplayMetrics] Resources::update_configuration(self : Resources, config : T0, metrics : T1) -> Unit {
-  let args = m_resources__update_configuration.borrow_args(2)
-  let held0 = config.as_configuration().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = metrics.as_display_metrics().as_jobject()
-  args.set_obj(1, held1)
-  m_resources__update_configuration.invoke_void(self.0, args)
-  m_resources__update_configuration.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_resources__update_configuration.invoke_void_obj_obj(self.0, config.as_configuration().as_jobject(), metrics.as_display_metrics().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] Resources::cast(obj : T) -> Resources? {

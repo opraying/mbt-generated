@@ -453,21 +453,15 @@ let m_app_ops_manager__set_on_op_noted_callback : @JniRuntime.MemberCell = @JniR
 /// Docs: <https://developer.android.com/reference/android/app/AppOpsManager#setOnOpNotedCallback(java.util.concurrent.Executor,%20android.app.AppOpsManager.OnOpNotedCallback)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsAppOpsManager_OnOpNotedCallback] AppOpsManager::set_on_op_noted_callback(self : AppOpsManager, async_executor : T0?, callback : T1?) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(30)
-  let args = m_app_ops_manager__set_on_op_noted_callback.borrow_args(2)
   let held0 = match async_executor {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_executor().as_jobject()
   }
-  args.set_obj(0, held0)
   let held1 = match callback {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_app_ops_manager_on_op_noted_callback().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_app_ops_manager__set_on_op_noted_callback.invoke_void(self.0, args)
-  m_app_ops_manager__set_on_op_noted_callback.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_app_ops_manager__set_on_op_noted_callback.invoke_void_obj_obj(self.0, held0, held1)
 }
 pub fn AppOpsManager::set_on_op_noted_callback_available() -> Bool {
   @JniRuntime.api_available(30)

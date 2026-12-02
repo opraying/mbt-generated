@@ -73,15 +73,7 @@ let m_spatializer__add_on_head_tracker_available_listener : @JniRuntime.MemberCe
 /// Docs: <https://developer.android.com/reference/android/media/Spatializer#addOnHeadTrackerAvailableListener(java.util.concurrent.Executor,%20android.media.Spatializer.OnHeadTrackerAvailableListener)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsSpatializer_OnHeadTrackerAvailableListener] Spatializer::add_on_head_tracker_available_listener(self : Spatializer, executor : T0, listener : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_spatializer__add_on_head_tracker_available_listener.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = listener.as_spatializer_on_head_tracker_available_listener().as_jobject()
-  args.set_obj(1, held1)
-  m_spatializer__add_on_head_tracker_available_listener.invoke_void(self.0, args)
-  m_spatializer__add_on_head_tracker_available_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_spatializer__add_on_head_tracker_available_listener.invoke_void_obj_obj(self.0, executor.as_executor().as_jobject(), listener.as_spatializer_on_head_tracker_available_listener().as_jobject())
 }
 pub fn Spatializer::add_on_head_tracker_available_listener_available() -> Bool {
   @JniRuntime.api_available(33)
@@ -93,15 +85,7 @@ let m_spatializer__add_on_spatializer_state_changed_listener : @JniRuntime.Membe
 /// Docs: <https://developer.android.com/reference/android/media/Spatializer#addOnSpatializerStateChangedListener(java.util.concurrent.Executor,%20android.media.Spatializer.OnSpatializerStateChangedListener)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsSpatializer_OnSpatializerStateChangedListener] Spatializer::add_on_spatializer_state_changed_listener(self : Spatializer, executor : T0, listener : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(32)
-  let args = m_spatializer__add_on_spatializer_state_changed_listener.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = listener.as_spatializer_on_spatializer_state_changed_listener().as_jobject()
-  args.set_obj(1, held1)
-  m_spatializer__add_on_spatializer_state_changed_listener.invoke_void(self.0, args)
-  m_spatializer__add_on_spatializer_state_changed_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_spatializer__add_on_spatializer_state_changed_listener.invoke_void_obj_obj(self.0, executor.as_executor().as_jobject(), listener.as_spatializer_on_spatializer_state_changed_listener().as_jobject())
 }
 pub fn Spatializer::add_on_spatializer_state_changed_listener_available() -> Bool {
   @JniRuntime.api_available(32)

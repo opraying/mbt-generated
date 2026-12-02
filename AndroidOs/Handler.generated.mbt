@@ -342,16 +342,11 @@ let m_handler__obtain_message_int_object : @JniRuntime.MemberCell = @JniRuntime.
 /// Same as `#obtainMessage()`, except that it also sets the what and obj members of the returned Message.
 /// Docs: <https://developer.android.com/reference/android/os/Handler#obtainMessage(int,%20java.lang.Object)>
 pub fn[T : @JavaLang.IsObject] Handler::obtain_message_int_object(self : Handler, what : Int, obj : T?) -> Message {
-  let args = m_handler__obtain_message_int_object.borrow_args(2)
-  args.set_i32(0, what)
   let held1 = match obj {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_object().as_jobject()
   }
-  args.set_obj(1, held1)
-  let value = m_handler__obtain_message_int_object.invoke_obj(self.0, args)
-  m_handler__obtain_message_int_object.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_handler__obtain_message_int_object.invoke_obj_i32_obj(self.0, what, held1)
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -472,18 +467,11 @@ let m_handler__remove_callbacks_object : @JniRuntime.MemberCell = @JniRuntime.Me
 /// Remove any pending posts of Runnable r with Object token that are in the message queue.
 /// Docs: <https://developer.android.com/reference/android/os/Handler#removeCallbacks(java.lang.Runnable,%20java.lang.Object)>
 pub fn[T0 : @JavaLang.IsRunnable, T1 : @JavaLang.IsObject] Handler::remove_callbacks_object(self : Handler, r : T0, token : T1?) -> Unit {
-  let args = m_handler__remove_callbacks_object.borrow_args(2)
-  let held0 = r.as_runnable().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match token {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_object().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_handler__remove_callbacks_object.invoke_void(self.0, args)
-  m_handler__remove_callbacks_object.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_handler__remove_callbacks_object.invoke_void_obj_obj(self.0, r.as_runnable().as_jobject(), held1)
 }
 
 let m_handler__remove_messages : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/os/Handler", b"removeMessages", b"(I)V", false)
@@ -497,16 +485,11 @@ let m_handler__remove_messages_object : @JniRuntime.MemberCell = @JniRuntime.Mem
 /// Remove any pending posts of messages with code 'what' and whose obj is 'object' that are in the message queue.
 /// Docs: <https://developer.android.com/reference/android/os/Handler#removeMessages(int,%20java.lang.Object)>
 pub fn[T : @JavaLang.IsObject] Handler::remove_messages_object(self : Handler, what : Int, object : T?) -> Unit {
-  let args = m_handler__remove_messages_object.borrow_args(2)
-  args.set_i32(0, what)
   let held1 = match object {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_object().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_handler__remove_messages_object.invoke_void(self.0, args)
-  m_handler__remove_messages_object.release_args()
-  @JniRuntime.keepalive(held1)
+  m_handler__remove_messages_object.invoke_void_i32_obj(self.0, what, held1)
 }
 
 let m_handler__send_empty_message : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/os/Handler", b"sendEmptyMessage", b"(I)Z", false)

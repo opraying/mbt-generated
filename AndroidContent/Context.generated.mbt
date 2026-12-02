@@ -736,13 +736,7 @@ let m_context__check_calling_or_self_uri_permission : @JniRuntime.MemberCell = @
 /// Determine whether the calling process of an IPC or you has been granted permission to access a specific URI.
 /// Docs: <https://developer.android.com/reference/android/content/Context#checkCallingOrSelfUriPermission(android.net.Uri,%20int)>
 pub fn[T : @AndroidNet.IsUri] Context::check_calling_or_self_uri_permission(self : Context, uri : T, mode_flags : Int) -> Int {
-  let args = m_context__check_calling_or_self_uri_permission.borrow_args(2)
-  let held0 = uri.as_uri().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, mode_flags)
-  let value = m_context__check_calling_or_self_uri_permission.invoke_i32(self.0, args)
-  m_context__check_calling_or_self_uri_permission.release_args()
-  @JniRuntime.keepalive(held0)
+  let value = m_context__check_calling_or_self_uri_permission.invoke_i32_obj_i32(self.0, uri.as_uri().as_jobject(), mode_flags)
   value
 }
 
@@ -788,13 +782,7 @@ let m_context__check_calling_uri_permission : @JniRuntime.MemberCell = @JniRunti
 /// Determine whether the calling process and uid has been granted permission to access a specific URI.
 /// Docs: <https://developer.android.com/reference/android/content/Context#checkCallingUriPermission(android.net.Uri,%20int)>
 pub fn[T : @AndroidNet.IsUri] Context::check_calling_uri_permission(self : Context, uri : T, mode_flags : Int) -> Int {
-  let args = m_context__check_calling_uri_permission.borrow_args(2)
-  let held0 = uri.as_uri().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, mode_flags)
-  let value = m_context__check_calling_uri_permission.invoke_i32(self.0, args)
-  m_context__check_calling_uri_permission.release_args()
-  @JniRuntime.keepalive(held0)
+  let value = m_context__check_calling_uri_permission.invoke_i32_obj_i32(self.0, uri.as_uri().as_jobject(), mode_flags)
   value
 }
 
@@ -1116,16 +1104,11 @@ let m_context__create_window_context : @JniRuntime.MemberCell = @JniRuntime.Memb
 /// Docs: <https://developer.android.com/reference/android/content/Context#createWindowContext(int,%20android.os.Bundle)>
 pub fn[T : @AndroidOs.IsBundle] Context::create_window_context(self : Context, type_ : Int, options : T?) -> Context raise @JniRuntime.JniError {
   @JniRuntime.require_api(30)
-  let args = m_context__create_window_context.borrow_args(2)
-  args.set_i32(0, type_)
   let held1 = match options {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_bundle().as_jobject()
   }
-  args.set_obj(1, held1)
-  let value = m_context__create_window_context.invoke_obj(self.0, args)
-  m_context__create_window_context.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_context__create_window_context.invoke_obj_i32_obj(self.0, type_, held1)
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -1804,18 +1787,11 @@ let m_context__obtain_styled_attributes_attribute_set_array_int : @JniRuntime.Me
 /// Retrieve styled attribute information in this Context's theme.
 /// Docs: <https://developer.android.com/reference/android/content/Context#obtainStyledAttributes(android.util.AttributeSet,%20int[])>
 pub fn[T : @AndroidUtil.IsAttributeSet] Context::obtain_styled_attributes_attribute_set_array_int(self : Context, set : T?, attrs : @JniRuntime.JIntArray) -> @AndroidContentRes.TypedArray {
-  let args = m_context__obtain_styled_attributes_attribute_set_array_int.borrow_args(2)
   let held0 = match set {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_attribute_set().as_jobject()
   }
-  args.set_obj(0, held0)
-  let held1 = attrs.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_context__obtain_styled_attributes_attribute_set_array_int.invoke_obj(self.0, args)
-  m_context__obtain_styled_attributes_attribute_set_array_int.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_context__obtain_styled_attributes_attribute_set_array_int.invoke_obj_obj_obj(self.0, held0, attrs.as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -1856,13 +1832,7 @@ let m_context__obtain_styled_attributes_int_array_int : @JniRuntime.MemberCell =
 /// Retrieve styled attribute information in this Context's theme.
 /// Docs: <https://developer.android.com/reference/android/content/Context#obtainStyledAttributes(int,%20int[])>
 pub fn Context::obtain_styled_attributes_int_array_int(self : Context, resid : Int, attrs : @JniRuntime.JIntArray) -> @AndroidContentRes.TypedArray {
-  let args = m_context__obtain_styled_attributes_int_array_int.borrow_args(2)
-  args.set_i32(0, resid)
-  let held1 = attrs.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_context__obtain_styled_attributes_int_array_int.invoke_obj(self.0, args)
-  m_context__obtain_styled_attributes_int_array_int.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_context__obtain_styled_attributes_int_array_int.invoke_obj_i32_obj(self.0, resid, attrs.as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -2051,15 +2021,7 @@ let m_context__register_device_id_change_listener : @JniRuntime.MemberCell = @Jn
 /// Docs: <https://developer.android.com/reference/android/content/Context#registerDeviceIdChangeListener(java.util.concurrent.Executor,%20java.util.function.IntConsumer)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : @JavaUtilFunction.IsIntConsumer] Context::register_device_id_change_listener(self : Context, executor : T0, listener : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(34)
-  let args = m_context__register_device_id_change_listener.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = listener.as_int_consumer().as_jobject()
-  args.set_obj(1, held1)
-  m_context__register_device_id_change_listener.invoke_void(self.0, args)
-  m_context__register_device_id_change_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_context__register_device_id_change_listener.invoke_void_obj_obj(self.0, executor.as_executor().as_jobject(), listener.as_int_consumer().as_jobject())
 }
 pub fn Context::register_device_id_change_listener_available() -> Bool {
   @JniRuntime.api_available(34)
@@ -2069,18 +2031,11 @@ let m_context__register_receiver : @JniRuntime.MemberCell = @JniRuntime.MemberCe
 /// Register a BroadcastReceiver to be run in the main activity thread.
 /// Docs: <https://developer.android.com/reference/android/content/Context#registerReceiver(android.content.BroadcastReceiver,%20android.content.IntentFilter)>
 pub fn[T0 : IsBroadcastReceiver, T1 : IsIntentFilter] Context::register_receiver(self : Context, receiver : T0?, filter : T1) -> Intent? {
-  let args = m_context__register_receiver.borrow_args(2)
   let held0 = match receiver {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_broadcast_receiver().as_jobject()
   }
-  args.set_obj(0, held0)
-  let held1 = filter.as_intent_filter().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_context__register_receiver.invoke_obj(self.0, args)
-  m_context__register_receiver.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_context__register_receiver.invoke_obj_obj_obj(self.0, held0, filter.as_intent_filter().as_jobject())
   match value {
     None => None
     Some(obj) => Some(Intent::from_jobject(obj))
@@ -2176,15 +2131,7 @@ let m_context__remove_sticky_broadcast_as_user : @JniRuntime.MemberCell = @JniRu
 /// Version of `#removeStickyBroadcast(Intent)` that allows you to specify the user the broadcast will be sent to.
 /// Docs: <https://developer.android.com/reference/android/content/Context#removeStickyBroadcastAsUser(android.content.Intent,%20android.os.UserHandle)>
 pub fn[T0 : IsIntent, T1 : @AndroidOs.IsUserHandle] Context::remove_sticky_broadcast_as_user(self : Context, intent : T0, user : T1) -> Unit {
-  let args = m_context__remove_sticky_broadcast_as_user.borrow_args(2)
-  let held0 = intent.as_intent().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = user.as_user_handle().as_jobject()
-  args.set_obj(1, held1)
-  m_context__remove_sticky_broadcast_as_user.invoke_void(self.0, args)
-  m_context__remove_sticky_broadcast_as_user.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_context__remove_sticky_broadcast_as_user.invoke_void_obj_obj(self.0, intent.as_intent().as_jobject(), user.as_user_handle().as_jobject())
 }
 
 let m_context__resources : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/Context", b"getResources", b"()Landroid/content/res/Resources;", false)
@@ -2234,13 +2181,7 @@ let m_context__revoke_uri_permission : @JniRuntime.MemberCell = @JniRuntime.Memb
 /// Remove all permissions to access a particular content provider Uri that were previously added with `#grantUriPermission` or any other mechanism.
 /// Docs: <https://developer.android.com/reference/android/content/Context#revokeUriPermission(android.net.Uri,%20int)>
 pub fn[T : @AndroidNet.IsUri] Context::revoke_uri_permission(self : Context, uri : T, mode_flags : Int) -> Unit {
-  let args = m_context__revoke_uri_permission.borrow_args(2)
-  let held0 = uri.as_uri().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, mode_flags)
-  m_context__revoke_uri_permission.invoke_void(self.0, args)
-  m_context__revoke_uri_permission.release_args()
-  @JniRuntime.keepalive(held0)
+  m_context__revoke_uri_permission.invoke_void_obj_i32(self.0, uri.as_uri().as_jobject(), mode_flags)
 }
 
 let m_context__revoke_uri_permission_string_uri_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/Context", b"revokeUriPermission", b"(Ljava/lang/String;Landroid/net/Uri;I)V", false)
@@ -2269,15 +2210,7 @@ let m_context__send_broadcast_as_user : @JniRuntime.MemberCell = @JniRuntime.Mem
 /// Version of `#sendBroadcast(Intent)` that allows you to specify the user the broadcast will be sent to.
 /// Docs: <https://developer.android.com/reference/android/content/Context#sendBroadcastAsUser(android.content.Intent,%20android.os.UserHandle)>
 pub fn[T0 : IsIntent, T1 : @AndroidOs.IsUserHandle] Context::send_broadcast_as_user(self : Context, intent : T0, user : T1) -> Unit {
-  let args = m_context__send_broadcast_as_user.borrow_args(2)
-  let held0 = intent.as_intent().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = user.as_user_handle().as_jobject()
-  args.set_obj(1, held1)
-  m_context__send_broadcast_as_user.invoke_void(self.0, args)
-  m_context__send_broadcast_as_user.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_context__send_broadcast_as_user.invoke_void_obj_obj(self.0, intent.as_intent().as_jobject(), user.as_user_handle().as_jobject())
 }
 
 let m_context__send_broadcast_as_user_string : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/Context", b"sendBroadcastAsUser", b"(Landroid/content/Intent;Landroid/os/UserHandle;Ljava/lang/String;)V", false)
@@ -2342,15 +2275,7 @@ let m_context__send_broadcast_with_multiple_permissions : @JniRuntime.MemberCell
 /// Docs: <https://developer.android.com/reference/android/content/Context#sendBroadcastWithMultiplePermissions(android.content.Intent,%20java.lang.String[])>
 pub fn[T : IsIntent] Context::send_broadcast_with_multiple_permissions(self : Context, intent : T, receiver_permissions : @JniRuntime.JObjectArray[@JavaLang.JString]) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(30)
-  let args = m_context__send_broadcast_with_multiple_permissions.borrow_args(2)
-  let held0 = intent.as_intent().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = receiver_permissions.as_jobject()
-  args.set_obj(1, held1)
-  m_context__send_broadcast_with_multiple_permissions.invoke_void(self.0, args)
-  m_context__send_broadcast_with_multiple_permissions.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_context__send_broadcast_with_multiple_permissions.invoke_void_obj_obj(self.0, intent.as_intent().as_jobject(), receiver_permissions.as_jobject())
 }
 pub fn Context::send_broadcast_with_multiple_permissions_available() -> Bool {
   @JniRuntime.api_available(30)
@@ -2559,15 +2484,7 @@ let m_context__send_sticky_broadcast_as_user : @JniRuntime.MemberCell = @JniRunt
 /// Version of `#sendStickyBroadcast(Intent)` that allows you to specify the user the broadcast will be sent to.
 /// Docs: <https://developer.android.com/reference/android/content/Context#sendStickyBroadcastAsUser(android.content.Intent,%20android.os.UserHandle)>
 pub fn[T0 : IsIntent, T1 : @AndroidOs.IsUserHandle] Context::send_sticky_broadcast_as_user(self : Context, intent : T0, user : T1) -> Unit {
-  let args = m_context__send_sticky_broadcast_as_user.borrow_args(2)
-  let held0 = intent.as_intent().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = user.as_user_handle().as_jobject()
-  args.set_obj(1, held1)
-  m_context__send_sticky_broadcast_as_user.invoke_void(self.0, args)
-  m_context__send_sticky_broadcast_as_user.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_context__send_sticky_broadcast_as_user.invoke_void_obj_obj(self.0, intent.as_intent().as_jobject(), user.as_user_handle().as_jobject())
 }
 
 let m_context__send_sticky_broadcast_bundle : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/Context", b"sendStickyBroadcast", b"(Landroid/content/Intent;Landroid/os/Bundle;)V", false)
@@ -2576,18 +2493,11 @@ let m_context__send_sticky_broadcast_bundle : @JniRuntime.MemberCell = @JniRunti
 /// Docs: <https://developer.android.com/reference/android/content/Context#sendStickyBroadcast(android.content.Intent,%20android.os.Bundle)>
 pub fn[T0 : IsIntent, T1 : @AndroidOs.IsBundle] Context::send_sticky_broadcast_bundle(self : Context, intent : T0, options : T1?) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(31)
-  let args = m_context__send_sticky_broadcast_bundle.borrow_args(2)
-  let held0 = intent.as_intent().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match options {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_bundle().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_context__send_sticky_broadcast_bundle.invoke_void(self.0, args)
-  m_context__send_sticky_broadcast_bundle.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_context__send_sticky_broadcast_bundle.invoke_void_obj_obj(self.0, intent.as_intent().as_jobject(), held1)
 }
 pub fn Context::send_sticky_broadcast_bundle_available() -> Bool {
   @JniRuntime.api_available(31)
@@ -2688,15 +2598,7 @@ let m_context__start_activities_bundle : @JniRuntime.MemberCell = @JniRuntime.Me
 /// Launch multiple new activities.
 /// Docs: <https://developer.android.com/reference/android/content/Context#startActivities(android.content.Intent[],%20android.os.Bundle)>
 pub fn[T : @AndroidOs.IsBundle] Context::start_activities_bundle(self : Context, intents : @JniRuntime.JObjectArray[Intent], options : T) -> Unit {
-  let args = m_context__start_activities_bundle.borrow_args(2)
-  let held0 = intents.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = options.as_bundle().as_jobject()
-  args.set_obj(1, held1)
-  m_context__start_activities_bundle.invoke_void(self.0, args)
-  m_context__start_activities_bundle.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_context__start_activities_bundle.invoke_void_obj_obj(self.0, intents.as_jobject(), options.as_bundle().as_jobject())
 }
 
 let m_context__start_activity : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/Context", b"startActivity", b"(Landroid/content/Intent;)V", false)
@@ -2710,18 +2612,11 @@ let m_context__start_activity_bundle : @JniRuntime.MemberCell = @JniRuntime.Memb
 /// Launch a new activity.
 /// Docs: <https://developer.android.com/reference/android/content/Context#startActivity(android.content.Intent,%20android.os.Bundle)>
 pub fn[T0 : IsIntent, T1 : @AndroidOs.IsBundle] Context::start_activity_bundle(self : Context, intent : T0, options : T1?) -> Unit {
-  let args = m_context__start_activity_bundle.borrow_args(2)
-  let held0 = intent.as_intent().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match options {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_bundle().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_context__start_activity_bundle.invoke_void(self.0, args)
-  m_context__start_activity_bundle.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_context__start_activity_bundle.invoke_void_obj_obj(self.0, intent.as_intent().as_jobject(), held1)
 }
 
 let m_context__start_foreground_service : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/Context", b"startForegroundService", b"(Landroid/content/Intent;)Landroid/content/ComponentName;", false)
@@ -2878,14 +2773,7 @@ let m_context__update_service_group : @JniRuntime.MemberCell = @JniRuntime.Membe
 /// Docs: <https://developer.android.com/reference/android/content/Context#updateServiceGroup(android.content.ServiceConnection,%20int,%20int)>
 pub fn[T : IsServiceConnection] Context::update_service_group(self : Context, conn : T, group : Int, importance : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_context__update_service_group.borrow_args(3)
-  let held0 = conn.as_service_connection().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, group)
-  args.set_i32(2, importance)
-  m_context__update_service_group.invoke_void(self.0, args)
-  m_context__update_service_group.release_args()
-  @JniRuntime.keepalive(held0)
+  m_context__update_service_group.invoke_void_obj_i32_i32(self.0, conn.as_service_connection().as_jobject(), group, importance)
 }
 pub fn Context::update_service_group_available() -> Bool {
   @JniRuntime.api_available(29)

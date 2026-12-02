@@ -364,23 +364,13 @@ let m_dialog_fragment__set_style : @JniRuntime.MemberCell = @JniRuntime.MemberCe
 /// Call to customize the basic appearance and behavior of the fragment's dialog.
 /// Docs: <https://developer.android.com/reference/androidx/fragment/app/DialogFragment#setStyle(int,%20int)>
 pub fn DialogFragment::set_style(self : DialogFragment, style : Int, theme : Int) -> Unit {
-  let args = m_dialog_fragment__set_style.borrow_args(2)
-  args.set_i32(0, style)
-  args.set_i32(1, theme)
-  m_dialog_fragment__set_style.invoke_void(self.0, args)
-  m_dialog_fragment__set_style.release_args()
+  m_dialog_fragment__set_style.invoke_void_i32_i32(self.0, style, theme)
 }
 
 let m_dialog_fragment__setup_dialog : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/fragment/app/DialogFragment", b"setupDialog", b"(Landroid/app/Dialog;I)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/fragment/app/DialogFragment#setupDialog(android.app.Dialog,%20int)>
 pub fn[T : @AndroidApp.IsDialog] DialogFragment::setup_dialog(self : DialogFragment, dialog : T, style : Int) -> Unit {
-  let args = m_dialog_fragment__setup_dialog.borrow_args(2)
-  let held0 = dialog.as_dialog().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, style)
-  m_dialog_fragment__setup_dialog.invoke_void(self.0, args)
-  m_dialog_fragment__setup_dialog.release_args()
-  @JniRuntime.keepalive(held0)
+  m_dialog_fragment__setup_dialog.invoke_void_obj_i32(self.0, dialog.as_dialog().as_jobject(), style)
 }
 
 let m_dialog_fragment__show : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/fragment/app/DialogFragment", b"show", b"(Landroidx/fragment/app/FragmentManager;Ljava/lang/String;)V", false)

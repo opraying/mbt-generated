@@ -127,15 +127,7 @@ let m_accessibility_manager__add_accessibility_services_state_change_listener_ex
 /// Docs: <https://developer.android.com/reference/android/view/accessibility/AccessibilityManager#addAccessibilityServicesStateChangeListener(java.util.concurrent.Executor,%20android.view.accessibility.AccessibilityManager.AccessibilityServicesStateChangeListener)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsAccessibilityManager_AccessibilityServicesStateChangeListener] AccessibilityManager::add_accessibility_services_state_change_listener_executor_accessibility_services_state_change_listener(self : AccessibilityManager, executor : T0, listener : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_accessibility_manager__add_accessibility_services_state_change_listener_executor_accessibility_services_state_change_listener.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = listener.as_accessibility_manager_accessibility_services_state_change_listener().as_jobject()
-  args.set_obj(1, held1)
-  m_accessibility_manager__add_accessibility_services_state_change_listener_executor_accessibility_services_state_change_listener.invoke_void(self.0, args)
-  m_accessibility_manager__add_accessibility_services_state_change_listener_executor_accessibility_services_state_change_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_accessibility_manager__add_accessibility_services_state_change_listener_executor_accessibility_services_state_change_listener.invoke_void_obj_obj(self.0, executor.as_executor().as_jobject(), listener.as_accessibility_manager_accessibility_services_state_change_listener().as_jobject())
 }
 pub fn AccessibilityManager::add_accessibility_services_state_change_listener_executor_accessibility_services_state_change_listener_available() -> Bool {
   @JniRuntime.api_available(33)
@@ -151,18 +143,11 @@ pub fn[T : IsAccessibilityManager_AccessibilityStateChangeListener] Accessibilit
 let m_accessibility_manager__add_accessibility_state_change_listener_handler : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/accessibility/AccessibilityManager", b"addAccessibilityStateChangeListener", b"(Landroid/view/accessibility/AccessibilityManager$AccessibilityStateChangeListener;Landroid/os/Handler;)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/accessibility/AccessibilityManager#addAccessibilityStateChangeListener(android.view.accessibility.AccessibilityManager.AccessibilityStateChangeListener,%20android.os.Handler)>
 pub fn[T0 : IsAccessibilityManager_AccessibilityStateChangeListener, T1 : @AndroidOs.IsHandler] AccessibilityManager::add_accessibility_state_change_listener_handler(self : AccessibilityManager, listener : T0, handler : T1?) -> Unit {
-  let args = m_accessibility_manager__add_accessibility_state_change_listener_handler.borrow_args(2)
-  let held0 = listener.as_accessibility_manager_accessibility_state_change_listener().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match handler {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_handler().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_accessibility_manager__add_accessibility_state_change_listener_handler.invoke_void(self.0, args)
-  m_accessibility_manager__add_accessibility_state_change_listener_handler.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_accessibility_manager__add_accessibility_state_change_listener_handler.invoke_void_obj_obj(self.0, listener.as_accessibility_manager_accessibility_state_change_listener().as_jobject(), held1)
 }
 
 let m_accessibility_manager__add_audio_description_requested_change_listener : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/accessibility/AccessibilityManager", b"addAudioDescriptionRequestedChangeListener", b"(Ljava/util/concurrent/Executor;Landroid/view/accessibility/AccessibilityManager$AudioDescriptionRequestedChangeListener;)V", false)
@@ -170,15 +155,7 @@ let m_accessibility_manager__add_audio_description_requested_change_listener : @
 /// Docs: <https://developer.android.com/reference/android/view/accessibility/AccessibilityManager#addAudioDescriptionRequestedChangeListener(java.util.concurrent.Executor,%20android.view.accessibility.AccessibilityManager.AudioDescriptionRequestedChangeListener)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsAccessibilityManager_AudioDescriptionRequestedChangeListener] AccessibilityManager::add_audio_description_requested_change_listener(self : AccessibilityManager, executor : T0, listener : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_accessibility_manager__add_audio_description_requested_change_listener.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = listener.as_accessibility_manager_audio_description_requested_change_listener().as_jobject()
-  args.set_obj(1, held1)
-  m_accessibility_manager__add_audio_description_requested_change_listener.invoke_void(self.0, args)
-  m_accessibility_manager__add_audio_description_requested_change_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_accessibility_manager__add_audio_description_requested_change_listener.invoke_void_obj_obj(self.0, executor.as_executor().as_jobject(), listener.as_accessibility_manager_audio_description_requested_change_listener().as_jobject())
 }
 pub fn AccessibilityManager::add_audio_description_requested_change_listener_available() -> Bool {
   @JniRuntime.api_available(33)
@@ -194,18 +171,11 @@ pub fn[T : IsAccessibilityManager_TouchExplorationStateChangeListener] Accessibi
 let m_accessibility_manager__add_touch_exploration_state_change_listener_handler : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/accessibility/AccessibilityManager", b"addTouchExplorationStateChangeListener", b"(Landroid/view/accessibility/AccessibilityManager$TouchExplorationStateChangeListener;Landroid/os/Handler;)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/accessibility/AccessibilityManager#addTouchExplorationStateChangeListener(android.view.accessibility.AccessibilityManager.TouchExplorationStateChangeListener,%20android.os.Handler)>
 pub fn[T0 : IsAccessibilityManager_TouchExplorationStateChangeListener, T1 : @AndroidOs.IsHandler] AccessibilityManager::add_touch_exploration_state_change_listener_handler(self : AccessibilityManager, listener : T0, handler : T1?) -> Unit {
-  let args = m_accessibility_manager__add_touch_exploration_state_change_listener_handler.borrow_args(2)
-  let held0 = listener.as_accessibility_manager_touch_exploration_state_change_listener().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match handler {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_handler().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_accessibility_manager__add_touch_exploration_state_change_listener_handler.invoke_void(self.0, args)
-  m_accessibility_manager__add_touch_exploration_state_change_listener_handler.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_accessibility_manager__add_touch_exploration_state_change_listener_handler.invoke_void_obj_obj(self.0, listener.as_accessibility_manager_touch_exploration_state_change_listener().as_jobject(), held1)
 }
 
 let m_accessibility_manager__get_enabled_accessibility_service_list : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/accessibility/AccessibilityManager", b"getEnabledAccessibilityServiceList", b"(I)Ljava/util/List;", false)
@@ -224,11 +194,7 @@ let m_accessibility_manager__get_recommended_timeout_millis : @JniRuntime.Member
 /// Docs: <https://developer.android.com/reference/android/view/accessibility/AccessibilityManager#getRecommendedTimeoutMillis(int,%20int)>
 pub fn AccessibilityManager::get_recommended_timeout_millis(self : AccessibilityManager, original_timeout : Int, ui_content_flags : Int) -> Int raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_accessibility_manager__get_recommended_timeout_millis.borrow_args(2)
-  args.set_i32(0, original_timeout)
-  args.set_i32(1, ui_content_flags)
-  let value = m_accessibility_manager__get_recommended_timeout_millis.invoke_i32(self.0, args)
-  m_accessibility_manager__get_recommended_timeout_millis.release_args()
+  let value = m_accessibility_manager__get_recommended_timeout_millis.invoke_i32_i32_i32(self.0, original_timeout, ui_content_flags)
   value
 }
 pub fn AccessibilityManager::get_recommended_timeout_millis_available() -> Bool {

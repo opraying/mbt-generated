@@ -137,13 +137,7 @@ let m_nested_scrolling_parent2__on_stop_nested_scroll_int : @JniRuntime.MemberCe
 /// React to a nested scroll operation ending.
 /// Docs: <https://developer.android.com/reference/androidx/core/view/NestedScrollingParent2#onStopNestedScroll(android.view.View,%20int)>
 pub fn[T : @AndroidView.IsView] NestedScrollingParent2::on_stop_nested_scroll_int(self : NestedScrollingParent2, target : T, type_ : Int) -> Unit {
-  let args = m_nested_scrolling_parent2__on_stop_nested_scroll_int.borrow_args(2)
-  let held0 = target.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, type_)
-  m_nested_scrolling_parent2__on_stop_nested_scroll_int.invoke_void(self.0, args)
-  m_nested_scrolling_parent2__on_stop_nested_scroll_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_nested_scrolling_parent2__on_stop_nested_scroll_int.invoke_void_obj_i32(self.0, target.as_view().as_jobject(), type_)
 }
 
 pub fn[T : @JniRuntime.JavaObject] NestedScrollingParent2::cast(obj : T) -> NestedScrollingParent2? {

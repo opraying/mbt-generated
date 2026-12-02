@@ -121,11 +121,7 @@ pub fn[T : @JavaLang.ToCharSequence] AlteredCharSequence::make(source : T, sub :
 let m_altered_char_sequence__sub_sequence : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/text/AlteredCharSequence", b"subSequence", b"(II)Ljava/lang/CharSequence;", false)
 /// Docs: <https://developer.android.com/reference/android/text/AlteredCharSequence#subSequence(int,%20int)>
 pub fn AlteredCharSequence::sub_sequence(self : AlteredCharSequence, start : Int, end : Int) -> @JavaLang.CharSequence? {
-  let args = m_altered_char_sequence__sub_sequence.borrow_args(2)
-  args.set_i32(0, start)
-  args.set_i32(1, end)
-  let value = m_altered_char_sequence__sub_sequence.invoke_obj(self.0, args)
-  m_altered_char_sequence__sub_sequence.release_args()
+  let value = m_altered_char_sequence__sub_sequence.invoke_obj_i32_i32(self.0, start, end)
   match value {
     None => None
     Some(obj) => Some(@JavaLang.CharSequence::from_jobject(obj))

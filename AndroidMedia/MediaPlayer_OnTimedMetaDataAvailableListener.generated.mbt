@@ -61,15 +61,7 @@ let m_media_player_on_timed_meta_data_available_listener__on_timed_meta_data_ava
 /// Called to indicate avaliable timed metadata
 /// Docs: <https://developer.android.com/reference/android/media/MediaPlayer.OnTimedMetaDataAvailableListener#onTimedMetaDataAvailable(android.media.MediaPlayer,%20android.media.TimedMetaData)>
 pub fn[T0 : IsMediaPlayer, T1 : IsTimedMetaData] MediaPlayer_OnTimedMetaDataAvailableListener::on_timed_meta_data_available(self : MediaPlayer_OnTimedMetaDataAvailableListener, mp : T0, data : T1) -> Unit {
-  let args = m_media_player_on_timed_meta_data_available_listener__on_timed_meta_data_available.borrow_args(2)
-  let held0 = mp.as_media_player().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = data.as_timed_meta_data().as_jobject()
-  args.set_obj(1, held1)
-  m_media_player_on_timed_meta_data_available_listener__on_timed_meta_data_available.invoke_void(self.0, args)
-  m_media_player_on_timed_meta_data_available_listener__on_timed_meta_data_available.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_player_on_timed_meta_data_available_listener__on_timed_meta_data_available.invoke_void_obj_obj(self.0, mp.as_media_player().as_jobject(), data.as_timed_meta_data().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] MediaPlayer_OnTimedMetaDataAvailableListener::cast(obj : T) -> MediaPlayer_OnTimedMetaDataAvailableListener? {

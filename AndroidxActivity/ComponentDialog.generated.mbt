@@ -113,18 +113,11 @@ pub extend ComponentDialog with @JavaLang.IsObject::{as_object}
 let m_component_dialog__add_content_view : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/activity/ComponentDialog", b"addContentView", b"(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/activity/ComponentDialog#addContentView(android.view.View,%20android.view.ViewGroup.LayoutParams)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsViewGroup_LayoutParams] ComponentDialog::add_content_view(self : ComponentDialog, view : T0, params : T1?) -> Unit {
-  let args = m_component_dialog__add_content_view.borrow_args(2)
-  let held0 = view.as_view().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match params {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_view_group_layout_params().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_component_dialog__add_content_view.invoke_void(self.0, args)
-  m_component_dialog__add_content_view.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_component_dialog__add_content_view.invoke_void_obj_obj(self.0, view.as_view().as_jobject(), held1)
 }
 
 let m_component_dialog__initialize_view_tree_owners : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/activity/ComponentDialog", b"initializeViewTreeOwners", b"()V", false)
@@ -273,18 +266,11 @@ pub fn ComponentDialog::set_content_view_int(self : ComponentDialog, layout_res_
 let m_component_dialog__set_content_view_layout_params : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/activity/ComponentDialog", b"setContentView", b"(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/activity/ComponentDialog#setContentView(android.view.View,%20android.view.ViewGroup.LayoutParams)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsViewGroup_LayoutParams] ComponentDialog::set_content_view_layout_params(self : ComponentDialog, view : T0, params : T1?) -> Unit {
-  let args = m_component_dialog__set_content_view_layout_params.borrow_args(2)
-  let held0 = view.as_view().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match params {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_view_group_layout_params().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_component_dialog__set_content_view_layout_params.invoke_void(self.0, args)
-  m_component_dialog__set_content_view_layout_params.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_component_dialog__set_content_view_layout_params.invoke_void_obj_obj(self.0, view.as_view().as_jobject(), held1)
 }
 
 pub fn[T : @JniRuntime.JavaObject] ComponentDialog::cast(obj : T) -> ComponentDialog? {

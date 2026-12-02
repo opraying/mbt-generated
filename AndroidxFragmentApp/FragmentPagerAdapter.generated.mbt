@@ -183,15 +183,7 @@ pub fn[T : IsFragmentManager] FragmentPagerAdapter::new_int(fm : T, behavior : I
 let m_fragment_pager_adapter__restore_state : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/fragment/app/FragmentPagerAdapter", b"restoreState", b"(Landroid/os/Parcelable;Ljava/lang/ClassLoader;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/fragment/app/FragmentPagerAdapter#restoreState(android.os.Parcelable,%20java.lang.ClassLoader)>
 pub fn[T0 : @AndroidOs.IsParcelable, T1 : @JavaLang.IsClassLoader] FragmentPagerAdapter::restore_state(self : FragmentPagerAdapter, state : T0, loader : T1) -> Unit {
-  let args = m_fragment_pager_adapter__restore_state.borrow_args(2)
-  let held0 = state.as_parcelable().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = loader.as_class_loader().as_jobject()
-  args.set_obj(1, held1)
-  m_fragment_pager_adapter__restore_state.invoke_void(self.0, args)
-  m_fragment_pager_adapter__restore_state.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_fragment_pager_adapter__restore_state.invoke_void_obj_obj(self.0, state.as_parcelable().as_jobject(), loader.as_class_loader().as_jobject())
 }
 
 let m_fragment_pager_adapter__save_state : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/fragment/app/FragmentPagerAdapter", b"saveState", b"()Landroid/os/Parcelable;", false)

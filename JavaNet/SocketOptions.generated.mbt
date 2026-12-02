@@ -115,13 +115,7 @@ pub fn SocketOptions::get_option(self : SocketOptions, arg0 : Int) -> @JavaLang.
 let m_socket_options__set_option : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/net/SocketOptions", b"setOption", b"(ILjava/lang/Object;)V", false)
 /// Docs: <https://developer.android.com/reference/java/net/SocketOptions#setOption(int,%20java.lang.Object)>
 pub fn[T : @JavaLang.IsObject] SocketOptions::set_option(self : SocketOptions, arg0 : Int, arg1 : T) -> Unit raise @JniRuntime.JniError {
-  let args = m_socket_options__set_option.borrow_args(2)
-  args.set_i32(0, arg0)
-  let held1 = arg1.as_object().as_jobject()
-  args.set_obj(1, held1)
-  m_socket_options__set_option.invoke_void(self.0, args)
-  m_socket_options__set_option.release_args()
-  @JniRuntime.keepalive(held1)
+  m_socket_options__set_option.invoke_void_i32_obj(self.0, arg0, arg1.as_object().as_jobject())
   @JniRuntime.check_jni()
 }
 

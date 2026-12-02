@@ -69,15 +69,7 @@ let m_parcelable_class_loader_creator__create_from_parcel_class_loader : @JniRun
 /// signature: (Landroid/os/Parcel;Ljava/lang/ClassLoader;)TT;
 /// Docs: <https://developer.android.com/reference/android/os/Parcelable.ClassLoaderCreator#createFromParcel(android.os.Parcel,%20java.lang.ClassLoader)>
 pub fn[T : @JniRuntime.JavaObject, T0 : IsParcel, T1 : @JavaLang.IsClassLoader] Parcelable_ClassLoaderCreator::create_from_parcel_class_loader(self : Parcelable_ClassLoaderCreator[T], source : T0, loader : T1) -> T? {
-  let args = m_parcelable_class_loader_creator__create_from_parcel_class_loader.borrow_args(2)
-  let held0 = source.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = loader.as_class_loader().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_parcelable_class_loader_creator__create_from_parcel_class_loader.invoke_obj(self.0, args)
-  m_parcelable_class_loader_creator__create_from_parcel_class_loader.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_parcelable_class_loader_creator__create_from_parcel_class_loader.invoke_obj_obj_obj(self.0, source.as_parcel().as_jobject(), loader.as_class_loader().as_jobject())
   match value {
     None => None
     Some(obj) => Some(T::from_jobject(obj))

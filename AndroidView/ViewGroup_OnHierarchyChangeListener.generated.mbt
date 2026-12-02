@@ -61,30 +61,14 @@ let m_view_group_on_hierarchy_change_listener__on_child_view_added : @JniRuntime
 /// Called when a new child is added to a parent view.
 /// Docs: <https://developer.android.com/reference/android/view/ViewGroup.OnHierarchyChangeListener#onChildViewAdded(android.view.View,%20android.view.View)>
 pub fn[T0 : IsView, T1 : IsView] ViewGroup_OnHierarchyChangeListener::on_child_view_added(self : ViewGroup_OnHierarchyChangeListener, parent : T0, child : T1) -> Unit {
-  let args = m_view_group_on_hierarchy_change_listener__on_child_view_added.borrow_args(2)
-  let held0 = parent.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = child.as_view().as_jobject()
-  args.set_obj(1, held1)
-  m_view_group_on_hierarchy_change_listener__on_child_view_added.invoke_void(self.0, args)
-  m_view_group_on_hierarchy_change_listener__on_child_view_added.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_view_group_on_hierarchy_change_listener__on_child_view_added.invoke_void_obj_obj(self.0, parent.as_view().as_jobject(), child.as_view().as_jobject())
 }
 
 let m_view_group_on_hierarchy_change_listener__on_child_view_removed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/ViewGroup$OnHierarchyChangeListener", b"onChildViewRemoved", b"(Landroid/view/View;Landroid/view/View;)V", false)
 /// Called when a child is removed from a parent view.
 /// Docs: <https://developer.android.com/reference/android/view/ViewGroup.OnHierarchyChangeListener#onChildViewRemoved(android.view.View,%20android.view.View)>
 pub fn[T0 : IsView, T1 : IsView] ViewGroup_OnHierarchyChangeListener::on_child_view_removed(self : ViewGroup_OnHierarchyChangeListener, parent : T0, child : T1) -> Unit {
-  let args = m_view_group_on_hierarchy_change_listener__on_child_view_removed.borrow_args(2)
-  let held0 = parent.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = child.as_view().as_jobject()
-  args.set_obj(1, held1)
-  m_view_group_on_hierarchy_change_listener__on_child_view_removed.invoke_void(self.0, args)
-  m_view_group_on_hierarchy_change_listener__on_child_view_removed.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_view_group_on_hierarchy_change_listener__on_child_view_removed.invoke_void_obj_obj(self.0, parent.as_view().as_jobject(), child.as_view().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] ViewGroup_OnHierarchyChangeListener::cast(obj : T) -> ViewGroup_OnHierarchyChangeListener? {

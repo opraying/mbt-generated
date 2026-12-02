@@ -424,13 +424,7 @@ pub fn[T : @AndroidGraphics.IsPorterDuff_Mode] AppCompatEditText::set_support_co
 let m_app_compat_edit_text__set_text_appearance_context_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/AppCompatEditText", b"setTextAppearance", b"(Landroid/content/Context;I)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/AppCompatEditText#setTextAppearance(android.content.Context,%20int)>
 pub fn[T : @AndroidContent.IsContext] AppCompatEditText::set_text_appearance_context_int(self : AppCompatEditText, context : T, res_id : Int) -> Unit {
-  let args = m_app_compat_edit_text__set_text_appearance_context_int.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, res_id)
-  m_app_compat_edit_text__set_text_appearance_context_int.invoke_void(self.0, args)
-  m_app_compat_edit_text__set_text_appearance_context_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_app_compat_edit_text__set_text_appearance_context_int.invoke_void_obj_i32(self.0, context.as_context().as_jobject(), res_id)
 }
 
 let m_app_compat_edit_text__set_text_classifier : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/AppCompatEditText", b"setTextClassifier", b"(Landroid/view/textclassifier/TextClassifier;)V", false)

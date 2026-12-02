@@ -97,15 +97,7 @@ pub fn[T : @AndroidView.IsViewGroup] SpecialEffectsController_Effect::on_commit(
 let m_special_effects_controller_effect__on_progress : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/fragment/app/SpecialEffectsController$Effect", b"onProgress", b"(Landroidx/activity/BackEventCompat;Landroid/view/ViewGroup;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/fragment/app/SpecialEffectsController.Effect#onProgress(androidx.activity.BackEventCompat,%20android.view.ViewGroup)>
 pub fn[T0 : @AndroidxActivity.IsBackEventCompat, T1 : @AndroidView.IsViewGroup] SpecialEffectsController_Effect::on_progress(self : SpecialEffectsController_Effect, back_event : T0, container : T1) -> Unit {
-  let args = m_special_effects_controller_effect__on_progress.borrow_args(2)
-  let held0 = back_event.as_back_event_compat().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = container.as_view_group().as_jobject()
-  args.set_obj(1, held1)
-  m_special_effects_controller_effect__on_progress.invoke_void(self.0, args)
-  m_special_effects_controller_effect__on_progress.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_special_effects_controller_effect__on_progress.invoke_void_obj_obj(self.0, back_event.as_back_event_compat().as_jobject(), container.as_view_group().as_jobject())
 }
 
 let m_special_effects_controller_effect__on_start : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/fragment/app/SpecialEffectsController$Effect", b"onStart", b"(Landroid/view/ViewGroup;)V", false)

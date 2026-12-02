@@ -83,13 +83,7 @@ pub fn SQLiteProgram::bind_all_args_as_strings(self : SQLiteProgram, bind_args :
 let m_sq_lite_program__bind_blob : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/database/sqlite/SQLiteProgram", b"bindBlob", b"(I[B)V", false)
 /// Docs: <https://developer.android.com/reference/android/database/sqlite/SQLiteProgram#bindBlob(int,%20byte[])>
 pub fn SQLiteProgram::bind_blob(self : SQLiteProgram, index : Int, value : @JniRuntime.JByteArray) -> Unit {
-  let args = m_sq_lite_program__bind_blob.borrow_args(2)
-  args.set_i32(0, index)
-  let held1 = value.as_jobject()
-  args.set_obj(1, held1)
-  m_sq_lite_program__bind_blob.invoke_void(self.0, args)
-  m_sq_lite_program__bind_blob.release_args()
-  @JniRuntime.keepalive(held1)
+  m_sq_lite_program__bind_blob.invoke_void_i32_obj(self.0, index, value.as_jobject())
 }
 
 let m_sq_lite_program__bind_double : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/database/sqlite/SQLiteProgram", b"bindDouble", b"(ID)V", false)

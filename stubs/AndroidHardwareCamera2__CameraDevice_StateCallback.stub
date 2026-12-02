@@ -1,0 +1,7 @@
+class mbt/sub/android/hardware/camera2/CameraDevice$StateCallback
+super android/hardware/camera2/CameraDevice$StateCallback
+ctor ()V
+method onOpened (Landroid/hardware/camera2/CameraDevice;)V on_opened own
+method onClosed (Landroid/hardware/camera2/CameraDevice;)V on_closed super
+method onDisconnected (Landroid/hardware/camera2/CameraDevice;)V on_disconnected own
+method onError (Landroid/hardware/camera2/CameraDevice;I)V on_error own

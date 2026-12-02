@@ -60,15 +60,7 @@ let m_activity_result_caller__register_for_activity_result : @JniRuntime.MemberC
 /// signature: <I:Ljava/lang/Object;O:Ljava/lang/Object;>(Landroidx/activity/result/contract/ActivityResultContract<TI;TO;>;Landroidx/activity/result/ActivityResultCallback<TO;>;)Landroidx/activity/result/ActivityResultLauncher<TI;>;
 /// Docs: <https://developer.android.com/reference/androidx/activity/result/ActivityResultCaller#registerForActivityResult(androidx.activity.result.contract.ActivityResultContract,%20androidx.activity.result.ActivityResultCallback)>
 pub fn[I, O, T : IsActivityResultCallback] ActivityResultCaller::register_for_activity_result(self : ActivityResultCaller, contract : @AndroidxActivityResultContract.ActivityResultContract[I, O], callback : T) -> ActivityResultLauncher[I] {
-  let args = m_activity_result_caller__register_for_activity_result.borrow_args(2)
-  let held0 = contract.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = callback.as_activity_result_callback().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_activity_result_caller__register_for_activity_result.invoke_obj(self.0, args)
-  m_activity_result_caller__register_for_activity_result.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_activity_result_caller__register_for_activity_result.invoke_obj_obj_obj(self.0, contract.as_jobject(), callback.as_activity_result_callback().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()

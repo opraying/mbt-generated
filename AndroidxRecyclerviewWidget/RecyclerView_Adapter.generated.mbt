@@ -63,13 +63,7 @@ let m_recycler_view_adapter__bind_view_holder : @JniRuntime.MemberCell = @JniRun
 /// signature: (TVH;I)V
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.Adapter#bindViewHolder(androidx.recyclerview.widget.RecyclerView.ViewHolder,%20int)>
 pub fn[VH : @JniRuntime.JavaObject] RecyclerView_Adapter::bind_view_holder(self : RecyclerView_Adapter[VH], holder : VH, position : Int) -> Unit {
-  let args = m_recycler_view_adapter__bind_view_holder.borrow_args(2)
-  let held0 = holder.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, position)
-  m_recycler_view_adapter__bind_view_holder.invoke_void(self.0, args)
-  m_recycler_view_adapter__bind_view_holder.release_args()
-  @JniRuntime.keepalive(held0)
+  m_recycler_view_adapter__bind_view_holder.invoke_void_obj_i32(self.0, holder.as_jobject(), position)
 }
 
 let m_recycler_view_adapter__create_view_holder : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView$Adapter", b"createViewHolder", b"(Landroid/view/ViewGroup;I)Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", false)
@@ -182,16 +176,11 @@ let m_recycler_view_adapter__notify_item_changed_object : @JniRuntime.MemberCell
 /// Notify any registered observers that the item at position has changed with an optional payload object.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.Adapter#notifyItemChanged(int,%20java.lang.Object)>
 pub fn[VH, T : @JavaLang.IsObject] RecyclerView_Adapter::notify_item_changed_object(self : RecyclerView_Adapter[VH], position : Int, payload : T?) -> Unit {
-  let args = m_recycler_view_adapter__notify_item_changed_object.borrow_args(2)
-  args.set_i32(0, position)
   let held1 = match payload {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_object().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_recycler_view_adapter__notify_item_changed_object.invoke_void(self.0, args)
-  m_recycler_view_adapter__notify_item_changed_object.release_args()
-  @JniRuntime.keepalive(held1)
+  m_recycler_view_adapter__notify_item_changed_object.invoke_void_i32_obj(self.0, position, held1)
 }
 
 let m_recycler_view_adapter__notify_item_inserted : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView$Adapter", b"notifyItemInserted", b"(I)V", false)
@@ -205,22 +194,14 @@ let m_recycler_view_adapter__notify_item_moved : @JniRuntime.MemberCell = @JniRu
 /// Notify any registered observers that the item reflected at fromPosition has been moved to toPosition.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.Adapter#notifyItemMoved(int,%20int)>
 pub fn[VH] RecyclerView_Adapter::notify_item_moved(self : RecyclerView_Adapter[VH], from_position : Int, to_position : Int) -> Unit {
-  let args = m_recycler_view_adapter__notify_item_moved.borrow_args(2)
-  args.set_i32(0, from_position)
-  args.set_i32(1, to_position)
-  m_recycler_view_adapter__notify_item_moved.invoke_void(self.0, args)
-  m_recycler_view_adapter__notify_item_moved.release_args()
+  m_recycler_view_adapter__notify_item_moved.invoke_void_i32_i32(self.0, from_position, to_position)
 }
 
 let m_recycler_view_adapter__notify_item_range_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView$Adapter", b"notifyItemRangeChanged", b"(II)V", false)
 /// Notify any registered observers that the itemCount items starting at position positionStart have changed.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.Adapter#notifyItemRangeChanged(int,%20int)>
 pub fn[VH] RecyclerView_Adapter::notify_item_range_changed(self : RecyclerView_Adapter[VH], position_start : Int, item_count : Int) -> Unit {
-  let args = m_recycler_view_adapter__notify_item_range_changed.borrow_args(2)
-  args.set_i32(0, position_start)
-  args.set_i32(1, item_count)
-  m_recycler_view_adapter__notify_item_range_changed.invoke_void(self.0, args)
-  m_recycler_view_adapter__notify_item_range_changed.release_args()
+  m_recycler_view_adapter__notify_item_range_changed.invoke_void_i32_i32(self.0, position_start, item_count)
 }
 
 let m_recycler_view_adapter__notify_item_range_changed_object : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView$Adapter", b"notifyItemRangeChanged", b"(IILjava/lang/Object;)V", false)
@@ -244,22 +225,14 @@ let m_recycler_view_adapter__notify_item_range_inserted : @JniRuntime.MemberCell
 /// Notify any registered observers that the currently reflected itemCount items starting at positionStart have been newly inserted.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.Adapter#notifyItemRangeInserted(int,%20int)>
 pub fn[VH] RecyclerView_Adapter::notify_item_range_inserted(self : RecyclerView_Adapter[VH], position_start : Int, item_count : Int) -> Unit {
-  let args = m_recycler_view_adapter__notify_item_range_inserted.borrow_args(2)
-  args.set_i32(0, position_start)
-  args.set_i32(1, item_count)
-  m_recycler_view_adapter__notify_item_range_inserted.invoke_void(self.0, args)
-  m_recycler_view_adapter__notify_item_range_inserted.release_args()
+  m_recycler_view_adapter__notify_item_range_inserted.invoke_void_i32_i32(self.0, position_start, item_count)
 }
 
 let m_recycler_view_adapter__notify_item_range_removed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView$Adapter", b"notifyItemRangeRemoved", b"(II)V", false)
 /// Notify any registered observers that the itemCount items previously located at positionStart have been removed from the data set.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.Adapter#notifyItemRangeRemoved(int,%20int)>
 pub fn[VH] RecyclerView_Adapter::notify_item_range_removed(self : RecyclerView_Adapter[VH], position_start : Int, item_count : Int) -> Unit {
-  let args = m_recycler_view_adapter__notify_item_range_removed.borrow_args(2)
-  args.set_i32(0, position_start)
-  args.set_i32(1, item_count)
-  m_recycler_view_adapter__notify_item_range_removed.invoke_void(self.0, args)
-  m_recycler_view_adapter__notify_item_range_removed.release_args()
+  m_recycler_view_adapter__notify_item_range_removed.invoke_void_i32_i32(self.0, position_start, item_count)
 }
 
 let m_recycler_view_adapter__notify_item_removed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView$Adapter", b"notifyItemRemoved", b"(I)V", false)
@@ -281,13 +254,7 @@ let m_recycler_view_adapter__on_bind_view_holder : @JniRuntime.MemberCell = @Jni
 /// signature: (TVH;I)V
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.Adapter#onBindViewHolder(androidx.recyclerview.widget.RecyclerView.ViewHolder,%20int)>
 pub fn[VH : @JniRuntime.JavaObject] RecyclerView_Adapter::on_bind_view_holder(self : RecyclerView_Adapter[VH], holder : VH, position : Int) -> Unit {
-  let args = m_recycler_view_adapter__on_bind_view_holder.borrow_args(2)
-  let held0 = holder.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, position)
-  m_recycler_view_adapter__on_bind_view_holder.invoke_void(self.0, args)
-  m_recycler_view_adapter__on_bind_view_holder.release_args()
-  @JniRuntime.keepalive(held0)
+  m_recycler_view_adapter__on_bind_view_holder.invoke_void_obj_i32(self.0, holder.as_jobject(), position)
 }
 
 let m_recycler_view_adapter__on_bind_view_holder_list : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/RecyclerView$Adapter", b"onBindViewHolder", b"(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;ILjava/util/List;)V", false)

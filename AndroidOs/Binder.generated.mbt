@@ -182,36 +182,22 @@ let m_binder__dump_array_string : @JniRuntime.MemberCell = @JniRuntime.MemberCel
 /// Implemented to call the more convenient version `#dump(FileDescriptor, PrintWriter, String[])`.
 /// Docs: <https://developer.android.com/reference/android/os/Binder#dump(java.io.FileDescriptor,%20java.lang.String[])>
 pub fn[T : @JavaIo.IsFileDescriptor] Binder::dump_array_string(self : Binder, fd : T, args_ : @JniRuntime.JObjectArray[@JavaLang.JString]?) -> Unit {
-  let args = m_binder__dump_array_string.borrow_args(2)
-  let held0 = fd.as_file_descriptor().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match args_ {
     None => @JniRuntime.null_object()
     Some(arr) => arr.as_jobject()
   }
-  args.set_obj(1, held1)
-  m_binder__dump_array_string.invoke_void(self.0, args)
-  m_binder__dump_array_string.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_binder__dump_array_string.invoke_void_obj_obj(self.0, fd.as_file_descriptor().as_jobject(), held1)
 }
 
 let m_binder__dump_async : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/os/Binder", b"dumpAsync", b"(Ljava/io/FileDescriptor;[Ljava/lang/String;)V", false)
 /// Like `#dump(FileDescriptor, String[])`, but ensures the target executes asynchronously.
 /// Docs: <https://developer.android.com/reference/android/os/Binder#dumpAsync(java.io.FileDescriptor,%20java.lang.String[])>
 pub fn[T : @JavaIo.IsFileDescriptor] Binder::dump_async(self : Binder, fd : T, args_ : @JniRuntime.JObjectArray[@JavaLang.JString]?) -> Unit {
-  let args = m_binder__dump_async.borrow_args(2)
-  let held0 = fd.as_file_descriptor().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match args_ {
     None => @JniRuntime.null_object()
     Some(arr) => arr.as_jobject()
   }
-  args.set_obj(1, held1)
-  m_binder__dump_async.invoke_void(self.0, args)
-  m_binder__dump_async.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_binder__dump_async.invoke_void_obj_obj(self.0, fd.as_file_descriptor().as_jobject(), held1)
 }
 
 let m_binder__flush_pending_commands : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/os/Binder", b"flushPendingCommands", b"()V", true)
@@ -248,13 +234,7 @@ let m_binder__link_to_death : @JniRuntime.MemberCell = @JniRuntime.MemberCell::m
 /// Local implementation is a no-op.
 /// Docs: <https://developer.android.com/reference/android/os/Binder#linkToDeath(android.os.IBinder.DeathRecipient,%20int)>
 pub fn[T : IsIBinder_DeathRecipient] Binder::link_to_death(self : Binder, recipient : T, flags : Int) -> Unit {
-  let args = m_binder__link_to_death.borrow_args(2)
-  let held0 = recipient.as_i_binder_death_recipient().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_binder__link_to_death.invoke_void(self.0, args)
-  m_binder__link_to_death.release_args()
-  @JniRuntime.keepalive(held0)
+  m_binder__link_to_death.invoke_void_obj_i32(self.0, recipient.as_i_binder_death_recipient().as_jobject(), flags)
 }
 
 let m_binder__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/os/Binder", b"<init>", b"()V", false)

@@ -214,14 +214,7 @@ pub fn[T0 : IsGridLayout_Spec, T1 : IsGridLayout_Spec] GridLayout_LayoutParams::
 let m_grid_layout_layout_params__set_base_attributes : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/GridLayout$LayoutParams", b"setBaseAttributes", b"(Landroid/content/res/TypedArray;II)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/GridLayout.LayoutParams#setBaseAttributes(android.content.res.TypedArray,%20int,%20int)>
 pub fn[T : @AndroidContentRes.IsTypedArray] GridLayout_LayoutParams::set_base_attributes(self : GridLayout_LayoutParams, attributes : T, width_attr : Int, height_attr : Int) -> Unit {
-  let args = m_grid_layout_layout_params__set_base_attributes.borrow_args(3)
-  let held0 = attributes.as_typed_array().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, width_attr)
-  args.set_i32(2, height_attr)
-  m_grid_layout_layout_params__set_base_attributes.invoke_void(self.0, args)
-  m_grid_layout_layout_params__set_base_attributes.release_args()
-  @JniRuntime.keepalive(held0)
+  m_grid_layout_layout_params__set_base_attributes.invoke_void_obj_i32_i32(self.0, attributes.as_typed_array().as_jobject(), width_attr, height_attr)
 }
 
 let m_grid_layout_layout_params__set_gravity : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/GridLayout$LayoutParams", b"setGravity", b"(I)V", false)

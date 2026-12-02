@@ -61,13 +61,7 @@ let m_engagement_signals_callback__on_greatest_scroll_percentage_increased : @Jn
 /// Called when a user has reached a greater scroll percentage on the page.
 /// Docs: <https://developer.android.com/reference/androidx/browser/customtabs/EngagementSignalsCallback#onGreatestScrollPercentageIncreased(int,%20android.os.Bundle)>
 pub fn[T : @AndroidOs.IsBundle] EngagementSignalsCallback::on_greatest_scroll_percentage_increased(self : EngagementSignalsCallback, scroll_percentage : Int, extras : T) -> Unit {
-  let args = m_engagement_signals_callback__on_greatest_scroll_percentage_increased.borrow_args(2)
-  args.set_i32(0, scroll_percentage)
-  let held1 = extras.as_bundle().as_jobject()
-  args.set_obj(1, held1)
-  m_engagement_signals_callback__on_greatest_scroll_percentage_increased.invoke_void(self.0, args)
-  m_engagement_signals_callback__on_greatest_scroll_percentage_increased.release_args()
-  @JniRuntime.keepalive(held1)
+  m_engagement_signals_callback__on_greatest_scroll_percentage_increased.invoke_void_i32_obj(self.0, scroll_percentage, extras.as_bundle().as_jobject())
 }
 
 let m_engagement_signals_callback__on_session_ended : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/browser/customtabs/EngagementSignalsCallback", b"onSessionEnded", b"(ZLandroid/os/Bundle;)V", false)

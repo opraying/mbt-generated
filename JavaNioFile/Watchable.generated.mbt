@@ -60,15 +60,7 @@ let m_watchable__register : @JniRuntime.MemberCell = @JniRuntime.MemberCell::mak
 /// signature: (Ljava/nio/file/WatchService;[Ljava/nio/file/WatchEvent$Kind<*>;)Ljava/nio/file/WatchKey;
 /// Docs: <https://developer.android.com/reference/java/nio/file/Watchable#register(java.nio.file.WatchService,%20java.nio.file.WatchEvent.Kind[])>
 pub fn[T : IsWatchService] Watchable::register(self : Watchable, arg0 : T, arg1 : @JniRuntime.JObjectArray[WatchEvent_Kind[@JniRuntime.JObject]]) -> WatchKey? raise @JniRuntime.JniError {
-  let args = m_watchable__register.borrow_args(2)
-  let held0 = arg0.as_watch_service().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = arg1.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_watchable__register.invoke_obj(self.0, args)
-  m_watchable__register.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_watchable__register.invoke_obj_obj_obj(self.0, arg0.as_watch_service().as_jobject(), arg1.as_jobject())
   @JniRuntime.check_jni()
   match value {
     None => None

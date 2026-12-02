@@ -186,11 +186,7 @@ let m_task_stack_builder__get_pending_intent : @JniRuntime.MemberCell = @JniRunt
 /// Obtain a `PendingIntent` for launching the task constructed by this builder so far.
 /// Docs: <https://developer.android.com/reference/androidx/core/app/TaskStackBuilder#getPendingIntent(int,%20int)>
 pub fn TaskStackBuilder::get_pending_intent(self : TaskStackBuilder, request_code : Int, flags : Int) -> @AndroidApp.PendingIntent? {
-  let args = m_task_stack_builder__get_pending_intent.borrow_args(2)
-  args.set_i32(0, request_code)
-  args.set_i32(1, flags)
-  let value = m_task_stack_builder__get_pending_intent.invoke_obj(self.0, args)
-  m_task_stack_builder__get_pending_intent.release_args()
+  let value = m_task_stack_builder__get_pending_intent.invoke_obj_i32_i32(self.0, request_code, flags)
   match value {
     None => None
     Some(obj) => Some(@AndroidApp.PendingIntent::from_jobject(obj))

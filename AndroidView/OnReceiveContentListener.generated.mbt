@@ -64,15 +64,7 @@ let m_on_receive_content_listener__on_receive_content : @JniRuntime.MemberCell =
 /// Docs: <https://developer.android.com/reference/android/view/OnReceiveContentListener#onReceiveContent(android.view.View,%20android.view.ContentInfo)>
 pub fn[T0 : IsView, T1 : IsContentInfo] OnReceiveContentListener::on_receive_content(self : OnReceiveContentListener, view : T0, payload : T1) -> ContentInfo? raise @JniRuntime.JniError {
   @JniRuntime.require_api(31)
-  let args = m_on_receive_content_listener__on_receive_content.borrow_args(2)
-  let held0 = view.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = payload.as_content_info().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_on_receive_content_listener__on_receive_content.invoke_obj(self.0, args)
-  m_on_receive_content_listener__on_receive_content.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_on_receive_content_listener__on_receive_content.invoke_obj_obj_obj(self.0, view.as_view().as_jobject(), payload.as_content_info().as_jobject())
   match value {
     None => None
     Some(obj) => Some(ContentInfo::from_jobject(obj))

@@ -136,13 +136,7 @@ pub fn[T : IsPreferenceGroup] PreferenceGroupAdapter::new(preference_group : T) 
 let m_preference_group_adapter__on_bind_view_holder : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/preference/PreferenceGroupAdapter", b"onBindViewHolder", b"(Landroidx/preference/PreferenceViewHolder;I)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/preference/PreferenceGroupAdapter#onBindViewHolder(androidx.preference.PreferenceViewHolder,%20int)>
 pub fn[T : IsPreferenceViewHolder] PreferenceGroupAdapter::on_bind_view_holder(self : PreferenceGroupAdapter, holder : T, position : Int) -> Unit {
-  let args = m_preference_group_adapter__on_bind_view_holder.borrow_args(2)
-  let held0 = holder.as_preference_view_holder().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, position)
-  m_preference_group_adapter__on_bind_view_holder.invoke_void(self.0, args)
-  m_preference_group_adapter__on_bind_view_holder.release_args()
-  @JniRuntime.keepalive(held0)
+  m_preference_group_adapter__on_bind_view_holder.invoke_void_obj_i32(self.0, holder.as_preference_view_holder().as_jobject(), position)
 }
 
 let m_preference_group_adapter__on_create_view_holder : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/preference/PreferenceGroupAdapter", b"onCreateViewHolder", b"(Landroid/view/ViewGroup;I)Landroidx/preference/PreferenceViewHolder;", false)

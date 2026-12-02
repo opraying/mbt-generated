@@ -87,11 +87,7 @@ pub fn[T : @JavaLang.IsObject] CollationKey::equals_object(self : CollationKey, 
 let m_collation_key__get_bound : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/icu/text/CollationKey", b"getBound", b"(II)Landroid/icu/text/CollationKey;", false)
 /// Docs: <https://developer.android.com/reference/android/icu/text/CollationKey#getBound(int,%20int)>
 pub fn CollationKey::get_bound(self : CollationKey, bound_type : Int, no_of_levels : Int) -> CollationKey? {
-  let args = m_collation_key__get_bound.borrow_args(2)
-  args.set_i32(0, bound_type)
-  args.set_i32(1, no_of_levels)
-  let value = m_collation_key__get_bound.invoke_obj(self.0, args)
-  m_collation_key__get_bound.release_args()
+  let value = m_collation_key__get_bound.invoke_obj_i32_i32(self.0, bound_type, no_of_levels)
   match value {
     None => None
     Some(obj) => Some(CollationKey::from_jobject(obj))

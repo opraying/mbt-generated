@@ -121,11 +121,7 @@ let m_outline__offset : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"
 /// Offsets the Outline by (dx,dy).
 /// Docs: <https://developer.android.com/reference/android/graphics/Outline#offset(int,%20int)>
 pub fn Outline::offset(self : Outline, dx : Int, dy : Int) -> Unit {
-  let args = m_outline__offset.borrow_args(2)
-  args.set_i32(0, dx)
-  args.set_i32(1, dy)
-  m_outline__offset.invoke_void(self.0, args)
-  m_outline__offset.release_args()
+  m_outline__offset.invoke_void_i32_i32(self.0, dx, dy)
 }
 
 let m_outline__radius : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Outline", b"getRadius", b"()F", false)
@@ -175,13 +171,7 @@ let m_outline__set_oval_int_int_int_int : @JniRuntime.MemberCell = @JniRuntime.M
 /// Sets the outline to the oval defined by input rect.
 /// Docs: <https://developer.android.com/reference/android/graphics/Outline#setOval(int,%20int,%20int,%20int)>
 pub fn Outline::set_oval_int_int_int_int(self : Outline, left : Int, top : Int, right : Int, bottom : Int) -> Unit {
-  let args = m_outline__set_oval_int_int_int_int.borrow_args(4)
-  args.set_i32(0, left)
-  args.set_i32(1, top)
-  args.set_i32(2, right)
-  args.set_i32(3, bottom)
-  m_outline__set_oval_int_int_int_int.invoke_void(self.0, args)
-  m_outline__set_oval_int_int_int_int.release_args()
+  m_outline__set_oval_int_int_int_int.invoke_void_i32_i32_i32_i32(self.0, left, top, right, bottom)
 }
 
 let m_outline__set_path : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Outline", b"setPath", b"(Landroid/graphics/Path;)V", false)
@@ -207,13 +197,7 @@ let m_outline__set_rect_int_int_int_int : @JniRuntime.MemberCell = @JniRuntime.M
 /// Sets the Outline to the rect defined by the input coordinates.
 /// Docs: <https://developer.android.com/reference/android/graphics/Outline#setRect(int,%20int,%20int,%20int)>
 pub fn Outline::set_rect_int_int_int_int(self : Outline, left : Int, top : Int, right : Int, bottom : Int) -> Unit {
-  let args = m_outline__set_rect_int_int_int_int.borrow_args(4)
-  args.set_i32(0, left)
-  args.set_i32(1, top)
-  args.set_i32(2, right)
-  args.set_i32(3, bottom)
-  m_outline__set_rect_int_int_int_int.invoke_void(self.0, args)
-  m_outline__set_rect_int_int_int_int.release_args()
+  m_outline__set_rect_int_int_int_int.invoke_void_i32_i32_i32_i32(self.0, left, top, right, bottom)
 }
 
 let m_outline__set_round_rect : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Outline", b"setRoundRect", b"(Landroid/graphics/Rect;F)V", false)

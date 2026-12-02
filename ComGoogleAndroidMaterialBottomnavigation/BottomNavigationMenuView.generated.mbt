@@ -160,11 +160,7 @@ pub fn BottomNavigationMenuView::on_layout(self : BottomNavigationMenuView, chan
 let m_bottom_navigation_menu_view__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/bottomnavigation/BottomNavigationMenuView", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/com/google/android/material/bottomnavigation/BottomNavigationMenuView#onMeasure(int,%20int)>
 pub fn BottomNavigationMenuView::on_measure(self : BottomNavigationMenuView, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_bottom_navigation_menu_view__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_bottom_navigation_menu_view__on_measure.invoke_void(self.0, args)
-  m_bottom_navigation_menu_view__on_measure.release_args()
+  m_bottom_navigation_menu_view__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_bottom_navigation_menu_view__set_item_horizontal_translation_enabled : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/bottomnavigation/BottomNavigationMenuView", b"setItemHorizontalTranslationEnabled", b"(Z)V", false)

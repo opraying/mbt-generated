@@ -137,11 +137,7 @@ let m_random__ints_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::ma
 /// Returns an effectively unlimited stream of pseudorandom int} values, each conforming to the given origin (inclusive) and bound (exclusive).
 /// Docs: <https://developer.android.com/reference/java/util/Random#ints(int,%20int)>
 pub fn Random::ints_int_int(self : Random, random_number_origin : Int, random_number_bound : Int) -> @JavaUtilStream.IntStream? {
-  let args = m_random__ints_int_int.borrow_args(2)
-  args.set_i32(0, random_number_origin)
-  args.set_i32(1, random_number_bound)
-  let value = m_random__ints_int_int.invoke_obj(self.0, args)
-  m_random__ints_int_int.release_args()
+  let value = m_random__ints_int_int.invoke_obj_i32_i32(self.0, random_number_origin, random_number_bound)
   match value {
     None => None
     Some(obj) => Some(@JavaUtilStream.IntStream::from_jobject(obj))

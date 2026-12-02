@@ -95,15 +95,7 @@ pub fn[T0 : IsDefaultLifecycleObserver, T1 : IsLifecycleEventObserver] DefaultLi
 let m_default_lifecycle_observer_adapter__on_state_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/lifecycle/DefaultLifecycleObserverAdapter", b"onStateChanged", b"(Landroidx/lifecycle/LifecycleOwner;Landroidx/lifecycle/Lifecycle$Event;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/lifecycle/DefaultLifecycleObserverAdapter#onStateChanged(androidx.lifecycle.LifecycleOwner,%20androidx.lifecycle.Lifecycle.Event)>
 pub fn[T0 : IsLifecycleOwner, T1 : IsLifecycle_Event] DefaultLifecycleObserverAdapter::on_state_changed(self : DefaultLifecycleObserverAdapter, source : T0, event : T1) -> Unit {
-  let args = m_default_lifecycle_observer_adapter__on_state_changed.borrow_args(2)
-  let held0 = source.as_lifecycle_owner().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = event.as_lifecycle_event().as_jobject()
-  args.set_obj(1, held1)
-  m_default_lifecycle_observer_adapter__on_state_changed.invoke_void(self.0, args)
-  m_default_lifecycle_observer_adapter__on_state_changed.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_default_lifecycle_observer_adapter__on_state_changed.invoke_void_obj_obj(self.0, source.as_lifecycle_owner().as_jobject(), event.as_lifecycle_event().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] DefaultLifecycleObserverAdapter::cast(obj : T) -> DefaultLifecycleObserverAdapter? {

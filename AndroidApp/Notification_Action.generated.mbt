@@ -286,13 +286,7 @@ pub fn Notification_Action::semantic_action_available() -> Bool {
 let m_notification_action__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Notification$Action", b"writeToParcel", b"(Landroid/os/Parcel;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/app/Notification.Action#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] Notification_Action::write_to_parcel(self : Notification_Action, out : T, flags : Int) -> Unit {
-  let args = m_notification_action__write_to_parcel.borrow_args(2)
-  let held0 = out.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_notification_action__write_to_parcel.invoke_void(self.0, args)
-  m_notification_action__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_notification_action__write_to_parcel.invoke_void_obj_i32(self.0, out.as_parcel().as_jobject(), flags)
 }
 
 pub fn[T : @JniRuntime.JavaObject] Notification_Action::cast(obj : T) -> Notification_Action? {

@@ -83,13 +83,7 @@ let m_differential_motion_fling_controller__on_motion_event : @JniRuntime.Member
 /// Called to report when a differential motion happens on the View that's the target for fling.
 /// Docs: <https://developer.android.com/reference/androidx/core/view/DifferentialMotionFlingController#onMotionEvent(android.view.MotionEvent,%20int)>
 pub fn[T : @AndroidView.IsMotionEvent] DifferentialMotionFlingController::on_motion_event(self : DifferentialMotionFlingController, event : T, axis : Int) -> Unit {
-  let args = m_differential_motion_fling_controller__on_motion_event.borrow_args(2)
-  let held0 = event.as_motion_event().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, axis)
-  m_differential_motion_fling_controller__on_motion_event.invoke_void(self.0, args)
-  m_differential_motion_fling_controller__on_motion_event.release_args()
-  @JniRuntime.keepalive(held0)
+  m_differential_motion_fling_controller__on_motion_event.invoke_void_obj_i32(self.0, event.as_motion_event().as_jobject(), axis)
 }
 
 pub fn[T : @JniRuntime.JavaObject] DifferentialMotionFlingController::cast(obj : T) -> DifferentialMotionFlingController? {

@@ -95,27 +95,13 @@ pub fn[T : IsInputMethod_SessionCallback] InputMethod::create_session(self : Inp
 let m_input_method__hide_soft_input : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/inputmethod/InputMethod", b"hideSoftInput", b"(ILandroid/os/ResultReceiver;)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/inputmethod/InputMethod#hideSoftInput(int,%20android.os.ResultReceiver)>
 pub fn[T : @AndroidOs.IsResultReceiver] InputMethod::hide_soft_input(self : InputMethod, arg0 : Int, arg1 : T) -> Unit {
-  let args = m_input_method__hide_soft_input.borrow_args(2)
-  args.set_i32(0, arg0)
-  let held1 = arg1.as_result_receiver().as_jobject()
-  args.set_obj(1, held1)
-  m_input_method__hide_soft_input.invoke_void(self.0, args)
-  m_input_method__hide_soft_input.release_args()
-  @JniRuntime.keepalive(held1)
+  m_input_method__hide_soft_input.invoke_void_i32_obj(self.0, arg0, arg1.as_result_receiver().as_jobject())
 }
 
 let m_input_method__restart_input : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/inputmethod/InputMethod", b"restartInput", b"(Landroid/view/inputmethod/InputConnection;Landroid/view/inputmethod/EditorInfo;)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/inputmethod/InputMethod#restartInput(android.view.inputmethod.InputConnection,%20android.view.inputmethod.EditorInfo)>
 pub fn[T0 : IsInputConnection, T1 : IsEditorInfo] InputMethod::restart_input(self : InputMethod, arg0 : T0, arg1 : T1) -> Unit {
-  let args = m_input_method__restart_input.borrow_args(2)
-  let held0 = arg0.as_input_connection().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = arg1.as_editor_info().as_jobject()
-  args.set_obj(1, held1)
-  m_input_method__restart_input.invoke_void(self.0, args)
-  m_input_method__restart_input.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_input_method__restart_input.invoke_void_obj_obj(self.0, arg0.as_input_connection().as_jobject(), arg1.as_editor_info().as_jobject())
 }
 
 let m_input_method__revoke_session : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/inputmethod/InputMethod", b"revokeSession", b"(Landroid/view/inputmethod/InputMethodSession;)V", false)
@@ -139,27 +125,13 @@ pub fn[T : IsInputMethodSession] InputMethod::set_session_enabled(self : InputMe
 let m_input_method__show_soft_input : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/inputmethod/InputMethod", b"showSoftInput", b"(ILandroid/os/ResultReceiver;)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/inputmethod/InputMethod#showSoftInput(int,%20android.os.ResultReceiver)>
 pub fn[T : @AndroidOs.IsResultReceiver] InputMethod::show_soft_input(self : InputMethod, arg0 : Int, arg1 : T) -> Unit {
-  let args = m_input_method__show_soft_input.borrow_args(2)
-  args.set_i32(0, arg0)
-  let held1 = arg1.as_result_receiver().as_jobject()
-  args.set_obj(1, held1)
-  m_input_method__show_soft_input.invoke_void(self.0, args)
-  m_input_method__show_soft_input.release_args()
-  @JniRuntime.keepalive(held1)
+  m_input_method__show_soft_input.invoke_void_i32_obj(self.0, arg0, arg1.as_result_receiver().as_jobject())
 }
 
 let m_input_method__start_input : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/inputmethod/InputMethod", b"startInput", b"(Landroid/view/inputmethod/InputConnection;Landroid/view/inputmethod/EditorInfo;)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/inputmethod/InputMethod#startInput(android.view.inputmethod.InputConnection,%20android.view.inputmethod.EditorInfo)>
 pub fn[T0 : IsInputConnection, T1 : IsEditorInfo] InputMethod::start_input(self : InputMethod, arg0 : T0, arg1 : T1) -> Unit {
-  let args = m_input_method__start_input.borrow_args(2)
-  let held0 = arg0.as_input_connection().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = arg1.as_editor_info().as_jobject()
-  args.set_obj(1, held1)
-  m_input_method__start_input.invoke_void(self.0, args)
-  m_input_method__start_input.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_input_method__start_input.invoke_void_obj_obj(self.0, arg0.as_input_connection().as_jobject(), arg1.as_editor_info().as_jobject())
 }
 
 let m_input_method__unbind_input : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/inputmethod/InputMethod", b"unbindInput", b"()V", false)

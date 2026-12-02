@@ -132,15 +132,7 @@ pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidOs.IsCancellationSignal, T2 
 let m_typeface_compat_api29impl__create_from_input_stream : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/core/graphics/TypefaceCompatApi29Impl", b"createFromInputStream", b"(Landroid/content/Context;Ljava/io/InputStream;)Landroid/graphics/Typeface;", false)
 /// Docs: <https://developer.android.com/reference/androidx/core/graphics/TypefaceCompatApi29Impl#createFromInputStream(android.content.Context,%20java.io.InputStream)>
 pub fn[T0 : @AndroidContent.IsContext, T1 : @JavaIo.IsInputStream] TypefaceCompatApi29Impl::create_from_input_stream(self : TypefaceCompatApi29Impl, context : T0, is_ : T1) -> @AndroidGraphics.Typeface? {
-  let args = m_typeface_compat_api29impl__create_from_input_stream.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = is_.as_input_stream().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_typeface_compat_api29impl__create_from_input_stream.invoke_obj(self.0, args)
-  m_typeface_compat_api29impl__create_from_input_stream.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_typeface_compat_api29impl__create_from_input_stream.invoke_obj_obj_obj(self.0, context.as_context().as_jobject(), is_.as_input_stream().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@AndroidGraphics.Typeface::from_jobject(obj))

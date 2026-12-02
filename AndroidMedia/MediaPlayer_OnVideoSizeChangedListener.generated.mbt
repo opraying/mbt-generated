@@ -61,14 +61,7 @@ let m_media_player_on_video_size_changed_listener__on_video_size_changed : @JniR
 /// Called to indicate the video size The video size (width and height) could be 0 if there was no video, no display surface was set, or the value was not determined yet.
 /// Docs: <https://developer.android.com/reference/android/media/MediaPlayer.OnVideoSizeChangedListener#onVideoSizeChanged(android.media.MediaPlayer,%20int,%20int)>
 pub fn[T : IsMediaPlayer] MediaPlayer_OnVideoSizeChangedListener::on_video_size_changed(self : MediaPlayer_OnVideoSizeChangedListener, mp : T, width : Int, height : Int) -> Unit {
-  let args = m_media_player_on_video_size_changed_listener__on_video_size_changed.borrow_args(3)
-  let held0 = mp.as_media_player().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, width)
-  args.set_i32(2, height)
-  m_media_player_on_video_size_changed_listener__on_video_size_changed.invoke_void(self.0, args)
-  m_media_player_on_video_size_changed_listener__on_video_size_changed.release_args()
-  @JniRuntime.keepalive(held0)
+  m_media_player_on_video_size_changed_listener__on_video_size_changed.invoke_void_obj_i32_i32(self.0, mp.as_media_player().as_jobject(), width, height)
 }
 
 pub fn[T : @JniRuntime.JavaObject] MediaPlayer_OnVideoSizeChangedListener::cast(obj : T) -> MediaPlayer_OnVideoSizeChangedListener? {

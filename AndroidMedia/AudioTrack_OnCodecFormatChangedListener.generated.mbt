@@ -64,18 +64,11 @@ let m_audio_track_on_codec_format_changed_listener__on_codec_format_changed : @J
 /// Docs: <https://developer.android.com/reference/android/media/AudioTrack.OnCodecFormatChangedListener#onCodecFormatChanged(android.media.AudioTrack,%20android.media.AudioMetadataReadMap)>
 pub fn[T0 : IsAudioTrack, T1 : IsAudioMetadataReadMap] AudioTrack_OnCodecFormatChangedListener::on_codec_format_changed(self : AudioTrack_OnCodecFormatChangedListener, audio_track : T0, info : T1?) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(30)
-  let args = m_audio_track_on_codec_format_changed_listener__on_codec_format_changed.borrow_args(2)
-  let held0 = audio_track.as_audio_track().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match info {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_audio_metadata_read_map().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_audio_track_on_codec_format_changed_listener__on_codec_format_changed.invoke_void(self.0, args)
-  m_audio_track_on_codec_format_changed_listener__on_codec_format_changed.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_audio_track_on_codec_format_changed_listener__on_codec_format_changed.invoke_void_obj_obj(self.0, audio_track.as_audio_track().as_jobject(), held1)
 }
 pub fn AudioTrack_OnCodecFormatChangedListener::on_codec_format_changed_available() -> Bool {
   @JniRuntime.api_available(30)

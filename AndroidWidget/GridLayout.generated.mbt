@@ -369,11 +369,7 @@ pub fn GridLayout::on_layout(self : GridLayout, changed : Bool, left : Int, top 
 let m_grid_layout__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/GridLayout", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/GridLayout#onMeasure(int,%20int)>
 pub fn GridLayout::on_measure(self : GridLayout, width_spec : Int, height_spec : Int) -> Unit {
-  let args = m_grid_layout__on_measure.borrow_args(2)
-  args.set_i32(0, width_spec)
-  args.set_i32(1, height_spec)
-  m_grid_layout__on_measure.invoke_void(self.0, args)
-  m_grid_layout__on_measure.release_args()
+  m_grid_layout__on_measure.invoke_void_i32_i32(self.0, width_spec, height_spec)
 }
 
 let m_grid_layout__on_view_added : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/GridLayout", b"onViewAdded", b"(Landroid/view/View;)V", false)

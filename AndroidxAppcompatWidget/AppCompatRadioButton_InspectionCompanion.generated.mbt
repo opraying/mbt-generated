@@ -85,15 +85,7 @@ pub fn AppCompatRadioButton_InspectionCompanion::new() -> AppCompatRadioButton_I
 let m_app_compat_radio_button_inspection_companion__read_properties : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/AppCompatRadioButton$InspectionCompanion", b"readProperties", b"(Landroidx/appcompat/widget/AppCompatRadioButton;Landroid/view/inspector/PropertyReader;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/AppCompatRadioButton.InspectionCompanion#readProperties(androidx.appcompat.widget.AppCompatRadioButton,%20android.view.inspector.PropertyReader)>
 pub fn[T0 : IsAppCompatRadioButton, T1 : @AndroidViewInspector.IsPropertyReader] AppCompatRadioButton_InspectionCompanion::read_properties(self : AppCompatRadioButton_InspectionCompanion, app_compat_radio_button : T0, property_reader : T1) -> Unit {
-  let args = m_app_compat_radio_button_inspection_companion__read_properties.borrow_args(2)
-  let held0 = app_compat_radio_button.as_app_compat_radio_button().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = property_reader.as_property_reader().as_jobject()
-  args.set_obj(1, held1)
-  m_app_compat_radio_button_inspection_companion__read_properties.invoke_void(self.0, args)
-  m_app_compat_radio_button_inspection_companion__read_properties.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_app_compat_radio_button_inspection_companion__read_properties.invoke_void_obj_obj(self.0, app_compat_radio_button.as_app_compat_radio_button().as_jobject(), property_reader.as_property_reader().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] AppCompatRadioButton_InspectionCompanion::cast(obj : T) -> AppCompatRadioButton_InspectionCompanion? {

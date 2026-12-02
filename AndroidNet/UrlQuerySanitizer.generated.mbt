@@ -342,15 +342,7 @@ let m_url_query_sanitizer__register_parameters : @JniRuntime.MemberCell = @JniRu
 /// Register a value sanitizer for an array of parameters.
 /// Docs: <https://developer.android.com/reference/android/net/UrlQuerySanitizer#registerParameters(java.lang.String[],%20android.net.UrlQuerySanitizer.ValueSanitizer)>
 pub fn[T : IsUrlQuerySanitizer_ValueSanitizer] UrlQuerySanitizer::register_parameters(self : UrlQuerySanitizer, parameters : @JniRuntime.JObjectArray[@JavaLang.JString], value_sanitizer : T) -> Unit {
-  let args = m_url_query_sanitizer__register_parameters.borrow_args(2)
-  let held0 = parameters.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = value_sanitizer.as_url_query_sanitizer_value_sanitizer().as_jobject()
-  args.set_obj(1, held1)
-  m_url_query_sanitizer__register_parameters.invoke_void(self.0, args)
-  m_url_query_sanitizer__register_parameters.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_url_query_sanitizer__register_parameters.invoke_void_obj_obj(self.0, parameters.as_jobject(), value_sanitizer.as_url_query_sanitizer_value_sanitizer().as_jobject())
 }
 
 let m_url_query_sanitizer__set_allow_unregistered_paramaters : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/net/UrlQuerySanitizer", b"setAllowUnregisteredParamaters", b"(Z)V", false)

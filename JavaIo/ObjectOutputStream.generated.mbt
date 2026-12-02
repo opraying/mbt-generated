@@ -298,14 +298,7 @@ pub fn ObjectOutputStream::write_int(self : ObjectOutputStream, val : Int) -> Un
 let m_object_output_stream__write_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/io/ObjectOutputStream", b"write", b"([BII)V", false)
 /// Docs: <https://developer.android.com/reference/java/io/ObjectOutputStream#write(byte[],%20int,%20int)>
 pub fn ObjectOutputStream::write_int_int(self : ObjectOutputStream, buf : @JniRuntime.JByteArray, off : Int, len : Int) -> Unit raise @JniRuntime.JniError {
-  let args = m_object_output_stream__write_int_int.borrow_args(3)
-  let held0 = buf.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, off)
-  args.set_i32(2, len)
-  m_object_output_stream__write_int_int.invoke_void(self.0, args)
-  m_object_output_stream__write_int_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_object_output_stream__write_int_int.invoke_void_obj_i32_i32(self.0, buf.as_jobject(), off, len)
   @JniRuntime.check_jni()
 }
 

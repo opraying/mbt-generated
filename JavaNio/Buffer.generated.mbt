@@ -234,11 +234,7 @@ let m_buffer__slice_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::m
 /// Docs: <https://developer.android.com/reference/java/nio/Buffer#slice(int,%20int)>
 pub fn Buffer::slice_int_int(self : Buffer, arg0 : Int, arg1 : Int) -> Buffer? raise @JniRuntime.JniError {
   @JniRuntime.require_api(34)
-  let args = m_buffer__slice_int_int.borrow_args(2)
-  args.set_i32(0, arg0)
-  args.set_i32(1, arg1)
-  let value = m_buffer__slice_int_int.invoke_obj(self.0, args)
-  m_buffer__slice_int_int.release_args()
+  let value = m_buffer__slice_int_int.invoke_obj_i32_i32(self.0, arg0, arg1)
   match value {
     None => None
     Some(obj) => Some(Buffer::from_jobject(obj))

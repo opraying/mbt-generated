@@ -148,13 +148,7 @@ let m_view_pager2__add_item_decoration_int : @JniRuntime.MemberCell = @JniRuntim
 /// Add an `ItemDecoration` to this ViewPager2.
 /// Docs: <https://developer.android.com/reference/androidx/viewpager2/widget/ViewPager2#addItemDecoration(androidx.recyclerview.widget.RecyclerView.ItemDecoration,%20int)>
 pub fn[T : @AndroidxRecyclerviewWidget.IsRecyclerView_ItemDecoration] ViewPager2::add_item_decoration_int(self : ViewPager2, decor : T, index : Int) -> Unit {
-  let args = m_view_pager2__add_item_decoration_int.borrow_args(2)
-  let held0 = decor.as_recycler_view_item_decoration().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, index)
-  m_view_pager2__add_item_decoration_int.invoke_void(self.0, args)
-  m_view_pager2__add_item_decoration_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_view_pager2__add_item_decoration_int.invoke_void_obj_i32(self.0, decor.as_recycler_view_item_decoration().as_jobject(), index)
 }
 
 let m_view_pager2__begin_fake_drag : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/viewpager2/widget/ViewPager2", b"beginFakeDrag", b"()Z", false)
@@ -376,11 +370,7 @@ pub fn ViewPager2::on_layout(self : ViewPager2, changed : Bool, l : Int, t : Int
 let m_view_pager2__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/viewpager2/widget/ViewPager2", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/viewpager2/widget/ViewPager2#onMeasure(int,%20int)>
 pub fn ViewPager2::on_measure(self : ViewPager2, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_view_pager2__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_view_pager2__on_measure.invoke_void(self.0, args)
-  m_view_pager2__on_measure.release_args()
+  m_view_pager2__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_view_pager2__on_restore_instance_state : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/viewpager2/widget/ViewPager2", b"onRestoreInstanceState", b"(Landroid/os/Parcelable;)V", false)

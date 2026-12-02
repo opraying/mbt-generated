@@ -98,15 +98,7 @@ let m_linear_layout_manager__calculate_extra_layout_space : @JniRuntime.MemberCe
 /// Calculates the amount of extra space (in pixels) that should be laid out by LinearLayoutManager} and stores the result in `extraLayoutSpace`.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/LinearLayoutManager#calculateExtraLayoutSpace(androidx.recyclerview.widget.RecyclerView.State,%20int[])>
 pub fn[T : IsRecyclerView_State] LinearLayoutManager::calculate_extra_layout_space(self : LinearLayoutManager, state : T, extra_layout_space : @JniRuntime.JIntArray) -> Unit {
-  let args = m_linear_layout_manager__calculate_extra_layout_space.borrow_args(2)
-  let held0 = state.as_recycler_view_state().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = extra_layout_space.as_jobject()
-  args.set_obj(1, held1)
-  m_linear_layout_manager__calculate_extra_layout_space.invoke_void(self.0, args)
-  m_linear_layout_manager__calculate_extra_layout_space.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_linear_layout_manager__calculate_extra_layout_space.invoke_void_obj_obj(self.0, state.as_recycler_view_state().as_jobject(), extra_layout_space.as_jobject())
 }
 
 let m_linear_layout_manager__can_scroll_horizontally : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/LinearLayoutManager", b"canScrollHorizontally", b"()Z", false)
@@ -142,13 +134,7 @@ pub fn[T2 : IsRecyclerView_State, T3 : IsRecyclerView_LayoutManager_LayoutPrefet
 let m_linear_layout_manager__collect_initial_prefetch_positions : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/LinearLayoutManager", b"collectInitialPrefetchPositions", b"(ILandroidx/recyclerview/widget/RecyclerView$LayoutManager$LayoutPrefetchRegistry;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/LinearLayoutManager#collectInitialPrefetchPositions(int,%20androidx.recyclerview.widget.RecyclerView.LayoutManager.LayoutPrefetchRegistry)>
 pub fn[T : IsRecyclerView_LayoutManager_LayoutPrefetchRegistry] LinearLayoutManager::collect_initial_prefetch_positions(self : LinearLayoutManager, adapter_item_count : Int, layout_prefetch_registry : T) -> Unit {
-  let args = m_linear_layout_manager__collect_initial_prefetch_positions.borrow_args(2)
-  args.set_i32(0, adapter_item_count)
-  let held1 = layout_prefetch_registry.as_recycler_view_layout_manager_layout_prefetch_registry().as_jobject()
-  args.set_obj(1, held1)
-  m_linear_layout_manager__collect_initial_prefetch_positions.invoke_void(self.0, args)
-  m_linear_layout_manager__collect_initial_prefetch_positions.release_args()
-  @JniRuntime.keepalive(held1)
+  m_linear_layout_manager__collect_initial_prefetch_positions.invoke_void_i32_obj(self.0, adapter_item_count, layout_prefetch_registry.as_recycler_view_layout_manager_layout_prefetch_registry().as_jobject())
 }
 
 let m_linear_layout_manager__compute_horizontal_scroll_extent : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/LinearLayoutManager", b"computeHorizontalScrollExtent", b"(Landroidx/recyclerview/widget/RecyclerView$State;)I", false)
@@ -360,15 +346,7 @@ pub fn[T : @AndroidContent.IsContext] LinearLayoutManager::new_int_bool(context 
 let m_linear_layout_manager__on_detached_from_window_recycler : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/LinearLayoutManager", b"onDetachedFromWindow", b"(Landroidx/recyclerview/widget/RecyclerView;Landroidx/recyclerview/widget/RecyclerView$Recycler;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/LinearLayoutManager#onDetachedFromWindow(androidx.recyclerview.widget.RecyclerView,%20androidx.recyclerview.widget.RecyclerView.Recycler)>
 pub fn[T0 : IsRecyclerView, T1 : IsRecyclerView_Recycler] LinearLayoutManager::on_detached_from_window_recycler(self : LinearLayoutManager, view : T0, recycler : T1) -> Unit {
-  let args = m_linear_layout_manager__on_detached_from_window_recycler.borrow_args(2)
-  let held0 = view.as_recycler_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = recycler.as_recycler_view_recycler().as_jobject()
-  args.set_obj(1, held1)
-  m_linear_layout_manager__on_detached_from_window_recycler.invoke_void(self.0, args)
-  m_linear_layout_manager__on_detached_from_window_recycler.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_linear_layout_manager__on_detached_from_window_recycler.invoke_void_obj_obj(self.0, view.as_recycler_view().as_jobject(), recycler.as_recycler_view_recycler().as_jobject())
 }
 
 let m_linear_layout_manager__on_focus_search_failed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/LinearLayoutManager", b"onFocusSearchFailed", b"(Landroid/view/View;ILandroidx/recyclerview/widget/RecyclerView$Recycler;Landroidx/recyclerview/widget/RecyclerView$State;)Landroid/view/View;", false)
@@ -419,15 +397,7 @@ pub fn[T0 : IsRecyclerView_Recycler, T1 : IsRecyclerView_State, T2 : @AndroidxCo
 let m_linear_layout_manager__on_layout_children : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/LinearLayoutManager", b"onLayoutChildren", b"(Landroidx/recyclerview/widget/RecyclerView$Recycler;Landroidx/recyclerview/widget/RecyclerView$State;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/LinearLayoutManager#onLayoutChildren(androidx.recyclerview.widget.RecyclerView.Recycler,%20androidx.recyclerview.widget.RecyclerView.State)>
 pub fn[T0 : IsRecyclerView_Recycler, T1 : IsRecyclerView_State] LinearLayoutManager::on_layout_children(self : LinearLayoutManager, recycler : T0, state : T1) -> Unit {
-  let args = m_linear_layout_manager__on_layout_children.borrow_args(2)
-  let held0 = recycler.as_recycler_view_recycler().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = state.as_recycler_view_state().as_jobject()
-  args.set_obj(1, held1)
-  m_linear_layout_manager__on_layout_children.invoke_void(self.0, args)
-  m_linear_layout_manager__on_layout_children.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_linear_layout_manager__on_layout_children.invoke_void_obj_obj(self.0, recycler.as_recycler_view_recycler().as_jobject(), state.as_recycler_view_state().as_jobject())
 }
 
 let m_linear_layout_manager__on_layout_completed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/LinearLayoutManager", b"onLayoutCompleted", b"(Landroidx/recyclerview/widget/RecyclerView$State;)V", false)
@@ -519,11 +489,7 @@ let m_linear_layout_manager__scroll_to_position_with_offset : @JniRuntime.Member
 /// Scroll to the specified adapter position with the given offset from resolved layout start.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/LinearLayoutManager#scrollToPositionWithOffset(int,%20int)>
 pub fn LinearLayoutManager::scroll_to_position_with_offset(self : LinearLayoutManager, position : Int, offset : Int) -> Unit {
-  let args = m_linear_layout_manager__scroll_to_position_with_offset.borrow_args(2)
-  args.set_i32(0, position)
-  args.set_i32(1, offset)
-  m_linear_layout_manager__scroll_to_position_with_offset.invoke_void(self.0, args)
-  m_linear_layout_manager__scroll_to_position_with_offset.release_args()
+  m_linear_layout_manager__scroll_to_position_with_offset.invoke_void_i32_i32(self.0, position, offset)
 }
 
 let m_linear_layout_manager__scroll_vertically_by : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/LinearLayoutManager", b"scrollVerticallyBy", b"(ILandroidx/recyclerview/widget/RecyclerView$Recycler;Landroidx/recyclerview/widget/RecyclerView$State;)I", false)

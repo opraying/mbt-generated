@@ -60,15 +60,7 @@ pub extend ProxyController with @JavaLang.IsObject::{as_object}
 let m_proxy_controller__clear_proxy_override : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/webkit/ProxyController", b"clearProxyOverride", b"(Ljava/util/concurrent/Executor;Ljava/lang/Runnable;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/webkit/ProxyController#clearProxyOverride(java.util.concurrent.Executor,%20java.lang.Runnable)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : @JavaLang.IsRunnable] ProxyController::clear_proxy_override(self : ProxyController, executor : T0, listener : T1) -> Unit {
-  let args = m_proxy_controller__clear_proxy_override.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = listener.as_runnable().as_jobject()
-  args.set_obj(1, held1)
-  m_proxy_controller__clear_proxy_override.invoke_void(self.0, args)
-  m_proxy_controller__clear_proxy_override.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_proxy_controller__clear_proxy_override.invoke_void_obj_obj(self.0, executor.as_executor().as_jobject(), listener.as_runnable().as_jobject())
 }
 
 let m_proxy_controller__instance : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/webkit/ProxyController", b"getInstance", b"()Landroidx/webkit/ProxyController;", true)

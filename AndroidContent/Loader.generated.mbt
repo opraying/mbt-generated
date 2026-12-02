@@ -241,13 +241,7 @@ let m_loader__register_listener : @JniRuntime.MemberCell = @JniRuntime.MemberCel
 /// signature: (ILandroid/content/Loader$OnLoadCompleteListener<TD;>;)V
 /// Docs: <https://developer.android.com/reference/android/content/Loader#registerListener(int,%20android.content.Loader.OnLoadCompleteListener)>
 pub fn[D, T : IsLoader_OnLoadCompleteListener] Loader::register_listener(self : Loader[D], id : Int, listener : T) -> Unit {
-  let args = m_loader__register_listener.borrow_args(2)
-  args.set_i32(0, id)
-  let held1 = listener.as_loader_on_load_complete_listener().as_jobject()
-  args.set_obj(1, held1)
-  m_loader__register_listener.invoke_void(self.0, args)
-  m_loader__register_listener.release_args()
-  @JniRuntime.keepalive(held1)
+  m_loader__register_listener.invoke_void_i32_obj(self.0, id, listener.as_loader_on_load_complete_listener().as_jobject())
 }
 
 let m_loader__register_on_load_canceled_listener : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/Loader", b"registerOnLoadCanceledListener", b"(Landroid/content/Loader$OnLoadCanceledListener;)V", false)

@@ -191,21 +191,15 @@ let m_static_layout_builder__set_indents : @JniRuntime.MemberCell = @JniRuntime.
 /// Set indents. Arguments are arrays holding an indent amount, one per line, measured in pixels.
 /// Docs: <https://developer.android.com/reference/android/text/StaticLayout.Builder#setIndents(int[],%20int[])>
 pub fn StaticLayout_Builder::set_indents(self : StaticLayout_Builder, left_indents : @JniRuntime.JIntArray?, right_indents : @JniRuntime.JIntArray?) -> StaticLayout_Builder {
-  let args = m_static_layout_builder__set_indents.borrow_args(2)
   let held0 = match left_indents {
     None => @JniRuntime.null_object()
     Some(arr) => arr.as_jobject()
   }
-  args.set_obj(0, held0)
   let held1 = match right_indents {
     None => @JniRuntime.null_object()
     Some(arr) => arr.as_jobject()
   }
-  args.set_obj(1, held1)
-  let value = m_static_layout_builder__set_indents.invoke_obj(self.0, args)
-  m_static_layout_builder__set_indents.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_static_layout_builder__set_indents.invoke_obj_obj_obj(self.0, held0, held1)
   match value {
     None => {
       @JniRuntime.abort_null()

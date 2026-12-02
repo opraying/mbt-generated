@@ -61,18 +61,11 @@ let m_shortcut_info_builder__add_capability_binding : @JniRuntime.MemberCell = @
 /// Docs: <https://developer.android.com/reference/android/content/pm/ShortcutInfo.Builder#addCapabilityBinding(android.content.pm.Capability,%20android.content.pm.CapabilityParams)>
 pub fn[T0 : IsCapability, T1 : IsCapabilityParams] ShortcutInfo_Builder::add_capability_binding(self : ShortcutInfo_Builder, capability : T0, capability_params : T1?) -> ShortcutInfo_Builder raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_shortcut_info_builder__add_capability_binding.borrow_args(2)
-  let held0 = capability.as_capability().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match capability_params {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_capability_params().as_jobject()
   }
-  args.set_obj(1, held1)
-  let value = m_shortcut_info_builder__add_capability_binding.invoke_obj(self.0, args)
-  m_shortcut_info_builder__add_capability_binding.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_shortcut_info_builder__add_capability_binding.invoke_obj_obj_obj(self.0, capability.as_capability().as_jobject(), held1)
   match value {
     None => {
       @JniRuntime.abort_null()

@@ -61,15 +61,7 @@ let m_on_apply_window_insets_listener__on_apply_window_insets : @JniRuntime.Memb
 /// When `ViewCompat#setOnApplyWindowInsetsListener(View, OnApplyWindowInsetsListener) set` on a View, this listener method will be called instead of the view's own `onApplyWindowInsets`
 /// Docs: <https://developer.android.com/reference/androidx/core/view/OnApplyWindowInsetsListener#onApplyWindowInsets(android.view.View,%20androidx.core.view.WindowInsetsCompat)>
 pub fn[T0 : @AndroidView.IsView, T1 : IsWindowInsetsCompat] OnApplyWindowInsetsListener::on_apply_window_insets(self : OnApplyWindowInsetsListener, v : T0, insets : T1) -> WindowInsetsCompat {
-  let args = m_on_apply_window_insets_listener__on_apply_window_insets.borrow_args(2)
-  let held0 = v.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = insets.as_window_insets_compat().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_on_apply_window_insets_listener__on_apply_window_insets.invoke_obj(self.0, args)
-  m_on_apply_window_insets_listener__on_apply_window_insets.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_on_apply_window_insets_listener__on_apply_window_insets.invoke_obj_obj_obj(self.0, v.as_view().as_jobject(), insets.as_window_insets_compat().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()

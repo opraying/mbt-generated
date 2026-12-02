@@ -126,18 +126,11 @@ let m_vibrator_manager__vibrate_vibration_attributes : @JniRuntime.MemberCell = 
 /// Docs: <https://developer.android.com/reference/android/os/VibratorManager#vibrate(android.os.CombinedVibration,%20android.os.VibrationAttributes)>
 pub fn[T0 : IsCombinedVibration, T1 : IsVibrationAttributes] VibratorManager::vibrate_vibration_attributes(self : VibratorManager, effect : T0, attributes : T1?) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(31)
-  let args = m_vibrator_manager__vibrate_vibration_attributes.borrow_args(2)
-  let held0 = effect.as_combined_vibration().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match attributes {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_vibration_attributes().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_vibrator_manager__vibrate_vibration_attributes.invoke_void(self.0, args)
-  m_vibrator_manager__vibrate_vibration_attributes.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_vibrator_manager__vibrate_vibration_attributes.invoke_void_obj_obj(self.0, effect.as_combined_vibration().as_jobject(), held1)
 }
 pub fn VibratorManager::vibrate_vibration_attributes_available() -> Bool {
   @JniRuntime.api_available(31)

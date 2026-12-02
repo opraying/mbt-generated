@@ -126,15 +126,7 @@ let m_sorted_list_callback__get_change_payload : @JniRuntime.MemberCell = @JniRu
 /// signature: (TT2;TT2;)Ljava/lang/Object;
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/SortedList.Callback#getChangePayload(java.lang.Object,%20java.lang.Object)>
 pub fn[T2 : @JniRuntime.JavaObject] SortedList_Callback::get_change_payload(self : SortedList_Callback[T2], item1 : T2, item2 : T2) -> @JavaLang.Object? {
-  let args = m_sorted_list_callback__get_change_payload.borrow_args(2)
-  let held0 = item1.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = item2.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_sorted_list_callback__get_change_payload.invoke_obj(self.0, args)
-  m_sorted_list_callback__get_change_payload.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_sorted_list_callback__get_change_payload.invoke_obj_obj_obj(self.0, item1.as_jobject(), item2.as_jobject())
   match value {
     None => None
     Some(obj) => Some(@JavaLang.Object::from_jobject(obj))
@@ -158,11 +150,7 @@ let m_sorted_list_callback__on_changed : @JniRuntime.MemberCell = @JniRuntime.Me
 /// Called by the SortedList when the item at the given position is updated.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/SortedList.Callback#onChanged(int,%20int)>
 pub fn[T2] SortedList_Callback::on_changed(self : SortedList_Callback[T2], position : Int, count : Int) -> Unit {
-  let args = m_sorted_list_callback__on_changed.borrow_args(2)
-  args.set_i32(0, position)
-  args.set_i32(1, count)
-  m_sorted_list_callback__on_changed.invoke_void(self.0, args)
-  m_sorted_list_callback__on_changed.release_args()
+  m_sorted_list_callback__on_changed.invoke_void_i32_i32(self.0, position, count)
 }
 
 let m_sorted_list_callback__on_changed_object : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/SortedList$Callback", b"onChanged", b"(IILjava/lang/Object;)V", false)

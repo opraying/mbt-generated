@@ -68,13 +68,7 @@ let m_on_back_invoked_dispatcher__register_on_back_invoked_callback : @JniRuntim
 /// Docs: <https://developer.android.com/reference/android/window/OnBackInvokedDispatcher#registerOnBackInvokedCallback(int,%20android.window.OnBackInvokedCallback)>
 pub fn[T : IsOnBackInvokedCallback] OnBackInvokedDispatcher::register_on_back_invoked_callback(self : OnBackInvokedDispatcher, arg0 : Int, arg1 : T) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_on_back_invoked_dispatcher__register_on_back_invoked_callback.borrow_args(2)
-  args.set_i32(0, arg0)
-  let held1 = arg1.as_on_back_invoked_callback().as_jobject()
-  args.set_obj(1, held1)
-  m_on_back_invoked_dispatcher__register_on_back_invoked_callback.invoke_void(self.0, args)
-  m_on_back_invoked_dispatcher__register_on_back_invoked_callback.release_args()
-  @JniRuntime.keepalive(held1)
+  m_on_back_invoked_dispatcher__register_on_back_invoked_callback.invoke_void_i32_obj(self.0, arg0, arg1.as_on_back_invoked_callback().as_jobject())
 }
 pub fn OnBackInvokedDispatcher::register_on_back_invoked_callback_available() -> Bool {
   @JniRuntime.api_available(33)

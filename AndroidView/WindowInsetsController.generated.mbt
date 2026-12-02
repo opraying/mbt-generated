@@ -155,11 +155,7 @@ let m_window_insets_controller__set_system_bars_appearance : @JniRuntime.MemberC
 /// Docs: <https://developer.android.com/reference/android/view/WindowInsetsController#setSystemBarsAppearance(int,%20int)>
 pub fn WindowInsetsController::set_system_bars_appearance(self : WindowInsetsController, appearance : Int, mask : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(30)
-  let args = m_window_insets_controller__set_system_bars_appearance.borrow_args(2)
-  args.set_i32(0, appearance)
-  args.set_i32(1, mask)
-  m_window_insets_controller__set_system_bars_appearance.invoke_void(self.0, args)
-  m_window_insets_controller__set_system_bars_appearance.release_args()
+  m_window_insets_controller__set_system_bars_appearance.invoke_void_i32_i32(self.0, appearance, mask)
 }
 pub fn WindowInsetsController::set_system_bars_appearance_available() -> Bool {
   @JniRuntime.api_available(30)

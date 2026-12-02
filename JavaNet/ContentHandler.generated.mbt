@@ -70,15 +70,7 @@ pub fn[T : IsURLConnection] ContentHandler::get_content(self : ContentHandler, a
 let m_content_handler__get_content_array_class : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/net/ContentHandler", b"getContent", b"(Ljava/net/URLConnection;[Ljava/lang/Class;)Ljava/lang/Object;", false)
 /// Docs: <https://developer.android.com/reference/java/net/ContentHandler#getContent(java.net.URLConnection,%20java.lang.Class[])>
 pub fn[T : IsURLConnection] ContentHandler::get_content_array_class(self : ContentHandler, urlc : T, classes : @JniRuntime.JObjectArray[@JavaLang.Class[@JniRuntime.JObject]]) -> @JavaLang.Object? raise @JniRuntime.JniError {
-  let args = m_content_handler__get_content_array_class.borrow_args(2)
-  let held0 = urlc.as_url_connection().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = classes.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_content_handler__get_content_array_class.invoke_obj(self.0, args)
-  m_content_handler__get_content_array_class.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_content_handler__get_content_array_class.invoke_obj_obj_obj(self.0, urlc.as_url_connection().as_jobject(), classes.as_jobject())
   @JniRuntime.check_jni()
   match value {
     None => None

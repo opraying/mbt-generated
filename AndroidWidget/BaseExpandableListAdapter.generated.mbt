@@ -86,11 +86,7 @@ pub fn BaseExpandableListAdapter::child_type_count(self : BaseExpandableListAdap
 let m_base_expandable_list_adapter__get_child_type : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/BaseExpandableListAdapter", b"getChildType", b"(II)I", false)
 /// Docs: <https://developer.android.com/reference/android/widget/BaseExpandableListAdapter#getChildType(int,%20int)>
 pub fn BaseExpandableListAdapter::get_child_type(self : BaseExpandableListAdapter, group_position : Int, child_position : Int) -> Int {
-  let args = m_base_expandable_list_adapter__get_child_type.borrow_args(2)
-  args.set_i32(0, group_position)
-  args.set_i32(1, child_position)
-  let value = m_base_expandable_list_adapter__get_child_type.invoke_i32(self.0, args)
-  m_base_expandable_list_adapter__get_child_type.release_args()
+  let value = m_base_expandable_list_adapter__get_child_type.invoke_i32_i32_i32(self.0, group_position, child_position)
   value
 }
 

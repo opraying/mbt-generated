@@ -301,25 +301,13 @@ pub fn AppCompatButton::set_all_caps(self : AppCompatButton, all_caps : Bool) ->
 let m_app_compat_button__set_auto_size_text_type_uniform_with_configuration : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/AppCompatButton", b"setAutoSizeTextTypeUniformWithConfiguration", b"(IIII)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/AppCompatButton#setAutoSizeTextTypeUniformWithConfiguration(int,%20int,%20int,%20int)>
 pub fn AppCompatButton::set_auto_size_text_type_uniform_with_configuration(self : AppCompatButton, auto_size_min_text_size : Int, auto_size_max_text_size : Int, auto_size_step_granularity : Int, unit : Int) -> Unit {
-  let args = m_app_compat_button__set_auto_size_text_type_uniform_with_configuration.borrow_args(4)
-  args.set_i32(0, auto_size_min_text_size)
-  args.set_i32(1, auto_size_max_text_size)
-  args.set_i32(2, auto_size_step_granularity)
-  args.set_i32(3, unit)
-  m_app_compat_button__set_auto_size_text_type_uniform_with_configuration.invoke_void(self.0, args)
-  m_app_compat_button__set_auto_size_text_type_uniform_with_configuration.release_args()
+  m_app_compat_button__set_auto_size_text_type_uniform_with_configuration.invoke_void_i32_i32_i32_i32(self.0, auto_size_min_text_size, auto_size_max_text_size, auto_size_step_granularity, unit)
 }
 
 let m_app_compat_button__set_auto_size_text_type_uniform_with_preset_sizes : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/AppCompatButton", b"setAutoSizeTextTypeUniformWithPresetSizes", b"([II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/AppCompatButton#setAutoSizeTextTypeUniformWithPresetSizes(int[],%20int)>
 pub fn AppCompatButton::set_auto_size_text_type_uniform_with_preset_sizes(self : AppCompatButton, preset_sizes : @JniRuntime.JIntArray, unit : Int) -> Unit {
-  let args = m_app_compat_button__set_auto_size_text_type_uniform_with_preset_sizes.borrow_args(2)
-  let held0 = preset_sizes.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, unit)
-  m_app_compat_button__set_auto_size_text_type_uniform_with_preset_sizes.invoke_void(self.0, args)
-  m_app_compat_button__set_auto_size_text_type_uniform_with_preset_sizes.release_args()
-  @JniRuntime.keepalive(held0)
+  m_app_compat_button__set_auto_size_text_type_uniform_with_preset_sizes.invoke_void_obj_i32(self.0, preset_sizes.as_jobject(), unit)
 }
 
 let m_app_compat_button__set_auto_size_text_type_with_defaults : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/AppCompatButton", b"setAutoSizeTextTypeWithDefaults", b"(I)V", false)
@@ -430,23 +418,13 @@ pub fn[T : @AndroidGraphics.IsPorterDuff_Mode] AppCompatButton::set_support_comp
 let m_app_compat_button__set_text_appearance_context_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/AppCompatButton", b"setTextAppearance", b"(Landroid/content/Context;I)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/AppCompatButton#setTextAppearance(android.content.Context,%20int)>
 pub fn[T : @AndroidContent.IsContext] AppCompatButton::set_text_appearance_context_int(self : AppCompatButton, context : T, res_id : Int) -> Unit {
-  let args = m_app_compat_button__set_text_appearance_context_int.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, res_id)
-  m_app_compat_button__set_text_appearance_context_int.invoke_void(self.0, args)
-  m_app_compat_button__set_text_appearance_context_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_app_compat_button__set_text_appearance_context_int.invoke_void_obj_i32(self.0, context.as_context().as_jobject(), res_id)
 }
 
 let m_app_compat_button__set_text_size_int_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/AppCompatButton", b"setTextSize", b"(IF)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/AppCompatButton#setTextSize(int,%20float)>
 pub fn AppCompatButton::set_text_size_int_float(self : AppCompatButton, unit : Int, size : Float) -> Unit {
-  let args = m_app_compat_button__set_text_size_int_float.borrow_args(2)
-  args.set_i32(0, unit)
-  args.set_f32(1, size)
-  m_app_compat_button__set_text_size_int_float.invoke_void(self.0, args)
-  m_app_compat_button__set_text_size_int_float.release_args()
+  m_app_compat_button__set_text_size_int_float.invoke_void_i32_f32(self.0, unit, size)
 }
 
 let m_app_compat_button__set_typeface_ret_void : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/AppCompatButton", b"setTypeface", b"(Landroid/graphics/Typeface;)V", false)

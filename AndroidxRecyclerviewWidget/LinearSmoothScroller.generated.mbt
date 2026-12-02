@@ -142,13 +142,7 @@ let m_linear_smooth_scroller__calculate_dx_to_make_visible : @JniRuntime.MemberC
 /// Calculates the horizontal scroll amount necessary to make the given view fully visible inside the RecyclerView.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/LinearSmoothScroller#calculateDxToMakeVisible(android.view.View,%20int)>
 pub fn[T : @AndroidView.IsView] LinearSmoothScroller::calculate_dx_to_make_visible(self : LinearSmoothScroller, view : T, snap_preference : Int) -> Int {
-  let args = m_linear_smooth_scroller__calculate_dx_to_make_visible.borrow_args(2)
-  let held0 = view.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, snap_preference)
-  let value = m_linear_smooth_scroller__calculate_dx_to_make_visible.invoke_i32(self.0, args)
-  m_linear_smooth_scroller__calculate_dx_to_make_visible.release_args()
-  @JniRuntime.keepalive(held0)
+  let value = m_linear_smooth_scroller__calculate_dx_to_make_visible.invoke_i32_obj_i32(self.0, view.as_view().as_jobject(), snap_preference)
   value
 }
 
@@ -156,13 +150,7 @@ let m_linear_smooth_scroller__calculate_dy_to_make_visible : @JniRuntime.MemberC
 /// Calculates the vertical scroll amount necessary to make the given view fully visible inside the RecyclerView.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/LinearSmoothScroller#calculateDyToMakeVisible(android.view.View,%20int)>
 pub fn[T : @AndroidView.IsView] LinearSmoothScroller::calculate_dy_to_make_visible(self : LinearSmoothScroller, view : T, snap_preference : Int) -> Int {
-  let args = m_linear_smooth_scroller__calculate_dy_to_make_visible.borrow_args(2)
-  let held0 = view.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, snap_preference)
-  let value = m_linear_smooth_scroller__calculate_dy_to_make_visible.invoke_i32(self.0, args)
-  m_linear_smooth_scroller__calculate_dy_to_make_visible.release_args()
-  @JniRuntime.keepalive(held0)
+  let value = m_linear_smooth_scroller__calculate_dy_to_make_visible.invoke_i32_obj_i32(self.0, view.as_view().as_jobject(), snap_preference)
   value
 }
 

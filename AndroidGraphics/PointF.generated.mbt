@@ -221,11 +221,7 @@ pub fn PointF::new_point_f_available() -> Bool {
 let m_point_f__offset : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/PointF", b"offset", b"(FF)V", false)
 /// Docs: <https://developer.android.com/reference/android/graphics/PointF#offset(float,%20float)>
 pub fn PointF::offset(self : PointF, dx : Float, dy : Float) -> Unit {
-  let args = m_point_f__offset.borrow_args(2)
-  args.set_f32(0, dx)
-  args.set_f32(1, dy)
-  m_point_f__offset.invoke_void(self.0, args)
-  m_point_f__offset.release_args()
+  m_point_f__offset.invoke_void_f32_f32(self.0, dx, dy)
 }
 
 let m_point_f__read_from_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/PointF", b"readFromParcel", b"(Landroid/os/Parcel;)V", false)
@@ -246,11 +242,7 @@ let m_point_f__set_float_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell
 /// Set the point's x and y coordinates
 /// Docs: <https://developer.android.com/reference/android/graphics/PointF#set(float,%20float)>
 pub fn PointF::set_float_float(self : PointF, x : Float, y : Float) -> Unit {
-  let args = m_point_f__set_float_float.borrow_args(2)
-  args.set_f32(0, x)
-  args.set_f32(1, y)
-  m_point_f__set_float_float.invoke_void(self.0, args)
-  m_point_f__set_float_float.release_args()
+  m_point_f__set_float_float.invoke_void_f32_f32(self.0, x, y)
 }
 
 let m_point_f__to_string_ : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/PointF", b"toString", b"()Ljava/lang/String;", false)
@@ -264,13 +256,7 @@ let m_point_f__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell
 /// Write this point to the specified parcel.
 /// Docs: <https://developer.android.com/reference/android/graphics/PointF#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] PointF::write_to_parcel(self : PointF, out : T, flags : Int) -> Unit {
-  let args = m_point_f__write_to_parcel.borrow_args(2)
-  let held0 = out.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_point_f__write_to_parcel.invoke_void(self.0, args)
-  m_point_f__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_point_f__write_to_parcel.invoke_void_obj_i32(self.0, out.as_parcel().as_jobject(), flags)
 }
 
 pub fn[T : @JniRuntime.JavaObject] PointF::cast(obj : T) -> PointF? {

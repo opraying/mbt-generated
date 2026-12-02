@@ -158,15 +158,7 @@ let m_sorted_map__put_first : @JniRuntime.MemberCell = @JniRuntime.MemberCell::m
 /// Docs: <https://developer.android.com/reference/java/util/SortedMap#putFirst(java.lang.Object,%20java.lang.Object)>
 pub fn[K : @JniRuntime.JavaObject, V : @JniRuntime.JavaObject] SortedMap::put_first(self : SortedMap[K, V], k : K, v : V) -> V? raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_sorted_map__put_first.borrow_args(2)
-  let held0 = k.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = v.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_sorted_map__put_first.invoke_obj(self.0, args)
-  m_sorted_map__put_first.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_sorted_map__put_first.invoke_obj_obj_obj(self.0, k.as_jobject(), v.as_jobject())
   match value {
     None => None
     Some(obj) => Some(V::from_jobject(obj))
@@ -183,15 +175,7 @@ let m_sorted_map__put_last : @JniRuntime.MemberCell = @JniRuntime.MemberCell::ma
 /// Docs: <https://developer.android.com/reference/java/util/SortedMap#putLast(java.lang.Object,%20java.lang.Object)>
 pub fn[K : @JniRuntime.JavaObject, V : @JniRuntime.JavaObject] SortedMap::put_last(self : SortedMap[K, V], k : K, v : V) -> V? raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_sorted_map__put_last.borrow_args(2)
-  let held0 = k.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = v.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_sorted_map__put_last.invoke_obj(self.0, args)
-  m_sorted_map__put_last.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_sorted_map__put_last.invoke_obj_obj_obj(self.0, k.as_jobject(), v.as_jobject())
   match value {
     None => None
     Some(obj) => Some(V::from_jobject(obj))
@@ -225,15 +209,7 @@ let m_sorted_map__sub_map : @JniRuntime.MemberCell = @JniRuntime.MemberCell::mak
 /// signature: (TK;TK;)Ljava/util/SortedMap<TK;TV;>;
 /// Docs: <https://developer.android.com/reference/java/util/SortedMap#subMap(java.lang.Object,%20java.lang.Object)>
 pub fn[K : @JniRuntime.JavaObject, V] SortedMap::sub_map(self : SortedMap[K, V], from_key : K, to_key : K) -> SortedMap[K, V] {
-  let args = m_sorted_map__sub_map.borrow_args(2)
-  let held0 = from_key.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = to_key.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_sorted_map__sub_map.invoke_obj(self.0, args)
-  m_sorted_map__sub_map.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_sorted_map__sub_map.invoke_obj_obj_obj(self.0, from_key.as_jobject(), to_key.as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()

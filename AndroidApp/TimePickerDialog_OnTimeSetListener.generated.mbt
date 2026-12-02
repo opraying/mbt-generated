@@ -61,14 +61,7 @@ let m_time_picker_dialog_on_time_set_listener__on_time_set : @JniRuntime.MemberC
 /// Called when the user is done setting a new time and the dialog has closed.
 /// Docs: <https://developer.android.com/reference/android/app/TimePickerDialog.OnTimeSetListener#onTimeSet(android.widget.TimePicker,%20int,%20int)>
 pub fn[T : @AndroidWidget.IsTimePicker] TimePickerDialog_OnTimeSetListener::on_time_set(self : TimePickerDialog_OnTimeSetListener, view : T, hour_of_day : Int, minute : Int) -> Unit {
-  let args = m_time_picker_dialog_on_time_set_listener__on_time_set.borrow_args(3)
-  let held0 = view.as_time_picker().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, hour_of_day)
-  args.set_i32(2, minute)
-  m_time_picker_dialog_on_time_set_listener__on_time_set.invoke_void(self.0, args)
-  m_time_picker_dialog_on_time_set_listener__on_time_set.release_args()
-  @JniRuntime.keepalive(held0)
+  m_time_picker_dialog_on_time_set_listener__on_time_set.invoke_void_obj_i32_i32(self.0, view.as_time_picker().as_jobject(), hour_of_day, minute)
 }
 
 pub fn[T : @JniRuntime.JavaObject] TimePickerDialog_OnTimeSetListener::cast(obj : T) -> TimePickerDialog_OnTimeSetListener? {

@@ -188,11 +188,7 @@ pub fn SpannableStringBuilder::clear_spans(self : SpannableStringBuilder) -> Uni
 let m_spannable_string_builder__delete : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/text/SpannableStringBuilder", b"delete", b"(II)Landroid/text/SpannableStringBuilder;", false)
 /// Docs: <https://developer.android.com/reference/android/text/SpannableStringBuilder#delete(int,%20int)>
 pub fn SpannableStringBuilder::delete(self : SpannableStringBuilder, start : Int, end : Int) -> SpannableStringBuilder {
-  let args = m_spannable_string_builder__delete.borrow_args(2)
-  args.set_i32(0, start)
-  args.set_i32(1, end)
-  let value = m_spannable_string_builder__delete.invoke_obj(self.0, args)
-  m_spannable_string_builder__delete.release_args()
+  let value = m_spannable_string_builder__delete.invoke_obj_i32_i32(self.0, start, end)
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -312,13 +308,7 @@ pub fn SpannableStringBuilder::hash_code(self : SpannableStringBuilder) -> Int {
 let m_spannable_string_builder__insert : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/text/SpannableStringBuilder", b"insert", b"(ILjava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;", false)
 /// Docs: <https://developer.android.com/reference/android/text/SpannableStringBuilder#insert(int,%20java.lang.CharSequence)>
 pub fn[T : @JavaLang.ToCharSequence] SpannableStringBuilder::insert(self : SpannableStringBuilder, where_ : Int, tb : T) -> SpannableStringBuilder {
-  let args = m_spannable_string_builder__insert.borrow_args(2)
-  args.set_i32(0, where_)
-  let held1 = tb.to_char_sequence()
-  args.set_obj(1, held1)
-  let value = m_spannable_string_builder__insert.invoke_obj(self.0, args)
-  m_spannable_string_builder__insert.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_spannable_string_builder__insert.invoke_obj_i32_obj(self.0, where_, tb.to_char_sequence())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -495,11 +485,7 @@ let m_spannable_string_builder__sub_sequence : @JniRuntime.MemberCell = @JniRunt
 /// Return a new CharSequence containing a copy of the specified range of this buffer, including the overlapping spans.
 /// Docs: <https://developer.android.com/reference/android/text/SpannableStringBuilder#subSequence(int,%20int)>
 pub fn SpannableStringBuilder::sub_sequence(self : SpannableStringBuilder, start : Int, end : Int) -> @JavaLang.CharSequence? {
-  let args = m_spannable_string_builder__sub_sequence.borrow_args(2)
-  args.set_i32(0, start)
-  args.set_i32(1, end)
-  let value = m_spannable_string_builder__sub_sequence.invoke_obj(self.0, args)
-  m_spannable_string_builder__sub_sequence.release_args()
+  let value = m_spannable_string_builder__sub_sequence.invoke_obj_i32_i32(self.0, start, end)
   match value {
     None => None
     Some(obj) => Some(@JavaLang.CharSequence::from_jobject(obj))

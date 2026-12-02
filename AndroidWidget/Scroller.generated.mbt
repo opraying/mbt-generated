@@ -243,13 +243,7 @@ let m_scroller__start_scroll : @JniRuntime.MemberCell = @JniRuntime.MemberCell::
 /// Start scrolling by providing a starting point and the distance to travel.
 /// Docs: <https://developer.android.com/reference/android/widget/Scroller#startScroll(int,%20int,%20int,%20int)>
 pub fn Scroller::start_scroll(self : Scroller, start_x : Int, start_y : Int, dx : Int, dy : Int) -> Unit {
-  let args = m_scroller__start_scroll.borrow_args(4)
-  args.set_i32(0, start_x)
-  args.set_i32(1, start_y)
-  args.set_i32(2, dx)
-  args.set_i32(3, dy)
-  m_scroller__start_scroll.invoke_void(self.0, args)
-  m_scroller__start_scroll.release_args()
+  m_scroller__start_scroll.invoke_void_i32_i32_i32_i32(self.0, start_x, start_y, dx, dy)
 }
 
 let m_scroller__start_scroll_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/Scroller", b"startScroll", b"(IIIII)V", false)

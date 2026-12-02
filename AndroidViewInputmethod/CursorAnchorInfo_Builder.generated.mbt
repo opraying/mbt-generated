@@ -151,13 +151,7 @@ pub fn CursorAnchorInfo_Builder::reset(self : CursorAnchorInfo_Builder) -> Unit 
 let m_cursor_anchor_info_builder__set_composing_text : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/inputmethod/CursorAnchorInfo$Builder", b"setComposingText", b"(ILjava/lang/CharSequence;)Landroid/view/inputmethod/CursorAnchorInfo$Builder;", false)
 /// Docs: <https://developer.android.com/reference/android/view/inputmethod/CursorAnchorInfo.Builder#setComposingText(int,%20java.lang.CharSequence)>
 pub fn[T : @JavaLang.ToCharSequence] CursorAnchorInfo_Builder::set_composing_text(self : CursorAnchorInfo_Builder, composing_text_start : Int, composing_text : T) -> CursorAnchorInfo_Builder {
-  let args = m_cursor_anchor_info_builder__set_composing_text.borrow_args(2)
-  args.set_i32(0, composing_text_start)
-  let held1 = composing_text.to_char_sequence()
-  args.set_obj(1, held1)
-  let value = m_cursor_anchor_info_builder__set_composing_text.invoke_obj(self.0, args)
-  m_cursor_anchor_info_builder__set_composing_text.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_cursor_anchor_info_builder__set_composing_text.invoke_obj_i32_obj(self.0, composing_text_start, composing_text.to_char_sequence())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -225,11 +219,7 @@ pub fn[T : @AndroidGraphics.IsMatrix] CursorAnchorInfo_Builder::set_matrix(self 
 let m_cursor_anchor_info_builder__set_selection_range : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/inputmethod/CursorAnchorInfo$Builder", b"setSelectionRange", b"(II)Landroid/view/inputmethod/CursorAnchorInfo$Builder;", false)
 /// Docs: <https://developer.android.com/reference/android/view/inputmethod/CursorAnchorInfo.Builder#setSelectionRange(int,%20int)>
 pub fn CursorAnchorInfo_Builder::set_selection_range(self : CursorAnchorInfo_Builder, new_start : Int, new_end : Int) -> CursorAnchorInfo_Builder {
-  let args = m_cursor_anchor_info_builder__set_selection_range.borrow_args(2)
-  args.set_i32(0, new_start)
-  args.set_i32(1, new_end)
-  let value = m_cursor_anchor_info_builder__set_selection_range.invoke_obj(self.0, args)
-  m_cursor_anchor_info_builder__set_selection_range.release_args()
+  let value = m_cursor_anchor_info_builder__set_selection_range.invoke_obj_i32_i32(self.0, new_start, new_end)
   match value {
     None => {
       @JniRuntime.abort_null()

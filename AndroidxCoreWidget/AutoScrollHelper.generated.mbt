@@ -155,11 +155,7 @@ let m_auto_scroll_helper__scroll_target_by : @JniRuntime.MemberCell = @JniRuntim
 /// Override this method to scroll the target view by the specified number of pixels.
 /// Docs: <https://developer.android.com/reference/androidx/core/widget/AutoScrollHelper#scrollTargetBy(int,%20int)>
 pub fn AutoScrollHelper::scroll_target_by(self : AutoScrollHelper, delta_x : Int, delta_y : Int) -> Unit {
-  let args = m_auto_scroll_helper__scroll_target_by.borrow_args(2)
-  args.set_i32(0, delta_x)
-  args.set_i32(1, delta_y)
-  m_auto_scroll_helper__scroll_target_by.invoke_void(self.0, args)
-  m_auto_scroll_helper__scroll_target_by.release_args()
+  m_auto_scroll_helper__scroll_target_by.invoke_void_i32_i32(self.0, delta_x, delta_y)
 }
 
 let m_auto_scroll_helper__set_activation_delay : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/core/widget/AutoScrollHelper", b"setActivationDelay", b"(I)Landroidx/core/widget/AutoScrollHelper;", false)

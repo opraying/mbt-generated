@@ -78,11 +78,7 @@ pub fn TintTypedArray::get_boolean(self : TintTypedArray, index : Int, def_value
 let m_tint_typed_array__get_color : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/TintTypedArray", b"getColor", b"(II)I", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/TintTypedArray#getColor(int,%20int)>
 pub fn TintTypedArray::get_color(self : TintTypedArray, index : Int, def_value : Int) -> Int {
-  let args = m_tint_typed_array__get_color.borrow_args(2)
-  args.set_i32(0, index)
-  args.set_i32(1, def_value)
-  let value = m_tint_typed_array__get_color.invoke_i32(self.0, args)
-  m_tint_typed_array__get_color.release_args()
+  let value = m_tint_typed_array__get_color.invoke_i32_i32_i32(self.0, index, def_value)
   value
 }
 
@@ -110,22 +106,14 @@ pub fn TintTypedArray::get_dimension(self : TintTypedArray, index : Int, def_val
 let m_tint_typed_array__get_dimension_pixel_offset : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/TintTypedArray", b"getDimensionPixelOffset", b"(II)I", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/TintTypedArray#getDimensionPixelOffset(int,%20int)>
 pub fn TintTypedArray::get_dimension_pixel_offset(self : TintTypedArray, index : Int, def_value : Int) -> Int {
-  let args = m_tint_typed_array__get_dimension_pixel_offset.borrow_args(2)
-  args.set_i32(0, index)
-  args.set_i32(1, def_value)
-  let value = m_tint_typed_array__get_dimension_pixel_offset.invoke_i32(self.0, args)
-  m_tint_typed_array__get_dimension_pixel_offset.release_args()
+  let value = m_tint_typed_array__get_dimension_pixel_offset.invoke_i32_i32_i32(self.0, index, def_value)
   value
 }
 
 let m_tint_typed_array__get_dimension_pixel_size : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/TintTypedArray", b"getDimensionPixelSize", b"(II)I", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/TintTypedArray#getDimensionPixelSize(int,%20int)>
 pub fn TintTypedArray::get_dimension_pixel_size(self : TintTypedArray, index : Int, def_value : Int) -> Int {
-  let args = m_tint_typed_array__get_dimension_pixel_size.borrow_args(2)
-  args.set_i32(0, index)
-  args.set_i32(1, def_value)
-  let value = m_tint_typed_array__get_dimension_pixel_size.invoke_i32(self.0, args)
-  m_tint_typed_array__get_dimension_pixel_size.release_args()
+  let value = m_tint_typed_array__get_dimension_pixel_size.invoke_i32_i32_i32(self.0, index, def_value)
   value
 }
 
@@ -204,22 +192,14 @@ pub fn TintTypedArray::get_index(self : TintTypedArray, at : Int) -> Int {
 let m_tint_typed_array__get_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/TintTypedArray", b"getInt", b"(II)I", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/TintTypedArray#getInt(int,%20int)>
 pub fn TintTypedArray::get_int(self : TintTypedArray, index : Int, def_value : Int) -> Int {
-  let args = m_tint_typed_array__get_int.borrow_args(2)
-  args.set_i32(0, index)
-  args.set_i32(1, def_value)
-  let value = m_tint_typed_array__get_int.invoke_i32(self.0, args)
-  m_tint_typed_array__get_int.release_args()
+  let value = m_tint_typed_array__get_int.invoke_i32_i32_i32(self.0, index, def_value)
   value
 }
 
 let m_tint_typed_array__get_integer : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/TintTypedArray", b"getInteger", b"(II)I", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/TintTypedArray#getInteger(int,%20int)>
 pub fn TintTypedArray::get_integer(self : TintTypedArray, index : Int, def_value : Int) -> Int {
-  let args = m_tint_typed_array__get_integer.borrow_args(2)
-  args.set_i32(0, index)
-  args.set_i32(1, def_value)
-  let value = m_tint_typed_array__get_integer.invoke_i32(self.0, args)
-  m_tint_typed_array__get_integer.release_args()
+  let value = m_tint_typed_array__get_integer.invoke_i32_i32_i32(self.0, index, def_value)
   value
 }
 
@@ -238,11 +218,7 @@ pub fn TintTypedArray::get_layout_dimension(self : TintTypedArray, index : Int, 
 let m_tint_typed_array__get_layout_dimension_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/TintTypedArray", b"getLayoutDimension", b"(II)I", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/TintTypedArray#getLayoutDimension(int,%20int)>
 pub fn TintTypedArray::get_layout_dimension_int(self : TintTypedArray, index : Int, def_value : Int) -> Int {
-  let args = m_tint_typed_array__get_layout_dimension_int.borrow_args(2)
-  args.set_i32(0, index)
-  args.set_i32(1, def_value)
-  let value = m_tint_typed_array__get_layout_dimension_int.invoke_i32(self.0, args)
-  m_tint_typed_array__get_layout_dimension_int.release_args()
+  let value = m_tint_typed_array__get_layout_dimension_int.invoke_i32_i32_i32(self.0, index, def_value)
   value
 }
 
@@ -256,11 +232,7 @@ pub fn TintTypedArray::get_non_resource_string(self : TintTypedArray, index : In
 let m_tint_typed_array__get_resource_id : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/TintTypedArray", b"getResourceId", b"(II)I", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/TintTypedArray#getResourceId(int,%20int)>
 pub fn TintTypedArray::get_resource_id(self : TintTypedArray, index : Int, def_value : Int) -> Int {
-  let args = m_tint_typed_array__get_resource_id.borrow_args(2)
-  args.set_i32(0, index)
-  args.set_i32(1, def_value)
-  let value = m_tint_typed_array__get_resource_id.invoke_i32(self.0, args)
-  m_tint_typed_array__get_resource_id.release_args()
+  let value = m_tint_typed_array__get_resource_id.invoke_i32_i32_i32(self.0, index, def_value)
   value
 }
 

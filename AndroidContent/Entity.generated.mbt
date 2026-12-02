@@ -60,15 +60,7 @@ pub extend Entity with @JavaLang.IsObject::{as_object}
 let m_entity__add_sub_value : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/Entity", b"addSubValue", b"(Landroid/net/Uri;Landroid/content/ContentValues;)V", false)
 /// Docs: <https://developer.android.com/reference/android/content/Entity#addSubValue(android.net.Uri,%20android.content.ContentValues)>
 pub fn[T0 : @AndroidNet.IsUri, T1 : IsContentValues] Entity::add_sub_value(self : Entity, uri : T0, values : T1) -> Unit {
-  let args = m_entity__add_sub_value.borrow_args(2)
-  let held0 = uri.as_uri().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = values.as_content_values().as_jobject()
-  args.set_obj(1, held1)
-  m_entity__add_sub_value.invoke_void(self.0, args)
-  m_entity__add_sub_value.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_entity__add_sub_value.invoke_void_obj_obj(self.0, uri.as_uri().as_jobject(), values.as_content_values().as_jobject())
 }
 
 let m_entity__entity_values : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/Entity", b"getEntityValues", b"()Landroid/content/ContentValues;", false)

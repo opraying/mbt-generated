@@ -92,13 +92,7 @@ let m_window_insets_animation_control_listener__on_ready : @JniRuntime.MemberCel
 /// Docs: <https://developer.android.com/reference/android/view/WindowInsetsAnimationControlListener#onReady(android.view.WindowInsetsAnimationController,%20int)>
 pub fn[T : IsWindowInsetsAnimationController] WindowInsetsAnimationControlListener::on_ready(self : WindowInsetsAnimationControlListener, controller : T, types : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(30)
-  let args = m_window_insets_animation_control_listener__on_ready.borrow_args(2)
-  let held0 = controller.as_window_insets_animation_controller().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, types)
-  m_window_insets_animation_control_listener__on_ready.invoke_void(self.0, args)
-  m_window_insets_animation_control_listener__on_ready.release_args()
-  @JniRuntime.keepalive(held0)
+  m_window_insets_animation_control_listener__on_ready.invoke_void_obj_i32(self.0, controller.as_window_insets_animation_controller().as_jobject(), types)
 }
 pub fn WindowInsetsAnimationControlListener::on_ready_available() -> Bool {
   @JniRuntime.api_available(30)

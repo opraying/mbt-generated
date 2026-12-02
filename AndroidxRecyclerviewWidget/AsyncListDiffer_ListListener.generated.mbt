@@ -63,15 +63,7 @@ let m_async_list_differ_list_listener__on_current_list_changed : @JniRuntime.Mem
 /// signature: (Ljava/util/List<TT;>;Ljava/util/List<TT;>;)V
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/AsyncListDiffer.ListListener#onCurrentListChanged(java.util.List,%20java.util.List)>
 pub fn[T, T0 : @JavaUtil.IsList, T1 : @JavaUtil.IsList] AsyncListDiffer_ListListener::on_current_list_changed(self : AsyncListDiffer_ListListener[T], previous_list : T0, current_list : T1) -> Unit {
-  let args = m_async_list_differ_list_listener__on_current_list_changed.borrow_args(2)
-  let held0 = previous_list.as_list().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = current_list.as_list().as_jobject()
-  args.set_obj(1, held1)
-  m_async_list_differ_list_listener__on_current_list_changed.invoke_void(self.0, args)
-  m_async_list_differ_list_listener__on_current_list_changed.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_async_list_differ_list_listener__on_current_list_changed.invoke_void_obj_obj(self.0, previous_list.as_list().as_jobject(), current_list.as_list().as_jobject())
 }
 
 pub fn[W : @JniRuntime.JavaObject, T] AsyncListDiffer_ListListener::cast(obj : W) -> AsyncListDiffer_ListListener[T]? {

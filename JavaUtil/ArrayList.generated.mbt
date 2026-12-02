@@ -162,13 +162,7 @@ let m_array_list__add_int_object : @JniRuntime.MemberCell = @JniRuntime.MemberCe
 /// signature: (ITE;)V
 /// Docs: <https://developer.android.com/reference/java/util/ArrayList#add(int,%20java.lang.Object)>
 pub fn[E : @JniRuntime.JavaObject] ArrayList::add_int_object(self : ArrayList[E], index : Int, element : E) -> Unit {
-  let args = m_array_list__add_int_object.borrow_args(2)
-  args.set_i32(0, index)
-  let held1 = element.as_jobject()
-  args.set_obj(1, held1)
-  m_array_list__add_int_object.invoke_void(self.0, args)
-  m_array_list__add_int_object.release_args()
-  @JniRuntime.keepalive(held1)
+  m_array_list__add_int_object.invoke_void_i32_obj(self.0, index, element.as_jobject())
 }
 
 let m_array_list__add_last : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/util/ArrayList", b"addLast", b"(Ljava/lang/Object;)V", false)
@@ -489,11 +483,7 @@ let m_array_list__remove_range : @JniRuntime.MemberCell = @JniRuntime.MemberCell
 /// Removes from this list all of the elements whose index is between `fromIndex`, inclusive, and `toIndex`, exclusive.
 /// Docs: <https://developer.android.com/reference/java/util/ArrayList#removeRange(int,%20int)>
 pub fn[E] ArrayList::remove_range(self : ArrayList[E], from_index : Int, to_index : Int) -> Unit {
-  let args = m_array_list__remove_range.borrow_args(2)
-  args.set_i32(0, from_index)
-  args.set_i32(1, to_index)
-  m_array_list__remove_range.invoke_void(self.0, args)
-  m_array_list__remove_range.release_args()
+  m_array_list__remove_range.invoke_void_i32_i32(self.0, from_index, to_index)
 }
 
 let m_array_list__replace_all : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/util/ArrayList", b"replaceAll", b"(Ljava/util/function/UnaryOperator;)V", false)
@@ -517,13 +507,7 @@ let m_array_list__set : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"
 /// signature: (ITE;)TE;
 /// Docs: <https://developer.android.com/reference/java/util/ArrayList#set(int,%20java.lang.Object)>
 pub fn[E : @JniRuntime.JavaObject] ArrayList::set(self : ArrayList[E], index : Int, element : E) -> E? {
-  let args = m_array_list__set.borrow_args(2)
-  args.set_i32(0, index)
-  let held1 = element.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_array_list__set.invoke_obj(self.0, args)
-  m_array_list__set.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_array_list__set.invoke_obj_i32_obj(self.0, index, element.as_jobject())
   match value {
     None => None
     Some(obj) => Some(E::from_jobject(obj))
@@ -569,11 +553,7 @@ let m_array_list__sub_list : @JniRuntime.MemberCell = @JniRuntime.MemberCell::ma
 /// signature: (II)Ljava/util/List<TE;>;
 /// Docs: <https://developer.android.com/reference/java/util/ArrayList#subList(int,%20int)>
 pub fn[E] ArrayList::sub_list(self : ArrayList[E], from_index : Int, to_index : Int) -> List[E] {
-  let args = m_array_list__sub_list.borrow_args(2)
-  args.set_i32(0, from_index)
-  args.set_i32(1, to_index)
-  let value = m_array_list__sub_list.invoke_obj(self.0, args)
-  m_array_list__sub_list.release_args()
+  let value = m_array_list__sub_list.invoke_obj_i32_i32(self.0, from_index, to_index)
   match value {
     None => {
       @JniRuntime.abort_null()

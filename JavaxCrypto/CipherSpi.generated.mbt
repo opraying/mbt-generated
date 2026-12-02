@@ -271,14 +271,7 @@ pub fn[T : @JavaNio.IsByteBuffer] CipherSpi::engine_update_aad(self : CipherSpi,
 let m_cipher_spi__engine_update_aad_array_byte_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"javax/crypto/CipherSpi", b"engineUpdateAAD", b"([BII)V", false)
 /// Docs: <https://developer.android.com/reference/javax/crypto/CipherSpi#engineUpdateAAD(byte[],%20int,%20int)>
 pub fn CipherSpi::engine_update_aad_array_byte_int_int(self : CipherSpi, src : @JniRuntime.JByteArray, offset : Int, len : Int) -> Unit {
-  let args = m_cipher_spi__engine_update_aad_array_byte_int_int.borrow_args(3)
-  let held0 = src.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, offset)
-  args.set_i32(2, len)
-  m_cipher_spi__engine_update_aad_array_byte_int_int.invoke_void(self.0, args)
-  m_cipher_spi__engine_update_aad_array_byte_int_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_cipher_spi__engine_update_aad_array_byte_int_int.invoke_void_obj_i32_i32(self.0, src.as_jobject(), offset, len)
 }
 
 let m_cipher_spi__engine_update_array_byte_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"javax/crypto/CipherSpi", b"engineUpdate", b"([BII)[B", false)

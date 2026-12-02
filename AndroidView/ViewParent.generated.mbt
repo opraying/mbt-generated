@@ -128,15 +128,7 @@ let m_view_parent__find_on_back_invoked_dispatcher_for_child : @JniRuntime.Membe
 /// Docs: <https://developer.android.com/reference/android/view/ViewParent#findOnBackInvokedDispatcherForChild(android.view.View,%20android.view.View)>
 pub fn[T0 : IsView, T1 : IsView] ViewParent::find_on_back_invoked_dispatcher_for_child(self : ViewParent, child : T0, requester : T1) -> @AndroidWindow.OnBackInvokedDispatcher? raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_view_parent__find_on_back_invoked_dispatcher_for_child.borrow_args(2)
-  let held0 = child.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = requester.as_view().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_view_parent__find_on_back_invoked_dispatcher_for_child.invoke_obj(self.0, args)
-  m_view_parent__find_on_back_invoked_dispatcher_for_child.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_view_parent__find_on_back_invoked_dispatcher_for_child.invoke_obj_obj_obj(self.0, child.as_view().as_jobject(), requester.as_view().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@AndroidWindow.OnBackInvokedDispatcher::from_jobject(obj))
@@ -193,30 +185,14 @@ let m_view_parent__invalidate_child : @JniRuntime.MemberCell = @JniRuntime.Membe
 /// All or part of a child is dirty and needs to be redrawn.
 /// Docs: <https://developer.android.com/reference/android/view/ViewParent#invalidateChild(android.view.View,%20android.graphics.Rect)>
 pub fn[T0 : IsView, T1 : @AndroidGraphics.IsRect] ViewParent::invalidate_child(self : ViewParent, child : T0, r : T1) -> Unit {
-  let args = m_view_parent__invalidate_child.borrow_args(2)
-  let held0 = child.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = r.as_rect().as_jobject()
-  args.set_obj(1, held1)
-  m_view_parent__invalidate_child.invoke_void(self.0, args)
-  m_view_parent__invalidate_child.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_view_parent__invalidate_child.invoke_void_obj_obj(self.0, child.as_view().as_jobject(), r.as_rect().as_jobject())
 }
 
 let m_view_parent__invalidate_child_in_parent : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/ViewParent", b"invalidateChildInParent", b"([ILandroid/graphics/Rect;)Landroid/view/ViewParent;", false)
 /// All or part of a child is dirty and needs to be redrawn.
 /// Docs: <https://developer.android.com/reference/android/view/ViewParent#invalidateChildInParent(int[],%20android.graphics.Rect)>
 pub fn[T : @AndroidGraphics.IsRect] ViewParent::invalidate_child_in_parent(self : ViewParent, location : @JniRuntime.JIntArray, r : T) -> ViewParent? {
-  let args = m_view_parent__invalidate_child_in_parent.borrow_args(2)
-  let held0 = location.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = r.as_rect().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_view_parent__invalidate_child_in_parent.invoke_obj(self.0, args)
-  m_view_parent__invalidate_child_in_parent.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_view_parent__invalidate_child_in_parent.invoke_obj_obj_obj(self.0, location.as_jobject(), r.as_rect().as_jobject())
   match value {
     None => None
     Some(obj) => Some(ViewParent::from_jobject(obj))
@@ -300,15 +276,7 @@ let m_view_parent__on_descendant_invalidated : @JniRuntime.MemberCell = @JniRunt
 /// The target View has been invalidated, or has had a drawing property changed that requires the hierarchy to re-render.
 /// Docs: <https://developer.android.com/reference/android/view/ViewParent#onDescendantInvalidated(android.view.View,%20android.view.View)>
 pub fn[T0 : IsView, T1 : IsView] ViewParent::on_descendant_invalidated(self : ViewParent, child : T0, target : T1) -> Unit {
-  let args = m_view_parent__on_descendant_invalidated.borrow_args(2)
-  let held0 = child.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = target.as_view().as_jobject()
-  args.set_obj(1, held1)
-  m_view_parent__on_descendant_invalidated.invoke_void(self.0, args)
-  m_view_parent__on_descendant_invalidated.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_view_parent__on_descendant_invalidated.invoke_void_obj_obj(self.0, child.as_view().as_jobject(), target.as_view().as_jobject())
 }
 
 let m_view_parent__on_nested_fling : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/ViewParent", b"onNestedFling", b"(Landroid/view/View;FFZ)Z", false)
@@ -468,15 +436,7 @@ let m_view_parent__request_child_focus : @JniRuntime.MemberCell = @JniRuntime.Me
 /// Called when a child of this parent wants focus
 /// Docs: <https://developer.android.com/reference/android/view/ViewParent#requestChildFocus(android.view.View,%20android.view.View)>
 pub fn[T0 : IsView, T1 : IsView] ViewParent::request_child_focus(self : ViewParent, child : T0, focused : T1) -> Unit {
-  let args = m_view_parent__request_child_focus.borrow_args(2)
-  let held0 = child.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = focused.as_view().as_jobject()
-  args.set_obj(1, held1)
-  m_view_parent__request_child_focus.invoke_void(self.0, args)
-  m_view_parent__request_child_focus.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_view_parent__request_child_focus.invoke_void_obj_obj(self.0, child.as_view().as_jobject(), focused.as_view().as_jobject())
 }
 
 let m_view_parent__request_child_rectangle_on_screen : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/ViewParent", b"requestChildRectangleOnScreen", b"(Landroid/view/View;Landroid/graphics/Rect;Z)Z", false)
@@ -567,15 +527,7 @@ let m_view_parent__start_action_mode_for_child : @JniRuntime.MemberCell = @JniRu
 /// Start an action mode for the specified view with the default type `ActionMode#TYPE_PRIMARY`.
 /// Docs: <https://developer.android.com/reference/android/view/ViewParent#startActionModeForChild(android.view.View,%20android.view.ActionMode.Callback)>
 pub fn[T0 : IsView, T1 : IsActionMode_Callback] ViewParent::start_action_mode_for_child(self : ViewParent, original_view : T0, callback : T1) -> ActionMode? {
-  let args = m_view_parent__start_action_mode_for_child.borrow_args(2)
-  let held0 = original_view.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = callback.as_action_mode_callback().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_view_parent__start_action_mode_for_child.invoke_obj(self.0, args)
-  m_view_parent__start_action_mode_for_child.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_view_parent__start_action_mode_for_child.invoke_obj_obj_obj(self.0, original_view.as_view().as_jobject(), callback.as_action_mode_callback().as_jobject())
   match value {
     None => None
     Some(obj) => Some(ActionMode::from_jobject(obj))

@@ -231,15 +231,7 @@ pub fn[T : IsMediaController_MediaPlayerControl] MediaController::set_media_play
 let m_media_controller__set_prev_next_listeners : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/MediaController", b"setPrevNextListeners", b"(Landroid/view/View$OnClickListener;Landroid/view/View$OnClickListener;)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/MediaController#setPrevNextListeners(android.view.View.OnClickListener,%20android.view.View.OnClickListener)>
 pub fn[T0 : @AndroidView.IsView_OnClickListener, T1 : @AndroidView.IsView_OnClickListener] MediaController::set_prev_next_listeners(self : MediaController, next : T0, prev : T1) -> Unit {
-  let args = m_media_controller__set_prev_next_listeners.borrow_args(2)
-  let held0 = next.as_view_on_click_listener().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = prev.as_view_on_click_listener().as_jobject()
-  args.set_obj(1, held1)
-  m_media_controller__set_prev_next_listeners.invoke_void(self.0, args)
-  m_media_controller__set_prev_next_listeners.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_controller__set_prev_next_listeners.invoke_void_obj_obj(self.0, next.as_view_on_click_listener().as_jobject(), prev.as_view_on_click_listener().as_jobject())
 }
 
 let m_media_controller__show : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/MediaController", b"show", b"()V", false)

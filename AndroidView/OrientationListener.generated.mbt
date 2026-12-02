@@ -117,11 +117,7 @@ pub fn[T : @AndroidContent.IsContext] OrientationListener::new_int(context : T, 
 let m_orientation_listener__on_accuracy_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/OrientationListener", b"onAccuracyChanged", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/OrientationListener#onAccuracyChanged(int,%20int)>
 pub fn OrientationListener::on_accuracy_changed(self : OrientationListener, sensor : Int, accuracy : Int) -> Unit {
-  let args = m_orientation_listener__on_accuracy_changed.borrow_args(2)
-  args.set_i32(0, sensor)
-  args.set_i32(1, accuracy)
-  m_orientation_listener__on_accuracy_changed.invoke_void(self.0, args)
-  m_orientation_listener__on_accuracy_changed.release_args()
+  m_orientation_listener__on_accuracy_changed.invoke_void_i32_i32(self.0, sensor, accuracy)
 }
 
 let m_orientation_listener__on_orientation_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/OrientationListener", b"onOrientationChanged", b"(I)V", false)
@@ -134,13 +130,7 @@ pub fn OrientationListener::on_orientation_changed(self : OrientationListener, o
 let m_orientation_listener__on_sensor_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/OrientationListener", b"onSensorChanged", b"(I[F)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/OrientationListener#onSensorChanged(int,%20float[])>
 pub fn OrientationListener::on_sensor_changed(self : OrientationListener, sensor : Int, values : @JniRuntime.JFloatArray) -> Unit {
-  let args = m_orientation_listener__on_sensor_changed.borrow_args(2)
-  args.set_i32(0, sensor)
-  let held1 = values.as_jobject()
-  args.set_obj(1, held1)
-  m_orientation_listener__on_sensor_changed.invoke_void(self.0, args)
-  m_orientation_listener__on_sensor_changed.release_args()
-  @JniRuntime.keepalive(held1)
+  m_orientation_listener__on_sensor_changed.invoke_void_i32_obj(self.0, sensor, values.as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] OrientationListener::cast(obj : T) -> OrientationListener? {

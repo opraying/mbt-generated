@@ -65,15 +65,7 @@ pub fn[T : IsOnBackPressedCallback] OnBackPressedDispatcher::add_callback(self :
 let m_on_back_pressed_dispatcher__add_callback_lifecycle_owner_on_back_pressed_callback : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/activity/OnBackPressedDispatcher", b"addCallback", b"(Landroidx/lifecycle/LifecycleOwner;Landroidx/activity/OnBackPressedCallback;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/activity/OnBackPressedDispatcher#addCallback(androidx.lifecycle.LifecycleOwner,%20androidx.activity.OnBackPressedCallback)>
 pub fn[T0 : @AndroidxLifecycle.IsLifecycleOwner, T1 : IsOnBackPressedCallback] OnBackPressedDispatcher::add_callback_lifecycle_owner_on_back_pressed_callback(self : OnBackPressedDispatcher, owner : T0, on_back_pressed_callback : T1) -> Unit {
-  let args = m_on_back_pressed_dispatcher__add_callback_lifecycle_owner_on_back_pressed_callback.borrow_args(2)
-  let held0 = owner.as_lifecycle_owner().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = on_back_pressed_callback.as_on_back_pressed_callback().as_jobject()
-  args.set_obj(1, held1)
-  m_on_back_pressed_dispatcher__add_callback_lifecycle_owner_on_back_pressed_callback.invoke_void(self.0, args)
-  m_on_back_pressed_dispatcher__add_callback_lifecycle_owner_on_back_pressed_callback.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_on_back_pressed_dispatcher__add_callback_lifecycle_owner_on_back_pressed_callback.invoke_void_obj_obj(self.0, owner.as_lifecycle_owner().as_jobject(), on_back_pressed_callback.as_on_back_pressed_callback().as_jobject())
 }
 
 let m_on_back_pressed_dispatcher__dispatch_on_back_cancelled : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/activity/OnBackPressedDispatcher", b"dispatchOnBackCancelled", b"()V", false)

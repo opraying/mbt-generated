@@ -80,15 +80,7 @@ let m_audio_recording_monitor__register_audio_recording_callback : @JniRuntime.M
 /// Docs: <https://developer.android.com/reference/android/media/AudioRecordingMonitor#registerAudioRecordingCallback(java.util.concurrent.Executor,%20android.media.AudioManager.AudioRecordingCallback)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsAudioManager_AudioRecordingCallback] AudioRecordingMonitor::register_audio_recording_callback(self : AudioRecordingMonitor, executor : T0, cb : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_audio_recording_monitor__register_audio_recording_callback.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = cb.as_audio_manager_audio_recording_callback().as_jobject()
-  args.set_obj(1, held1)
-  m_audio_recording_monitor__register_audio_recording_callback.invoke_void(self.0, args)
-  m_audio_recording_monitor__register_audio_recording_callback.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_audio_recording_monitor__register_audio_recording_callback.invoke_void_obj_obj(self.0, executor.as_executor().as_jobject(), cb.as_audio_manager_audio_recording_callback().as_jobject())
 }
 pub fn AudioRecordingMonitor::register_audio_recording_callback_available() -> Bool {
   @JniRuntime.api_available(29)

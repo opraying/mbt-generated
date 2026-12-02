@@ -87,15 +87,7 @@ pub fn AuthProvider::as_properties(self : AuthProvider) -> @JniRuntime.JObject {
 let m_auth_provider__login : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/security/AuthProvider", b"login", b"(Ljavax/security/auth/Subject;Ljavax/security/auth/callback/CallbackHandler;)V", false)
 /// Docs: <https://developer.android.com/reference/java/security/AuthProvider#login(javax.security.auth.Subject,%20javax.security.auth.callback.CallbackHandler)>
 pub fn[T0 : @JavaxSecurityAuth.IsSubject, T1 : @JavaxSecurityAuthCallback.IsCallbackHandler] AuthProvider::login(self : AuthProvider, arg0 : T0, arg1 : T1) -> Unit raise @JniRuntime.JniError {
-  let args = m_auth_provider__login.borrow_args(2)
-  let held0 = arg0.as_subject().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = arg1.as_callback_handler().as_jobject()
-  args.set_obj(1, held1)
-  m_auth_provider__login.invoke_void(self.0, args)
-  m_auth_provider__login.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_auth_provider__login.invoke_void_obj_obj(self.0, arg0.as_subject().as_jobject(), arg1.as_callback_handler().as_jobject())
   @JniRuntime.check_jni()
 }
 

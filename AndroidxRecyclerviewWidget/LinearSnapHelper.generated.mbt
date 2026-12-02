@@ -72,15 +72,7 @@ pub extend LinearSnapHelper with @JavaLang.IsObject::{as_object}
 let m_linear_snap_helper__calculate_distance_to_final_snap : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/LinearSnapHelper", b"calculateDistanceToFinalSnap", b"(Landroidx/recyclerview/widget/RecyclerView$LayoutManager;Landroid/view/View;)[I", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/LinearSnapHelper#calculateDistanceToFinalSnap(androidx.recyclerview.widget.RecyclerView.LayoutManager,%20android.view.View)>
 pub fn[T0 : IsRecyclerView_LayoutManager, T1 : @AndroidView.IsView] LinearSnapHelper::calculate_distance_to_final_snap(self : LinearSnapHelper, layout_manager : T0, target_view : T1) -> @JniRuntime.JIntArray? {
-  let args = m_linear_snap_helper__calculate_distance_to_final_snap.borrow_args(2)
-  let held0 = layout_manager.as_recycler_view_layout_manager().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = target_view.as_view().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_linear_snap_helper__calculate_distance_to_final_snap.invoke_obj(self.0, args)
-  m_linear_snap_helper__calculate_distance_to_final_snap.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_linear_snap_helper__calculate_distance_to_final_snap.invoke_obj_obj_obj(self.0, layout_manager.as_recycler_view_layout_manager().as_jobject(), target_view.as_view().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@JniRuntime.JIntArray::from_jobject(obj))

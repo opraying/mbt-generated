@@ -236,11 +236,7 @@ let m_sq_lite_database_open_params_builder__set_lookaside_config : @JniRuntime.M
 /// Docs: <https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase.OpenParams.Builder#setLookasideConfig(int,%20int)>
 pub fn SQLiteDatabase_OpenParams_Builder::set_lookaside_config(self : SQLiteDatabase_OpenParams_Builder, slot_size : Int, slot_count : Int) -> SQLiteDatabase_OpenParams_Builder raise @JniRuntime.JniError {
   @JniRuntime.require_api(27)
-  let args = m_sq_lite_database_open_params_builder__set_lookaside_config.borrow_args(2)
-  args.set_i32(0, slot_size)
-  args.set_i32(1, slot_count)
-  let value = m_sq_lite_database_open_params_builder__set_lookaside_config.invoke_obj(self.0, args)
-  m_sq_lite_database_open_params_builder__set_lookaside_config.release_args()
+  let value = m_sq_lite_database_open_params_builder__set_lookaside_config.invoke_obj_i32_i32(self.0, slot_size, slot_count)
   match value {
     None => {
       @JniRuntime.abort_null()

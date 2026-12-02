@@ -164,11 +164,7 @@ pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] AppComp
 let m_app_compat_rating_bar__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/AppCompatRatingBar", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/AppCompatRatingBar#onMeasure(int,%20int)>
 pub fn AppCompatRatingBar::on_measure(self : AppCompatRatingBar, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_app_compat_rating_bar__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_app_compat_rating_bar__on_measure.invoke_void(self.0, args)
-  m_app_compat_rating_bar__on_measure.release_args()
+  m_app_compat_rating_bar__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 pub fn[T : @JniRuntime.JavaObject] AppCompatRatingBar::cast(obj : T) -> AppCompatRatingBar? {

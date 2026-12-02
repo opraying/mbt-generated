@@ -86,13 +86,7 @@ pub fn SyncRequest::describe_contents(self : SyncRequest) -> Int {
 let m_sync_request__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/SyncRequest", b"writeToParcel", b"(Landroid/os/Parcel;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/content/SyncRequest#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] SyncRequest::write_to_parcel(self : SyncRequest, parcel : T, flags : Int) -> Unit {
-  let args = m_sync_request__write_to_parcel.borrow_args(2)
-  let held0 = parcel.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_sync_request__write_to_parcel.invoke_void(self.0, args)
-  m_sync_request__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_sync_request__write_to_parcel.invoke_void_obj_i32(self.0, parcel.as_parcel().as_jobject(), flags)
 }
 
 pub fn[T : @JniRuntime.JavaObject] SyncRequest::cast(obj : T) -> SyncRequest? {

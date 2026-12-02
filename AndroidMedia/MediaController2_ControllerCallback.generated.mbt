@@ -108,15 +108,7 @@ let m_media_controller2_controller_callback__on_connected : @JniRuntime.MemberCe
 /// Docs: <https://developer.android.com/reference/android/media/MediaController2.ControllerCallback#onConnected(android.media.MediaController2,%20android.media.Session2CommandGroup)>
 pub fn[T0 : IsMediaController2, T1 : IsSession2CommandGroup] MediaController2_ControllerCallback::on_connected(self : MediaController2_ControllerCallback, controller : T0, allowed_commands : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_media_controller2_controller_callback__on_connected.borrow_args(2)
-  let held0 = controller.as_media_controller2().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = allowed_commands.as_session2command_group().as_jobject()
-  args.set_obj(1, held1)
-  m_media_controller2_controller_callback__on_connected.invoke_void(self.0, args)
-  m_media_controller2_controller_callback__on_connected.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_controller2_controller_callback__on_connected.invoke_void_obj_obj(self.0, controller.as_media_controller2().as_jobject(), allowed_commands.as_session2command_group().as_jobject())
 }
 pub fn MediaController2_ControllerCallback::on_connected_available() -> Bool {
   @JniRuntime.api_available(29)

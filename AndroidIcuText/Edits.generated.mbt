@@ -62,11 +62,7 @@ let m_edits__add_replace : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make
 /// Docs: <https://developer.android.com/reference/android/icu/text/Edits#addReplace(int,%20int)>
 pub fn Edits::add_replace(self : Edits, old_length : Int, new_length : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_edits__add_replace.borrow_args(2)
-  args.set_i32(0, old_length)
-  args.set_i32(1, new_length)
-  m_edits__add_replace.invoke_void(self.0, args)
-  m_edits__add_replace.release_args()
+  m_edits__add_replace.invoke_void_i32_i32(self.0, old_length, new_length)
 }
 pub fn Edits::add_replace_available() -> Bool {
   @JniRuntime.api_available(29)
@@ -172,15 +168,7 @@ let m_edits__merge_and_append : @JniRuntime.MemberCell = @JniRuntime.MemberCell:
 /// Docs: <https://developer.android.com/reference/android/icu/text/Edits#mergeAndAppend(android.icu.text.Edits,%20android.icu.text.Edits)>
 pub fn[T0 : IsEdits, T1 : IsEdits] Edits::merge_and_append(self : Edits, ab : T0, bc : T1) -> Edits? raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_edits__merge_and_append.borrow_args(2)
-  let held0 = ab.as_edits().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = bc.as_edits().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_edits__merge_and_append.invoke_obj(self.0, args)
-  m_edits__merge_and_append.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_edits__merge_and_append.invoke_obj_obj_obj(self.0, ab.as_edits().as_jobject(), bc.as_edits().as_jobject())
   match value {
     None => None
     Some(obj) => Some(Edits::from_jobject(obj))

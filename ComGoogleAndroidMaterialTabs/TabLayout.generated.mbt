@@ -198,13 +198,7 @@ let m_tab_layout__add_tab_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell:
 /// Add a tab to this layout.
 /// Docs: <https://developer.android.com/reference/com/google/android/material/tabs/TabLayout#addTab(com.google.android.material.tabs.TabLayout.Tab,%20int)>
 pub fn[T : IsTabLayout_Tab] TabLayout::add_tab_int(self : TabLayout, tab : T, position : Int) -> Unit {
-  let args = m_tab_layout__add_tab_int.borrow_args(2)
-  let held0 = tab.as_tab_layout_tab().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, position)
-  m_tab_layout__add_tab_int.invoke_void(self.0, args)
-  m_tab_layout__add_tab_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_tab_layout__add_tab_int.invoke_void_obj_i32(self.0, tab.as_tab_layout_tab().as_jobject(), position)
 }
 
 let m_tab_layout__add_tab_int_bool : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/tabs/TabLayout", b"addTab", b"(Lcom/google/android/material/tabs/TabLayout$Tab;IZ)V", false)
@@ -239,15 +233,7 @@ pub fn[T0 : @AndroidView.IsView, T2 : @AndroidView.IsViewGroup_LayoutParams] Tab
 let m_tab_layout__add_view_layout_params_void : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/tabs/TabLayout", b"addView", b"(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V", false)
 /// Docs: <https://developer.android.com/reference/com/google/android/material/tabs/TabLayout#addView(android.view.View,%20android.view.ViewGroup.LayoutParams)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsViewGroup_LayoutParams] TabLayout::add_view_layout_params_void(self : TabLayout, child : T0, params : T1) -> Unit {
-  let args = m_tab_layout__add_view_layout_params_void.borrow_args(2)
-  let held0 = child.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = params.as_view_group_layout_params().as_jobject()
-  args.set_obj(1, held1)
-  m_tab_layout__add_view_layout_params_void.invoke_void(self.0, args)
-  m_tab_layout__add_view_layout_params_void.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_tab_layout__add_view_layout_params_void.invoke_void_obj_obj(self.0, child.as_view().as_jobject(), params.as_view_group_layout_params().as_jobject())
 }
 
 let m_tab_layout__add_view_ret_void : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/tabs/TabLayout", b"addView", b"(Landroid/view/View;)V", false)
@@ -259,13 +245,7 @@ pub fn[T : @AndroidView.IsView] TabLayout::add_view_ret_void(self : TabLayout, c
 let m_tab_layout__add_view_ret_void_void : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/tabs/TabLayout", b"addView", b"(Landroid/view/View;I)V", false)
 /// Docs: <https://developer.android.com/reference/com/google/android/material/tabs/TabLayout#addView(android.view.View,%20int)>
 pub fn[T : @AndroidView.IsView] TabLayout::add_view_ret_void_void(self : TabLayout, child : T, index : Int) -> Unit {
-  let args = m_tab_layout__add_view_ret_void_void.borrow_args(2)
-  let held0 = child.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, index)
-  m_tab_layout__add_view_ret_void_void.invoke_void(self.0, args)
-  m_tab_layout__add_view_ret_void_void.release_args()
-  @JniRuntime.keepalive(held0)
+  m_tab_layout__add_view_ret_void_void.invoke_void_obj_i32(self.0, child.as_view().as_jobject(), index)
 }
 
 let m_tab_layout__clear_on_tab_selected_listeners : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/tabs/TabLayout", b"clearOnTabSelectedListeners", b"()V", false)
@@ -440,11 +420,7 @@ pub fn[T : @AndroidView.IsMotionEvent] TabLayout::on_intercept_touch_event(self 
 let m_tab_layout__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/tabs/TabLayout", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/com/google/android/material/tabs/TabLayout#onMeasure(int,%20int)>
 pub fn TabLayout::on_measure(self : TabLayout, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_tab_layout__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_tab_layout__on_measure.invoke_void(self.0, args)
-  m_tab_layout__on_measure.release_args()
+  m_tab_layout__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_tab_layout__on_touch_event : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/tabs/TabLayout", b"onTouchEvent", b"(Landroid/view/MotionEvent;)Z", false)
@@ -718,11 +694,7 @@ let m_tab_layout__set_tab_text_colors_int_int : @JniRuntime.MemberCell = @JniRun
 /// Sets the text colors for the different states (normal, selected) used for the tabs.
 /// Docs: <https://developer.android.com/reference/com/google/android/material/tabs/TabLayout#setTabTextColors(int,%20int)>
 pub fn TabLayout::set_tab_text_colors_int_int(self : TabLayout, normal_color : Int, selected_color : Int) -> Unit {
-  let args = m_tab_layout__set_tab_text_colors_int_int.borrow_args(2)
-  args.set_i32(0, normal_color)
-  args.set_i32(1, selected_color)
-  m_tab_layout__set_tab_text_colors_int_int.invoke_void(self.0, args)
-  m_tab_layout__set_tab_text_colors_int_int.release_args()
+  m_tab_layout__set_tab_text_colors_int_int.invoke_void_i32_i32(self.0, normal_color, selected_color)
 }
 
 let m_tab_layout__set_tabs_from_pager_adapter : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/tabs/TabLayout", b"setTabsFromPagerAdapter", b"(Landroidx/viewpager/widget/PagerAdapter;)V", false)

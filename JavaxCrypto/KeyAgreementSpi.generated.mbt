@@ -86,13 +86,7 @@ pub fn KeyAgreementSpi::engine_generate_secret(self : KeyAgreementSpi) -> @JniRu
 let m_key_agreement_spi__engine_generate_secret_array_byte_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"javax/crypto/KeyAgreementSpi", b"engineGenerateSecret", b"([BI)I", false)
 /// Docs: <https://developer.android.com/reference/javax/crypto/KeyAgreementSpi#engineGenerateSecret(byte[],%20int)>
 pub fn KeyAgreementSpi::engine_generate_secret_array_byte_int(self : KeyAgreementSpi, arg0 : @JniRuntime.JByteArray, arg1 : Int) -> Int raise @JniRuntime.JniError {
-  let args = m_key_agreement_spi__engine_generate_secret_array_byte_int.borrow_args(2)
-  let held0 = arg0.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, arg1)
-  let value = m_key_agreement_spi__engine_generate_secret_array_byte_int.invoke_i32(self.0, args)
-  m_key_agreement_spi__engine_generate_secret_array_byte_int.release_args()
-  @JniRuntime.keepalive(held0)
+  let value = m_key_agreement_spi__engine_generate_secret_array_byte_int.invoke_i32_obj_i32(self.0, arg0.as_jobject(), arg1)
   @JniRuntime.check_jni()
   value
 }
@@ -115,15 +109,7 @@ pub fn KeyAgreementSpi::engine_generate_secret_string(self : KeyAgreementSpi, ar
 let m_key_agreement_spi__engine_init : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"javax/crypto/KeyAgreementSpi", b"engineInit", b"(Ljava/security/Key;Ljava/security/SecureRandom;)V", false)
 /// Docs: <https://developer.android.com/reference/javax/crypto/KeyAgreementSpi#engineInit(java.security.Key,%20java.security.SecureRandom)>
 pub fn[T0 : @JavaSecurity.IsKey, T1 : @JavaSecurity.IsSecureRandom] KeyAgreementSpi::engine_init(self : KeyAgreementSpi, arg0 : T0, arg1 : T1) -> Unit raise @JniRuntime.JniError {
-  let args = m_key_agreement_spi__engine_init.borrow_args(2)
-  let held0 = arg0.as_key().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = arg1.as_secure_random().as_jobject()
-  args.set_obj(1, held1)
-  m_key_agreement_spi__engine_init.invoke_void(self.0, args)
-  m_key_agreement_spi__engine_init.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_key_agreement_spi__engine_init.invoke_void_obj_obj(self.0, arg0.as_key().as_jobject(), arg1.as_secure_random().as_jobject())
   @JniRuntime.check_jni()
 }
 

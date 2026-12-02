@@ -61,45 +61,21 @@ let m_action_bar_tab_listener__on_tab_reselected : @JniRuntime.MemberCell = @Jni
 /// Called when a tab that is already selected is chosen again by the user.
 /// Docs: <https://developer.android.com/reference/android/app/ActionBar.TabListener#onTabReselected(android.app.ActionBar.Tab,%20android.app.FragmentTransaction)>
 pub fn[T0 : IsActionBar_Tab, T1 : IsFragmentTransaction] ActionBar_TabListener::on_tab_reselected(self : ActionBar_TabListener, tab : T0, ft : T1) -> Unit {
-  let args = m_action_bar_tab_listener__on_tab_reselected.borrow_args(2)
-  let held0 = tab.as_action_bar_tab().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = ft.as_fragment_transaction().as_jobject()
-  args.set_obj(1, held1)
-  m_action_bar_tab_listener__on_tab_reselected.invoke_void(self.0, args)
-  m_action_bar_tab_listener__on_tab_reselected.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_action_bar_tab_listener__on_tab_reselected.invoke_void_obj_obj(self.0, tab.as_action_bar_tab().as_jobject(), ft.as_fragment_transaction().as_jobject())
 }
 
 let m_action_bar_tab_listener__on_tab_selected : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar$TabListener", b"onTabSelected", b"(Landroid/app/ActionBar$Tab;Landroid/app/FragmentTransaction;)V", false)
 /// Called when a tab enters the selected state.
 /// Docs: <https://developer.android.com/reference/android/app/ActionBar.TabListener#onTabSelected(android.app.ActionBar.Tab,%20android.app.FragmentTransaction)>
 pub fn[T0 : IsActionBar_Tab, T1 : IsFragmentTransaction] ActionBar_TabListener::on_tab_selected(self : ActionBar_TabListener, tab : T0, ft : T1) -> Unit {
-  let args = m_action_bar_tab_listener__on_tab_selected.borrow_args(2)
-  let held0 = tab.as_action_bar_tab().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = ft.as_fragment_transaction().as_jobject()
-  args.set_obj(1, held1)
-  m_action_bar_tab_listener__on_tab_selected.invoke_void(self.0, args)
-  m_action_bar_tab_listener__on_tab_selected.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_action_bar_tab_listener__on_tab_selected.invoke_void_obj_obj(self.0, tab.as_action_bar_tab().as_jobject(), ft.as_fragment_transaction().as_jobject())
 }
 
 let m_action_bar_tab_listener__on_tab_unselected : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActionBar$TabListener", b"onTabUnselected", b"(Landroid/app/ActionBar$Tab;Landroid/app/FragmentTransaction;)V", false)
 /// Called when a tab exits the selected state.
 /// Docs: <https://developer.android.com/reference/android/app/ActionBar.TabListener#onTabUnselected(android.app.ActionBar.Tab,%20android.app.FragmentTransaction)>
 pub fn[T0 : IsActionBar_Tab, T1 : IsFragmentTransaction] ActionBar_TabListener::on_tab_unselected(self : ActionBar_TabListener, tab : T0, ft : T1) -> Unit {
-  let args = m_action_bar_tab_listener__on_tab_unselected.borrow_args(2)
-  let held0 = tab.as_action_bar_tab().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = ft.as_fragment_transaction().as_jobject()
-  args.set_obj(1, held1)
-  m_action_bar_tab_listener__on_tab_unselected.invoke_void(self.0, args)
-  m_action_bar_tab_listener__on_tab_unselected.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_action_bar_tab_listener__on_tab_unselected.invoke_void_obj_obj(self.0, tab.as_action_bar_tab().as_jobject(), ft.as_fragment_transaction().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] ActionBar_TabListener::cast(obj : T) -> ActionBar_TabListener? {

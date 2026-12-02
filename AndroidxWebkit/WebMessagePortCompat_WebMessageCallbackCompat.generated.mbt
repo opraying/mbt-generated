@@ -74,15 +74,7 @@ let m_web_message_port_compat_web_message_callback_compat__on_message : @JniRunt
 /// Message callback for receiving onMessage events.
 /// Docs: <https://developer.android.com/reference/androidx/webkit/WebMessagePortCompat.WebMessageCallbackCompat#onMessage(androidx.webkit.WebMessagePortCompat,%20androidx.webkit.WebMessageCompat)>
 pub fn[T0 : IsWebMessagePortCompat, T1 : IsWebMessageCompat] WebMessagePortCompat_WebMessageCallbackCompat::on_message(self : WebMessagePortCompat_WebMessageCallbackCompat, port : T0, message : T1) -> Unit {
-  let args = m_web_message_port_compat_web_message_callback_compat__on_message.borrow_args(2)
-  let held0 = port.as_web_message_port_compat().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = message.as_web_message_compat().as_jobject()
-  args.set_obj(1, held1)
-  m_web_message_port_compat_web_message_callback_compat__on_message.invoke_void(self.0, args)
-  m_web_message_port_compat_web_message_callback_compat__on_message.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_web_message_port_compat_web_message_callback_compat__on_message.invoke_void_obj_obj(self.0, port.as_web_message_port_compat().as_jobject(), message.as_web_message_compat().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] WebMessagePortCompat_WebMessageCallbackCompat::cast(obj : T) -> WebMessagePortCompat_WebMessageCallbackCompat? {

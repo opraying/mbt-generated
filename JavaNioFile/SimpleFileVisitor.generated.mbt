@@ -80,15 +80,7 @@ let m_simple_file_visitor__post_visit_directory : @JniRuntime.MemberCell = @JniR
 /// signature: (TT;Ljava/io/IOException;)Ljava/nio/file/FileVisitResult;
 /// Docs: <https://developer.android.com/reference/java/nio/file/SimpleFileVisitor#postVisitDirectory(java.lang.Object,%20java.io.IOException)>
 pub fn[T : @JniRuntime.JavaObject, W : @JavaIo.IsIOException] SimpleFileVisitor::post_visit_directory(self : SimpleFileVisitor[T], dir : T, exc : W) -> FileVisitResult? raise @JniRuntime.JniError {
-  let args = m_simple_file_visitor__post_visit_directory.borrow_args(2)
-  let held0 = dir.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = exc.as_io_exception().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_simple_file_visitor__post_visit_directory.invoke_obj(self.0, args)
-  m_simple_file_visitor__post_visit_directory.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_simple_file_visitor__post_visit_directory.invoke_obj_obj_obj(self.0, dir.as_jobject(), exc.as_io_exception().as_jobject())
   @JniRuntime.check_jni()
   match value {
     None => None
@@ -100,15 +92,7 @@ let m_simple_file_visitor__pre_visit_directory : @JniRuntime.MemberCell = @JniRu
 /// signature: (TT;Ljava/nio/file/attribute/BasicFileAttributes;)Ljava/nio/file/FileVisitResult;
 /// Docs: <https://developer.android.com/reference/java/nio/file/SimpleFileVisitor#preVisitDirectory(java.lang.Object,%20java.nio.file.attribute.BasicFileAttributes)>
 pub fn[T : @JniRuntime.JavaObject, W : @JavaNioFileAttribute.IsBasicFileAttributes] SimpleFileVisitor::pre_visit_directory(self : SimpleFileVisitor[T], dir : T, attrs : W) -> FileVisitResult? raise @JniRuntime.JniError {
-  let args = m_simple_file_visitor__pre_visit_directory.borrow_args(2)
-  let held0 = dir.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = attrs.as_basic_file_attributes().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_simple_file_visitor__pre_visit_directory.invoke_obj(self.0, args)
-  m_simple_file_visitor__pre_visit_directory.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_simple_file_visitor__pre_visit_directory.invoke_obj_obj_obj(self.0, dir.as_jobject(), attrs.as_basic_file_attributes().as_jobject())
   @JniRuntime.check_jni()
   match value {
     None => None
@@ -120,15 +104,7 @@ let m_simple_file_visitor__visit_file : @JniRuntime.MemberCell = @JniRuntime.Mem
 /// signature: (TT;Ljava/nio/file/attribute/BasicFileAttributes;)Ljava/nio/file/FileVisitResult;
 /// Docs: <https://developer.android.com/reference/java/nio/file/SimpleFileVisitor#visitFile(java.lang.Object,%20java.nio.file.attribute.BasicFileAttributes)>
 pub fn[T : @JniRuntime.JavaObject, W : @JavaNioFileAttribute.IsBasicFileAttributes] SimpleFileVisitor::visit_file(self : SimpleFileVisitor[T], file : T, attrs : W) -> FileVisitResult? raise @JniRuntime.JniError {
-  let args = m_simple_file_visitor__visit_file.borrow_args(2)
-  let held0 = file.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = attrs.as_basic_file_attributes().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_simple_file_visitor__visit_file.invoke_obj(self.0, args)
-  m_simple_file_visitor__visit_file.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_simple_file_visitor__visit_file.invoke_obj_obj_obj(self.0, file.as_jobject(), attrs.as_basic_file_attributes().as_jobject())
   @JniRuntime.check_jni()
   match value {
     None => None
@@ -140,15 +116,7 @@ let m_simple_file_visitor__visit_file_failed : @JniRuntime.MemberCell = @JniRunt
 /// signature: (TT;Ljava/io/IOException;)Ljava/nio/file/FileVisitResult;
 /// Docs: <https://developer.android.com/reference/java/nio/file/SimpleFileVisitor#visitFileFailed(java.lang.Object,%20java.io.IOException)>
 pub fn[T : @JniRuntime.JavaObject, W : @JavaIo.IsIOException] SimpleFileVisitor::visit_file_failed(self : SimpleFileVisitor[T], file : T, exc : W) -> FileVisitResult? raise @JniRuntime.JniError {
-  let args = m_simple_file_visitor__visit_file_failed.borrow_args(2)
-  let held0 = file.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = exc.as_io_exception().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_simple_file_visitor__visit_file_failed.invoke_obj(self.0, args)
-  m_simple_file_visitor__visit_file_failed.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_simple_file_visitor__visit_file_failed.invoke_obj_obj_obj(self.0, file.as_jobject(), exc.as_io_exception().as_jobject())
   @JniRuntime.check_jni()
   match value {
     None => None

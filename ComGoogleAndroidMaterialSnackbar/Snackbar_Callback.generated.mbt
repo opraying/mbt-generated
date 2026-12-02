@@ -95,13 +95,7 @@ pub fn Snackbar_Callback::new() -> Snackbar_Callback {
 let m_snackbar_callback__on_dismissed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/snackbar/Snackbar$Callback", b"onDismissed", b"(Lcom/google/android/material/snackbar/Snackbar;I)V", false)
 /// Docs: <https://developer.android.com/reference/com/google/android/material/snackbar/Snackbar.Callback#onDismissed(com.google.android.material.snackbar.Snackbar,%20int)>
 pub fn[T : IsSnackbar] Snackbar_Callback::on_dismissed(self : Snackbar_Callback, transient_bottom_bar : T, event : Int) -> Unit {
-  let args = m_snackbar_callback__on_dismissed.borrow_args(2)
-  let held0 = transient_bottom_bar.as_snackbar().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, event)
-  m_snackbar_callback__on_dismissed.invoke_void(self.0, args)
-  m_snackbar_callback__on_dismissed.release_args()
-  @JniRuntime.keepalive(held0)
+  m_snackbar_callback__on_dismissed.invoke_void_obj_i32(self.0, transient_bottom_bar.as_snackbar().as_jobject(), event)
 }
 
 let m_snackbar_callback__on_shown : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/snackbar/Snackbar$Callback", b"onShown", b"(Lcom/google/android/material/snackbar/Snackbar;)V", false)

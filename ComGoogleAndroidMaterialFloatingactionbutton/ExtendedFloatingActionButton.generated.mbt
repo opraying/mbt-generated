@@ -470,25 +470,13 @@ pub fn ExtendedFloatingActionButton::set_hide_motion_spec_resource(self : Extend
 let m_extended_floating_action_button__set_padding : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/floatingactionbutton/ExtendedFloatingActionButton", b"setPadding", b"(IIII)V", false)
 /// Docs: <https://developer.android.com/reference/com/google/android/material/floatingactionbutton/ExtendedFloatingActionButton#setPadding(int,%20int,%20int,%20int)>
 pub fn ExtendedFloatingActionButton::set_padding(self : ExtendedFloatingActionButton, left : Int, top : Int, right : Int, bottom : Int) -> Unit {
-  let args = m_extended_floating_action_button__set_padding.borrow_args(4)
-  args.set_i32(0, left)
-  args.set_i32(1, top)
-  args.set_i32(2, right)
-  args.set_i32(3, bottom)
-  m_extended_floating_action_button__set_padding.invoke_void(self.0, args)
-  m_extended_floating_action_button__set_padding.release_args()
+  m_extended_floating_action_button__set_padding.invoke_void_i32_i32_i32_i32(self.0, left, top, right, bottom)
 }
 
 let m_extended_floating_action_button__set_padding_relative : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/floatingactionbutton/ExtendedFloatingActionButton", b"setPaddingRelative", b"(IIII)V", false)
 /// Docs: <https://developer.android.com/reference/com/google/android/material/floatingactionbutton/ExtendedFloatingActionButton#setPaddingRelative(int,%20int,%20int,%20int)>
 pub fn ExtendedFloatingActionButton::set_padding_relative(self : ExtendedFloatingActionButton, start : Int, top : Int, end : Int, bottom : Int) -> Unit {
-  let args = m_extended_floating_action_button__set_padding_relative.borrow_args(4)
-  args.set_i32(0, start)
-  args.set_i32(1, top)
-  args.set_i32(2, end)
-  args.set_i32(3, bottom)
-  m_extended_floating_action_button__set_padding_relative.invoke_void(self.0, args)
-  m_extended_floating_action_button__set_padding_relative.release_args()
+  m_extended_floating_action_button__set_padding_relative.invoke_void_i32_i32_i32_i32(self.0, start, top, end, bottom)
 }
 
 let m_extended_floating_action_button__set_show_motion_spec : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/floatingactionbutton/ExtendedFloatingActionButton", b"setShowMotionSpec", b"(Lcom/google/android/material/animation/MotionSpec;)V", false)
@@ -531,15 +519,7 @@ let m_extended_floating_action_button__set_text_buffer_type : @JniRuntime.Member
 /// Sets the text to be displayed.
 /// Docs: <https://developer.android.com/reference/com/google/android/material/floatingactionbutton/ExtendedFloatingActionButton#setText(java.lang.CharSequence,%20android.widget.TextView.BufferType)>
 pub fn[T0 : @JavaLang.ToCharSequence, T1 : @AndroidWidget.IsTextView_BufferType] ExtendedFloatingActionButton::set_text_buffer_type(self : ExtendedFloatingActionButton, text : T0, type_ : T1) -> Unit {
-  let args = m_extended_floating_action_button__set_text_buffer_type.borrow_args(2)
-  let held0 = text.to_char_sequence()
-  args.set_obj(0, held0)
-  let held1 = type_.as_text_view_buffer_type().as_jobject()
-  args.set_obj(1, held1)
-  m_extended_floating_action_button__set_text_buffer_type.invoke_void(self.0, args)
-  m_extended_floating_action_button__set_text_buffer_type.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_extended_floating_action_button__set_text_buffer_type.invoke_void_obj_obj(self.0, text.to_char_sequence(), type_.as_text_view_buffer_type().as_jobject())
 }
 
 let m_extended_floating_action_button__set_text_color : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/floatingactionbutton/ExtendedFloatingActionButton", b"setTextColor", b"(Landroid/content/res/ColorStateList;)V", false)

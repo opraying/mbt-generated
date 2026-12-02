@@ -156,15 +156,7 @@ let m_ui_mode_manager__add_contrast_change_listener : @JniRuntime.MemberCell = @
 /// Docs: <https://developer.android.com/reference/android/app/UiModeManager#addContrastChangeListener(java.util.concurrent.Executor,%20android.app.UiModeManager.ContrastChangeListener)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsUiModeManager_ContrastChangeListener] UiModeManager::add_contrast_change_listener(self : UiModeManager, executor : T0, listener : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(34)
-  let args = m_ui_mode_manager__add_contrast_change_listener.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = listener.as_ui_mode_manager_contrast_change_listener().as_jobject()
-  args.set_obj(1, held1)
-  m_ui_mode_manager__add_contrast_change_listener.invoke_void(self.0, args)
-  m_ui_mode_manager__add_contrast_change_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_ui_mode_manager__add_contrast_change_listener.invoke_void_obj_obj(self.0, executor.as_executor().as_jobject(), listener.as_ui_mode_manager_contrast_change_listener().as_jobject())
 }
 pub fn UiModeManager::add_contrast_change_listener_available() -> Bool {
   @JniRuntime.api_available(34)

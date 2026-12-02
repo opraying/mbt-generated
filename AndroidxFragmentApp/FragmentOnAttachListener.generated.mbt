@@ -61,15 +61,7 @@ let m_fragment_on_attach_listener__on_attach_fragment : @JniRuntime.MemberCell =
 /// Called after the fragment has been attached to its host.
 /// Docs: <https://developer.android.com/reference/androidx/fragment/app/FragmentOnAttachListener#onAttachFragment(androidx.fragment.app.FragmentManager,%20androidx.fragment.app.Fragment)>
 pub fn[T0 : IsFragmentManager, T1 : IsFragment] FragmentOnAttachListener::on_attach_fragment(self : FragmentOnAttachListener, fragment_manager : T0, fragment : T1) -> Unit {
-  let args = m_fragment_on_attach_listener__on_attach_fragment.borrow_args(2)
-  let held0 = fragment_manager.as_fragment_manager().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = fragment.as_fragment().as_jobject()
-  args.set_obj(1, held1)
-  m_fragment_on_attach_listener__on_attach_fragment.invoke_void(self.0, args)
-  m_fragment_on_attach_listener__on_attach_fragment.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_fragment_on_attach_listener__on_attach_fragment.invoke_void_obj_obj(self.0, fragment_manager.as_fragment_manager().as_jobject(), fragment.as_fragment().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] FragmentOnAttachListener::cast(obj : T) -> FragmentOnAttachListener? {

@@ -61,33 +61,19 @@ let m_thread_util_main_thread_callback__add_tile : @JniRuntime.MemberCell = @Jni
 /// signature: (ILandroidx/recyclerview/widget/TileList$Tile<TT;>;)V
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/ThreadUtil.MainThreadCallback#addTile(int,%20androidx.recyclerview.widget.TileList.Tile)>
 pub fn[T, W : IsTileList_Tile] ThreadUtil_MainThreadCallback::add_tile(self : ThreadUtil_MainThreadCallback[T], generation : Int, tile : W) -> Unit {
-  let args = m_thread_util_main_thread_callback__add_tile.borrow_args(2)
-  args.set_i32(0, generation)
-  let held1 = tile.as_tile_list_tile().as_jobject()
-  args.set_obj(1, held1)
-  m_thread_util_main_thread_callback__add_tile.invoke_void(self.0, args)
-  m_thread_util_main_thread_callback__add_tile.release_args()
-  @JniRuntime.keepalive(held1)
+  m_thread_util_main_thread_callback__add_tile.invoke_void_i32_obj(self.0, generation, tile.as_tile_list_tile().as_jobject())
 }
 
 let m_thread_util_main_thread_callback__remove_tile : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/ThreadUtil$MainThreadCallback", b"removeTile", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/ThreadUtil.MainThreadCallback#removeTile(int,%20int)>
 pub fn[T] ThreadUtil_MainThreadCallback::remove_tile(self : ThreadUtil_MainThreadCallback[T], generation : Int, position : Int) -> Unit {
-  let args = m_thread_util_main_thread_callback__remove_tile.borrow_args(2)
-  args.set_i32(0, generation)
-  args.set_i32(1, position)
-  m_thread_util_main_thread_callback__remove_tile.invoke_void(self.0, args)
-  m_thread_util_main_thread_callback__remove_tile.release_args()
+  m_thread_util_main_thread_callback__remove_tile.invoke_void_i32_i32(self.0, generation, position)
 }
 
 let m_thread_util_main_thread_callback__update_item_count : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/ThreadUtil$MainThreadCallback", b"updateItemCount", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/ThreadUtil.MainThreadCallback#updateItemCount(int,%20int)>
 pub fn[T] ThreadUtil_MainThreadCallback::update_item_count(self : ThreadUtil_MainThreadCallback[T], generation : Int, item_count : Int) -> Unit {
-  let args = m_thread_util_main_thread_callback__update_item_count.borrow_args(2)
-  args.set_i32(0, generation)
-  args.set_i32(1, item_count)
-  m_thread_util_main_thread_callback__update_item_count.invoke_void(self.0, args)
-  m_thread_util_main_thread_callback__update_item_count.release_args()
+  m_thread_util_main_thread_callback__update_item_count.invoke_void_i32_i32(self.0, generation, item_count)
 }
 
 pub fn[W : @JniRuntime.JavaObject, T] ThreadUtil_MainThreadCallback::cast(obj : W) -> ThreadUtil_MainThreadCallback[T]? {

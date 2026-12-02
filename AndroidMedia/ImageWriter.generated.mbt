@@ -200,15 +200,7 @@ let m_image_writer__set_on_image_released_listener : @JniRuntime.MemberCell = @J
 /// Register a listener to be invoked when an input Image is returned to the ImageWriter.
 /// Docs: <https://developer.android.com/reference/android/media/ImageWriter#setOnImageReleasedListener(android.media.ImageWriter.OnImageReleasedListener,%20android.os.Handler)>
 pub fn[T0 : IsImageWriter_OnImageReleasedListener, T1 : @AndroidOs.IsHandler] ImageWriter::set_on_image_released_listener(self : ImageWriter, listener : T0, handler : T1) -> Unit {
-  let args = m_image_writer__set_on_image_released_listener.borrow_args(2)
-  let held0 = listener.as_image_writer_on_image_released_listener().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = handler.as_handler().as_jobject()
-  args.set_obj(1, held1)
-  m_image_writer__set_on_image_released_listener.invoke_void(self.0, args)
-  m_image_writer__set_on_image_released_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_image_writer__set_on_image_released_listener.invoke_void_obj_obj(self.0, listener.as_image_writer_on_image_released_listener().as_jobject(), handler.as_handler().as_jobject())
 }
 
 let m_image_writer__usage : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/ImageWriter", b"getUsage", b"()J", false)

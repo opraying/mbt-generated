@@ -138,15 +138,7 @@ pub fn SpecialEffectsController_Operation_State::get_visible() -> SpecialEffects
 let m_special_effects_controller_operation_state__apply_state : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/fragment/app/SpecialEffectsController$Operation$State", b"applyState", b"(Landroid/view/View;Landroid/view/ViewGroup;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/fragment/app/SpecialEffectsController.Operation.State#applyState(android.view.View,%20android.view.ViewGroup)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsViewGroup] SpecialEffectsController_Operation_State::apply_state(self : SpecialEffectsController_Operation_State, view : T0, container : T1) -> Unit {
-  let args = m_special_effects_controller_operation_state__apply_state.borrow_args(2)
-  let held0 = view.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = container.as_view_group().as_jobject()
-  args.set_obj(1, held1)
-  m_special_effects_controller_operation_state__apply_state.invoke_void(self.0, args)
-  m_special_effects_controller_operation_state__apply_state.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_special_effects_controller_operation_state__apply_state.invoke_void_obj_obj(self.0, view.as_view().as_jobject(), container.as_view_group().as_jobject())
 }
 
 let m_special_effects_controller_operation_state__entries : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/fragment/app/SpecialEffectsController$Operation$State", b"getEntries", b"()Lkotlin/enums/EnumEntries;", true)

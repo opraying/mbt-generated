@@ -64,13 +64,7 @@ let m_window_insets_controller_on_controllable_insets_changed_listener__on_contr
 /// Docs: <https://developer.android.com/reference/android/view/WindowInsetsController.OnControllableInsetsChangedListener#onControllableInsetsChanged(android.view.WindowInsetsController,%20int)>
 pub fn[T : IsWindowInsetsController] WindowInsetsController_OnControllableInsetsChangedListener::on_controllable_insets_changed(self : WindowInsetsController_OnControllableInsetsChangedListener, controller : T, type_mask : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(30)
-  let args = m_window_insets_controller_on_controllable_insets_changed_listener__on_controllable_insets_changed.borrow_args(2)
-  let held0 = controller.as_window_insets_controller().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, type_mask)
-  m_window_insets_controller_on_controllable_insets_changed_listener__on_controllable_insets_changed.invoke_void(self.0, args)
-  m_window_insets_controller_on_controllable_insets_changed_listener__on_controllable_insets_changed.release_args()
-  @JniRuntime.keepalive(held0)
+  m_window_insets_controller_on_controllable_insets_changed_listener__on_controllable_insets_changed.invoke_void_obj_i32(self.0, controller.as_window_insets_controller().as_jobject(), type_mask)
 }
 pub fn WindowInsetsController_OnControllableInsetsChangedListener::on_controllable_insets_changed_available() -> Bool {
   @JniRuntime.api_available(30)

@@ -331,13 +331,7 @@ pub fn[T : @AndroidContent.IsContext] Spinner::new_int(context : T, mode : Int) 
 let m_spinner__on_click : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/Spinner", b"onClick", b"(Landroid/content/DialogInterface;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/Spinner#onClick(android.content.DialogInterface,%20int)>
 pub fn[T : @AndroidContent.IsDialogInterface] Spinner::on_click(self : Spinner, dialog : T, which : Int) -> Unit {
-  let args = m_spinner__on_click.borrow_args(2)
-  let held0 = dialog.as_dialog_interface().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, which)
-  m_spinner__on_click.invoke_void(self.0, args)
-  m_spinner__on_click.release_args()
-  @JniRuntime.keepalive(held0)
+  m_spinner__on_click.invoke_void_obj_i32(self.0, dialog.as_dialog_interface().as_jobject(), which)
 }
 
 let m_spinner__on_detached_from_window : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/Spinner", b"onDetachedFromWindow", b"()V", false)
@@ -362,11 +356,7 @@ pub fn Spinner::on_layout(self : Spinner, changed : Bool, l : Int, t : Int, r : 
 let m_spinner__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/Spinner", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/Spinner#onMeasure(int,%20int)>
 pub fn Spinner::on_measure(self : Spinner, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_spinner__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_spinner__on_measure.invoke_void(self.0, args)
-  m_spinner__on_measure.release_args()
+  m_spinner__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_spinner__on_resolve_pointer_icon : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/Spinner", b"onResolvePointerIcon", b"(Landroid/view/MotionEvent;I)Landroid/view/PointerIcon;", false)

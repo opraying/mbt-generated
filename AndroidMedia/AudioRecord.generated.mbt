@@ -145,30 +145,14 @@ pub fn AudioRecord::active_recording_configuration_available() -> Bool {
 let m_audio_record__add_on_routing_changed_listener : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/AudioRecord", b"addOnRoutingChangedListener", b"(Landroid/media/AudioRecord$OnRoutingChangedListener;Landroid/os/Handler;)V", false)
 /// Docs: <https://developer.android.com/reference/android/media/AudioRecord#addOnRoutingChangedListener(android.media.AudioRecord.OnRoutingChangedListener,%20android.os.Handler)>
 pub fn[T0 : IsAudioRecord_OnRoutingChangedListener, T1 : @AndroidOs.IsHandler] AudioRecord::add_on_routing_changed_listener(self : AudioRecord, listener : T0, handler : T1) -> Unit {
-  let args = m_audio_record__add_on_routing_changed_listener.borrow_args(2)
-  let held0 = listener.as_audio_record_on_routing_changed_listener().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = handler.as_handler().as_jobject()
-  args.set_obj(1, held1)
-  m_audio_record__add_on_routing_changed_listener.invoke_void(self.0, args)
-  m_audio_record__add_on_routing_changed_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_audio_record__add_on_routing_changed_listener.invoke_void_obj_obj(self.0, listener.as_audio_record_on_routing_changed_listener().as_jobject(), handler.as_handler().as_jobject())
 }
 
 let m_audio_record__add_on_routing_changed_listener_on_routing_changed_listener_handler : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/AudioRecord", b"addOnRoutingChangedListener", b"(Landroid/media/AudioRouting$OnRoutingChangedListener;Landroid/os/Handler;)V", false)
 /// Adds an `AudioRouting.OnRoutingChangedListener` to receive notifications of routing changes on this AudioRecord.
 /// Docs: <https://developer.android.com/reference/android/media/AudioRecord#addOnRoutingChangedListener(android.media.AudioRouting.OnRoutingChangedListener,%20android.os.Handler)>
 pub fn[T0 : IsAudioRouting_OnRoutingChangedListener, T1 : @AndroidOs.IsHandler] AudioRecord::add_on_routing_changed_listener_on_routing_changed_listener_handler(self : AudioRecord, listener : T0, handler : T1) -> Unit {
-  let args = m_audio_record__add_on_routing_changed_listener_on_routing_changed_listener_handler.borrow_args(2)
-  let held0 = listener.as_audio_routing_on_routing_changed_listener().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = handler.as_handler().as_jobject()
-  args.set_obj(1, held1)
-  m_audio_record__add_on_routing_changed_listener_on_routing_changed_listener_handler.invoke_void(self.0, args)
-  m_audio_record__add_on_routing_changed_listener_on_routing_changed_listener_handler.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_audio_record__add_on_routing_changed_listener_on_routing_changed_listener_handler.invoke_void_obj_obj(self.0, listener.as_audio_routing_on_routing_changed_listener().as_jobject(), handler.as_handler().as_jobject())
 }
 
 let m_audio_record__audio_format : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/AudioRecord", b"getAudioFormat", b"()I", false)
@@ -256,13 +240,7 @@ let m_audio_record__get_timestamp : @JniRuntime.MemberCell = @JniRuntime.MemberC
 /// Poll for an `AudioTimestamp` on demand.
 /// Docs: <https://developer.android.com/reference/android/media/AudioRecord#getTimestamp(android.media.AudioTimestamp,%20int)>
 pub fn[T : IsAudioTimestamp] AudioRecord::get_timestamp(self : AudioRecord, out_timestamp : T, timebase : Int) -> Int {
-  let args = m_audio_record__get_timestamp.borrow_args(2)
-  let held0 = out_timestamp.as_audio_timestamp().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, timebase)
-  let value = m_audio_record__get_timestamp.invoke_i32(self.0, args)
-  m_audio_record__get_timestamp.release_args()
-  @JniRuntime.keepalive(held0)
+  let value = m_audio_record__get_timestamp.invoke_i32_obj_i32(self.0, out_timestamp.as_audio_timestamp().as_jobject(), timebase)
   value
 }
 
@@ -366,13 +344,7 @@ let m_audio_record__read : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make
 /// Reads audio data from the audio hardware for recording into a direct buffer.
 /// Docs: <https://developer.android.com/reference/android/media/AudioRecord#read(java.nio.ByteBuffer,%20int)>
 pub fn[T : @JavaNio.IsByteBuffer] AudioRecord::read(self : AudioRecord, audio_buffer : T, size_in_bytes : Int) -> Int {
-  let args = m_audio_record__read.borrow_args(2)
-  let held0 = audio_buffer.as_byte_buffer().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, size_in_bytes)
-  let value = m_audio_record__read.invoke_i32(self.0, args)
-  m_audio_record__read.release_args()
-  @JniRuntime.keepalive(held0)
+  let value = m_audio_record__read.invoke_i32_obj_i32(self.0, audio_buffer.as_byte_buffer().as_jobject(), size_in_bytes)
   value
 }
 
@@ -483,15 +455,7 @@ let m_audio_record__register_audio_recording_callback : @JniRuntime.MemberCell =
 /// Docs: <https://developer.android.com/reference/android/media/AudioRecord#registerAudioRecordingCallback(java.util.concurrent.Executor,%20android.media.AudioManager.AudioRecordingCallback)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsAudioManager_AudioRecordingCallback] AudioRecord::register_audio_recording_callback(self : AudioRecord, executor : T0, cb : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_audio_record__register_audio_recording_callback.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = cb.as_audio_manager_audio_recording_callback().as_jobject()
-  args.set_obj(1, held1)
-  m_audio_record__register_audio_recording_callback.invoke_void(self.0, args)
-  m_audio_record__register_audio_recording_callback.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_audio_record__register_audio_recording_callback.invoke_void_obj_obj(self.0, executor.as_executor().as_jobject(), cb.as_audio_manager_audio_recording_callback().as_jobject())
 }
 pub fn AudioRecord::register_audio_recording_callback_available() -> Bool {
   @JniRuntime.api_available(29)
@@ -612,15 +576,7 @@ let m_audio_record__set_record_position_update_listener_handler : @JniRuntime.Me
 /// Sets the listener the AudioRecord notifies when a previously set marker is reached or for each periodic record head position update.
 /// Docs: <https://developer.android.com/reference/android/media/AudioRecord#setRecordPositionUpdateListener(android.media.AudioRecord.OnRecordPositionUpdateListener,%20android.os.Handler)>
 pub fn[T0 : IsAudioRecord_OnRecordPositionUpdateListener, T1 : @AndroidOs.IsHandler] AudioRecord::set_record_position_update_listener_handler(self : AudioRecord, listener : T0, handler : T1) -> Unit {
-  let args = m_audio_record__set_record_position_update_listener_handler.borrow_args(2)
-  let held0 = listener.as_audio_record_on_record_position_update_listener().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = handler.as_handler().as_jobject()
-  args.set_obj(1, held1)
-  m_audio_record__set_record_position_update_listener_handler.invoke_void(self.0, args)
-  m_audio_record__set_record_position_update_listener_handler.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_audio_record__set_record_position_update_listener_handler.invoke_void_obj_obj(self.0, listener.as_audio_record_on_record_position_update_listener().as_jobject(), handler.as_handler().as_jobject())
 }
 
 let m_audio_record__start_recording : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/AudioRecord", b"startRecording", b"()V", false)

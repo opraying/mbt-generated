@@ -100,11 +100,7 @@ let m_constraint_properties__add_to_horizontal_chain : @JniRuntime.MemberCell = 
 /// Adds the view to a horizontal chain.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintProperties#addToHorizontalChain(int,%20int)>
 pub fn ConstraintProperties::add_to_horizontal_chain(self : ConstraintProperties, left_id : Int, right_id : Int) -> ConstraintProperties? {
-  let args = m_constraint_properties__add_to_horizontal_chain.borrow_args(2)
-  args.set_i32(0, left_id)
-  args.set_i32(1, right_id)
-  let value = m_constraint_properties__add_to_horizontal_chain.invoke_obj(self.0, args)
-  m_constraint_properties__add_to_horizontal_chain.release_args()
+  let value = m_constraint_properties__add_to_horizontal_chain.invoke_obj_i32_i32(self.0, left_id, right_id)
   match value {
     None => None
     Some(obj) => Some(ConstraintProperties::from_jobject(obj))
@@ -115,11 +111,7 @@ let m_constraint_properties__add_to_horizontal_chain_rtl : @JniRuntime.MemberCel
 /// Adds the view to a horizontal chain using RTL attributes.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintProperties#addToHorizontalChainRTL(int,%20int)>
 pub fn ConstraintProperties::add_to_horizontal_chain_rtl(self : ConstraintProperties, left_id : Int, right_id : Int) -> ConstraintProperties? {
-  let args = m_constraint_properties__add_to_horizontal_chain_rtl.borrow_args(2)
-  args.set_i32(0, left_id)
-  args.set_i32(1, right_id)
-  let value = m_constraint_properties__add_to_horizontal_chain_rtl.invoke_obj(self.0, args)
-  m_constraint_properties__add_to_horizontal_chain_rtl.release_args()
+  let value = m_constraint_properties__add_to_horizontal_chain_rtl.invoke_obj_i32_i32(self.0, left_id, right_id)
   match value {
     None => None
     Some(obj) => Some(ConstraintProperties::from_jobject(obj))
@@ -130,11 +122,7 @@ let m_constraint_properties__add_to_vertical_chain : @JniRuntime.MemberCell = @J
 /// Adds a view to a vertical chain.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintProperties#addToVerticalChain(int,%20int)>
 pub fn ConstraintProperties::add_to_vertical_chain(self : ConstraintProperties, top_id : Int, bottom_id : Int) -> ConstraintProperties? {
-  let args = m_constraint_properties__add_to_vertical_chain.borrow_args(2)
-  args.set_i32(0, top_id)
-  args.set_i32(1, bottom_id)
-  let value = m_constraint_properties__add_to_vertical_chain.invoke_obj(self.0, args)
-  m_constraint_properties__add_to_vertical_chain.release_args()
+  let value = m_constraint_properties__add_to_vertical_chain.invoke_obj_i32_i32(self.0, top_id, bottom_id)
   match value {
     None => None
     Some(obj) => Some(ConstraintProperties::from_jobject(obj))
@@ -413,11 +401,7 @@ let m_constraint_properties__gone_margin : @JniRuntime.MemberCell = @JniRuntime.
 /// Sets the gone margin.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintProperties#goneMargin(int,%20int)>
 pub fn ConstraintProperties::gone_margin(self : ConstraintProperties, anchor : Int, value : Int) -> ConstraintProperties? {
-  let args = m_constraint_properties__gone_margin.borrow_args(2)
-  args.set_i32(0, anchor)
-  args.set_i32(1, value)
-  let value = m_constraint_properties__gone_margin.invoke_obj(self.0, args)
-  m_constraint_properties__gone_margin.release_args()
+  let value = m_constraint_properties__gone_margin.invoke_obj_i32_i32(self.0, anchor, value)
   match value {
     None => None
     Some(obj) => Some(ConstraintProperties::from_jobject(obj))
@@ -467,11 +451,7 @@ let m_constraint_properties__margin : @JniRuntime.MemberCell = @JniRuntime.Membe
 /// Sets the margin.
 /// Docs: <https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintProperties#margin(int,%20int)>
 pub fn ConstraintProperties::margin(self : ConstraintProperties, anchor : Int, value : Int) -> ConstraintProperties? {
-  let args = m_constraint_properties__margin.borrow_args(2)
-  args.set_i32(0, anchor)
-  args.set_i32(1, value)
-  let value = m_constraint_properties__margin.invoke_obj(self.0, args)
-  m_constraint_properties__margin.release_args()
+  let value = m_constraint_properties__margin.invoke_obj_i32_i32(self.0, anchor, value)
   match value {
     None => None
     Some(obj) => Some(ConstraintProperties::from_jobject(obj))

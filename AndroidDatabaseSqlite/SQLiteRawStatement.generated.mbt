@@ -89,13 +89,7 @@ let m_sq_lite_raw_statement__bind_blob : @JniRuntime.MemberCell = @JniRuntime.Me
 /// Docs: <https://developer.android.com/reference/android/database/sqlite/SQLiteRawStatement#bindBlob(int,%20byte[])>
 pub fn SQLiteRawStatement::bind_blob(self : SQLiteRawStatement, parameter_index : Int, value : @JniRuntime.JByteArray) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_sq_lite_raw_statement__bind_blob.borrow_args(2)
-  args.set_i32(0, parameter_index)
-  let held1 = value.as_jobject()
-  args.set_obj(1, held1)
-  m_sq_lite_raw_statement__bind_blob.invoke_void(self.0, args)
-  m_sq_lite_raw_statement__bind_blob.release_args()
-  @JniRuntime.keepalive(held1)
+  m_sq_lite_raw_statement__bind_blob.invoke_void_i32_obj(self.0, parameter_index, value.as_jobject())
 }
 pub fn SQLiteRawStatement::bind_blob_available() -> Bool {
   @JniRuntime.api_available(35)
@@ -140,11 +134,7 @@ let m_sq_lite_raw_statement__bind_int : @JniRuntime.MemberCell = @JniRuntime.Mem
 /// Docs: <https://developer.android.com/reference/android/database/sqlite/SQLiteRawStatement#bindInt(int,%20int)>
 pub fn SQLiteRawStatement::bind_int(self : SQLiteRawStatement, parameter_index : Int, value : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_sq_lite_raw_statement__bind_int.borrow_args(2)
-  args.set_i32(0, parameter_index)
-  args.set_i32(1, value)
-  m_sq_lite_raw_statement__bind_int.invoke_void(self.0, args)
-  m_sq_lite_raw_statement__bind_int.release_args()
+  m_sq_lite_raw_statement__bind_int.invoke_void_i32_i32(self.0, parameter_index, value)
 }
 pub fn SQLiteRawStatement::bind_int_available() -> Bool {
   @JniRuntime.api_available(35)

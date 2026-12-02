@@ -294,15 +294,7 @@ pub extend AppCompatActivity with @JavaLang.IsObject::{as_object}
 let m_app_compat_activity__add_content_view : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/app/AppCompatActivity", b"addContentView", b"(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/app/AppCompatActivity#addContentView(android.view.View,%20android.view.ViewGroup.LayoutParams)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsViewGroup_LayoutParams] AppCompatActivity::add_content_view(self : AppCompatActivity, view : T0, params : T1) -> Unit {
-  let args = m_app_compat_activity__add_content_view.borrow_args(2)
-  let held0 = view.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = params.as_view_group_layout_params().as_jobject()
-  args.set_obj(1, held1)
-  m_app_compat_activity__add_content_view.invoke_void(self.0, args)
-  m_app_compat_activity__add_content_view.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_app_compat_activity__add_content_view.invoke_void_obj_obj(self.0, view.as_view().as_jobject(), params.as_view_group_layout_params().as_jobject())
 }
 
 let m_app_compat_activity__attach_base_context : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/app/AppCompatActivity", b"attachBaseContext", b"(Landroid/content/Context;)V", false)
@@ -488,13 +480,7 @@ let m_app_compat_activity__on_panel_closed : @JniRuntime.MemberCell = @JniRuntim
 /// Please note: AppCompat uses its own feature id for the action bar: `AppCompatDelegate#FEATURE_SUPPORT_ACTION_BAR FEATURE_SUPPORT_ACTION_BAR`.
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/app/AppCompatActivity#onPanelClosed(int,%20android.view.Menu)>
 pub fn[T : @AndroidView.IsMenu] AppCompatActivity::on_panel_closed(self : AppCompatActivity, feature_id : Int, menu : T) -> Unit {
-  let args = m_app_compat_activity__on_panel_closed.borrow_args(2)
-  args.set_i32(0, feature_id)
-  let held1 = menu.as_menu().as_jobject()
-  args.set_obj(1, held1)
-  m_app_compat_activity__on_panel_closed.invoke_void(self.0, args)
-  m_app_compat_activity__on_panel_closed.release_args()
-  @JniRuntime.keepalive(held1)
+  m_app_compat_activity__on_panel_closed.invoke_void_i32_obj(self.0, feature_id, menu.as_menu().as_jobject())
 }
 
 let m_app_compat_activity__on_post_create_ret_void : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/app/AppCompatActivity", b"onPostCreate", b"(Landroid/os/Bundle;)V", false)
@@ -563,13 +549,7 @@ pub fn AppCompatActivity::on_support_navigate_up(self : AppCompatActivity) -> Bo
 let m_app_compat_activity__on_title_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/app/AppCompatActivity", b"onTitleChanged", b"(Ljava/lang/CharSequence;I)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/app/AppCompatActivity#onTitleChanged(java.lang.CharSequence,%20int)>
 pub fn[T : @JavaLang.ToCharSequence] AppCompatActivity::on_title_changed(self : AppCompatActivity, title : T, color : Int) -> Unit {
-  let args = m_app_compat_activity__on_title_changed.borrow_args(2)
-  let held0 = title.to_char_sequence()
-  args.set_obj(0, held0)
-  args.set_i32(1, color)
-  m_app_compat_activity__on_title_changed.invoke_void(self.0, args)
-  m_app_compat_activity__on_title_changed.release_args()
-  @JniRuntime.keepalive(held0)
+  m_app_compat_activity__on_title_changed.invoke_void_obj_i32(self.0, title.to_char_sequence(), color)
 }
 
 let m_app_compat_activity__on_window_starting_support_action_mode : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/app/AppCompatActivity", b"onWindowStartingSupportActionMode", b"(Landroidx/appcompat/view/ActionMode$Callback;)Landroidx/appcompat/view/ActionMode;", false)
@@ -617,15 +597,7 @@ pub fn AppCompatActivity::set_content_view_int(self : AppCompatActivity, layout_
 let m_app_compat_activity__set_content_view_layout_params : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/app/AppCompatActivity", b"setContentView", b"(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/app/AppCompatActivity#setContentView(android.view.View,%20android.view.ViewGroup.LayoutParams)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsViewGroup_LayoutParams] AppCompatActivity::set_content_view_layout_params(self : AppCompatActivity, view : T0, params : T1) -> Unit {
-  let args = m_app_compat_activity__set_content_view_layout_params.borrow_args(2)
-  let held0 = view.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = params.as_view_group_layout_params().as_jobject()
-  args.set_obj(1, held1)
-  m_app_compat_activity__set_content_view_layout_params.invoke_void(self.0, args)
-  m_app_compat_activity__set_content_view_layout_params.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_app_compat_activity__set_content_view_layout_params.invoke_void_obj_obj(self.0, view.as_view().as_jobject(), params.as_view_group_layout_params().as_jobject())
 }
 
 let m_app_compat_activity__set_support_action_bar : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/app/AppCompatActivity", b"setSupportActionBar", b"(Landroidx/appcompat/widget/Toolbar;)V", false)

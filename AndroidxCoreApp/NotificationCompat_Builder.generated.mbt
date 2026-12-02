@@ -1289,11 +1289,7 @@ let m_notification_compat_builder__set_small_icon_int_int : @JniRuntime.MemberCe
 /// A variant of `#setSmallIcon(int) setSmallIcon(int)` that takes an additional level parameter for when the icon is a `android.graphics.drawable.LevelListDrawable` LevelListDrawable}.
 /// Docs: <https://developer.android.com/reference/androidx/core/app/NotificationCompat.Builder#setSmallIcon(int,%20int)>
 pub fn NotificationCompat_Builder::set_small_icon_int_int(self : NotificationCompat_Builder, icon : Int, level : Int) -> NotificationCompat_Builder {
-  let args = m_notification_compat_builder__set_small_icon_int_int.borrow_args(2)
-  args.set_i32(0, icon)
-  args.set_i32(1, level)
-  let value = m_notification_compat_builder__set_small_icon_int_int.invoke_obj(self.0, args)
-  m_notification_compat_builder__set_small_icon_int_int.release_args()
+  let value = m_notification_compat_builder__set_small_icon_int_int.invoke_obj_i32_i32(self.0, icon, level)
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -1408,18 +1404,11 @@ let m_notification_compat_builder__set_ticker_remote_views : @JniRuntime.MemberC
 /// Sets the "ticker" text which is sent to accessibility services.
 /// Docs: <https://developer.android.com/reference/androidx/core/app/NotificationCompat.Builder#setTicker(java.lang.CharSequence,%20android.widget.RemoteViews)>
 pub fn[T0 : @JavaLang.ToCharSequence, T1 : @AndroidWidget.IsRemoteViews] NotificationCompat_Builder::set_ticker_remote_views(self : NotificationCompat_Builder, ticker_text : T0, views : T1?) -> NotificationCompat_Builder {
-  let args = m_notification_compat_builder__set_ticker_remote_views.borrow_args(2)
-  let held0 = ticker_text.to_char_sequence()
-  args.set_obj(0, held0)
   let held1 = match views {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_remote_views().as_jobject()
   }
-  args.set_obj(1, held1)
-  let value = m_notification_compat_builder__set_ticker_remote_views.invoke_obj(self.0, args)
-  m_notification_compat_builder__set_ticker_remote_views.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_notification_compat_builder__set_ticker_remote_views.invoke_obj_obj_obj(self.0, ticker_text.to_char_sequence(), held1)
   match value {
     None => {
       @JniRuntime.abort_null()

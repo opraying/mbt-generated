@@ -111,15 +111,7 @@ let m_search_recent_suggestions_provider__insert : @JniRuntime.MemberCell = @Jni
 /// This method is provided for use by the ContentResolver.
 /// Docs: <https://developer.android.com/reference/android/content/SearchRecentSuggestionsProvider#insert(android.net.Uri,%20android.content.ContentValues)>
 pub fn[T0 : @AndroidNet.IsUri, T1 : IsContentValues] SearchRecentSuggestionsProvider::insert(self : SearchRecentSuggestionsProvider, uri : T0, values : T1) -> @AndroidNet.Uri? {
-  let args = m_search_recent_suggestions_provider__insert.borrow_args(2)
-  let held0 = uri.as_uri().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = values.as_content_values().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_search_recent_suggestions_provider__insert.invoke_obj(self.0, args)
-  m_search_recent_suggestions_provider__insert.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_search_recent_suggestions_provider__insert.invoke_obj_obj_obj(self.0, uri.as_uri().as_jobject(), values.as_content_values().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@AndroidNet.Uri::from_jobject(obj))

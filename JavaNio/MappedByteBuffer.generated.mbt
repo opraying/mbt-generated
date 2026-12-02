@@ -129,11 +129,7 @@ let m_mapped_byte_buffer__force_int_int : @JniRuntime.MemberCell = @JniRuntime.M
 /// Docs: <https://developer.android.com/reference/java/nio/MappedByteBuffer#force(int,%20int)>
 pub fn MappedByteBuffer::force_int_int(self : MappedByteBuffer, index : Int, length : Int) -> MappedByteBuffer? raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_mapped_byte_buffer__force_int_int.borrow_args(2)
-  args.set_i32(0, index)
-  args.set_i32(1, length)
-  let value = m_mapped_byte_buffer__force_int_int.invoke_obj(self.0, args)
-  m_mapped_byte_buffer__force_int_int.release_args()
+  let value = m_mapped_byte_buffer__force_int_int.invoke_obj_i32_i32(self.0, index, length)
   match value {
     None => None
     Some(obj) => Some(MappedByteBuffer::from_jobject(obj))
@@ -225,11 +221,7 @@ let m_mapped_byte_buffer__slice_int_int : @JniRuntime.MemberCell = @JniRuntime.M
 /// Docs: <https://developer.android.com/reference/java/nio/MappedByteBuffer#slice(int,%20int)>
 pub fn MappedByteBuffer::slice_int_int(self : MappedByteBuffer, arg0 : Int, arg1 : Int) -> MappedByteBuffer? raise @JniRuntime.JniError {
   @JniRuntime.require_api(34)
-  let args = m_mapped_byte_buffer__slice_int_int.borrow_args(2)
-  args.set_i32(0, arg0)
-  args.set_i32(1, arg1)
-  let value = m_mapped_byte_buffer__slice_int_int.invoke_obj(self.0, args)
-  m_mapped_byte_buffer__slice_int_int.release_args()
+  let value = m_mapped_byte_buffer__slice_int_int.invoke_obj_i32_i32(self.0, arg0, arg1)
   match value {
     None => None
     Some(obj) => Some(MappedByteBuffer::from_jobject(obj))

@@ -70,13 +70,7 @@ let m_message_queue_on_file_descriptor_event_listener__on_file_descriptor_events
 /// Called when a file descriptor receives events.
 /// Docs: <https://developer.android.com/reference/android/os/MessageQueue.OnFileDescriptorEventListener#onFileDescriptorEvents(java.io.FileDescriptor,%20int)>
 pub fn[T : @JavaIo.IsFileDescriptor] MessageQueue_OnFileDescriptorEventListener::on_file_descriptor_events(self : MessageQueue_OnFileDescriptorEventListener, fd : T, events : Int) -> Int {
-  let args = m_message_queue_on_file_descriptor_event_listener__on_file_descriptor_events.borrow_args(2)
-  let held0 = fd.as_file_descriptor().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, events)
-  let value = m_message_queue_on_file_descriptor_event_listener__on_file_descriptor_events.invoke_i32(self.0, args)
-  m_message_queue_on_file_descriptor_event_listener__on_file_descriptor_events.release_args()
-  @JniRuntime.keepalive(held0)
+  let value = m_message_queue_on_file_descriptor_event_listener__on_file_descriptor_events.invoke_i32_obj_i32(self.0, fd.as_file_descriptor().as_jobject(), events)
   value
 }
 

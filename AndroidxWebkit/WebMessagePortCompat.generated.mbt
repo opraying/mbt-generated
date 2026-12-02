@@ -121,15 +121,7 @@ pub fn[T : IsWebMessagePortCompat_WebMessageCallbackCompat] WebMessagePortCompat
 let m_web_message_port_compat__set_web_message_callback_handler_web_message_callback_compat : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/webkit/WebMessagePortCompat", b"setWebMessageCallback", b"(Landroid/os/Handler;Landroidx/webkit/WebMessagePortCompat$WebMessageCallbackCompat;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/webkit/WebMessagePortCompat#setWebMessageCallback(android.os.Handler,%20androidx.webkit.WebMessagePortCompat.WebMessageCallbackCompat)>
 pub fn[T0 : @AndroidOs.IsHandler, T1 : IsWebMessagePortCompat_WebMessageCallbackCompat] WebMessagePortCompat::set_web_message_callback_handler_web_message_callback_compat(self : WebMessagePortCompat, handler : T0, callback : T1) -> Unit {
-  let args = m_web_message_port_compat__set_web_message_callback_handler_web_message_callback_compat.borrow_args(2)
-  let held0 = handler.as_handler().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = callback.as_web_message_port_compat_web_message_callback_compat().as_jobject()
-  args.set_obj(1, held1)
-  m_web_message_port_compat__set_web_message_callback_handler_web_message_callback_compat.invoke_void(self.0, args)
-  m_web_message_port_compat__set_web_message_callback_handler_web_message_callback_compat.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_web_message_port_compat__set_web_message_callback_handler_web_message_callback_compat.invoke_void_obj_obj(self.0, handler.as_handler().as_jobject(), callback.as_web_message_port_compat_web_message_callback_compat().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] WebMessagePortCompat::cast(obj : T) -> WebMessagePortCompat? {

@@ -83,13 +83,7 @@ pub fn[T : IsTransformation] ScaleAnimation::apply_transformation(self : ScaleAn
 let m_scale_animation__initialize : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/animation/ScaleAnimation", b"initialize", b"(IIII)V", false)
 /// Docs: <https://developer.android.com/reference/android/view/animation/ScaleAnimation#initialize(int,%20int,%20int,%20int)>
 pub fn ScaleAnimation::initialize(self : ScaleAnimation, width : Int, height : Int, parent_width : Int, parent_height : Int) -> Unit {
-  let args = m_scale_animation__initialize.borrow_args(4)
-  args.set_i32(0, width)
-  args.set_i32(1, height)
-  args.set_i32(2, parent_width)
-  args.set_i32(3, parent_height)
-  m_scale_animation__initialize.invoke_void(self.0, args)
-  m_scale_animation__initialize.release_args()
+  m_scale_animation__initialize.invoke_void_i32_i32_i32_i32(self.0, width, height, parent_width, parent_height)
 }
 
 let m_scale_animation__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/animation/ScaleAnimation", b"<init>", b"(Landroid/content/Context;Landroid/util/AttributeSet;)V", false)

@@ -201,13 +201,7 @@ pub fn VolumeShaper_Configuration::volumes(self : VolumeShaper_Configuration) ->
 let m_volume_shaper_configuration__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/VolumeShaper$Configuration", b"writeToParcel", b"(Landroid/os/Parcel;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/media/VolumeShaper.Configuration#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] VolumeShaper_Configuration::write_to_parcel(self : VolumeShaper_Configuration, dest : T, flags : Int) -> Unit {
-  let args = m_volume_shaper_configuration__write_to_parcel.borrow_args(2)
-  let held0 = dest.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_volume_shaper_configuration__write_to_parcel.invoke_void(self.0, args)
-  m_volume_shaper_configuration__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_volume_shaper_configuration__write_to_parcel.invoke_void_obj_i32(self.0, dest.as_parcel().as_jobject(), flags)
 }
 
 pub fn[T : @JniRuntime.JavaObject] VolumeShaper_Configuration::cast(obj : T) -> VolumeShaper_Configuration? {

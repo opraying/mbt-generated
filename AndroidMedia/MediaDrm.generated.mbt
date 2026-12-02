@@ -590,15 +590,7 @@ let m_media_drm__provide_key_response : @JniRuntime.MemberCell = @JniRuntime.Mem
 /// A key response is received from the license server by the app, then it is provided to the MediaDrm instance using provideKeyResponse.
 /// Docs: <https://developer.android.com/reference/android/media/MediaDrm#provideKeyResponse(byte[],%20byte[])>
 pub fn MediaDrm::provide_key_response(self : MediaDrm, scope : @JniRuntime.JByteArray, response : @JniRuntime.JByteArray) -> @JniRuntime.JByteArray? raise @JniRuntime.JniError {
-  let args = m_media_drm__provide_key_response.borrow_args(2)
-  let held0 = scope.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = response.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_media_drm__provide_key_response.invoke_obj(self.0, args)
-  m_media_drm__provide_key_response.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_media_drm__provide_key_response.invoke_obj_obj_obj(self.0, scope.as_jobject(), response.as_jobject())
   @JniRuntime.check_jni()
   match value {
     None => None
@@ -745,15 +737,7 @@ let m_media_drm__restore_keys : @JniRuntime.MemberCell = @JniRuntime.MemberCell:
 /// Restore persisted offline keys into a new session.
 /// Docs: <https://developer.android.com/reference/android/media/MediaDrm#restoreKeys(byte[],%20byte[])>
 pub fn MediaDrm::restore_keys(self : MediaDrm, session_id : @JniRuntime.JByteArray, key_set_id : @JniRuntime.JByteArray) -> Unit {
-  let args = m_media_drm__restore_keys.borrow_args(2)
-  let held0 = session_id.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = key_set_id.as_jobject()
-  args.set_obj(1, held1)
-  m_media_drm__restore_keys.invoke_void(self.0, args)
-  m_media_drm__restore_keys.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_drm__restore_keys.invoke_void_obj_obj(self.0, session_id.as_jobject(), key_set_id.as_jobject())
 }
 
 let m_media_drm__secure_stop_ids : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/MediaDrm", b"getSecureStopIds", b"()Ljava/util/List;", false)
@@ -808,15 +792,7 @@ let m_media_drm__set_on_event_listener_executor_on_event_listener : @JniRuntime.
 /// Docs: <https://developer.android.com/reference/android/media/MediaDrm#setOnEventListener(java.util.concurrent.Executor,%20android.media.MediaDrm.OnEventListener)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsMediaDrm_OnEventListener] MediaDrm::set_on_event_listener_executor_on_event_listener(self : MediaDrm, executor : T0, listener : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_media_drm__set_on_event_listener_executor_on_event_listener.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = listener.as_media_drm_on_event_listener().as_jobject()
-  args.set_obj(1, held1)
-  m_media_drm__set_on_event_listener_executor_on_event_listener.invoke_void(self.0, args)
-  m_media_drm__set_on_event_listener_executor_on_event_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_drm__set_on_event_listener_executor_on_event_listener.invoke_void_obj_obj(self.0, executor.as_executor().as_jobject(), listener.as_media_drm_on_event_listener().as_jobject())
 }
 pub fn MediaDrm::set_on_event_listener_executor_on_event_listener_available() -> Bool {
   @JniRuntime.api_available(29)
@@ -828,21 +804,15 @@ let m_media_drm__set_on_event_listener_handler : @JniRuntime.MemberCell = @JniRu
 /// Docs: <https://developer.android.com/reference/android/media/MediaDrm#setOnEventListener(android.media.MediaDrm.OnEventListener,%20android.os.Handler)>
 pub fn[T0 : IsMediaDrm_OnEventListener, T1 : @AndroidOs.IsHandler] MediaDrm::set_on_event_listener_handler(self : MediaDrm, listener : T0?, handler : T1?) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_media_drm__set_on_event_listener_handler.borrow_args(2)
   let held0 = match listener {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_media_drm_on_event_listener().as_jobject()
   }
-  args.set_obj(0, held0)
   let held1 = match handler {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_handler().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_media_drm__set_on_event_listener_handler.invoke_void(self.0, args)
-  m_media_drm__set_on_event_listener_handler.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_drm__set_on_event_listener_handler.invoke_void_obj_obj(self.0, held0, held1)
 }
 pub fn MediaDrm::set_on_event_listener_handler_available() -> Bool {
   @JniRuntime.api_available(29)
@@ -852,21 +822,15 @@ let m_media_drm__set_on_expiration_update_listener : @JniRuntime.MemberCell = @J
 /// Register a callback to be invoked when a session expiration update occurs.
 /// Docs: <https://developer.android.com/reference/android/media/MediaDrm#setOnExpirationUpdateListener(android.media.MediaDrm.OnExpirationUpdateListener,%20android.os.Handler)>
 pub fn[T0 : IsMediaDrm_OnExpirationUpdateListener, T1 : @AndroidOs.IsHandler] MediaDrm::set_on_expiration_update_listener(self : MediaDrm, listener : T0?, handler : T1?) -> Unit {
-  let args = m_media_drm__set_on_expiration_update_listener.borrow_args(2)
   let held0 = match listener {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_media_drm_on_expiration_update_listener().as_jobject()
   }
-  args.set_obj(0, held0)
   let held1 = match handler {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_handler().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_media_drm__set_on_expiration_update_listener.invoke_void(self.0, args)
-  m_media_drm__set_on_expiration_update_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_drm__set_on_expiration_update_listener.invoke_void_obj_obj(self.0, held0, held1)
 }
 
 let m_media_drm__set_on_expiration_update_listener_executor_on_expiration_update_listener : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/MediaDrm", b"setOnExpirationUpdateListener", b"(Ljava/util/concurrent/Executor;Landroid/media/MediaDrm$OnExpirationUpdateListener;)V", false)
@@ -875,15 +839,7 @@ let m_media_drm__set_on_expiration_update_listener_executor_on_expiration_update
 /// Docs: <https://developer.android.com/reference/android/media/MediaDrm#setOnExpirationUpdateListener(java.util.concurrent.Executor,%20android.media.MediaDrm.OnExpirationUpdateListener)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsMediaDrm_OnExpirationUpdateListener] MediaDrm::set_on_expiration_update_listener_executor_on_expiration_update_listener(self : MediaDrm, executor : T0, listener : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_media_drm__set_on_expiration_update_listener_executor_on_expiration_update_listener.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = listener.as_media_drm_on_expiration_update_listener().as_jobject()
-  args.set_obj(1, held1)
-  m_media_drm__set_on_expiration_update_listener_executor_on_expiration_update_listener.invoke_void(self.0, args)
-  m_media_drm__set_on_expiration_update_listener_executor_on_expiration_update_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_drm__set_on_expiration_update_listener_executor_on_expiration_update_listener.invoke_void_obj_obj(self.0, executor.as_executor().as_jobject(), listener.as_media_drm_on_expiration_update_listener().as_jobject())
 }
 pub fn MediaDrm::set_on_expiration_update_listener_executor_on_expiration_update_listener_available() -> Bool {
   @JniRuntime.api_available(29)
@@ -893,21 +849,15 @@ let m_media_drm__set_on_key_status_change_listener : @JniRuntime.MemberCell = @J
 /// Register a callback to be invoked when the state of keys in a session change, e.g.
 /// Docs: <https://developer.android.com/reference/android/media/MediaDrm#setOnKeyStatusChangeListener(android.media.MediaDrm.OnKeyStatusChangeListener,%20android.os.Handler)>
 pub fn[T0 : IsMediaDrm_OnKeyStatusChangeListener, T1 : @AndroidOs.IsHandler] MediaDrm::set_on_key_status_change_listener(self : MediaDrm, listener : T0?, handler : T1?) -> Unit {
-  let args = m_media_drm__set_on_key_status_change_listener.borrow_args(2)
   let held0 = match listener {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_media_drm_on_key_status_change_listener().as_jobject()
   }
-  args.set_obj(0, held0)
   let held1 = match handler {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_handler().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_media_drm__set_on_key_status_change_listener.invoke_void(self.0, args)
-  m_media_drm__set_on_key_status_change_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_drm__set_on_key_status_change_listener.invoke_void_obj_obj(self.0, held0, held1)
 }
 
 let m_media_drm__set_on_key_status_change_listener_executor_on_key_status_change_listener : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/MediaDrm", b"setOnKeyStatusChangeListener", b"(Ljava/util/concurrent/Executor;Landroid/media/MediaDrm$OnKeyStatusChangeListener;)V", false)
@@ -916,15 +866,7 @@ let m_media_drm__set_on_key_status_change_listener_executor_on_key_status_change
 /// Docs: <https://developer.android.com/reference/android/media/MediaDrm#setOnKeyStatusChangeListener(java.util.concurrent.Executor,%20android.media.MediaDrm.OnKeyStatusChangeListener)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsMediaDrm_OnKeyStatusChangeListener] MediaDrm::set_on_key_status_change_listener_executor_on_key_status_change_listener(self : MediaDrm, executor : T0, listener : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_media_drm__set_on_key_status_change_listener_executor_on_key_status_change_listener.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = listener.as_media_drm_on_key_status_change_listener().as_jobject()
-  args.set_obj(1, held1)
-  m_media_drm__set_on_key_status_change_listener_executor_on_key_status_change_listener.invoke_void(self.0, args)
-  m_media_drm__set_on_key_status_change_listener_executor_on_key_status_change_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_drm__set_on_key_status_change_listener_executor_on_key_status_change_listener.invoke_void_obj_obj(self.0, executor.as_executor().as_jobject(), listener.as_media_drm_on_key_status_change_listener().as_jobject())
 }
 pub fn MediaDrm::set_on_key_status_change_listener_executor_on_key_status_change_listener_available() -> Bool {
   @JniRuntime.api_available(29)
@@ -936,21 +878,15 @@ let m_media_drm__set_on_session_lost_state_listener : @JniRuntime.MemberCell = @
 /// Docs: <https://developer.android.com/reference/android/media/MediaDrm#setOnSessionLostStateListener(android.media.MediaDrm.OnSessionLostStateListener,%20android.os.Handler)>
 pub fn[T0 : IsMediaDrm_OnSessionLostStateListener, T1 : @AndroidOs.IsHandler] MediaDrm::set_on_session_lost_state_listener(self : MediaDrm, listener : T0?, handler : T1?) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_media_drm__set_on_session_lost_state_listener.borrow_args(2)
   let held0 = match listener {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_media_drm_on_session_lost_state_listener().as_jobject()
   }
-  args.set_obj(0, held0)
   let held1 = match handler {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_handler().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_media_drm__set_on_session_lost_state_listener.invoke_void(self.0, args)
-  m_media_drm__set_on_session_lost_state_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_drm__set_on_session_lost_state_listener.invoke_void_obj_obj(self.0, held0, held1)
 }
 pub fn MediaDrm::set_on_session_lost_state_listener_available() -> Bool {
   @JniRuntime.api_available(29)
@@ -962,18 +898,11 @@ let m_media_drm__set_on_session_lost_state_listener_executor_on_session_lost_sta
 /// Docs: <https://developer.android.com/reference/android/media/MediaDrm#setOnSessionLostStateListener(java.util.concurrent.Executor,%20android.media.MediaDrm.OnSessionLostStateListener)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsMediaDrm_OnSessionLostStateListener] MediaDrm::set_on_session_lost_state_listener_executor_on_session_lost_state_listener(self : MediaDrm, executor : T0, listener : T1?) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_media_drm__set_on_session_lost_state_listener_executor_on_session_lost_state_listener.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match listener {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_media_drm_on_session_lost_state_listener().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_media_drm__set_on_session_lost_state_listener_executor_on_session_lost_state_listener.invoke_void(self.0, args)
-  m_media_drm__set_on_session_lost_state_listener_executor_on_session_lost_state_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_drm__set_on_session_lost_state_listener_executor_on_session_lost_state_listener.invoke_void_obj_obj(self.0, executor.as_executor().as_jobject(), held1)
 }
 pub fn MediaDrm::set_on_session_lost_state_listener_executor_on_session_lost_state_listener_available() -> Bool {
   @JniRuntime.api_available(29)

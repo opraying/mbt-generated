@@ -153,13 +153,7 @@ pub fn LauncherApps_PinItemRequest::shortcut_info(self : LauncherApps_PinItemReq
 let m_launcher_apps_pin_item_request__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/pm/LauncherApps$PinItemRequest", b"writeToParcel", b"(Landroid/os/Parcel;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/content/pm/LauncherApps.PinItemRequest#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] LauncherApps_PinItemRequest::write_to_parcel(self : LauncherApps_PinItemRequest, dest : T, flags : Int) -> Unit {
-  let args = m_launcher_apps_pin_item_request__write_to_parcel.borrow_args(2)
-  let held0 = dest.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_launcher_apps_pin_item_request__write_to_parcel.invoke_void(self.0, args)
-  m_launcher_apps_pin_item_request__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_launcher_apps_pin_item_request__write_to_parcel.invoke_void_obj_i32(self.0, dest.as_parcel().as_jobject(), flags)
 }
 
 pub fn[T : @JniRuntime.JavaObject] LauncherApps_PinItemRequest::cast(obj : T) -> LauncherApps_PinItemRequest? {

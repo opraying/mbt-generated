@@ -143,16 +143,11 @@ pub fn LifecycleService::on_destroy(self : LifecycleService) -> Unit {
 let m_lifecycle_service__on_start : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/lifecycle/LifecycleService", b"onStart", b"(Landroid/content/Intent;I)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/lifecycle/LifecycleService#onStart(android.content.Intent,%20int)>
 pub fn[T : @AndroidContent.IsIntent] LifecycleService::on_start(self : LifecycleService, intent : T?, start_id : Int) -> Unit {
-  let args = m_lifecycle_service__on_start.borrow_args(2)
   let held0 = match intent {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_intent().as_jobject()
   }
-  args.set_obj(0, held0)
-  args.set_i32(1, start_id)
-  m_lifecycle_service__on_start.invoke_void(self.0, args)
-  m_lifecycle_service__on_start.release_args()
-  @JniRuntime.keepalive(held0)
+  m_lifecycle_service__on_start.invoke_void_obj_i32(self.0, held0, start_id)
 }
 
 let m_lifecycle_service__on_start_command : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/lifecycle/LifecycleService", b"onStartCommand", b"(Landroid/content/Intent;II)I", false)

@@ -116,15 +116,7 @@ let m_activity_manager__add_application_start_info_completion_listener : @JniRun
 /// Docs: <https://developer.android.com/reference/android/app/ActivityManager#addApplicationStartInfoCompletionListener(java.util.concurrent.Executor,%20java.util.function.Consumer)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : @JavaUtilFunction.IsConsumer] ActivityManager::add_application_start_info_completion_listener(self : ActivityManager, executor : T0, listener : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_activity_manager__add_application_start_info_completion_listener.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = listener.as_consumer().as_jobject()
-  args.set_obj(1, held1)
-  m_activity_manager__add_application_start_info_completion_listener.invoke_void(self.0, args)
-  m_activity_manager__add_application_start_info_completion_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_activity_manager__add_application_start_info_completion_listener.invoke_void_obj_obj(self.0, executor.as_executor().as_jobject(), listener.as_consumer().as_jobject())
 }
 pub fn ActivityManager::add_application_start_info_completion_listener_available() -> Bool {
   @JniRuntime.api_available(35)
@@ -301,11 +293,7 @@ let m_activity_manager__get_recent_tasks : @JniRuntime.MemberCell = @JniRuntime.
 /// signature: (II)Ljava/util/List<Landroid/app/ActivityManager$RecentTaskInfo;>;
 /// Docs: <https://developer.android.com/reference/android/app/ActivityManager#getRecentTasks(int,%20int)>
 pub fn ActivityManager::get_recent_tasks(self : ActivityManager, max_num : Int, flags : Int) -> @JavaUtil.List[ActivityManager_RecentTaskInfo]? {
-  let args = m_activity_manager__get_recent_tasks.borrow_args(2)
-  args.set_i32(0, max_num)
-  args.set_i32(1, flags)
-  let value = m_activity_manager__get_recent_tasks.invoke_obj(self.0, args)
-  m_activity_manager__get_recent_tasks.release_args()
+  let value = m_activity_manager__get_recent_tasks.invoke_obj_i32_i32(self.0, max_num, flags)
   match value {
     None => None
     Some(obj) => Some(@JavaUtil.List::from_jobject(obj))
@@ -494,11 +482,7 @@ let m_activity_manager__move_task_to_front : @JniRuntime.MemberCell = @JniRuntim
 /// Equivalent to calling `#moveTaskToFront(int, int, Bundle)` with a null options argument.
 /// Docs: <https://developer.android.com/reference/android/app/ActivityManager#moveTaskToFront(int,%20int)>
 pub fn ActivityManager::move_task_to_front(self : ActivityManager, task_id : Int, flags : Int) -> Unit {
-  let args = m_activity_manager__move_task_to_front.borrow_args(2)
-  args.set_i32(0, task_id)
-  args.set_i32(1, flags)
-  m_activity_manager__move_task_to_front.invoke_void(self.0, args)
-  m_activity_manager__move_task_to_front.release_args()
+  m_activity_manager__move_task_to_front.invoke_void_i32_i32(self.0, task_id, flags)
 }
 
 let m_activity_manager__move_task_to_front_bundle : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/ActivityManager", b"moveTaskToFront", b"(IILandroid/os/Bundle;)V", false)

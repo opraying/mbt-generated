@@ -177,15 +177,7 @@ let m_activity__add_content_view : @JniRuntime.MemberCell = @JniRuntime.MemberCe
 /// Add an additional content view to the activity.
 /// Docs: <https://developer.android.com/reference/android/app/Activity#addContentView(android.view.View,%20android.view.ViewGroup.LayoutParams)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsViewGroup_LayoutParams] Activity::add_content_view(self : Activity, view : T0, params : T1) -> Unit {
-  let args = m_activity__add_content_view.borrow_args(2)
-  let held0 = view.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = params.as_view_group_layout_params().as_jobject()
-  args.set_obj(1, held1)
-  m_activity__add_content_view.invoke_void(self.0, args)
-  m_activity__add_content_view.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_activity__add_content_view.invoke_void_obj_obj(self.0, view.as_view().as_jobject(), params.as_view_group_layout_params().as_jobject())
 }
 
 let m_activity__application : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Activity", b"getApplication", b"()Landroid/app/Application;", false)
@@ -487,13 +479,7 @@ let m_activity__finish_activity_from_child : @JniRuntime.MemberCell = @JniRuntim
 /// This is called when a child activity of this one calls its finishActivity().
 /// Docs: <https://developer.android.com/reference/android/app/Activity#finishActivityFromChild(android.app.Activity,%20int)>
 pub fn[T : IsActivity] Activity::finish_activity_from_child(self : Activity, child : T, request_code : Int) -> Unit {
-  let args = m_activity__finish_activity_from_child.borrow_args(2)
-  let held0 = child.as_activity().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, request_code)
-  m_activity__finish_activity_from_child.invoke_void(self.0, args)
-  m_activity__finish_activity_from_child.release_args()
-  @JniRuntime.keepalive(held0)
+  m_activity__finish_activity_from_child.invoke_void_obj_i32(self.0, child.as_activity().as_jobject(), request_code)
 }
 
 let m_activity__finish_affinity : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Activity", b"finishAffinity", b"()V", false)
@@ -914,13 +900,7 @@ let m_activity__on_activity_reenter : @JniRuntime.MemberCell = @JniRuntime.Membe
 /// Called when an activity you launched with an activity transition exposes this Activity through a returning activity transition, giving you the resultCode and any additional data from
 /// Docs: <https://developer.android.com/reference/android/app/Activity#onActivityReenter(int,%20android.content.Intent)>
 pub fn[T : @AndroidContent.IsIntent] Activity::on_activity_reenter(self : Activity, result_code : Int, data : T) -> Unit {
-  let args = m_activity__on_activity_reenter.borrow_args(2)
-  args.set_i32(0, result_code)
-  let held1 = data.as_intent().as_jobject()
-  args.set_obj(1, held1)
-  m_activity__on_activity_reenter.invoke_void(self.0, args)
-  m_activity__on_activity_reenter.release_args()
-  @JniRuntime.keepalive(held1)
+  m_activity__on_activity_reenter.invoke_void_i32_obj(self.0, result_code, data.as_intent().as_jobject())
 }
 
 let m_activity__on_activity_result : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Activity", b"onActivityResult", b"(IILandroid/content/Intent;)V", false)
@@ -1018,15 +998,7 @@ pub fn Activity::on_back_pressed(self : Activity) -> Unit {
 let m_activity__on_child_title_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Activity", b"onChildTitleChanged", b"(Landroid/app/Activity;Ljava/lang/CharSequence;)V", false)
 /// Docs: <https://developer.android.com/reference/android/app/Activity#onChildTitleChanged(android.app.Activity,%20java.lang.CharSequence)>
 pub fn[T0 : IsActivity, T1 : @JavaLang.ToCharSequence] Activity::on_child_title_changed(self : Activity, child_activity : T0, title : T1) -> Unit {
-  let args = m_activity__on_child_title_changed.borrow_args(2)
-  let held0 = child_activity.as_activity().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = title.to_char_sequence()
-  args.set_obj(1, held1)
-  m_activity__on_child_title_changed.invoke_void(self.0, args)
-  m_activity__on_child_title_changed.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_activity__on_child_title_changed.invoke_void_obj_obj(self.0, child_activity.as_activity().as_jobject(), title.to_char_sequence())
 }
 
 let m_activity__on_configuration_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Activity", b"onConfigurationChanged", b"(Landroid/content/res/Configuration;)V", false)
@@ -1111,13 +1083,7 @@ let m_activity__on_create_dialog_bundle : @JniRuntime.MemberCell = @JniRuntime.M
 /// Callback for creating dialogs that are managed (saved and restored) for you by the activity.
 /// Docs: <https://developer.android.com/reference/android/app/Activity#onCreateDialog(int,%20android.os.Bundle)>
 pub fn[T : @AndroidOs.IsBundle] Activity::on_create_dialog_bundle(self : Activity, id : Int, args_ : T) -> Dialog? {
-  let args = m_activity__on_create_dialog_bundle.borrow_args(2)
-  args.set_i32(0, id)
-  let held1 = args_.as_bundle().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_activity__on_create_dialog_bundle.invoke_obj(self.0, args)
-  m_activity__on_create_dialog_bundle.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_activity__on_create_dialog_bundle.invoke_obj_i32_obj(self.0, id, args_.as_bundle().as_jobject())
   match value {
     None => None
     Some(obj) => Some(Dialog::from_jobject(obj))
@@ -1168,21 +1134,15 @@ let m_activity__on_create_persistable_bundle : @JniRuntime.MemberCell = @JniRunt
 /// Same as `#onCreate(android.os.Bundle)` but called for those activities created with the attribute `android.R.attr#persistableMode` set to persistAcrossReboots.
 /// Docs: <https://developer.android.com/reference/android/app/Activity#onCreate(android.os.Bundle,%20android.os.PersistableBundle)>
 pub fn[T0 : @AndroidOs.IsBundle, T1 : @AndroidOs.IsPersistableBundle] Activity::on_create_persistable_bundle(self : Activity, saved_instance_state : T0?, persistent_state : T1?) -> Unit {
-  let args = m_activity__on_create_persistable_bundle.borrow_args(2)
   let held0 = match saved_instance_state {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_bundle().as_jobject()
   }
-  args.set_obj(0, held0)
   let held1 = match persistent_state {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_persistable_bundle().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_activity__on_create_persistable_bundle.invoke_void(self.0, args)
-  m_activity__on_create_persistable_bundle.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_activity__on_create_persistable_bundle.invoke_void_obj_obj(self.0, held0, held1)
 }
 
 let m_activity__on_create_thumbnail : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Activity", b"onCreateThumbnail", b"(Landroid/graphics/Bitmap;Landroid/graphics/Canvas;)Z", false)
@@ -1284,15 +1244,7 @@ let m_activity__on_get_direct_actions : @JniRuntime.MemberCell = @JniRuntime.Mem
 /// Docs: <https://developer.android.com/reference/android/app/Activity#onGetDirectActions(android.os.CancellationSignal,%20java.util.function.Consumer)>
 pub fn[T0 : @AndroidOs.IsCancellationSignal, T1 : @JavaUtilFunction.IsConsumer] Activity::on_get_direct_actions(self : Activity, cancellation_signal : T0, callback : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_activity__on_get_direct_actions.borrow_args(2)
-  let held0 = cancellation_signal.as_cancellation_signal().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = callback.as_consumer().as_jobject()
-  args.set_obj(1, held1)
-  m_activity__on_get_direct_actions.invoke_void(self.0, args)
-  m_activity__on_get_direct_actions.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_activity__on_get_direct_actions.invoke_void_obj_obj(self.0, cancellation_signal.as_cancellation_signal().as_jobject(), callback.as_consumer().as_jobject())
 }
 pub fn Activity::on_get_direct_actions_available() -> Bool {
   @JniRuntime.api_available(29)
@@ -1465,15 +1417,7 @@ let m_activity__on_new_intent_component_caller : @JniRuntime.MemberCell = @JniRu
 /// Docs: <https://developer.android.com/reference/android/app/Activity#onNewIntent(android.content.Intent,%20android.app.ComponentCaller)>
 pub fn[T0 : @AndroidContent.IsIntent, T1 : IsComponentCaller] Activity::on_new_intent_component_caller(self : Activity, intent : T0, caller : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_activity__on_new_intent_component_caller.borrow_args(2)
-  let held0 = intent.as_intent().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = caller.as_component_caller().as_jobject()
-  args.set_obj(1, held1)
-  m_activity__on_new_intent_component_caller.invoke_void(self.0, args)
-  m_activity__on_new_intent_component_caller.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_activity__on_new_intent_component_caller.invoke_void_obj_obj(self.0, intent.as_intent().as_jobject(), caller.as_component_caller().as_jobject())
 }
 pub fn Activity::on_new_intent_component_caller_available() -> Bool {
   @JniRuntime.api_available(35)
@@ -1498,13 +1442,7 @@ let m_activity__on_panel_closed : @JniRuntime.MemberCell = @JniRuntime.MemberCel
 /// Default implementation of `android.view.Window.Callback#onPanelClosed(int, Menu)` for activities.
 /// Docs: <https://developer.android.com/reference/android/app/Activity#onPanelClosed(int,%20android.view.Menu)>
 pub fn[T : @AndroidView.IsMenu] Activity::on_panel_closed(self : Activity, feature_id : Int, menu : T) -> Unit {
-  let args = m_activity__on_panel_closed.borrow_args(2)
-  args.set_i32(0, feature_id)
-  let held1 = menu.as_menu().as_jobject()
-  args.set_obj(1, held1)
-  m_activity__on_panel_closed.invoke_void(self.0, args)
-  m_activity__on_panel_closed.release_args()
-  @JniRuntime.keepalive(held1)
+  m_activity__on_panel_closed.invoke_void_i32_obj(self.0, feature_id, menu.as_menu().as_jobject())
 }
 
 let m_activity__on_pause : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Activity", b"onPause", b"()V", false)
@@ -1600,21 +1538,15 @@ let m_activity__on_post_create_persistable_bundle : @JniRuntime.MemberCell = @Jn
 /// This is the same as `#onPostCreate(Bundle)` but is called for activities created with the attribute `android.R.attr#persistableMode` set to persistAcrossReboots.
 /// Docs: <https://developer.android.com/reference/android/app/Activity#onPostCreate(android.os.Bundle,%20android.os.PersistableBundle)>
 pub fn[T0 : @AndroidOs.IsBundle, T1 : @AndroidOs.IsPersistableBundle] Activity::on_post_create_persistable_bundle(self : Activity, saved_instance_state : T0?, persistent_state : T1?) -> Unit {
-  let args = m_activity__on_post_create_persistable_bundle.borrow_args(2)
   let held0 = match saved_instance_state {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_bundle().as_jobject()
   }
-  args.set_obj(0, held0)
   let held1 = match persistent_state {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_persistable_bundle().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_activity__on_post_create_persistable_bundle.invoke_void(self.0, args)
-  m_activity__on_post_create_persistable_bundle.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_activity__on_post_create_persistable_bundle.invoke_void_obj_obj(self.0, held0, held1)
 }
 
 let m_activity__on_post_resume : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Activity", b"onPostResume", b"()V", false)
@@ -1627,13 +1559,7 @@ pub fn Activity::on_post_resume(self : Activity) -> Unit {
 let m_activity__on_prepare_dialog : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Activity", b"onPrepareDialog", b"(ILandroid/app/Dialog;)V", false)
 /// Docs: <https://developer.android.com/reference/android/app/Activity#onPrepareDialog(int,%20android.app.Dialog)>
 pub fn[T : IsDialog] Activity::on_prepare_dialog(self : Activity, id : Int, dialog : T) -> Unit {
-  let args = m_activity__on_prepare_dialog.borrow_args(2)
-  args.set_i32(0, id)
-  let held1 = dialog.as_dialog().as_jobject()
-  args.set_obj(1, held1)
-  m_activity__on_prepare_dialog.invoke_void(self.0, args)
-  m_activity__on_prepare_dialog.release_args()
-  @JniRuntime.keepalive(held1)
+  m_activity__on_prepare_dialog.invoke_void_i32_obj(self.0, id, dialog.as_dialog().as_jobject())
 }
 
 let m_activity__on_prepare_dialog_bundle : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Activity", b"onPrepareDialog", b"(ILandroid/app/Dialog;Landroid/os/Bundle;)V", false)
@@ -1784,21 +1710,15 @@ let m_activity__on_restore_instance_state_persistable_bundle : @JniRuntime.Membe
 /// This is the same as `#onRestoreInstanceState(Bundle)` but is called for activities created with the attribute `android.R.attr#persistableMode` set to persistAcrossReboots.
 /// Docs: <https://developer.android.com/reference/android/app/Activity#onRestoreInstanceState(android.os.Bundle,%20android.os.PersistableBundle)>
 pub fn[T0 : @AndroidOs.IsBundle, T1 : @AndroidOs.IsPersistableBundle] Activity::on_restore_instance_state_persistable_bundle(self : Activity, saved_instance_state : T0?, persistent_state : T1?) -> Unit {
-  let args = m_activity__on_restore_instance_state_persistable_bundle.borrow_args(2)
   let held0 = match saved_instance_state {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_bundle().as_jobject()
   }
-  args.set_obj(0, held0)
   let held1 = match persistent_state {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_persistable_bundle().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_activity__on_restore_instance_state_persistable_bundle.invoke_void(self.0, args)
-  m_activity__on_restore_instance_state_persistable_bundle.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_activity__on_restore_instance_state_persistable_bundle.invoke_void_obj_obj(self.0, held0, held1)
 }
 
 let m_activity__on_resume : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Activity", b"onResume", b"()V", false)
@@ -1830,15 +1750,7 @@ let m_activity__on_save_instance_state_persistable_bundle : @JniRuntime.MemberCe
 /// This is the same as `#onSaveInstanceState` but is called for activities created with the attribute `android.R.attr#persistableMode` set to persistAcrossReboots.
 /// Docs: <https://developer.android.com/reference/android/app/Activity#onSaveInstanceState(android.os.Bundle,%20android.os.PersistableBundle)>
 pub fn[T0 : @AndroidOs.IsBundle, T1 : @AndroidOs.IsPersistableBundle] Activity::on_save_instance_state_persistable_bundle(self : Activity, out_state : T0, out_persistent_state : T1) -> Unit {
-  let args = m_activity__on_save_instance_state_persistable_bundle.borrow_args(2)
-  let held0 = out_state.as_bundle().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = out_persistent_state.as_persistable_bundle().as_jobject()
-  args.set_obj(1, held1)
-  m_activity__on_save_instance_state_persistable_bundle.invoke_void(self.0, args)
-  m_activity__on_save_instance_state_persistable_bundle.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_activity__on_save_instance_state_persistable_bundle.invoke_void_obj_obj(self.0, out_state.as_bundle().as_jobject(), out_persistent_state.as_persistable_bundle().as_jobject())
 }
 
 let m_activity__on_search_requested : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Activity", b"onSearchRequested", b"()Z", false)
@@ -1884,13 +1796,7 @@ pub fn Activity::on_stop(self : Activity) -> Unit {
 let m_activity__on_title_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Activity", b"onTitleChanged", b"(Ljava/lang/CharSequence;I)V", false)
 /// Docs: <https://developer.android.com/reference/android/app/Activity#onTitleChanged(java.lang.CharSequence,%20int)>
 pub fn[T : @JavaLang.ToCharSequence] Activity::on_title_changed(self : Activity, title : T, color : Int) -> Unit {
-  let args = m_activity__on_title_changed.borrow_args(2)
-  let held0 = title.to_char_sequence()
-  args.set_obj(0, held0)
-  args.set_i32(1, color)
-  m_activity__on_title_changed.invoke_void(self.0, args)
-  m_activity__on_title_changed.release_args()
-  @JniRuntime.keepalive(held0)
+  m_activity__on_title_changed.invoke_void_obj_i32(self.0, title.to_char_sequence(), color)
 }
 
 let m_activity__on_top_resumed_activity_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Activity", b"onTopResumedActivityChanged", b"(Z)V", false)
@@ -2025,13 +1931,7 @@ let m_activity__override_activity_transition_int : @JniRuntime.MemberCell = @Jni
 /// Docs: <https://developer.android.com/reference/android/app/Activity#overrideActivityTransition(int,%20int,%20int,%20int)>
 pub fn Activity::override_activity_transition_int(self : Activity, override_type : Int, enter_anim : Int, exit_anim : Int, background_color : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(34)
-  let args = m_activity__override_activity_transition_int.borrow_args(4)
-  args.set_i32(0, override_type)
-  args.set_i32(1, enter_anim)
-  args.set_i32(2, exit_anim)
-  args.set_i32(3, background_color)
-  m_activity__override_activity_transition_int.invoke_void(self.0, args)
-  m_activity__override_activity_transition_int.release_args()
+  m_activity__override_activity_transition_int.invoke_void_i32_i32_i32_i32(self.0, override_type, enter_anim, exit_anim, background_color)
 }
 pub fn Activity::override_activity_transition_int_available() -> Bool {
   @JniRuntime.api_available(34)
@@ -2041,11 +1941,7 @@ let m_activity__override_pending_transition : @JniRuntime.MemberCell = @JniRunti
 /// Call immediately after one of the flavors of `#startActivity(Intent)` or `#finish` to specify an explicit transition animation to perform next.
 /// Docs: <https://developer.android.com/reference/android/app/Activity#overridePendingTransition(int,%20int)>
 pub fn Activity::override_pending_transition(self : Activity, enter_anim : Int, exit_anim : Int) -> Unit {
-  let args = m_activity__override_pending_transition.borrow_args(2)
-  args.set_i32(0, enter_anim)
-  args.set_i32(1, exit_anim)
-  m_activity__override_pending_transition.invoke_void(self.0, args)
-  m_activity__override_pending_transition.release_args()
+  m_activity__override_pending_transition.invoke_void_i32_i32(self.0, enter_anim, exit_anim)
 }
 
 let m_activity__override_pending_transition_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Activity", b"overridePendingTransition", b"(III)V", false)
@@ -2143,15 +2039,7 @@ let m_activity__register_screen_capture_callback : @JniRuntime.MemberCell = @Jni
 /// Docs: <https://developer.android.com/reference/android/app/Activity#registerScreenCaptureCallback(java.util.concurrent.Executor,%20android.app.Activity.ScreenCaptureCallback)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsActivity_ScreenCaptureCallback] Activity::register_screen_capture_callback(self : Activity, executor : T0, callback : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(34)
-  let args = m_activity__register_screen_capture_callback.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = callback.as_activity_screen_capture_callback().as_jobject()
-  args.set_obj(1, held1)
-  m_activity__register_screen_capture_callback.invoke_void(self.0, args)
-  m_activity__register_screen_capture_callback.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_activity__register_screen_capture_callback.invoke_void_obj_obj(self.0, executor.as_executor().as_jobject(), callback.as_activity_screen_capture_callback().as_jobject())
 }
 pub fn Activity::register_screen_capture_callback_available() -> Bool {
   @JniRuntime.api_available(34)
@@ -2197,16 +2085,11 @@ let m_activity__request_fullscreen_mode : @JniRuntime.MemberCell = @JniRuntime.M
 /// Docs: <https://developer.android.com/reference/android/app/Activity#requestFullscreenMode(int,%20android.os.OutcomeReceiver)>
 pub fn[T : @AndroidOs.IsOutcomeReceiver] Activity::request_fullscreen_mode(self : Activity, request : Int, approval_callback : T?) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(34)
-  let args = m_activity__request_fullscreen_mode.borrow_args(2)
-  args.set_i32(0, request)
   let held1 = match approval_callback {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_outcome_receiver().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_activity__request_fullscreen_mode.invoke_void(self.0, args)
-  m_activity__request_fullscreen_mode.release_args()
-  @JniRuntime.keepalive(held1)
+  m_activity__request_fullscreen_mode.invoke_void_i32_obj(self.0, request, held1)
 }
 pub fn Activity::request_fullscreen_mode_available() -> Bool {
   @JniRuntime.api_available(34)
@@ -2216,13 +2099,7 @@ let m_activity__request_permissions : @JniRuntime.MemberCell = @JniRuntime.Membe
 /// Requests permissions to be granted to this application.
 /// Docs: <https://developer.android.com/reference/android/app/Activity#requestPermissions(java.lang.String[],%20int)>
 pub fn Activity::request_permissions(self : Activity, permissions : @JniRuntime.JObjectArray[@JavaLang.JString], request_code : Int) -> Unit {
-  let args = m_activity__request_permissions.borrow_args(2)
-  let held0 = permissions.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, request_code)
-  m_activity__request_permissions.invoke_void(self.0, args)
-  m_activity__request_permissions.release_args()
-  @JniRuntime.keepalive(held0)
+  m_activity__request_permissions.invoke_void_obj_i32(self.0, permissions.as_jobject(), request_code)
 }
 
 let m_activity__request_permissions_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Activity", b"requestPermissions", b"([Ljava/lang/String;II)V", false)
@@ -2231,14 +2108,7 @@ let m_activity__request_permissions_int : @JniRuntime.MemberCell = @JniRuntime.M
 /// Docs: <https://developer.android.com/reference/android/app/Activity#requestPermissions(java.lang.String[],%20int,%20int)>
 pub fn Activity::request_permissions_int(self : Activity, permissions : @JniRuntime.JObjectArray[@JavaLang.JString], request_code : Int, device_id : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_activity__request_permissions_int.borrow_args(3)
-  let held0 = permissions.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, request_code)
-  args.set_i32(2, device_id)
-  m_activity__request_permissions_int.invoke_void(self.0, args)
-  m_activity__request_permissions_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_activity__request_permissions_int.invoke_void_obj_i32_i32(self.0, permissions.as_jobject(), request_code, device_id)
 }
 pub fn Activity::request_permissions_int_available() -> Bool {
   @JniRuntime.api_available(35)
@@ -2364,15 +2234,7 @@ let m_activity__set_content_view_layout_params : @JniRuntime.MemberCell = @JniRu
 /// Set the activity content to an explicit view.
 /// Docs: <https://developer.android.com/reference/android/app/Activity#setContentView(android.view.View,%20android.view.ViewGroup.LayoutParams)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsViewGroup_LayoutParams] Activity::set_content_view_layout_params(self : Activity, view : T0, params : T1) -> Unit {
-  let args = m_activity__set_content_view_layout_params.borrow_args(2)
-  let held0 = view.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = params.as_view_group_layout_params().as_jobject()
-  args.set_obj(1, held1)
-  m_activity__set_content_view_layout_params.invoke_void(self.0, args)
-  m_activity__set_content_view_layout_params.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_activity__set_content_view_layout_params.invoke_void_obj_obj(self.0, view.as_view().as_jobject(), params.as_view_group_layout_params().as_jobject())
 }
 
 let m_activity__set_default_key_mode : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Activity", b"setDefaultKeyMode", b"(I)V", false)
@@ -2400,48 +2262,28 @@ let m_activity__set_feature_drawable : @JniRuntime.MemberCell = @JniRuntime.Memb
 /// Convenience for calling `android.view.Window#setFeatureDrawable(int, Drawable)`.
 /// Docs: <https://developer.android.com/reference/android/app/Activity#setFeatureDrawable(int,%20android.graphics.drawable.Drawable)>
 pub fn[T : @AndroidGraphicsDrawable.IsDrawable] Activity::set_feature_drawable(self : Activity, feature_id : Int, drawable : T) -> Unit {
-  let args = m_activity__set_feature_drawable.borrow_args(2)
-  args.set_i32(0, feature_id)
-  let held1 = drawable.as_drawable().as_jobject()
-  args.set_obj(1, held1)
-  m_activity__set_feature_drawable.invoke_void(self.0, args)
-  m_activity__set_feature_drawable.release_args()
-  @JniRuntime.keepalive(held1)
+  m_activity__set_feature_drawable.invoke_void_i32_obj(self.0, feature_id, drawable.as_drawable().as_jobject())
 }
 
 let m_activity__set_feature_drawable_alpha : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Activity", b"setFeatureDrawableAlpha", b"(II)V", false)
 /// Convenience for calling `android.view.Window#setFeatureDrawableAlpha`.
 /// Docs: <https://developer.android.com/reference/android/app/Activity#setFeatureDrawableAlpha(int,%20int)>
 pub fn Activity::set_feature_drawable_alpha(self : Activity, feature_id : Int, alpha : Int) -> Unit {
-  let args = m_activity__set_feature_drawable_alpha.borrow_args(2)
-  args.set_i32(0, feature_id)
-  args.set_i32(1, alpha)
-  m_activity__set_feature_drawable_alpha.invoke_void(self.0, args)
-  m_activity__set_feature_drawable_alpha.release_args()
+  m_activity__set_feature_drawable_alpha.invoke_void_i32_i32(self.0, feature_id, alpha)
 }
 
 let m_activity__set_feature_drawable_resource : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Activity", b"setFeatureDrawableResource", b"(II)V", false)
 /// Convenience for calling `android.view.Window#setFeatureDrawableResource`.
 /// Docs: <https://developer.android.com/reference/android/app/Activity#setFeatureDrawableResource(int,%20int)>
 pub fn Activity::set_feature_drawable_resource(self : Activity, feature_id : Int, res_id : Int) -> Unit {
-  let args = m_activity__set_feature_drawable_resource.borrow_args(2)
-  args.set_i32(0, feature_id)
-  args.set_i32(1, res_id)
-  m_activity__set_feature_drawable_resource.invoke_void(self.0, args)
-  m_activity__set_feature_drawable_resource.release_args()
+  m_activity__set_feature_drawable_resource.invoke_void_i32_i32(self.0, feature_id, res_id)
 }
 
 let m_activity__set_feature_drawable_uri : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Activity", b"setFeatureDrawableUri", b"(ILandroid/net/Uri;)V", false)
 /// Convenience for calling `android.view.Window#setFeatureDrawableUri`.
 /// Docs: <https://developer.android.com/reference/android/app/Activity#setFeatureDrawableUri(int,%20android.net.Uri)>
 pub fn[T : @AndroidNet.IsUri] Activity::set_feature_drawable_uri(self : Activity, feature_id : Int, uri : T) -> Unit {
-  let args = m_activity__set_feature_drawable_uri.borrow_args(2)
-  args.set_i32(0, feature_id)
-  let held1 = uri.as_uri().as_jobject()
-  args.set_obj(1, held1)
-  m_activity__set_feature_drawable_uri.invoke_void(self.0, args)
-  m_activity__set_feature_drawable_uri.release_args()
-  @JniRuntime.keepalive(held1)
+  m_activity__set_feature_drawable_uri.invoke_void_i32_obj(self.0, feature_id, uri.as_uri().as_jobject())
 }
 
 let m_activity__set_finish_on_touch_outside : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Activity", b"setFinishOnTouchOutside", b"(Z)V", false)
@@ -2483,21 +2325,15 @@ let m_activity__set_intent_component_caller : @JniRuntime.MemberCell = @JniRunti
 /// Docs: <https://developer.android.com/reference/android/app/Activity#setIntent(android.content.Intent,%20android.app.ComponentCaller)>
 pub fn[T0 : @AndroidContent.IsIntent, T1 : IsComponentCaller] Activity::set_intent_component_caller(self : Activity, new_intent : T0?, new_caller : T1?) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_activity__set_intent_component_caller.borrow_args(2)
   let held0 = match new_intent {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_intent().as_jobject()
   }
-  args.set_obj(0, held0)
   let held1 = match new_caller {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_component_caller().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_activity__set_intent_component_caller.invoke_void(self.0, args)
-  m_activity__set_intent_component_caller.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_activity__set_intent_component_caller.invoke_void_obj_obj(self.0, held0, held1)
 }
 pub fn Activity::set_intent_component_caller_available() -> Bool {
   @JniRuntime.api_available(35)
@@ -2509,21 +2345,15 @@ let m_activity__set_locus_context : @JniRuntime.MemberCell = @JniRuntime.MemberC
 /// Docs: <https://developer.android.com/reference/android/app/Activity#setLocusContext(android.content.LocusId,%20android.os.Bundle)>
 pub fn[T0 : @AndroidContent.IsLocusId, T1 : @AndroidOs.IsBundle] Activity::set_locus_context(self : Activity, locus_id : T0?, bundle : T1?) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(30)
-  let args = m_activity__set_locus_context.borrow_args(2)
   let held0 = match locus_id {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_locus_id().as_jobject()
   }
-  args.set_obj(0, held0)
   let held1 = match bundle {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_bundle().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_activity__set_locus_context.invoke_void(self.0, args)
-  m_activity__set_locus_context.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_activity__set_locus_context.invoke_void_obj_obj(self.0, held0, held1)
 }
 pub fn Activity::set_locus_context_available() -> Bool {
   @JniRuntime.api_available(30)
@@ -2601,13 +2431,7 @@ let m_activity__set_result_intent : @JniRuntime.MemberCell = @JniRuntime.MemberC
 /// Call this to set the result that your activity will return to its caller.
 /// Docs: <https://developer.android.com/reference/android/app/Activity#setResult(int,%20android.content.Intent)>
 pub fn[T : @AndroidContent.IsIntent] Activity::set_result_intent(self : Activity, result_code : Int, data : T) -> Unit {
-  let args = m_activity__set_result_intent.borrow_args(2)
-  args.set_i32(0, result_code)
-  let held1 = data.as_intent().as_jobject()
-  args.set_obj(1, held1)
-  m_activity__set_result_intent.invoke_void(self.0, args)
-  m_activity__set_result_intent.release_args()
-  @JniRuntime.keepalive(held1)
+  m_activity__set_result_intent.invoke_void_i32_obj(self.0, result_code, data.as_intent().as_jobject())
 }
 
 let m_activity__set_secondary_progress : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Activity", b"setSecondaryProgress", b"(I)V", false)
@@ -2876,18 +2700,11 @@ let m_activity__start_activities_bundle : @JniRuntime.MemberCell = @JniRuntime.M
 /// Launch a new activity.
 /// Docs: <https://developer.android.com/reference/android/app/Activity#startActivities(android.content.Intent[],%20android.os.Bundle)>
 pub fn[T : @AndroidOs.IsBundle] Activity::start_activities_bundle(self : Activity, intents : @JniRuntime.JObjectArray[@AndroidContent.Intent], options : T?) -> Unit {
-  let args = m_activity__start_activities_bundle.borrow_args(2)
-  let held0 = intents.as_jobject()
-  args.set_obj(0, held0)
   let held1 = match options {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_bundle().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_activity__start_activities_bundle.invoke_void(self.0, args)
-  m_activity__start_activities_bundle.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_activity__start_activities_bundle.invoke_void_obj_obj(self.0, intents.as_jobject(), held1)
 }
 
 let m_activity__start_activity : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Activity", b"startActivity", b"(Landroid/content/Intent;)V", false)
@@ -2901,31 +2718,18 @@ let m_activity__start_activity_bundle : @JniRuntime.MemberCell = @JniRuntime.Mem
 /// Launch a new activity.
 /// Docs: <https://developer.android.com/reference/android/app/Activity#startActivity(android.content.Intent,%20android.os.Bundle)>
 pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsBundle] Activity::start_activity_bundle(self : Activity, intent : T0, options : T1?) -> Unit {
-  let args = m_activity__start_activity_bundle.borrow_args(2)
-  let held0 = intent.as_intent().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match options {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_bundle().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_activity__start_activity_bundle.invoke_void(self.0, args)
-  m_activity__start_activity_bundle.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_activity__start_activity_bundle.invoke_void_obj_obj(self.0, intent.as_intent().as_jobject(), held1)
 }
 
 let m_activity__start_activity_for_result : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Activity", b"startActivityForResult", b"(Landroid/content/Intent;I)V", false)
 /// Same as calling `#startActivityForResult(Intent, int, Bundle)` with no options.
 /// Docs: <https://developer.android.com/reference/android/app/Activity#startActivityForResult(android.content.Intent,%20int)>
 pub fn[T : @AndroidContent.IsIntent] Activity::start_activity_for_result(self : Activity, intent : T, request_code : Int) -> Unit {
-  let args = m_activity__start_activity_for_result.borrow_args(2)
-  let held0 = intent.as_intent().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, request_code)
-  m_activity__start_activity_for_result.invoke_void(self.0, args)
-  m_activity__start_activity_for_result.release_args()
-  @JniRuntime.keepalive(held0)
+  m_activity__start_activity_for_result.invoke_void_obj_i32(self.0, intent.as_intent().as_jobject(), request_code)
 }
 
 let m_activity__start_activity_for_result_bundle : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/app/Activity", b"startActivityForResult", b"(Landroid/content/Intent;ILandroid/os/Bundle;)V", false)

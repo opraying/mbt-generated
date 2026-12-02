@@ -145,30 +145,14 @@ let m_broadcast_receiver__on_receive : @JniRuntime.MemberCell = @JniRuntime.Memb
 /// This method is called when the BroadcastReceiver is receiving an Intent broadcast.
 /// Docs: <https://developer.android.com/reference/android/content/BroadcastReceiver#onReceive(android.content.Context,%20android.content.Intent)>
 pub fn[T0 : IsContext, T1 : IsIntent] BroadcastReceiver::on_receive(self : BroadcastReceiver, context : T0, intent : T1) -> Unit {
-  let args = m_broadcast_receiver__on_receive.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = intent.as_intent().as_jobject()
-  args.set_obj(1, held1)
-  m_broadcast_receiver__on_receive.invoke_void(self.0, args)
-  m_broadcast_receiver__on_receive.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_broadcast_receiver__on_receive.invoke_void_obj_obj(self.0, context.as_context().as_jobject(), intent.as_intent().as_jobject())
 }
 
 let m_broadcast_receiver__peek_service : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/content/BroadcastReceiver", b"peekService", b"(Landroid/content/Context;Landroid/content/Intent;)Landroid/os/IBinder;", false)
 /// Provide a binder to an already-bound service.
 /// Docs: <https://developer.android.com/reference/android/content/BroadcastReceiver#peekService(android.content.Context,%20android.content.Intent)>
 pub fn[T0 : IsContext, T1 : IsIntent] BroadcastReceiver::peek_service(self : BroadcastReceiver, my_context : T0, service : T1) -> @AndroidOs.IBinder? {
-  let args = m_broadcast_receiver__peek_service.borrow_args(2)
-  let held0 = my_context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = service.as_intent().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_broadcast_receiver__peek_service.invoke_obj(self.0, args)
-  m_broadcast_receiver__peek_service.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_broadcast_receiver__peek_service.invoke_obj_obj_obj(self.0, my_context.as_context().as_jobject(), service.as_intent().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@AndroidOs.IBinder::from_jobject(obj))

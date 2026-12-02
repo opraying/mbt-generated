@@ -423,11 +423,7 @@ let m_fragment_manager__pop_back_stack_int_int : @JniRuntime.MemberCell = @JniRu
 /// Pop all back stack states up to the one with the given identifier.
 /// Docs: <https://developer.android.com/reference/androidx/fragment/app/FragmentManager#popBackStack(int,%20int)>
 pub fn FragmentManager::pop_back_stack_int_int(self : FragmentManager, id : Int, flags : Int) -> Unit {
-  let args = m_fragment_manager__pop_back_stack_int_int.borrow_args(2)
-  args.set_i32(0, id)
-  args.set_i32(1, flags)
-  m_fragment_manager__pop_back_stack_int_int.invoke_void(self.0, args)
-  m_fragment_manager__pop_back_stack_int_int.release_args()
+  m_fragment_manager__pop_back_stack_int_int.invoke_void_i32_i32(self.0, id, flags)
 }
 
 let m_fragment_manager__pop_back_stack_string_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/fragment/app/FragmentManager", b"popBackStack", b"(Ljava/lang/String;I)V", false)

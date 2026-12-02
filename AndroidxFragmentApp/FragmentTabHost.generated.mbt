@@ -232,15 +232,7 @@ let m_fragment_tab_host__setup_context_fragment_manager : @JniRuntime.MemberCell
 /// Set up the FragmentTabHost to use the given FragmentManager
 /// Docs: <https://developer.android.com/reference/androidx/fragment/app/FragmentTabHost#setup(android.content.Context,%20androidx.fragment.app.FragmentManager)>
 pub fn[T0 : @AndroidContent.IsContext, T1 : IsFragmentManager] FragmentTabHost::setup_context_fragment_manager(self : FragmentTabHost, context : T0, manager : T1) -> Unit {
-  let args = m_fragment_tab_host__setup_context_fragment_manager.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = manager.as_fragment_manager().as_jobject()
-  args.set_obj(1, held1)
-  m_fragment_tab_host__setup_context_fragment_manager.invoke_void(self.0, args)
-  m_fragment_tab_host__setup_context_fragment_manager.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_fragment_tab_host__setup_context_fragment_manager.invoke_void_obj_obj(self.0, context.as_context().as_jobject(), manager.as_fragment_manager().as_jobject())
 }
 
 let m_fragment_tab_host__setup_context_fragment_manager_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/fragment/app/FragmentTabHost", b"setup", b"(Landroid/content/Context;Landroidx/fragment/app/FragmentManager;I)V", false)

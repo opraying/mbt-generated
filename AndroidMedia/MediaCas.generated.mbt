@@ -254,11 +254,7 @@ let m_media_cas__open_session_int_int : @JniRuntime.MemberCell = @JniRuntime.Mem
 /// Docs: <https://developer.android.com/reference/android/media/MediaCas#openSession(int,%20int)>
 pub fn MediaCas::open_session_int_int(self : MediaCas, session_usage : Int, scrambling_mode : Int) -> MediaCas_Session? raise @JniRuntime.JniError {
   @JniRuntime.require_api(30)
-  let args = m_media_cas__open_session_int_int.borrow_args(2)
-  args.set_i32(0, session_usage)
-  args.set_i32(1, scrambling_mode)
-  let value = m_media_cas__open_session_int_int.invoke_obj(self.0, args)
-  m_media_cas__open_session_int_int.release_args()
+  let value = m_media_cas__open_session_int_int.invoke_obj_i32_i32(self.0, session_usage, scrambling_mode)
   @JniRuntime.check_jni()
   match value {
     None => None
@@ -281,14 +277,7 @@ let m_media_cas__process_emm_int_int : @JniRuntime.MemberCell = @JniRuntime.Memb
 /// Send a received EMM packet to the CA system.
 /// Docs: <https://developer.android.com/reference/android/media/MediaCas#processEmm(byte[],%20int,%20int)>
 pub fn MediaCas::process_emm_int_int(self : MediaCas, data : @JniRuntime.JByteArray, offset : Int, length : Int) -> Unit raise @JniRuntime.JniError {
-  let args = m_media_cas__process_emm_int_int.borrow_args(3)
-  let held0 = data.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, offset)
-  args.set_i32(2, length)
-  m_media_cas__process_emm_int_int.invoke_void(self.0, args)
-  m_media_cas__process_emm_int_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_media_cas__process_emm_int_int.invoke_void_obj_i32_i32(self.0, data.as_jobject(), offset, length)
   @JniRuntime.check_jni()
 }
 
@@ -308,16 +297,11 @@ let m_media_cas__refresh_entitlements : @JniRuntime.MemberCell = @JniRuntime.Mem
 /// Notify the CA system to refresh entitlement keys.
 /// Docs: <https://developer.android.com/reference/android/media/MediaCas#refreshEntitlements(int,%20byte[])>
 pub fn MediaCas::refresh_entitlements(self : MediaCas, refresh_type : Int, refresh_data : @JniRuntime.JByteArray?) -> Unit raise @JniRuntime.JniError {
-  let args = m_media_cas__refresh_entitlements.borrow_args(2)
-  args.set_i32(0, refresh_type)
   let held1 = match refresh_data {
     None => @JniRuntime.null_object()
     Some(arr) => arr.as_jobject()
   }
-  args.set_obj(1, held1)
-  m_media_cas__refresh_entitlements.invoke_void(self.0, args)
-  m_media_cas__refresh_entitlements.release_args()
-  @JniRuntime.keepalive(held1)
+  m_media_cas__refresh_entitlements.invoke_void_i32_obj(self.0, refresh_type, held1)
   @JniRuntime.check_jni()
 }
 
@@ -343,21 +327,15 @@ let m_media_cas__set_event_listener : @JniRuntime.MemberCell = @JniRuntime.Membe
 /// Set an event listener to receive notifications from the MediaCas instance.
 /// Docs: <https://developer.android.com/reference/android/media/MediaCas#setEventListener(android.media.MediaCas.EventListener,%20android.os.Handler)>
 pub fn[T0 : IsMediaCas_EventListener, T1 : @AndroidOs.IsHandler] MediaCas::set_event_listener(self : MediaCas, listener : T0?, handler : T1?) -> Unit {
-  let args = m_media_cas__set_event_listener.borrow_args(2)
   let held0 = match listener {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_media_cas_event_listener().as_jobject()
   }
-  args.set_obj(0, held0)
   let held1 = match handler {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_handler().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_media_cas__set_event_listener.invoke_void(self.0, args)
-  m_media_cas__set_event_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_cas__set_event_listener.invoke_void_obj_obj(self.0, held0, held1)
 }
 
 let m_media_cas__set_private_data : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/MediaCas", b"setPrivateData", b"([B)V", false)

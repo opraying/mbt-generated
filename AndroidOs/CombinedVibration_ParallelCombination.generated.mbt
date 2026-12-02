@@ -64,13 +64,7 @@ let m_combined_vibration_parallel_combination__add_vibrator : @JniRuntime.Member
 /// Docs: <https://developer.android.com/reference/android/os/CombinedVibration.ParallelCombination#addVibrator(int,%20android.os.VibrationEffect)>
 pub fn[T : IsVibrationEffect] CombinedVibration_ParallelCombination::add_vibrator(self : CombinedVibration_ParallelCombination, vibrator_id : Int, effect : T) -> CombinedVibration_ParallelCombination raise @JniRuntime.JniError {
   @JniRuntime.require_api(31)
-  let args = m_combined_vibration_parallel_combination__add_vibrator.borrow_args(2)
-  args.set_i32(0, vibrator_id)
-  let held1 = effect.as_vibration_effect().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_combined_vibration_parallel_combination__add_vibrator.invoke_obj(self.0, args)
-  m_combined_vibration_parallel_combination__add_vibrator.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_combined_vibration_parallel_combination__add_vibrator.invoke_obj_i32_obj(self.0, vibrator_id, effect.as_vibration_effect().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()

@@ -217,11 +217,7 @@ pub fn[T : @AndroidView.IsViewGroup_LayoutParams] Gallery::generate_layout_param
 let m_gallery__get_child_drawing_order : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/Gallery", b"getChildDrawingOrder", b"(II)I", false)
 /// Docs: <https://developer.android.com/reference/android/widget/Gallery#getChildDrawingOrder(int,%20int)>
 pub fn Gallery::get_child_drawing_order(self : Gallery, child_count : Int, i : Int) -> Int {
-  let args = m_gallery__get_child_drawing_order.borrow_args(2)
-  args.set_i32(0, child_count)
-  args.set_i32(1, i)
-  let value = m_gallery__get_child_drawing_order.invoke_i32(self.0, args)
-  m_gallery__get_child_drawing_order.release_args()
+  let value = m_gallery__get_child_drawing_order.invoke_i32_i32_i32(self.0, child_count, i)
   value
 }
 

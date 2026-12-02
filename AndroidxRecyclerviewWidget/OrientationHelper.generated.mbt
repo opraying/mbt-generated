@@ -214,13 +214,7 @@ let m_orientation_helper__offset_child : @JniRuntime.MemberCell = @JniRuntime.Me
 /// Offsets the child in this orientation.
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/OrientationHelper#offsetChild(android.view.View,%20int)>
 pub fn[T : @AndroidView.IsView] OrientationHelper::offset_child(self : OrientationHelper, view : T, offset : Int) -> Unit {
-  let args = m_orientation_helper__offset_child.borrow_args(2)
-  let held0 = view.as_view().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, offset)
-  m_orientation_helper__offset_child.invoke_void(self.0, args)
-  m_orientation_helper__offset_child.release_args()
-  @JniRuntime.keepalive(held0)
+  m_orientation_helper__offset_child.invoke_void_obj_i32(self.0, view.as_view().as_jobject(), offset)
 }
 
 let m_orientation_helper__offset_children : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/OrientationHelper", b"offsetChildren", b"(I)V", false)

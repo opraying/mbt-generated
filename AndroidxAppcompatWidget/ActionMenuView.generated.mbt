@@ -304,11 +304,7 @@ pub fn ActionMenuView::on_layout(self : ActionMenuView, changed : Bool, left : I
 let m_action_menu_view__on_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/ActionMenuView", b"onMeasure", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/ActionMenuView#onMeasure(int,%20int)>
 pub fn ActionMenuView::on_measure(self : ActionMenuView, width_measure_spec : Int, height_measure_spec : Int) -> Unit {
-  let args = m_action_menu_view__on_measure.borrow_args(2)
-  args.set_i32(0, width_measure_spec)
-  args.set_i32(1, height_measure_spec)
-  m_action_menu_view__on_measure.invoke_void(self.0, args)
-  m_action_menu_view__on_measure.release_args()
+  m_action_menu_view__on_measure.invoke_void_i32_i32(self.0, width_measure_spec, height_measure_spec)
 }
 
 let m_action_menu_view__overflow_icon : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/ActionMenuView", b"getOverflowIcon", b"()Landroid/graphics/drawable/Drawable;", false)
@@ -350,15 +346,7 @@ let m_action_menu_view__set_menu_callbacks : @JniRuntime.MemberCell = @JniRuntim
 /// Must be called before the first call to getMenu()
 /// Docs: <https://developer.android.com/reference/androidx/appcompat/widget/ActionMenuView#setMenuCallbacks(androidx.appcompat.view.menu.MenuPresenter.Callback,%20androidx.appcompat.view.menu.MenuBuilder.Callback)>
 pub fn[T0 : @AndroidxAppcompatViewMenu.IsMenuPresenter_Callback, T1 : @AndroidxAppcompatViewMenu.IsMenuBuilder_Callback] ActionMenuView::set_menu_callbacks(self : ActionMenuView, pcb : T0, mcb : T1) -> Unit {
-  let args = m_action_menu_view__set_menu_callbacks.borrow_args(2)
-  let held0 = pcb.as_menu_presenter_callback().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = mcb.as_menu_builder_callback().as_jobject()
-  args.set_obj(1, held1)
-  m_action_menu_view__set_menu_callbacks.invoke_void(self.0, args)
-  m_action_menu_view__set_menu_callbacks.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_action_menu_view__set_menu_callbacks.invoke_void_obj_obj(self.0, pcb.as_menu_presenter_callback().as_jobject(), mcb.as_menu_builder_callback().as_jobject())
 }
 
 let m_action_menu_view__set_on_menu_item_click_listener : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/appcompat/widget/ActionMenuView", b"setOnMenuItemClickListener", b"(Landroidx/appcompat/widget/ActionMenuView$OnMenuItemClickListener;)V", false)

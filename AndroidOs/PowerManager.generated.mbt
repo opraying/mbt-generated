@@ -162,15 +162,7 @@ let m_power_manager__add_thermal_status_listener_executor_on_thermal_status_chan
 /// Docs: <https://developer.android.com/reference/android/os/PowerManager#addThermalStatusListener(java.util.concurrent.Executor,%20android.os.PowerManager.OnThermalStatusChangedListener)>
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsPowerManager_OnThermalStatusChangedListener] PowerManager::add_thermal_status_listener_executor_on_thermal_status_changed_listener(self : PowerManager, executor : T0, listener : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(29)
-  let args = m_power_manager__add_thermal_status_listener_executor_on_thermal_status_changed_listener.borrow_args(2)
-  let held0 = executor.as_executor().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = listener.as_power_manager_on_thermal_status_changed_listener().as_jobject()
-  args.set_obj(1, held1)
-  m_power_manager__add_thermal_status_listener_executor_on_thermal_status_changed_listener.invoke_void(self.0, args)
-  m_power_manager__add_thermal_status_listener_executor_on_thermal_status_changed_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_power_manager__add_thermal_status_listener_executor_on_thermal_status_changed_listener.invoke_void_obj_obj(self.0, executor.as_executor().as_jobject(), listener.as_power_manager_on_thermal_status_changed_listener().as_jobject())
 }
 pub fn PowerManager::add_thermal_status_listener_executor_on_thermal_status_changed_listener_available() -> Bool {
   @JniRuntime.api_available(29)

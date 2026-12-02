@@ -188,14 +188,7 @@ pub fn[T : IsSQLiteDatabase] SQLiteOpenHelper::on_create(self : SQLiteOpenHelper
 let m_sq_lite_open_helper__on_downgrade : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/database/sqlite/SQLiteOpenHelper", b"onDowngrade", b"(Landroid/database/sqlite/SQLiteDatabase;II)V", false)
 /// Docs: <https://developer.android.com/reference/android/database/sqlite/SQLiteOpenHelper#onDowngrade(android.database.sqlite.SQLiteDatabase,%20int,%20int)>
 pub fn[T : IsSQLiteDatabase] SQLiteOpenHelper::on_downgrade(self : SQLiteOpenHelper, db : T, old_version : Int, new_version : Int) -> Unit {
-  let args = m_sq_lite_open_helper__on_downgrade.borrow_args(3)
-  let held0 = db.as_sq_lite_database().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, old_version)
-  args.set_i32(2, new_version)
-  m_sq_lite_open_helper__on_downgrade.invoke_void(self.0, args)
-  m_sq_lite_open_helper__on_downgrade.release_args()
-  @JniRuntime.keepalive(held0)
+  m_sq_lite_open_helper__on_downgrade.invoke_void_obj_i32_i32(self.0, db.as_sq_lite_database().as_jobject(), old_version, new_version)
 }
 
 let m_sq_lite_open_helper__on_open : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/database/sqlite/SQLiteOpenHelper", b"onOpen", b"(Landroid/database/sqlite/SQLiteDatabase;)V", false)
@@ -207,14 +200,7 @@ pub fn[T : IsSQLiteDatabase] SQLiteOpenHelper::on_open(self : SQLiteOpenHelper, 
 let m_sq_lite_open_helper__on_upgrade : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/database/sqlite/SQLiteOpenHelper", b"onUpgrade", b"(Landroid/database/sqlite/SQLiteDatabase;II)V", false)
 /// Docs: <https://developer.android.com/reference/android/database/sqlite/SQLiteOpenHelper#onUpgrade(android.database.sqlite.SQLiteDatabase,%20int,%20int)>
 pub fn[T : IsSQLiteDatabase] SQLiteOpenHelper::on_upgrade(self : SQLiteOpenHelper, db : T, old_version : Int, new_version : Int) -> Unit {
-  let args = m_sq_lite_open_helper__on_upgrade.borrow_args(3)
-  let held0 = db.as_sq_lite_database().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, old_version)
-  args.set_i32(2, new_version)
-  m_sq_lite_open_helper__on_upgrade.invoke_void(self.0, args)
-  m_sq_lite_open_helper__on_upgrade.release_args()
-  @JniRuntime.keepalive(held0)
+  m_sq_lite_open_helper__on_upgrade.invoke_void_obj_i32_i32(self.0, db.as_sq_lite_database().as_jobject(), old_version, new_version)
 }
 
 let m_sq_lite_open_helper__readable_database : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/database/sqlite/SQLiteOpenHelper", b"getReadableDatabase", b"()Landroid/database/sqlite/SQLiteDatabase;", false)
@@ -243,11 +229,7 @@ let m_sq_lite_open_helper__set_lookaside_config : @JniRuntime.MemberCell = @JniR
 /// Docs: <https://developer.android.com/reference/android/database/sqlite/SQLiteOpenHelper#setLookasideConfig(int,%20int)>
 pub fn SQLiteOpenHelper::set_lookaside_config(self : SQLiteOpenHelper, slot_size : Int, slot_count : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(27)
-  let args = m_sq_lite_open_helper__set_lookaside_config.borrow_args(2)
-  args.set_i32(0, slot_size)
-  args.set_i32(1, slot_count)
-  m_sq_lite_open_helper__set_lookaside_config.invoke_void(self.0, args)
-  m_sq_lite_open_helper__set_lookaside_config.release_args()
+  m_sq_lite_open_helper__set_lookaside_config.invoke_void_i32_i32(self.0, slot_size, slot_count)
 }
 pub fn SQLiteOpenHelper::set_lookaside_config_available() -> Bool {
   @JniRuntime.api_available(27)

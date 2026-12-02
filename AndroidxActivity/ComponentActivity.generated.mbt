@@ -264,21 +264,15 @@ pub fn ComponentActivity::activity_result_registry(self : ComponentActivity) -> 
 let m_component_activity__add_content_view : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/activity/ComponentActivity", b"addContentView", b"(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/activity/ComponentActivity#addContentView(android.view.View,%20android.view.ViewGroup.LayoutParams)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsViewGroup_LayoutParams] ComponentActivity::add_content_view(self : ComponentActivity, view : T0?, params : T1?) -> Unit {
-  let args = m_component_activity__add_content_view.borrow_args(2)
   let held0 = match view {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_view().as_jobject()
   }
-  args.set_obj(0, held0)
   let held1 = match params {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_view_group_layout_params().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_component_activity__add_content_view.invoke_void(self.0, args)
-  m_component_activity__add_content_view.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_component_activity__add_content_view.invoke_void_obj_obj(self.0, held0, held1)
 }
 
 let m_component_activity__add_menu_provider : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/activity/ComponentActivity", b"addMenuProvider", b"(Landroidx/core/view/MenuProvider;)V", false)
@@ -290,15 +284,7 @@ pub fn[T : @AndroidxCoreView.IsMenuProvider] ComponentActivity::add_menu_provide
 let m_component_activity__add_menu_provider_lifecycle_owner : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/activity/ComponentActivity", b"addMenuProvider", b"(Landroidx/core/view/MenuProvider;Landroidx/lifecycle/LifecycleOwner;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/activity/ComponentActivity#addMenuProvider(androidx.core.view.MenuProvider,%20androidx.lifecycle.LifecycleOwner)>
 pub fn[T0 : @AndroidxCoreView.IsMenuProvider, T1 : @AndroidxLifecycle.IsLifecycleOwner] ComponentActivity::add_menu_provider_lifecycle_owner(self : ComponentActivity, provider : T0, owner : T1) -> Unit {
-  let args = m_component_activity__add_menu_provider_lifecycle_owner.borrow_args(2)
-  let held0 = provider.as_menu_provider().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = owner.as_lifecycle_owner().as_jobject()
-  args.set_obj(1, held1)
-  m_component_activity__add_menu_provider_lifecycle_owner.invoke_void(self.0, args)
-  m_component_activity__add_menu_provider_lifecycle_owner.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_component_activity__add_menu_provider_lifecycle_owner.invoke_void_obj_obj(self.0, provider.as_menu_provider().as_jobject(), owner.as_lifecycle_owner().as_jobject())
 }
 
 let m_component_activity__add_menu_provider_lifecycle_owner_state : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/activity/ComponentActivity", b"addMenuProvider", b"(Landroidx/core/view/MenuProvider;Landroidx/lifecycle/LifecycleOwner;Landroidx/lifecycle/Lifecycle$State;)V", false)
@@ -595,13 +581,7 @@ pub fn[T : @AndroidContent.IsIntent] ComponentActivity::on_new_intent_ret_void(s
 let m_component_activity__on_panel_closed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/activity/ComponentActivity", b"onPanelClosed", b"(ILandroid/view/Menu;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/activity/ComponentActivity#onPanelClosed(int,%20android.view.Menu)>
 pub fn[T : @AndroidView.IsMenu] ComponentActivity::on_panel_closed(self : ComponentActivity, feature_id : Int, menu : T) -> Unit {
-  let args = m_component_activity__on_panel_closed.borrow_args(2)
-  args.set_i32(0, feature_id)
-  let held1 = menu.as_menu().as_jobject()
-  args.set_obj(1, held1)
-  m_component_activity__on_panel_closed.invoke_void(self.0, args)
-  m_component_activity__on_panel_closed.release_args()
-  @JniRuntime.keepalive(held1)
+  m_component_activity__on_panel_closed.invoke_void_i32_obj(self.0, feature_id, menu.as_menu().as_jobject())
 }
 
 let m_component_activity__on_picture_in_picture_mode_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/activity/ComponentActivity", b"onPictureInPictureModeChanged", b"(Z)V", false)
@@ -714,15 +694,7 @@ let m_component_activity__register_for_activity_result : @JniRuntime.MemberCell 
 /// signature: <I:Ljava/lang/Object;O:Ljava/lang/Object;>(Landroidx/activity/result/contract/ActivityResultContract<TI;TO;>;Landroidx/activity/result/ActivityResultCallback<TO;>;)Landroidx/activity/result/ActivityResultLauncher<TI;>;
 /// Docs: <https://developer.android.com/reference/androidx/activity/ComponentActivity#registerForActivityResult(androidx.activity.result.contract.ActivityResultContract,%20androidx.activity.result.ActivityResultCallback)>
 pub fn[I, O, T : @AndroidxActivityResult.IsActivityResultCallback] ComponentActivity::register_for_activity_result(self : ComponentActivity, contract : @AndroidxActivityResultContract.ActivityResultContract[I, O], callback : T) -> @AndroidxActivityResult.ActivityResultLauncher[I] {
-  let args = m_component_activity__register_for_activity_result.borrow_args(2)
-  let held0 = contract.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = callback.as_activity_result_callback().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_component_activity__register_for_activity_result.invoke_obj(self.0, args)
-  m_component_activity__register_for_activity_result.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_component_activity__register_for_activity_result.invoke_obj_obj_obj(self.0, contract.as_jobject(), callback.as_activity_result_callback().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -855,21 +827,15 @@ pub fn ComponentActivity::set_content_view_int(self : ComponentActivity, layout_
 let m_component_activity__set_content_view_layout_params : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/activity/ComponentActivity", b"setContentView", b"(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/activity/ComponentActivity#setContentView(android.view.View,%20android.view.ViewGroup.LayoutParams)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsViewGroup_LayoutParams] ComponentActivity::set_content_view_layout_params(self : ComponentActivity, view : T0?, params : T1?) -> Unit {
-  let args = m_component_activity__set_content_view_layout_params.borrow_args(2)
   let held0 = match view {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_view().as_jobject()
   }
-  args.set_obj(0, held0)
   let held1 = match params {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_view_group_layout_params().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_component_activity__set_content_view_layout_params.invoke_void(self.0, args)
-  m_component_activity__set_content_view_layout_params.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_component_activity__set_content_view_layout_params.invoke_void_obj_obj(self.0, held0, held1)
 }
 
 let m_component_activity__set_picture_in_picture_params_picture_in_picture_params_compat : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/activity/ComponentActivity", b"setPictureInPictureParams", b"(Landroidx/core/app/PictureInPictureParamsCompat;)V", false)
@@ -881,13 +847,7 @@ pub fn[T : @AndroidxCoreApp.IsPictureInPictureParamsCompat] ComponentActivity::s
 let m_component_activity__start_activity_for_result : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/activity/ComponentActivity", b"startActivityForResult", b"(Landroid/content/Intent;I)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/activity/ComponentActivity#startActivityForResult(android.content.Intent,%20int)>
 pub fn[T : @AndroidContent.IsIntent] ComponentActivity::start_activity_for_result(self : ComponentActivity, intent : T, request_code : Int) -> Unit {
-  let args = m_component_activity__start_activity_for_result.borrow_args(2)
-  let held0 = intent.as_intent().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, request_code)
-  m_component_activity__start_activity_for_result.invoke_void(self.0, args)
-  m_component_activity__start_activity_for_result.release_args()
-  @JniRuntime.keepalive(held0)
+  m_component_activity__start_activity_for_result.invoke_void_obj_i32(self.0, intent.as_intent().as_jobject(), request_code)
 }
 
 let m_component_activity__start_activity_for_result_bundle : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/activity/ComponentActivity", b"startActivityForResult", b"(Landroid/content/Intent;ILandroid/os/Bundle;)V", false)

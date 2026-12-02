@@ -173,13 +173,7 @@ let m_security_manager__check_member_access : @JniRuntime.MemberCell = @JniRunti
 /// signature: (Ljava/lang/Class<*>;I)V
 /// Docs: <https://developer.android.com/reference/java/lang/SecurityManager#checkMemberAccess(java.lang.Class,%20int)>
 pub fn[T : IsClass] SecurityManager::check_member_access(self : SecurityManager, clazz : T, which : Int) -> Unit {
-  let args = m_security_manager__check_member_access.borrow_args(2)
-  let held0 = clazz.as_class().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, which)
-  m_security_manager__check_member_access.invoke_void(self.0, args)
-  m_security_manager__check_member_access.release_args()
-  @JniRuntime.keepalive(held0)
+  m_security_manager__check_member_access.invoke_void_obj_i32(self.0, clazz.as_class().as_jobject(), which)
 }
 
 let m_security_manager__check_multicast : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/SecurityManager", b"checkMulticast", b"(Ljava/net/InetAddress;)V", false)
@@ -229,15 +223,7 @@ pub fn[T : @JavaSecurity.IsPermission] SecurityManager::check_permission(self : 
 let m_security_manager__check_permission_object : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/SecurityManager", b"checkPermission", b"(Ljava/security/Permission;Ljava/lang/Object;)V", false)
 /// Docs: <https://developer.android.com/reference/java/lang/SecurityManager#checkPermission(java.security.Permission,%20java.lang.Object)>
 pub fn[T0 : @JavaSecurity.IsPermission, T1 : IsObject] SecurityManager::check_permission_object(self : SecurityManager, perm : T0, context : T1) -> Unit {
-  let args = m_security_manager__check_permission_object.borrow_args(2)
-  let held0 = perm.as_permission().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = context.as_object().as_jobject()
-  args.set_obj(1, held1)
-  m_security_manager__check_permission_object.invoke_void(self.0, args)
-  m_security_manager__check_permission_object.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_security_manager__check_permission_object.invoke_void_obj_obj(self.0, perm.as_permission().as_jobject(), context.as_object().as_jobject())
 }
 
 let m_security_manager__check_print_job_access : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/lang/SecurityManager", b"checkPrintJobAccess", b"()V", false)

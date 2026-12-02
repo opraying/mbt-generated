@@ -168,15 +168,7 @@ let m_media_player__add_on_routing_changed_listener : @JniRuntime.MemberCell = @
 /// Docs: <https://developer.android.com/reference/android/media/MediaPlayer#addOnRoutingChangedListener(android.media.AudioRouting.OnRoutingChangedListener,%20android.os.Handler)>
 pub fn[T0 : IsAudioRouting_OnRoutingChangedListener, T1 : @AndroidOs.IsHandler] MediaPlayer::add_on_routing_changed_listener(self : MediaPlayer, listener : T0, handler : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(28)
-  let args = m_media_player__add_on_routing_changed_listener.borrow_args(2)
-  let held0 = listener.as_audio_routing_on_routing_changed_listener().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = handler.as_handler().as_jobject()
-  args.set_obj(1, held1)
-  m_media_player__add_on_routing_changed_listener.invoke_void(self.0, args)
-  m_media_player__add_on_routing_changed_listener.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_player__add_on_routing_changed_listener.invoke_void_obj_obj(self.0, listener.as_audio_routing_on_routing_changed_listener().as_jobject(), handler.as_handler().as_jobject())
 }
 pub fn MediaPlayer::add_on_routing_changed_listener_available() -> Bool {
   @JniRuntime.api_available(28)
@@ -630,18 +622,11 @@ let m_media_player__provide_key_response : @JniRuntime.MemberCell = @JniRuntime.
 /// A key response is received from the license server by the app, then it is provided to the DRM engine plugin using provideKeyResponse.
 /// Docs: <https://developer.android.com/reference/android/media/MediaPlayer#provideKeyResponse(byte[],%20byte[])>
 pub fn MediaPlayer::provide_key_response(self : MediaPlayer, key_set_id : @JniRuntime.JByteArray?, response : @JniRuntime.JByteArray) -> @JniRuntime.JByteArray? raise @JniRuntime.JniError {
-  let args = m_media_player__provide_key_response.borrow_args(2)
   let held0 = match key_set_id {
     None => @JniRuntime.null_object()
     Some(arr) => arr.as_jobject()
   }
-  args.set_obj(0, held0)
-  let held1 = response.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_media_player__provide_key_response.invoke_obj(self.0, args)
-  m_media_player__provide_key_response.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_media_player__provide_key_response.invoke_obj_obj_obj(self.0, held0, response.as_jobject())
   @JniRuntime.check_jni()
   match value {
     None => None
@@ -780,15 +765,7 @@ let m_media_player__set_data_source_context_uri : @JniRuntime.MemberCell = @JniR
 /// Sets the data source as a content Uri.
 /// Docs: <https://developer.android.com/reference/android/media/MediaPlayer#setDataSource(android.content.Context,%20android.net.Uri)>
 pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidNet.IsUri] MediaPlayer::set_data_source_context_uri(self : MediaPlayer, context : T0, uri : T1) -> Unit raise @JniRuntime.JniError {
-  let args = m_media_player__set_data_source_context_uri.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = uri.as_uri().as_jobject()
-  args.set_obj(1, held1)
-  m_media_player__set_data_source_context_uri.invoke_void(self.0, args)
-  m_media_player__set_data_source_context_uri.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_player__set_data_source_context_uri.invoke_void_obj_obj(self.0, context.as_context().as_jobject(), uri.as_uri().as_jobject())
   @JniRuntime.check_jni()
 }
 
@@ -944,15 +921,7 @@ let m_media_player__set_on_drm_info_listener_handler : @JniRuntime.MemberCell = 
 /// Register a callback to be invoked when the DRM info is known.
 /// Docs: <https://developer.android.com/reference/android/media/MediaPlayer#setOnDrmInfoListener(android.media.MediaPlayer.OnDrmInfoListener,%20android.os.Handler)>
 pub fn[T0 : IsMediaPlayer_OnDrmInfoListener, T1 : @AndroidOs.IsHandler] MediaPlayer::set_on_drm_info_listener_handler(self : MediaPlayer, listener : T0, handler : T1) -> Unit {
-  let args = m_media_player__set_on_drm_info_listener_handler.borrow_args(2)
-  let held0 = listener.as_media_player_on_drm_info_listener().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = handler.as_handler().as_jobject()
-  args.set_obj(1, held1)
-  m_media_player__set_on_drm_info_listener_handler.invoke_void(self.0, args)
-  m_media_player__set_on_drm_info_listener_handler.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_player__set_on_drm_info_listener_handler.invoke_void_obj_obj(self.0, listener.as_media_player_on_drm_info_listener().as_jobject(), handler.as_handler().as_jobject())
 }
 
 let m_media_player__set_on_drm_prepared_listener : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/MediaPlayer", b"setOnDrmPreparedListener", b"(Landroid/media/MediaPlayer$OnDrmPreparedListener;)V", false)
@@ -966,15 +935,7 @@ let m_media_player__set_on_drm_prepared_listener_handler : @JniRuntime.MemberCel
 /// Register a callback to be invoked when the DRM object is prepared.
 /// Docs: <https://developer.android.com/reference/android/media/MediaPlayer#setOnDrmPreparedListener(android.media.MediaPlayer.OnDrmPreparedListener,%20android.os.Handler)>
 pub fn[T0 : IsMediaPlayer_OnDrmPreparedListener, T1 : @AndroidOs.IsHandler] MediaPlayer::set_on_drm_prepared_listener_handler(self : MediaPlayer, listener : T0, handler : T1) -> Unit {
-  let args = m_media_player__set_on_drm_prepared_listener_handler.borrow_args(2)
-  let held0 = listener.as_media_player_on_drm_prepared_listener().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = handler.as_handler().as_jobject()
-  args.set_obj(1, held1)
-  m_media_player__set_on_drm_prepared_listener_handler.invoke_void(self.0, args)
-  m_media_player__set_on_drm_prepared_listener_handler.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_player__set_on_drm_prepared_listener_handler.invoke_void_obj_obj(self.0, listener.as_media_player_on_drm_prepared_listener().as_jobject(), handler.as_handler().as_jobject())
 }
 
 let m_media_player__set_on_error_listener : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/MediaPlayer", b"setOnErrorListener", b"(Landroid/media/MediaPlayer$OnErrorListener;)V", false)
@@ -1009,15 +970,7 @@ let m_media_player__set_on_media_time_discontinuity_listener_handler : @JniRunti
 /// Docs: <https://developer.android.com/reference/android/media/MediaPlayer#setOnMediaTimeDiscontinuityListener(android.media.MediaPlayer.OnMediaTimeDiscontinuityListener,%20android.os.Handler)>
 pub fn[T0 : IsMediaPlayer_OnMediaTimeDiscontinuityListener, T1 : @AndroidOs.IsHandler] MediaPlayer::set_on_media_time_discontinuity_listener_handler(self : MediaPlayer, listener : T0, handler : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(28)
-  let args = m_media_player__set_on_media_time_discontinuity_listener_handler.borrow_args(2)
-  let held0 = listener.as_media_player_on_media_time_discontinuity_listener().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = handler.as_handler().as_jobject()
-  args.set_obj(1, held1)
-  m_media_player__set_on_media_time_discontinuity_listener_handler.invoke_void(self.0, args)
-  m_media_player__set_on_media_time_discontinuity_listener_handler.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_player__set_on_media_time_discontinuity_listener_handler.invoke_void_obj_obj(self.0, listener.as_media_player_on_media_time_discontinuity_listener().as_jobject(), handler.as_handler().as_jobject())
 }
 pub fn MediaPlayer::set_on_media_time_discontinuity_listener_handler_available() -> Bool {
   @JniRuntime.api_available(28)
@@ -1055,15 +1008,7 @@ let m_media_player__set_on_subtitle_data_listener_handler : @JniRuntime.MemberCe
 /// Docs: <https://developer.android.com/reference/android/media/MediaPlayer#setOnSubtitleDataListener(android.media.MediaPlayer.OnSubtitleDataListener,%20android.os.Handler)>
 pub fn[T0 : IsMediaPlayer_OnSubtitleDataListener, T1 : @AndroidOs.IsHandler] MediaPlayer::set_on_subtitle_data_listener_handler(self : MediaPlayer, listener : T0, handler : T1) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(28)
-  let args = m_media_player__set_on_subtitle_data_listener_handler.borrow_args(2)
-  let held0 = listener.as_media_player_on_subtitle_data_listener().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = handler.as_handler().as_jobject()
-  args.set_obj(1, held1)
-  m_media_player__set_on_subtitle_data_listener_handler.invoke_void(self.0, args)
-  m_media_player__set_on_subtitle_data_listener_handler.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_media_player__set_on_subtitle_data_listener_handler.invoke_void_obj_obj(self.0, listener.as_media_player_on_subtitle_data_listener().as_jobject(), handler.as_handler().as_jobject())
 }
 pub fn MediaPlayer::set_on_subtitle_data_listener_handler_available() -> Bool {
   @JniRuntime.api_available(28)
@@ -1142,24 +1087,14 @@ let m_media_player__set_volume : @JniRuntime.MemberCell = @JniRuntime.MemberCell
 /// Sets the volume on this player.
 /// Docs: <https://developer.android.com/reference/android/media/MediaPlayer#setVolume(float,%20float)>
 pub fn MediaPlayer::set_volume(self : MediaPlayer, left_volume : Float, right_volume : Float) -> Unit {
-  let args = m_media_player__set_volume.borrow_args(2)
-  args.set_f32(0, left_volume)
-  args.set_f32(1, right_volume)
-  m_media_player__set_volume.invoke_void(self.0, args)
-  m_media_player__set_volume.release_args()
+  m_media_player__set_volume.invoke_void_f32_f32(self.0, left_volume, right_volume)
 }
 
 let m_media_player__set_wake_mode : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/MediaPlayer", b"setWakeMode", b"(Landroid/content/Context;I)V", false)
 /// Set the low-level power management behavior for this MediaPlayer.
 /// Docs: <https://developer.android.com/reference/android/media/MediaPlayer#setWakeMode(android.content.Context,%20int)>
 pub fn[T : @AndroidContent.IsContext] MediaPlayer::set_wake_mode(self : MediaPlayer, context : T, mode : Int) -> Unit {
-  let args = m_media_player__set_wake_mode.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, mode)
-  m_media_player__set_wake_mode.invoke_void(self.0, args)
-  m_media_player__set_wake_mode.release_args()
-  @JniRuntime.keepalive(held0)
+  m_media_player__set_wake_mode.invoke_void_obj_i32(self.0, context.as_context().as_jobject(), mode)
 }
 
 let m_media_player__start : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/MediaPlayer", b"start", b"()V", false)

@@ -210,11 +210,7 @@ pub fn[T : IsInputMergerFactory] Configuration_Builder::set_input_merger_factory
 let m_configuration_builder__set_job_scheduler_job_id_range : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/work/Configuration$Builder", b"setJobSchedulerJobIdRange", b"(II)Landroidx/work/Configuration$Builder;", false)
 /// Docs: <https://developer.android.com/reference/androidx/work/Configuration.Builder#setJobSchedulerJobIdRange(int,%20int)>
 pub fn Configuration_Builder::set_job_scheduler_job_id_range(self : Configuration_Builder, min_job_scheduler_id : Int, max_job_scheduler_id : Int) -> Configuration_Builder {
-  let args = m_configuration_builder__set_job_scheduler_job_id_range.borrow_args(2)
-  args.set_i32(0, min_job_scheduler_id)
-  args.set_i32(1, max_job_scheduler_id)
-  let value = m_configuration_builder__set_job_scheduler_job_id_range.invoke_obj(self.0, args)
-  m_configuration_builder__set_job_scheduler_job_id_range.release_args()
+  let value = m_configuration_builder__set_job_scheduler_job_id_range.invoke_obj_i32_i32(self.0, min_job_scheduler_id, max_job_scheduler_id)
   match value {
     None => {
       @JniRuntime.abort_null()

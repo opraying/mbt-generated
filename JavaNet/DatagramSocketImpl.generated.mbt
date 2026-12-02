@@ -88,13 +88,7 @@ pub fn DatagramSocketImpl::set_local_port(self : DatagramSocketImpl, value : Int
 let m_datagram_socket_impl__bind : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/net/DatagramSocketImpl", b"bind", b"(ILjava/net/InetAddress;)V", false)
 /// Docs: <https://developer.android.com/reference/java/net/DatagramSocketImpl#bind(int,%20java.net.InetAddress)>
 pub fn[T : IsInetAddress] DatagramSocketImpl::bind(self : DatagramSocketImpl, arg0 : Int, arg1 : T) -> Unit raise @JniRuntime.JniError {
-  let args = m_datagram_socket_impl__bind.borrow_args(2)
-  args.set_i32(0, arg0)
-  let held1 = arg1.as_inet_address().as_jobject()
-  args.set_obj(1, held1)
-  m_datagram_socket_impl__bind.invoke_void(self.0, args)
-  m_datagram_socket_impl__bind.release_args()
-  @JniRuntime.keepalive(held1)
+  m_datagram_socket_impl__bind.invoke_void_i32_obj(self.0, arg0, arg1.as_inet_address().as_jobject())
   @JniRuntime.check_jni()
 }
 
@@ -107,13 +101,7 @@ pub fn DatagramSocketImpl::close(self : DatagramSocketImpl) -> Unit {
 let m_datagram_socket_impl__connect : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/net/DatagramSocketImpl", b"connect", b"(Ljava/net/InetAddress;I)V", false)
 /// Docs: <https://developer.android.com/reference/java/net/DatagramSocketImpl#connect(java.net.InetAddress,%20int)>
 pub fn[T : IsInetAddress] DatagramSocketImpl::connect(self : DatagramSocketImpl, address : T, port : Int) -> Unit raise @JniRuntime.JniError {
-  let args = m_datagram_socket_impl__connect.borrow_args(2)
-  let held0 = address.as_inet_address().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, port)
-  m_datagram_socket_impl__connect.invoke_void(self.0, args)
-  m_datagram_socket_impl__connect.release_args()
-  @JniRuntime.keepalive(held0)
+  m_datagram_socket_impl__connect.invoke_void_obj_i32(self.0, address.as_inet_address().as_jobject(), port)
   @JniRuntime.check_jni()
 }
 
@@ -167,15 +155,7 @@ pub fn[T : IsInetAddress] DatagramSocketImpl::join(self : DatagramSocketImpl, ar
 let m_datagram_socket_impl__join_group : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/net/DatagramSocketImpl", b"joinGroup", b"(Ljava/net/SocketAddress;Ljava/net/NetworkInterface;)V", false)
 /// Docs: <https://developer.android.com/reference/java/net/DatagramSocketImpl#joinGroup(java.net.SocketAddress,%20java.net.NetworkInterface)>
 pub fn[T0 : IsSocketAddress, T1 : IsNetworkInterface] DatagramSocketImpl::join_group(self : DatagramSocketImpl, arg0 : T0, arg1 : T1) -> Unit raise @JniRuntime.JniError {
-  let args = m_datagram_socket_impl__join_group.borrow_args(2)
-  let held0 = arg0.as_socket_address().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = arg1.as_network_interface().as_jobject()
-  args.set_obj(1, held1)
-  m_datagram_socket_impl__join_group.invoke_void(self.0, args)
-  m_datagram_socket_impl__join_group.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_datagram_socket_impl__join_group.invoke_void_obj_obj(self.0, arg0.as_socket_address().as_jobject(), arg1.as_network_interface().as_jobject())
   @JniRuntime.check_jni()
 }
 
@@ -189,15 +169,7 @@ pub fn[T : IsInetAddress] DatagramSocketImpl::leave(self : DatagramSocketImpl, a
 let m_datagram_socket_impl__leave_group : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/net/DatagramSocketImpl", b"leaveGroup", b"(Ljava/net/SocketAddress;Ljava/net/NetworkInterface;)V", false)
 /// Docs: <https://developer.android.com/reference/java/net/DatagramSocketImpl#leaveGroup(java.net.SocketAddress,%20java.net.NetworkInterface)>
 pub fn[T0 : IsSocketAddress, T1 : IsNetworkInterface] DatagramSocketImpl::leave_group(self : DatagramSocketImpl, arg0 : T0, arg1 : T1) -> Unit raise @JniRuntime.JniError {
-  let args = m_datagram_socket_impl__leave_group.borrow_args(2)
-  let held0 = arg0.as_socket_address().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = arg1.as_network_interface().as_jobject()
-  args.set_obj(1, held1)
-  m_datagram_socket_impl__leave_group.invoke_void(self.0, args)
-  m_datagram_socket_impl__leave_group.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_datagram_socket_impl__leave_group.invoke_void_obj_obj(self.0, arg0.as_socket_address().as_jobject(), arg1.as_network_interface().as_jobject())
   @JniRuntime.check_jni()
 }
 
@@ -257,15 +229,7 @@ let m_datagram_socket_impl__set_option_socket_option_object : @JniRuntime.Member
 /// Docs: <https://developer.android.com/reference/java/net/DatagramSocketImpl#setOption(java.net.SocketOption,%20java.lang.Object)>
 pub fn[T : @JniRuntime.JavaObject, W : IsSocketOption] DatagramSocketImpl::set_option_socket_option_object(self : DatagramSocketImpl, name : W, value : T) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(33)
-  let args = m_datagram_socket_impl__set_option_socket_option_object.borrow_args(2)
-  let held0 = name.as_socket_option().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = value.as_jobject()
-  args.set_obj(1, held1)
-  m_datagram_socket_impl__set_option_socket_option_object.invoke_void(self.0, args)
-  m_datagram_socket_impl__set_option_socket_option_object.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_datagram_socket_impl__set_option_socket_option_object.invoke_void_obj_obj(self.0, name.as_socket_option().as_jobject(), value.as_jobject())
   @JniRuntime.check_jni()
 }
 pub fn DatagramSocketImpl::set_option_socket_option_object_available() -> Bool {

@@ -200,13 +200,7 @@ let m_route_info__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberC
 /// Implement the Parcelable interface
 /// Docs: <https://developer.android.com/reference/android/net/RouteInfo#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] RouteInfo::write_to_parcel(self : RouteInfo, dest : T, flags : Int) -> Unit {
-  let args = m_route_info__write_to_parcel.borrow_args(2)
-  let held0 = dest.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_route_info__write_to_parcel.invoke_void(self.0, args)
-  m_route_info__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_route_info__write_to_parcel.invoke_void_obj_i32(self.0, dest.as_parcel().as_jobject(), flags)
 }
 
 pub fn[T : @JniRuntime.JavaObject] RouteInfo::cast(obj : T) -> RouteInfo? {

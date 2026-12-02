@@ -135,15 +135,7 @@ let m_sorted_list_batched_callback__get_change_payload : @JniRuntime.MemberCell 
 /// signature: (TT2;TT2;)Ljava/lang/Object;
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/SortedList.BatchedCallback#getChangePayload(java.lang.Object,%20java.lang.Object)>
 pub fn[T2 : @JniRuntime.JavaObject] SortedList_BatchedCallback::get_change_payload(self : SortedList_BatchedCallback[T2], item1 : T2, item2 : T2) -> @JavaLang.Object? {
-  let args = m_sorted_list_batched_callback__get_change_payload.borrow_args(2)
-  let held0 = item1.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = item2.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_sorted_list_batched_callback__get_change_payload.invoke_obj(self.0, args)
-  m_sorted_list_batched_callback__get_change_payload.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_sorted_list_batched_callback__get_change_payload.invoke_obj_obj_obj(self.0, item1.as_jobject(), item2.as_jobject())
   match value {
     None => None
     Some(obj) => Some(@JavaLang.Object::from_jobject(obj))
@@ -168,11 +160,7 @@ pub fn[T2, T : IsSortedList_Callback] SortedList_BatchedCallback::new(wrapped_ca
 let m_sorted_list_batched_callback__on_changed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/SortedList$BatchedCallback", b"onChanged", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/SortedList.BatchedCallback#onChanged(int,%20int)>
 pub fn[T2] SortedList_BatchedCallback::on_changed(self : SortedList_BatchedCallback[T2], position : Int, count : Int) -> Unit {
-  let args = m_sorted_list_batched_callback__on_changed.borrow_args(2)
-  args.set_i32(0, position)
-  args.set_i32(1, count)
-  m_sorted_list_batched_callback__on_changed.invoke_void(self.0, args)
-  m_sorted_list_batched_callback__on_changed.release_args()
+  m_sorted_list_batched_callback__on_changed.invoke_void_i32_i32(self.0, position, count)
 }
 
 let m_sorted_list_batched_callback__on_changed_object : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/SortedList$BatchedCallback", b"onChanged", b"(IILjava/lang/Object;)V", false)
@@ -191,31 +179,19 @@ pub fn[T2, T : @JavaLang.IsObject] SortedList_BatchedCallback::on_changed_object
 let m_sorted_list_batched_callback__on_inserted : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/SortedList$BatchedCallback", b"onInserted", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/SortedList.BatchedCallback#onInserted(int,%20int)>
 pub fn[T2] SortedList_BatchedCallback::on_inserted(self : SortedList_BatchedCallback[T2], position : Int, count : Int) -> Unit {
-  let args = m_sorted_list_batched_callback__on_inserted.borrow_args(2)
-  args.set_i32(0, position)
-  args.set_i32(1, count)
-  m_sorted_list_batched_callback__on_inserted.invoke_void(self.0, args)
-  m_sorted_list_batched_callback__on_inserted.release_args()
+  m_sorted_list_batched_callback__on_inserted.invoke_void_i32_i32(self.0, position, count)
 }
 
 let m_sorted_list_batched_callback__on_moved : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/SortedList$BatchedCallback", b"onMoved", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/SortedList.BatchedCallback#onMoved(int,%20int)>
 pub fn[T2] SortedList_BatchedCallback::on_moved(self : SortedList_BatchedCallback[T2], from_position : Int, to_position : Int) -> Unit {
-  let args = m_sorted_list_batched_callback__on_moved.borrow_args(2)
-  args.set_i32(0, from_position)
-  args.set_i32(1, to_position)
-  m_sorted_list_batched_callback__on_moved.invoke_void(self.0, args)
-  m_sorted_list_batched_callback__on_moved.release_args()
+  m_sorted_list_batched_callback__on_moved.invoke_void_i32_i32(self.0, from_position, to_position)
 }
 
 let m_sorted_list_batched_callback__on_removed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/SortedList$BatchedCallback", b"onRemoved", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/SortedList.BatchedCallback#onRemoved(int,%20int)>
 pub fn[T2] SortedList_BatchedCallback::on_removed(self : SortedList_BatchedCallback[T2], position : Int, count : Int) -> Unit {
-  let args = m_sorted_list_batched_callback__on_removed.borrow_args(2)
-  args.set_i32(0, position)
-  args.set_i32(1, count)
-  m_sorted_list_batched_callback__on_removed.invoke_void(self.0, args)
-  m_sorted_list_batched_callback__on_removed.release_args()
+  m_sorted_list_batched_callback__on_removed.invoke_void_i32_i32(self.0, position, count)
 }
 
 pub fn[T : @JniRuntime.JavaObject, T2] SortedList_BatchedCallback::cast(obj : T) -> SortedList_BatchedCallback[T2]? {

@@ -125,13 +125,7 @@ let m_abstract_list__add_int_object : @JniRuntime.MemberCell = @JniRuntime.Membe
 /// signature: (ITE;)V
 /// Docs: <https://developer.android.com/reference/java/util/AbstractList#add(int,%20java.lang.Object)>
 pub fn[E : @JniRuntime.JavaObject] AbstractList::add_int_object(self : AbstractList[E], index : Int, element : E) -> Unit {
-  let args = m_abstract_list__add_int_object.borrow_args(2)
-  args.set_i32(0, index)
-  let held1 = element.as_jobject()
-  args.set_obj(1, held1)
-  m_abstract_list__add_int_object.invoke_void(self.0, args)
-  m_abstract_list__add_int_object.release_args()
-  @JniRuntime.keepalive(held1)
+  m_abstract_list__add_int_object.invoke_void_i32_obj(self.0, index, element.as_jobject())
 }
 
 let m_abstract_list__clear : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/util/AbstractList", b"clear", b"()V", false)
@@ -266,24 +260,14 @@ let m_abstract_list__remove_range : @JniRuntime.MemberCell = @JniRuntime.MemberC
 /// Removes from this list all of the elements whose index is between `fromIndex`, inclusive, and `toIndex`, exclusive.
 /// Docs: <https://developer.android.com/reference/java/util/AbstractList#removeRange(int,%20int)>
 pub fn[E] AbstractList::remove_range(self : AbstractList[E], from_index : Int, to_index : Int) -> Unit {
-  let args = m_abstract_list__remove_range.borrow_args(2)
-  args.set_i32(0, from_index)
-  args.set_i32(1, to_index)
-  m_abstract_list__remove_range.invoke_void(self.0, args)
-  m_abstract_list__remove_range.release_args()
+  m_abstract_list__remove_range.invoke_void_i32_i32(self.0, from_index, to_index)
 }
 
 let m_abstract_list__set : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"java/util/AbstractList", b"set", b"(ILjava/lang/Object;)Ljava/lang/Object;", false)
 /// signature: (ITE;)TE;
 /// Docs: <https://developer.android.com/reference/java/util/AbstractList#set(int,%20java.lang.Object)>
 pub fn[E : @JniRuntime.JavaObject] AbstractList::set(self : AbstractList[E], index : Int, element : E) -> E? {
-  let args = m_abstract_list__set.borrow_args(2)
-  args.set_i32(0, index)
-  let held1 = element.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_abstract_list__set.invoke_obj(self.0, args)
-  m_abstract_list__set.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_abstract_list__set.invoke_obj_i32_obj(self.0, index, element.as_jobject())
   match value {
     None => None
     Some(obj) => Some(E::from_jobject(obj))
@@ -294,11 +278,7 @@ let m_abstract_list__sub_list : @JniRuntime.MemberCell = @JniRuntime.MemberCell:
 /// signature: (II)Ljava/util/List<TE;>;
 /// Docs: <https://developer.android.com/reference/java/util/AbstractList#subList(int,%20int)>
 pub fn[E] AbstractList::sub_list(self : AbstractList[E], from_index : Int, to_index : Int) -> List[E] {
-  let args = m_abstract_list__sub_list.borrow_args(2)
-  args.set_i32(0, from_index)
-  args.set_i32(1, to_index)
-  let value = m_abstract_list__sub_list.invoke_obj(self.0, args)
-  m_abstract_list__sub_list.release_args()
+  let value = m_abstract_list__sub_list.invoke_obj_i32_i32(self.0, from_index, to_index)
   match value {
     None => {
       @JniRuntime.abort_null()

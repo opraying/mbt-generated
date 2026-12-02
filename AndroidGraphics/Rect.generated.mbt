@@ -225,11 +225,7 @@ let m_rect__inset : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"andr
 /// Inset the rectangle by (dx,dy).
 /// Docs: <https://developer.android.com/reference/android/graphics/Rect#inset(int,%20int)>
 pub fn Rect::inset(self : Rect, dx : Int, dy : Int) -> Unit {
-  let args = m_rect__inset.borrow_args(2)
-  args.set_i32(0, dx)
-  args.set_i32(1, dy)
-  m_rect__inset.invoke_void(self.0, args)
-  m_rect__inset.release_args()
+  m_rect__inset.invoke_void_i32_i32(self.0, dx, dy)
 }
 
 let m_rect__inset_insets : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Rect", b"inset", b"(Landroid/graphics/Insets;)V", false)
@@ -250,13 +246,7 @@ let m_rect__inset_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::mak
 /// Docs: <https://developer.android.com/reference/android/graphics/Rect#inset(int,%20int,%20int,%20int)>
 pub fn Rect::inset_int_int(self : Rect, left : Int, top : Int, right : Int, bottom : Int) -> Unit raise @JniRuntime.JniError {
   @JniRuntime.require_api(31)
-  let args = m_rect__inset_int_int.borrow_args(4)
-  args.set_i32(0, left)
-  args.set_i32(1, top)
-  args.set_i32(2, right)
-  args.set_i32(3, bottom)
-  m_rect__inset_int_int.invoke_void(self.0, args)
-  m_rect__inset_int_int.release_args()
+  m_rect__inset_int_int.invoke_void_i32_i32_i32_i32(self.0, left, top, right, bottom)
 }
 pub fn Rect::inset_int_int_available() -> Bool {
   @JniRuntime.api_available(31)
@@ -378,22 +368,14 @@ let m_rect__offset : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"and
 /// Offset the rectangle by adding dx to its left and right coordinates, and adding dy to its top and bottom coordinates.
 /// Docs: <https://developer.android.com/reference/android/graphics/Rect#offset(int,%20int)>
 pub fn Rect::offset(self : Rect, dx : Int, dy : Int) -> Unit {
-  let args = m_rect__offset.borrow_args(2)
-  args.set_i32(0, dx)
-  args.set_i32(1, dy)
-  m_rect__offset.invoke_void(self.0, args)
-  m_rect__offset.release_args()
+  m_rect__offset.invoke_void_i32_i32(self.0, dx, dy)
 }
 
 let m_rect__offset_to : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Rect", b"offsetTo", b"(II)V", false)
 /// Offset the rectangle to a specific (left, top) position, keeping its width and height the same.
 /// Docs: <https://developer.android.com/reference/android/graphics/Rect#offsetTo(int,%20int)>
 pub fn Rect::offset_to(self : Rect, new_left : Int, new_top : Int) -> Unit {
-  let args = m_rect__offset_to.borrow_args(2)
-  args.set_i32(0, new_left)
-  args.set_i32(1, new_top)
-  m_rect__offset_to.invoke_void(self.0, args)
-  m_rect__offset_to.release_args()
+  m_rect__offset_to.invoke_void_i32_i32(self.0, new_left, new_top)
 }
 
 let m_rect__read_from_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Rect", b"readFromParcel", b"(Landroid/os/Parcel;)V", false)
@@ -421,13 +403,7 @@ let m_rect__set_int_int_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCel
 /// Set the rectangle's coordinates to the specified values.
 /// Docs: <https://developer.android.com/reference/android/graphics/Rect#set(int,%20int,%20int,%20int)>
 pub fn Rect::set_int_int_int_int(self : Rect, left : Int, top : Int, right : Int, bottom : Int) -> Unit {
-  let args = m_rect__set_int_int_int_int.borrow_args(4)
-  args.set_i32(0, left)
-  args.set_i32(1, top)
-  args.set_i32(2, right)
-  args.set_i32(3, bottom)
-  m_rect__set_int_int_int_int.invoke_void(self.0, args)
-  m_rect__set_int_int_int_int.release_args()
+  m_rect__set_int_int_int_int.invoke_void_i32_i32_i32_i32(self.0, left, top, right, bottom)
 }
 
 let m_rect__set_intersect : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Rect", b"setIntersect", b"(Landroid/graphics/Rect;Landroid/graphics/Rect;)Z", false)
@@ -500,24 +476,14 @@ let m_rect__union_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::mak
 /// Update this Rect to enclose itself and the [x,y] coordinate.
 /// Docs: <https://developer.android.com/reference/android/graphics/Rect#union(int,%20int)>
 pub fn Rect::union_int_int(self : Rect, x : Int, y : Int) -> Unit {
-  let args = m_rect__union_int_int.borrow_args(2)
-  args.set_i32(0, x)
-  args.set_i32(1, y)
-  m_rect__union_int_int.invoke_void(self.0, args)
-  m_rect__union_int_int.release_args()
+  m_rect__union_int_int.invoke_void_i32_i32(self.0, x, y)
 }
 
 let m_rect__union_int_int_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Rect", b"union", b"(IIII)V", false)
 /// Update this Rect to enclose itself and the specified rectangle.
 /// Docs: <https://developer.android.com/reference/android/graphics/Rect#union(int,%20int,%20int,%20int)>
 pub fn Rect::union_int_int_int_int(self : Rect, left : Int, top : Int, right : Int, bottom : Int) -> Unit {
-  let args = m_rect__union_int_int_int_int.borrow_args(4)
-  args.set_i32(0, left)
-  args.set_i32(1, top)
-  args.set_i32(2, right)
-  args.set_i32(3, bottom)
-  m_rect__union_int_int_int_int.invoke_void(self.0, args)
-  m_rect__union_int_int_int_int.release_args()
+  m_rect__union_int_int_int_int.invoke_void_i32_i32_i32_i32(self.0, left, top, right, bottom)
 }
 
 let m_rect__width : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/graphics/Rect", b"width", b"()I", false)
@@ -531,13 +497,7 @@ let m_rect__write_to_parcel : @JniRuntime.MemberCell = @JniRuntime.MemberCell::m
 /// Write this rectangle to the specified parcel.
 /// Docs: <https://developer.android.com/reference/android/graphics/Rect#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] Rect::write_to_parcel(self : Rect, out : T, flags : Int) -> Unit {
-  let args = m_rect__write_to_parcel.borrow_args(2)
-  let held0 = out.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_rect__write_to_parcel.invoke_void(self.0, args)
-  m_rect__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_rect__write_to_parcel.invoke_void_obj_i32(self.0, out.as_parcel().as_jobject(), flags)
 }
 
 pub fn[T : @JniRuntime.JavaObject] Rect::cast(obj : T) -> Rect? {

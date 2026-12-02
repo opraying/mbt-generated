@@ -88,15 +88,7 @@ let m_view_outline_provider__get_outline : @JniRuntime.MemberCell = @JniRuntime.
 /// Called to get the provider to populate the Outline.
 /// Docs: <https://developer.android.com/reference/android/view/ViewOutlineProvider#getOutline(android.view.View,%20android.graphics.Outline)>
 pub fn[T0 : IsView, T1 : @AndroidGraphics.IsOutline] ViewOutlineProvider::get_outline(self : ViewOutlineProvider, view : T0, outline : T1) -> Unit {
-  let args = m_view_outline_provider__get_outline.borrow_args(2)
-  let held0 = view.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = outline.as_outline().as_jobject()
-  args.set_obj(1, held1)
-  m_view_outline_provider__get_outline.invoke_void(self.0, args)
-  m_view_outline_provider__get_outline.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_view_outline_provider__get_outline.invoke_void_obj_obj(self.0, view.as_view().as_jobject(), outline.as_outline().as_jobject())
 }
 
 let m_view_outline_provider__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/ViewOutlineProvider", b"<init>", b"()V", false)

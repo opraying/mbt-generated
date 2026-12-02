@@ -66,18 +66,11 @@ pub extend ActivityResultContracts_OpenDocumentTree with @JavaLang.IsObject::{as
 let m_activity_result_contracts_open_document_tree__create_intent : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/activity/result/contract/ActivityResultContracts$OpenDocumentTree", b"createIntent", b"(Landroid/content/Context;Landroid/net/Uri;)Landroid/content/Intent;", false)
 /// Docs: <https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContracts.OpenDocumentTree#createIntent(android.content.Context,%20android.net.Uri)>
 pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidNet.IsUri] ActivityResultContracts_OpenDocumentTree::create_intent(self : ActivityResultContracts_OpenDocumentTree, context : T0, input : T1?) -> @AndroidContent.Intent {
-  let args = m_activity_result_contracts_open_document_tree__create_intent.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match input {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_uri().as_jobject()
   }
-  args.set_obj(1, held1)
-  let value = m_activity_result_contracts_open_document_tree__create_intent.invoke_obj(self.0, args)
-  m_activity_result_contracts_open_document_tree__create_intent.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_activity_result_contracts_open_document_tree__create_intent.invoke_obj_obj_obj(self.0, context.as_context().as_jobject(), held1)
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -91,18 +84,11 @@ let m_activity_result_contracts_open_document_tree__get_synchronous_result : @Jn
 /// signature: (Landroid/content/Context;Landroid/net/Uri;)Landroidx/activity/result/contract/ActivityResultContract$SynchronousResult<Landroid/net/Uri;>;
 /// Docs: <https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContracts.OpenDocumentTree#getSynchronousResult(android.content.Context,%20android.net.Uri)>
 pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidNet.IsUri] ActivityResultContracts_OpenDocumentTree::get_synchronous_result(self : ActivityResultContracts_OpenDocumentTree, context : T0, input : T1?) -> ActivityResultContract_SynchronousResult[@AndroidNet.Uri]? {
-  let args = m_activity_result_contracts_open_document_tree__get_synchronous_result.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match input {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_uri().as_jobject()
   }
-  args.set_obj(1, held1)
-  let value = m_activity_result_contracts_open_document_tree__get_synchronous_result.invoke_obj(self.0, args)
-  m_activity_result_contracts_open_document_tree__get_synchronous_result.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_activity_result_contracts_open_document_tree__get_synchronous_result.invoke_obj_obj_obj(self.0, context.as_context().as_jobject(), held1)
   match value {
     None => None
     Some(obj) => Some(ActivityResultContract_SynchronousResult::from_jobject(obj))
@@ -125,16 +111,11 @@ pub fn ActivityResultContracts_OpenDocumentTree::new() -> ActivityResultContract
 let m_activity_result_contracts_open_document_tree__parse_result : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/activity/result/contract/ActivityResultContracts$OpenDocumentTree", b"parseResult", b"(ILandroid/content/Intent;)Landroid/net/Uri;", false)
 /// Docs: <https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContracts.OpenDocumentTree#parseResult(int,%20android.content.Intent)>
 pub fn[T : @AndroidContent.IsIntent] ActivityResultContracts_OpenDocumentTree::parse_result(self : ActivityResultContracts_OpenDocumentTree, result_code : Int, intent : T?) -> @AndroidNet.Uri? {
-  let args = m_activity_result_contracts_open_document_tree__parse_result.borrow_args(2)
-  args.set_i32(0, result_code)
   let held1 = match intent {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_intent().as_jobject()
   }
-  args.set_obj(1, held1)
-  let value = m_activity_result_contracts_open_document_tree__parse_result.invoke_obj(self.0, args)
-  m_activity_result_contracts_open_document_tree__parse_result.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_activity_result_contracts_open_document_tree__parse_result.invoke_obj_i32_obj(self.0, result_code, held1)
   match value {
     None => None
     Some(obj) => Some(@AndroidNet.Uri::from_jobject(obj))

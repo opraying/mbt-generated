@@ -247,21 +247,13 @@ pub fn[T : @AndroidView.IsView] ViewAnimator::remove_view_in_layout(self : ViewA
 let m_view_animator__remove_views : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/ViewAnimator", b"removeViews", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/ViewAnimator#removeViews(int,%20int)>
 pub fn ViewAnimator::remove_views(self : ViewAnimator, start : Int, count : Int) -> Unit {
-  let args = m_view_animator__remove_views.borrow_args(2)
-  args.set_i32(0, start)
-  args.set_i32(1, count)
-  m_view_animator__remove_views.invoke_void(self.0, args)
-  m_view_animator__remove_views.release_args()
+  m_view_animator__remove_views.invoke_void_i32_i32(self.0, start, count)
 }
 
 let m_view_animator__remove_views_in_layout : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/ViewAnimator", b"removeViewsInLayout", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/ViewAnimator#removeViewsInLayout(int,%20int)>
 pub fn ViewAnimator::remove_views_in_layout(self : ViewAnimator, start : Int, count : Int) -> Unit {
-  let args = m_view_animator__remove_views_in_layout.borrow_args(2)
-  args.set_i32(0, start)
-  args.set_i32(1, count)
-  m_view_animator__remove_views_in_layout.invoke_void(self.0, args)
-  m_view_animator__remove_views_in_layout.release_args()
+  m_view_animator__remove_views_in_layout.invoke_void_i32_i32(self.0, start, count)
 }
 
 let m_view_animator__set_animate_first_view : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/ViewAnimator", b"setAnimateFirstView", b"(Z)V", false)
@@ -289,13 +281,7 @@ let m_view_animator__set_in_animation_context_int : @JniRuntime.MemberCell = @Jn
 /// Specifies the animation used to animate a View that enters the screen.
 /// Docs: <https://developer.android.com/reference/android/widget/ViewAnimator#setInAnimation(android.content.Context,%20int)>
 pub fn[T : @AndroidContent.IsContext] ViewAnimator::set_in_animation_context_int(self : ViewAnimator, context : T, resource_id : Int) -> Unit {
-  let args = m_view_animator__set_in_animation_context_int.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, resource_id)
-  m_view_animator__set_in_animation_context_int.invoke_void(self.0, args)
-  m_view_animator__set_in_animation_context_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_view_animator__set_in_animation_context_int.invoke_void_obj_i32(self.0, context.as_context().as_jobject(), resource_id)
 }
 
 let m_view_animator__set_out_animation : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/ViewAnimator", b"setOutAnimation", b"(Landroid/view/animation/Animation;)V", false)
@@ -309,13 +295,7 @@ let m_view_animator__set_out_animation_context_int : @JniRuntime.MemberCell = @J
 /// Specifies the animation used to animate a View that exit the screen.
 /// Docs: <https://developer.android.com/reference/android/widget/ViewAnimator#setOutAnimation(android.content.Context,%20int)>
 pub fn[T : @AndroidContent.IsContext] ViewAnimator::set_out_animation_context_int(self : ViewAnimator, context : T, resource_id : Int) -> Unit {
-  let args = m_view_animator__set_out_animation_context_int.borrow_args(2)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, resource_id)
-  m_view_animator__set_out_animation_context_int.invoke_void(self.0, args)
-  m_view_animator__set_out_animation_context_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_view_animator__set_out_animation_context_int.invoke_void_obj_i32(self.0, context.as_context().as_jobject(), resource_id)
 }
 
 let m_view_animator__show_next : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/ViewAnimator", b"showNext", b"()V", false)

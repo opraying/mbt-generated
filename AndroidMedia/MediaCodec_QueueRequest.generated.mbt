@@ -299,15 +299,7 @@ let m_media_codec_queue_request__set_multi_frame_linear_block : @JniRuntime.Memb
 /// Docs: <https://developer.android.com/reference/android/media/MediaCodec.QueueRequest#setMultiFrameLinearBlock(android.media.MediaCodec.LinearBlock,%20java.util.ArrayDeque)>
 pub fn[T0 : IsMediaCodec_LinearBlock, T1 : @JavaUtil.IsArrayDeque] MediaCodec_QueueRequest::set_multi_frame_linear_block(self : MediaCodec_QueueRequest, block : T0, infos : T1) -> MediaCodec_QueueRequest raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = m_media_codec_queue_request__set_multi_frame_linear_block.borrow_args(2)
-  let held0 = block.as_media_codec_linear_block().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = infos.as_array_deque().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_media_codec_queue_request__set_multi_frame_linear_block.invoke_obj(self.0, args)
-  m_media_codec_queue_request__set_multi_frame_linear_block.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_media_codec_queue_request__set_multi_frame_linear_block.invoke_obj_obj_obj(self.0, block.as_media_codec_linear_block().as_jobject(), infos.as_array_deque().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()

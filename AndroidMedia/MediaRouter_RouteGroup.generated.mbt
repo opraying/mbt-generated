@@ -74,13 +74,7 @@ let m_media_router_route_group__add_route_int : @JniRuntime.MemberCell = @JniRun
 /// Add a route to this group before the specified index.
 /// Docs: <https://developer.android.com/reference/android/media/MediaRouter.RouteGroup#addRoute(android.media.MediaRouter.RouteInfo,%20int)>
 pub fn[T : IsMediaRouter_RouteInfo] MediaRouter_RouteGroup::add_route_int(self : MediaRouter_RouteGroup, route : T, insert_at : Int) -> Unit {
-  let args = m_media_router_route_group__add_route_int.borrow_args(2)
-  let held0 = route.as_media_router_route_info().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, insert_at)
-  m_media_router_route_group__add_route_int.invoke_void(self.0, args)
-  m_media_router_route_group__add_route_int.release_args()
-  @JniRuntime.keepalive(held0)
+  m_media_router_route_group__add_route_int.invoke_void_obj_i32(self.0, route.as_media_router_route_info().as_jobject(), insert_at)
 }
 
 let m_media_router_route_group__get_route_at : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/MediaRouter$RouteGroup", b"getRouteAt", b"(I)Landroid/media/MediaRouter$RouteInfo;", false)

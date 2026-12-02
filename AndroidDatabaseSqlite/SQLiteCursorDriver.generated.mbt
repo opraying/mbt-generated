@@ -77,15 +77,7 @@ pub fn[T : @AndroidDatabase.IsCursor] SQLiteCursorDriver::cursor_requeried(self 
 let m_sq_lite_cursor_driver__query : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/database/sqlite/SQLiteCursorDriver", b"query", b"(Landroid/database/sqlite/SQLiteDatabase$CursorFactory;[Ljava/lang/String;)Landroid/database/Cursor;", false)
 /// Docs: <https://developer.android.com/reference/android/database/sqlite/SQLiteCursorDriver#query(android.database.sqlite.SQLiteDatabase.CursorFactory,%20java.lang.String[])>
 pub fn[T : IsSQLiteDatabase_CursorFactory] SQLiteCursorDriver::query(self : SQLiteCursorDriver, arg0 : T, arg1 : @JniRuntime.JObjectArray[@JavaLang.JString]) -> @AndroidDatabase.Cursor? {
-  let args = m_sq_lite_cursor_driver__query.borrow_args(2)
-  let held0 = arg0.as_sq_lite_database_cursor_factory().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = arg1.as_jobject()
-  args.set_obj(1, held1)
-  let value = m_sq_lite_cursor_driver__query.invoke_obj(self.0, args)
-  m_sq_lite_cursor_driver__query.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_sq_lite_cursor_driver__query.invoke_obj_obj_obj(self.0, arg0.as_sq_lite_database_cursor_factory().as_jobject(), arg1.as_jobject())
   match value {
     None => None
     Some(obj) => Some(@AndroidDatabase.Cursor::from_jobject(obj))

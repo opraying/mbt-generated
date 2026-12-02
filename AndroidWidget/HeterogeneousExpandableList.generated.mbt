@@ -69,11 +69,7 @@ let m_heterogeneous_expandable_list__get_child_type : @JniRuntime.MemberCell = @
 /// Get the type of child View that will be created by `android.widget.ExpandableListAdapter#getChildView(int, int, boolean, View, ViewGroup)` for the specified child item.
 /// Docs: <https://developer.android.com/reference/android/widget/HeterogeneousExpandableList#getChildType(int,%20int)>
 pub fn HeterogeneousExpandableList::get_child_type(self : HeterogeneousExpandableList, group_position : Int, child_position : Int) -> Int {
-  let args = m_heterogeneous_expandable_list__get_child_type.borrow_args(2)
-  args.set_i32(0, group_position)
-  args.set_i32(1, child_position)
-  let value = m_heterogeneous_expandable_list__get_child_type.invoke_i32(self.0, args)
-  m_heterogeneous_expandable_list__get_child_type.release_args()
+  let value = m_heterogeneous_expandable_list__get_child_type.invoke_i32_i32_i32(self.0, group_position, child_position)
   value
 }
 

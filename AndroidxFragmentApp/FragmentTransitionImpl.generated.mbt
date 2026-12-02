@@ -60,15 +60,7 @@ let m_fragment_transition_impl__add_target : @JniRuntime.MemberCell = @JniRuntim
 /// Adds a View target to a transition.
 /// Docs: <https://developer.android.com/reference/androidx/fragment/app/FragmentTransitionImpl#addTarget(java.lang.Object,%20android.view.View)>
 pub fn[T0 : @JavaLang.IsObject, T1 : @AndroidView.IsView] FragmentTransitionImpl::add_target(self : FragmentTransitionImpl, transition_obj : T0, view : T1) -> Unit {
-  let args = m_fragment_transition_impl__add_target.borrow_args(2)
-  let held0 = transition_obj.as_object().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = view.as_view().as_jobject()
-  args.set_obj(1, held1)
-  m_fragment_transition_impl__add_target.invoke_void(self.0, args)
-  m_fragment_transition_impl__add_target.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_fragment_transition_impl__add_target.invoke_void_obj_obj(self.0, transition_obj.as_object().as_jobject(), view.as_view().as_jobject())
 }
 
 let m_fragment_transition_impl__add_targets : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/fragment/app/FragmentTransitionImpl", b"addTargets", b"(Ljava/lang/Object;Ljava/util/ArrayList;)V", false)
@@ -76,15 +68,7 @@ let m_fragment_transition_impl__add_targets : @JniRuntime.MemberCell = @JniRunti
 /// signature: (Ljava/lang/Object;Ljava/util/ArrayList<Landroid/view/View;>;)V
 /// Docs: <https://developer.android.com/reference/androidx/fragment/app/FragmentTransitionImpl#addTargets(java.lang.Object,%20java.util.ArrayList)>
 pub fn[T0 : @JavaLang.IsObject, T1 : @JavaUtil.IsArrayList] FragmentTransitionImpl::add_targets(self : FragmentTransitionImpl, transition_obj : T0, views : T1) -> Unit {
-  let args = m_fragment_transition_impl__add_targets.borrow_args(2)
-  let held0 = transition_obj.as_object().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = views.as_array_list().as_jobject()
-  args.set_obj(1, held1)
-  m_fragment_transition_impl__add_targets.invoke_void(self.0, args)
-  m_fragment_transition_impl__add_targets.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_fragment_transition_impl__add_targets.invoke_void_obj_obj(self.0, transition_obj.as_object().as_jobject(), views.as_array_list().as_jobject())
 }
 
 let m_fragment_transition_impl__animate_to_end : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/fragment/app/FragmentTransitionImpl", b"animateToEnd", b"(Ljava/lang/Object;)V", false)
@@ -98,33 +82,18 @@ let m_fragment_transition_impl__animate_to_start : @JniRuntime.MemberCell = @Jni
 /// Animate the transition to start.
 /// Docs: <https://developer.android.com/reference/androidx/fragment/app/FragmentTransitionImpl#animateToStart(java.lang.Object,%20java.lang.Runnable)>
 pub fn[T0 : @JavaLang.IsObject, T1 : @JavaLang.IsRunnable] FragmentTransitionImpl::animate_to_start(self : FragmentTransitionImpl, transition_controller : T0, complete_runnable : T1) -> Unit {
-  let args = m_fragment_transition_impl__animate_to_start.borrow_args(2)
-  let held0 = transition_controller.as_object().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = complete_runnable.as_runnable().as_jobject()
-  args.set_obj(1, held1)
-  m_fragment_transition_impl__animate_to_start.invoke_void(self.0, args)
-  m_fragment_transition_impl__animate_to_start.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_fragment_transition_impl__animate_to_start.invoke_void_obj_obj(self.0, transition_controller.as_object().as_jobject(), complete_runnable.as_runnable().as_jobject())
 }
 
 let m_fragment_transition_impl__begin_delayed_transition : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/fragment/app/FragmentTransitionImpl", b"beginDelayedTransition", b"(Landroid/view/ViewGroup;Ljava/lang/Object;)V", false)
 /// Calls `TransitionManager#beginDelayedTransition(ViewGroup, Transition)`.
 /// Docs: <https://developer.android.com/reference/androidx/fragment/app/FragmentTransitionImpl#beginDelayedTransition(android.view.ViewGroup,%20java.lang.Object)>
 pub fn[T0 : @AndroidView.IsViewGroup, T1 : @JavaLang.IsObject] FragmentTransitionImpl::begin_delayed_transition(self : FragmentTransitionImpl, scene_root : T0, transition : T1?) -> Unit {
-  let args = m_fragment_transition_impl__begin_delayed_transition.borrow_args(2)
-  let held0 = scene_root.as_view_group().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match transition {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_object().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_fragment_transition_impl__begin_delayed_transition.invoke_void(self.0, args)
-  m_fragment_transition_impl__begin_delayed_transition.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_fragment_transition_impl__begin_delayed_transition.invoke_void_obj_obj(self.0, scene_root.as_view_group().as_jobject(), held1)
 }
 
 let m_fragment_transition_impl__bfs_add_view_children : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/fragment/app/FragmentTransitionImpl", b"bfsAddViewChildren", b"(Ljava/util/List;Landroid/view/View;)V", true)
@@ -170,15 +139,7 @@ let m_fragment_transition_impl__control_delayed_transition : @JniRuntime.MemberC
 /// Allows for controlling a seekable transition
 /// Docs: <https://developer.android.com/reference/androidx/fragment/app/FragmentTransitionImpl#controlDelayedTransition(android.view.ViewGroup,%20java.lang.Object)>
 pub fn[T0 : @AndroidView.IsViewGroup, T1 : @JavaLang.IsObject] FragmentTransitionImpl::control_delayed_transition(self : FragmentTransitionImpl, scene_root : T0, transition : T1) -> @JavaLang.Object? {
-  let args = m_fragment_transition_impl__control_delayed_transition.borrow_args(2)
-  let held0 = scene_root.as_view_group().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = transition.as_object().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_fragment_transition_impl__control_delayed_transition.invoke_obj(self.0, args)
-  m_fragment_transition_impl__control_delayed_transition.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_fragment_transition_impl__control_delayed_transition.invoke_obj_obj_obj(self.0, scene_root.as_view_group().as_jobject(), transition.as_object().as_jobject())
   match value {
     None => None
     Some(obj) => Some(@JavaLang.Object::from_jobject(obj))
@@ -189,15 +150,7 @@ let m_fragment_transition_impl__get_bounds_on_screen : @JniRuntime.MemberCell = 
 /// Replacement for view.getBoundsOnScreen because that is not public.
 /// Docs: <https://developer.android.com/reference/androidx/fragment/app/FragmentTransitionImpl#getBoundsOnScreen(android.view.View,%20android.graphics.Rect)>
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidGraphics.IsRect] FragmentTransitionImpl::get_bounds_on_screen(self : FragmentTransitionImpl, view : T0, epicenter : T1) -> Unit {
-  let args = m_fragment_transition_impl__get_bounds_on_screen.borrow_args(2)
-  let held0 = view.as_view().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = epicenter.as_rect().as_jobject()
-  args.set_obj(1, held1)
-  m_fragment_transition_impl__get_bounds_on_screen.invoke_void(self.0, args)
-  m_fragment_transition_impl__get_bounds_on_screen.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_fragment_transition_impl__get_bounds_on_screen.invoke_void_obj_obj(self.0, view.as_view().as_jobject(), epicenter.as_rect().as_jobject())
 }
 
 let m_fragment_transition_impl__is_null_or_empty : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/fragment/app/FragmentTransitionImpl", b"isNullOrEmpty", b"(Ljava/util/List;)Z", true)
@@ -303,15 +256,7 @@ let m_fragment_transition_impl__remove_target : @JniRuntime.MemberCell = @JniRun
 /// Remove a View target to a transition.
 /// Docs: <https://developer.android.com/reference/androidx/fragment/app/FragmentTransitionImpl#removeTarget(java.lang.Object,%20android.view.View)>
 pub fn[T0 : @JavaLang.IsObject, T1 : @AndroidView.IsView] FragmentTransitionImpl::remove_target(self : FragmentTransitionImpl, transition_obj : T0, view : T1) -> Unit {
-  let args = m_fragment_transition_impl__remove_target.borrow_args(2)
-  let held0 = transition_obj.as_object().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = view.as_view().as_jobject()
-  args.set_obj(1, held1)
-  m_fragment_transition_impl__remove_target.invoke_void(self.0, args)
-  m_fragment_transition_impl__remove_target.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_fragment_transition_impl__remove_target.invoke_void_obj_obj(self.0, transition_obj.as_object().as_jobject(), view.as_view().as_jobject())
 }
 
 let m_fragment_transition_impl__replace_targets : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/fragment/app/FragmentTransitionImpl", b"replaceTargets", b"(Ljava/lang/Object;Ljava/util/ArrayList;Ljava/util/ArrayList;)V", false)
@@ -418,33 +363,18 @@ let m_fragment_transition_impl__set_epicenter : @JniRuntime.MemberCell = @JniRun
 /// Sets the epicenter of a transition to a rect object.
 /// Docs: <https://developer.android.com/reference/androidx/fragment/app/FragmentTransitionImpl#setEpicenter(java.lang.Object,%20android.graphics.Rect)>
 pub fn[T0 : @JavaLang.IsObject, T1 : @AndroidGraphics.IsRect] FragmentTransitionImpl::set_epicenter(self : FragmentTransitionImpl, transition_obj : T0, epicenter : T1) -> Unit {
-  let args = m_fragment_transition_impl__set_epicenter.borrow_args(2)
-  let held0 = transition_obj.as_object().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = epicenter.as_rect().as_jobject()
-  args.set_obj(1, held1)
-  m_fragment_transition_impl__set_epicenter.invoke_void(self.0, args)
-  m_fragment_transition_impl__set_epicenter.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_fragment_transition_impl__set_epicenter.invoke_void_obj_obj(self.0, transition_obj.as_object().as_jobject(), epicenter.as_rect().as_jobject())
 }
 
 let m_fragment_transition_impl__set_epicenter_view : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/fragment/app/FragmentTransitionImpl", b"setEpicenter", b"(Ljava/lang/Object;Landroid/view/View;)V", false)
 /// Sets a transition epicenter to the rectangle of a given View.
 /// Docs: <https://developer.android.com/reference/androidx/fragment/app/FragmentTransitionImpl#setEpicenter(java.lang.Object,%20android.view.View)>
 pub fn[T0 : @JavaLang.IsObject, T1 : @AndroidView.IsView] FragmentTransitionImpl::set_epicenter_view(self : FragmentTransitionImpl, transition_obj : T0, view : T1?) -> Unit {
-  let args = m_fragment_transition_impl__set_epicenter_view.borrow_args(2)
-  let held0 = transition_obj.as_object().as_jobject()
-  args.set_obj(0, held0)
   let held1 = match view {
     None => @JniRuntime.null_object()
     Some(obj) => obj.as_view().as_jobject()
   }
-  args.set_obj(1, held1)
-  m_fragment_transition_impl__set_epicenter_view.invoke_void(self.0, args)
-  m_fragment_transition_impl__set_epicenter_view.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_fragment_transition_impl__set_epicenter_view.invoke_void_obj_obj(self.0, transition_obj.as_object().as_jobject(), held1)
 }
 
 let m_fragment_transition_impl__set_listener_for_transition_end : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/fragment/app/FragmentTransitionImpl", b"setListenerForTransitionEnd", b"(Landroidx/fragment/app/Fragment;Ljava/lang/Object;Landroidx/core/os/CancellationSignal;Ljava/lang/Runnable;)V", false)

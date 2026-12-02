@@ -242,13 +242,7 @@ pub fn[T : IsRecyclerView] ConcatAdapter::on_attached_to_recycler_view(self : Co
 let m_concat_adapter__on_bind_view_holder : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/ConcatAdapter", b"onBindViewHolder", b"(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;I)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/ConcatAdapter#onBindViewHolder(androidx.recyclerview.widget.RecyclerView.ViewHolder,%20int)>
 pub fn[T : IsRecyclerView_ViewHolder] ConcatAdapter::on_bind_view_holder(self : ConcatAdapter, holder : T, position : Int) -> Unit {
-  let args = m_concat_adapter__on_bind_view_holder.borrow_args(2)
-  let held0 = holder.as_recycler_view_view_holder().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, position)
-  m_concat_adapter__on_bind_view_holder.invoke_void(self.0, args)
-  m_concat_adapter__on_bind_view_holder.release_args()
-  @JniRuntime.keepalive(held0)
+  m_concat_adapter__on_bind_view_holder.invoke_void_obj_i32(self.0, holder.as_recycler_view_view_holder().as_jobject(), position)
 }
 
 let m_concat_adapter__on_create_view_holder : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/ConcatAdapter", b"onCreateViewHolder", b"(Landroid/view/ViewGroup;I)Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", false)

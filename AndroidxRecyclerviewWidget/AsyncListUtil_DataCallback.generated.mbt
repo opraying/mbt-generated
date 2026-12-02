@@ -63,14 +63,7 @@ let m_async_list_util_data_callback__fill_data : @JniRuntime.MemberCell = @JniRu
 /// signature: ([TT;II)V
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/AsyncListUtil.DataCallback#fillData(java.lang.Object[],%20int,%20int)>
 pub fn[T] AsyncListUtil_DataCallback::fill_data(self : AsyncListUtil_DataCallback[T], data : @JniRuntime.JObjectArray[@JavaLang.Object], start_position : Int, item_count : Int) -> Unit {
-  let args = m_async_list_util_data_callback__fill_data.borrow_args(3)
-  let held0 = data.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, start_position)
-  args.set_i32(2, item_count)
-  m_async_list_util_data_callback__fill_data.invoke_void(self.0, args)
-  m_async_list_util_data_callback__fill_data.release_args()
-  @JniRuntime.keepalive(held0)
+  m_async_list_util_data_callback__fill_data.invoke_void_obj_i32_i32(self.0, data.as_jobject(), start_position, item_count)
 }
 
 let m_async_list_util_data_callback__max_cached_tiles : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/AsyncListUtil$DataCallback", b"getMaxCachedTiles", b"()I", false)
@@ -99,13 +92,7 @@ let m_async_list_util_data_callback__recycle_data : @JniRuntime.MemberCell = @Jn
 /// signature: ([TT;I)V
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/AsyncListUtil.DataCallback#recycleData(java.lang.Object[],%20int)>
 pub fn[T] AsyncListUtil_DataCallback::recycle_data(self : AsyncListUtil_DataCallback[T], data : @JniRuntime.JObjectArray[@JavaLang.Object], item_count : Int) -> Unit {
-  let args = m_async_list_util_data_callback__recycle_data.borrow_args(2)
-  let held0 = data.as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, item_count)
-  m_async_list_util_data_callback__recycle_data.invoke_void(self.0, args)
-  m_async_list_util_data_callback__recycle_data.release_args()
-  @JniRuntime.keepalive(held0)
+  m_async_list_util_data_callback__recycle_data.invoke_void_obj_i32(self.0, data.as_jobject(), item_count)
 }
 
 let m_async_list_util_data_callback__refresh_data : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/AsyncListUtil$DataCallback", b"refreshData", b"()I", false)

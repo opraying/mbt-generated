@@ -85,15 +85,7 @@ pub fn MaterialButton_InspectionCompanion::new() -> MaterialButton_InspectionCom
 let m_material_button_inspection_companion__read_properties : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"com/google/android/material/button/MaterialButton$InspectionCompanion", b"readProperties", b"(Lcom/google/android/material/button/MaterialButton;Landroid/view/inspector/PropertyReader;)V", false)
 /// Docs: <https://developer.android.com/reference/com/google/android/material/button/MaterialButton.InspectionCompanion#readProperties(com.google.android.material.button.MaterialButton,%20android.view.inspector.PropertyReader)>
 pub fn[T0 : IsMaterialButton, T1 : @AndroidViewInspector.IsPropertyReader] MaterialButton_InspectionCompanion::read_properties(self : MaterialButton_InspectionCompanion, material_button : T0, property_reader : T1) -> Unit {
-  let args = m_material_button_inspection_companion__read_properties.borrow_args(2)
-  let held0 = material_button.as_material_button().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = property_reader.as_property_reader().as_jobject()
-  args.set_obj(1, held1)
-  m_material_button_inspection_companion__read_properties.invoke_void(self.0, args)
-  m_material_button_inspection_companion__read_properties.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  m_material_button_inspection_companion__read_properties.invoke_void_obj_obj(self.0, material_button.as_material_button().as_jobject(), property_reader.as_property_reader().as_jobject())
 }
 
 pub fn[T : @JniRuntime.JavaObject] MaterialButton_InspectionCompanion::cast(obj : T) -> MaterialButton_InspectionCompanion? {

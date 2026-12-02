@@ -70,13 +70,7 @@ let m_number_picker_on_scroll_listener__on_scroll_state_change : @JniRuntime.Mem
 /// Callback invoked while the number picker scroll state has changed.
 /// Docs: <https://developer.android.com/reference/android/widget/NumberPicker.OnScrollListener#onScrollStateChange(android.widget.NumberPicker,%20int)>
 pub fn[T : IsNumberPicker] NumberPicker_OnScrollListener::on_scroll_state_change(self : NumberPicker_OnScrollListener, view : T, scroll_state : Int) -> Unit {
-  let args = m_number_picker_on_scroll_listener__on_scroll_state_change.borrow_args(2)
-  let held0 = view.as_number_picker().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, scroll_state)
-  m_number_picker_on_scroll_listener__on_scroll_state_change.invoke_void(self.0, args)
-  m_number_picker_on_scroll_listener__on_scroll_state_change.release_args()
-  @JniRuntime.keepalive(held0)
+  m_number_picker_on_scroll_listener__on_scroll_state_change.invoke_void_obj_i32(self.0, view.as_number_picker().as_jobject(), scroll_state)
 }
 
 pub fn[T : @JniRuntime.JavaObject] NumberPicker_OnScrollListener::cast(obj : T) -> NumberPicker_OnScrollListener? {

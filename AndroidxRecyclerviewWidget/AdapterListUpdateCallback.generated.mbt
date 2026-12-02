@@ -93,31 +93,19 @@ pub fn[T : @JavaLang.IsObject] AdapterListUpdateCallback::on_changed(self : Adap
 let m_adapter_list_update_callback__on_inserted : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/AdapterListUpdateCallback", b"onInserted", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/AdapterListUpdateCallback#onInserted(int,%20int)>
 pub fn AdapterListUpdateCallback::on_inserted(self : AdapterListUpdateCallback, position : Int, count : Int) -> Unit {
-  let args = m_adapter_list_update_callback__on_inserted.borrow_args(2)
-  args.set_i32(0, position)
-  args.set_i32(1, count)
-  m_adapter_list_update_callback__on_inserted.invoke_void(self.0, args)
-  m_adapter_list_update_callback__on_inserted.release_args()
+  m_adapter_list_update_callback__on_inserted.invoke_void_i32_i32(self.0, position, count)
 }
 
 let m_adapter_list_update_callback__on_moved : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/AdapterListUpdateCallback", b"onMoved", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/AdapterListUpdateCallback#onMoved(int,%20int)>
 pub fn AdapterListUpdateCallback::on_moved(self : AdapterListUpdateCallback, from_position : Int, to_position : Int) -> Unit {
-  let args = m_adapter_list_update_callback__on_moved.borrow_args(2)
-  args.set_i32(0, from_position)
-  args.set_i32(1, to_position)
-  m_adapter_list_update_callback__on_moved.invoke_void(self.0, args)
-  m_adapter_list_update_callback__on_moved.release_args()
+  m_adapter_list_update_callback__on_moved.invoke_void_i32_i32(self.0, from_position, to_position)
 }
 
 let m_adapter_list_update_callback__on_removed : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/recyclerview/widget/AdapterListUpdateCallback", b"onRemoved", b"(II)V", false)
 /// Docs: <https://developer.android.com/reference/androidx/recyclerview/widget/AdapterListUpdateCallback#onRemoved(int,%20int)>
 pub fn AdapterListUpdateCallback::on_removed(self : AdapterListUpdateCallback, position : Int, count : Int) -> Unit {
-  let args = m_adapter_list_update_callback__on_removed.borrow_args(2)
-  args.set_i32(0, position)
-  args.set_i32(1, count)
-  m_adapter_list_update_callback__on_removed.invoke_void(self.0, args)
-  m_adapter_list_update_callback__on_removed.release_args()
+  m_adapter_list_update_callback__on_removed.invoke_void_i32_i32(self.0, position, count)
 }
 
 pub fn[T : @JniRuntime.JavaObject] AdapterListUpdateCallback::cast(obj : T) -> AdapterListUpdateCallback? {

@@ -131,13 +131,7 @@ let m_application_error_report_running_service_info__write_to_parcel : @JniRunti
 /// Save a RunningServiceInfo instance to a parcel.
 /// Docs: <https://developer.android.com/reference/android/app/ApplicationErrorReport.RunningServiceInfo#writeToParcel(android.os.Parcel,%20int)>
 pub fn[T : @AndroidOs.IsParcel] ApplicationErrorReport_RunningServiceInfo::write_to_parcel(self : ApplicationErrorReport_RunningServiceInfo, dest : T, flags : Int) -> Unit {
-  let args = m_application_error_report_running_service_info__write_to_parcel.borrow_args(2)
-  let held0 = dest.as_parcel().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, flags)
-  m_application_error_report_running_service_info__write_to_parcel.invoke_void(self.0, args)
-  m_application_error_report_running_service_info__write_to_parcel.release_args()
-  @JniRuntime.keepalive(held0)
+  m_application_error_report_running_service_info__write_to_parcel.invoke_void_obj_i32(self.0, dest.as_parcel().as_jobject(), flags)
 }
 
 pub fn[T : @JniRuntime.JavaObject] ApplicationErrorReport_RunningServiceInfo::cast(obj : T) -> ApplicationErrorReport_RunningServiceInfo? {

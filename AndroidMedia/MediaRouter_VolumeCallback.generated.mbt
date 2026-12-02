@@ -74,26 +74,14 @@ let m_media_router_volume_callback__on_volume_set_request : @JniRuntime.MemberCe
 /// Called when the volume for the route should be set to the given value
 /// Docs: <https://developer.android.com/reference/android/media/MediaRouter.VolumeCallback#onVolumeSetRequest(android.media.MediaRouter.RouteInfo,%20int)>
 pub fn[T : IsMediaRouter_RouteInfo] MediaRouter_VolumeCallback::on_volume_set_request(self : MediaRouter_VolumeCallback, info : T, volume : Int) -> Unit {
-  let args = m_media_router_volume_callback__on_volume_set_request.borrow_args(2)
-  let held0 = info.as_media_router_route_info().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, volume)
-  m_media_router_volume_callback__on_volume_set_request.invoke_void(self.0, args)
-  m_media_router_volume_callback__on_volume_set_request.release_args()
-  @JniRuntime.keepalive(held0)
+  m_media_router_volume_callback__on_volume_set_request.invoke_void_obj_i32(self.0, info.as_media_router_route_info().as_jobject(), volume)
 }
 
 let m_media_router_volume_callback__on_volume_update_request : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/media/MediaRouter$VolumeCallback", b"onVolumeUpdateRequest", b"(Landroid/media/MediaRouter$RouteInfo;I)V", false)
 /// Called when the volume for the route should be increased or decreased.
 /// Docs: <https://developer.android.com/reference/android/media/MediaRouter.VolumeCallback#onVolumeUpdateRequest(android.media.MediaRouter.RouteInfo,%20int)>
 pub fn[T : IsMediaRouter_RouteInfo] MediaRouter_VolumeCallback::on_volume_update_request(self : MediaRouter_VolumeCallback, info : T, direction : Int) -> Unit {
-  let args = m_media_router_volume_callback__on_volume_update_request.borrow_args(2)
-  let held0 = info.as_media_router_route_info().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, direction)
-  m_media_router_volume_callback__on_volume_update_request.invoke_void(self.0, args)
-  m_media_router_volume_callback__on_volume_update_request.release_args()
-  @JniRuntime.keepalive(held0)
+  m_media_router_volume_callback__on_volume_update_request.invoke_void_obj_i32(self.0, info.as_media_router_route_info().as_jobject(), direction)
 }
 
 pub fn[T : @JniRuntime.JavaObject] MediaRouter_VolumeCallback::cast(obj : T) -> MediaRouter_VolumeCallback? {

@@ -119,15 +119,7 @@ let m_alert_dialog_builder__set_adapter : @JniRuntime.MemberCell = @JniRuntime.M
 /// Set a list of items, which are supplied by the given `ListAdapter`, to be displayed in the dialog as the content, you will be notified of the selected item via the supplied listener.
 /// Docs: <https://developer.android.com/reference/android/app/AlertDialog.Builder#setAdapter(android.widget.ListAdapter,%20android.content.DialogInterface.OnClickListener)>
 pub fn[T0 : @AndroidWidget.IsListAdapter, T1 : @AndroidContent.IsDialogInterface_OnClickListener] AlertDialog_Builder::set_adapter(self : AlertDialog_Builder, adapter : T0, listener : T1) -> AlertDialog_Builder {
-  let args = m_alert_dialog_builder__set_adapter.borrow_args(2)
-  let held0 = adapter.as_list_adapter().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = listener.as_dialog_interface_on_click_listener().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_alert_dialog_builder__set_adapter.invoke_obj(self.0, args)
-  m_alert_dialog_builder__set_adapter.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_alert_dialog_builder__set_adapter.invoke_obj_obj_obj(self.0, adapter.as_list_adapter().as_jobject(), listener.as_dialog_interface_on_click_listener().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -255,15 +247,7 @@ let m_alert_dialog_builder__set_items : @JniRuntime.MemberCell = @JniRuntime.Mem
 /// Set a list of items to be displayed in the dialog as the content, you will be notified of the selected item via the supplied listener.
 /// Docs: <https://developer.android.com/reference/android/app/AlertDialog.Builder#setItems(java.lang.CharSequence[],%20android.content.DialogInterface.OnClickListener)>
 pub fn[T : @AndroidContent.IsDialogInterface_OnClickListener] AlertDialog_Builder::set_items(self : AlertDialog_Builder, items : @JniRuntime.JObjectArray[@JavaLang.CharSequence], listener : T) -> AlertDialog_Builder {
-  let args = m_alert_dialog_builder__set_items.borrow_args(2)
-  let held0 = items.as_jobject()
-  args.set_obj(0, held0)
-  let held1 = listener.as_dialog_interface_on_click_listener().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_alert_dialog_builder__set_items.invoke_obj(self.0, args)
-  m_alert_dialog_builder__set_items.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_alert_dialog_builder__set_items.invoke_obj_obj_obj(self.0, items.as_jobject(), listener.as_dialog_interface_on_click_listener().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -277,13 +261,7 @@ let m_alert_dialog_builder__set_items_int_on_click_listener : @JniRuntime.Member
 /// Set a list of items to be displayed in the dialog as the content, you will be notified of the selected item via the supplied listener.
 /// Docs: <https://developer.android.com/reference/android/app/AlertDialog.Builder#setItems(int,%20android.content.DialogInterface.OnClickListener)>
 pub fn[T : @AndroidContent.IsDialogInterface_OnClickListener] AlertDialog_Builder::set_items_int_on_click_listener(self : AlertDialog_Builder, items_id : Int, listener : T) -> AlertDialog_Builder {
-  let args = m_alert_dialog_builder__set_items_int_on_click_listener.borrow_args(2)
-  args.set_i32(0, items_id)
-  let held1 = listener.as_dialog_interface_on_click_listener().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_alert_dialog_builder__set_items_int_on_click_listener.invoke_obj(self.0, args)
-  m_alert_dialog_builder__set_items_int_on_click_listener.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_alert_dialog_builder__set_items_int_on_click_listener.invoke_obj_i32_obj(self.0, items_id, listener.as_dialog_interface_on_click_listener().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -398,15 +376,7 @@ let m_alert_dialog_builder__set_negative_button : @JniRuntime.MemberCell = @JniR
 /// Set a listener to be invoked when the negative button of the dialog is pressed.
 /// Docs: <https://developer.android.com/reference/android/app/AlertDialog.Builder#setNegativeButton(java.lang.CharSequence,%20android.content.DialogInterface.OnClickListener)>
 pub fn[T0 : @JavaLang.ToCharSequence, T1 : @AndroidContent.IsDialogInterface_OnClickListener] AlertDialog_Builder::set_negative_button(self : AlertDialog_Builder, text : T0, listener : T1) -> AlertDialog_Builder {
-  let args = m_alert_dialog_builder__set_negative_button.borrow_args(2)
-  let held0 = text.to_char_sequence()
-  args.set_obj(0, held0)
-  let held1 = listener.as_dialog_interface_on_click_listener().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_alert_dialog_builder__set_negative_button.invoke_obj(self.0, args)
-  m_alert_dialog_builder__set_negative_button.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_alert_dialog_builder__set_negative_button.invoke_obj_obj_obj(self.0, text.to_char_sequence(), listener.as_dialog_interface_on_click_listener().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -420,13 +390,7 @@ let m_alert_dialog_builder__set_negative_button_int_on_click_listener : @JniRunt
 /// Set a listener to be invoked when the negative button of the dialog is pressed.
 /// Docs: <https://developer.android.com/reference/android/app/AlertDialog.Builder#setNegativeButton(int,%20android.content.DialogInterface.OnClickListener)>
 pub fn[T : @AndroidContent.IsDialogInterface_OnClickListener] AlertDialog_Builder::set_negative_button_int_on_click_listener(self : AlertDialog_Builder, text_id : Int, listener : T) -> AlertDialog_Builder {
-  let args = m_alert_dialog_builder__set_negative_button_int_on_click_listener.borrow_args(2)
-  args.set_i32(0, text_id)
-  let held1 = listener.as_dialog_interface_on_click_listener().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_alert_dialog_builder__set_negative_button_int_on_click_listener.invoke_obj(self.0, args)
-  m_alert_dialog_builder__set_negative_button_int_on_click_listener.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_alert_dialog_builder__set_negative_button_int_on_click_listener.invoke_obj_i32_obj(self.0, text_id, listener.as_dialog_interface_on_click_listener().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -440,15 +404,7 @@ let m_alert_dialog_builder__set_neutral_button : @JniRuntime.MemberCell = @JniRu
 /// Set a listener to be invoked when the neutral button of the dialog is pressed.
 /// Docs: <https://developer.android.com/reference/android/app/AlertDialog.Builder#setNeutralButton(java.lang.CharSequence,%20android.content.DialogInterface.OnClickListener)>
 pub fn[T0 : @JavaLang.ToCharSequence, T1 : @AndroidContent.IsDialogInterface_OnClickListener] AlertDialog_Builder::set_neutral_button(self : AlertDialog_Builder, text : T0, listener : T1) -> AlertDialog_Builder {
-  let args = m_alert_dialog_builder__set_neutral_button.borrow_args(2)
-  let held0 = text.to_char_sequence()
-  args.set_obj(0, held0)
-  let held1 = listener.as_dialog_interface_on_click_listener().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_alert_dialog_builder__set_neutral_button.invoke_obj(self.0, args)
-  m_alert_dialog_builder__set_neutral_button.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_alert_dialog_builder__set_neutral_button.invoke_obj_obj_obj(self.0, text.to_char_sequence(), listener.as_dialog_interface_on_click_listener().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -462,13 +418,7 @@ let m_alert_dialog_builder__set_neutral_button_int_on_click_listener : @JniRunti
 /// Set a listener to be invoked when the neutral button of the dialog is pressed.
 /// Docs: <https://developer.android.com/reference/android/app/AlertDialog.Builder#setNeutralButton(int,%20android.content.DialogInterface.OnClickListener)>
 pub fn[T : @AndroidContent.IsDialogInterface_OnClickListener] AlertDialog_Builder::set_neutral_button_int_on_click_listener(self : AlertDialog_Builder, text_id : Int, listener : T) -> AlertDialog_Builder {
-  let args = m_alert_dialog_builder__set_neutral_button_int_on_click_listener.borrow_args(2)
-  args.set_i32(0, text_id)
-  let held1 = listener.as_dialog_interface_on_click_listener().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_alert_dialog_builder__set_neutral_button_int_on_click_listener.invoke_obj(self.0, args)
-  m_alert_dialog_builder__set_neutral_button_int_on_click_listener.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_alert_dialog_builder__set_neutral_button_int_on_click_listener.invoke_obj_i32_obj(self.0, text_id, listener.as_dialog_interface_on_click_listener().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -538,15 +488,7 @@ let m_alert_dialog_builder__set_positive_button : @JniRuntime.MemberCell = @JniR
 /// Set a listener to be invoked when the positive button of the dialog is pressed.
 /// Docs: <https://developer.android.com/reference/android/app/AlertDialog.Builder#setPositiveButton(java.lang.CharSequence,%20android.content.DialogInterface.OnClickListener)>
 pub fn[T0 : @JavaLang.ToCharSequence, T1 : @AndroidContent.IsDialogInterface_OnClickListener] AlertDialog_Builder::set_positive_button(self : AlertDialog_Builder, text : T0, listener : T1) -> AlertDialog_Builder {
-  let args = m_alert_dialog_builder__set_positive_button.borrow_args(2)
-  let held0 = text.to_char_sequence()
-  args.set_obj(0, held0)
-  let held1 = listener.as_dialog_interface_on_click_listener().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_alert_dialog_builder__set_positive_button.invoke_obj(self.0, args)
-  m_alert_dialog_builder__set_positive_button.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_alert_dialog_builder__set_positive_button.invoke_obj_obj_obj(self.0, text.to_char_sequence(), listener.as_dialog_interface_on_click_listener().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()
@@ -560,13 +502,7 @@ let m_alert_dialog_builder__set_positive_button_int_on_click_listener : @JniRunt
 /// Set a listener to be invoked when the positive button of the dialog is pressed.
 /// Docs: <https://developer.android.com/reference/android/app/AlertDialog.Builder#setPositiveButton(int,%20android.content.DialogInterface.OnClickListener)>
 pub fn[T : @AndroidContent.IsDialogInterface_OnClickListener] AlertDialog_Builder::set_positive_button_int_on_click_listener(self : AlertDialog_Builder, text_id : Int, listener : T) -> AlertDialog_Builder {
-  let args = m_alert_dialog_builder__set_positive_button_int_on_click_listener.borrow_args(2)
-  args.set_i32(0, text_id)
-  let held1 = listener.as_dialog_interface_on_click_listener().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_alert_dialog_builder__set_positive_button_int_on_click_listener.invoke_obj(self.0, args)
-  m_alert_dialog_builder__set_positive_button_int_on_click_listener.release_args()
-  @JniRuntime.keepalive(held1)
+  let value = m_alert_dialog_builder__set_positive_button_int_on_click_listener.invoke_obj_i32_obj(self.0, text_id, listener.as_dialog_interface_on_click_listener().as_jobject())
   match value {
     None => {
       @JniRuntime.abort_null()

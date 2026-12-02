@@ -71,15 +71,7 @@ let m_secret_key_factory_spi__engine_get_key_spec : @JniRuntime.MemberCell = @Jn
 /// signature: (Ljavax/crypto/SecretKey;Ljava/lang/Class<*>;)Ljava/security/spec/KeySpec;
 /// Docs: <https://developer.android.com/reference/javax/crypto/SecretKeyFactorySpi#engineGetKeySpec(javax.crypto.SecretKey,%20java.lang.Class)>
 pub fn[T0 : IsSecretKey, T1 : @JavaLang.IsClass] SecretKeyFactorySpi::engine_get_key_spec(self : SecretKeyFactorySpi, arg0 : T0, arg1 : T1) -> @JavaSecuritySpec.KeySpec? raise @JniRuntime.JniError {
-  let args = m_secret_key_factory_spi__engine_get_key_spec.borrow_args(2)
-  let held0 = arg0.as_secret_key().as_jobject()
-  args.set_obj(0, held0)
-  let held1 = arg1.as_class().as_jobject()
-  args.set_obj(1, held1)
-  let value = m_secret_key_factory_spi__engine_get_key_spec.invoke_obj(self.0, args)
-  m_secret_key_factory_spi__engine_get_key_spec.release_args()
-  @JniRuntime.keepalive(held0)
-  @JniRuntime.keepalive(held1)
+  let value = m_secret_key_factory_spi__engine_get_key_spec.invoke_obj_obj_obj(self.0, arg0.as_secret_key().as_jobject(), arg1.as_class().as_jobject())
   @JniRuntime.check_jni()
   match value {
     None => None

@@ -61,13 +61,7 @@ let m_text_input_layout_on_end_icon_changed_listener__on_end_icon_changed : @Jni
 /// Called when the end icon changes.
 /// Docs: <https://developer.android.com/reference/com/google/android/material/textfield/TextInputLayout.OnEndIconChangedListener#onEndIconChanged(com.google.android.material.textfield.TextInputLayout,%20int)>
 pub fn[T : IsTextInputLayout] TextInputLayout_OnEndIconChangedListener::on_end_icon_changed(self : TextInputLayout_OnEndIconChangedListener, text_input_layout : T, previous_icon : Int) -> Unit {
-  let args = m_text_input_layout_on_end_icon_changed_listener__on_end_icon_changed.borrow_args(2)
-  let held0 = text_input_layout.as_text_input_layout().as_jobject()
-  args.set_obj(0, held0)
-  args.set_i32(1, previous_icon)
-  m_text_input_layout_on_end_icon_changed_listener__on_end_icon_changed.invoke_void(self.0, args)
-  m_text_input_layout_on_end_icon_changed_listener__on_end_icon_changed.release_args()
-  @JniRuntime.keepalive(held0)
+  m_text_input_layout_on_end_icon_changed_listener__on_end_icon_changed.invoke_void_obj_i32(self.0, text_input_layout.as_text_input_layout().as_jobject(), previous_icon)
 }
 
 pub fn[T : @JniRuntime.JavaObject] TextInputLayout_OnEndIconChangedListener::cast(obj : T) -> TextInputLayout_OnEndIconChangedListener? {
