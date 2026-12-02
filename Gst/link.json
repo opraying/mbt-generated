@@ -1,0 +1,5 @@
+{
+  "package": "Gst",
+  "pkg_config": ["gstreamer-1.0"],
+  "soname": "libgstreamer-1.0.so.0"
+}

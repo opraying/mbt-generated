@@ -1,0 +1,5 @@
+{
+  "package": "Cairo",
+  "pkg_config": ["cairo", "cairo-gobject"],
+  "soname": "libcairo.so.2"
+}

@@ -1,0 +1,5 @@
+{
+  "package": "Graphene",
+  "pkg_config": ["graphene-gobject-1.0"],
+  "soname": "libgraphene-1.0.so.0"
+}

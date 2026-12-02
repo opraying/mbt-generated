@@ -1,0 +1,5 @@
+{
+  "package": "GstAudio",
+  "pkg_config": ["gstreamer-audio-1.0"],
+  "soname": "libgstaudio-1.0.so.0"
+}

@@ -1,0 +1,5 @@
+{
+  "package": "Notify",
+  "pkg_config": ["libnotify"],
+  "soname": "libnotify.so.4"
+}

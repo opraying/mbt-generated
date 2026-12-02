@@ -1,0 +1,5 @@
+{
+  "package": "GdkPixbuf",
+  "pkg_config": ["gdk-pixbuf-2.0"],
+  "soname": "libgdk_pixbuf-2.0.so.0"
+}

@@ -1,0 +1,5 @@
+{
+  "package": "Rsvg",
+  "pkg_config": ["librsvg-2.0"],
+  "soname": "librsvg-2.so.2"
+}

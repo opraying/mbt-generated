@@ -1,0 +1,5 @@
+{
+  "package": "JavaScriptCore",
+  "pkg_config": ["javascriptcoregtk-6.0"],
+  "soname": "libjavascriptcoregtk-6.0.so.1"
+}

@@ -1,0 +1,5 @@
+{
+  "package": "GstVideo",
+  "pkg_config": ["gstreamer-video-1.0"],
+  "soname": "libgstvideo-1.0.so.0"
+}

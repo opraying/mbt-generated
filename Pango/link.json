@@ -1,0 +1,5 @@
+{
+  "package": "Pango",
+  "pkg_config": ["pango"],
+  "soname": "libpango-1.0.so.0"
+}

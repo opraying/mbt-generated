@@ -1,0 +1,5 @@
+{
+  "package": "WebKit",
+  "pkg_config": [],
+  "lazy_soname": "libwebkitgtk-6.0.so.4"
+}

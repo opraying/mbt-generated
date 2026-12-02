@@ -1,0 +1,5 @@
+{
+  "package": "GtkSource",
+  "pkg_config": ["gtksourceview-5"],
+  "soname": "libgtksourceview-5.so.0"
+}

@@ -1,0 +1,5 @@
+{
+  "package": "GstApp",
+  "pkg_config": ["gstreamer-app-1.0"],
+  "soname": "libgstapp-1.0.so.0"
+}

@@ -1,0 +1,5 @@
+{
+  "package": "GObject",
+  "pkg_config": ["gobject-2.0"],
+  "soname": "libgobject-2.0.so.0"
+}

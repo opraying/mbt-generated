@@ -1,0 +1,5 @@
+{
+  "package": "GdkWayland",
+  "pkg_config": ["gtk4-wayland"],
+  "soname": "libgtk-4.so.1"
+}

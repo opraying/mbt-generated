@@ -1,0 +1,5 @@
+{
+  "package": "GLib",
+  "pkg_config": ["glib-2.0"],
+  "soname": "libglib-2.0.so.0"
+}

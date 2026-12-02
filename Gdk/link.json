@@ -1,0 +1,5 @@
+{
+  "package": "Gdk",
+  "pkg_config": ["gtk4"],
+  "soname": "libgtk-4.so.1"
+}

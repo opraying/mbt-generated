@@ -1,0 +1,5 @@
+{
+  "package": "PangoCairo",
+  "pkg_config": ["pangocairo"],
+  "soname": "libpangocairo-1.0.so.0"
+}

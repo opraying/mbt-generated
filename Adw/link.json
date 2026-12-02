@@ -1,0 +1,5 @@
+{
+  "package": "Adw",
+  "pkg_config": ["libadwaita-1"],
+  "soname": "libadwaita-1.so.0"
+}

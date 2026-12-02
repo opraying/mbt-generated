@@ -1,0 +1,5 @@
+{
+  "package": "Soup",
+  "pkg_config": ["libsoup-3.0"],
+  "soname": "libsoup-3.0.so.0"
+}
