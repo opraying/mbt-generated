@@ -202,6 +202,11 @@ pub fn ds_deregister_dns_host_records(dns_host_name : String, server_name? : Str
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(domains, domain_count)
+extern "C" fn ds_enumerate_domain_trusts_out_ffi(server_name : UInt64, flags : UInt32, domains : FixedArray[Byte], domain_count : FixedArray[Byte]) -> UInt32 = "DsEnumerateDomainTrustsW"
+
+///|
 /// `DsEnumerateDomainTrustsW` (`NETAPI32.dll`), idiomatic form of the raw `ds_enumerate_domain_trusts_w`.
 /// Obtains domain trust data for a specified domain. (Unicode)
 /// Returns `(return value, [Out] values…)`.
@@ -211,10 +216,10 @@ pub fn ds_deregister_dns_host_records(dns_host_name : String, server_name? : Str
 pub fn ds_enumerate_domain_trusts(server_name? : String, flags? : UInt32 = 0U) -> (UInt32, UInt64, UInt32) {
   let server_name_w = server_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(server_name_w)
-  let domains_out = Bytes::make(8, b'\x00')
-  let domain_count_out = Bytes::make(8, b'\x00')
-  let r = ds_enumerate_domain_trusts_w(@Win32Runtime.wide_cstr_ptr_opt(server_name_w), flags, domains_out, domain_count_out)
-  (r, @Win32Runtime.read_u64_le(domains_out, 0), @Win32Runtime.read_u32_le(domain_count_out, 0))
+  let domains_out = FixedArray::make(8, b'\x00')
+  let domain_count_out = FixedArray::make(8, b'\x00')
+  let r = ds_enumerate_domain_trusts_out_ffi(@Win32Runtime.wide_cstr_ptr_opt(server_name_w), flags, domains_out, domain_count_out)
+  (r, @Win32Runtime.read_u64_le_fixed(domains_out, 0), @Win32Runtime.read_u32_le_fixed(domain_count_out, 0))
 }
 
 ///|
@@ -224,6 +229,11 @@ pub fn ds_enumerate_domain_trusts(server_name? : String, flags? : UInt32 = 0U) -
   ignore(flags)
   (0U, 0UL, 0U)
 }
+
+///|
+#cfg(platform="windows")
+#borrow(domain_controller_info)
+extern "C" fn ds_get_dc_name_out_ffi(computer_name : UInt64, domain_name : UInt64, domain_guid : UInt64, site_name : UInt64, flags : UInt32, domain_controller_info : FixedArray[Byte]) -> UInt32 = "DsGetDcNameW"
 
 ///|
 /// `DsGetDcNameW` (`NETAPI32.dll`), idiomatic form of the raw `ds_get_dc_name_w`.
@@ -239,9 +249,9 @@ pub fn ds_get_dc_name(computer_name? : String, domain_name? : String, domain_gui
   defer @Win32Runtime.keep_alive_opt(domain_name_w)
   let site_name_w = site_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(site_name_w)
-  let domain_controller_info_out = Bytes::make(8, b'\x00')
-  let r = ds_get_dc_name_w(@Win32Runtime.wide_cstr_ptr_opt(computer_name_w), @Win32Runtime.wide_cstr_ptr_opt(domain_name_w), domain_guid, @Win32Runtime.wide_cstr_ptr_opt(site_name_w), flags, domain_controller_info_out)
-  (r, @Win32Runtime.read_u64_le(domain_controller_info_out, 0))
+  let domain_controller_info_out = FixedArray::make(8, b'\x00')
+  let r = ds_get_dc_name_out_ffi(@Win32Runtime.wide_cstr_ptr_opt(computer_name_w), @Win32Runtime.wide_cstr_ptr_opt(domain_name_w), domain_guid, @Win32Runtime.wide_cstr_ptr_opt(site_name_w), flags, domain_controller_info_out)
+  (r, @Win32Runtime.read_u64_le_fixed(domain_controller_info_out, 0))
 }
 
 ///|
@@ -254,6 +264,11 @@ pub fn ds_get_dc_name(computer_name? : String, domain_name? : String, domain_gui
   ignore(flags)
   (0U, 0UL)
 }
+
+///|
+#cfg(platform="windows")
+#borrow(ret_get_dc_context)
+extern "C" fn ds_get_dc_open_out_ffi(dns_name : UInt64, option_flags : UInt32, site_name : UInt64, domain_guid : UInt64, dns_forest_name : UInt64, dc_flags : UInt32, ret_get_dc_context : FixedArray[Byte]) -> UInt32 = "DsGetDcOpenW"
 
 ///|
 /// `DsGetDcOpenW` (`NETAPI32.dll`), idiomatic form of the raw `ds_get_dc_open_w`.
@@ -269,9 +284,9 @@ pub fn ds_get_dc_open(dns_name : String, option_flags? : UInt32 = 0U, site_name?
   defer @Win32Runtime.keep_alive_opt(site_name_w)
   let dns_forest_name_w = dns_forest_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(dns_forest_name_w)
-  let ret_get_dc_context_out = Bytes::make(8, b'\x00')
-  let r = ds_get_dc_open_w(@Win32Runtime.wide_cstr_ptr(dns_name_w), option_flags, @Win32Runtime.wide_cstr_ptr_opt(site_name_w), domain_guid, @Win32Runtime.wide_cstr_ptr_opt(dns_forest_name_w), dc_flags, ret_get_dc_context_out)
-  (r, @Win32Runtime.read_u64_le(ret_get_dc_context_out, 0))
+  let ret_get_dc_context_out = FixedArray::make(8, b'\x00')
+  let r = ds_get_dc_open_out_ffi(@Win32Runtime.wide_cstr_ptr(dns_name_w), option_flags, @Win32Runtime.wide_cstr_ptr_opt(site_name_w), domain_guid, @Win32Runtime.wide_cstr_ptr_opt(dns_forest_name_w), dc_flags, ret_get_dc_context_out)
+  (r, @Win32Runtime.read_u64_le_fixed(ret_get_dc_context_out, 0))
 }
 
 ///|
@@ -287,6 +302,11 @@ pub fn ds_get_dc_open(dns_name : String, option_flags? : UInt32 = 0U, site_name?
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(entry_count, site_names)
+extern "C" fn ds_get_dc_site_coverage_out_ffi(server_name : UInt64, entry_count : FixedArray[Byte], site_names : FixedArray[Byte]) -> UInt32 = "DsGetDcSiteCoverageW"
+
+///|
 /// `DsGetDcSiteCoverageW` (`NETAPI32.dll`), idiomatic form of the raw `ds_get_dc_site_coverage_w`.
 /// The DsGetDcSiteCoverage function returns the site names of all sites covered by a domain controller. (Unicode)
 /// Returns `(return value, [Out] values…)`.
@@ -296,10 +316,10 @@ pub fn ds_get_dc_open(dns_name : String, option_flags? : UInt32 = 0U, site_name?
 pub fn ds_get_dc_site_coverage(server_name? : String) -> (UInt32, UInt32, UInt64) {
   let server_name_w = server_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(server_name_w)
-  let entry_count_out = Bytes::make(8, b'\x00')
-  let site_names_out = Bytes::make(8, b'\x00')
-  let r = ds_get_dc_site_coverage_w(@Win32Runtime.wide_cstr_ptr_opt(server_name_w), entry_count_out, site_names_out)
-  (r, @Win32Runtime.read_u32_le(entry_count_out, 0), @Win32Runtime.read_u64_le(site_names_out, 0))
+  let entry_count_out = FixedArray::make(8, b'\x00')
+  let site_names_out = FixedArray::make(8, b'\x00')
+  let r = ds_get_dc_site_coverage_out_ffi(@Win32Runtime.wide_cstr_ptr_opt(server_name_w), entry_count_out, site_names_out)
+  (r, @Win32Runtime.read_u32_le_fixed(entry_count_out, 0), @Win32Runtime.read_u64_le_fixed(site_names_out, 0))
 }
 
 ///|
@@ -308,6 +328,11 @@ pub fn ds_get_dc_site_coverage(server_name? : String) -> (UInt32, UInt32, UInt64
   ignore(server_name)
   (0U, 0U, 0UL)
 }
+
+///|
+#cfg(platform="windows")
+#borrow(site_name)
+extern "C" fn ds_get_site_name_out_ffi(computer_name : UInt64, site_name : FixedArray[Byte]) -> UInt32 = "DsGetSiteNameW"
 
 ///|
 /// `DsGetSiteNameW` (`NETAPI32.dll`), idiomatic form of the raw `ds_get_site_name_w`.
@@ -319,9 +344,9 @@ pub fn ds_get_dc_site_coverage(server_name? : String) -> (UInt32, UInt32, UInt64
 pub fn ds_get_site_name(computer_name? : String) -> (UInt32, UInt64) {
   let computer_name_w = computer_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(computer_name_w)
-  let site_name_out = Bytes::make(8, b'\x00')
-  let r = ds_get_site_name_w(@Win32Runtime.wide_cstr_ptr_opt(computer_name_w), site_name_out)
-  (r, @Win32Runtime.read_u64_le(site_name_out, 0))
+  let site_name_out = FixedArray::make(8, b'\x00')
+  let r = ds_get_site_name_out_ffi(@Win32Runtime.wide_cstr_ptr_opt(computer_name_w), site_name_out)
+  (r, @Win32Runtime.read_u64_le_fixed(site_name_out, 0))
 }
 
 ///|

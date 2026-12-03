@@ -135,6 +135,11 @@ pub fn audit_set_global_sacl(object_type_name : String, acl? : UInt64 = 0UL) -> 
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(lsa_handle)
+extern "C" fn lsa_connect_untrusted_out_ffi(lsa_handle : FixedArray[Byte]) -> Int32 = "LsaConnectUntrusted"
+
+///|
 /// `LsaConnectUntrusted` (`SECUR32.dll`), idiomatic form of the raw `lsa_connect_untrusted_sys`.
 /// Establishes an untrusted connection to the LSA server.
 /// Raises `Win32Failure::HResultError(HRESULT_FROM_NT(status))` when `!NT_SUCCESS(status)`.
@@ -143,9 +148,9 @@ pub fn audit_set_global_sacl(object_type_name : String, acl? : UInt64 = 0UL) -> 
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-lsaconnectuntrusted>
 #cfg(platform="windows")
 pub fn lsa_connect_untrusted() -> UInt64 raise @Win32Runtime.Win32Failure {
-  let lsa_handle_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_ntstatus(lsa_connect_untrusted_sys(lsa_handle_out))
-  @Win32Runtime.read_u64_le(lsa_handle_out, 0)
+  let lsa_handle_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_ntstatus(lsa_connect_untrusted_out_ffi(lsa_handle_out))
+  @Win32Runtime.read_u64_le_fixed(lsa_handle_out, 0)
 }
 
 ///|
@@ -174,6 +179,11 @@ pub fn lsa_deregister_logon_process(lsa_handle : @Win32Runtime.OwnedHandle) -> U
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(logon_session_count, logon_session_list)
+extern "C" fn lsa_enumerate_logon_sessions_out_ffi(logon_session_count : FixedArray[Byte], logon_session_list : FixedArray[Byte]) -> Int32 = "LsaEnumerateLogonSessions"
+
+///|
 /// `LsaEnumerateLogonSessions` (`SECUR32.dll`), idiomatic form of the raw `lsa_enumerate_logon_sessions_sys`.
 /// Retrieves the set of existing logon session identifiers (LUIDs) and the number of sessions.
 /// Raises `Win32Failure::HResultError(HRESULT_FROM_NT(status))` when `!NT_SUCCESS(status)`.
@@ -182,10 +192,10 @@ pub fn lsa_deregister_logon_process(lsa_handle : @Win32Runtime.OwnedHandle) -> U
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-lsaenumeratelogonsessions>
 #cfg(platform="windows")
 pub fn lsa_enumerate_logon_sessions() -> (UInt32, UInt64) raise @Win32Runtime.Win32Failure {
-  let logon_session_count_out = Bytes::make(8, b'\x00')
-  let logon_session_list_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_ntstatus(lsa_enumerate_logon_sessions_sys(logon_session_count_out, logon_session_list_out))
-  (@Win32Runtime.read_u32_le(logon_session_count_out, 0), @Win32Runtime.read_u64_le(logon_session_list_out, 0))
+  let logon_session_count_out = FixedArray::make(8, b'\x00')
+  let logon_session_list_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_ntstatus(lsa_enumerate_logon_sessions_out_ffi(logon_session_count_out, logon_session_list_out))
+  (@Win32Runtime.read_u32_le_fixed(logon_session_count_out, 0), @Win32Runtime.read_u64_le_fixed(logon_session_list_out, 0))
 }
 
 ///|

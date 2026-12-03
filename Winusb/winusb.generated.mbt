@@ -306,6 +306,11 @@ pub fn win_usb_flush_pipe(interface_handle : UInt64, pipe_id : Byte) -> Unit rai
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(associated_interface_handle)
+extern "C" fn win_usb_get_associated_interface_out_ffi(interface_handle : UInt64, associated_interface_index : Byte, associated_interface_handle : FixedArray[Byte]) -> Int32 = "WinUsb_GetAssociatedInterface"
+
+///|
 /// `WinUsb_GetAssociatedInterface` (`WINUSB.dll`), idiomatic form of the raw `win_usb_get_associated_interface_sys`.
 /// The WinUsb_GetAssociatedInterface function retrieves a handle for an associated interface. This is a synchronous operation.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -314,9 +319,9 @@ pub fn win_usb_flush_pipe(interface_handle : UInt64, pipe_id : Byte) -> Unit rai
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_getassociatedinterface>
 #cfg(platform="windows")
 pub fn win_usb_get_associated_interface(interface_handle : UInt64, associated_interface_index : Byte) -> UInt64 raise @Win32Runtime.Win32Failure {
-  let associated_interface_handle_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(win_usb_get_associated_interface_sys(interface_handle, associated_interface_index, associated_interface_handle_out))
-  @Win32Runtime.read_u64_le(associated_interface_handle_out, 0)
+  let associated_interface_handle_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(win_usb_get_associated_interface_out_ffi(interface_handle, associated_interface_index, associated_interface_handle_out))
+  @Win32Runtime.read_u64_le_fixed(associated_interface_handle_out, 0)
 }
 
 ///|
@@ -328,6 +333,11 @@ pub fn win_usb_get_associated_interface(interface_handle : UInt64, associated_in
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(length_transferred)
+extern "C" fn win_usb_get_descriptor_out_ffi(interface_handle : UInt64, descriptor_type : Byte, index : Byte, language_id : UInt16, buffer : UInt64, buffer_length : UInt32, length_transferred : FixedArray[Byte]) -> Int32 = "WinUsb_GetDescriptor"
+
+///|
 /// `WinUsb_GetDescriptor` (`WINUSB.dll`), idiomatic form of the raw `win_usb_get_descriptor_sys`.
 /// The WinUsb_GetDescriptor function returns the requested descriptor. This is a synchronous operation.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -337,9 +347,9 @@ pub fn win_usb_get_associated_interface(interface_handle : UInt64, associated_in
 #cfg(platform="windows")
 pub fn win_usb_get_descriptor(interface_handle : UInt64, descriptor_type : Byte, index : Byte, language_id : UInt16, buffer_length : UInt32, buffer? : FixedArray[Byte]) -> UInt32 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_fixed_opt(buffer)
-  let length_transferred_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(win_usb_get_descriptor_sys(interface_handle, descriptor_type, index, language_id, @Win32Runtime.fixed_bytes_ptr_opt(buffer), buffer_length, length_transferred_out))
-  @Win32Runtime.read_u32_le(length_transferred_out, 0)
+  let length_transferred_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(win_usb_get_descriptor_out_ffi(interface_handle, descriptor_type, index, language_id, @Win32Runtime.fixed_bytes_ptr_opt(buffer), buffer_length, length_transferred_out))
+  @Win32Runtime.read_u32_le_fixed(length_transferred_out, 0)
 }
 
 ///|
@@ -378,6 +388,11 @@ pub fn win_usb_get_pipe_policy(interface_handle : UInt64, pipe_id : Byte, policy
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(interface_handle)
+extern "C" fn win_usb_initialize_out_ffi(device_handle : UInt64, interface_handle : FixedArray[Byte]) -> Int32 = "WinUsb_Initialize"
+
+///|
 /// `WinUsb_Initialize` (`WINUSB.dll`), idiomatic form of the raw `win_usb_initialize_sys`.
 /// The WinUsb_Initialize function creates a WinUSB handle for the device specified by a file handle.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -387,9 +402,9 @@ pub fn win_usb_get_pipe_policy(interface_handle : UInt64, pipe_id : Byte, policy
 #cfg(platform="windows")
 pub fn win_usb_initialize(device_handle : @Win32Runtime.OwnedHandle) -> UInt64 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(device_handle)
-  let interface_handle_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(win_usb_initialize_sys(device_handle.raw(), interface_handle_out))
-  @Win32Runtime.read_u64_le(interface_handle_out, 0)
+  let interface_handle_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(win_usb_initialize_out_ffi(device_handle.raw(), interface_handle_out))
+  @Win32Runtime.read_u64_le_fixed(interface_handle_out, 0)
 }
 
 ///|

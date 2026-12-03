@@ -204,6 +204,11 @@ pub fn get_file_version_info_ex(filename : String, len : UInt32, data : FixedArr
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(lpdw_handle)
+extern "C" fn get_file_version_info_size_ex_out_ffi(dw_flags : UInt32, lpwstr_filename : UInt64, lpdw_handle : FixedArray[Byte]) -> UInt32 = "GetFileVersionInfoSizeExW"
+
+///|
 /// `GetFileVersionInfoSizeExW` (`VERSION.dll`), idiomatic form of the raw `get_file_version_info_size_ex_w`.
 /// Determines whether the operating system can retrieve version information for a specified file. If version information is available, GetFileVersionInfoSizeEx returns the size, in bytes, of that information. (Unicode)
 /// Returns `(return value, [Out] values…)`.
@@ -213,9 +218,9 @@ pub fn get_file_version_info_ex(filename : String, len : UInt32, data : FixedArr
 pub fn get_file_version_info_size_ex(filename : String, flags? : UInt32 = 0U) -> (UInt32, UInt32) {
   let filename_w = @Win32Runtime.to_wide_cstr(filename)
   defer @Win32Runtime.keep_alive(filename_w)
-  let lpdw_handle_out = Bytes::make(8, b'\x00')
-  let r = get_file_version_info_size_ex_w(flags, @Win32Runtime.wide_cstr_ptr(filename_w), lpdw_handle_out)
-  (r, @Win32Runtime.read_u32_le(lpdw_handle_out, 0))
+  let lpdw_handle_out = FixedArray::make(8, b'\x00')
+  let r = get_file_version_info_size_ex_out_ffi(flags, @Win32Runtime.wide_cstr_ptr(filename_w), lpdw_handle_out)
+  (r, @Win32Runtime.read_u32_le_fixed(lpdw_handle_out, 0))
 }
 
 ///|
@@ -273,6 +278,11 @@ pub fn get_file_version_info(lptstr_filename : String, len : UInt32, data : Fixe
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(lplp_buffer, pu_len)
+extern "C" fn ver_query_value_out_ffi(p_block : UInt64, lp_sub_block : UInt64, lplp_buffer : FixedArray[Byte], pu_len : FixedArray[Byte]) -> Int32 = "VerQueryValueW"
+
+///|
 /// `VerQueryValueW` (`VERSION.dll`), idiomatic form of the raw `ver_query_value_w`.
 /// Retrieves specified version information from the specified version-information resource. (Unicode)
 /// Returns the `[Out]` values when the call returns `TRUE`, else `None`.
@@ -282,10 +292,10 @@ pub fn get_file_version_info(lptstr_filename : String, len : UInt32, data : Fixe
 pub fn ver_query_value(block : UInt64, sub_block : String) -> (UInt64, UInt32)? {
   let sub_block_w = @Win32Runtime.to_wide_cstr(sub_block)
   defer @Win32Runtime.keep_alive(sub_block_w)
-  let lplp_buffer_out = Bytes::make(8, b'\x00')
-  let pu_len_out = Bytes::make(8, b'\x00')
-  let ok = ver_query_value_w(block, @Win32Runtime.wide_cstr_ptr(sub_block_w), lplp_buffer_out, pu_len_out) != 0
-  if ok { Some((@Win32Runtime.read_u64_le(lplp_buffer_out, 0), @Win32Runtime.read_u32_le(pu_len_out, 0))) } else { None }
+  let lplp_buffer_out = FixedArray::make(8, b'\x00')
+  let pu_len_out = FixedArray::make(8, b'\x00')
+  let ok = ver_query_value_out_ffi(block, @Win32Runtime.wide_cstr_ptr(sub_block_w), lplp_buffer_out, pu_len_out) != 0
+  if ok { Some((@Win32Runtime.read_u64_le_fixed(lplp_buffer_out, 0), @Win32Runtime.read_u32_le_fixed(pu_len_out, 0))) } else { None }
 }
 
 ///|

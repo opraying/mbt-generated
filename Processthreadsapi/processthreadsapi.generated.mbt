@@ -310,6 +310,11 @@ pub extern "C" fn tls_get_value(dw_tls_index : UInt32) -> UInt64 = "TlsGetValue"
 pub extern "C" fn tls_set_value_sys(dw_tls_index : UInt32, lp_tls_value : UInt64) -> Int32 = "TlsSetValue"
 
 ///|
+#cfg(platform="windows")
+#borrow(lp_exit_code)
+extern "C" fn get_exit_code_process_out_ffi(h_process : UInt64, lp_exit_code : FixedArray[Byte]) -> Int32 = "GetExitCodeProcess"
+
+///|
 /// `GetExitCodeProcess` (`KERNEL32.dll`), idiomatic form of the raw `get_exit_code_process_sys`.
 /// Retrieves the termination status of the specified process.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -319,9 +324,9 @@ pub extern "C" fn tls_set_value_sys(dw_tls_index : UInt32, lp_tls_value : UInt64
 #cfg(platform="windows")
 pub fn get_exit_code_process(process : @Win32Runtime.OwnedHandle) -> UInt32 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(process)
-  let exit_code_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(get_exit_code_process_sys(process.raw(), exit_code_out))
-  @Win32Runtime.read_u32_le(exit_code_out, 0)
+  let exit_code_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(get_exit_code_process_out_ffi(process.raw(), exit_code_out))
+  @Win32Runtime.read_u32_le_fixed(exit_code_out, 0)
 }
 
 ///|

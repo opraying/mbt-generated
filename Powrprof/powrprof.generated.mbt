@@ -92,6 +92,11 @@ pub fn delete_pwr_scheme(ui_id : UInt32) -> Unit raise @Win32Runtime.Win32Failur
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(pui_id)
+extern "C" fn get_active_pwr_scheme_out_ffi(pui_id : FixedArray[Byte]) -> Byte = "GetActivePwrScheme"
+
+///|
 /// `GetActivePwrScheme` (`POWRPROF.dll`), idiomatic form of the raw `get_active_pwr_scheme_sys`.
 /// Retrieves the index of the active power scheme.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -100,9 +105,9 @@ pub fn delete_pwr_scheme(ui_id : UInt32) -> Unit raise @Win32Runtime.Win32Failur
 /// Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-getactivepwrscheme>
 #cfg(platform="windows")
 pub fn get_active_pwr_scheme() -> UInt32 raise @Win32Runtime.Win32Failure {
-  let pui_id_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(get_active_pwr_scheme_sys(pui_id_out).to_int())
-  @Win32Runtime.read_u32_le(pui_id_out, 0)
+  let pui_id_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(get_active_pwr_scheme_out_ffi(pui_id_out).to_int())
+  @Win32Runtime.read_u32_le_fixed(pui_id_out, 0)
 }
 
 ///|
@@ -110,6 +115,11 @@ pub fn get_active_pwr_scheme() -> UInt32 raise @Win32Runtime.Win32Failure {
 pub fn get_active_pwr_scheme() -> UInt32 raise @Win32Runtime.Win32Failure {
   @Win32Runtime.raise_not_implemented()
 }
+
+///|
+#cfg(platform="windows")
+#borrow(pui_max, pui_min)
+extern "C" fn get_pwr_disk_spindown_range_out_ffi(pui_max : FixedArray[Byte], pui_min : FixedArray[Byte]) -> Byte = "GetPwrDiskSpindownRange"
 
 ///|
 /// `GetPwrDiskSpindownRange` (`POWRPROF.dll`), idiomatic form of the raw `get_pwr_disk_spindown_range_sys`.
@@ -120,10 +130,10 @@ pub fn get_active_pwr_scheme() -> UInt32 raise @Win32Runtime.Win32Failure {
 /// Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-getpwrdiskspindownrange>
 #cfg(platform="windows")
 pub fn get_pwr_disk_spindown_range() -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
-  let pui_max_out = Bytes::make(8, b'\x00')
-  let pui_min_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(get_pwr_disk_spindown_range_sys(pui_max_out, pui_min_out).to_int())
-  (@Win32Runtime.read_u32_le(pui_max_out, 0), @Win32Runtime.read_u32_le(pui_min_out, 0))
+  let pui_max_out = FixedArray::make(8, b'\x00')
+  let pui_min_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(get_pwr_disk_spindown_range_out_ffi(pui_max_out, pui_min_out).to_int())
+  (@Win32Runtime.read_u32_le_fixed(pui_max_out, 0), @Win32Runtime.read_u32_le_fixed(pui_min_out, 0))
 }
 
 ///|

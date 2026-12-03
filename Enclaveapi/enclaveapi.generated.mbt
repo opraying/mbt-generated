@@ -281,6 +281,11 @@ pub extern "C" fn load_enclave_image_w(lp_enclave_address : UInt64, lp_image_nam
 pub extern "C" fn terminate_enclave_sys(lp_address : UInt64, f_wait : Int32) -> Int32 = "TerminateEnclave"
 
 ///|
+#cfg(platform="windows")
+#borrow(lp_return_value)
+extern "C" fn call_enclave_out_ffi(lp_routine : Int64, lp_parameter : UInt64, f_wait_for_thread : Int32, lp_return_value : FixedArray[Byte]) -> Int32 = "CallEnclave"
+
+///|
 /// `CallEnclave` (`vertdll.dll`), idiomatic form of the raw `call_enclave_sys`.
 /// Calls a function within an enclave.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -289,9 +294,9 @@ pub extern "C" fn terminate_enclave_sys(lp_address : UInt64, f_wait : Int32) -> 
 /// Docs: <https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-callenclave>
 #cfg(platform="windows")
 pub fn call_enclave(routine : Int64, parameter : UInt64, wait_for_thread : Bool) -> UInt64 raise @Win32Runtime.Win32Failure {
-  let return_value_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(call_enclave_sys(routine, parameter, if wait_for_thread { 1 } else { 0 }, return_value_out))
-  @Win32Runtime.read_u64_le(return_value_out, 0)
+  let return_value_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(call_enclave_out_ffi(routine, parameter, if wait_for_thread { 1 } else { 0 }, return_value_out))
+  @Win32Runtime.read_u64_le_fixed(return_value_out, 0)
 }
 
 ///|
@@ -425,6 +430,11 @@ pub fn initialize_enclave(process : @Win32Runtime.OwnedHandle, address : UInt64,
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(lp_number_of_bytes_written)
+extern "C" fn load_enclave_data_out_ffi(h_process : UInt64, lp_address : UInt64, lp_buffer : UInt64, n_size : UInt64, fl_protect : UInt32, lp_page_information : UInt64, dw_info_length : UInt32, lp_number_of_bytes_written : FixedArray[Byte], lp_enclave_error : UInt64) -> Int32 = "LoadEnclaveData"
+
+///|
 /// `LoadEnclaveData` (`KERNEL32.dll`), idiomatic form of the raw `load_enclave_data_sys`.
 /// Loads data into an uninitialized enclave that you created by calling CreateEnclave.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -434,11 +444,11 @@ pub fn initialize_enclave(process : @Win32Runtime.OwnedHandle, address : UInt64,
 #cfg(platform="windows")
 pub fn load_enclave_data(process : @Win32Runtime.OwnedHandle, address : UInt64, buffer : UInt64, size : UInt64, fl_protect : UInt32, page_information : UInt64, info_length : UInt32) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(process)
-  let number_of_bytes_written_out = Bytes::make(8, b'\x00')
+  let number_of_bytes_written_out = FixedArray::make(8, b'\x00')
   let enclave_error_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(enclave_error_out)
-  @Win32Runtime.check_win32_bool(load_enclave_data_sys(process.raw(), address, buffer, size, fl_protect, page_information, info_length, number_of_bytes_written_out, @Win32Runtime.fixed_bytes_ptr(enclave_error_out)))
-  (@Win32Runtime.read_u64_le(number_of_bytes_written_out, 0), @Win32Runtime.read_u32_le_fixed(enclave_error_out, 0))
+  @Win32Runtime.check_win32_bool(load_enclave_data_out_ffi(process.raw(), address, buffer, size, fl_protect, page_information, info_length, number_of_bytes_written_out, @Win32Runtime.fixed_bytes_ptr(enclave_error_out)))
+  (@Win32Runtime.read_u64_le_fixed(number_of_bytes_written_out, 0), @Win32Runtime.read_u32_le_fixed(enclave_error_out, 0))
 }
 
 ///|

@@ -139,6 +139,11 @@ pub extern "C" fn get_numa_proximity_node(proximity_id : UInt32, node_number : U
 pub extern "C" fn get_numa_proximity_node_ex_sys(proximity_id : UInt32, node_number : UInt64) -> Int32 = "GetNumaProximityNodeEx"
 
 ///|
+#cfg(platform="windows")
+#borrow(highest_node_number)
+extern "C" fn get_numa_highest_node_number_out_ffi(highest_node_number : FixedArray[Byte]) -> Int32 = "GetNumaHighestNodeNumber"
+
+///|
 /// `GetNumaHighestNodeNumber` (`KERNEL32.dll`), idiomatic form of the raw `get_numa_highest_node_number_sys`.
 /// Retrieves the node that currently has the highest number.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -147,9 +152,9 @@ pub extern "C" fn get_numa_proximity_node_ex_sys(proximity_id : UInt32, node_num
 /// Docs: <https://learn.microsoft.com/windows/win32/api/systemtopologyapi/nf-systemtopologyapi-getnumahighestnodenumber>
 #cfg(platform="windows")
 pub fn get_numa_highest_node_number() -> UInt32 raise @Win32Runtime.Win32Failure {
-  let highest_node_number_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(get_numa_highest_node_number_sys(highest_node_number_out))
-  @Win32Runtime.read_u32_le(highest_node_number_out, 0)
+  let highest_node_number_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(get_numa_highest_node_number_out_ffi(highest_node_number_out))
+  @Win32Runtime.read_u32_le_fixed(highest_node_number_out, 0)
 }
 
 ///|

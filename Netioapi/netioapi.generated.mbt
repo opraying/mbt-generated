@@ -572,6 +572,11 @@ pub fn convert_interface_luid_to_alias(interface_luid : Bytes, interface_alias :
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(interface_luid, interface_index)
+extern "C" fn convert_interface_luid_to_index_out_ffi(interface_luid : Bytes, interface_index : FixedArray[Byte]) -> UInt32 = "ConvertInterfaceLuidToIndex"
+
+///|
 /// `ConvertInterfaceLuidToIndex` (`IPHLPAPI.dll`), idiomatic form of the raw `convert_interface_luid_to_index_sys`.
 /// Converts a locally unique identifier (LUID) for a network interface to the local index for the interface.
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
@@ -580,9 +585,9 @@ pub fn convert_interface_luid_to_alias(interface_luid : Bytes, interface_alias :
 /// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertinterfaceluidtoindex>
 #cfg(platform="windows")
 pub fn convert_interface_luid_to_index(interface_luid : Bytes) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let interface_index_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_error(convert_interface_luid_to_index_sys(interface_luid, interface_index_out))
-  @Win32Runtime.read_u32_le(interface_index_out, 0)
+  let interface_index_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_error(convert_interface_luid_to_index_out_ffi(interface_luid, interface_index_out))
+  @Win32Runtime.read_u32_le_fixed(interface_index_out, 0)
 }
 
 ///|
@@ -654,6 +659,11 @@ pub fn convert_ipv4_mask_to_length(mask : UInt32, mask_length : UInt64) -> Unit 
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(mask)
+extern "C" fn convert_length_to_ipv4_mask_out_ffi(mask_length : UInt32, mask : FixedArray[Byte]) -> UInt32 = "ConvertLengthToIpv4Mask"
+
+///|
 /// `ConvertLengthToIpv4Mask` (`IPHLPAPI.dll`), idiomatic form of the raw `convert_length_to_ipv4_mask_sys`.
 /// Converts an IPv4 prefix length to an IPv4 subnet mask.
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
@@ -662,9 +672,9 @@ pub fn convert_ipv4_mask_to_length(mask : UInt32, mask_length : UInt64) -> Unit 
 /// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertlengthtoipv4mask>
 #cfg(platform="windows")
 pub fn convert_length_to_ipv4_mask(mask_length : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let mask_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_error(convert_length_to_ipv4_mask_sys(mask_length, mask_out))
-  @Win32Runtime.read_u32_le(mask_out, 0)
+  let mask_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_error(convert_length_to_ipv4_mask_out_ffi(mask_length, mask_out))
+  @Win32Runtime.read_u32_le_fixed(mask_out, 0)
 }
 
 ///|
@@ -693,6 +703,11 @@ pub fn get_if_entry2(row : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(table)
+extern "C" fn get_if_table2_out_ffi(table : FixedArray[Byte]) -> UInt32 = "GetIfTable2"
+
+///|
 /// `GetIfTable2` (`IPHLPAPI.dll`), idiomatic form of the raw `get_if_table2_sys`.
 /// Retrieves the MIB-II interface table. (GetIfTable2)
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
@@ -701,9 +716,9 @@ pub fn get_if_entry2(row : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
 /// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-getiftable2>
 #cfg(platform="windows")
 pub fn get_if_table2() -> UInt64 raise @Win32Runtime.Win32Failure {
-  let table_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_error(get_if_table2_sys(table_out))
-  @Win32Runtime.read_u64_le(table_out, 0)
+  let table_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_error(get_if_table2_out_ffi(table_out))
+  @Win32Runtime.read_u64_le_fixed(table_out, 0)
 }
 
 ///|

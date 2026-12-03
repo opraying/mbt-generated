@@ -213,6 +213,11 @@ pub fn disable_thread_library_calls(lib_module : UInt64) -> Unit raise @Win32Run
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(ph_module)
+extern "C" fn get_module_handle_ex_out_ffi(dw_flags : UInt32, lp_module_name : UInt64, ph_module : FixedArray[Byte]) -> Int32 = "GetModuleHandleExW"
+
+///|
 /// `GetModuleHandleExW` (`KERNEL32.dll`), idiomatic form of the raw `get_module_handle_ex_w`.
 /// Retrieves a module handle for the specified module and increments the module's reference count unless GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT is specified. The module must have been loaded by the calling process. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -223,9 +228,9 @@ pub fn disable_thread_library_calls(lib_module : UInt64) -> Unit raise @Win32Run
 pub fn get_module_handle_ex(flags? : UInt32 = 0U, module_name? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
   let module_name_w = module_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(module_name_w)
-  let ph_module_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(get_module_handle_ex_w(flags, @Win32Runtime.wide_cstr_ptr_opt(module_name_w), ph_module_out))
-  @Win32Runtime.read_u64_le(ph_module_out, 0)
+  let ph_module_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(get_module_handle_ex_out_ffi(flags, @Win32Runtime.wide_cstr_ptr_opt(module_name_w), ph_module_out))
+  @Win32Runtime.read_u64_le_fixed(ph_module_out, 0)
 }
 
 ///|

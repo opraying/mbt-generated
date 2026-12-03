@@ -269,6 +269,11 @@ pub fn rtl_ipv4_string_to_address_ex(address_string : String, strict : Byte, add
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(terminator, addr)
+extern "C" fn rtl_ipv4_string_to_address_out_ffi(s : UInt64, strict : Byte, terminator : FixedArray[Byte], addr : Bytes) -> Int32 = "RtlIpv4StringToAddressW"
+
+///|
 /// `RtlIpv4StringToAddressW` (`ntdll.dll`), idiomatic form of the raw `rtl_ipv4_string_to_address_w`.
 /// Converts a string representation of an IPv4 address to a binary IPv4 address. (Unicode)
 /// Returns `(return value, [Out] values…)`.
@@ -278,9 +283,9 @@ pub fn rtl_ipv4_string_to_address_ex(address_string : String, strict : Byte, add
 pub fn rtl_ipv4_string_to_address(s : String, strict : Byte, addr : Bytes) -> (Int32, UInt64) {
   let s_w = @Win32Runtime.to_wide_cstr(s)
   defer @Win32Runtime.keep_alive(s_w)
-  let terminator_out = Bytes::make(8, b'\x00')
-  let r = rtl_ipv4_string_to_address_w(@Win32Runtime.wide_cstr_ptr(s_w), strict, terminator_out, addr)
-  (r, @Win32Runtime.read_u64_le(terminator_out, 0))
+  let terminator_out = FixedArray::make(8, b'\x00')
+  let r = rtl_ipv4_string_to_address_out_ffi(@Win32Runtime.wide_cstr_ptr(s_w), strict, terminator_out, addr)
+  (r, @Win32Runtime.read_u64_le_fixed(terminator_out, 0))
 }
 
 ///|
@@ -293,6 +298,11 @@ pub fn rtl_ipv4_string_to_address(s : String, strict : Byte, addr : Bytes) -> (I
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(address, scope_id)
+extern "C" fn rtl_ipv6_string_to_address_ex_out_ffi(address_string : UInt64, address : Bytes, scope_id : FixedArray[Byte], port : UInt64) -> Int32 = "RtlIpv6StringToAddressExW"
+
+///|
 /// `RtlIpv6StringToAddressExW` (`ntdll.dll`), idiomatic form of the raw `rtl_ipv6_string_to_address_ex_w`.
 /// Converts a string representation of an IPv6 address, scope ID, and port number to a binary IPv6 address, scope ID, and port. (Unicode)
 /// Returns `(return value, [Out] values…)`.
@@ -302,11 +312,11 @@ pub fn rtl_ipv4_string_to_address(s : String, strict : Byte, addr : Bytes) -> (I
 pub fn rtl_ipv6_string_to_address_ex(address_string : String, address : Bytes) -> (Int32, UInt32, UInt16) {
   let address_string_w = @Win32Runtime.to_wide_cstr(address_string)
   defer @Win32Runtime.keep_alive(address_string_w)
-  let scope_id_out = Bytes::make(8, b'\x00')
+  let scope_id_out = FixedArray::make(8, b'\x00')
   let port_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(port_out)
-  let r = rtl_ipv6_string_to_address_ex_w(@Win32Runtime.wide_cstr_ptr(address_string_w), address, scope_id_out, @Win32Runtime.fixed_bytes_ptr(port_out))
-  (r, @Win32Runtime.read_u32_le(scope_id_out, 0), @Win32Runtime.read_u16_le_fixed(port_out, 0))
+  let r = rtl_ipv6_string_to_address_ex_out_ffi(@Win32Runtime.wide_cstr_ptr(address_string_w), address, scope_id_out, @Win32Runtime.fixed_bytes_ptr(port_out))
+  (r, @Win32Runtime.read_u32_le_fixed(scope_id_out, 0), @Win32Runtime.read_u16_le_fixed(port_out, 0))
 }
 
 ///|
@@ -318,6 +328,11 @@ pub fn rtl_ipv6_string_to_address_ex(address_string : String, address : Bytes) -
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(terminator, addr)
+extern "C" fn rtl_ipv6_string_to_address_out_ffi(s : UInt64, terminator : FixedArray[Byte], addr : Bytes) -> Int32 = "RtlIpv6StringToAddressW"
+
+///|
 /// `RtlIpv6StringToAddressW` (`ntdll.dll`), idiomatic form of the raw `rtl_ipv6_string_to_address_w`.
 /// Converts a string representation of an IPv6 address to a binary IPv6 address. (Unicode)
 /// Returns `(return value, [Out] values…)`.
@@ -327,9 +342,9 @@ pub fn rtl_ipv6_string_to_address_ex(address_string : String, address : Bytes) -
 pub fn rtl_ipv6_string_to_address(s : String, addr : Bytes) -> (Int32, UInt64) {
   let s_w = @Win32Runtime.to_wide_cstr(s)
   defer @Win32Runtime.keep_alive(s_w)
-  let terminator_out = Bytes::make(8, b'\x00')
-  let r = rtl_ipv6_string_to_address_w(@Win32Runtime.wide_cstr_ptr(s_w), terminator_out, addr)
-  (r, @Win32Runtime.read_u64_le(terminator_out, 0))
+  let terminator_out = FixedArray::make(8, b'\x00')
+  let r = rtl_ipv6_string_to_address_out_ffi(@Win32Runtime.wide_cstr_ptr(s_w), terminator_out, addr)
+  (r, @Win32Runtime.read_u64_le_fixed(terminator_out, 0))
 }
 
 ///|

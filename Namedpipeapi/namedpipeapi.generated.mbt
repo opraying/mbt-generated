@@ -237,6 +237,11 @@ pub fn create_named_pipe(name : String, open_mode : UInt32, pipe_mode : UInt32, 
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(h_read_pipe, h_write_pipe)
+extern "C" fn create_pipe_out_ffi(h_read_pipe : FixedArray[Byte], h_write_pipe : FixedArray[Byte], lp_pipe_attributes : UInt64, n_size : UInt32) -> Int32 = "CreatePipe"
+
+///|
 /// `CreatePipe` (`KERNEL32.dll`), idiomatic form of the raw `create_pipe_sys`.
 /// Creates an anonymous pipe, and returns handles to the read and write ends of the pipe.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -245,10 +250,10 @@ pub fn create_named_pipe(name : String, open_mode : UInt32, pipe_mode : UInt32, 
 /// Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-createpipe>
 #cfg(platform="windows")
 pub fn create_pipe(size : UInt32, pipe_attributes? : UInt64 = 0UL) -> (UInt64, UInt64) raise @Win32Runtime.Win32Failure {
-  let read_pipe_out = Bytes::make(8, b'\x00')
-  let write_pipe_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(create_pipe_sys(read_pipe_out, write_pipe_out, pipe_attributes, size))
-  (@Win32Runtime.read_u64_le(read_pipe_out, 0), @Win32Runtime.read_u64_le(write_pipe_out, 0))
+  let read_pipe_out = FixedArray::make(8, b'\x00')
+  let write_pipe_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(create_pipe_out_ffi(read_pipe_out, write_pipe_out, pipe_attributes, size))
+  (@Win32Runtime.read_u64_le_fixed(read_pipe_out, 0), @Win32Runtime.read_u64_le_fixed(write_pipe_out, 0))
 }
 
 ///|

@@ -237,6 +237,11 @@ pub fn b_crypt_close_algorithm_provider(algorithm : UInt64, flags? : UInt32 = 0U
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(pcb_result)
+extern "C" fn b_crypt_decrypt_out_ffi(h_key : UInt64, pb_input : UInt64, cb_input : UInt32, p_padding_info : UInt64, pb_iv : UInt64, cb_iv : UInt32, pb_output : UInt64, cb_output : UInt32, pcb_result : FixedArray[Byte], dw_flags : UInt32) -> Int32 = "BCryptDecrypt"
+
+///|
 /// `BCryptDecrypt` (`bcrypt.dll`), idiomatic form of the raw `b_crypt_decrypt_sys`.
 /// Decrypts a block of data.
 /// Raises `Win32Failure::HResultError(HRESULT_FROM_NT(status))` when `!NT_SUCCESS(status)`.
@@ -247,9 +252,9 @@ pub fn b_crypt_close_algorithm_provider(algorithm : UInt64, flags? : UInt32 = 0U
 pub fn b_crypt_decrypt(key : UInt64, cb_input : UInt32, cb_iv : UInt32, cb_output : UInt32, pb_input? : UInt64 = 0UL, padding_info? : UInt64 = 0UL, pb_iv? : FixedArray[Byte], pb_output? : FixedArray[Byte], flags? : UInt32 = 0U) -> UInt32 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_fixed_opt(pb_iv)
   defer @Win32Runtime.keep_alive_fixed_opt(pb_output)
-  let pcb_result_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_ntstatus(b_crypt_decrypt_sys(key, pb_input, cb_input, padding_info, @Win32Runtime.fixed_bytes_ptr_opt(pb_iv), cb_iv, @Win32Runtime.fixed_bytes_ptr_opt(pb_output), cb_output, pcb_result_out, flags))
-  @Win32Runtime.read_u32_le(pcb_result_out, 0)
+  let pcb_result_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_ntstatus(b_crypt_decrypt_out_ffi(key, pb_input, cb_input, padding_info, @Win32Runtime.fixed_bytes_ptr_opt(pb_iv), cb_iv, @Win32Runtime.fixed_bytes_ptr_opt(pb_output), cb_output, pcb_result_out, flags))
+  @Win32Runtime.read_u32_le_fixed(pcb_result_out, 0)
 }
 
 ///|
@@ -295,6 +300,11 @@ pub fn b_crypt_derive_key_pbkdf2(prf : UInt64, cb_password : UInt32, cb_salt : U
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(ph_new_hash)
+extern "C" fn b_crypt_duplicate_hash_out_ffi(h_hash : UInt64, ph_new_hash : FixedArray[Byte], pb_hash_object : UInt64, cb_hash_object : UInt32, dw_flags : UInt32) -> Int32 = "BCryptDuplicateHash"
+
+///|
 /// `BCryptDuplicateHash` (`bcrypt.dll`), idiomatic form of the raw `b_crypt_duplicate_hash_sys`.
 /// Duplicates an existing hash or Message Authentication Code (MAC) object.
 /// Raises `Win32Failure::HResultError(HRESULT_FROM_NT(status))` when `!NT_SUCCESS(status)`.
@@ -303,10 +313,10 @@ pub fn b_crypt_derive_key_pbkdf2(prf : UInt64, cb_password : UInt32, cb_salt : U
 /// Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptduplicatehash>
 #cfg(platform="windows")
 pub fn b_crypt_duplicate_hash(hash : UInt64, cb_hash_object : UInt32, pb_hash_object? : FixedArray[Byte], flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
-  let ph_new_hash_out = Bytes::make(8, b'\x00')
+  let ph_new_hash_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed_opt(pb_hash_object)
-  @Win32Runtime.check_ntstatus(b_crypt_duplicate_hash_sys(hash, ph_new_hash_out, @Win32Runtime.fixed_bytes_ptr_opt(pb_hash_object), cb_hash_object, flags))
-  @Win32Runtime.read_u64_le(ph_new_hash_out, 0)
+  @Win32Runtime.check_ntstatus(b_crypt_duplicate_hash_out_ffi(hash, ph_new_hash_out, @Win32Runtime.fixed_bytes_ptr_opt(pb_hash_object), cb_hash_object, flags))
+  @Win32Runtime.read_u64_le_fixed(ph_new_hash_out, 0)
 }
 
 ///|
@@ -320,6 +330,11 @@ pub fn b_crypt_duplicate_hash(hash : UInt64, cb_hash_object : UInt32, pb_hash_ob
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(ph_new_key)
+extern "C" fn b_crypt_duplicate_key_out_ffi(h_key : UInt64, ph_new_key : FixedArray[Byte], pb_key_object : UInt64, cb_key_object : UInt32, dw_flags : UInt32) -> Int32 = "BCryptDuplicateKey"
+
+///|
 /// `BCryptDuplicateKey` (`bcrypt.dll`), idiomatic form of the raw `b_crypt_duplicate_key_sys`.
 /// Creates a duplicate of a symmetric key.
 /// Raises `Win32Failure::HResultError(HRESULT_FROM_NT(status))` when `!NT_SUCCESS(status)`.
@@ -328,10 +343,10 @@ pub fn b_crypt_duplicate_hash(hash : UInt64, cb_hash_object : UInt32, pb_hash_ob
 /// Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptduplicatekey>
 #cfg(platform="windows")
 pub fn b_crypt_duplicate_key(key : UInt64, cb_key_object : UInt32, pb_key_object? : FixedArray[Byte], flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
-  let ph_new_key_out = Bytes::make(8, b'\x00')
+  let ph_new_key_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed_opt(pb_key_object)
-  @Win32Runtime.check_ntstatus(b_crypt_duplicate_key_sys(key, ph_new_key_out, @Win32Runtime.fixed_bytes_ptr_opt(pb_key_object), cb_key_object, flags))
-  @Win32Runtime.read_u64_le(ph_new_key_out, 0)
+  @Win32Runtime.check_ntstatus(b_crypt_duplicate_key_out_ffi(key, ph_new_key_out, @Win32Runtime.fixed_bytes_ptr_opt(pb_key_object), cb_key_object, flags))
+  @Win32Runtime.read_u64_le_fixed(ph_new_key_out, 0)
 }
 
 ///|
@@ -345,6 +360,11 @@ pub fn b_crypt_duplicate_key(key : UInt64, cb_key_object : UInt32, pb_key_object
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(pcb_result)
+extern "C" fn b_crypt_encrypt_out_ffi(h_key : UInt64, pb_input : UInt64, cb_input : UInt32, p_padding_info : UInt64, pb_iv : UInt64, cb_iv : UInt32, pb_output : UInt64, cb_output : UInt32, pcb_result : FixedArray[Byte], dw_flags : UInt32) -> Int32 = "BCryptEncrypt"
+
+///|
 /// `BCryptEncrypt` (`bcrypt.dll`), idiomatic form of the raw `b_crypt_encrypt_sys`.
 /// Encrypts a block of data. (BCryptEncrypt)
 /// Raises `Win32Failure::HResultError(HRESULT_FROM_NT(status))` when `!NT_SUCCESS(status)`.
@@ -355,9 +375,9 @@ pub fn b_crypt_duplicate_key(key : UInt64, cb_key_object : UInt32, pb_key_object
 pub fn b_crypt_encrypt(key : UInt64, cb_input : UInt32, cb_iv : UInt32, cb_output : UInt32, pb_input? : UInt64 = 0UL, padding_info? : UInt64 = 0UL, pb_iv? : FixedArray[Byte], pb_output? : FixedArray[Byte], flags? : UInt32 = 0U) -> UInt32 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_fixed_opt(pb_iv)
   defer @Win32Runtime.keep_alive_fixed_opt(pb_output)
-  let pcb_result_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_ntstatus(b_crypt_encrypt_sys(key, pb_input, cb_input, padding_info, @Win32Runtime.fixed_bytes_ptr_opt(pb_iv), cb_iv, @Win32Runtime.fixed_bytes_ptr_opt(pb_output), cb_output, pcb_result_out, flags))
-  @Win32Runtime.read_u32_le(pcb_result_out, 0)
+  let pcb_result_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_ntstatus(b_crypt_encrypt_out_ffi(key, pb_input, cb_input, padding_info, @Win32Runtime.fixed_bytes_ptr_opt(pb_iv), cb_iv, @Win32Runtime.fixed_bytes_ptr_opt(pb_output), cb_output, pcb_result_out, flags))
+  @Win32Runtime.read_u32_le_fixed(pcb_result_out, 0)
 }
 
 ///|
@@ -376,6 +396,11 @@ pub fn b_crypt_encrypt(key : UInt64, cb_input : UInt32, cb_iv : UInt32, cb_outpu
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(ph_key)
+extern "C" fn b_crypt_generate_symmetric_key_out_ffi(h_algorithm : UInt64, ph_key : FixedArray[Byte], pb_key_object : UInt64, cb_key_object : UInt32, pb_secret : UInt64, cb_secret : UInt32, dw_flags : UInt32) -> Int32 = "BCryptGenerateSymmetricKey"
+
+///|
 /// `BCryptGenerateSymmetricKey` (`bcrypt.dll`), idiomatic form of the raw `b_crypt_generate_symmetric_key_sys`.
 /// Creates a key object for use with a symmetrical key encryption algorithm from a supplied key.
 /// Raises `Win32Failure::HResultError(HRESULT_FROM_NT(status))` when `!NT_SUCCESS(status)`.
@@ -384,10 +409,10 @@ pub fn b_crypt_encrypt(key : UInt64, cb_input : UInt32, cb_iv : UInt32, cb_outpu
 /// Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptgeneratesymmetrickey>
 #cfg(platform="windows")
 pub fn b_crypt_generate_symmetric_key(algorithm : UInt64, cb_key_object : UInt32, pb_secret : UInt64, cb_secret : UInt32, pb_key_object? : FixedArray[Byte], flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
-  let ph_key_out = Bytes::make(8, b'\x00')
+  let ph_key_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed_opt(pb_key_object)
-  @Win32Runtime.check_ntstatus(b_crypt_generate_symmetric_key_sys(algorithm, ph_key_out, @Win32Runtime.fixed_bytes_ptr_opt(pb_key_object), cb_key_object, pb_secret, cb_secret, flags))
-  @Win32Runtime.read_u64_le(ph_key_out, 0)
+  @Win32Runtime.check_ntstatus(b_crypt_generate_symmetric_key_out_ffi(algorithm, ph_key_out, @Win32Runtime.fixed_bytes_ptr_opt(pb_key_object), cb_key_object, pb_secret, cb_secret, flags))
+  @Win32Runtime.read_u64_le_fixed(ph_key_out, 0)
 }
 
 ///|
@@ -428,6 +453,11 @@ pub fn b_crypt_hash(algorithm : UInt64, cb_secret : UInt32, pb_input : UInt64, c
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(ph_key)
+extern "C" fn b_crypt_import_key_out_ffi(h_algorithm : UInt64, h_import_key : UInt64, psz_blob_type : UInt64, ph_key : FixedArray[Byte], pb_key_object : UInt64, cb_key_object : UInt32, pb_input : UInt64, cb_input : UInt32, dw_flags : UInt32) -> Int32 = "BCryptImportKey"
+
+///|
 /// `BCryptImportKey` (`bcrypt.dll`), idiomatic form of the raw `b_crypt_import_key_sys`.
 /// Imports a symmetric key from a key BLOB.
 /// Raises `Win32Failure::HResultError(HRESULT_FROM_NT(status))` when `!NT_SUCCESS(status)`.
@@ -438,10 +468,10 @@ pub fn b_crypt_hash(algorithm : UInt64, cb_secret : UInt32, pb_input : UInt64, c
 pub fn b_crypt_import_key(algorithm : UInt64, blob_type : String, cb_key_object : UInt32, pb_input : UInt64, cb_input : UInt32, import_key? : UInt64 = 0UL, pb_key_object? : FixedArray[Byte], flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
   let blob_type_w = @Win32Runtime.to_wide_cstr(blob_type)
   defer @Win32Runtime.keep_alive(blob_type_w)
-  let ph_key_out = Bytes::make(8, b'\x00')
+  let ph_key_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed_opt(pb_key_object)
-  @Win32Runtime.check_ntstatus(b_crypt_import_key_sys(algorithm, import_key, @Win32Runtime.wide_cstr_ptr(blob_type_w), ph_key_out, @Win32Runtime.fixed_bytes_ptr_opt(pb_key_object), cb_key_object, pb_input, cb_input, flags))
-  @Win32Runtime.read_u64_le(ph_key_out, 0)
+  @Win32Runtime.check_ntstatus(b_crypt_import_key_out_ffi(algorithm, import_key, @Win32Runtime.wide_cstr_ptr(blob_type_w), ph_key_out, @Win32Runtime.fixed_bytes_ptr_opt(pb_key_object), cb_key_object, pb_input, cb_input, flags))
+  @Win32Runtime.read_u64_le_fixed(ph_key_out, 0)
 }
 
 ///|
@@ -459,6 +489,11 @@ pub fn b_crypt_import_key(algorithm : UInt64, blob_type : String, cb_key_object 
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(ph_algorithm)
+extern "C" fn b_crypt_open_algorithm_provider_out_ffi(ph_algorithm : FixedArray[Byte], psz_alg_id : UInt64, psz_implementation : UInt64, dw_flags : UInt32) -> Int32 = "BCryptOpenAlgorithmProvider"
+
+///|
 /// `BCryptOpenAlgorithmProvider` (`bcrypt.dll`), idiomatic form of the raw `b_crypt_open_algorithm_provider_sys`.
 /// Loads and initializes a CNG provider.
 /// Raises `Win32Failure::HResultError(HRESULT_FROM_NT(status))` when `!NT_SUCCESS(status)`.
@@ -467,13 +502,13 @@ pub fn b_crypt_import_key(algorithm : UInt64, blob_type : String, cb_key_object 
 /// Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptopenalgorithmprovider>
 #cfg(platform="windows")
 pub fn b_crypt_open_algorithm_provider(alg_id : String, implementation? : String, flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
-  let ph_algorithm_out = Bytes::make(8, b'\x00')
+  let ph_algorithm_out = FixedArray::make(8, b'\x00')
   let alg_id_w = @Win32Runtime.to_wide_cstr(alg_id)
   defer @Win32Runtime.keep_alive(alg_id_w)
   let implementation_w = implementation.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(implementation_w)
-  @Win32Runtime.check_ntstatus(b_crypt_open_algorithm_provider_sys(ph_algorithm_out, @Win32Runtime.wide_cstr_ptr(alg_id_w), @Win32Runtime.wide_cstr_ptr_opt(implementation_w), flags))
-  @Win32Runtime.read_u64_le(ph_algorithm_out, 0)
+  @Win32Runtime.check_ntstatus(b_crypt_open_algorithm_provider_out_ffi(ph_algorithm_out, @Win32Runtime.wide_cstr_ptr(alg_id_w), @Win32Runtime.wide_cstr_ptr_opt(implementation_w), flags))
+  @Win32Runtime.read_u64_le_fixed(ph_algorithm_out, 0)
 }
 
 ///|
@@ -486,6 +521,11 @@ pub fn b_crypt_open_algorithm_provider(alg_id : String, implementation? : String
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(ph_agreed_secret)
+extern "C" fn b_crypt_secret_agreement_out_ffi(h_priv_key : UInt64, h_pub_key : UInt64, ph_agreed_secret : FixedArray[Byte], dw_flags : UInt32) -> Int32 = "BCryptSecretAgreement"
+
+///|
 /// `BCryptSecretAgreement` (`bcrypt.dll`), idiomatic form of the raw `b_crypt_secret_agreement_sys`.
 /// Creates a secret agreement value from a private and a public key. (BCryptSecretAgreement)
 /// Raises `Win32Failure::HResultError(HRESULT_FROM_NT(status))` when `!NT_SUCCESS(status)`.
@@ -494,9 +534,9 @@ pub fn b_crypt_open_algorithm_provider(alg_id : String, implementation? : String
 /// Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptsecretagreement>
 #cfg(platform="windows")
 pub fn b_crypt_secret_agreement(priv_key : UInt64, pub_key : UInt64, flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
-  let ph_agreed_secret_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_ntstatus(b_crypt_secret_agreement_sys(priv_key, pub_key, ph_agreed_secret_out, flags))
-  @Win32Runtime.read_u64_le(ph_agreed_secret_out, 0)
+  let ph_agreed_secret_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_ntstatus(b_crypt_secret_agreement_out_ffi(priv_key, pub_key, ph_agreed_secret_out, flags))
+  @Win32Runtime.read_u64_le_fixed(ph_agreed_secret_out, 0)
 }
 
 ///|

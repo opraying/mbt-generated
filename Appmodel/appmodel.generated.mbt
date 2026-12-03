@@ -227,6 +227,11 @@ pub extern "C" fn package_id_from_full_name(package_full_name : UInt64, flags : 
 pub extern "C" fn parse_application_user_model_id(application_user_model_id : UInt64, package_family_name_length : Bytes, package_family_name : UInt64, package_relative_application_id_length : Bytes, package_relative_application_id : UInt64) -> UInt32 = "ParseApplicationUserModelId"
 
 ///|
+#cfg(platform="windows")
+#borrow(is_msix_package)
+extern "C" fn check_is_msix_package_out_ffi(package_full_name : UInt64, is_msix_package : FixedArray[Byte]) -> Int32 = "CheckIsMSIXPackage"
+
+///|
 /// `CheckIsMSIXPackage` (`KERNEL32.dll`), idiomatic form of the raw `check_is_msix_package_sys`.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Returns the `[Out]` value.
@@ -235,9 +240,9 @@ pub extern "C" fn parse_application_user_model_id(application_user_model_id : UI
 pub fn check_is_msix_package(package_full_name : String) -> Bool raise @Win32Runtime.Win32Failure {
   let package_full_name_w = @Win32Runtime.to_wide_cstr(package_full_name)
   defer @Win32Runtime.keep_alive(package_full_name_w)
-  let is_msix_package_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_hresult(check_is_msix_package_sys(@Win32Runtime.wide_cstr_ptr(package_full_name_w), is_msix_package_out))
-  @Win32Runtime.read_i32_le(is_msix_package_out, 0) != 0
+  let is_msix_package_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_hresult(check_is_msix_package_out_ffi(@Win32Runtime.wide_cstr_ptr(package_full_name_w), is_msix_package_out))
+  @Win32Runtime.read_i32_le_fixed(is_msix_package_out, 0) != 0
 }
 
 ///|
@@ -389,6 +394,11 @@ pub fn get_package_path_by_full_name(package_full_name : String, path_length : B
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(package_info_reference)
+extern "C" fn open_package_info_by_full_name_out_ffi(package_full_name : UInt64, reserved : UInt32, package_info_reference : FixedArray[Byte]) -> UInt32 = "OpenPackageInfoByFullName"
+
+///|
 /// `OpenPackageInfoByFullName` (`KERNEL32.dll`), idiomatic form of the raw `open_package_info_by_full_name_sys`.
 /// Opens the package information of the specified package.
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
@@ -399,9 +409,9 @@ pub fn get_package_path_by_full_name(package_full_name : String, path_length : B
 pub fn open_package_info_by_full_name(package_full_name : String) -> UInt64 raise @Win32Runtime.Win32Failure {
   let package_full_name_w = @Win32Runtime.to_wide_cstr(package_full_name)
   defer @Win32Runtime.keep_alive(package_full_name_w)
-  let package_info_reference_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_error(open_package_info_by_full_name_sys(@Win32Runtime.wide_cstr_ptr(package_full_name_w), 0U, package_info_reference_out))
-  @Win32Runtime.read_u64_le(package_info_reference_out, 0)
+  let package_info_reference_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_error(open_package_info_by_full_name_out_ffi(@Win32Runtime.wide_cstr_ptr(package_full_name_w), 0U, package_info_reference_out))
+  @Win32Runtime.read_u64_le_fixed(package_info_reference_out, 0)
 }
 
 ///|

@@ -152,6 +152,11 @@ pub extern "C" fn wait_for_debug_event_sys(lp_debug_event : Bytes, dw_millisecon
 pub extern "C" fn wait_for_debug_event_ex_sys(lp_debug_event : Bytes, dw_milliseconds : UInt32) -> Int32 = "WaitForDebugEventEx"
 
 ///|
+#cfg(platform="windows")
+#borrow(pb_debugger_present)
+extern "C" fn check_remote_debugger_present_out_ffi(h_process : UInt64, pb_debugger_present : FixedArray[Byte]) -> Int32 = "CheckRemoteDebuggerPresent"
+
+///|
 /// `CheckRemoteDebuggerPresent` (`KERNEL32.dll`), idiomatic form of the raw `check_remote_debugger_present_sys`.
 /// Determines whether the specified process is being debugged.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -161,9 +166,9 @@ pub extern "C" fn wait_for_debug_event_ex_sys(lp_debug_event : Bytes, dw_millise
 #cfg(platform="windows")
 pub fn check_remote_debugger_present(process : @Win32Runtime.OwnedHandle) -> Bool raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(process)
-  let pb_debugger_present_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(check_remote_debugger_present_sys(process.raw(), pb_debugger_present_out))
-  @Win32Runtime.read_i32_le(pb_debugger_present_out, 0) != 0
+  let pb_debugger_present_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(check_remote_debugger_present_out_ffi(process.raw(), pb_debugger_present_out))
+  @Win32Runtime.read_i32_le_fixed(pb_debugger_present_out, 0) != 0
 }
 
 ///|

@@ -163,6 +163,11 @@ pub fn close_printer(printer : UInt64) -> Unit raise @Win32Runtime.Win32Failure 
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(pcb_needed, pc_returned)
+extern "C" fn enum_printers_out_ffi(flags : UInt32, name : UInt64, level : UInt32, p_printer_enum : UInt64, cb_buf : UInt32, pcb_needed : FixedArray[Byte], pc_returned : FixedArray[Byte]) -> Int32 = "EnumPrintersW"
+
+///|
 /// `EnumPrintersW` (`winspool.drv`), idiomatic form of the raw `enum_printers_w`.
 /// The EnumPrinters function enumerates available printers, print servers, domains, or print providers.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -174,10 +179,10 @@ pub fn enum_printers(level : UInt32, cb_buf : UInt32, flags? : UInt32 = 0U, name
   let name_w = name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(name_w)
   defer @Win32Runtime.keep_alive_fixed_opt(printer_enum)
-  let pcb_needed_out = Bytes::make(8, b'\x00')
-  let returned_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(enum_printers_w(flags, @Win32Runtime.wide_cstr_ptr_opt(name_w), level, @Win32Runtime.fixed_bytes_ptr_opt(printer_enum), cb_buf, pcb_needed_out, returned_out))
-  (@Win32Runtime.read_u32_le(pcb_needed_out, 0), @Win32Runtime.read_u32_le(returned_out, 0))
+  let pcb_needed_out = FixedArray::make(8, b'\x00')
+  let returned_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(enum_printers_out_ffi(flags, @Win32Runtime.wide_cstr_ptr_opt(name_w), level, @Win32Runtime.fixed_bytes_ptr_opt(printer_enum), cb_buf, pcb_needed_out, returned_out))
+  (@Win32Runtime.read_u32_le_fixed(pcb_needed_out, 0), @Win32Runtime.read_u32_le_fixed(returned_out, 0))
 }
 
 ///|
@@ -211,6 +216,11 @@ pub fn get_default_printer(pcch_buffer : Bytes, buffer? : FixedArray[Byte]) -> B
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(ph_printer)
+extern "C" fn open_printer_out_ffi(p_printer_name : UInt64, ph_printer : FixedArray[Byte], p_default : UInt64) -> Int32 = "OpenPrinterW"
+
+///|
 /// `OpenPrinterW` (`winspool.drv`), idiomatic form of the raw `open_printer_w`.
 /// The OpenPrinter function retrieves a handle to the specified printer or print server or other types of handles in the print subsystem.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -221,9 +231,9 @@ pub fn get_default_printer(pcch_buffer : Bytes, buffer? : FixedArray[Byte]) -> B
 pub fn open_printer(printer_name? : String, default? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
   let printer_name_w = printer_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(printer_name_w)
-  let ph_printer_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(open_printer_w(@Win32Runtime.wide_cstr_ptr_opt(printer_name_w), ph_printer_out, default))
-  @Win32Runtime.read_u64_le(ph_printer_out, 0)
+  let ph_printer_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(open_printer_out_ffi(@Win32Runtime.wide_cstr_ptr_opt(printer_name_w), ph_printer_out, default))
+  @Win32Runtime.read_u64_le_fixed(ph_printer_out, 0)
 }
 
 ///|
@@ -235,6 +245,11 @@ pub fn open_printer(printer_name? : String, default? : UInt64 = 0UL) -> UInt64 r
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(p_no_bytes_read)
+extern "C" fn read_printer_out_ffi(h_printer : UInt64, p_buf : UInt64, cb_buf : UInt32, p_no_bytes_read : FixedArray[Byte]) -> Int32 = "ReadPrinter"
+
+///|
 /// `ReadPrinter` (`winspool.drv`), idiomatic form of the raw `read_printer_sys`.
 /// The ReadPrinter function retrieves data from the specified printer.
 /// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
@@ -243,9 +258,9 @@ pub fn open_printer(printer_name? : String, default? : UInt64 = 0UL) -> UInt64 r
 #cfg(platform="windows")
 pub fn read_printer(printer : UInt64, buf : FixedArray[Byte], cb_buf : UInt32) -> UInt32? {
   defer @Win32Runtime.keep_alive_fixed(buf)
-  let no_bytes_read_out = Bytes::make(8, b'\x00')
-  let ok = read_printer_sys(printer, @Win32Runtime.fixed_bytes_ptr(buf), cb_buf, no_bytes_read_out) != 0
-  if ok { Some(@Win32Runtime.read_u32_le(no_bytes_read_out, 0)) } else { None }
+  let no_bytes_read_out = FixedArray::make(8, b'\x00')
+  let ok = read_printer_out_ffi(printer, @Win32Runtime.fixed_bytes_ptr(buf), cb_buf, no_bytes_read_out) != 0
+  if ok { Some(@Win32Runtime.read_u32_le_fixed(no_bytes_read_out, 0)) } else { None }
 }
 
 ///|
@@ -258,6 +273,11 @@ pub fn read_printer(printer : UInt64, buf : FixedArray[Byte], cb_buf : UInt32) -
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(pc_written)
+extern "C" fn write_printer_out_ffi(h_printer : UInt64, p_buf : UInt64, cb_buf : UInt32, pc_written : FixedArray[Byte]) -> Int32 = "WritePrinter"
+
+///|
 /// `WritePrinter` (`winspool.drv`), idiomatic form of the raw `write_printer_sys`.
 /// The WritePrinter function notifies the print spooler that data should be written to the specified printer.
 /// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
@@ -265,9 +285,9 @@ pub fn read_printer(printer : UInt64, buf : FixedArray[Byte], cb_buf : UInt32) -
 /// Docs: <https://learn.microsoft.com/windows/win32/printdocs/writeprinter>
 #cfg(platform="windows")
 pub fn write_printer(printer : UInt64, buf : UInt64, cb_buf : UInt32) -> UInt32? {
-  let written_out = Bytes::make(8, b'\x00')
-  let ok = write_printer_sys(printer, buf, cb_buf, written_out) != 0
-  if ok { Some(@Win32Runtime.read_u32_le(written_out, 0)) } else { None }
+  let written_out = FixedArray::make(8, b'\x00')
+  let ok = write_printer_out_ffi(printer, buf, cb_buf, written_out) != 0
+  if ok { Some(@Win32Runtime.read_u32_le_fixed(written_out, 0)) } else { None }
 }
 
 ///|

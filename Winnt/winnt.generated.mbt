@@ -9,328 +9,431 @@ pub const WIN32_PACKAGE : String = "Winnt"
 /// `sizeof(CONTEXT)` (x64 bytes).
 /// Contains processor-specific register data. The system uses CONTEXT structures to perform various internal operations. (CONTEXT)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-context>
-pub const SIZEOF_CONTEXT : Int = 912
+pub const SIZEOF_CONTEXT : Int32 = 912
+
 ///|
 /// `sizeof(EXCEPTION_RECORD)` (x64 bytes).
 /// Describes an exception. (EXCEPTION_RECORD)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-exception_record>
-pub const SIZEOF_EXCEPTION_RECORD : Int = 152
+pub const SIZEOF_EXCEPTION_RECORD : Int32 = 152
+
 ///|
 /// `sizeof(IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY)` (x64 bytes).
-pub const SIZEOF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY : Int = 8
+pub const SIZEOF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY : Int32 = 8
+
 ///|
 /// `sizeof(UNICODE_STRING)` (x64 bytes).
 /// Used by various Local Security Authority (LSA) functions to specify a Unicode string.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/subauth/ns-subauth-unicode_string>
-pub const SIZEOF_UNICODE_STRING : Int = 16
+pub const SIZEOF_UNICODE_STRING : Int32 = 16
+
 ///|
 /// `sizeof(UNWIND_HISTORY_TABLE)` (x64 bytes).
-pub const SIZEOF_UNWIND_HISTORY_TABLE : Int = 216
+pub const SIZEOF_UNWIND_HISTORY_TABLE : Int32 = 216
 
 ///|
 /// `offsetof(CONTEXT, ContextFlags)` (x64 bytes).
-pub const OFF_CONTEXT_ContextFlags : Int = 0
+pub const OFF_CONTEXT_ContextFlags : Int32 = 0
+
 ///|
 /// `offsetof(CONTEXT, Cpsr)` (x64 bytes).
-pub const OFF_CONTEXT_Cpsr : Int = 4
+pub const OFF_CONTEXT_Cpsr : Int32 = 4
+
 ///|
 /// `offsetof(CONTEXT, Anonymous)` (x64 bytes).
-pub const OFF_CONTEXT_Anonymous : Int = 8
+pub const OFF_CONTEXT_Anonymous : Int32 = 8
+
 ///|
 /// `offsetof(CONTEXT, X)` (x64 bytes).
-pub const OFF_CONTEXT_X : Int = 8
+pub const OFF_CONTEXT_X : Int32 = 8
+
 ///|
 /// `offsetof(CONTEXT, X0)` (x64 bytes).
-pub const OFF_CONTEXT_X0 : Int = 8
+pub const OFF_CONTEXT_X0 : Int32 = 8
+
 ///|
 /// `offsetof(CONTEXT, X1)` (x64 bytes).
-pub const OFF_CONTEXT_X1 : Int = 16
+pub const OFF_CONTEXT_X1 : Int32 = 16
+
 ///|
 /// `offsetof(CONTEXT, X2)` (x64 bytes).
-pub const OFF_CONTEXT_X2 : Int = 24
+pub const OFF_CONTEXT_X2 : Int32 = 24
+
 ///|
 /// `offsetof(CONTEXT, X3)` (x64 bytes).
-pub const OFF_CONTEXT_X3 : Int = 32
+pub const OFF_CONTEXT_X3 : Int32 = 32
+
 ///|
 /// `offsetof(CONTEXT, X4)` (x64 bytes).
-pub const OFF_CONTEXT_X4 : Int = 40
+pub const OFF_CONTEXT_X4 : Int32 = 40
+
 ///|
 /// `offsetof(CONTEXT, X5)` (x64 bytes).
-pub const OFF_CONTEXT_X5 : Int = 48
+pub const OFF_CONTEXT_X5 : Int32 = 48
+
 ///|
 /// `offsetof(CONTEXT, X6)` (x64 bytes).
-pub const OFF_CONTEXT_X6 : Int = 56
+pub const OFF_CONTEXT_X6 : Int32 = 56
+
 ///|
 /// `offsetof(CONTEXT, X7)` (x64 bytes).
-pub const OFF_CONTEXT_X7 : Int = 64
+pub const OFF_CONTEXT_X7 : Int32 = 64
+
 ///|
 /// `offsetof(CONTEXT, X8)` (x64 bytes).
-pub const OFF_CONTEXT_X8 : Int = 72
+pub const OFF_CONTEXT_X8 : Int32 = 72
+
 ///|
 /// `offsetof(CONTEXT, X9)` (x64 bytes).
-pub const OFF_CONTEXT_X9 : Int = 80
+pub const OFF_CONTEXT_X9 : Int32 = 80
+
 ///|
 /// `offsetof(CONTEXT, X10)` (x64 bytes).
-pub const OFF_CONTEXT_X10 : Int = 88
+pub const OFF_CONTEXT_X10 : Int32 = 88
+
 ///|
 /// `offsetof(CONTEXT, X11)` (x64 bytes).
-pub const OFF_CONTEXT_X11 : Int = 96
+pub const OFF_CONTEXT_X11 : Int32 = 96
+
 ///|
 /// `offsetof(CONTEXT, X12)` (x64 bytes).
-pub const OFF_CONTEXT_X12 : Int = 104
+pub const OFF_CONTEXT_X12 : Int32 = 104
+
 ///|
 /// `offsetof(CONTEXT, X13)` (x64 bytes).
-pub const OFF_CONTEXT_X13 : Int = 112
+pub const OFF_CONTEXT_X13 : Int32 = 112
+
 ///|
 /// `offsetof(CONTEXT, X14)` (x64 bytes).
-pub const OFF_CONTEXT_X14 : Int = 120
+pub const OFF_CONTEXT_X14 : Int32 = 120
+
 ///|
 /// `offsetof(CONTEXT, X15)` (x64 bytes).
-pub const OFF_CONTEXT_X15 : Int = 128
+pub const OFF_CONTEXT_X15 : Int32 = 128
+
 ///|
 /// `offsetof(CONTEXT, X16)` (x64 bytes).
-pub const OFF_CONTEXT_X16 : Int = 136
+pub const OFF_CONTEXT_X16 : Int32 = 136
+
 ///|
 /// `offsetof(CONTEXT, X17)` (x64 bytes).
-pub const OFF_CONTEXT_X17 : Int = 144
+pub const OFF_CONTEXT_X17 : Int32 = 144
+
 ///|
 /// `offsetof(CONTEXT, X18)` (x64 bytes).
-pub const OFF_CONTEXT_X18 : Int = 152
+pub const OFF_CONTEXT_X18 : Int32 = 152
+
 ///|
 /// `offsetof(CONTEXT, X19)` (x64 bytes).
-pub const OFF_CONTEXT_X19 : Int = 160
+pub const OFF_CONTEXT_X19 : Int32 = 160
+
 ///|
 /// `offsetof(CONTEXT, X20)` (x64 bytes).
-pub const OFF_CONTEXT_X20 : Int = 168
+pub const OFF_CONTEXT_X20 : Int32 = 168
+
 ///|
 /// `offsetof(CONTEXT, X21)` (x64 bytes).
-pub const OFF_CONTEXT_X21 : Int = 176
+pub const OFF_CONTEXT_X21 : Int32 = 176
+
 ///|
 /// `offsetof(CONTEXT, X22)` (x64 bytes).
-pub const OFF_CONTEXT_X22 : Int = 184
+pub const OFF_CONTEXT_X22 : Int32 = 184
+
 ///|
 /// `offsetof(CONTEXT, X23)` (x64 bytes).
-pub const OFF_CONTEXT_X23 : Int = 192
+pub const OFF_CONTEXT_X23 : Int32 = 192
+
 ///|
 /// `offsetof(CONTEXT, X24)` (x64 bytes).
-pub const OFF_CONTEXT_X24 : Int = 200
+pub const OFF_CONTEXT_X24 : Int32 = 200
+
 ///|
 /// `offsetof(CONTEXT, X25)` (x64 bytes).
-pub const OFF_CONTEXT_X25 : Int = 208
+pub const OFF_CONTEXT_X25 : Int32 = 208
+
 ///|
 /// `offsetof(CONTEXT, X26)` (x64 bytes).
-pub const OFF_CONTEXT_X26 : Int = 216
+pub const OFF_CONTEXT_X26 : Int32 = 216
+
 ///|
 /// `offsetof(CONTEXT, X27)` (x64 bytes).
-pub const OFF_CONTEXT_X27 : Int = 224
+pub const OFF_CONTEXT_X27 : Int32 = 224
+
 ///|
 /// `offsetof(CONTEXT, X28)` (x64 bytes).
-pub const OFF_CONTEXT_X28 : Int = 232
+pub const OFF_CONTEXT_X28 : Int32 = 232
+
 ///|
 /// `offsetof(CONTEXT, Fp)` (x64 bytes).
-pub const OFF_CONTEXT_Fp : Int = 240
+pub const OFF_CONTEXT_Fp : Int32 = 240
+
 ///|
 /// `offsetof(CONTEXT, Lr)` (x64 bytes).
-pub const OFF_CONTEXT_Lr : Int = 248
+pub const OFF_CONTEXT_Lr : Int32 = 248
+
 ///|
 /// `offsetof(CONTEXT, Sp)` (x64 bytes).
-pub const OFF_CONTEXT_Sp : Int = 256
+pub const OFF_CONTEXT_Sp : Int32 = 256
+
 ///|
 /// `offsetof(CONTEXT, Pc)` (x64 bytes).
-pub const OFF_CONTEXT_Pc : Int = 264
+pub const OFF_CONTEXT_Pc : Int32 = 264
+
 ///|
 /// `offsetof(CONTEXT, V)` (x64 bytes).
-pub const OFF_CONTEXT_V : Int = 272
+pub const OFF_CONTEXT_V : Int32 = 272
+
 ///|
 /// `offsetof(CONTEXT, Fpcr)` (x64 bytes).
-pub const OFF_CONTEXT_Fpcr : Int = 784
+pub const OFF_CONTEXT_Fpcr : Int32 = 784
+
 ///|
 /// `offsetof(CONTEXT, Fpsr)` (x64 bytes).
-pub const OFF_CONTEXT_Fpsr : Int = 788
+pub const OFF_CONTEXT_Fpsr : Int32 = 788
+
 ///|
 /// `offsetof(CONTEXT, Bcr)` (x64 bytes).
-pub const OFF_CONTEXT_Bcr : Int = 792
+pub const OFF_CONTEXT_Bcr : Int32 = 792
+
 ///|
 /// `offsetof(CONTEXT, Bvr)` (x64 bytes).
-pub const OFF_CONTEXT_Bvr : Int = 824
+pub const OFF_CONTEXT_Bvr : Int32 = 824
+
 ///|
 /// `offsetof(CONTEXT, Wcr)` (x64 bytes).
-pub const OFF_CONTEXT_Wcr : Int = 888
+pub const OFF_CONTEXT_Wcr : Int32 = 888
+
 ///|
 /// `offsetof(CONTEXT, Wvr)` (x64 bytes).
-pub const OFF_CONTEXT_Wvr : Int = 896
+pub const OFF_CONTEXT_Wvr : Int32 = 896
+
 ///|
 /// `offsetof(EXCEPTION_RECORD, ExceptionCode)` (x64 bytes).
-pub const OFF_EXCEPTION_RECORD_ExceptionCode : Int = 0
+pub const OFF_EXCEPTION_RECORD_ExceptionCode : Int32 = 0
+
 ///|
 /// `offsetof(EXCEPTION_RECORD, ExceptionFlags)` (x64 bytes).
-pub const OFF_EXCEPTION_RECORD_ExceptionFlags : Int = 4
+pub const OFF_EXCEPTION_RECORD_ExceptionFlags : Int32 = 4
+
 ///|
 /// `offsetof(EXCEPTION_RECORD, ExceptionRecord)` (x64 bytes).
-pub const OFF_EXCEPTION_RECORD_ExceptionRecord : Int = 8
+pub const OFF_EXCEPTION_RECORD_ExceptionRecord : Int32 = 8
+
 ///|
 /// `offsetof(EXCEPTION_RECORD, ExceptionAddress)` (x64 bytes).
-pub const OFF_EXCEPTION_RECORD_ExceptionAddress : Int = 16
+pub const OFF_EXCEPTION_RECORD_ExceptionAddress : Int32 = 16
+
 ///|
 /// `offsetof(EXCEPTION_RECORD, NumberParameters)` (x64 bytes).
-pub const OFF_EXCEPTION_RECORD_NumberParameters : Int = 24
+pub const OFF_EXCEPTION_RECORD_NumberParameters : Int32 = 24
+
 ///|
 /// `offsetof(EXCEPTION_RECORD, ExceptionInformation)` (x64 bytes).
-pub const OFF_EXCEPTION_RECORD_ExceptionInformation : Int = 32
+pub const OFF_EXCEPTION_RECORD_ExceptionInformation : Int32 = 32
+
 ///|
 /// `offsetof(IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY, BeginAddress)` (x64 bytes).
-pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_BeginAddress : Int = 0
+pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_BeginAddress : Int32 = 0
+
 ///|
 /// `offsetof(IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY, Anonymous)` (x64 bytes).
-pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_Anonymous : Int = 4
+pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_Anonymous : Int32 = 4
+
 ///|
 /// `offsetof(IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY, UnwindData)` (x64 bytes).
-pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_UnwindData : Int = 4
+pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_UnwindData : Int32 = 4
+
 ///|
 /// `offsetof(UNICODE_STRING, Length)` (x64 bytes).
-pub const OFF_UNICODE_STRING_Length : Int = 0
+pub const OFF_UNICODE_STRING_Length : Int32 = 0
+
 ///|
 /// `offsetof(UNICODE_STRING, MaximumLength)` (x64 bytes).
-pub const OFF_UNICODE_STRING_MaximumLength : Int = 2
+pub const OFF_UNICODE_STRING_MaximumLength : Int32 = 2
+
 ///|
 /// `offsetof(UNICODE_STRING, Buffer)` (x64 bytes).
-pub const OFF_UNICODE_STRING_Buffer : Int = 8
+pub const OFF_UNICODE_STRING_Buffer : Int32 = 8
+
 ///|
 /// `offsetof(UNWIND_HISTORY_TABLE, Count)` (x64 bytes).
-pub const OFF_UNWIND_HISTORY_TABLE_Count : Int = 0
+pub const OFF_UNWIND_HISTORY_TABLE_Count : Int32 = 0
+
 ///|
 /// `offsetof(UNWIND_HISTORY_TABLE, LocalHint)` (x64 bytes).
-pub const OFF_UNWIND_HISTORY_TABLE_LocalHint : Int = 4
+pub const OFF_UNWIND_HISTORY_TABLE_LocalHint : Int32 = 4
+
 ///|
 /// `offsetof(UNWIND_HISTORY_TABLE, GlobalHint)` (x64 bytes).
-pub const OFF_UNWIND_HISTORY_TABLE_GlobalHint : Int = 5
+pub const OFF_UNWIND_HISTORY_TABLE_GlobalHint : Int32 = 5
+
 ///|
 /// `offsetof(UNWIND_HISTORY_TABLE, Search)` (x64 bytes).
-pub const OFF_UNWIND_HISTORY_TABLE_Search : Int = 6
+pub const OFF_UNWIND_HISTORY_TABLE_Search : Int32 = 6
+
 ///|
 /// `offsetof(UNWIND_HISTORY_TABLE, Once)` (x64 bytes).
-pub const OFF_UNWIND_HISTORY_TABLE_Once : Int = 7
+pub const OFF_UNWIND_HISTORY_TABLE_Once : Int32 = 7
+
 ///|
 /// `offsetof(UNWIND_HISTORY_TABLE, LowAddress)` (x64 bytes).
-pub const OFF_UNWIND_HISTORY_TABLE_LowAddress : Int = 8
+pub const OFF_UNWIND_HISTORY_TABLE_LowAddress : Int32 = 8
+
 ///|
 /// `offsetof(UNWIND_HISTORY_TABLE, HighAddress)` (x64 bytes).
-pub const OFF_UNWIND_HISTORY_TABLE_HighAddress : Int = 16
+pub const OFF_UNWIND_HISTORY_TABLE_HighAddress : Int32 = 16
+
 ///|
 /// `offsetof(UNWIND_HISTORY_TABLE, Entry)` (x64 bytes).
-pub const OFF_UNWIND_HISTORY_TABLE_Entry : Int = 24
+pub const OFF_UNWIND_HISTORY_TABLE_Entry : Int32 = 24
 
 ///|
 /// Fixed inline array length of `CONTEXT.Bcr`.
-pub const LEN_CONTEXT_Bcr : Int = 8
+pub const LEN_CONTEXT_Bcr : Int32 = 8
+
 ///|
 /// Element byte size of `CONTEXT.Bcr`.
-pub const ELEM_SIZE_CONTEXT_Bcr : Int = 4
+pub const ELEM_SIZE_CONTEXT_Bcr : Int32 = 4
+
 ///|
 /// Fixed inline array length of `CONTEXT.Bvr`.
-pub const LEN_CONTEXT_Bvr : Int = 8
+pub const LEN_CONTEXT_Bvr : Int32 = 8
+
 ///|
 /// Element byte size of `CONTEXT.Bvr`.
-pub const ELEM_SIZE_CONTEXT_Bvr : Int = 8
+pub const ELEM_SIZE_CONTEXT_Bvr : Int32 = 8
+
 ///|
 /// Fixed inline array length of `CONTEXT.V`.
-pub const LEN_CONTEXT_V : Int = 32
+pub const LEN_CONTEXT_V : Int32 = 32
+
 ///|
 /// Element byte size of `CONTEXT.V`.
-pub const ELEM_SIZE_CONTEXT_V : Int = 16
+pub const ELEM_SIZE_CONTEXT_V : Int32 = 16
+
 ///|
 /// Fixed inline array length of `CONTEXT.Wcr`.
-pub const LEN_CONTEXT_Wcr : Int = 2
+pub const LEN_CONTEXT_Wcr : Int32 = 2
+
 ///|
 /// Element byte size of `CONTEXT.Wcr`.
-pub const ELEM_SIZE_CONTEXT_Wcr : Int = 4
+pub const ELEM_SIZE_CONTEXT_Wcr : Int32 = 4
+
 ///|
 /// Fixed inline array length of `CONTEXT.Wvr`.
-pub const LEN_CONTEXT_Wvr : Int = 2
+pub const LEN_CONTEXT_Wvr : Int32 = 2
+
 ///|
 /// Element byte size of `CONTEXT.Wvr`.
-pub const ELEM_SIZE_CONTEXT_Wvr : Int = 8
+pub const ELEM_SIZE_CONTEXT_Wvr : Int32 = 8
+
 ///|
 /// Fixed inline array length of `CONTEXT.X`.
-pub const LEN_CONTEXT_X : Int = 31
+pub const LEN_CONTEXT_X : Int32 = 31
+
 ///|
 /// Element byte size of `CONTEXT.X`.
-pub const ELEM_SIZE_CONTEXT_X : Int = 8
+pub const ELEM_SIZE_CONTEXT_X : Int32 = 8
+
 ///|
 /// Fixed inline array length of `EXCEPTION_RECORD.ExceptionInformation`.
-pub const LEN_EXCEPTION_RECORD_ExceptionInformation : Int = 15
+pub const LEN_EXCEPTION_RECORD_ExceptionInformation : Int32 = 15
+
 ///|
 /// Element byte size of `EXCEPTION_RECORD.ExceptionInformation`.
-pub const ELEM_SIZE_EXCEPTION_RECORD_ExceptionInformation : Int = 8
+pub const ELEM_SIZE_EXCEPTION_RECORD_ExceptionInformation : Int32 = 8
+
 ///|
 /// Fixed inline array length of `UNWIND_HISTORY_TABLE.Entry`.
-pub const LEN_UNWIND_HISTORY_TABLE_Entry : Int = 12
+pub const LEN_UNWIND_HISTORY_TABLE_Entry : Int32 = 12
+
 ///|
 /// Element byte size of `UNWIND_HISTORY_TABLE.Entry`.
-pub const ELEM_SIZE_UNWIND_HISTORY_TABLE_Entry : Int = 16
+pub const ELEM_SIZE_UNWIND_HISTORY_TABLE_Entry : Int32 = 16
+
 ///|
 /// `offsetof(IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY, Flag)` backing field (x64 bytes).
-pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_Flag : Int = 4
+pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_Flag : Int32 = 4
+
 ///|
 /// Bit offset of `IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY.Flag`.
-pub const BITOFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_Flag : Int = 0
+pub const BITOFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_Flag : Int32 = 0
+
 ///|
 /// Bit length of `IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY.Flag`.
-pub const BITLEN_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_Flag : Int = 2
+pub const BITLEN_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_Flag : Int32 = 2
+
 ///|
 /// `offsetof(IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY, FunctionLength)` backing field (x64 bytes).
-pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_FunctionLength : Int = 4
+pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_FunctionLength : Int32 = 4
+
 ///|
 /// Bit offset of `IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY.FunctionLength`.
-pub const BITOFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_FunctionLength : Int = 2
+pub const BITOFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_FunctionLength : Int32 = 2
+
 ///|
 /// Bit length of `IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY.FunctionLength`.
-pub const BITLEN_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_FunctionLength : Int = 11
+pub const BITLEN_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_FunctionLength : Int32 = 11
+
 ///|
 /// `offsetof(IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY, RegF)` backing field (x64 bytes).
-pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_RegF : Int = 4
+pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_RegF : Int32 = 4
+
 ///|
 /// Bit offset of `IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY.RegF`.
-pub const BITOFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_RegF : Int = 13
+pub const BITOFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_RegF : Int32 = 13
+
 ///|
 /// Bit length of `IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY.RegF`.
-pub const BITLEN_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_RegF : Int = 3
+pub const BITLEN_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_RegF : Int32 = 3
+
 ///|
 /// `offsetof(IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY, RegI)` backing field (x64 bytes).
-pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_RegI : Int = 4
+pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_RegI : Int32 = 4
+
 ///|
 /// Bit offset of `IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY.RegI`.
-pub const BITOFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_RegI : Int = 16
+pub const BITOFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_RegI : Int32 = 16
+
 ///|
 /// Bit length of `IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY.RegI`.
-pub const BITLEN_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_RegI : Int = 4
+pub const BITLEN_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_RegI : Int32 = 4
+
 ///|
 /// `offsetof(IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY, H)` backing field (x64 bytes).
-pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_H : Int = 4
+pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_H : Int32 = 4
+
 ///|
 /// Bit offset of `IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY.H`.
-pub const BITOFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_H : Int = 20
+pub const BITOFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_H : Int32 = 20
+
 ///|
 /// Bit length of `IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY.H`.
-pub const BITLEN_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_H : Int = 1
+pub const BITLEN_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_H : Int32 = 1
+
 ///|
 /// `offsetof(IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY, CR)` backing field (x64 bytes).
-pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_CR : Int = 4
+pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_CR : Int32 = 4
+
 ///|
 /// Bit offset of `IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY.CR`.
-pub const BITOFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_CR : Int = 21
+pub const BITOFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_CR : Int32 = 21
+
 ///|
 /// Bit length of `IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY.CR`.
-pub const BITLEN_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_CR : Int = 2
+pub const BITLEN_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_CR : Int32 = 2
+
 ///|
 /// `offsetof(IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY, FrameSize)` backing field (x64 bytes).
-pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_FrameSize : Int = 4
+pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_FrameSize : Int32 = 4
+
 ///|
 /// Bit offset of `IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY.FrameSize`.
-pub const BITOFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_FrameSize : Int = 23
+pub const BITOFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_FrameSize : Int32 = 23
+
 ///|
 /// Bit length of `IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY.FrameSize`.
-pub const BITLEN_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_FrameSize : Int = 9
+pub const BITLEN_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_FrameSize : Int32 = 9
 
 ///|
 /// Win32 API `RtlAddFunctionTable` (`KERNEL32.dll`).
@@ -339,7 +442,11 @@ pub const BITLEN_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_FrameSize : Int = 9
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtladdfunctiontable>
 #cfg(platform="windows")
 #borrow(function_table)
-pub extern "C" fn rtl_add_function_table(function_table : Bytes, entry_count : UInt32, base_address : UInt64) -> Byte = "RtlAddFunctionTable"
+pub extern "C" fn rtl_add_function_table(
+  function_table : Bytes,
+  entry_count : UInt32,
+  base_address : UInt64,
+) -> Byte = "RtlAddFunctionTable"
 
 ///|
 /// Win32 API `RtlCaptureContext` (`KERNEL32.dll`).
@@ -358,26 +465,43 @@ pub extern "C" fn rtl_capture_context(context_record : Bytes) -> Unit = "RtlCapt
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtlcapturestackbacktrace>
 #cfg(platform="windows")
 #borrow(back_trace)
-pub extern "C" fn rtl_capture_stack_back_trace(frames_to_skip : UInt32, frames_to_capture : UInt32, back_trace : Bytes, back_trace_hash : UInt64) -> UInt16 = "RtlCaptureStackBackTrace"
+pub extern "C" fn rtl_capture_stack_back_trace(
+  frames_to_skip : UInt32,
+  frames_to_capture : UInt32,
+  back_trace : Bytes,
+  back_trace_hash : UInt64,
+) -> UInt16 = "RtlCaptureStackBackTrace"
 
 ///|
 /// Win32 API `RtlCompareMemory` (`KERNEL32.dll`).
 /// - `source1`: ptr (addr; 0=NULL)
 /// - `source2`: ptr (addr; 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn rtl_compare_memory(source1 : UInt64, source2 : UInt64, length : UInt64) -> UInt64 = "RtlCompareMemory"
+pub extern "C" fn rtl_compare_memory(
+  source1 : UInt64,
+  source2 : UInt64,
+  length : UInt64,
+) -> UInt64 = "RtlCompareMemory"
 
 ///|
 /// Win32 API `RtlCrc32` (`ntdll.dll`).
 /// - `buffer`: ptr (addr; 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn rtl_crc32(buffer : UInt64, size : UInt64, initial_crc : UInt32) -> UInt32 = "RtlCrc32"
+pub extern "C" fn rtl_crc32(
+  buffer : UInt64,
+  size : UInt64,
+  initial_crc : UInt32,
+) -> UInt32 = "RtlCrc32"
 
 ///|
 /// Win32 API `RtlCrc64` (`ntdll.dll`).
 /// - `buffer`: ptr (addr; 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn rtl_crc64(buffer : UInt64, size : UInt64, initial_crc : UInt64) -> UInt64 = "RtlCrc64"
+pub extern "C" fn rtl_crc64(
+  buffer : UInt64,
+  size : UInt64,
+  initial_crc : UInt64,
+) -> UInt64 = "RtlCrc64"
 
 ///|
 /// Win32 API `RtlDeleteFunctionTable` (`KERNEL32.dll`).
@@ -402,7 +526,13 @@ pub extern "C" fn rtl_free_unicode_string(unicode_string : Bytes) -> Unit = "Rtl
 /// - `returned_product_type`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(returned_product_type)
-pub extern "C" fn rtl_get_product_info_sys(os_major_version : UInt32, os_minor_version : UInt32, sp_major_version : UInt32, sp_minor_version : UInt32, returned_product_type : Bytes) -> Byte = "RtlGetProductInfo"
+pub extern "C" fn rtl_get_product_info_sys(
+  os_major_version : UInt32,
+  os_minor_version : UInt32,
+  sp_major_version : UInt32,
+  sp_minor_version : UInt32,
+  returned_product_type : Bytes,
+) -> Byte = "RtlGetProductInfo"
 
 ///|
 /// Win32 API `RtlInitUnicodeString` (`ntdll.dll`).
@@ -412,7 +542,10 @@ pub extern "C" fn rtl_get_product_info_sys(os_major_version : UInt32, os_minor_v
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtlinitunicodestring>
 #cfg(platform="windows")
 #borrow(destination_string)
-pub extern "C" fn rtl_init_unicode_string(destination_string : Bytes, source_string : UInt64) -> Unit = "RtlInitUnicodeString"
+pub extern "C" fn rtl_init_unicode_string(
+  destination_string : Bytes,
+  source_string : UInt64,
+) -> Unit = "RtlInitUnicodeString"
 
 ///|
 /// Win32 API `RtlInstallFunctionTableCallback` (`KERNEL32.dll`).
@@ -422,7 +555,14 @@ pub extern "C" fn rtl_init_unicode_string(destination_string : Bytes, source_str
 /// - `out_of_process_callback_dll`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtlinstallfunctiontablecallback>
 #cfg(platform="windows")
-pub extern "C" fn rtl_install_function_table_callback(table_identifier : UInt64, base_address : UInt64, length : UInt32, callback : UInt64, context : UInt64, out_of_process_callback_dll : UInt64) -> Byte = "RtlInstallFunctionTableCallback"
+pub extern "C" fn rtl_install_function_table_callback(
+  table_identifier : UInt64,
+  base_address : UInt64,
+  length : UInt32,
+  callback : UInt64,
+  context : UInt64,
+  out_of_process_callback_dll : UInt64,
+) -> Byte = "RtlInstallFunctionTableCallback"
 
 ///|
 /// Win32 API `RtlLookupFunctionEntry` (`KERNEL32.dll`).
@@ -432,7 +572,11 @@ pub extern "C" fn rtl_install_function_table_callback(table_identifier : UInt64,
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtllookupfunctionentry>
 #cfg(platform="windows")
 #borrow(image_base)
-pub extern "C" fn rtl_lookup_function_entry(control_pc : UInt64, image_base : Bytes, history_table : UInt64) -> UInt64 = "RtlLookupFunctionEntry"
+pub extern "C" fn rtl_lookup_function_entry(
+  control_pc : UInt64,
+  image_base : Bytes,
+  history_table : UInt64,
+) -> UInt64 = "RtlLookupFunctionEntry"
 
 ///|
 /// Win32 API `RtlNtStatusToDosError` (`ntdll.dll`).
@@ -449,7 +593,10 @@ pub extern "C" fn rtl_nt_status_to_dos_error(status : Int32) -> UInt32 = "RtlNtS
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtlpctofileheader>
 #cfg(platform="windows")
 #borrow(base_of_image)
-pub extern "C" fn rtl_pc_to_file_header(pc_value : UInt64, base_of_image : Bytes) -> UInt64 = "RtlPcToFileHeader"
+pub extern "C" fn rtl_pc_to_file_header(
+  pc_value : UInt64,
+  base_of_image : Bytes,
+) -> UInt64 = "RtlPcToFileHeader"
 
 ///|
 /// Win32 API `RtlUniform` (`ntdll.dll`).
@@ -472,26 +619,60 @@ pub extern "C" fn rtl_uniform(seed : Bytes) -> UInt32 = "RtlUniform"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtlunwindex>
 #cfg(platform="windows")
 #borrow(context_record)
-pub extern "C" fn rtl_unwind_ex(target_frame : UInt64, target_ip : UInt64, exception_record : UInt64, return_value : UInt64, context_record : Bytes, history_table : UInt64) -> Unit = "RtlUnwindEx"
+pub extern "C" fn rtl_unwind_ex(
+  target_frame : UInt64,
+  target_ip : UInt64,
+  exception_record : UInt64,
+  return_value : UInt64,
+  context_record : Bytes,
+  history_table : UInt64,
+) -> Unit = "RtlUnwindEx"
+
+///|
+#cfg(platform="windows")
+#borrow(returned_product_type)
+extern "C" fn rtl_get_product_info_out_ffi(
+  os_major_version : UInt32,
+  os_minor_version : UInt32,
+  sp_major_version : UInt32,
+  sp_minor_version : UInt32,
+  returned_product_type : FixedArray[Byte],
+) -> Byte = "RtlGetProductInfo"
 
 ///|
 /// `RtlGetProductInfo` (`ntdll.dll`), idiomatic form of the raw `rtl_get_product_info_sys`.
 /// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
 /// Off Windows: returns a zero value.
 #cfg(platform="windows")
-pub fn rtl_get_product_info(os_major_version : UInt32, os_minor_version : UInt32, sp_major_version : UInt32, sp_minor_version : UInt32) -> UInt32? {
-  let returned_product_type_out = Bytes::make(8, b'\x00')
-  let ok = rtl_get_product_info_sys(os_major_version, os_minor_version, sp_major_version, sp_minor_version, returned_product_type_out) != b'\x00'
-  if ok { Some(@Win32Runtime.read_u32_le(returned_product_type_out, 0)) } else { None }
+pub fn rtl_get_product_info(
+  os_major_version : UInt32,
+  os_minor_version : UInt32,
+  sp_major_version : UInt32,
+  sp_minor_version : UInt32,
+) -> UInt32? {
+  let returned_product_type_out = FixedArray::make(8, b'\x00')
+  let ok = rtl_get_product_info_out_ffi(
+      os_major_version, os_minor_version, sp_major_version, sp_minor_version, returned_product_type_out,
+    ) !=
+    b'\x00'
+  if ok {
+    Some(@Win32Runtime.read_u32_le_fixed(returned_product_type_out, 0))
+  } else {
+    None
+  }
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn rtl_get_product_info(os_major_version : UInt32, os_minor_version : UInt32, sp_major_version : UInt32, sp_minor_version : UInt32) -> UInt32? {
+pub fn rtl_get_product_info(
+  os_major_version : UInt32,
+  os_minor_version : UInt32,
+  sp_major_version : UInt32,
+  sp_minor_version : UInt32,
+) -> UInt32? {
   ignore(os_major_version)
   ignore(os_minor_version)
   ignore(sp_major_version)
   ignore(sp_minor_version)
   None
 }
-

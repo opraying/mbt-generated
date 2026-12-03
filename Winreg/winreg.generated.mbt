@@ -262,6 +262,11 @@ pub fn reg_flush_key(key : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(phk_result)
+extern "C" fn reg_open_key_ex_out_ffi(h_key : UInt64, lp_sub_key : UInt64, ul_options : UInt32, sam_desired : UInt32, phk_result : FixedArray[Byte]) -> UInt32 = "RegOpenKeyExW"
+
+///|
 /// `RegOpenKeyExW` (`ADVAPI32.dll`), idiomatic form of the raw `reg_open_key_ex_w`.
 /// Opens the specified registry key. Note that key names are not case sensitive. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
@@ -272,9 +277,9 @@ pub fn reg_flush_key(key : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
 pub fn reg_open_key_ex(key : UInt64, options : UInt32, sam_desired : UInt32, sub_key? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
   let sub_key_w = sub_key.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(sub_key_w)
-  let phk_result_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_error(reg_open_key_ex_w(key, @Win32Runtime.wide_cstr_ptr_opt(sub_key_w), options, sam_desired, phk_result_out))
-  @Win32Runtime.read_u64_le(phk_result_out, 0)
+  let phk_result_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_error(reg_open_key_ex_out_ffi(key, @Win32Runtime.wide_cstr_ptr_opt(sub_key_w), options, sam_desired, phk_result_out))
+  @Win32Runtime.read_u64_le_fixed(phk_result_out, 0)
 }
 
 ///|

@@ -210,6 +210,11 @@ pub extern "C" fn wow64_set_thread_default_guest_machine(machine : UInt16) -> UI
 pub extern "C" fn wow64_suspend_thread(h_thread : UInt64) -> UInt32 = "Wow64SuspendThread"
 
 ///|
+#cfg(platform="windows")
+#borrow(machine_is_supported)
+extern "C" fn is_wow64_guest_machine_supported_out_ffi(wow_guest_machine : UInt16, machine_is_supported : FixedArray[Byte]) -> Int32 = "IsWow64GuestMachineSupported"
+
+///|
 /// `IsWow64GuestMachineSupported` (`KERNEL32.dll`), idiomatic form of the raw `is_wow64_guest_machine_supported_sys`.
 /// Determines which architectures are supported (under WOW64) on the given machine architecture.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
@@ -218,9 +223,9 @@ pub extern "C" fn wow64_suspend_thread(h_thread : UInt64) -> UInt32 = "Wow64Susp
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wow64apiset/nf-wow64apiset-iswow64guestmachinesupported>
 #cfg(platform="windows")
 pub fn is_wow64_guest_machine_supported(wow_guest_machine : UInt16) -> Bool raise @Win32Runtime.Win32Failure {
-  let machine_is_supported_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_hresult(is_wow64_guest_machine_supported_sys(wow_guest_machine, machine_is_supported_out))
-  @Win32Runtime.read_i32_le(machine_is_supported_out, 0) != 0
+  let machine_is_supported_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_hresult(is_wow64_guest_machine_supported_out_ffi(wow_guest_machine, machine_is_supported_out))
+  @Win32Runtime.read_i32_le_fixed(machine_is_supported_out, 0) != 0
 }
 
 ///|
@@ -229,6 +234,11 @@ pub fn is_wow64_guest_machine_supported(wow_guest_machine : UInt16) -> Bool rais
   ignore(wow_guest_machine)
   @Win32Runtime.raise_not_implemented()
 }
+
+///|
+#cfg(platform="windows")
+#borrow(wow64process)
+extern "C" fn is_wow64_process_out_ffi(h_process : UInt64, wow64process : FixedArray[Byte]) -> Int32 = "IsWow64Process"
 
 ///|
 /// `IsWow64Process` (`KERNEL32.dll`), idiomatic form of the raw `is_wow64_process_sys`.
@@ -240,9 +250,9 @@ pub fn is_wow64_guest_machine_supported(wow_guest_machine : UInt16) -> Bool rais
 #cfg(platform="windows")
 pub fn is_wow64_process(process : @Win32Runtime.OwnedHandle) -> Bool raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(process)
-  let wow64process_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(is_wow64_process_sys(process.raw(), wow64process_out))
-  @Win32Runtime.read_i32_le(wow64process_out, 0) != 0
+  let wow64process_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(is_wow64_process_out_ffi(process.raw(), wow64process_out))
+  @Win32Runtime.read_i32_le_fixed(wow64process_out, 0) != 0
 }
 
 ///|
@@ -278,6 +288,11 @@ pub fn is_wow64_process2(process : @Win32Runtime.OwnedHandle) -> (UInt16, UInt16
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(old_value)
+extern "C" fn wow64_disable_wow64_fs_redirection_out_ffi(old_value : FixedArray[Byte]) -> Int32 = "Wow64DisableWow64FsRedirection"
+
+///|
 /// `Wow64DisableWow64FsRedirection` (`KERNEL32.dll`), idiomatic form of the raw `wow64_disable_wow64_fs_redirection_sys`.
 /// Disables file system redirection for the calling thread. File system redirection is enabled by default.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -286,9 +301,9 @@ pub fn is_wow64_process2(process : @Win32Runtime.OwnedHandle) -> (UInt16, UInt16
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wow64apiset/nf-wow64apiset-wow64disablewow64fsredirection>
 #cfg(platform="windows")
 pub fn wow64_disable_wow64_fs_redirection() -> UInt64 raise @Win32Runtime.Win32Failure {
-  let old_value_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(wow64_disable_wow64_fs_redirection_sys(old_value_out))
-  @Win32Runtime.read_u64_le(old_value_out, 0)
+  let old_value_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(wow64_disable_wow64_fs_redirection_out_ffi(old_value_out))
+  @Win32Runtime.read_u64_le_fixed(old_value_out, 0)
 }
 
 ///|

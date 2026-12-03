@@ -379,6 +379,11 @@ pub fn close_decompressor(decompressor_handle : UInt64) -> Unit raise @Win32Runt
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(compressed_data_size)
+extern "C" fn compress_out_ffi(compressor_handle : UInt64, uncompressed_data : UInt64, uncompressed_data_size : UInt64, compressed_buffer : UInt64, compressed_buffer_size : UInt64, compressed_data_size : FixedArray[Byte]) -> Int32 = "Compress"
+
+///|
 /// `Compress` (`Cabinet.dll`), idiomatic form of the raw `compress_sys`.
 /// Takes a block of information and compresses it.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -388,9 +393,9 @@ pub fn close_decompressor(decompressor_handle : UInt64) -> Unit raise @Win32Runt
 #cfg(platform="windows")
 pub fn compress(compressor_handle : UInt64, uncompressed_data_size : UInt64, compressed_buffer_size : UInt64, uncompressed_data? : UInt64 = 0UL, compressed_buffer? : FixedArray[Byte]) -> UInt64 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_fixed_opt(compressed_buffer)
-  let compressed_data_size_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(compress_sys(compressor_handle, uncompressed_data, uncompressed_data_size, @Win32Runtime.fixed_bytes_ptr_opt(compressed_buffer), compressed_buffer_size, compressed_data_size_out))
-  @Win32Runtime.read_u64_le(compressed_data_size_out, 0)
+  let compressed_data_size_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(compress_out_ffi(compressor_handle, uncompressed_data, uncompressed_data_size, @Win32Runtime.fixed_bytes_ptr_opt(compressed_buffer), compressed_buffer_size, compressed_data_size_out))
+  @Win32Runtime.read_u64_le_fixed(compressed_data_size_out, 0)
 }
 
 ///|
@@ -405,6 +410,11 @@ pub fn compress(compressor_handle : UInt64, uncompressed_data_size : UInt64, com
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(compressor_handle)
+extern "C" fn create_compressor_out_ffi(algorithm : UInt32, allocation_routines : UInt64, compressor_handle : FixedArray[Byte]) -> Int32 = "CreateCompressor"
+
+///|
 /// `CreateCompressor` (`Cabinet.dll`), idiomatic form of the raw `create_compressor_sys`.
 /// Generates a new COMPRESSOR_HANDLE.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -413,9 +423,9 @@ pub fn compress(compressor_handle : UInt64, uncompressed_data_size : UInt64, com
 /// Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-createcompressor>
 #cfg(platform="windows")
 pub fn create_compressor(algorithm : UInt32, allocation_routines? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
-  let compressor_handle_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(create_compressor_sys(algorithm, allocation_routines, compressor_handle_out))
-  @Win32Runtime.read_u64_le(compressor_handle_out, 0)
+  let compressor_handle_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(create_compressor_out_ffi(algorithm, allocation_routines, compressor_handle_out))
+  @Win32Runtime.read_u64_le_fixed(compressor_handle_out, 0)
 }
 
 ///|
@@ -427,6 +437,11 @@ pub fn create_compressor(algorithm : UInt32, allocation_routines? : UInt64 = 0UL
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(decompressor_handle)
+extern "C" fn create_decompressor_out_ffi(algorithm : UInt32, allocation_routines : UInt64, decompressor_handle : FixedArray[Byte]) -> Int32 = "CreateDecompressor"
+
+///|
 /// `CreateDecompressor` (`Cabinet.dll`), idiomatic form of the raw `create_decompressor_sys`.
 /// Generates a new DECOMPRESSOR_HANDLE.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -435,9 +450,9 @@ pub fn create_compressor(algorithm : UInt32, allocation_routines? : UInt64 = 0UL
 /// Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-createdecompressor>
 #cfg(platform="windows")
 pub fn create_decompressor(algorithm : UInt32, allocation_routines? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
-  let decompressor_handle_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(create_decompressor_sys(algorithm, allocation_routines, decompressor_handle_out))
-  @Win32Runtime.read_u64_le(decompressor_handle_out, 0)
+  let decompressor_handle_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(create_decompressor_out_ffi(algorithm, allocation_routines, decompressor_handle_out))
+  @Win32Runtime.read_u64_le_fixed(decompressor_handle_out, 0)
 }
 
 ///|

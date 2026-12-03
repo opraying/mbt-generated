@@ -347,6 +347,11 @@ pub fn evt_next(result_set : UInt64, events_size : UInt32, events : Bytes, timeo
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(channel_path_buffer_used)
+extern "C" fn evt_next_channel_path_out_ffi(channel_enum : UInt64, channel_path_buffer_size : UInt32, channel_path_buffer : UInt64, channel_path_buffer_used : FixedArray[Byte]) -> Int32 = "EvtNextChannelPath"
+
+///|
 /// `EvtNextChannelPath` (`wevtapi.dll`), idiomatic form of the raw `evt_next_channel_path_sys`.
 /// Gets a channel name from the enumerator.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -356,9 +361,9 @@ pub fn evt_next(result_set : UInt64, events_size : UInt32, events : Bytes, timeo
 #cfg(platform="windows")
 pub fn evt_next_channel_path(channel_enum : UInt64, channel_path_buffer_size : UInt32, channel_path_buffer? : FixedArray[Byte]) -> UInt32 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_fixed_opt(channel_path_buffer)
-  let channel_path_buffer_used_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(evt_next_channel_path_sys(channel_enum, channel_path_buffer_size, @Win32Runtime.fixed_bytes_ptr_opt(channel_path_buffer), channel_path_buffer_used_out))
-  @Win32Runtime.read_u32_le(channel_path_buffer_used_out, 0)
+  let channel_path_buffer_used_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(evt_next_channel_path_out_ffi(channel_enum, channel_path_buffer_size, @Win32Runtime.fixed_bytes_ptr_opt(channel_path_buffer), channel_path_buffer_used_out))
+  @Win32Runtime.read_u32_le_fixed(channel_path_buffer_used_out, 0)
 }
 
 ///|
@@ -371,6 +376,11 @@ pub fn evt_next_channel_path(channel_enum : UInt64, channel_path_buffer_size : U
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(buffer_used, property_count)
+extern "C" fn evt_render_out_ffi(context : UInt64, fragment : UInt64, flags : UInt32, buffer_size : UInt32, buffer : UInt64, buffer_used : FixedArray[Byte], property_count : FixedArray[Byte]) -> Int32 = "EvtRender"
+
+///|
 /// `EvtRender` (`wevtapi.dll`), idiomatic form of the raw `evt_render_sys`.
 /// Renders an XML fragment based on the rendering context that you specify.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -380,10 +390,10 @@ pub fn evt_next_channel_path(channel_enum : UInt64, channel_path_buffer_size : U
 #cfg(platform="windows")
 pub fn evt_render(context : UInt64, fragment : UInt64, buffer_size : UInt32, flags? : UInt32 = 0U, buffer? : FixedArray[Byte]) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_fixed_opt(buffer)
-  let buffer_used_out = Bytes::make(8, b'\x00')
-  let property_count_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(evt_render_sys(context, fragment, flags, buffer_size, @Win32Runtime.fixed_bytes_ptr_opt(buffer), buffer_used_out, property_count_out))
-  (@Win32Runtime.read_u32_le(buffer_used_out, 0), @Win32Runtime.read_u32_le(property_count_out, 0))
+  let buffer_used_out = FixedArray::make(8, b'\x00')
+  let property_count_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(evt_render_out_ffi(context, fragment, flags, buffer_size, @Win32Runtime.fixed_bytes_ptr_opt(buffer), buffer_used_out, property_count_out))
+  (@Win32Runtime.read_u32_le_fixed(buffer_used_out, 0), @Win32Runtime.read_u32_le_fixed(property_count_out, 0))
 }
 
 ///|

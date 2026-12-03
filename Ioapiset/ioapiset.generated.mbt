@@ -252,6 +252,11 @@ pub fn device_io_control(device : @Win32Runtime.OwnedHandle, io_control_code : U
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(lp_number_of_bytes_transferred)
+extern "C" fn get_overlapped_result_out_ffi(h_file : UInt64, lp_overlapped : UInt64, lp_number_of_bytes_transferred : FixedArray[Byte], b_wait : Int32) -> Int32 = "GetOverlappedResult"
+
+///|
 /// `GetOverlappedResult` (`KERNEL32.dll`), idiomatic form of the raw `get_overlapped_result_sys`.
 /// Retrieves the results of an overlapped operation on the specified file, named pipe, or communications device.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -261,9 +266,9 @@ pub fn device_io_control(device : @Win32Runtime.OwnedHandle, io_control_code : U
 #cfg(platform="windows")
 pub fn get_overlapped_result(file : @Win32Runtime.OwnedHandle, overlapped : UInt64, wait : Bool) -> UInt32 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(file)
-  let number_of_bytes_transferred_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(get_overlapped_result_sys(file.raw(), overlapped, number_of_bytes_transferred_out, if wait { 1 } else { 0 }))
-  @Win32Runtime.read_u32_le(number_of_bytes_transferred_out, 0)
+  let number_of_bytes_transferred_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(get_overlapped_result_out_ffi(file.raw(), overlapped, number_of_bytes_transferred_out, if wait { 1 } else { 0 }))
+  @Win32Runtime.read_u32_le_fixed(number_of_bytes_transferred_out, 0)
 }
 
 ///|
@@ -276,6 +281,11 @@ pub fn get_overlapped_result(file : @Win32Runtime.OwnedHandle, overlapped : UInt
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(lp_number_of_bytes_transferred)
+extern "C" fn get_overlapped_result_ex_out_ffi(h_file : UInt64, lp_overlapped : UInt64, lp_number_of_bytes_transferred : FixedArray[Byte], dw_milliseconds : UInt32, b_alertable : Int32) -> Int32 = "GetOverlappedResultEx"
+
+///|
 /// `GetOverlappedResultEx` (`KERNEL32.dll`), idiomatic form of the raw `get_overlapped_result_ex_sys`.
 /// Retrieves the results of an overlapped operation on the specified file, named pipe, or communications device within the specified time-out interval. The calling thread can perform an alertable wait.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -285,9 +295,9 @@ pub fn get_overlapped_result(file : @Win32Runtime.OwnedHandle, overlapped : UInt
 #cfg(platform="windows")
 pub fn get_overlapped_result_ex(file : @Win32Runtime.OwnedHandle, overlapped : UInt64, milliseconds : UInt32, alertable : Bool) -> UInt32 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(file)
-  let number_of_bytes_transferred_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(get_overlapped_result_ex_sys(file.raw(), overlapped, number_of_bytes_transferred_out, milliseconds, if alertable { 1 } else { 0 }))
-  @Win32Runtime.read_u32_le(number_of_bytes_transferred_out, 0)
+  let number_of_bytes_transferred_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(get_overlapped_result_ex_out_ffi(file.raw(), overlapped, number_of_bytes_transferred_out, milliseconds, if alertable { 1 } else { 0 }))
+  @Win32Runtime.read_u32_le_fixed(number_of_bytes_transferred_out, 0)
 }
 
 ///|
@@ -301,6 +311,11 @@ pub fn get_overlapped_result_ex(file : @Win32Runtime.OwnedHandle, overlapped : U
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(lp_number_of_bytes_transferred, lp_completion_key, lp_overlapped)
+extern "C" fn get_queued_completion_status_out_ffi(completion_port : UInt64, lp_number_of_bytes_transferred : FixedArray[Byte], lp_completion_key : FixedArray[Byte], lp_overlapped : FixedArray[Byte], dw_milliseconds : UInt32) -> Int32 = "win32_nogil_Ioapiset_GetQueuedCompletionStatus"
+
+///|
 /// `GetQueuedCompletionStatus` (`KERNEL32.dll`), idiomatic form of the raw `get_queued_completion_status_sys`.
 /// Attempts to dequeue an I/O completion packet from the specified I/O completion port.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -310,11 +325,11 @@ pub fn get_overlapped_result_ex(file : @Win32Runtime.OwnedHandle, overlapped : U
 #cfg(platform="windows")
 pub fn get_queued_completion_status(completion_port : @Win32Runtime.OwnedHandle, milliseconds : UInt32) -> (UInt32, UInt64, UInt64) raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(completion_port)
-  let number_of_bytes_transferred_out = Bytes::make(8, b'\x00')
-  let completion_key_out = Bytes::make(8, b'\x00')
-  let overlapped_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(get_queued_completion_status_sys(completion_port.raw(), number_of_bytes_transferred_out, completion_key_out, overlapped_out, milliseconds))
-  (@Win32Runtime.read_u32_le(number_of_bytes_transferred_out, 0), @Win32Runtime.read_u64_le(completion_key_out, 0), @Win32Runtime.read_u64_le(overlapped_out, 0))
+  let number_of_bytes_transferred_out = FixedArray::make(8, b'\x00')
+  let completion_key_out = FixedArray::make(8, b'\x00')
+  let overlapped_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(get_queued_completion_status_out_ffi(completion_port.raw(), number_of_bytes_transferred_out, completion_key_out, overlapped_out, milliseconds))
+  (@Win32Runtime.read_u32_le_fixed(number_of_bytes_transferred_out, 0), @Win32Runtime.read_u64_le_fixed(completion_key_out, 0), @Win32Runtime.read_u64_le_fixed(overlapped_out, 0))
 }
 
 ///|
@@ -326,6 +341,11 @@ pub fn get_queued_completion_status(completion_port : @Win32Runtime.OwnedHandle,
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(lp_completion_port_entries, ul_num_entries_removed)
+extern "C" fn get_queued_completion_status_ex_out_ffi(completion_port : UInt64, lp_completion_port_entries : Bytes, ul_count : UInt32, ul_num_entries_removed : FixedArray[Byte], dw_milliseconds : UInt32, f_alertable : Int32) -> Int32 = "win32_nogil_Ioapiset_GetQueuedCompletionStatusEx"
+
+///|
 /// `GetQueuedCompletionStatusEx` (`KERNEL32.dll`), idiomatic form of the raw `get_queued_completion_status_ex_sys`.
 /// Retrieves multiple completion port entries simultaneously.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -335,9 +355,9 @@ pub fn get_queued_completion_status(completion_port : @Win32Runtime.OwnedHandle,
 #cfg(platform="windows")
 pub fn get_queued_completion_status_ex(completion_port : @Win32Runtime.OwnedHandle, completion_port_entries : Bytes, count : UInt32, milliseconds : UInt32, alertable : Bool) -> UInt32 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(completion_port)
-  let num_entries_removed_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(get_queued_completion_status_ex_sys(completion_port.raw(), completion_port_entries, count, num_entries_removed_out, milliseconds, if alertable { 1 } else { 0 }))
-  @Win32Runtime.read_u32_le(num_entries_removed_out, 0)
+  let num_entries_removed_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(get_queued_completion_status_ex_out_ffi(completion_port.raw(), completion_port_entries, count, num_entries_removed_out, milliseconds, if alertable { 1 } else { 0 }))
+  @Win32Runtime.read_u32_le_fixed(num_entries_removed_out, 0)
 }
 
 ///|

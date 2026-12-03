@@ -272,6 +272,11 @@ pub fn impersonate_dde_client_window(wnd_client : UInt64, wnd_server : UInt64) -
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(pui_lo, pui_hi)
+extern "C" fn unpack_dd_el_param_out_ffi(msg : UInt32, l_param : Int64, pui_lo : FixedArray[Byte], pui_hi : FixedArray[Byte]) -> Int32 = "UnpackDDElParam"
+
+///|
 /// `UnpackDDElParam` (`USER32.dll`), idiomatic form of the raw `unpack_dd_el_param_sys`.
 /// Unpacks a Dynamic Data Exchange (DDE)lParam value received from a posted DDE message.
 /// Returns the `[Out]` values when the call returns `TRUE`, else `None`.
@@ -279,10 +284,10 @@ pub fn impersonate_dde_client_window(wnd_client : UInt64, wnd_server : UInt64) -
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dde/nf-dde-unpackddelparam>
 #cfg(platform="windows")
 pub fn unpack_dd_el_param(msg : UInt32, l_param : Int64) -> (UInt64, UInt64)? {
-  let pui_lo_out = Bytes::make(8, b'\x00')
-  let pui_hi_out = Bytes::make(8, b'\x00')
-  let ok = unpack_dd_el_param_sys(msg, l_param, pui_lo_out, pui_hi_out) != 0
-  if ok { Some((@Win32Runtime.read_u64_le(pui_lo_out, 0), @Win32Runtime.read_u64_le(pui_hi_out, 0))) } else { None }
+  let pui_lo_out = FixedArray::make(8, b'\x00')
+  let pui_hi_out = FixedArray::make(8, b'\x00')
+  let ok = unpack_dd_el_param_out_ffi(msg, l_param, pui_lo_out, pui_hi_out) != 0
+  if ok { Some((@Win32Runtime.read_u64_le_fixed(pui_lo_out, 0), @Win32Runtime.read_u64_le_fixed(pui_hi_out, 0))) } else { None }
 }
 
 ///|

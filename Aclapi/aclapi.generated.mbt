@@ -414,6 +414,11 @@ pub fn build_explicit_access_with_name(explicit_access : Bytes, access_permissio
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(p_size_new_sd, p_new_sd)
+extern "C" fn build_security_descriptor_out_ffi(p_owner : UInt64, p_group : UInt64, c_count_of_access_entries : UInt32, p_list_of_access_entries : UInt64, c_count_of_audit_entries : UInt32, p_list_of_audit_entries : UInt64, p_old_sd : UInt64, p_size_new_sd : FixedArray[Byte], p_new_sd : FixedArray[Byte]) -> UInt32 = "BuildSecurityDescriptorW"
+
+///|
 /// `BuildSecurityDescriptorW` (`ADVAPI32.dll`), idiomatic form of the raw `build_security_descriptor_w`.
 /// Allocates and initializes a new security descriptor. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
@@ -422,10 +427,10 @@ pub fn build_explicit_access_with_name(explicit_access : Bytes, access_permissio
 /// Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-buildsecuritydescriptorw>
 #cfg(platform="windows")
 pub fn build_security_descriptor(c_count_of_access_entries : UInt32, c_count_of_audit_entries : UInt32, owner? : UInt64 = 0UL, group? : UInt64 = 0UL, list_of_access_entries? : UInt64 = 0UL, list_of_audit_entries? : UInt64 = 0UL, old_sd? : UInt64 = 0UL) -> (UInt32, UInt64) raise @Win32Runtime.Win32Failure {
-  let size_new_sd_out = Bytes::make(8, b'\x00')
-  let new_sd_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_error(build_security_descriptor_w(owner, group, c_count_of_access_entries, list_of_access_entries, c_count_of_audit_entries, list_of_audit_entries, old_sd, size_new_sd_out, new_sd_out))
-  (@Win32Runtime.read_u32_le(size_new_sd_out, 0), @Win32Runtime.read_u64_le(new_sd_out, 0))
+  let size_new_sd_out = FixedArray::make(8, b'\x00')
+  let new_sd_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_error(build_security_descriptor_out_ffi(owner, group, c_count_of_access_entries, list_of_access_entries, c_count_of_audit_entries, list_of_audit_entries, old_sd, size_new_sd_out, new_sd_out))
+  (@Win32Runtime.read_u32_le_fixed(size_new_sd_out, 0), @Win32Runtime.read_u64_le_fixed(new_sd_out, 0))
 }
 
 ///|
@@ -482,6 +487,11 @@ pub fn free_inherited_from_array(inherit_array : Bytes, ace_cnt : UInt16, pfn_ar
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(pacl, p_trustee, p_successful_audited_rights, p_failed_audit_rights)
+extern "C" fn get_audited_permissions_from_acl_out_ffi(pacl : Bytes, p_trustee : Bytes, p_successful_audited_rights : FixedArray[Byte], p_failed_audit_rights : FixedArray[Byte]) -> UInt32 = "GetAuditedPermissionsFromAclW"
+
+///|
 /// `GetAuditedPermissionsFromAclW` (`ADVAPI32.dll`), idiomatic form of the raw `get_audited_permissions_from_acl_w`.
 /// Retrieves the audited access rights for a specified trustee. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
@@ -490,10 +500,10 @@ pub fn free_inherited_from_array(inherit_array : Bytes, ace_cnt : UInt16, pfn_ar
 /// Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-getauditedpermissionsfromaclw>
 #cfg(platform="windows")
 pub fn get_audited_permissions_from_acl(pacl : Bytes, trustee : Bytes) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
-  let successful_audited_rights_out = Bytes::make(8, b'\x00')
-  let failed_audit_rights_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_error(get_audited_permissions_from_acl_w(pacl, trustee, successful_audited_rights_out, failed_audit_rights_out))
-  (@Win32Runtime.read_u32_le(successful_audited_rights_out, 0), @Win32Runtime.read_u32_le(failed_audit_rights_out, 0))
+  let successful_audited_rights_out = FixedArray::make(8, b'\x00')
+  let failed_audit_rights_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_error(get_audited_permissions_from_acl_out_ffi(pacl, trustee, successful_audited_rights_out, failed_audit_rights_out))
+  (@Win32Runtime.read_u32_le_fixed(successful_audited_rights_out, 0), @Win32Runtime.read_u32_le_fixed(failed_audit_rights_out, 0))
 }
 
 ///|
@@ -503,6 +513,11 @@ pub fn get_audited_permissions_from_acl(pacl : Bytes, trustee : Bytes) -> (UInt3
   ignore(trustee)
   @Win32Runtime.raise_not_implemented()
 }
+
+///|
+#cfg(platform="windows")
+#borrow(pacl, p_trustee, p_access_rights)
+extern "C" fn get_effective_rights_from_acl_out_ffi(pacl : Bytes, p_trustee : Bytes, p_access_rights : FixedArray[Byte]) -> UInt32 = "GetEffectiveRightsFromAclW"
 
 ///|
 /// `GetEffectiveRightsFromAclW` (`ADVAPI32.dll`), idiomatic form of the raw `get_effective_rights_from_acl_w`.
@@ -513,9 +528,9 @@ pub fn get_audited_permissions_from_acl(pacl : Bytes, trustee : Bytes) -> (UInt3
 /// Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-geteffectiverightsfromaclw>
 #cfg(platform="windows")
 pub fn get_effective_rights_from_acl(pacl : Bytes, trustee : Bytes) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let access_rights_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_error(get_effective_rights_from_acl_w(pacl, trustee, access_rights_out))
-  @Win32Runtime.read_u32_le(access_rights_out, 0)
+  let access_rights_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_error(get_effective_rights_from_acl_out_ffi(pacl, trustee, access_rights_out))
+  @Win32Runtime.read_u32_le_fixed(access_rights_out, 0)
 }
 
 ///|
@@ -527,6 +542,11 @@ pub fn get_effective_rights_from_acl(pacl : Bytes, trustee : Bytes) -> UInt32 ra
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(pacl, pc_count_of_explicit_entries, p_list_of_explicit_entries)
+extern "C" fn get_explicit_entries_from_acl_out_ffi(pacl : Bytes, pc_count_of_explicit_entries : FixedArray[Byte], p_list_of_explicit_entries : FixedArray[Byte]) -> UInt32 = "GetExplicitEntriesFromAclW"
+
+///|
 /// `GetExplicitEntriesFromAclW` (`ADVAPI32.dll`), idiomatic form of the raw `get_explicit_entries_from_acl_w`.
 /// Retrieves an array of structures that describe the access control entries (ACEs) in an access control list (ACL). (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
@@ -535,10 +555,10 @@ pub fn get_effective_rights_from_acl(pacl : Bytes, trustee : Bytes) -> UInt32 ra
 /// Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-getexplicitentriesfromaclw>
 #cfg(platform="windows")
 pub fn get_explicit_entries_from_acl(pacl : Bytes) -> (UInt32, UInt64) raise @Win32Runtime.Win32Failure {
-  let count_of_explicit_entries_out = Bytes::make(8, b'\x00')
-  let list_of_explicit_entries_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_error(get_explicit_entries_from_acl_w(pacl, count_of_explicit_entries_out, list_of_explicit_entries_out))
-  (@Win32Runtime.read_u32_le(count_of_explicit_entries_out, 0), @Win32Runtime.read_u64_le(list_of_explicit_entries_out, 0))
+  let count_of_explicit_entries_out = FixedArray::make(8, b'\x00')
+  let list_of_explicit_entries_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_error(get_explicit_entries_from_acl_out_ffi(pacl, count_of_explicit_entries_out, list_of_explicit_entries_out))
+  (@Win32Runtime.read_u32_le_fixed(count_of_explicit_entries_out, 0), @Win32Runtime.read_u64_le_fixed(list_of_explicit_entries_out, 0))
 }
 
 ///|
@@ -578,6 +598,11 @@ pub fn get_inheritance_source(object_name : String, object_type : Int32, securit
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(pp_security_descriptor)
+extern "C" fn get_named_security_info_out_ffi(p_object_name : UInt64, object_type : Int32, security_info : UInt32, ppsid_owner : UInt64, ppsid_group : UInt64, pp_dacl : UInt64, pp_sacl : UInt64, pp_security_descriptor : FixedArray[Byte]) -> UInt32 = "GetNamedSecurityInfoW"
+
+///|
 /// `GetNamedSecurityInfoW` (`ADVAPI32.dll`), idiomatic form of the raw `get_named_security_info_w`.
 /// Retrieves a copy of the security descriptor for an object specified by name. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
@@ -596,9 +621,9 @@ pub fn get_named_security_info(object_name : String, object_type : Int32, securi
   defer @Win32Runtime.keep_alive_fixed(pp_dacl_out)
   let pp_sacl_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(pp_sacl_out)
-  let pp_security_descriptor_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_error(get_named_security_info_w(@Win32Runtime.wide_cstr_ptr(object_name_w), object_type, security_info, @Win32Runtime.fixed_bytes_ptr(ppsid_owner_out), @Win32Runtime.fixed_bytes_ptr(ppsid_group_out), @Win32Runtime.fixed_bytes_ptr(pp_dacl_out), @Win32Runtime.fixed_bytes_ptr(pp_sacl_out), pp_security_descriptor_out))
-  (@Win32Runtime.read_u64_le_fixed(ppsid_owner_out, 0), @Win32Runtime.read_u64_le_fixed(ppsid_group_out, 0), @Win32Runtime.read_u64_le_fixed(pp_dacl_out, 0), @Win32Runtime.read_u64_le_fixed(pp_sacl_out, 0), @Win32Runtime.read_u64_le(pp_security_descriptor_out, 0))
+  let pp_security_descriptor_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_error(get_named_security_info_out_ffi(@Win32Runtime.wide_cstr_ptr(object_name_w), object_type, security_info, @Win32Runtime.fixed_bytes_ptr(ppsid_owner_out), @Win32Runtime.fixed_bytes_ptr(ppsid_group_out), @Win32Runtime.fixed_bytes_ptr(pp_dacl_out), @Win32Runtime.fixed_bytes_ptr(pp_sacl_out), pp_security_descriptor_out))
+  (@Win32Runtime.read_u64_le_fixed(ppsid_owner_out, 0), @Win32Runtime.read_u64_le_fixed(ppsid_group_out, 0), @Win32Runtime.read_u64_le_fixed(pp_dacl_out, 0), @Win32Runtime.read_u64_le_fixed(pp_sacl_out, 0), @Win32Runtime.read_u64_le_fixed(pp_security_descriptor_out, 0))
 }
 
 ///|
@@ -644,6 +669,11 @@ pub fn get_security_info(handle : @Win32Runtime.OwnedHandle, object_type : Int32
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(pp_list_of_access_entries, pp_list_of_audit_entries)
+extern "C" fn lookup_security_descriptor_parts_out_ffi(pp_owner : UInt64, pp_group : UInt64, pc_count_of_access_entries : UInt64, pp_list_of_access_entries : FixedArray[Byte], pc_count_of_audit_entries : UInt64, pp_list_of_audit_entries : FixedArray[Byte], p_sd : UInt64) -> UInt32 = "LookupSecurityDescriptorPartsW"
+
+///|
 /// `LookupSecurityDescriptorPartsW` (`ADVAPI32.dll`), idiomatic form of the raw `lookup_security_descriptor_parts_w`.
 /// Retrieves security information from a self-relative security descriptor. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
@@ -658,12 +688,12 @@ pub fn lookup_security_descriptor_parts(sd : UInt64) -> (UInt64, UInt64, UInt32,
   defer @Win32Runtime.keep_alive_fixed(pp_group_out)
   let count_of_access_entries_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(count_of_access_entries_out)
-  let pp_list_of_access_entries_out = Bytes::make(8, b'\x00')
+  let pp_list_of_access_entries_out = FixedArray::make(8, b'\x00')
   let count_of_audit_entries_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(count_of_audit_entries_out)
-  let pp_list_of_audit_entries_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_error(lookup_security_descriptor_parts_w(@Win32Runtime.fixed_bytes_ptr(pp_owner_out), @Win32Runtime.fixed_bytes_ptr(pp_group_out), @Win32Runtime.fixed_bytes_ptr(count_of_access_entries_out), pp_list_of_access_entries_out, @Win32Runtime.fixed_bytes_ptr(count_of_audit_entries_out), pp_list_of_audit_entries_out, sd))
-  (@Win32Runtime.read_u64_le_fixed(pp_owner_out, 0), @Win32Runtime.read_u64_le_fixed(pp_group_out, 0), @Win32Runtime.read_u32_le_fixed(count_of_access_entries_out, 0), @Win32Runtime.read_u64_le(pp_list_of_access_entries_out, 0), @Win32Runtime.read_u32_le_fixed(count_of_audit_entries_out, 0), @Win32Runtime.read_u64_le(pp_list_of_audit_entries_out, 0))
+  let pp_list_of_audit_entries_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_error(lookup_security_descriptor_parts_out_ffi(@Win32Runtime.fixed_bytes_ptr(pp_owner_out), @Win32Runtime.fixed_bytes_ptr(pp_group_out), @Win32Runtime.fixed_bytes_ptr(count_of_access_entries_out), pp_list_of_access_entries_out, @Win32Runtime.fixed_bytes_ptr(count_of_audit_entries_out), pp_list_of_audit_entries_out, sd))
+  (@Win32Runtime.read_u64_le_fixed(pp_owner_out, 0), @Win32Runtime.read_u64_le_fixed(pp_group_out, 0), @Win32Runtime.read_u32_le_fixed(count_of_access_entries_out, 0), @Win32Runtime.read_u64_le_fixed(pp_list_of_access_entries_out, 0), @Win32Runtime.read_u32_le_fixed(count_of_audit_entries_out, 0), @Win32Runtime.read_u64_le_fixed(pp_list_of_audit_entries_out, 0))
 }
 
 ///|
@@ -674,6 +704,11 @@ pub fn lookup_security_descriptor_parts(sd : UInt64) -> (UInt64, UInt64, UInt32,
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(new_acl)
+extern "C" fn set_entries_in_acl_out_ffi(c_count_of_explicit_entries : UInt32, p_list_of_explicit_entries : UInt64, old_acl : UInt64, new_acl : FixedArray[Byte]) -> UInt32 = "SetEntriesInAclW"
+
+///|
 /// `SetEntriesInAclW` (`ADVAPI32.dll`), idiomatic form of the raw `set_entries_in_acl_w`.
 /// Creates a new access control list (ACL) by merging new access control or audit control information into an existing ACL structure. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
@@ -682,9 +717,9 @@ pub fn lookup_security_descriptor_parts(sd : UInt64) -> (UInt64, UInt64, UInt32,
 /// Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-setentriesinaclw>
 #cfg(platform="windows")
 pub fn set_entries_in_acl(c_count_of_explicit_entries : UInt32, list_of_explicit_entries? : UInt64 = 0UL, old_acl? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
-  let new_acl_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_error(set_entries_in_acl_w(c_count_of_explicit_entries, list_of_explicit_entries, old_acl, new_acl_out))
-  @Win32Runtime.read_u64_le(new_acl_out, 0)
+  let new_acl_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_error(set_entries_in_acl_out_ffi(c_count_of_explicit_entries, list_of_explicit_entries, old_acl, new_acl_out))
+  @Win32Runtime.read_u64_le_fixed(new_acl_out, 0)
 }
 
 ///|

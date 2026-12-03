@@ -186,6 +186,11 @@ pub extern "C" fn path_cch_strip_to_root_sys(psz_path : UInt64, cch_path : UInt6
 pub extern "C" fn path_is_unc_ex_sys(psz_path : UInt64, ppsz_server : UInt64) -> Int32 = "PathIsUNCEx"
 
 ///|
+#cfg(platform="windows")
+#borrow(ppsz_path_out)
+extern "C" fn path_alloc_canonicalize_out_ffi(psz_path_in : UInt64, dw_flags : UInt32, ppsz_path_out : FixedArray[Byte]) -> Int32 = "PathAllocCanonicalize"
+
+///|
 /// `PathAllocCanonicalize` (`api-ms-win-core-path-l1-1-0.dll`), idiomatic form of the raw `path_alloc_canonicalize_sys`.
 /// Converts a path string into a canonical form.This function differs from PathCchCanonicalize and PathCchCanonicalizeEx in that it returns the result on the heap.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
@@ -196,9 +201,9 @@ pub extern "C" fn path_is_unc_ex_sys(psz_path : UInt64, ppsz_server : UInt64) ->
 pub fn path_alloc_canonicalize(path_in : String, flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
   let path_in_w = @Win32Runtime.to_wide_cstr(path_in)
   defer @Win32Runtime.keep_alive(path_in_w)
-  let ppsz_path_out_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_hresult(path_alloc_canonicalize_sys(@Win32Runtime.wide_cstr_ptr(path_in_w), flags, ppsz_path_out_out))
-  @Win32Runtime.read_u64_le(ppsz_path_out_out, 0)
+  let ppsz_path_out_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_hresult(path_alloc_canonicalize_out_ffi(@Win32Runtime.wide_cstr_ptr(path_in_w), flags, ppsz_path_out_out))
+  @Win32Runtime.read_u64_le_fixed(ppsz_path_out_out, 0)
 }
 
 ///|
@@ -208,6 +213,11 @@ pub fn path_alloc_canonicalize(path_in : String, flags? : UInt32 = 0U) -> UInt64
   ignore(flags)
   @Win32Runtime.raise_not_implemented()
 }
+
+///|
+#cfg(platform="windows")
+#borrow(ppsz_path_out)
+extern "C" fn path_alloc_combine_out_ffi(psz_path_in : UInt64, psz_more : UInt64, dw_flags : UInt32, ppsz_path_out : FixedArray[Byte]) -> Int32 = "PathAllocCombine"
 
 ///|
 /// `PathAllocCombine` (`api-ms-win-core-path-l1-1-0.dll`), idiomatic form of the raw `path_alloc_combine_sys`.
@@ -222,9 +232,9 @@ pub fn path_alloc_combine(path_in? : String, more? : String, flags? : UInt32 = 0
   defer @Win32Runtime.keep_alive_opt(path_in_w)
   let more_w = more.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(more_w)
-  let ppsz_path_out_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_hresult(path_alloc_combine_sys(@Win32Runtime.wide_cstr_ptr_opt(path_in_w), @Win32Runtime.wide_cstr_ptr_opt(more_w), flags, ppsz_path_out_out))
-  @Win32Runtime.read_u64_le(ppsz_path_out_out, 0)
+  let ppsz_path_out_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_hresult(path_alloc_combine_out_ffi(@Win32Runtime.wide_cstr_ptr_opt(path_in_w), @Win32Runtime.wide_cstr_ptr_opt(more_w), flags, ppsz_path_out_out))
+  @Win32Runtime.read_u64_le_fixed(ppsz_path_out_out, 0)
 }
 
 ///|
@@ -427,6 +437,11 @@ pub fn path_cch_combine_ex(path_out : FixedArray[Byte], cch_path_out : UInt64, p
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(ppsz_ext)
+extern "C" fn path_cch_find_extension_out_ffi(psz_path : UInt64, cch_path : UInt64, ppsz_ext : FixedArray[Byte]) -> Int32 = "PathCchFindExtension"
+
+///|
 /// `PathCchFindExtension` (`api-ms-win-core-path-l1-1-0.dll`), idiomatic form of the raw `path_cch_find_extension_sys`.
 /// Searches a path to find its file name extension, such as ".exe" or ".ini".
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
@@ -437,9 +452,9 @@ pub fn path_cch_combine_ex(path_out : FixedArray[Byte], cch_path_out : UInt64, p
 pub fn path_cch_find_extension(path : String, cch_path : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
   let path_w = @Win32Runtime.to_wide_cstr(path)
   defer @Win32Runtime.keep_alive(path_w)
-  let ppsz_ext_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_hresult(path_cch_find_extension_sys(@Win32Runtime.wide_cstr_ptr(path_w), cch_path, ppsz_ext_out))
-  @Win32Runtime.read_u64_le(ppsz_ext_out, 0)
+  let ppsz_ext_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_hresult(path_cch_find_extension_out_ffi(@Win32Runtime.wide_cstr_ptr(path_w), cch_path, ppsz_ext_out))
+  @Win32Runtime.read_u64_le_fixed(ppsz_ext_out, 0)
 }
 
 ///|
@@ -553,6 +568,11 @@ pub fn path_cch_rename_extension(path : FixedArray[Byte], cch_path : UInt64, ext
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(ppsz_root_end)
+extern "C" fn path_cch_skip_root_out_ffi(psz_path : UInt64, ppsz_root_end : FixedArray[Byte]) -> Int32 = "PathCchSkipRoot"
+
+///|
 /// `PathCchSkipRoot` (`api-ms-win-core-path-l1-1-0.dll`), idiomatic form of the raw `path_cch_skip_root_sys`.
 /// Retrieves a pointer to the first character in a path following the drive letter or Universal Naming Convention (UNC) server/share path elements.This function differs from PathSkipRoot in that it accepts paths with "\\", "\\?\" and "\\?\UNC\" prefixes.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
@@ -563,9 +583,9 @@ pub fn path_cch_rename_extension(path : FixedArray[Byte], cch_path : UInt64, ext
 pub fn path_cch_skip_root(path : String) -> UInt64 raise @Win32Runtime.Win32Failure {
   let path_w = @Win32Runtime.to_wide_cstr(path)
   defer @Win32Runtime.keep_alive(path_w)
-  let ppsz_root_end_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_hresult(path_cch_skip_root_sys(@Win32Runtime.wide_cstr_ptr(path_w), ppsz_root_end_out))
-  @Win32Runtime.read_u64_le(ppsz_root_end_out, 0)
+  let ppsz_root_end_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_hresult(path_cch_skip_root_out_ffi(@Win32Runtime.wide_cstr_ptr(path_w), ppsz_root_end_out))
+  @Win32Runtime.read_u64_le_fixed(ppsz_root_end_out, 0)
 }
 
 ///|

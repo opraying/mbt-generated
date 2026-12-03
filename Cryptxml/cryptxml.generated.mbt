@@ -344,6 +344,11 @@ pub extern "C" fn crypt_xml_sign_sys(h_signature : UInt64, h_key : UInt64, dw_ke
 pub extern "C" fn crypt_xml_verify_signature_sys(h_signature : UInt64, h_key : UInt64, dw_flags : UInt32) -> Int32 = "CryptXmlVerifySignature"
 
 ///|
+#cfg(platform="windows")
+#borrow(p_encoded, pp_object)
+extern "C" fn crypt_xml_add_object_out_ffi(h_signature_or_object : UInt64, dw_flags : UInt32, rg_property : UInt64, c_property : UInt32, p_encoded : Bytes, pp_object : FixedArray[Byte]) -> Int32 = "CryptXmlAddObject"
+
+///|
 /// `CryptXmlAddObject` (`CRYPTXML.dll`), idiomatic form of the raw `crypt_xml_add_object_sys`.
 /// Adds the Object element to the Signature in the Document Context opened for encoding.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
@@ -352,9 +357,9 @@ pub extern "C" fn crypt_xml_verify_signature_sys(h_signature : UInt64, h_key : U
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmladdobject>
 #cfg(platform="windows")
 pub fn crypt_xml_add_object(signature_or_object : UInt64, c_property : UInt32, encoded : Bytes, flags? : UInt32 = 0U, rg_property? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
-  let pp_object_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_hresult(crypt_xml_add_object_sys(signature_or_object, flags, rg_property, c_property, encoded, pp_object_out))
-  @Win32Runtime.read_u64_le(pp_object_out, 0)
+  let pp_object_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_hresult(crypt_xml_add_object_out_ffi(signature_or_object, flags, rg_property, c_property, encoded, pp_object_out))
+  @Win32Runtime.read_u64_le_fixed(pp_object_out, 0)
 }
 
 ///|
@@ -387,6 +392,11 @@ pub fn crypt_xml_close(crypt_xml : UInt64) -> Unit raise @Win32Runtime.Win32Fail
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(p_digest_method, ph_reference)
+extern "C" fn crypt_xml_create_reference_out_ffi(h_crypt_xml : UInt64, dw_flags : UInt32, wsz_id : UInt64, wsz_uri : UInt64, wsz_type : UInt64, p_digest_method : Bytes, c_transform : UInt32, rg_transform : UInt64, ph_reference : FixedArray[Byte]) -> Int32 = "CryptXmlCreateReference"
+
+///|
 /// `CryptXmlCreateReference` (`CRYPTXML.dll`), idiomatic form of the raw `crypt_xml_create_reference_sys`.
 /// Creates a reference to an XML signature.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
@@ -401,9 +411,9 @@ pub fn crypt_xml_create_reference(crypt_xml : UInt64, digest_method : Bytes, c_t
   defer @Win32Runtime.keep_alive_opt(wsz_uri_w)
   let wsz_type_w = wsz_type.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(wsz_type_w)
-  let ph_reference_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_hresult(crypt_xml_create_reference_sys(crypt_xml, flags, @Win32Runtime.wide_cstr_ptr_opt(wsz_id_w), @Win32Runtime.wide_cstr_ptr_opt(wsz_uri_w), @Win32Runtime.wide_cstr_ptr_opt(wsz_type_w), digest_method, c_transform, rg_transform, ph_reference_out))
-  @Win32Runtime.read_u64_le(ph_reference_out, 0)
+  let ph_reference_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_hresult(crypt_xml_create_reference_out_ffi(crypt_xml, flags, @Win32Runtime.wide_cstr_ptr_opt(wsz_id_w), @Win32Runtime.wide_cstr_ptr_opt(wsz_uri_w), @Win32Runtime.wide_cstr_ptr_opt(wsz_type_w), digest_method, c_transform, rg_transform, ph_reference_out))
+  @Win32Runtime.read_u64_le_fixed(ph_reference_out, 0)
 }
 
 ///|
@@ -464,6 +474,11 @@ pub fn crypt_xml_encode(crypt_xml : UInt64, charset : Int32, c_property : UInt32
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(pp_struct)
+extern "C" fn crypt_xml_get_doc_context_out_ffi(h_crypt_xml : UInt64, pp_struct : FixedArray[Byte]) -> Int32 = "CryptXmlGetDocContext"
+
+///|
 /// `CryptXmlGetDocContext` (`CRYPTXML.dll`), idiomatic form of the raw `crypt_xml_get_doc_context_sys`.
 /// Returns the document context specified by the supplied handle.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
@@ -472,9 +487,9 @@ pub fn crypt_xml_encode(crypt_xml : UInt64, charset : Int32, c_property : UInt32
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlgetdoccontext>
 #cfg(platform="windows")
 pub fn crypt_xml_get_doc_context(crypt_xml : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
-  let pp_struct_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_hresult(crypt_xml_get_doc_context_sys(crypt_xml, pp_struct_out))
-  @Win32Runtime.read_u64_le(pp_struct_out, 0)
+  let pp_struct_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_hresult(crypt_xml_get_doc_context_out_ffi(crypt_xml, pp_struct_out))
+  @Win32Runtime.read_u64_le_fixed(pp_struct_out, 0)
 }
 
 ///|
@@ -485,6 +500,11 @@ pub fn crypt_xml_get_doc_context(crypt_xml : UInt64) -> UInt64 raise @Win32Runti
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(pp_struct)
+extern "C" fn crypt_xml_get_signature_out_ffi(h_crypt_xml : UInt64, pp_struct : FixedArray[Byte]) -> Int32 = "CryptXmlGetSignature"
+
+///|
 /// `CryptXmlGetSignature` (`CRYPTXML.dll`), idiomatic form of the raw `crypt_xml_get_signature_sys`.
 /// Returns an XML Signature element.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
@@ -493,9 +513,9 @@ pub fn crypt_xml_get_doc_context(crypt_xml : UInt64) -> UInt64 raise @Win32Runti
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlgetsignature>
 #cfg(platform="windows")
 pub fn crypt_xml_get_signature(crypt_xml : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
-  let pp_struct_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_hresult(crypt_xml_get_signature_sys(crypt_xml, pp_struct_out))
-  @Win32Runtime.read_u64_le(pp_struct_out, 0)
+  let pp_struct_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_hresult(crypt_xml_get_signature_out_ffi(crypt_xml, pp_struct_out))
+  @Win32Runtime.read_u64_le_fixed(pp_struct_out, 0)
 }
 
 ///|
@@ -525,6 +545,11 @@ pub fn crypt_xml_get_status(crypt_xml : UInt64, status : Bytes) -> Unit raise @W
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(p_key_value, ph_key)
+extern "C" fn crypt_xml_import_public_key_out_ffi(dw_flags : UInt32, p_key_value : Bytes, ph_key : FixedArray[Byte]) -> Int32 = "CryptXmlImportPublicKey"
+
+///|
 /// `CryptXmlImportPublicKey` (`CRYPTXML.dll`), idiomatic form of the raw `crypt_xml_import_public_key_sys`.
 /// Imports the public key specified by the supplied handle.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
@@ -533,9 +558,9 @@ pub fn crypt_xml_get_status(crypt_xml : UInt64, status : Bytes) -> Unit raise @W
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlimportpublickey>
 #cfg(platform="windows")
 pub fn crypt_xml_import_public_key(key_value : Bytes, flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
-  let ph_key_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_hresult(crypt_xml_import_public_key_sys(flags, key_value, ph_key_out))
-  @Win32Runtime.read_u64_le(ph_key_out, 0)
+  let ph_key_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_hresult(crypt_xml_import_public_key_out_ffi(flags, key_value, ph_key_out))
+  @Win32Runtime.read_u64_le_fixed(ph_key_out, 0)
 }
 
 ///|
@@ -547,6 +572,11 @@ pub fn crypt_xml_import_public_key(key_value : Bytes, flags? : UInt32 = 0U) -> U
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(p_encoded, ph_crypt_xml)
+extern "C" fn crypt_xml_open_to_decode_out_ffi(p_config : UInt64, dw_flags : UInt32, rg_property : UInt64, c_property : UInt32, p_encoded : Bytes, ph_crypt_xml : FixedArray[Byte]) -> Int32 = "CryptXmlOpenToDecode"
+
+///|
 /// `CryptXmlOpenToDecode` (`CRYPTXML.dll`), idiomatic form of the raw `crypt_xml_open_to_decode_sys`.
 /// Opens an XML digital signature to decode and returns the handle of the document context that encapsulates a CRYPT_XML_SIGNATURE structure. The document context can include one or more Signature elements.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
@@ -555,9 +585,9 @@ pub fn crypt_xml_import_public_key(key_value : Bytes, flags? : UInt32 = 0U) -> U
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlopentodecode>
 #cfg(platform="windows")
 pub fn crypt_xml_open_to_decode(c_property : UInt32, encoded : Bytes, config? : UInt64 = 0UL, flags? : UInt32 = 0U, rg_property? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
-  let ph_crypt_xml_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_hresult(crypt_xml_open_to_decode_sys(config, flags, rg_property, c_property, encoded, ph_crypt_xml_out))
-  @Win32Runtime.read_u64_le(ph_crypt_xml_out, 0)
+  let ph_crypt_xml_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_hresult(crypt_xml_open_to_decode_out_ffi(config, flags, rg_property, c_property, encoded, ph_crypt_xml_out))
+  @Win32Runtime.read_u64_le_fixed(ph_crypt_xml_out, 0)
 }
 
 ///|
@@ -572,6 +602,11 @@ pub fn crypt_xml_open_to_decode(c_property : UInt32, encoded : Bytes, config? : 
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(ph_signature)
+extern "C" fn crypt_xml_open_to_encode_out_ffi(p_config : UInt64, dw_flags : UInt32, wsz_id : UInt64, rg_property : UInt64, c_property : UInt32, p_encoded : UInt64, ph_signature : FixedArray[Byte]) -> Int32 = "CryptXmlOpenToEncode"
+
+///|
 /// `CryptXmlOpenToEncode` (`CRYPTXML.dll`), idiomatic form of the raw `crypt_xml_open_to_encode_sys`.
 /// Opens an XML digital signature to encode and returns a handle of the opened Signature element. The handle encapsulates a document context with a single CRYPT_XML_SIGNATURE structure and remains open until the CryptXmlClose function is called.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
@@ -582,9 +617,9 @@ pub fn crypt_xml_open_to_decode(c_property : UInt32, encoded : Bytes, config? : 
 pub fn crypt_xml_open_to_encode(c_property : UInt32, config? : UInt64 = 0UL, flags? : UInt32 = 0U, wsz_id? : String, rg_property? : UInt64 = 0UL, encoded? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
   let wsz_id_w = wsz_id.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(wsz_id_w)
-  let ph_signature_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_hresult(crypt_xml_open_to_encode_sys(config, flags, @Win32Runtime.wide_cstr_ptr_opt(wsz_id_w), rg_property, c_property, encoded, ph_signature_out))
-  @Win32Runtime.read_u64_le(ph_signature_out, 0)
+  let ph_signature_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_hresult(crypt_xml_open_to_encode_out_ffi(config, flags, @Win32Runtime.wide_cstr_ptr_opt(wsz_id_w), rg_property, c_property, encoded, ph_signature_out))
+  @Win32Runtime.read_u64_le_fixed(ph_signature_out, 0)
 }
 
 ///|

@@ -74,6 +74,11 @@ pub extern "C" fn amsi_scan_string_sys(amsi_context : UInt64, string : UInt64, c
 pub extern "C" fn amsi_uninitialize(amsi_context : UInt64) -> Unit = "AmsiUninitialize"
 
 ///|
+#cfg(platform="windows")
+#borrow(amsi_context)
+extern "C" fn amsi_initialize_out_ffi(app_name : UInt64, amsi_context : FixedArray[Byte]) -> Int32 = "AmsiInitialize"
+
+///|
 /// `AmsiInitialize` (`Amsi.dll`), idiomatic form of the raw `amsi_initialize_sys`.
 /// Initialize the AMSI API.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
@@ -84,9 +89,9 @@ pub extern "C" fn amsi_uninitialize(amsi_context : UInt64) -> Unit = "AmsiUninit
 pub fn amsi_initialize(app_name : String) -> UInt64 raise @Win32Runtime.Win32Failure {
   let app_name_w = @Win32Runtime.to_wide_cstr(app_name)
   defer @Win32Runtime.keep_alive(app_name_w)
-  let amsi_context_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_hresult(amsi_initialize_sys(@Win32Runtime.wide_cstr_ptr(app_name_w), amsi_context_out))
-  @Win32Runtime.read_u64_le(amsi_context_out, 0)
+  let amsi_context_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_hresult(amsi_initialize_out_ffi(@Win32Runtime.wide_cstr_ptr(app_name_w), amsi_context_out))
+  @Win32Runtime.read_u64_le_fixed(amsi_context_out, 0)
 }
 
 ///|
@@ -95,6 +100,11 @@ pub fn amsi_initialize(app_name : String) -> UInt64 raise @Win32Runtime.Win32Fai
   ignore(app_name)
   @Win32Runtime.raise_not_implemented()
 }
+
+///|
+#cfg(platform="windows")
+#borrow(result)
+extern "C" fn amsi_notify_operation_out_ffi(amsi_context : UInt64, buffer : UInt64, length : UInt32, content_name : UInt64, result : FixedArray[Byte]) -> Int32 = "AmsiNotifyOperation"
 
 ///|
 /// `AmsiNotifyOperation` (`Amsi.dll`), idiomatic form of the raw `amsi_notify_operation_sys`.
@@ -107,9 +117,9 @@ pub fn amsi_initialize(app_name : String) -> UInt64 raise @Win32Runtime.Win32Fai
 pub fn amsi_notify_operation(amsi_context : UInt64, buffer : UInt64, length : UInt32, content_name? : String) -> Int32 raise @Win32Runtime.Win32Failure {
   let content_name_w = content_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(content_name_w)
-  let result_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_hresult(amsi_notify_operation_sys(amsi_context, buffer, length, @Win32Runtime.wide_cstr_ptr_opt(content_name_w), result_out))
-  @Win32Runtime.read_i32_le(result_out, 0)
+  let result_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_hresult(amsi_notify_operation_out_ffi(amsi_context, buffer, length, @Win32Runtime.wide_cstr_ptr_opt(content_name_w), result_out))
+  @Win32Runtime.read_i32_le_fixed(result_out, 0)
 }
 
 ///|
@@ -123,6 +133,11 @@ pub fn amsi_notify_operation(amsi_context : UInt64, buffer : UInt64, length : UI
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(amsi_session)
+extern "C" fn amsi_open_session_out_ffi(amsi_context : UInt64, amsi_session : FixedArray[Byte]) -> Int32 = "AmsiOpenSession"
+
+///|
 /// `AmsiOpenSession` (`Amsi.dll`), idiomatic form of the raw `amsi_open_session_sys`.
 /// Opens a session within which multiple scan requests can be correlated.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
@@ -131,9 +146,9 @@ pub fn amsi_notify_operation(amsi_context : UInt64, buffer : UInt64, length : UI
 /// Docs: <https://learn.microsoft.com/windows/win32/api/amsi/nf-amsi-amsiopensession>
 #cfg(platform="windows")
 pub fn amsi_open_session(amsi_context : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
-  let amsi_session_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_hresult(amsi_open_session_sys(amsi_context, amsi_session_out))
-  @Win32Runtime.read_u64_le(amsi_session_out, 0)
+  let amsi_session_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_hresult(amsi_open_session_out_ffi(amsi_context, amsi_session_out))
+  @Win32Runtime.read_u64_le_fixed(amsi_session_out, 0)
 }
 
 ///|
@@ -142,6 +157,11 @@ pub fn amsi_open_session(amsi_context : UInt64) -> UInt64 raise @Win32Runtime.Wi
   ignore(amsi_context)
   @Win32Runtime.raise_not_implemented()
 }
+
+///|
+#cfg(platform="windows")
+#borrow(result)
+extern "C" fn amsi_scan_buffer_out_ffi(amsi_context : UInt64, buffer : UInt64, length : UInt32, content_name : UInt64, amsi_session : UInt64, result : FixedArray[Byte]) -> Int32 = "AmsiScanBuffer"
 
 ///|
 /// `AmsiScanBuffer` (`Amsi.dll`), idiomatic form of the raw `amsi_scan_buffer_sys`.
@@ -154,9 +174,9 @@ pub fn amsi_open_session(amsi_context : UInt64) -> UInt64 raise @Win32Runtime.Wi
 pub fn amsi_scan_buffer(amsi_context : UInt64, buffer : UInt64, length : UInt32, content_name? : String, amsi_session? : UInt64 = 0UL) -> Int32 raise @Win32Runtime.Win32Failure {
   let content_name_w = content_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(content_name_w)
-  let result_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_hresult(amsi_scan_buffer_sys(amsi_context, buffer, length, @Win32Runtime.wide_cstr_ptr_opt(content_name_w), amsi_session, result_out))
-  @Win32Runtime.read_i32_le(result_out, 0)
+  let result_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_hresult(amsi_scan_buffer_out_ffi(amsi_context, buffer, length, @Win32Runtime.wide_cstr_ptr_opt(content_name_w), amsi_session, result_out))
+  @Win32Runtime.read_i32_le_fixed(result_out, 0)
 }
 
 ///|
@@ -171,6 +191,11 @@ pub fn amsi_scan_buffer(amsi_context : UInt64, buffer : UInt64, length : UInt32,
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(result)
+extern "C" fn amsi_scan_string_out_ffi(amsi_context : UInt64, string : UInt64, content_name : UInt64, amsi_session : UInt64, result : FixedArray[Byte]) -> Int32 = "AmsiScanString"
+
+///|
 /// `AmsiScanString` (`Amsi.dll`), idiomatic form of the raw `amsi_scan_string_sys`.
 /// Scans a string for malware.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
@@ -183,9 +208,9 @@ pub fn amsi_scan_string(amsi_context : UInt64, string : String, content_name? : 
   defer @Win32Runtime.keep_alive(string_w)
   let content_name_w = content_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(content_name_w)
-  let result_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_hresult(amsi_scan_string_sys(amsi_context, @Win32Runtime.wide_cstr_ptr(string_w), @Win32Runtime.wide_cstr_ptr_opt(content_name_w), amsi_session, result_out))
-  @Win32Runtime.read_i32_le(result_out, 0)
+  let result_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_hresult(amsi_scan_string_out_ffi(amsi_context, @Win32Runtime.wide_cstr_ptr(string_w), @Win32Runtime.wide_cstr_ptr_opt(content_name_w), amsi_session, result_out))
+  @Win32Runtime.read_i32_le_fixed(result_out, 0)
 }
 
 ///|

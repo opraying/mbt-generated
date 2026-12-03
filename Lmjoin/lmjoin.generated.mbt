@@ -275,6 +275,11 @@ pub extern "C" fn net_unjoin_domain_sys(lp_server : UInt64, lp_account : UInt64,
 pub extern "C" fn net_validate_name(lp_server : UInt64, lp_name : UInt64, lp_account : UInt64, lp_password : UInt64, name_type : Int32) -> UInt32 = "NetValidateName"
 
 ///|
+#cfg(platform="windows")
+#borrow(lp_name_buffer, buffer_type)
+extern "C" fn net_get_join_information_out_ffi(lp_server : UInt64, lp_name_buffer : FixedArray[Byte], buffer_type : FixedArray[Byte]) -> UInt32 = "NetGetJoinInformation"
+
+///|
 /// `NetGetJoinInformation` (`NETAPI32.dll`), idiomatic form of the raw `net_get_join_information_sys`.
 /// The NetGetJoinInformation function retrieves join status information for the specified computer.
 /// Returns `(return value, [Out] values…)`.
@@ -284,10 +289,10 @@ pub extern "C" fn net_validate_name(lp_server : UInt64, lp_name : UInt64, lp_acc
 pub fn net_get_join_information(server? : String) -> (UInt32, UInt64, Int32) {
   let server_w = server.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(server_w)
-  let name_buffer_out = Bytes::make(8, b'\x00')
-  let buffer_type_out = Bytes::make(8, b'\x00')
-  let r = net_get_join_information_sys(@Win32Runtime.wide_cstr_ptr_opt(server_w), name_buffer_out, buffer_type_out)
-  (r, @Win32Runtime.read_u64_le(name_buffer_out, 0), @Win32Runtime.read_i32_le(buffer_type_out, 0))
+  let name_buffer_out = FixedArray::make(8, b'\x00')
+  let buffer_type_out = FixedArray::make(8, b'\x00')
+  let r = net_get_join_information_out_ffi(@Win32Runtime.wide_cstr_ptr_opt(server_w), name_buffer_out, buffer_type_out)
+  (r, @Win32Runtime.read_u64_le_fixed(name_buffer_out, 0), @Win32Runtime.read_i32_le_fixed(buffer_type_out, 0))
 }
 
 ///|

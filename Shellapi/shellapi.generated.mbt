@@ -282,6 +282,11 @@ pub extern "C" fn shell_execute_w(hwnd : UInt64, lp_operation : UInt64, lp_file 
 pub extern "C" fn shell_notify_icon_w(dw_message : UInt32, lp_data : Bytes) -> Int32 = "Shell_NotifyIconW"
 
 ///|
+#cfg(platform="windows")
+#borrow(p_num_args)
+extern "C" fn command_line_to_argv_out_ffi(lp_cmd_line : UInt64, p_num_args : FixedArray[Byte]) -> UInt64 = "CommandLineToArgvW"
+
+///|
 /// `CommandLineToArgvW` (`SHELL32.dll`), idiomatic form of the raw `command_line_to_argv_w`.
 /// Parses a Unicode command line string and returns an array of pointers to the command line arguments, along with a count of such arguments, in a way that is similar to the standard C run-time argv and argc values.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -292,9 +297,9 @@ pub extern "C" fn shell_notify_icon_w(dw_message : UInt32, lp_data : Bytes) -> I
 pub fn command_line_to_argv(cmd_line : String) -> (UInt64, Int32) raise @Win32Runtime.Win32Failure {
   let cmd_line_w = @Win32Runtime.to_wide_cstr(cmd_line)
   defer @Win32Runtime.keep_alive(cmd_line_w)
-  let num_args_out = Bytes::make(8, b'\x00')
-  let r = @Win32Runtime.check_win32_handle(command_line_to_argv_w(@Win32Runtime.wide_cstr_ptr(cmd_line_w), num_args_out))
-  (r, @Win32Runtime.read_i32_le(num_args_out, 0))
+  let num_args_out = FixedArray::make(8, b'\x00')
+  let r = @Win32Runtime.check_win32_handle(command_line_to_argv_out_ffi(@Win32Runtime.wide_cstr_ptr(cmd_line_w), num_args_out))
+  (r, @Win32Runtime.read_i32_le_fixed(num_args_out, 0))
 }
 
 ///|

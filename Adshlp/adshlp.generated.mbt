@@ -432,6 +432,11 @@ pub fn a_ds_decode_binary_data(src_data : String, ppb_dest_data : Bytes, dest_le
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(ppsz_dest_data)
+extern "C" fn a_ds_encode_binary_data_out_ffi(pb_src_data : UInt64, dw_src_len : UInt32, ppsz_dest_data : FixedArray[Byte]) -> Int32 = "ADsEncodeBinaryData"
+
+///|
 /// `ADsEncodeBinaryData` (`ACTIVEDS.dll`), idiomatic form of the raw `a_ds_encode_binary_data_sys`.
 /// The ADsEncodeBinaryData function converts a binary large object (BLOB) to the Unicode format suitable to be embedded in a search filter.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
@@ -440,9 +445,9 @@ pub fn a_ds_decode_binary_data(src_data : String, ppb_dest_data : Bytes, dest_le
 /// Docs: <https://learn.microsoft.com/windows/win32/api/adshlp/nf-adshlp-adsencodebinarydata>
 #cfg(platform="windows")
 pub fn a_ds_encode_binary_data(pb_src_data : UInt64, src_len : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure {
-  let ppsz_dest_data_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_hresult(a_ds_encode_binary_data_sys(pb_src_data, src_len, ppsz_dest_data_out))
-  @Win32Runtime.read_u64_le(ppsz_dest_data_out, 0)
+  let ppsz_dest_data_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_hresult(a_ds_encode_binary_data_out_ffi(pb_src_data, src_len, ppsz_dest_data_out))
+  @Win32Runtime.read_u64_le_fixed(ppsz_dest_data_out, 0)
 }
 
 ///|

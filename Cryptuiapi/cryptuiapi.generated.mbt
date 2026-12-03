@@ -351,6 +351,11 @@ pub extern "C" fn crypt_ui_wiz_free_digital_sign_context(p_sign_context : Bytes)
 pub extern "C" fn crypt_ui_wiz_import_sys(dw_flags : UInt32, hwnd_parent : UInt64, pwsz_wizard_title : UInt64, p_import_src : UInt64, h_dest_cert_store : UInt64) -> Int32 = "CryptUIWizImport"
 
 ///|
+#cfg(platform="windows")
+#borrow(pcsi, pp_out_buffer, pul_out_buffer_size)
+extern "C" fn cert_selection_get_serialized_blob_out_ffi(pcsi : Bytes, pp_out_buffer : FixedArray[Byte], pul_out_buffer_size : FixedArray[Byte]) -> Int32 = "CertSelectionGetSerializedBlob"
+
+///|
 /// `CertSelectionGetSerializedBlob` (`CRYPTUI.dll`), idiomatic form of the raw `cert_selection_get_serialized_blob_sys`.
 /// A helper function used to retrieve a serialized certificate BLOB from a CERT_SELECTUI_INPUT structure.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
@@ -359,10 +364,10 @@ pub extern "C" fn crypt_ui_wiz_import_sys(dw_flags : UInt32, hwnd_parent : UInt6
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-certselectiongetserializedblob>
 #cfg(platform="windows")
 pub fn cert_selection_get_serialized_blob(pcsi : Bytes) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure {
-  let pp_out_buffer_out = Bytes::make(8, b'\x00')
-  let pul_out_buffer_size_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_hresult(cert_selection_get_serialized_blob_sys(pcsi, pp_out_buffer_out, pul_out_buffer_size_out))
-  (@Win32Runtime.read_u64_le(pp_out_buffer_out, 0), @Win32Runtime.read_u32_le(pul_out_buffer_size_out, 0))
+  let pp_out_buffer_out = FixedArray::make(8, b'\x00')
+  let pul_out_buffer_size_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_hresult(cert_selection_get_serialized_blob_out_ffi(pcsi, pp_out_buffer_out, pul_out_buffer_size_out))
+  (@Win32Runtime.read_u64_le_fixed(pp_out_buffer_out, 0), @Win32Runtime.read_u32_le_fixed(pul_out_buffer_size_out, 0))
 }
 
 ///|
@@ -400,6 +405,11 @@ pub fn crypt_ui_dlg_select_certificate_from_store(cert_store : UInt64, dont_use_
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(p_cert_view_info, pf_properties_changed)
+extern "C" fn crypt_ui_dlg_view_certificate_out_ffi(p_cert_view_info : Bytes, pf_properties_changed : FixedArray[Byte]) -> Int32 = "CryptUIDlgViewCertificateW"
+
+///|
 /// `CryptUIDlgViewCertificateW` (`CRYPTUI.dll`), idiomatic form of the raw `crypt_ui_dlg_view_certificate_w`.
 /// Presents a dialog box that displays a specified certificate. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -408,9 +418,9 @@ pub fn crypt_ui_dlg_select_certificate_from_store(cert_store : UInt64, dont_use_
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuidlgviewcertificatew>
 #cfg(platform="windows")
 pub fn crypt_ui_dlg_view_certificate(cert_view_info : Bytes) -> Bool raise @Win32Runtime.Win32Failure {
-  let pf_properties_changed_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(crypt_ui_dlg_view_certificate_w(cert_view_info, pf_properties_changed_out))
-  @Win32Runtime.read_i32_le(pf_properties_changed_out, 0) != 0
+  let pf_properties_changed_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(crypt_ui_dlg_view_certificate_out_ffi(cert_view_info, pf_properties_changed_out))
+  @Win32Runtime.read_i32_le_fixed(pf_properties_changed_out, 0) != 0
 }
 
 ///|

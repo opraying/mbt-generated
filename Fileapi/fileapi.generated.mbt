@@ -470,6 +470,11 @@ pub fn get_file_attributes(file_name : String) -> UInt32 {
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(lp_file_size)
+extern "C" fn get_file_size_ex_out_ffi(h_file : UInt64, lp_file_size : FixedArray[Byte]) -> Int32 = "GetFileSizeEx"
+
+///|
 /// `GetFileSizeEx` (`KERNEL32.dll`), idiomatic form of the raw `get_file_size_ex_sys`.
 /// Retrieves the size of the specified file.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -479,9 +484,9 @@ pub fn get_file_attributes(file_name : String) -> UInt32 {
 #cfg(platform="windows")
 pub fn get_file_size_ex(file : @Win32Runtime.OwnedHandle) -> Int64 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(file)
-  let file_size_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(get_file_size_ex_sys(file.raw(), file_size_out))
-  @Win32Runtime.read_u64_le(file_size_out, 0).reinterpret_as_int64()
+  let file_size_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(get_file_size_ex_out_ffi(file.raw(), file_size_out))
+  @Win32Runtime.read_u64_le_fixed(file_size_out, 0).reinterpret_as_int64()
 }
 
 ///|

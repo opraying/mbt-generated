@@ -165,6 +165,11 @@ pub extern "C" fn pdh_remove_counter(h_counter : UInt64) -> UInt32 = "PdhRemoveC
 pub extern "C" fn pdh_validate_path_w(sz_full_path_buffer : UInt64) -> UInt32 = "PdhValidatePathW"
 
 ///|
+#cfg(platform="windows")
+#borrow(ph_counter)
+extern "C" fn pdh_add_counter_out_ffi(h_query : UInt64, sz_full_counter_path : UInt64, dw_user_data : UInt64, ph_counter : FixedArray[Byte]) -> UInt32 = "PdhAddCounterW"
+
+///|
 /// `PdhAddCounterW` (`pdh.dll`), idiomatic form of the raw `pdh_add_counter_w`.
 /// Adds the specified counter to the query. (Unicode)
 /// Returns `(return value, [Out] values…)`.
@@ -174,9 +179,9 @@ pub extern "C" fn pdh_validate_path_w(sz_full_path_buffer : UInt64) -> UInt32 = 
 pub fn pdh_add_counter(query : UInt64, full_counter_path : String, user_data : UInt64) -> (UInt32, UInt64) {
   let full_counter_path_w = @Win32Runtime.to_wide_cstr(full_counter_path)
   defer @Win32Runtime.keep_alive(full_counter_path_w)
-  let ph_counter_out = Bytes::make(8, b'\x00')
-  let r = pdh_add_counter_w(query, @Win32Runtime.wide_cstr_ptr(full_counter_path_w), user_data, ph_counter_out)
-  (r, @Win32Runtime.read_u64_le(ph_counter_out, 0))
+  let ph_counter_out = FixedArray::make(8, b'\x00')
+  let r = pdh_add_counter_out_ffi(query, @Win32Runtime.wide_cstr_ptr(full_counter_path_w), user_data, ph_counter_out)
+  (r, @Win32Runtime.read_u64_le_fixed(ph_counter_out, 0))
 }
 
 ///|
@@ -208,6 +213,11 @@ pub fn pdh_connect_machine(machine_name? : String) -> UInt32 {
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(pdw_index)
+extern "C" fn pdh_lookup_perf_index_by_name_out_ffi(sz_machine_name : UInt64, sz_name_buffer : UInt64, pdw_index : FixedArray[Byte]) -> UInt32 = "PdhLookupPerfIndexByNameW"
+
+///|
 /// `PdhLookupPerfIndexByNameW` (`pdh.dll`), idiomatic form of the raw `pdh_lookup_perf_index_by_name_w`.
 /// Returns the counter index corresponding to the specified counter name. (Unicode)
 /// Returns `(return value, [Out] values…)`.
@@ -219,9 +229,9 @@ pub fn pdh_lookup_perf_index_by_name(name_buffer : String, machine_name? : Strin
   defer @Win32Runtime.keep_alive_opt(machine_name_w)
   let name_buffer_w = @Win32Runtime.to_wide_cstr(name_buffer)
   defer @Win32Runtime.keep_alive(name_buffer_w)
-  let index_out = Bytes::make(8, b'\x00')
-  let r = pdh_lookup_perf_index_by_name_w(@Win32Runtime.wide_cstr_ptr_opt(machine_name_w), @Win32Runtime.wide_cstr_ptr(name_buffer_w), index_out)
-  (r, @Win32Runtime.read_u32_le(index_out, 0))
+  let index_out = FixedArray::make(8, b'\x00')
+  let r = pdh_lookup_perf_index_by_name_out_ffi(@Win32Runtime.wide_cstr_ptr_opt(machine_name_w), @Win32Runtime.wide_cstr_ptr(name_buffer_w), index_out)
+  (r, @Win32Runtime.read_u32_le_fixed(index_out, 0))
 }
 
 ///|
@@ -233,6 +243,11 @@ pub fn pdh_lookup_perf_index_by_name(name_buffer : String, machine_name? : Strin
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(ph_query)
+extern "C" fn pdh_open_query_out_ffi(sz_data_source : UInt64, dw_user_data : UInt64, ph_query : FixedArray[Byte]) -> UInt32 = "PdhOpenQueryW"
+
+///|
 /// `PdhOpenQueryW` (`pdh.dll`), idiomatic form of the raw `pdh_open_query_w`.
 /// Creates a new query that is used to manage the collection of performance data. To use handles to data sources, use the PdhOpenQueryH function. (Unicode)
 /// Returns `(return value, [Out] values…)`.
@@ -242,9 +257,9 @@ pub fn pdh_lookup_perf_index_by_name(name_buffer : String, machine_name? : Strin
 pub fn pdh_open_query(user_data : UInt64, data_source? : String) -> (UInt32, UInt64) {
   let data_source_w = data_source.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(data_source_w)
-  let ph_query_out = Bytes::make(8, b'\x00')
-  let r = pdh_open_query_w(@Win32Runtime.wide_cstr_ptr_opt(data_source_w), user_data, ph_query_out)
-  (r, @Win32Runtime.read_u64_le(ph_query_out, 0))
+  let ph_query_out = FixedArray::make(8, b'\x00')
+  let r = pdh_open_query_out_ffi(@Win32Runtime.wide_cstr_ptr_opt(data_source_w), user_data, ph_query_out)
+  (r, @Win32Runtime.read_u64_le_fixed(ph_query_out, 0))
 }
 
 ///|

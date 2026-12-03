@@ -213,6 +213,11 @@ pub fn cred_delete(target_name : String, type_ : UInt32) -> Unit raise @Win32Run
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(count, credential)
+extern "C" fn cred_enumerate_out_ffi(filter : UInt64, flags : UInt32, count : FixedArray[Byte], credential : FixedArray[Byte]) -> Int32 = "CredEnumerateW"
+
+///|
 /// `CredEnumerateW` (`ADVAPI32.dll`), idiomatic form of the raw `cred_enumerate_w`.
 /// Enumerates the credentials from the user's credential set. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -223,10 +228,10 @@ pub fn cred_delete(target_name : String, type_ : UInt32) -> Unit raise @Win32Run
 pub fn cred_enumerate(filter? : String) -> (UInt32, UInt64) raise @Win32Runtime.Win32Failure {
   let filter_w = filter.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(filter_w)
-  let count_out = Bytes::make(8, b'\x00')
-  let credential_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(cred_enumerate_w(@Win32Runtime.wide_cstr_ptr_opt(filter_w), 0U, count_out, credential_out))
-  (@Win32Runtime.read_u32_le(count_out, 0), @Win32Runtime.read_u64_le(credential_out, 0))
+  let count_out = FixedArray::make(8, b'\x00')
+  let credential_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(cred_enumerate_out_ffi(@Win32Runtime.wide_cstr_ptr_opt(filter_w), 0U, count_out, credential_out))
+  (@Win32Runtime.read_u32_le_fixed(count_out, 0), @Win32Runtime.read_u64_le_fixed(credential_out, 0))
 }
 
 ///|
@@ -235,6 +240,11 @@ pub fn cred_enumerate(filter? : String) -> (UInt32, UInt64) raise @Win32Runtime.
   ignore(filter)
   @Win32Runtime.raise_not_implemented()
 }
+
+///|
+#cfg(platform="windows")
+#borrow(credential)
+extern "C" fn cred_find_best_credential_out_ffi(target_name : UInt64, type_ : UInt32, flags : UInt32, credential : FixedArray[Byte]) -> Int32 = "CredFindBestCredentialW"
 
 ///|
 /// `CredFindBestCredentialW` (`ADVAPI32.dll`), idiomatic form of the raw `cred_find_best_credential_w`.
@@ -247,9 +257,9 @@ pub fn cred_enumerate(filter? : String) -> (UInt32, UInt64) raise @Win32Runtime.
 pub fn cred_find_best_credential(target_name : String, type_ : UInt32, flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
   let target_name_w = @Win32Runtime.to_wide_cstr(target_name)
   defer @Win32Runtime.keep_alive(target_name_w)
-  let credential_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(cred_find_best_credential_w(@Win32Runtime.wide_cstr_ptr(target_name_w), type_, flags, credential_out))
-  @Win32Runtime.read_u64_le(credential_out, 0)
+  let credential_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(cred_find_best_credential_out_ffi(@Win32Runtime.wide_cstr_ptr(target_name_w), type_, flags, credential_out))
+  @Win32Runtime.read_u64_le_fixed(credential_out, 0)
 }
 
 ///|
@@ -281,6 +291,11 @@ pub fn cred_get_session_types(maximum_persist_count : UInt32, maximum_persist : 
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(p_protection_type)
+extern "C" fn cred_is_protected_out_ffi(psz_protected_credentials : UInt64, p_protection_type : FixedArray[Byte]) -> Int32 = "CredIsProtectedW"
+
+///|
 /// `CredIsProtectedW` (`ADVAPI32.dll`), idiomatic form of the raw `cred_is_protected_w`.
 /// Specifies whether the specified credentials are encrypted by a previous call to the CredProtect function. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -291,9 +306,9 @@ pub fn cred_get_session_types(maximum_persist_count : UInt32, maximum_persist : 
 pub fn cred_is_protected(protected_credentials : String) -> Int32 raise @Win32Runtime.Win32Failure {
   let protected_credentials_w = @Win32Runtime.to_wide_cstr(protected_credentials)
   defer @Win32Runtime.keep_alive(protected_credentials_w)
-  let protection_type_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(cred_is_protected_w(@Win32Runtime.wide_cstr_ptr(protected_credentials_w), protection_type_out))
-  @Win32Runtime.read_i32_le(protection_type_out, 0)
+  let protection_type_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(cred_is_protected_out_ffi(@Win32Runtime.wide_cstr_ptr(protected_credentials_w), protection_type_out))
+  @Win32Runtime.read_i32_le_fixed(protection_type_out, 0)
 }
 
 ///|
@@ -304,6 +319,11 @@ pub fn cred_is_protected(protected_credentials : String) -> Int32 raise @Win32Ru
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(marshaled_credential)
+extern "C" fn cred_marshal_credential_out_ffi(cred_type : Int32, credential : UInt64, marshaled_credential : FixedArray[Byte]) -> Int32 = "CredMarshalCredentialW"
+
+///|
 /// `CredMarshalCredentialW` (`ADVAPI32.dll`), idiomatic form of the raw `cred_marshal_credential_w`.
 /// The CredMarshalCredential function transforms a credential into a text string. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -312,9 +332,9 @@ pub fn cred_is_protected(protected_credentials : String) -> Int32 raise @Win32Ru
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credmarshalcredentialw>
 #cfg(platform="windows")
 pub fn cred_marshal_credential(cred_type : Int32, credential : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
-  let marshaled_credential_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(cred_marshal_credential_w(cred_type, credential, marshaled_credential_out))
-  @Win32Runtime.read_u64_le(marshaled_credential_out, 0)
+  let marshaled_credential_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(cred_marshal_credential_out_ffi(cred_type, credential, marshaled_credential_out))
+  @Win32Runtime.read_u64_le_fixed(marshaled_credential_out, 0)
 }
 
 ///|
@@ -355,6 +375,11 @@ pub fn cred_protect(as_self : Bool, credentials : String, cch_credentials : UInt
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(credential)
+extern "C" fn cred_read_out_ffi(target_name : UInt64, type_ : UInt32, flags : UInt32, credential : FixedArray[Byte]) -> Int32 = "CredReadW"
+
+///|
 /// `CredReadW` (`ADVAPI32.dll`), idiomatic form of the raw `cred_read_w`.
 /// Reads a credential from the user's credential set. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -365,9 +390,9 @@ pub fn cred_protect(as_self : Bool, credentials : String, cch_credentials : UInt
 pub fn cred_read(target_name : String, type_ : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure {
   let target_name_w = @Win32Runtime.to_wide_cstr(target_name)
   defer @Win32Runtime.keep_alive(target_name_w)
-  let credential_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(cred_read_w(@Win32Runtime.wide_cstr_ptr(target_name_w), type_, 0U, credential_out))
-  @Win32Runtime.read_u64_le(credential_out, 0)
+  let credential_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(cred_read_out_ffi(@Win32Runtime.wide_cstr_ptr(target_name_w), type_, 0U, credential_out))
+  @Win32Runtime.read_u64_le_fixed(credential_out, 0)
 }
 
 ///|
@@ -377,6 +402,11 @@ pub fn cred_read(target_name : String, type_ : UInt32) -> UInt64 raise @Win32Run
   ignore(type_)
   @Win32Runtime.raise_not_implemented()
 }
+
+///|
+#cfg(platform="windows")
+#borrow(cred_type, credential)
+extern "C" fn cred_unmarshal_credential_out_ffi(marshaled_credential : UInt64, cred_type : FixedArray[Byte], credential : FixedArray[Byte]) -> Int32 = "CredUnmarshalCredentialW"
 
 ///|
 /// `CredUnmarshalCredentialW` (`ADVAPI32.dll`), idiomatic form of the raw `cred_unmarshal_credential_w`.
@@ -389,10 +419,10 @@ pub fn cred_read(target_name : String, type_ : UInt32) -> UInt64 raise @Win32Run
 pub fn cred_unmarshal_credential(marshaled_credential : String) -> (Int32, UInt64) raise @Win32Runtime.Win32Failure {
   let marshaled_credential_w = @Win32Runtime.to_wide_cstr(marshaled_credential)
   defer @Win32Runtime.keep_alive(marshaled_credential_w)
-  let cred_type_out = Bytes::make(8, b'\x00')
-  let credential_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(cred_unmarshal_credential_w(@Win32Runtime.wide_cstr_ptr(marshaled_credential_w), cred_type_out, credential_out))
-  (@Win32Runtime.read_i32_le(cred_type_out, 0), @Win32Runtime.read_u64_le(credential_out, 0))
+  let cred_type_out = FixedArray::make(8, b'\x00')
+  let credential_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(cred_unmarshal_credential_out_ffi(@Win32Runtime.wide_cstr_ptr(marshaled_credential_w), cred_type_out, credential_out))
+  (@Win32Runtime.read_i32_le_fixed(cred_type_out, 0), @Win32Runtime.read_u64_le_fixed(credential_out, 0))
 }
 
 ///|

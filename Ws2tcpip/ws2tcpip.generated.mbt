@@ -171,6 +171,11 @@ pub extern "C" fn inet_ntop(family : Int32, p_addr : UInt64, p_string_buf : UInt
 pub extern "C" fn inet_pton_sys(family : Int32, psz_addr_string : UInt64, p_addr_buf : UInt64) -> Int32 = "inet_pton"
 
 ///|
+#cfg(platform="windows")
+#borrow(pp_result)
+extern "C" fn get_addr_info_out_ffi(p_node_name : UInt64, p_service_name : UInt64, p_hints : UInt64, pp_result : FixedArray[Byte]) -> Int32 = "GetAddrInfoW"
+
+///|
 /// `GetAddrInfoW` (`WS2_32.dll`), idiomatic form of the raw `get_addr_info_w`.
 /// Provides protocol-independent translation from a Unicode host name to an address.
 /// Returns `(return value, [Out] values…)`.
@@ -182,9 +187,9 @@ pub fn get_addr_info(node_name? : String, service_name? : String, hints? : UInt6
   defer @Win32Runtime.keep_alive_opt(node_name_w)
   let service_name_w = service_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(service_name_w)
-  let pp_result_out = Bytes::make(8, b'\x00')
-  let r = get_addr_info_w(@Win32Runtime.wide_cstr_ptr_opt(node_name_w), @Win32Runtime.wide_cstr_ptr_opt(service_name_w), hints, pp_result_out)
-  (r, @Win32Runtime.read_u64_le(pp_result_out, 0))
+  let pp_result_out = FixedArray::make(8, b'\x00')
+  let r = get_addr_info_out_ffi(@Win32Runtime.wide_cstr_ptr_opt(node_name_w), @Win32Runtime.wide_cstr_ptr_opt(service_name_w), hints, pp_result_out)
+  (r, @Win32Runtime.read_u64_le_fixed(pp_result_out, 0))
 }
 
 ///|
@@ -218,6 +223,11 @@ pub fn inet_pton_w(family : Int32, addr_string : String, addr_buf : UInt64) -> I
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(pp_result)
+extern "C" fn getaddrinfo_out_ffi(p_node_name : UInt64, p_service_name : UInt64, p_hints : UInt64, pp_result : FixedArray[Byte]) -> Int32 = "getaddrinfo"
+
+///|
 /// `getaddrinfo` (`WS2_32.dll`), idiomatic form of the raw `getaddrinfo_sys`.
 /// Provides protocol-independent translation from an ANSI host name to an address.
 /// Returns `(return value, [Out] values…)`.
@@ -229,9 +239,9 @@ pub fn getaddrinfo(node_name? : String, service_name? : String, hints? : UInt64 
   defer @Win32Runtime.keep_alive_opt(node_name_a)
   let service_name_a = service_name.map(@Win32Runtime.to_cstr)
   defer @Win32Runtime.keep_alive_opt(service_name_a)
-  let pp_result_out = Bytes::make(8, b'\x00')
-  let r = getaddrinfo_sys(@Win32Runtime.cstr_ptr_opt(node_name_a), @Win32Runtime.cstr_ptr_opt(service_name_a), hints, pp_result_out)
-  (r, @Win32Runtime.read_u64_le(pp_result_out, 0))
+  let pp_result_out = FixedArray::make(8, b'\x00')
+  let r = getaddrinfo_out_ffi(@Win32Runtime.cstr_ptr_opt(node_name_a), @Win32Runtime.cstr_ptr_opt(service_name_a), hints, pp_result_out)
+  (r, @Win32Runtime.read_u64_le_fixed(pp_result_out, 0))
 }
 
 ///|

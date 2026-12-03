@@ -98,6 +98,11 @@ pub extern "C" fn unload_user_profile_sys(h_token : UInt64, h_profile : UInt64) 
 pub extern "C" fn unregister_gp_notification_sys(h_event : UInt64) -> Int32 = "UnregisterGPNotification"
 
 ///|
+#cfg(platform="windows")
+#borrow(lp_environment)
+extern "C" fn create_environment_block_out_ffi(lp_environment : FixedArray[Byte], h_token : UInt64, b_inherit : Int32) -> Int32 = "CreateEnvironmentBlock"
+
+///|
 /// `CreateEnvironmentBlock` (`USERENV.dll`), idiomatic form of the raw `create_environment_block_sys`.
 /// Retrieves the environment variables for the specified user. This block can then be passed to the CreateProcessAsUser function.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -106,10 +111,10 @@ pub extern "C" fn unregister_gp_notification_sys(h_event : UInt64) -> Int32 = "U
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-createenvironmentblock>
 #cfg(platform="windows")
 pub fn create_environment_block(b_inherit : Bool, token? : @Win32Runtime.OwnedHandle) -> UInt64 raise @Win32Runtime.Win32Failure {
-  let environment_out = Bytes::make(8, b'\x00')
+  let environment_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_handle_opt(token)
-  @Win32Runtime.check_win32_bool(create_environment_block_sys(environment_out, @Win32Runtime.owned_handle_raw_opt(token), if b_inherit { 1 } else { 0 }))
-  @Win32Runtime.read_u64_le(environment_out, 0)
+  @Win32Runtime.check_win32_bool(create_environment_block_out_ffi(environment_out, @Win32Runtime.owned_handle_raw_opt(token), if b_inherit { 1 } else { 0 }))
+  @Win32Runtime.read_u64_le_fixed(environment_out, 0)
 }
 
 ///|
@@ -183,6 +188,11 @@ pub fn enter_critical_policy_section(machine : Bool) -> @Win32Runtime.OwnedHandl
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(dw_flags)
+extern "C" fn get_profile_type_out_ffi(dw_flags : FixedArray[Byte]) -> Int32 = "GetProfileType"
+
+///|
 /// `GetProfileType` (`USERENV.dll`), idiomatic form of the raw `get_profile_type_sys`.
 /// Retrieves the type of profile loaded for the current user.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -191,9 +201,9 @@ pub fn enter_critical_policy_section(machine : Bool) -> @Win32Runtime.OwnedHandl
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-getprofiletype>
 #cfg(platform="windows")
 pub fn get_profile_type() -> UInt32 raise @Win32Runtime.Win32Failure {
-  let flags_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(get_profile_type_sys(flags_out))
-  @Win32Runtime.read_u32_le(flags_out, 0)
+  let flags_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(get_profile_type_out_ffi(flags_out))
+  @Win32Runtime.read_u32_le_fixed(flags_out, 0)
 }
 
 ///|

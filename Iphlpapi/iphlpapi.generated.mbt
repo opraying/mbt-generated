@@ -96,6 +96,11 @@ pub extern "C" fn send_arp(dest_ip : UInt32, src_ip : UInt32, p_mac_addr : UInt6
 pub extern "C" fn set_ip_ttl(n_ttl : UInt32) -> UInt32 = "SetIpTTL"
 
 ///|
+#cfg(platform="windows")
+#borrow(hop_count, rtt)
+extern "C" fn get_rtt_and_hop_count_out_ffi(dest_ip_address : UInt32, hop_count : FixedArray[Byte], max_hops : UInt32, rtt : FixedArray[Byte]) -> Int32 = "GetRTTAndHopCount"
+
+///|
 /// `GetRTTAndHopCount` (`IPHLPAPI.dll`), idiomatic form of the raw `get_rtt_and_hop_count_sys`.
 /// The GetRTTAndHopCount function determines the round-trip time (RTT) and hop count to the specified destination.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -104,10 +109,10 @@ pub extern "C" fn set_ip_ttl(n_ttl : UInt32) -> UInt32 = "SetIpTTL"
 /// Docs: <https://learn.microsoft.com/windows/win32/api/iphlpapi/nf-iphlpapi-getrttandhopcount>
 #cfg(platform="windows")
 pub fn get_rtt_and_hop_count(dest_ip_address : UInt32, max_hops : UInt32) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
-  let hop_count_out = Bytes::make(8, b'\x00')
-  let rtt_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(get_rtt_and_hop_count_sys(dest_ip_address, hop_count_out, max_hops, rtt_out))
-  (@Win32Runtime.read_u32_le(hop_count_out, 0), @Win32Runtime.read_u32_le(rtt_out, 0))
+  let hop_count_out = FixedArray::make(8, b'\x00')
+  let rtt_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(get_rtt_and_hop_count_out_ffi(dest_ip_address, hop_count_out, max_hops, rtt_out))
+  (@Win32Runtime.read_u32_le_fixed(hop_count_out, 0), @Win32Runtime.read_u32_le_fixed(rtt_out, 0))
 }
 
 ///|

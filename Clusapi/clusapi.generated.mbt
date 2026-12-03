@@ -246,6 +246,11 @@ pub fn close_cluster_resource(resource : UInt64) -> Unit raise @Win32Runtime.Win
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(pdw_cluster_state)
+extern "C" fn get_node_cluster_state_out_ffi(lpsz_node_name : UInt64, pdw_cluster_state : FixedArray[Byte]) -> UInt32 = "GetNodeClusterState"
+
+///|
 /// `GetNodeClusterState` (`CLUSAPI.dll`), idiomatic form of the raw `get_node_cluster_state_sys`.
 /// Determines whether the Cluster service is installed and running on a node.
 /// Returns `(return value, [Out] values…)`.
@@ -255,9 +260,9 @@ pub fn close_cluster_resource(resource : UInt64) -> Unit raise @Win32Runtime.Win
 pub fn get_node_cluster_state(node_name? : String) -> (UInt32, UInt32) {
   let node_name_w = node_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(node_name_w)
-  let cluster_state_out = Bytes::make(8, b'\x00')
-  let r = get_node_cluster_state_sys(@Win32Runtime.wide_cstr_ptr_opt(node_name_w), cluster_state_out)
-  (r, @Win32Runtime.read_u32_le(cluster_state_out, 0))
+  let cluster_state_out = FixedArray::make(8, b'\x00')
+  let r = get_node_cluster_state_out_ffi(@Win32Runtime.wide_cstr_ptr_opt(node_name_w), cluster_state_out)
+  (r, @Win32Runtime.read_u32_le_fixed(cluster_state_out, 0))
 }
 
 ///|

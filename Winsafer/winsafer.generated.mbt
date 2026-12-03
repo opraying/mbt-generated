@@ -145,6 +145,11 @@ pub fn safer_close_level(level_handle : UInt64) -> Unit raise @Win32Runtime.Win3
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(out_access_token)
+extern "C" fn safer_compute_token_from_level_out_ffi(level_handle : UInt64, in_access_token : UInt64, out_access_token : FixedArray[Byte], dw_flags : UInt32, lp_reserved : UInt64) -> Int32 = "SaferComputeTokenFromLevel"
+
+///|
 /// `SaferComputeTokenFromLevel` (`ADVAPI32.dll`), idiomatic form of the raw `safer_compute_token_from_level_sys`.
 /// Restricts a token using restrictions specified by a SAFER_LEVEL_HANDLE.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -154,9 +159,9 @@ pub fn safer_close_level(level_handle : UInt64) -> Unit raise @Win32Runtime.Win3
 #cfg(platform="windows")
 pub fn safer_compute_token_from_level(level_handle : UInt64, in_access_token? : @Win32Runtime.OwnedHandle, flags? : UInt32 = 0U, reserved? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle_opt(in_access_token)
-  let out_access_token_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(safer_compute_token_from_level_sys(level_handle, @Win32Runtime.owned_handle_raw_opt(in_access_token), out_access_token_out, flags, reserved))
-  @Win32Runtime.read_u64_le(out_access_token_out, 0)
+  let out_access_token_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(safer_compute_token_from_level_out_ffi(level_handle, @Win32Runtime.owned_handle_raw_opt(in_access_token), out_access_token_out, flags, reserved))
+  @Win32Runtime.read_u64_le_fixed(out_access_token_out, 0)
 }
 
 ///|
@@ -170,6 +175,11 @@ pub fn safer_compute_token_from_level(level_handle : UInt64, in_access_token? : 
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(p_level_handle)
+extern "C" fn safer_create_level_out_ffi(dw_scope_id : UInt32, dw_level_id : UInt32, open_flags : UInt32, p_level_handle : FixedArray[Byte], lp_reserved : UInt64) -> Int32 = "SaferCreateLevel"
+
+///|
 /// `SaferCreateLevel` (`ADVAPI32.dll`), idiomatic form of the raw `safer_create_level_sys`.
 /// Opens a SAFER_LEVEL_HANDLE.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -178,9 +188,9 @@ pub fn safer_compute_token_from_level(level_handle : UInt64, in_access_token? : 
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-safercreatelevel>
 #cfg(platform="windows")
 pub fn safer_create_level(scope_id : UInt32, level_id : UInt32, open_flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
-  let level_handle_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(safer_create_level_sys(scope_id, level_id, open_flags, level_handle_out, 0UL))
-  @Win32Runtime.read_u64_le(level_handle_out, 0)
+  let level_handle_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(safer_create_level_out_ffi(scope_id, level_id, open_flags, level_handle_out, 0UL))
+  @Win32Runtime.read_u64_le_fixed(level_handle_out, 0)
 }
 
 ///|
@@ -193,6 +203,11 @@ pub fn safer_create_level(scope_id : UInt32, level_id : UInt32, open_flags? : UI
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(p_level_handle)
+extern "C" fn safer_identify_level_out_ffi(dw_num_properties : UInt32, p_code_properties : UInt64, p_level_handle : FixedArray[Byte], lp_reserved : UInt64) -> Int32 = "SaferIdentifyLevel"
+
+///|
 /// `SaferIdentifyLevel` (`ADVAPI32.dll`), idiomatic form of the raw `safer_identify_level_sys`.
 /// Retrieves information about a level.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -201,9 +216,9 @@ pub fn safer_create_level(scope_id : UInt32, level_id : UInt32, open_flags? : UI
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-saferidentifylevel>
 #cfg(platform="windows")
 pub fn safer_identify_level(num_properties : UInt32, code_properties? : UInt64 = 0UL, reserved? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
-  let level_handle_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(safer_identify_level_sys(num_properties, code_properties, level_handle_out, reserved))
-  @Win32Runtime.read_u64_le(level_handle_out, 0)
+  let level_handle_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(safer_identify_level_out_ffi(num_properties, code_properties, level_handle_out, reserved))
+  @Win32Runtime.read_u64_le_fixed(level_handle_out, 0)
 }
 
 ///|

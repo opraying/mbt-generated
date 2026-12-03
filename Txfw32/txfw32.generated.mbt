@@ -121,6 +121,11 @@ pub extern "C" fn txf_read_metadata_info_sys(file_handle : UInt64, txf_file_id :
 pub extern "C" fn txf_set_thread_mini_version_for_create(mini_version : UInt16) -> Unit = "TxfSetThreadMiniVersionForCreate"
 
 ///|
+#cfg(platform="windows")
+#borrow(txf_file_id, txf_log_context)
+extern "C" fn txf_log_create_file_read_context_out_ffi(log_path : UInt64, beginning_lsn : UInt64, ending_lsn : UInt64, txf_file_id : Bytes, txf_log_context : FixedArray[Byte]) -> Int32 = "TxfLogCreateFileReadContext"
+
+///|
 /// `TxfLogCreateFileReadContext` (`txfw32.dll`), idiomatic form of the raw `txf_log_create_file_read_context_sys`.
 /// Creates a context to be used to read replication records.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -131,9 +136,9 @@ pub extern "C" fn txf_set_thread_mini_version_for_create(mini_version : UInt16) 
 pub fn txf_log_create_file_read_context(log_path : String, beginning_lsn : UInt64, ending_lsn : UInt64, txf_file_id : Bytes) -> UInt64 raise @Win32Runtime.Win32Failure {
   let log_path_w = @Win32Runtime.to_wide_cstr(log_path)
   defer @Win32Runtime.keep_alive(log_path_w)
-  let txf_log_context_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(txf_log_create_file_read_context_sys(@Win32Runtime.wide_cstr_ptr(log_path_w), beginning_lsn, ending_lsn, txf_file_id, txf_log_context_out))
-  @Win32Runtime.read_u64_le(txf_log_context_out, 0)
+  let txf_log_context_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(txf_log_create_file_read_context_out_ffi(@Win32Runtime.wide_cstr_ptr(log_path_w), beginning_lsn, ending_lsn, txf_file_id, txf_log_context_out))
+  @Win32Runtime.read_u64_le_fixed(txf_log_context_out, 0)
 }
 
 ///|
@@ -147,6 +152,11 @@ pub fn txf_log_create_file_read_context(log_path : String, beginning_lsn : UInt6
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(beginning_virtual_clock, ending_virtual_clock, txf_log_context)
+extern "C" fn txf_log_create_range_read_context_out_ffi(log_path : UInt64, beginning_lsn : UInt64, ending_lsn : UInt64, beginning_virtual_clock : Bytes, ending_virtual_clock : Bytes, record_type_mask : UInt32, txf_log_context : FixedArray[Byte]) -> Int32 = "TxfLogCreateRangeReadContext"
+
+///|
 /// `TxfLogCreateRangeReadContext` (`txfw32.dll`), idiomatic form of the raw `txf_log_create_range_read_context_sys`.
 /// Creates a context that is required to read any replication records.
 /// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
@@ -156,9 +166,9 @@ pub fn txf_log_create_file_read_context(log_path : String, beginning_lsn : UInt6
 pub fn txf_log_create_range_read_context(log_path : String, beginning_lsn : UInt64, ending_lsn : UInt64, beginning_virtual_clock : Bytes, ending_virtual_clock : Bytes, record_type_mask : UInt32) -> UInt64? {
   let log_path_w = @Win32Runtime.to_wide_cstr(log_path)
   defer @Win32Runtime.keep_alive(log_path_w)
-  let txf_log_context_out = Bytes::make(8, b'\x00')
-  let ok = txf_log_create_range_read_context_sys(@Win32Runtime.wide_cstr_ptr(log_path_w), beginning_lsn, ending_lsn, beginning_virtual_clock, ending_virtual_clock, record_type_mask, txf_log_context_out) != 0
-  if ok { Some(@Win32Runtime.read_u64_le(txf_log_context_out, 0)) } else { None }
+  let txf_log_context_out = FixedArray::make(8, b'\x00')
+  let ok = txf_log_create_range_read_context_out_ffi(@Win32Runtime.wide_cstr_ptr(log_path_w), beginning_lsn, ending_lsn, beginning_virtual_clock, ending_virtual_clock, record_type_mask, txf_log_context_out) != 0
+  if ok { Some(@Win32Runtime.read_u64_le_fixed(txf_log_context_out, 0)) } else { None }
 }
 
 ///|
@@ -192,6 +202,11 @@ pub fn txf_log_destroy_read_context(txf_log_context : UInt64) -> Unit raise @Win
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(bytes_used, record_count)
+extern "C" fn txf_log_read_records_out_ffi(txf_log_context : UInt64, buffer_length : UInt32, buffer : UInt64, bytes_used : FixedArray[Byte], record_count : FixedArray[Byte]) -> Int32 = "TxfLogReadRecords"
+
+///|
 /// `TxfLogReadRecords` (`txfw32.dll`), idiomatic form of the raw `txf_log_read_records_sys`.
 /// Reads the redo records from the log.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -201,10 +216,10 @@ pub fn txf_log_destroy_read_context(txf_log_context : UInt64) -> Unit raise @Win
 #cfg(platform="windows")
 pub fn txf_log_read_records(txf_log_context : UInt64, buffer_length : UInt32, buffer : FixedArray[Byte]) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_fixed(buffer)
-  let bytes_used_out = Bytes::make(8, b'\x00')
-  let record_count_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(txf_log_read_records_sys(txf_log_context, buffer_length, @Win32Runtime.fixed_bytes_ptr(buffer), bytes_used_out, record_count_out))
-  (@Win32Runtime.read_u32_le(bytes_used_out, 0), @Win32Runtime.read_u32_le(record_count_out, 0))
+  let bytes_used_out = FixedArray::make(8, b'\x00')
+  let record_count_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(txf_log_read_records_out_ffi(txf_log_context, buffer_length, @Win32Runtime.fixed_bytes_ptr(buffer), bytes_used_out, record_count_out))
+  (@Win32Runtime.read_u32_le_fixed(bytes_used_out, 0), @Win32Runtime.read_u32_le_fixed(record_count_out, 0))
 }
 
 ///|
@@ -237,16 +252,21 @@ pub fn txf_log_record_get_file_name(record_buffer : UInt64, record_buffer_length
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(generic_type)
+extern "C" fn txf_log_record_get_generic_type_out_ffi(record_buffer : UInt64, record_buffer_length_in_bytes : UInt32, generic_type : FixedArray[Byte], virtual_clock : UInt64) -> Int32 = "TxfLogRecordGetGenericType"
+
+///|
 /// `TxfLogRecordGetGenericType` (`txfw32.dll`), idiomatic form of the raw `txf_log_record_get_generic_type_sys`.
 /// Returns the `[Out]` values when the call returns `TRUE`, else `None`.
 /// Off Windows: returns a zero value.
 #cfg(platform="windows")
 pub fn txf_log_record_get_generic_type(record_buffer : UInt64, record_buffer_length_in_bytes : UInt32) -> (UInt32, Int64)? {
-  let generic_type_out = Bytes::make(8, b'\x00')
+  let generic_type_out = FixedArray::make(8, b'\x00')
   let virtual_clock_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(virtual_clock_out)
-  let ok = txf_log_record_get_generic_type_sys(record_buffer, record_buffer_length_in_bytes, generic_type_out, @Win32Runtime.fixed_bytes_ptr(virtual_clock_out)) != 0
-  if ok { Some((@Win32Runtime.read_u32_le(generic_type_out, 0), @Win32Runtime.read_u64_le_fixed(virtual_clock_out, 0).reinterpret_as_int64())) } else { None }
+  let ok = txf_log_record_get_generic_type_out_ffi(record_buffer, record_buffer_length_in_bytes, generic_type_out, @Win32Runtime.fixed_bytes_ptr(virtual_clock_out)) != 0
+  if ok { Some((@Win32Runtime.read_u32_le_fixed(generic_type_out, 0), @Win32Runtime.read_u64_le_fixed(virtual_clock_out, 0).reinterpret_as_int64())) } else { None }
 }
 
 ///|
@@ -258,15 +278,20 @@ pub fn txf_log_record_get_generic_type(record_buffer : UInt64, record_buffer_len
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(txf_file_id, last_lsn, transaction_state, locking_transaction)
+extern "C" fn txf_read_metadata_info_out_ffi(file_handle : UInt64, txf_file_id : Bytes, last_lsn : Bytes, transaction_state : FixedArray[Byte], locking_transaction : Bytes) -> Int32 = "TxfReadMetadataInfo"
+
+///|
 /// `TxfReadMetadataInfo` (`txfw32.dll`), idiomatic form of the raw `txf_read_metadata_info_sys`.
 /// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
 /// Off Windows: returns a zero value.
 #cfg(platform="windows")
 pub fn txf_read_metadata_info(file_handle : @Win32Runtime.OwnedHandle, txf_file_id : Bytes, last_lsn : Bytes, locking_transaction : Bytes) -> UInt32? {
   defer @Win32Runtime.keep_alive_handle(file_handle)
-  let transaction_state_out = Bytes::make(8, b'\x00')
-  let ok = txf_read_metadata_info_sys(file_handle.raw(), txf_file_id, last_lsn, transaction_state_out, locking_transaction) != 0
-  if ok { Some(@Win32Runtime.read_u32_le(transaction_state_out, 0)) } else { None }
+  let transaction_state_out = FixedArray::make(8, b'\x00')
+  let ok = txf_read_metadata_info_out_ffi(file_handle.raw(), txf_file_id, last_lsn, transaction_state_out, locking_transaction) != 0
+  if ok { Some(@Win32Runtime.read_u32_le_fixed(transaction_state_out, 0)) } else { None }
 }
 
 ///|

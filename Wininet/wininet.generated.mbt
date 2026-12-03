@@ -432,6 +432,11 @@ pub fn internet_query_option(option : UInt32, lpdw_buffer_length : Bytes, intern
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(lpdw_number_of_bytes_read)
+extern "C" fn internet_read_file_out_ffi(h_file : UInt64, lp_buffer : UInt64, dw_number_of_bytes_to_read : UInt32, lpdw_number_of_bytes_read : FixedArray[Byte]) -> Int32 = "InternetReadFile"
+
+///|
 /// `InternetReadFile` (`WININET.dll`), idiomatic form of the raw `internet_read_file_sys`.
 /// Reads data from a handle opened by the InternetOpenUrl, FtpOpenFile, or HttpOpenRequest function.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -441,9 +446,9 @@ pub fn internet_query_option(option : UInt32, lpdw_buffer_length : Bytes, intern
 #cfg(platform="windows")
 pub fn internet_read_file(file : UInt64, buffer : FixedArray[Byte], number_of_bytes_to_read : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_fixed(buffer)
-  let lpdw_number_of_bytes_read_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(internet_read_file_sys(file, @Win32Runtime.fixed_bytes_ptr(buffer), number_of_bytes_to_read, lpdw_number_of_bytes_read_out))
-  @Win32Runtime.read_u32_le(lpdw_number_of_bytes_read_out, 0)
+  let lpdw_number_of_bytes_read_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(internet_read_file_out_ffi(file, @Win32Runtime.fixed_bytes_ptr(buffer), number_of_bytes_to_read, lpdw_number_of_bytes_read_out))
+  @Win32Runtime.read_u32_le_fixed(lpdw_number_of_bytes_read_out, 0)
 }
 
 ///|

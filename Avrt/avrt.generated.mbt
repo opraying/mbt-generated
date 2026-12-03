@@ -140,6 +140,11 @@ pub extern "C" fn av_set_mm_thread_characteristics_w(task_name : UInt64, task_in
 pub extern "C" fn av_set_mm_thread_priority_sys(avrt_handle : UInt64, priority : Int32) -> Int32 = "AvSetMmThreadPriority"
 
 ///|
+#cfg(platform="windows")
+#borrow(system_responsiveness_value)
+extern "C" fn av_query_system_responsiveness_out_ffi(avrt_handle : UInt64, system_responsiveness_value : FixedArray[Byte]) -> Int32 = "AvQuerySystemResponsiveness"
+
+///|
 /// `AvQuerySystemResponsiveness` (`AVRT.dll`), idiomatic form of the raw `av_query_system_responsiveness_sys`.
 /// Retrieves the system responsiveness setting used by the multimedia class scheduler service.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -148,9 +153,9 @@ pub extern "C" fn av_set_mm_thread_priority_sys(avrt_handle : UInt64, priority :
 /// Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avquerysystemresponsiveness>
 #cfg(platform="windows")
 pub fn av_query_system_responsiveness(avrt_handle : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let system_responsiveness_value_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(av_query_system_responsiveness_sys(avrt_handle, system_responsiveness_value_out))
-  @Win32Runtime.read_u32_le(system_responsiveness_value_out, 0)
+  let system_responsiveness_value_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(av_query_system_responsiveness_out_ffi(avrt_handle, system_responsiveness_value_out))
+  @Win32Runtime.read_u32_le_fixed(system_responsiveness_value_out, 0)
 }
 
 ///|
@@ -179,6 +184,11 @@ pub fn av_revert_mm_thread_characteristics(avrt_handle : UInt64) -> Unit raise @
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(context, period, thread_ordering_guid)
+extern "C" fn av_rt_create_thread_ordering_group_out_ffi(context : FixedArray[Byte], period : Bytes, thread_ordering_guid : Bytes, timeout : UInt64) -> Int32 = "AvRtCreateThreadOrderingGroup"
+
+///|
 /// `AvRtCreateThreadOrderingGroup` (`AVRT.dll`), idiomatic form of the raw `av_rt_create_thread_ordering_group_sys`.
 /// Creates a thread ordering group.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -187,9 +197,9 @@ pub fn av_revert_mm_thread_characteristics(avrt_handle : UInt64) -> Unit raise @
 /// Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avrtcreatethreadorderinggroup>
 #cfg(platform="windows")
 pub fn av_rt_create_thread_ordering_group(period : Bytes, thread_ordering_guid : Bytes, timeout? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
-  let context_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(av_rt_create_thread_ordering_group_sys(context_out, period, thread_ordering_guid, timeout))
-  @Win32Runtime.read_u64_le(context_out, 0)
+  let context_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(av_rt_create_thread_ordering_group_out_ffi(context_out, period, thread_ordering_guid, timeout))
+  @Win32Runtime.read_u64_le_fixed(context_out, 0)
 }
 
 ///|
@@ -220,6 +230,11 @@ pub fn av_rt_delete_thread_ordering_group(context : UInt64) -> Unit raise @Win32
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(context, thread_ordering_guid)
+extern "C" fn av_rt_join_thread_ordering_group_out_ffi(context : FixedArray[Byte], thread_ordering_guid : Bytes, before : Int32) -> Int32 = "AvRtJoinThreadOrderingGroup"
+
+///|
 /// `AvRtJoinThreadOrderingGroup` (`AVRT.dll`), idiomatic form of the raw `av_rt_join_thread_ordering_group_sys`.
 /// Joins client threads to a thread ordering group.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -228,9 +243,9 @@ pub fn av_rt_delete_thread_ordering_group(context : UInt64) -> Unit raise @Win32
 /// Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avrtjointhreadorderinggroup>
 #cfg(platform="windows")
 pub fn av_rt_join_thread_ordering_group(thread_ordering_guid : Bytes, before : Bool) -> UInt64 raise @Win32Runtime.Win32Failure {
-  let context_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(av_rt_join_thread_ordering_group_sys(context_out, thread_ordering_guid, if before { 1 } else { 0 }))
-  @Win32Runtime.read_u64_le(context_out, 0)
+  let context_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(av_rt_join_thread_ordering_group_out_ffi(context_out, thread_ordering_guid, if before { 1 } else { 0 }))
+  @Win32Runtime.read_u64_le_fixed(context_out, 0)
 }
 
 ///|

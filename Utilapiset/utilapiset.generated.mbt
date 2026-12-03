@@ -112,6 +112,11 @@ pub fn beep(freq : UInt32, duration : UInt32) -> Unit raise @Win32Runtime.Win32F
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(decoded_ptr)
+extern "C" fn decode_remote_pointer_out_ffi(process_handle : UInt64, ptr : UInt64, decoded_ptr : FixedArray[Byte]) -> Int32 = "DecodeRemotePointer"
+
+///|
 /// `DecodeRemotePointer` (`api-ms-win-core-util-l1-1-1.dll`), idiomatic form of the raw `decode_remote_pointer_sys`.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Returns the `[Out]` value.
@@ -119,9 +124,9 @@ pub fn beep(freq : UInt32, duration : UInt32) -> Unit raise @Win32Runtime.Win32F
 #cfg(platform="windows")
 pub fn decode_remote_pointer(process_handle : @Win32Runtime.OwnedHandle, ptr? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(process_handle)
-  let decoded_ptr_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_hresult(decode_remote_pointer_sys(process_handle.raw(), ptr, decoded_ptr_out))
-  @Win32Runtime.read_u64_le(decoded_ptr_out, 0)
+  let decoded_ptr_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_hresult(decode_remote_pointer_out_ffi(process_handle.raw(), ptr, decoded_ptr_out))
+  @Win32Runtime.read_u64_le_fixed(decoded_ptr_out, 0)
 }
 
 ///|
@@ -133,6 +138,11 @@ pub fn decode_remote_pointer(process_handle : @Win32Runtime.OwnedHandle, ptr? : 
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(encoded_ptr)
+extern "C" fn encode_remote_pointer_out_ffi(process_handle : UInt64, ptr : UInt64, encoded_ptr : FixedArray[Byte]) -> Int32 = "EncodeRemotePointer"
+
+///|
 /// `EncodeRemotePointer` (`api-ms-win-core-util-l1-1-1.dll`), idiomatic form of the raw `encode_remote_pointer_sys`.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Returns the `[Out]` value.
@@ -140,9 +150,9 @@ pub fn decode_remote_pointer(process_handle : @Win32Runtime.OwnedHandle, ptr? : 
 #cfg(platform="windows")
 pub fn encode_remote_pointer(process_handle : @Win32Runtime.OwnedHandle, ptr? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(process_handle)
-  let encoded_ptr_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_hresult(encode_remote_pointer_sys(process_handle.raw(), ptr, encoded_ptr_out))
-  @Win32Runtime.read_u64_le(encoded_ptr_out, 0)
+  let encoded_ptr_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_hresult(encode_remote_pointer_out_ffi(process_handle.raw(), ptr, encoded_ptr_out))
+  @Win32Runtime.read_u64_le_fixed(encoded_ptr_out, 0)
 }
 
 ///|

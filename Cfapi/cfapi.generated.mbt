@@ -245,6 +245,11 @@ pub extern "C" fn cf_set_pin_state_sys(file_handle : UInt64, pin_state : Int32, 
 pub extern "C" fn cf_unregister_sync_root_sys(sync_root_path : UInt64) -> Int32 = "CfUnregisterSyncRoot"
 
 ///|
+#cfg(platform="windows")
+#borrow(callback_table, connection_key)
+extern "C" fn cf_connect_sync_root_out_ffi(sync_root_path : UInt64, callback_table : Bytes, callback_context : UInt64, connect_flags : Int32, connection_key : FixedArray[Byte]) -> Int32 = "CfConnectSyncRoot"
+
+///|
 /// `CfConnectSyncRoot` (`cldapi.dll`), idiomatic form of the raw `cf_connect_sync_root_sys`.
 /// Initiates bi-directional communication between a sync provider and the sync filter API.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
@@ -255,9 +260,9 @@ pub extern "C" fn cf_unregister_sync_root_sys(sync_root_path : UInt64) -> Int32 
 pub fn cf_connect_sync_root(sync_root_path : String, callback_table : Bytes, callback_context? : UInt64 = 0UL, connect_flags? : Int32 = 0) -> Int64 raise @Win32Runtime.Win32Failure {
   let sync_root_path_w = @Win32Runtime.to_wide_cstr(sync_root_path)
   defer @Win32Runtime.keep_alive(sync_root_path_w)
-  let connection_key_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_hresult(cf_connect_sync_root_sys(@Win32Runtime.wide_cstr_ptr(sync_root_path_w), callback_table, callback_context, connect_flags, connection_key_out))
-  @Win32Runtime.read_u64_le(connection_key_out, 0).reinterpret_as_int64()
+  let connection_key_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_hresult(cf_connect_sync_root_out_ffi(@Win32Runtime.wide_cstr_ptr(sync_root_path_w), callback_table, callback_context, connect_flags, connection_key_out))
+  @Win32Runtime.read_u64_le_fixed(connection_key_out, 0).reinterpret_as_int64()
 }
 
 ///|
@@ -405,6 +410,11 @@ pub fn cf_hydrate_placeholder(file_handle : @Win32Runtime.OwnedHandle, starting_
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(protected_handle)
+extern "C" fn cf_open_file_with_oplock_out_ffi(file_path : UInt64, flags : Int32, protected_handle : FixedArray[Byte]) -> Int32 = "CfOpenFileWithOplock"
+
+///|
 /// `CfOpenFileWithOplock` (`cldapi.dll`), idiomatic form of the raw `cf_open_file_with_oplock_sys`.
 /// Opens an asynchronous opaque handle to a file or directory (for both normal and placeholder files) and sets up a proper oplock on it based on the open flags.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
@@ -415,9 +425,9 @@ pub fn cf_hydrate_placeholder(file_handle : @Win32Runtime.OwnedHandle, starting_
 pub fn cf_open_file_with_oplock(file_path : String, flags? : Int32 = 0) -> UInt64 raise @Win32Runtime.Win32Failure {
   let file_path_w = @Win32Runtime.to_wide_cstr(file_path)
   defer @Win32Runtime.keep_alive(file_path_w)
-  let protected_handle_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_hresult(cf_open_file_with_oplock_sys(@Win32Runtime.wide_cstr_ptr(file_path_w), flags, protected_handle_out))
-  @Win32Runtime.read_u64_le(protected_handle_out, 0)
+  let protected_handle_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_hresult(cf_open_file_with_oplock_out_ffi(@Win32Runtime.wide_cstr_ptr(file_path_w), flags, protected_handle_out))
+  @Win32Runtime.read_u64_le_fixed(protected_handle_out, 0)
 }
 
 ///|

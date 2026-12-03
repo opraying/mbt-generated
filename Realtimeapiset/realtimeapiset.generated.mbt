@@ -89,6 +89,11 @@ pub extern "C" fn query_unbiased_interrupt_time_sys(unbiased_time : Bytes) -> In
 pub extern "C" fn query_unbiased_interrupt_time_precise(lp_unbiased_interrupt_time_precise : Bytes) -> Unit = "QueryUnbiasedInterruptTimePrecise"
 
 ///|
+#cfg(platform="windows")
+#borrow(lp_performance_counter_value)
+extern "C" fn convert_auxiliary_counter_to_performance_counter_out_ffi(ull_auxiliary_counter_value : UInt64, lp_performance_counter_value : FixedArray[Byte], lp_conversion_error : UInt64) -> Int32 = "ConvertAuxiliaryCounterToPerformanceCounter"
+
+///|
 /// `ConvertAuxiliaryCounterToPerformanceCounter` (`api-ms-win-core-realtime-l1-1-2.dll`), idiomatic form of the raw `convert_auxiliary_counter_to_performance_counter_sys`.
 /// Converts the specified auxiliary counter value to the corresponding performance counter value; optionally provides the estimated conversion error in nanoseconds due to latencies and maximum possible drift.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
@@ -97,11 +102,11 @@ pub extern "C" fn query_unbiased_interrupt_time_precise(lp_unbiased_interrupt_ti
 /// Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-convertauxiliarycountertoperformancecounter>
 #cfg(platform="windows")
 pub fn convert_auxiliary_counter_to_performance_counter(ull_auxiliary_counter_value : UInt64) -> (UInt64, UInt64) raise @Win32Runtime.Win32Failure {
-  let performance_counter_value_out = Bytes::make(8, b'\x00')
+  let performance_counter_value_out = FixedArray::make(8, b'\x00')
   let conversion_error_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(conversion_error_out)
-  @Win32Runtime.check_hresult(convert_auxiliary_counter_to_performance_counter_sys(ull_auxiliary_counter_value, performance_counter_value_out, @Win32Runtime.fixed_bytes_ptr(conversion_error_out)))
-  (@Win32Runtime.read_u64_le(performance_counter_value_out, 0), @Win32Runtime.read_u64_le_fixed(conversion_error_out, 0))
+  @Win32Runtime.check_hresult(convert_auxiliary_counter_to_performance_counter_out_ffi(ull_auxiliary_counter_value, performance_counter_value_out, @Win32Runtime.fixed_bytes_ptr(conversion_error_out)))
+  (@Win32Runtime.read_u64_le_fixed(performance_counter_value_out, 0), @Win32Runtime.read_u64_le_fixed(conversion_error_out, 0))
 }
 
 ///|
@@ -112,6 +117,11 @@ pub fn convert_auxiliary_counter_to_performance_counter(ull_auxiliary_counter_va
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(lp_auxiliary_counter_value)
+extern "C" fn convert_performance_counter_to_auxiliary_counter_out_ffi(ull_performance_counter_value : UInt64, lp_auxiliary_counter_value : FixedArray[Byte], lp_conversion_error : UInt64) -> Int32 = "ConvertPerformanceCounterToAuxiliaryCounter"
+
+///|
 /// `ConvertPerformanceCounterToAuxiliaryCounter` (`api-ms-win-core-realtime-l1-1-2.dll`), idiomatic form of the raw `convert_performance_counter_to_auxiliary_counter_sys`.
 /// Converts the specified performance counter value to the corresponding auxiliary counter value; optionally provides the estimated conversion error in nanoseconds due to latencies and maximum possible drift.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
@@ -120,11 +130,11 @@ pub fn convert_auxiliary_counter_to_performance_counter(ull_auxiliary_counter_va
 /// Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-convertperformancecountertoauxiliarycounter>
 #cfg(platform="windows")
 pub fn convert_performance_counter_to_auxiliary_counter(ull_performance_counter_value : UInt64) -> (UInt64, UInt64) raise @Win32Runtime.Win32Failure {
-  let auxiliary_counter_value_out = Bytes::make(8, b'\x00')
+  let auxiliary_counter_value_out = FixedArray::make(8, b'\x00')
   let conversion_error_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(conversion_error_out)
-  @Win32Runtime.check_hresult(convert_performance_counter_to_auxiliary_counter_sys(ull_performance_counter_value, auxiliary_counter_value_out, @Win32Runtime.fixed_bytes_ptr(conversion_error_out)))
-  (@Win32Runtime.read_u64_le(auxiliary_counter_value_out, 0), @Win32Runtime.read_u64_le_fixed(conversion_error_out, 0))
+  @Win32Runtime.check_hresult(convert_performance_counter_to_auxiliary_counter_out_ffi(ull_performance_counter_value, auxiliary_counter_value_out, @Win32Runtime.fixed_bytes_ptr(conversion_error_out)))
+  (@Win32Runtime.read_u64_le_fixed(auxiliary_counter_value_out, 0), @Win32Runtime.read_u64_le_fixed(conversion_error_out, 0))
 }
 
 ///|
@@ -135,6 +145,11 @@ pub fn convert_performance_counter_to_auxiliary_counter(ull_performance_counter_
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(lp_auxiliary_counter_frequency)
+extern "C" fn query_auxiliary_counter_frequency_out_ffi(lp_auxiliary_counter_frequency : FixedArray[Byte]) -> Int32 = "QueryAuxiliaryCounterFrequency"
+
+///|
 /// `QueryAuxiliaryCounterFrequency` (`api-ms-win-core-realtime-l1-1-2.dll`), idiomatic form of the raw `query_auxiliary_counter_frequency_sys`.
 /// Queries the auxiliary counter frequency.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
@@ -143,9 +158,9 @@ pub fn convert_performance_counter_to_auxiliary_counter(ull_performance_counter_
 /// Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-queryauxiliarycounterfrequency>
 #cfg(platform="windows")
 pub fn query_auxiliary_counter_frequency() -> UInt64 raise @Win32Runtime.Win32Failure {
-  let auxiliary_counter_frequency_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_hresult(query_auxiliary_counter_frequency_sys(auxiliary_counter_frequency_out))
-  @Win32Runtime.read_u64_le(auxiliary_counter_frequency_out, 0)
+  let auxiliary_counter_frequency_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_hresult(query_auxiliary_counter_frequency_out_ffi(auxiliary_counter_frequency_out))
+  @Win32Runtime.read_u64_le_fixed(auxiliary_counter_frequency_out, 0)
 }
 
 ///|
@@ -153,6 +168,11 @@ pub fn query_auxiliary_counter_frequency() -> UInt64 raise @Win32Runtime.Win32Fa
 pub fn query_auxiliary_counter_frequency() -> UInt64 raise @Win32Runtime.Win32Failure {
   @Win32Runtime.raise_not_implemented()
 }
+
+///|
+#cfg(platform="windows")
+#borrow(cycle_time)
+extern "C" fn query_process_cycle_time_out_ffi(process_handle : UInt64, cycle_time : FixedArray[Byte]) -> Int32 = "QueryProcessCycleTime"
 
 ///|
 /// `QueryProcessCycleTime` (`KERNEL32.dll`), idiomatic form of the raw `query_process_cycle_time_sys`.
@@ -164,9 +184,9 @@ pub fn query_auxiliary_counter_frequency() -> UInt64 raise @Win32Runtime.Win32Fa
 #cfg(platform="windows")
 pub fn query_process_cycle_time(process_handle : @Win32Runtime.OwnedHandle) -> UInt64 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(process_handle)
-  let cycle_time_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(query_process_cycle_time_sys(process_handle.raw(), cycle_time_out))
-  @Win32Runtime.read_u64_le(cycle_time_out, 0)
+  let cycle_time_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(query_process_cycle_time_out_ffi(process_handle.raw(), cycle_time_out))
+  @Win32Runtime.read_u64_le_fixed(cycle_time_out, 0)
 }
 
 ///|
@@ -175,6 +195,11 @@ pub fn query_process_cycle_time(process_handle : @Win32Runtime.OwnedHandle) -> U
   ignore(process_handle)
   @Win32Runtime.raise_not_implemented()
 }
+
+///|
+#cfg(platform="windows")
+#borrow(cycle_time)
+extern "C" fn query_thread_cycle_time_out_ffi(thread_handle : UInt64, cycle_time : FixedArray[Byte]) -> Int32 = "QueryThreadCycleTime"
 
 ///|
 /// `QueryThreadCycleTime` (`KERNEL32.dll`), idiomatic form of the raw `query_thread_cycle_time_sys`.
@@ -186,9 +211,9 @@ pub fn query_process_cycle_time(process_handle : @Win32Runtime.OwnedHandle) -> U
 #cfg(platform="windows")
 pub fn query_thread_cycle_time(thread_handle : @Win32Runtime.OwnedHandle) -> UInt64 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(thread_handle)
-  let cycle_time_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(query_thread_cycle_time_sys(thread_handle.raw(), cycle_time_out))
-  @Win32Runtime.read_u64_le(cycle_time_out, 0)
+  let cycle_time_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(query_thread_cycle_time_out_ffi(thread_handle.raw(), cycle_time_out))
+  @Win32Runtime.read_u64_le_fixed(cycle_time_out, 0)
 }
 
 ///|
@@ -199,6 +224,11 @@ pub fn query_thread_cycle_time(thread_handle : @Win32Runtime.OwnedHandle) -> UIn
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(unbiased_time)
+extern "C" fn query_unbiased_interrupt_time_out_ffi(unbiased_time : FixedArray[Byte]) -> Int32 = "QueryUnbiasedInterruptTime"
+
+///|
 /// `QueryUnbiasedInterruptTime` (`KERNEL32.dll`), idiomatic form of the raw `query_unbiased_interrupt_time_sys`.
 /// Gets the current unbiased interrupt-time count, in units of 100 nanoseconds. The unbiased interrupt-time count does not include time the system spends in sleep or hibernation.
 /// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
@@ -206,9 +236,9 @@ pub fn query_thread_cycle_time(thread_handle : @Win32Runtime.OwnedHandle) -> UIn
 /// Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-queryunbiasedinterrupttime>
 #cfg(platform="windows")
 pub fn query_unbiased_interrupt_time() -> UInt64? {
-  let unbiased_time_out = Bytes::make(8, b'\x00')
-  let ok = query_unbiased_interrupt_time_sys(unbiased_time_out) != 0
-  if ok { Some(@Win32Runtime.read_u64_le(unbiased_time_out, 0)) } else { None }
+  let unbiased_time_out = FixedArray::make(8, b'\x00')
+  let ok = query_unbiased_interrupt_time_out_ffi(unbiased_time_out) != 0
+  if ok { Some(@Win32Runtime.read_u64_le_fixed(unbiased_time_out, 0)) } else { None }
 }
 
 ///|

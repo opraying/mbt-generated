@@ -497,6 +497,11 @@ pub fn set_file_attributes_from_app(file_name : String, file_attributes : UInt32
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(old_protection)
+extern "C" fn virtual_protect_from_app_out_ffi(address : UInt64, size : UInt64, new_protection : UInt32, old_protection : FixedArray[Byte]) -> Int32 = "VirtualProtectFromApp"
+
+///|
 /// `VirtualProtectFromApp` (`api-ms-win-core-memory-l1-1-3.dll`), idiomatic form of the raw `virtual_protect_from_app_sys`.
 /// Changes the protection on a region of committed pages in the virtual address space of the calling process. (VirtualProtectFromApp)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -505,9 +510,9 @@ pub fn set_file_attributes_from_app(file_name : String, file_attributes : UInt32
 /// Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualprotectfromapp>
 #cfg(platform="windows")
 pub fn virtual_protect_from_app(address : UInt64, size : UInt64, new_protection : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let old_protection_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(virtual_protect_from_app_sys(address, size, new_protection, old_protection_out))
-  @Win32Runtime.read_u32_le(old_protection_out, 0)
+  let old_protection_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(virtual_protect_from_app_out_ffi(address, size, new_protection, old_protection_out))
+  @Win32Runtime.read_u32_le_fixed(old_protection_out, 0)
 }
 
 ///|

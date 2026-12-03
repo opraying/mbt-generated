@@ -249,6 +249,11 @@ pub fn encryption_disable(dir_path : String, disable : Bool) -> Unit raise @Win3
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(pcb_metadata, ppb_metadata)
+extern "C" fn get_encrypted_file_metadata_out_ffi(lp_file_name : UInt64, pcb_metadata : FixedArray[Byte], ppb_metadata : FixedArray[Byte]) -> UInt32 = "GetEncryptedFileMetadata"
+
+///|
 /// `GetEncryptedFileMetadata` (`ADVAPI32.dll`), idiomatic form of the raw `get_encrypted_file_metadata_sys`.
 /// Returns `(return value, [Out] values…)`.
 /// Off Windows: returns a zero value.
@@ -256,10 +261,10 @@ pub fn encryption_disable(dir_path : String, disable : Bool) -> Unit raise @Win3
 pub fn get_encrypted_file_metadata(file_name : String) -> (UInt32, UInt32, UInt64) {
   let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
   defer @Win32Runtime.keep_alive(file_name_w)
-  let pcb_metadata_out = Bytes::make(8, b'\x00')
-  let ppb_metadata_out = Bytes::make(8, b'\x00')
-  let r = get_encrypted_file_metadata_sys(@Win32Runtime.wide_cstr_ptr(file_name_w), pcb_metadata_out, ppb_metadata_out)
-  (r, @Win32Runtime.read_u32_le(pcb_metadata_out, 0), @Win32Runtime.read_u64_le(ppb_metadata_out, 0))
+  let pcb_metadata_out = FixedArray::make(8, b'\x00')
+  let ppb_metadata_out = FixedArray::make(8, b'\x00')
+  let r = get_encrypted_file_metadata_out_ffi(@Win32Runtime.wide_cstr_ptr(file_name_w), pcb_metadata_out, ppb_metadata_out)
+  (r, @Win32Runtime.read_u32_le_fixed(pcb_metadata_out, 0), @Win32Runtime.read_u64_le_fixed(ppb_metadata_out, 0))
 }
 
 ///|
@@ -268,6 +273,11 @@ pub fn get_encrypted_file_metadata(file_name : String) -> (UInt32, UInt32, UInt6
   ignore(file_name)
   (0U, 0U, 0UL)
 }
+
+///|
+#cfg(platform="windows")
+#borrow(p_recovery_agents)
+extern "C" fn query_recovery_agents_on_encrypted_file_out_ffi(lp_file_name : UInt64, p_recovery_agents : FixedArray[Byte]) -> UInt32 = "QueryRecoveryAgentsOnEncryptedFile"
 
 ///|
 /// `QueryRecoveryAgentsOnEncryptedFile` (`ADVAPI32.dll`), idiomatic form of the raw `query_recovery_agents_on_encrypted_file_sys`.
@@ -279,9 +289,9 @@ pub fn get_encrypted_file_metadata(file_name : String) -> (UInt32, UInt32, UInt6
 pub fn query_recovery_agents_on_encrypted_file(file_name : String) -> (UInt32, UInt64) {
   let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
   defer @Win32Runtime.keep_alive(file_name_w)
-  let recovery_agents_out = Bytes::make(8, b'\x00')
-  let r = query_recovery_agents_on_encrypted_file_sys(@Win32Runtime.wide_cstr_ptr(file_name_w), recovery_agents_out)
-  (r, @Win32Runtime.read_u64_le(recovery_agents_out, 0))
+  let recovery_agents_out = FixedArray::make(8, b'\x00')
+  let r = query_recovery_agents_on_encrypted_file_out_ffi(@Win32Runtime.wide_cstr_ptr(file_name_w), recovery_agents_out)
+  (r, @Win32Runtime.read_u64_le_fixed(recovery_agents_out, 0))
 }
 
 ///|
@@ -290,6 +300,11 @@ pub fn query_recovery_agents_on_encrypted_file(file_name : String) -> (UInt32, U
   ignore(file_name)
   (0U, 0UL)
 }
+
+///|
+#cfg(platform="windows")
+#borrow(p_users)
+extern "C" fn query_users_on_encrypted_file_out_ffi(lp_file_name : UInt64, p_users : FixedArray[Byte]) -> UInt32 = "QueryUsersOnEncryptedFile"
 
 ///|
 /// `QueryUsersOnEncryptedFile` (`ADVAPI32.dll`), idiomatic form of the raw `query_users_on_encrypted_file_sys`.
@@ -301,9 +316,9 @@ pub fn query_recovery_agents_on_encrypted_file(file_name : String) -> (UInt32, U
 pub fn query_users_on_encrypted_file(file_name : String) -> (UInt32, UInt64) {
   let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
   defer @Win32Runtime.keep_alive(file_name_w)
-  let users_out = Bytes::make(8, b'\x00')
-  let r = query_users_on_encrypted_file_sys(@Win32Runtime.wide_cstr_ptr(file_name_w), users_out)
-  (r, @Win32Runtime.read_u64_le(users_out, 0))
+  let users_out = FixedArray::make(8, b'\x00')
+  let r = query_users_on_encrypted_file_out_ffi(@Win32Runtime.wide_cstr_ptr(file_name_w), users_out)
+  (r, @Win32Runtime.read_u64_le_fixed(users_out, 0))
 }
 
 ///|

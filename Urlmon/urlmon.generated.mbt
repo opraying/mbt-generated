@@ -171,6 +171,11 @@ pub fn co_internet_compare_url(url1 : String, url2 : String, flags? : UInt32 = 0
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(pdw_flags)
+extern "C" fn co_internet_get_protocol_flags_out_ffi(pwz_url : UInt64, pdw_flags : FixedArray[Byte], dw_reserved : UInt32) -> Int32 = "CoInternetGetProtocolFlags"
+
+///|
 /// `CoInternetGetProtocolFlags` (`urlmon.dll`), idiomatic form of the raw `co_internet_get_protocol_flags_sys`.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Returns the `[Out]` value.
@@ -179,9 +184,9 @@ pub fn co_internet_compare_url(url1 : String, url2 : String, flags? : UInt32 = 0
 pub fn co_internet_get_protocol_flags(url : String, reserved : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
   let url_w = @Win32Runtime.to_wide_cstr(url)
   defer @Win32Runtime.keep_alive(url_w)
-  let flags_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_hresult(co_internet_get_protocol_flags_sys(@Win32Runtime.wide_cstr_ptr(url_w), flags_out, reserved))
-  @Win32Runtime.read_u32_le(flags_out, 0)
+  let flags_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_hresult(co_internet_get_protocol_flags_out_ffi(@Win32Runtime.wide_cstr_ptr(url_w), flags_out, reserved))
+  @Win32Runtime.read_u32_le_fixed(flags_out, 0)
 }
 
 ///|

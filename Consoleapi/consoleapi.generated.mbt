@@ -253,6 +253,11 @@ pub fn free_console() -> Unit raise @Win32Runtime.Win32Failure {
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(lp_mode)
+extern "C" fn get_console_mode_out_ffi(h_console_handle : UInt64, lp_mode : FixedArray[Byte]) -> Int32 = "GetConsoleMode"
+
+///|
 /// `GetConsoleMode` (`KERNEL32.dll`), idiomatic form of the raw `get_console_mode_sys`.
 /// Retrieves the current input mode of a console's input buffer or the current output mode of a console screen buffer.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -262,9 +267,9 @@ pub fn free_console() -> Unit raise @Win32Runtime.Win32Failure {
 #cfg(platform="windows")
 pub fn get_console_mode(console_handle : @Win32Runtime.OwnedHandle) -> UInt32 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(console_handle)
-  let mode_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(get_console_mode_sys(console_handle.raw(), mode_out))
-  @Win32Runtime.read_u32_le(mode_out, 0)
+  let mode_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(get_console_mode_out_ffi(console_handle.raw(), mode_out))
+  @Win32Runtime.read_u32_le_fixed(mode_out, 0)
 }
 
 ///|
@@ -273,6 +278,11 @@ pub fn get_console_mode(console_handle : @Win32Runtime.OwnedHandle) -> UInt32 ra
   ignore(console_handle)
   @Win32Runtime.raise_not_implemented()
 }
+
+///|
+#cfg(platform="windows")
+#borrow(lp_number_of_chars_read)
+extern "C" fn read_console_out_ffi(h_console_input : UInt64, lp_buffer : UInt64, n_number_of_chars_to_read : UInt32, lp_number_of_chars_read : FixedArray[Byte], p_input_control : UInt64) -> Int32 = "ReadConsoleW"
 
 ///|
 /// `ReadConsoleW` (`KERNEL32.dll`), idiomatic form of the raw `read_console_w`.
@@ -284,9 +294,9 @@ pub fn get_console_mode(console_handle : @Win32Runtime.OwnedHandle) -> UInt32 ra
 #cfg(platform="windows")
 pub fn read_console(console_input : @Win32Runtime.OwnedHandle, buffer : UInt64, number_of_chars_to_read : UInt32, input_control? : UInt64 = 0UL) -> UInt32 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_handle(console_input)
-  let number_of_chars_read_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(read_console_w(console_input.raw(), buffer, number_of_chars_to_read, number_of_chars_read_out, input_control))
-  @Win32Runtime.read_u32_le(number_of_chars_read_out, 0)
+  let number_of_chars_read_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(read_console_out_ffi(console_input.raw(), buffer, number_of_chars_to_read, number_of_chars_read_out, input_control))
+  @Win32Runtime.read_u32_le_fixed(number_of_chars_read_out, 0)
 }
 
 ///|

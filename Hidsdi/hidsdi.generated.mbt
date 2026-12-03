@@ -107,15 +107,20 @@ pub extern "C" fn hid_d_set_num_input_buffers(hid_device_object : UInt64, number
 pub extern "C" fn hid_d_set_output_report(hid_device_object : UInt64, report_buffer : UInt64, report_buffer_length : UInt32) -> Byte = "HidD_SetOutputReport"
 
 ///|
+#cfg(platform="windows")
+#borrow(number_buffers)
+extern "C" fn hid_d_get_num_input_buffers_out_ffi(hid_device_object : UInt64, number_buffers : FixedArray[Byte]) -> Byte = "HidD_GetNumInputBuffers"
+
+///|
 /// `HidD_GetNumInputBuffers` (`HID.dll`), idiomatic form of the raw `hid_d_get_num_input_buffers_sys`.
 /// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
 /// Off Windows: returns a zero value.
 #cfg(platform="windows")
 pub fn hid_d_get_num_input_buffers(hid_device_object : @Win32Runtime.OwnedHandle) -> UInt32? {
   defer @Win32Runtime.keep_alive_handle(hid_device_object)
-  let number_buffers_out = Bytes::make(8, b'\x00')
-  let ok = hid_d_get_num_input_buffers_sys(hid_device_object.raw(), number_buffers_out) != b'\x00'
-  if ok { Some(@Win32Runtime.read_u32_le(number_buffers_out, 0)) } else { None }
+  let number_buffers_out = FixedArray::make(8, b'\x00')
+  let ok = hid_d_get_num_input_buffers_out_ffi(hid_device_object.raw(), number_buffers_out) != b'\x00'
+  if ok { Some(@Win32Runtime.read_u32_le_fixed(number_buffers_out, 0)) } else { None }
 }
 
 ///|
@@ -126,15 +131,20 @@ pub fn hid_d_get_num_input_buffers(hid_device_object : @Win32Runtime.OwnedHandle
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(preparsed_data)
+extern "C" fn hid_d_get_preparsed_data_out_ffi(hid_device_object : UInt64, preparsed_data : FixedArray[Byte]) -> Byte = "HidD_GetPreparsedData"
+
+///|
 /// `HidD_GetPreparsedData` (`HID.dll`), idiomatic form of the raw `hid_d_get_preparsed_data_sys`.
 /// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
 /// Off Windows: returns a zero value.
 #cfg(platform="windows")
 pub fn hid_d_get_preparsed_data(hid_device_object : @Win32Runtime.OwnedHandle) -> UInt64? {
   defer @Win32Runtime.keep_alive_handle(hid_device_object)
-  let preparsed_data_out = Bytes::make(8, b'\x00')
-  let ok = hid_d_get_preparsed_data_sys(hid_device_object.raw(), preparsed_data_out) != b'\x00'
-  if ok { Some(@Win32Runtime.read_u64_le(preparsed_data_out, 0)) } else { None }
+  let preparsed_data_out = FixedArray::make(8, b'\x00')
+  let ok = hid_d_get_preparsed_data_out_ffi(hid_device_object.raw(), preparsed_data_out) != b'\x00'
+  if ok { Some(@Win32Runtime.read_u64_le_fixed(preparsed_data_out, 0)) } else { None }
 }
 
 ///|

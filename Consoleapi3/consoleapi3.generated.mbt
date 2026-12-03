@@ -334,6 +334,11 @@ pub fn get_console_aliases_length(exe_name : String) -> UInt32 {
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(lp_mode_flags)
+extern "C" fn get_console_display_mode_out_ffi(lp_mode_flags : FixedArray[Byte]) -> Int32 = "GetConsoleDisplayMode"
+
+///|
 /// `GetConsoleDisplayMode` (`KERNEL32.dll`), idiomatic form of the raw `get_console_display_mode_sys`.
 /// See reference information about the GetConsoleDisplayMode function, which retrieves the display mode of the current console.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -342,9 +347,9 @@ pub fn get_console_aliases_length(exe_name : String) -> UInt32 {
 /// Docs: <https://learn.microsoft.com/windows/console/getconsoledisplaymode>
 #cfg(platform="windows")
 pub fn get_console_display_mode() -> UInt32 raise @Win32Runtime.Win32Failure {
-  let mode_flags_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(get_console_display_mode_sys(mode_flags_out))
-  @Win32Runtime.read_u32_le(mode_flags_out, 0)
+  let mode_flags_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(get_console_display_mode_out_ffi(mode_flags_out))
+  @Win32Runtime.read_u32_le_fixed(mode_flags_out, 0)
 }
 
 ///|
@@ -432,6 +437,11 @@ pub fn get_current_console_font_ex(console_output : @Win32Runtime.OwnedHandle, m
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(lp_number_of_mouse_buttons)
+extern "C" fn get_number_of_console_mouse_buttons_out_ffi(lp_number_of_mouse_buttons : FixedArray[Byte]) -> Int32 = "GetNumberOfConsoleMouseButtons"
+
+///|
 /// `GetNumberOfConsoleMouseButtons` (`KERNEL32.dll`), idiomatic form of the raw `get_number_of_console_mouse_buttons_sys`.
 /// Retrieves the number of buttons on the mouse used by the current console.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -440,9 +450,9 @@ pub fn get_current_console_font_ex(console_output : @Win32Runtime.OwnedHandle, m
 /// Docs: <https://learn.microsoft.com/windows/console/getnumberofconsolemousebuttons>
 #cfg(platform="windows")
 pub fn get_number_of_console_mouse_buttons() -> UInt32 raise @Win32Runtime.Win32Failure {
-  let number_of_mouse_buttons_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(get_number_of_console_mouse_buttons_sys(number_of_mouse_buttons_out))
-  @Win32Runtime.read_u32_le(number_of_mouse_buttons_out, 0)
+  let number_of_mouse_buttons_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(get_number_of_console_mouse_buttons_out_ffi(number_of_mouse_buttons_out))
+  @Win32Runtime.read_u32_le_fixed(number_of_mouse_buttons_out, 0)
 }
 
 ///|

@@ -440,6 +440,11 @@ pub extern "C" fn sh_open_prop_sheet_w(psz_caption : UInt64, ahkeys : UInt64, ck
 pub extern "C" fn sh_replace_from_prop_sheet_ext_array(hpsxa : UInt64, u_page_id : UInt32, lpfn_replace_with : UInt64, l_param : Int64) -> UInt32 = "SHReplaceFromPropSheetExtArray"
 
 ///|
+#cfg(platform="windows")
+#borrow(riid, ppv)
+extern "C" fn create_browser_prop_sheet_ext_out_ffi(riid : Bytes, ppv : FixedArray[Byte]) -> Int32 = "CreateBrowserPropSheetExt"
+
+///|
 /// `CreateBrowserPropSheetExt` (``), idiomatic form of the raw `create_browser_prop_sheet_ext_sys`.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Returns the `[Out]` value.
@@ -447,9 +452,9 @@ pub extern "C" fn sh_replace_from_prop_sheet_ext_array(hpsxa : UInt64, u_page_id
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shdeprecated/nf-shdeprecated-ibrowserservice2-createbrowserpropsheetext>
 #cfg(platform="windows")
 pub fn create_browser_prop_sheet_ext(riid : Bytes) -> UInt64 raise @Win32Runtime.Win32Failure {
-  let ppv_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_hresult(create_browser_prop_sheet_ext_sys(riid, ppv_out))
-  @Win32Runtime.read_u64_le(ppv_out, 0)
+  let ppv_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_hresult(create_browser_prop_sheet_ext_out_ffi(riid, ppv_out))
+  @Win32Runtime.read_u64_le_fixed(ppv_out, 0)
 }
 
 ///|

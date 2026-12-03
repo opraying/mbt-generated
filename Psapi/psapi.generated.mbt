@@ -225,6 +225,11 @@ pub extern "C" fn k32_get_process_memory_info(process : UInt64, ppsmem_counters 
 pub extern "C" fn k32_initialize_process_for_ws_watch(h_process : UInt64) -> Int32 = "K32InitializeProcessForWsWatch"
 
 ///|
+#cfg(platform="windows")
+#borrow(lph_module, lpcb_needed)
+extern "C" fn k32_enum_process_modules_out_ffi(h_process : UInt64, lph_module : Bytes, cb : UInt32, lpcb_needed : FixedArray[Byte]) -> Int32 = "K32EnumProcessModules"
+
+///|
 /// `K32EnumProcessModules` (`KERNEL32.dll`), idiomatic form of the raw `k32_enum_process_modules_sys`.
 /// Retrieves a handle for each module in the specified process.
 /// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
@@ -233,9 +238,9 @@ pub extern "C" fn k32_initialize_process_for_ws_watch(h_process : UInt64) -> Int
 #cfg(platform="windows")
 pub fn k32_enum_process_modules(process : @Win32Runtime.OwnedHandle, lph_module : Bytes, cb : UInt32) -> UInt32? {
   defer @Win32Runtime.keep_alive_handle(process)
-  let lpcb_needed_out = Bytes::make(8, b'\x00')
-  let ok = k32_enum_process_modules_sys(process.raw(), lph_module, cb, lpcb_needed_out) != 0
-  if ok { Some(@Win32Runtime.read_u32_le(lpcb_needed_out, 0)) } else { None }
+  let lpcb_needed_out = FixedArray::make(8, b'\x00')
+  let ok = k32_enum_process_modules_out_ffi(process.raw(), lph_module, cb, lpcb_needed_out) != 0
+  if ok { Some(@Win32Runtime.read_u32_le_fixed(lpcb_needed_out, 0)) } else { None }
 }
 
 ///|
@@ -248,6 +253,11 @@ pub fn k32_enum_process_modules(process : @Win32Runtime.OwnedHandle, lph_module 
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(lpid_process, lpcb_needed)
+extern "C" fn k32_enum_processes_out_ffi(lpid_process : Bytes, cb : UInt32, lpcb_needed : FixedArray[Byte]) -> Int32 = "K32EnumProcesses"
+
+///|
 /// `K32EnumProcesses` (`KERNEL32.dll`), idiomatic form of the raw `k32_enum_processes_sys`.
 /// Retrieves the process identifier for each process object in the system.
 /// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
@@ -255,9 +265,9 @@ pub fn k32_enum_process_modules(process : @Win32Runtime.OwnedHandle, lph_module 
 /// Docs: <https://learn.microsoft.com/windows/win32/api/psapi/nf-psapi-enumprocesses>
 #cfg(platform="windows")
 pub fn k32_enum_processes(lpid_process : Bytes, cb : UInt32) -> UInt32? {
-  let lpcb_needed_out = Bytes::make(8, b'\x00')
-  let ok = k32_enum_processes_sys(lpid_process, cb, lpcb_needed_out) != 0
-  if ok { Some(@Win32Runtime.read_u32_le(lpcb_needed_out, 0)) } else { None }
+  let lpcb_needed_out = FixedArray::make(8, b'\x00')
+  let ok = k32_enum_processes_out_ffi(lpid_process, cb, lpcb_needed_out) != 0
+  if ok { Some(@Win32Runtime.read_u32_le_fixed(lpcb_needed_out, 0)) } else { None }
 }
 
 ///|

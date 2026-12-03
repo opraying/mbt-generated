@@ -164,6 +164,11 @@ pub extern "C" fn time_kill_event(u_timer_id : UInt32) -> UInt32 = "timeKillEven
 pub extern "C" fn time_set_event(u_delay : UInt32, u_resolution : UInt32, fptc : UInt64, dw_user : UInt64, fu_event : UInt32) -> UInt32 = "timeSetEvent"
 
 ///|
+#cfg(platform="windows")
+#borrow(lp_performance_count)
+extern "C" fn query_performance_counter_out_ffi(lp_performance_count : FixedArray[Byte]) -> Int32 = "QueryPerformanceCounter"
+
+///|
 /// `QueryPerformanceCounter` (`KERNEL32.dll`), idiomatic form of the raw `query_performance_counter_sys`.
 /// Retrieves the current value of the performance counter, which is a high resolution (<1us) time stamp that can be used for time-interval measurements.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -172,9 +177,9 @@ pub extern "C" fn time_set_event(u_delay : UInt32, u_resolution : UInt32, fptc :
 /// Docs: <https://learn.microsoft.com/windows/win32/api/profileapi/nf-profileapi-queryperformancecounter>
 #cfg(platform="windows")
 pub fn query_performance_counter() -> Int64 raise @Win32Runtime.Win32Failure {
-  let performance_count_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(query_performance_counter_sys(performance_count_out))
-  @Win32Runtime.read_u64_le(performance_count_out, 0).reinterpret_as_int64()
+  let performance_count_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(query_performance_counter_out_ffi(performance_count_out))
+  @Win32Runtime.read_u64_le_fixed(performance_count_out, 0).reinterpret_as_int64()
 }
 
 ///|
@@ -182,6 +187,11 @@ pub fn query_performance_counter() -> Int64 raise @Win32Runtime.Win32Failure {
 pub fn query_performance_counter() -> Int64 raise @Win32Runtime.Win32Failure {
   @Win32Runtime.raise_not_implemented()
 }
+
+///|
+#cfg(platform="windows")
+#borrow(lp_frequency)
+extern "C" fn query_performance_frequency_out_ffi(lp_frequency : FixedArray[Byte]) -> Int32 = "QueryPerformanceFrequency"
 
 ///|
 /// `QueryPerformanceFrequency` (`KERNEL32.dll`), idiomatic form of the raw `query_performance_frequency_sys`.
@@ -192,9 +202,9 @@ pub fn query_performance_counter() -> Int64 raise @Win32Runtime.Win32Failure {
 /// Docs: <https://learn.microsoft.com/windows/win32/api/profileapi/nf-profileapi-queryperformancefrequency>
 #cfg(platform="windows")
 pub fn query_performance_frequency() -> Int64 raise @Win32Runtime.Win32Failure {
-  let frequency_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(query_performance_frequency_sys(frequency_out))
-  @Win32Runtime.read_u64_le(frequency_out, 0).reinterpret_as_int64()
+  let frequency_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(query_performance_frequency_out_ffi(frequency_out))
+  @Win32Runtime.read_u64_le_fixed(frequency_out, 0).reinterpret_as_int64()
 }
 
 ///|

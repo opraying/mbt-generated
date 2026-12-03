@@ -497,6 +497,11 @@ pub fn free_gpo_list(gpo_list : Bytes) -> Unit raise @Win32Runtime.Win32Failure 
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(p_gpo_list)
+extern "C" fn get_gpo_list_out_ffi(h_token : UInt64, lp_name : UInt64, lp_host_name : UInt64, lp_computer_name : UInt64, dw_flags : UInt32, p_gpo_list : FixedArray[Byte]) -> Int32 = "GetGPOListW"
+
+///|
 /// `GetGPOListW` (`USERENV.dll`), idiomatic form of the raw `get_gpo_list_w`.
 /// The GetGPOList function retrieves the list of GPOs for the specified user or computer. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -512,9 +517,9 @@ pub fn get_gpo_list(token? : @Win32Runtime.OwnedHandle, name? : String, host_nam
   defer @Win32Runtime.keep_alive_opt(host_name_w)
   let computer_name_w = computer_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(computer_name_w)
-  let gpo_list_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(get_gpo_list_w(@Win32Runtime.owned_handle_raw_opt(token), @Win32Runtime.wide_cstr_ptr_opt(name_w), @Win32Runtime.wide_cstr_ptr_opt(host_name_w), @Win32Runtime.wide_cstr_ptr_opt(computer_name_w), flags, gpo_list_out))
-  @Win32Runtime.read_u64_le(gpo_list_out, 0)
+  let gpo_list_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(get_gpo_list_out_ffi(@Win32Runtime.owned_handle_raw_opt(token), @Win32Runtime.wide_cstr_ptr_opt(name_w), @Win32Runtime.wide_cstr_ptr_opt(host_name_w), @Win32Runtime.wide_cstr_ptr_opt(computer_name_w), flags, gpo_list_out))
+  @Win32Runtime.read_u64_le_fixed(gpo_list_out, 0)
 }
 
 ///|
@@ -552,6 +557,11 @@ pub fn import_r_so_p_data(name_space : String, file_name : String) -> Unit raise
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(p_generic_mapping, pdw_granted_access_mask, pb_access_status)
+extern "C" fn rsop_access_check_by_type_out_ffi(p_security_descriptor : UInt64, p_principal_self_sid : UInt64, p_rsop_token : UInt64, dw_desired_access_mask : UInt32, p_object_type_list : UInt64, object_type_list_length : UInt32, p_generic_mapping : Bytes, p_privilege_set : UInt64, pdw_privilege_set_length : UInt64, pdw_granted_access_mask : FixedArray[Byte], pb_access_status : FixedArray[Byte]) -> Int32 = "RsopAccessCheckByType"
+
+///|
 /// `RsopAccessCheckByType` (`USERENV.dll`), idiomatic form of the raw `rsop_access_check_by_type_sys`.
 /// The RSoPAccessCheckByType function determines whether a security descriptor grants a specified set of access rights to the client identified by an RSOPTOKEN.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
@@ -560,10 +570,10 @@ pub fn import_r_so_p_data(name_space : String, file_name : String) -> Unit raise
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-rsopaccesscheckbytype>
 #cfg(platform="windows")
 pub fn rsop_access_check_by_type(security_descriptor : UInt64, rsop_token : UInt64, desired_access_mask : UInt32, object_type_list_length : UInt32, generic_mapping : Bytes, principal_self_sid? : UInt64 = 0UL, object_type_list? : UInt64 = 0UL, privilege_set? : UInt64 = 0UL, privilege_set_length? : UInt64 = 0UL) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure {
-  let granted_access_mask_out = Bytes::make(8, b'\x00')
-  let pb_access_status_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_hresult(rsop_access_check_by_type_sys(security_descriptor, principal_self_sid, rsop_token, desired_access_mask, object_type_list, object_type_list_length, generic_mapping, privilege_set, privilege_set_length, granted_access_mask_out, pb_access_status_out))
-  (@Win32Runtime.read_u32_le(granted_access_mask_out, 0), @Win32Runtime.read_i32_le(pb_access_status_out, 0) != 0)
+  let granted_access_mask_out = FixedArray::make(8, b'\x00')
+  let pb_access_status_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_hresult(rsop_access_check_by_type_out_ffi(security_descriptor, principal_self_sid, rsop_token, desired_access_mask, object_type_list, object_type_list_length, generic_mapping, privilege_set, privilege_set_length, granted_access_mask_out, pb_access_status_out))
+  (@Win32Runtime.read_u32_le_fixed(granted_access_mask_out, 0), @Win32Runtime.read_i32_le_fixed(pb_access_status_out, 0) != 0)
 }
 
 ///|
@@ -582,6 +592,11 @@ pub fn rsop_access_check_by_type(security_descriptor : UInt64, rsop_token : UInt
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(pdw_granted_access_mask, pb_access_status)
+extern "C" fn rsop_file_access_check_out_ffi(psz_file_name : UInt64, p_rsop_token : UInt64, dw_desired_access_mask : UInt32, pdw_granted_access_mask : FixedArray[Byte], pb_access_status : FixedArray[Byte]) -> Int32 = "RsopFileAccessCheck"
+
+///|
 /// `RsopFileAccessCheck` (`USERENV.dll`), idiomatic form of the raw `rsop_file_access_check_sys`.
 /// The RSoPFileAccessCheck function determines whether a file's security descriptor grants a specified set of file access rights to the client identified by an RSOPTOKEN.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
@@ -592,10 +607,10 @@ pub fn rsop_access_check_by_type(security_descriptor : UInt64, rsop_token : UInt
 pub fn rsop_file_access_check(file_name : String, rsop_token : UInt64, desired_access_mask : UInt32) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure {
   let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
   defer @Win32Runtime.keep_alive(file_name_w)
-  let granted_access_mask_out = Bytes::make(8, b'\x00')
-  let pb_access_status_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_hresult(rsop_file_access_check_sys(@Win32Runtime.wide_cstr_ptr(file_name_w), rsop_token, desired_access_mask, granted_access_mask_out, pb_access_status_out))
-  (@Win32Runtime.read_u32_le(granted_access_mask_out, 0), @Win32Runtime.read_i32_le(pb_access_status_out, 0) != 0)
+  let granted_access_mask_out = FixedArray::make(8, b'\x00')
+  let pb_access_status_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_hresult(rsop_file_access_check_out_ffi(@Win32Runtime.wide_cstr_ptr(file_name_w), rsop_token, desired_access_mask, granted_access_mask_out, pb_access_status_out))
+  (@Win32Runtime.read_u32_le_fixed(granted_access_mask_out, 0), @Win32Runtime.read_i32_le_fixed(pb_access_status_out, 0) != 0)
 }
 
 ///|

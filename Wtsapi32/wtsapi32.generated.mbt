@@ -99,14 +99,19 @@ pub extern "C" fn wts_un_register_session_notification_sys(h_wnd : UInt64) -> In
 pub extern "C" fn wts_virtual_channel_close_sys(h_channel_handle : UInt64) -> Int32 = "WTSVirtualChannelClose"
 
 ///|
+#cfg(platform="windows")
+#borrow(pb_active_session_exists)
+extern "C" fn wts_active_session_exists_out_ffi(pb_active_session_exists : FixedArray[Byte]) -> Int32 = "WTSActiveSessionExists"
+
+///|
 /// `WTSActiveSessionExists` (`WTSAPI32.dll`), idiomatic form of the raw `wts_active_session_exists_sys`.
 /// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
 /// Off Windows: returns a zero value.
 #cfg(platform="windows")
 pub fn wts_active_session_exists() -> Bool? {
-  let pb_active_session_exists_out = Bytes::make(8, b'\x00')
-  let ok = wts_active_session_exists_sys(pb_active_session_exists_out) != 0
-  if ok { Some(@Win32Runtime.read_i32_le(pb_active_session_exists_out, 0) != 0) } else { None }
+  let pb_active_session_exists_out = FixedArray::make(8, b'\x00')
+  let ok = wts_active_session_exists_out_ffi(pb_active_session_exists_out) != 0
+  if ok { Some(@Win32Runtime.read_i32_le_fixed(pb_active_session_exists_out, 0) != 0) } else { None }
 }
 
 ///|
@@ -137,6 +142,11 @@ pub fn wts_disconnect_session(session_id : UInt32, wait : Bool, server? : @Win32
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(p_session_id)
+extern "C" fn wts_get_child_session_id_out_ffi(p_session_id : FixedArray[Byte]) -> Int32 = "WTSGetChildSessionId"
+
+///|
 /// `WTSGetChildSessionId` (`WTSAPI32.dll`), idiomatic form of the raw `wts_get_child_session_id_sys`.
 /// Retrieves the child session identifier, if present.
 /// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
@@ -144,9 +154,9 @@ pub fn wts_disconnect_session(session_id : UInt32, wait : Bool, server? : @Win32
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsgetchildsessionid>
 #cfg(platform="windows")
 pub fn wts_get_child_session_id() -> UInt32? {
-  let session_id_out = Bytes::make(8, b'\x00')
-  let ok = wts_get_child_session_id_sys(session_id_out) != 0
-  if ok { Some(@Win32Runtime.read_u32_le(session_id_out, 0)) } else { None }
+  let session_id_out = FixedArray::make(8, b'\x00')
+  let ok = wts_get_child_session_id_out_ffi(session_id_out) != 0
+  if ok { Some(@Win32Runtime.read_u32_le_fixed(session_id_out, 0)) } else { None }
 }
 
 ///|
@@ -156,6 +166,11 @@ pub fn wts_get_child_session_id() -> UInt32? {
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(pb_enabled)
+extern "C" fn wts_is_child_sessions_enabled_out_ffi(pb_enabled : FixedArray[Byte]) -> Int32 = "WTSIsChildSessionsEnabled"
+
+///|
 /// `WTSIsChildSessionsEnabled` (`WTSAPI32.dll`), idiomatic form of the raw `wts_is_child_sessions_enabled_sys`.
 /// Determines whether child sessions are enabled.
 /// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
@@ -163,9 +178,9 @@ pub fn wts_get_child_session_id() -> UInt32? {
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsischildsessionsenabled>
 #cfg(platform="windows")
 pub fn wts_is_child_sessions_enabled() -> Bool? {
-  let pb_enabled_out = Bytes::make(8, b'\x00')
-  let ok = wts_is_child_sessions_enabled_sys(pb_enabled_out) != 0
-  if ok { Some(@Win32Runtime.read_i32_le(pb_enabled_out, 0) != 0) } else { None }
+  let pb_enabled_out = FixedArray::make(8, b'\x00')
+  let ok = wts_is_child_sessions_enabled_out_ffi(pb_enabled_out) != 0
+  if ok { Some(@Win32Runtime.read_i32_le_fixed(pb_enabled_out, 0) != 0) } else { None }
 }
 
 ///|

@@ -40,6 +40,11 @@ pub extern "C" fn debug_create_sys(interface_id : Bytes, interface : Bytes) -> I
 pub extern "C" fn debug_create_ex_sys(interface_id : Bytes, dbg_eng_options : UInt32, interface : Bytes) -> Int32 = "DebugCreateEx"
 
 ///|
+#cfg(platform="windows")
+#borrow(interface_id, interface)
+extern "C" fn debug_connect_out_ffi(remote_options : UInt64, interface_id : Bytes, interface : FixedArray[Byte]) -> Int32 = "DebugConnect"
+
+///|
 /// `DebugConnect` (`dbgeng.dll`), idiomatic form of the raw `debug_connect_sys`.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Returns the `[Out]` value.
@@ -48,9 +53,9 @@ pub extern "C" fn debug_create_ex_sys(interface_id : Bytes, dbg_eng_options : UI
 pub fn debug_connect(remote_options : String, interface_id : Bytes) -> UInt64 raise @Win32Runtime.Win32Failure {
   let remote_options_a = @Win32Runtime.to_cstr(remote_options)
   defer @Win32Runtime.keep_alive(remote_options_a)
-  let interface_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_hresult(debug_connect_sys(@Win32Runtime.cstr_ptr(remote_options_a), interface_id, interface_out))
-  @Win32Runtime.read_u64_le(interface_out, 0)
+  let interface_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_hresult(debug_connect_out_ffi(@Win32Runtime.cstr_ptr(remote_options_a), interface_id, interface_out))
+  @Win32Runtime.read_u64_le_fixed(interface_out, 0)
 }
 
 ///|
@@ -60,6 +65,11 @@ pub fn debug_connect(remote_options : String, interface_id : Bytes) -> UInt64 ra
   ignore(interface_id)
   @Win32Runtime.raise_not_implemented()
 }
+
+///|
+#cfg(platform="windows")
+#borrow(interface_id, interface)
+extern "C" fn debug_connect_wide_out_ffi(remote_options : UInt64, interface_id : Bytes, interface : FixedArray[Byte]) -> Int32 = "DebugConnectWide"
 
 ///|
 /// `DebugConnectWide` (`dbgeng.dll`), idiomatic form of the raw `debug_connect_wide_sys`.
@@ -70,9 +80,9 @@ pub fn debug_connect(remote_options : String, interface_id : Bytes) -> UInt64 ra
 pub fn debug_connect_wide(remote_options : String, interface_id : Bytes) -> UInt64 raise @Win32Runtime.Win32Failure {
   let remote_options_w = @Win32Runtime.to_wide_cstr(remote_options)
   defer @Win32Runtime.keep_alive(remote_options_w)
-  let interface_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_hresult(debug_connect_wide_sys(@Win32Runtime.wide_cstr_ptr(remote_options_w), interface_id, interface_out))
-  @Win32Runtime.read_u64_le(interface_out, 0)
+  let interface_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_hresult(debug_connect_wide_out_ffi(@Win32Runtime.wide_cstr_ptr(remote_options_w), interface_id, interface_out))
+  @Win32Runtime.read_u64_le_fixed(interface_out, 0)
 }
 
 ///|
@@ -84,15 +94,20 @@ pub fn debug_connect_wide(remote_options : String, interface_id : Bytes) -> UInt
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(interface_id, interface)
+extern "C" fn debug_create_out_ffi(interface_id : Bytes, interface : FixedArray[Byte]) -> Int32 = "DebugCreate"
+
+///|
 /// `DebugCreate` (`dbgeng.dll`), idiomatic form of the raw `debug_create_sys`.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 #cfg(platform="windows")
 pub fn debug_create(interface_id : Bytes) -> UInt64 raise @Win32Runtime.Win32Failure {
-  let interface_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_hresult(debug_create_sys(interface_id, interface_out))
-  @Win32Runtime.read_u64_le(interface_out, 0)
+  let interface_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_hresult(debug_create_out_ffi(interface_id, interface_out))
+  @Win32Runtime.read_u64_le_fixed(interface_out, 0)
 }
 
 ///|
@@ -103,15 +118,20 @@ pub fn debug_create(interface_id : Bytes) -> UInt64 raise @Win32Runtime.Win32Fai
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(interface_id, interface)
+extern "C" fn debug_create_ex_out_ffi(interface_id : Bytes, dbg_eng_options : UInt32, interface : FixedArray[Byte]) -> Int32 = "DebugCreateEx"
+
+///|
 /// `DebugCreateEx` (`dbgeng.dll`), idiomatic form of the raw `debug_create_ex_sys`.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 #cfg(platform="windows")
 pub fn debug_create_ex(interface_id : Bytes, dbg_eng_options : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure {
-  let interface_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_hresult(debug_create_ex_sys(interface_id, dbg_eng_options, interface_out))
-  @Win32Runtime.read_u64_le(interface_out, 0)
+  let interface_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_hresult(debug_create_ex_out_ffi(interface_id, dbg_eng_options, interface_out))
+  @Win32Runtime.read_u64_le_fixed(interface_out, 0)
 }
 
 ///|

@@ -336,6 +336,11 @@ pub extern "C" fn transmit_file(h_socket : UInt64, h_file : UInt64, n_number_of_
 pub extern "C" fn wsa_recv_ex(s : UInt64, buf : UInt64, len : Int32, flags : Bytes) -> Int32 = "WSARecvEx"
 
 ///|
+#cfg(platform="windows")
+#borrow(lpdw_bytes_received)
+extern "C" fn accept_ex_out_ffi(s_listen_socket : UInt64, s_accept_socket : UInt64, lp_output_buffer : UInt64, dw_receive_data_length : UInt32, dw_local_address_length : UInt32, dw_remote_address_length : UInt32, lpdw_bytes_received : FixedArray[Byte], lp_overlapped : UInt64) -> Int32 = "AcceptEx"
+
+///|
 /// `AcceptEx` (`MSWSOCK.dll`), idiomatic form of the raw `accept_ex_sys`.
 /// The AcceptEx function (mswsock.h) accepts a new connection, returns the local and remote address, and receives the first block of data sent by the client application.
 /// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
@@ -343,9 +348,9 @@ pub extern "C" fn wsa_recv_ex(s : UInt64, buf : UInt64, len : Int32, flags : Byt
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mswsock/nf-mswsock-acceptex>
 #cfg(platform="windows")
 pub fn accept_ex(s_listen_socket : UInt64, s_accept_socket : UInt64, output_buffer : UInt64, receive_data_length : UInt32, local_address_length : UInt32, remote_address_length : UInt32, overlapped : UInt64) -> UInt32? {
-  let lpdw_bytes_received_out = Bytes::make(8, b'\x00')
-  let ok = accept_ex_sys(s_listen_socket, s_accept_socket, output_buffer, receive_data_length, local_address_length, remote_address_length, lpdw_bytes_received_out, overlapped) != 0
-  if ok { Some(@Win32Runtime.read_u32_le(lpdw_bytes_received_out, 0)) } else { None }
+  let lpdw_bytes_received_out = FixedArray::make(8, b'\x00')
+  let ok = accept_ex_out_ffi(s_listen_socket, s_accept_socket, output_buffer, receive_data_length, local_address_length, remote_address_length, lpdw_bytes_received_out, overlapped) != 0
+  if ok { Some(@Win32Runtime.read_u32_le_fixed(lpdw_bytes_received_out, 0)) } else { None }
 }
 
 ///|

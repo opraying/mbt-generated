@@ -484,6 +484,11 @@ pub fn enable_trace_ex2(trace_id : UInt64, provider_id : Bytes, control_code : U
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(guid_properties_array, guid_count)
+extern "C" fn enumerate_trace_guids_out_ffi(guid_properties_array : Bytes, property_array_count : UInt32, guid_count : FixedArray[Byte]) -> UInt32 = "EnumerateTraceGuids"
+
+///|
 /// `EnumerateTraceGuids` (`ADVAPI32.dll`), idiomatic form of the raw `enumerate_trace_guids_sys`.
 /// Retrieves information about event trace providers that are currently running on the computer. The EnumerateTraceGuidsEx function supersedes this function.
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
@@ -492,9 +497,9 @@ pub fn enable_trace_ex2(trace_id : UInt64, provider_id : Bytes, control_code : U
 /// Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-enumeratetraceguids>
 #cfg(platform="windows")
 pub fn enumerate_trace_guids(guid_properties_array : Bytes, property_array_count : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let guid_count_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_error(enumerate_trace_guids_sys(guid_properties_array, property_array_count, guid_count_out))
-  @Win32Runtime.read_u32_le(guid_count_out, 0)
+  let guid_count_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_error(enumerate_trace_guids_out_ffi(guid_properties_array, property_array_count, guid_count_out))
+  @Win32Runtime.read_u32_le_fixed(guid_count_out, 0)
 }
 
 ///|
@@ -528,6 +533,11 @@ pub fn flush_trace(trace_id : UInt64, properties : Bytes, instance_name? : Strin
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(property_array, logger_count)
+extern "C" fn query_all_traces_out_ffi(property_array : Bytes, property_array_count : UInt32, logger_count : FixedArray[Byte]) -> UInt32 = "QueryAllTracesW"
+
+///|
 /// `QueryAllTracesW` (`ADVAPI32.dll`), idiomatic form of the raw `query_all_traces_w`.
 /// The QueryAllTracesW (Unicode) function (evntrace.h) function retrieves the properties and statistics for all event tracing sessions that the caller can query.
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
@@ -536,9 +546,9 @@ pub fn flush_trace(trace_id : UInt64, properties : Bytes, instance_name? : Strin
 /// Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-queryalltracesw>
 #cfg(platform="windows")
 pub fn query_all_traces(property_array : Bytes, property_array_count : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let logger_count_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_error(query_all_traces_w(property_array, property_array_count, logger_count_out))
-  @Win32Runtime.read_u32_le(logger_count_out, 0)
+  let logger_count_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_error(query_all_traces_out_ffi(property_array, property_array_count, logger_count_out))
+  @Win32Runtime.read_u32_le_fixed(logger_count_out, 0)
 }
 
 ///|
@@ -590,6 +600,11 @@ pub fn remove_trace_callback(guid : Bytes) -> Unit raise @Win32Runtime.Win32Fail
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(trace_id, properties)
+extern "C" fn start_trace_out_ffi(trace_id : FixedArray[Byte], instance_name : UInt64, properties : Bytes) -> UInt32 = "StartTraceW"
+
+///|
 /// `StartTraceW` (`ADVAPI32.dll`), idiomatic form of the raw `start_trace_w`.
 /// The StartTrace function starts an event tracing session. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
@@ -598,11 +613,11 @@ pub fn remove_trace_callback(guid : Bytes) -> Unit raise @Win32Runtime.Win32Fail
 /// Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-starttracew>
 #cfg(platform="windows")
 pub fn start_trace(instance_name : String, properties : Bytes) -> UInt64 raise @Win32Runtime.Win32Failure {
-  let trace_id_out = Bytes::make(8, b'\x00')
+  let trace_id_out = FixedArray::make(8, b'\x00')
   let instance_name_w = @Win32Runtime.to_wide_cstr(instance_name)
   defer @Win32Runtime.keep_alive(instance_name_w)
-  @Win32Runtime.check_win32_error(start_trace_w(trace_id_out, @Win32Runtime.wide_cstr_ptr(instance_name_w), properties))
-  @Win32Runtime.read_u64_le(trace_id_out, 0)
+  @Win32Runtime.check_win32_error(start_trace_out_ffi(trace_id_out, @Win32Runtime.wide_cstr_ptr(instance_name_w), properties))
+  @Win32Runtime.read_u64_le_fixed(trace_id_out, 0)
 }
 
 ///|

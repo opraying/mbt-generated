@@ -284,6 +284,11 @@ pub fn enable_theming(enable : Bool) -> Unit raise @Win32Runtime.Win32Failure {
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(pf_val)
+extern "C" fn get_theme_bool_out_ffi(h_theme : UInt64, i_part_id : Int32, i_state_id : Int32, i_prop_id : Int32, pf_val : FixedArray[Byte]) -> Int32 = "GetThemeBool"
+
+///|
 /// `GetThemeBool` (`UxTheme.dll`), idiomatic form of the raw `get_theme_bool_sys`.
 /// Retrieves the value of a BOOL property from the SysMetrics section of theme data.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
@@ -292,9 +297,9 @@ pub fn enable_theming(enable : Bool) -> Unit raise @Win32Runtime.Win32Failure {
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-getthemebool>
 #cfg(platform="windows")
 pub fn get_theme_bool(theme : UInt64, i_part_id : Int32, i_state_id : Int32, i_prop_id : Int32) -> Bool raise @Win32Runtime.Win32Failure {
-  let pf_val_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_hresult(get_theme_bool_sys(theme, i_part_id, i_state_id, i_prop_id, pf_val_out))
-  @Win32Runtime.read_i32_le(pf_val_out, 0) != 0
+  let pf_val_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_hresult(get_theme_bool_out_ffi(theme, i_part_id, i_state_id, i_prop_id, pf_val_out))
+  @Win32Runtime.read_i32_le_fixed(pf_val_out, 0) != 0
 }
 
 ///|
@@ -306,6 +311,11 @@ pub fn get_theme_bool(theme : UInt64, i_part_id : Int32, i_state_id : Int32, i_p
   ignore(i_prop_id)
   @Win32Runtime.raise_not_implemented()
 }
+
+///|
+#cfg(platform="windows")
+#borrow(p_color)
+extern "C" fn get_theme_color_out_ffi(h_theme : UInt64, i_part_id : Int32, i_state_id : Int32, i_prop_id : Int32, p_color : FixedArray[Byte]) -> Int32 = "GetThemeColor"
 
 ///|
 /// `GetThemeColor` (`UXTHEME.dll`), idiomatic form of the raw `get_theme_color_sys`.
@@ -316,9 +326,9 @@ pub fn get_theme_bool(theme : UInt64, i_part_id : Int32, i_state_id : Int32, i_p
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-getthemecolor>
 #cfg(platform="windows")
 pub fn get_theme_color(theme : UInt64, i_part_id : Int32, i_state_id : Int32, i_prop_id : Int32) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let color_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_hresult(get_theme_color_sys(theme, i_part_id, i_state_id, i_prop_id, color_out))
-  @Win32Runtime.read_u32_le(color_out, 0)
+  let color_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_hresult(get_theme_color_out_ffi(theme, i_part_id, i_state_id, i_prop_id, color_out))
+  @Win32Runtime.read_u32_le_fixed(color_out, 0)
 }
 
 ///|
@@ -332,6 +342,11 @@ pub fn get_theme_color(theme : UInt64, i_part_id : Int32, i_state_id : Int32, i_
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(pi_val)
+extern "C" fn get_theme_int_out_ffi(h_theme : UInt64, i_part_id : Int32, i_state_id : Int32, i_prop_id : Int32, pi_val : FixedArray[Byte]) -> Int32 = "GetThemeInt"
+
+///|
 /// `GetThemeInt` (`UXTHEME.dll`), idiomatic form of the raw `get_theme_int_sys`.
 /// Retrieves the value of an int property.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
@@ -340,9 +355,9 @@ pub fn get_theme_color(theme : UInt64, i_part_id : Int32, i_state_id : Int32, i_
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-getthemeint>
 #cfg(platform="windows")
 pub fn get_theme_int(theme : UInt64, i_part_id : Int32, i_state_id : Int32, i_prop_id : Int32) -> Int32 raise @Win32Runtime.Win32Failure {
-  let pi_val_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_hresult(get_theme_int_sys(theme, i_part_id, i_state_id, i_prop_id, pi_val_out))
-  @Win32Runtime.read_i32_le(pi_val_out, 0)
+  let pi_val_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_hresult(get_theme_int_out_ffi(theme, i_part_id, i_state_id, i_prop_id, pi_val_out))
+  @Win32Runtime.read_i32_le_fixed(pi_val_out, 0)
 }
 
 ///|

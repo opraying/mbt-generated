@@ -485,6 +485,11 @@ pub fn bluetooth_find_first_device(pbtsp : Bytes, pbtdi : Bytes) -> UInt64 raise
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(pbtfrp, ph_radio)
+extern "C" fn bluetooth_find_first_radio_out_ffi(pbtfrp : Bytes, ph_radio : FixedArray[Byte]) -> UInt64 = "BluetoothFindFirstRadio"
+
+///|
 /// `BluetoothFindFirstRadio` (`BluetoothApis.dll`), idiomatic form of the raw `bluetooth_find_first_radio_sys`.
 /// The BluetoothFindFirstRadio function begins the enumeration of local Bluetooth radios.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -493,9 +498,9 @@ pub fn bluetooth_find_first_device(pbtsp : Bytes, pbtdi : Bytes) -> UInt64 raise
 /// Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothfindfirstradio>
 #cfg(platform="windows")
 pub fn bluetooth_find_first_radio(pbtfrp : Bytes) -> (UInt64, UInt64) raise @Win32Runtime.Win32Failure {
-  let ph_radio_out = Bytes::make(8, b'\x00')
-  let r = @Win32Runtime.check_win32_handle(bluetooth_find_first_radio_sys(pbtfrp, ph_radio_out))
-  (r, @Win32Runtime.read_u64_le(ph_radio_out, 0))
+  let ph_radio_out = FixedArray::make(8, b'\x00')
+  let r = @Win32Runtime.check_win32_handle(bluetooth_find_first_radio_out_ffi(pbtfrp, ph_radio_out))
+  (r, @Win32Runtime.read_u64_le_fixed(ph_radio_out, 0))
 }
 
 ///|
@@ -525,6 +530,11 @@ pub fn bluetooth_find_next_device(find : UInt64, pbtdi : Bytes) -> Unit raise @W
 }
 
 ///|
+#cfg(platform="windows")
+#borrow(ph_radio)
+extern "C" fn bluetooth_find_next_radio_out_ffi(h_find : UInt64, ph_radio : FixedArray[Byte]) -> Int32 = "BluetoothFindNextRadio"
+
+///|
 /// `BluetoothFindNextRadio` (`BluetoothApis.dll`), idiomatic form of the raw `bluetooth_find_next_radio_sys`.
 /// The BluetoothFindNextRadio function finds the next Bluetooth radio.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
@@ -533,9 +543,9 @@ pub fn bluetooth_find_next_device(find : UInt64, pbtdi : Bytes) -> Unit raise @W
 /// Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothfindnextradio>
 #cfg(platform="windows")
 pub fn bluetooth_find_next_radio(find : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
-  let ph_radio_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(bluetooth_find_next_radio_sys(find, ph_radio_out))
-  @Win32Runtime.read_u64_le(ph_radio_out, 0)
+  let ph_radio_out = FixedArray::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(bluetooth_find_next_radio_out_ffi(find, ph_radio_out))
+  @Win32Runtime.read_u64_le_fixed(ph_radio_out, 0)
 }
 
 ///|
