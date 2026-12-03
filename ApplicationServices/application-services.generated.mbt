@@ -376,6 +376,23 @@ pub fn[S : @Foundation.ToNSString] PDEPlugIn::pde_panels_for_type(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `PDEPlugIn` configured with
+/// `PDEPlugIn::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn PDEPlugIn::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> PDEPlugIn {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("PDEPlugIn"),
+  )
+  PDEPlugIn::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "PDEPlugIn::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-PDEPanelsForType:withHostInfo:` (protocol `PDEPlugIn`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -654,6 +671,21 @@ pub fn PDEPanel::print_window_will_close(
     self.as_object(),
     @Objc2Runtime.sel_register(b"printWindowWillClose:"),
     user_canceled,
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `PDEPanel` configured with
+/// `PDEPanel::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn PDEPanel::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> PDEPanel {
+  let decl = configure(@Objc2Runtime.ClassDecl::anonymous().conform("PDEPanel"))
+  PDEPanel::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "PDEPanel::implement"),
   )
 }
 
@@ -994,6 +1026,26 @@ pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] PDEPlugInCallbac
     @Objc2Runtime.sel_register(b"willChangePPDOptionKeyValue:ppdChoice:"),
     option.as_object(),
     choice.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `PDEPlugInCallbackProtocol` configured with
+/// `PDEPlugInCallbackProtocol::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn PDEPlugInCallbackProtocol::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> PDEPlugInCallbackProtocol {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("PDEPlugInCallbackProtocol"),
+  )
+  PDEPlugInCallbackProtocol::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "PDEPlugInCallbackProtocol::implement",
+    ),
   )
 }
 

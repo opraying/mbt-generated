@@ -13240,6 +13240,26 @@ pub fn CKRecordKeyValueSetting::changed_keys(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `CKRecordKeyValueSetting` configured with
+/// `CKRecordKeyValueSetting::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CKRecordKeyValueSetting::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CKRecordKeyValueSetting {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CKRecordKeyValueSetting"),
+  )
+  CKRecordKeyValueSetting::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CKRecordKeyValueSetting::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-objectForKey:` (protocol `CKRecordKeyValueSetting`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -13489,6 +13509,26 @@ pub fn CKSyncEngineDelegate::sync_engine_next_fetch_changes_options_for_context(
         @Objc2Runtime.Other,
       ),
       "CKSyncEngineDelegate::syncEngine:nextFetchChangesOptionsForContext:",
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `CKSyncEngineDelegate` configured with
+/// `CKSyncEngineDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CKSyncEngineDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CKSyncEngineDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CKSyncEngineDelegate"),
+  )
+  CKSyncEngineDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CKSyncEngineDelegate::implement",
     ),
   )
 }

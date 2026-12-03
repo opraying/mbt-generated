@@ -2025,6 +2025,28 @@ pub fn RPPreviewViewControllerDelegate::preview_controller(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `RPPreviewViewControllerDelegate` configured with
+/// `RPPreviewViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn RPPreviewViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> RPPreviewViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "RPPreviewViewControllerDelegate",
+    ),
+  )
+  RPPreviewViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "RPPreviewViewControllerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-previewControllerDidFinish:` (protocol `RPPreviewViewControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -2161,6 +2183,26 @@ pub fn RPScreenRecorderDelegate::screen_recorder_did_stop_recording_with_error(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `RPScreenRecorderDelegate` configured with
+/// `RPScreenRecorderDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn RPScreenRecorderDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> RPScreenRecorderDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("RPScreenRecorderDelegate"),
+  )
+  RPScreenRecorderDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "RPScreenRecorderDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-screenRecorder:didStopRecordingWithPreviewViewController:error:` (protocol `RPScreenRecorderDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -2281,6 +2323,28 @@ pub fn RPBroadcastActivityControllerDelegate::broadcast_activity_controller(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `RPBroadcastActivityControllerDelegate` configured with
+/// `RPBroadcastActivityControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn RPBroadcastActivityControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> RPBroadcastActivityControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "RPBroadcastActivityControllerDelegate",
+    ),
+  )
+  RPBroadcastActivityControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "RPBroadcastActivityControllerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-broadcastActivityController:didFinishWithBroadcastController:error:` (protocol `RPBroadcastActivityControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -2358,6 +2422,28 @@ pub fn RPBroadcastControllerDelegate::broadcast_controller_did_update_broadcast_
     @Objc2Runtime.sel_register(b"broadcastController:didUpdateBroadcastURL:"),
     broadcast_controller.as_object(),
     broadcast_url.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `RPBroadcastControllerDelegate` configured with
+/// `RPBroadcastControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn RPBroadcastControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> RPBroadcastControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "RPBroadcastControllerDelegate",
+    ),
+  )
+  RPBroadcastControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "RPBroadcastControllerDelegate::implement",
+    ),
   )
 }
 
@@ -2477,6 +2563,28 @@ pub fn RPBroadcastActivityViewControllerDelegate::broadcast_activity_view_contro
         None => None
         Some(v) => Some(v.as_object())
       },
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `RPBroadcastActivityViewControllerDelegate` configured with
+/// `RPBroadcastActivityViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn RPBroadcastActivityViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> RPBroadcastActivityViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "RPBroadcastActivityViewControllerDelegate",
+    ),
+  )
+  RPBroadcastActivityViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "RPBroadcastActivityViewControllerDelegate::implement",
     ),
   )
 }

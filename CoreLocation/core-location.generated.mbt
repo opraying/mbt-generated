@@ -3166,6 +3166,26 @@ pub fn CLLocationManagerDelegate::location_manager_did_visit(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `CLLocationManagerDelegate` configured with
+/// `CLLocationManagerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CLLocationManagerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CLLocationManagerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CLLocationManagerDelegate"),
+  )
+  CLLocationManagerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CLLocationManagerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-locationManager:didUpdateToLocation:fromLocation:` (protocol `CLLocationManagerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -3794,6 +3814,28 @@ pub async fn CLLocationPushServiceExtension::did_receive_location_push_payload_a
   )
   objc2_box.raise_if_thrown()
   objc2_box.wait_void()
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `CLLocationPushServiceExtension` configured with
+/// `CLLocationPushServiceExtension::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CLLocationPushServiceExtension::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CLLocationPushServiceExtension {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "CLLocationPushServiceExtension",
+    ),
+  )
+  CLLocationPushServiceExtension::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CLLocationPushServiceExtension::implement",
+    ),
+  )
 }
 
 ///|

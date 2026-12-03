@@ -4920,6 +4920,28 @@ pub fn TKSmartCardUserInteractionDelegate::new_pin_confirmation_requested_in_use
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `TKSmartCardUserInteractionDelegate` configured with
+/// `TKSmartCardUserInteractionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn TKSmartCardUserInteractionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> TKSmartCardUserInteractionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "TKSmartCardUserInteractionDelegate",
+    ),
+  )
+  TKSmartCardUserInteractionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "TKSmartCardUserInteractionDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-characterEnteredInUserInteraction:` (protocol `TKSmartCardUserInteractionDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -5250,6 +5272,26 @@ pub fn TKTokenSessionDelegate::token_session_perform_key_exchange_with_public_ke
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `TKTokenSessionDelegate` configured with
+/// `TKTokenSessionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn TKTokenSessionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> TKTokenSessionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("TKTokenSessionDelegate"),
+  )
+  TKTokenSessionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "TKTokenSessionDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-tokenSession:beginAuthForOperation:constraint:error:` (protocol `TKTokenSessionDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`@@:@q@^@`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -5526,6 +5568,23 @@ pub fn TKTokenDelegate::token(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `TKTokenDelegate` configured with
+/// `TKTokenDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn TKTokenDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> TKTokenDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("TKTokenDelegate"),
+  )
+  TKTokenDelegate::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "TKTokenDelegate::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-token:createSessionWithError:` (protocol `TKTokenDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`@@:@^@`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -5611,6 +5670,26 @@ pub fn TKTokenDriverDelegate::token_driver_terminate_token(
     @Objc2Runtime.sel_register(b"tokenDriver:terminateToken:"),
     driver.as_object(),
     token.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `TKTokenDriverDelegate` configured with
+/// `TKTokenDriverDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn TKTokenDriverDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> TKTokenDriverDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("TKTokenDriverDelegate"),
+  )
+  TKTokenDriverDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "TKTokenDriverDelegate::implement",
+    ),
   )
 }
 
@@ -5715,6 +5794,28 @@ pub fn TKSmartCardTokenDriverDelegate::token_driver(
   }
   @Objc2Runtime.check_nserror()
   @Objc2Runtime.nil_result(value)
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `TKSmartCardTokenDriverDelegate` configured with
+/// `TKSmartCardTokenDriverDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn TKSmartCardTokenDriverDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> TKSmartCardTokenDriverDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "TKSmartCardTokenDriverDelegate",
+    ),
+  )
+  TKSmartCardTokenDriverDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "TKSmartCardTokenDriverDelegate::implement",
+    ),
+  )
 }
 
 ///|

@@ -27739,6 +27739,26 @@ pub fn MTLCommandEncoder::pop_debug_group(self : MTLCommandEncoder) -> Unit {
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTLCommandEncoder` configured with
+/// `MTLCommandEncoder::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLCommandEncoder::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLCommandEncoder {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLCommandEncoder"),
+  )
+  MTLCommandEncoder::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTLCommandEncoder::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-device` (protocol `MTLCommandEncoder`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -27920,6 +27940,23 @@ pub fn MTLAllocation::allocated_size(
     self.as_object(),
     @Objc2Runtime.sel_register(b"allocatedSize"),
   ).reinterpret_as_uint64()
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTLAllocation` configured with
+/// `MTLAllocation::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLAllocation::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLAllocation {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLAllocation"),
+  )
+  MTLAllocation::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MTLAllocation::implement"),
+  )
 }
 
 ///|
@@ -28164,6 +28201,23 @@ pub fn MTLResource::set_owner_with_identity(
     self.as_object(),
     @Objc2Runtime.sel_register(b"setOwnerWithIdentity:"),
     task_id_token.reinterpret_as_int(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTLResource` configured with
+/// `MTLResource::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLResource::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLResource {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLResource"),
+  )
+  MTLResource::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MTLResource::implement"),
   )
 }
 
@@ -28549,6 +28603,26 @@ pub fn MTLTensorAuxiliaryPlane::plane_type(
         @Objc2Runtime.sel_register(b"planeType"),
       ),
     ) : MTLTensorPlaneType)
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTLTensorAuxiliaryPlane` configured with
+/// `MTLTensorAuxiliaryPlane::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLTensorAuxiliaryPlane::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLTensorAuxiliaryPlane {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLTensorAuxiliaryPlane"),
+  )
+  MTLTensorAuxiliaryPlane::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTLTensorAuxiliaryPlane::implement",
+    ),
+  )
 }
 
 ///|
@@ -29080,6 +29154,23 @@ pub fn MTLTensor::replace_slice_origin_slice_dimensions(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTLTensor` configured with
+/// `MTLTensor::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLTensor::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLTensor {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLTensor"),
+  )
+  MTLTensor::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MTLTensor::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-buffer` (protocol `MTLTensor`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -29589,6 +29680,23 @@ pub fn MTLBuffer::sparse_buffer_tier(
         @Objc2Runtime.sel_register(b"sparseBufferTier"),
       ),
     ) : MTLBufferSparseTier)
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTLBuffer` configured with
+/// `MTLBuffer::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLBuffer::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLBuffer {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLBuffer"),
+  )
+  MTLBuffer::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MTLBuffer::implement"),
+  )
 }
 
 ///|
@@ -30537,6 +30645,23 @@ pub fn MTLTexture::min_lod(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTLTexture` configured with
+/// `MTLTexture::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLTexture::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLTexture {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLTexture"),
+  )
+  MTLTexture::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MTLTexture::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-rootResource` (protocol `MTLTexture`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -31129,6 +31254,23 @@ pub fn MTLBinding::is_argument(self : MTLBinding) -> Bool {
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTLBinding` configured with
+/// `MTLBinding::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLBinding::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLBinding {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLBinding"),
+  )
+  MTLBinding::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MTLBinding::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-name` (protocol `MTLBinding`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -31303,6 +31445,23 @@ pub fn MTLBufferBinding::buffer_pointer_type(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTLBufferBinding` configured with
+/// `MTLBufferBinding::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLBufferBinding::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLBufferBinding {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLBufferBinding"),
+  )
+  MTLBufferBinding::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MTLBufferBinding::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-bufferAlignment` (protocol `MTLBufferBinding`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -31420,6 +31579,26 @@ pub fn MTLThreadgroupBinding::threadgroup_memory_data_size(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTLThreadgroupBinding` configured with
+/// `MTLThreadgroupBinding::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLThreadgroupBinding::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLThreadgroupBinding {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLThreadgroupBinding"),
+  )
+  MTLThreadgroupBinding::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTLThreadgroupBinding::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-threadgroupMemoryAlignment` (protocol `MTLThreadgroupBinding`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -31499,6 +31678,26 @@ pub fn MTLTextureBinding::array_length(self : MTLTextureBinding) -> UInt64 {
     self.as_object(),
     @Objc2Runtime.sel_register(b"arrayLength"),
   ).reinterpret_as_uint64()
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTLTextureBinding` configured with
+/// `MTLTextureBinding::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLTextureBinding::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLTextureBinding {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLTextureBinding"),
+  )
+  MTLTextureBinding::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTLTextureBinding::implement",
+    ),
+  )
 }
 
 ///|
@@ -31597,6 +31796,26 @@ pub fn MTLObjectPayloadBinding::object_payload_data_size(
     self.as_object(),
     @Objc2Runtime.sel_register(b"objectPayloadDataSize"),
   ).reinterpret_as_uint64()
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTLObjectPayloadBinding` configured with
+/// `MTLObjectPayloadBinding::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLObjectPayloadBinding::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLObjectPayloadBinding {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLObjectPayloadBinding"),
+  )
+  MTLObjectPayloadBinding::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTLObjectPayloadBinding::implement",
+    ),
+  )
 }
 
 ///|
@@ -31734,6 +31953,23 @@ pub fn MTLTensorBinding::auxiliary_planes(
     )
   }
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTLTensorBinding` configured with
+/// `MTLTensorBinding::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLTensorBinding::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLTensorBinding {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLTensorBinding"),
+  )
+  MTLTensorBinding::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MTLTensorBinding::implement"),
+  )
 }
 
 ///|
@@ -32040,6 +32276,23 @@ pub fn MTLFunction::options(
       self.as_object(),
       @Objc2Runtime.sel_register(b"options"),
     ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTLFunction` configured with
+/// `MTLFunction::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLFunction::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLFunction {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLFunction"),
+  )
+  MTLFunction::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MTLFunction::implement"),
   )
 }
 
@@ -32690,6 +32943,23 @@ pub async fn MTLLibrary::new_intersection_function_with_descriptor_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTLLibrary` configured with
+/// `MTLLibrary::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLLibrary::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLLibrary {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLLibrary"),
+  )
+  MTLLibrary::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MTLLibrary::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-label` (protocol `MTLLibrary`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -32843,6 +33113,23 @@ pub fn MTLCounter::name(self : MTLCounter) -> String {
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTLCounter` configured with
+/// `MTLCounter::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLCounter::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLCounter {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLCounter"),
+  )
+  MTLCounter::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MTLCounter::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-name` (protocol `MTLCounter`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -32892,6 +33179,23 @@ pub fn MTLCounterSet::counters(
     ),
   )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTLCounterSet` configured with
+/// `MTLCounterSet::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLCounterSet::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLCounterSet {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLCounterSet"),
+  )
+  MTLCounterSet::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MTLCounterSet::implement"),
+  )
 }
 
 ///|
@@ -33004,6 +33308,26 @@ pub fn MTLCounterSampleBuffer::resolve_counter_range(
     None => None
     Some(o) => Some(@Foundation.NSData::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTLCounterSampleBuffer` configured with
+/// `MTLCounterSampleBuffer::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLCounterSampleBuffer::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLCounterSampleBuffer {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLCounterSampleBuffer"),
+  )
+  MTLCounterSampleBuffer::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTLCounterSampleBuffer::implement",
+    ),
+  )
 }
 
 ///|
@@ -33154,6 +33478,23 @@ pub fn MTL4CompilerTask::wait_until_completed(
   @Objc2Runtime.msg_send_void(
     self.as_object(),
     @Objc2Runtime.sel_register(b"waitUntilCompleted"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTL4CompilerTask` configured with
+/// `MTL4CompilerTask::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTL4CompilerTask::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTL4CompilerTask {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTL4CompilerTask"),
+  )
+  MTL4CompilerTask::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MTL4CompilerTask::implement"),
   )
 }
 
@@ -34391,6 +34732,23 @@ pub fn MTL4Compiler::new_machine_learning_pipeline_state_with_descriptor_complet
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTL4Compiler` configured with
+/// `MTL4Compiler::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTL4Compiler::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTL4Compiler {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTL4Compiler"),
+  )
+  MTL4Compiler::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MTL4Compiler::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-device` (protocol `MTL4Compiler`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -34591,6 +34949,23 @@ pub fn MTL4CounterHeap::invalidate_counter_range(
     @Objc2Runtime.sel_register(b"invalidateCounterRange:"),
     range.location.reinterpret_as_int64(),
     range.length.reinterpret_as_int64(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTL4CounterHeap` configured with
+/// `MTL4CounterHeap::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTL4CounterHeap::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTL4CounterHeap {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTL4CounterHeap"),
+  )
+  MTL4CounterHeap::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MTL4CounterHeap::implement"),
   )
 }
 
@@ -38330,6 +38705,23 @@ pub async fn MTLDevice::new_render_pipeline_state_with_mesh_descriptor_options_a
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTLDevice` configured with
+/// `MTLDevice::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLDevice::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLDevice {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLDevice"),
+  )
+  MTLDevice::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MTLDevice::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-name` (protocol `MTLDevice`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -39526,6 +39918,21 @@ pub fn MTLFence::set_label(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTLFence` configured with
+/// `MTLFence::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLFence::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLFence {
+  let decl = configure(@Objc2Runtime.ClassDecl::anonymous().conform("MTLFence"))
+  MTLFence::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MTLFence::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-device` (protocol `MTLFence`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -39858,6 +40265,28 @@ pub fn MTLResourceStateCommandEncoder::move_texture_mappings_from_texture(
     destination_origin.x.reinterpret_as_int64(),
     destination_origin.y.reinterpret_as_int64(),
     destination_origin.z.reinterpret_as_int64(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTLResourceStateCommandEncoder` configured with
+/// `MTLResourceStateCommandEncoder::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLResourceStateCommandEncoder::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLResourceStateCommandEncoder {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "MTLResourceStateCommandEncoder",
+    ),
+  )
+  MTLResourceStateCommandEncoder::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTLResourceStateCommandEncoder::implement",
+    ),
   )
 }
 
@@ -40967,6 +41396,26 @@ pub fn MTLBlitCommandEncoder::copy_from_tensor_source_origin(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTLBlitCommandEncoder` configured with
+/// `MTLBlitCommandEncoder::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLBlitCommandEncoder::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLBlitCommandEncoder {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLBlitCommandEncoder"),
+  )
+  MTLBlitCommandEncoder::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTLBlitCommandEncoder::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-synchronizeResource:` (protocol `MTLBlitCommandEncoder`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -41388,6 +41837,26 @@ pub fn MTLCommandBufferEncoderInfo::error_state(
         @Objc2Runtime.sel_register(b"errorState"),
       ),
     ) : MTLCommandEncoderErrorState)
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTLCommandBufferEncoderInfo` configured with
+/// `MTLCommandBufferEncoderInfo::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLCommandBufferEncoderInfo::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLCommandBufferEncoderInfo {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLCommandBufferEncoderInfo"),
+  )
+  MTLCommandBufferEncoderInfo::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTLCommandBufferEncoderInfo::implement",
+    ),
+  )
 }
 
 ///|
@@ -42126,6 +42595,23 @@ pub fn MTLCommandBuffer::use_residency_sets_count(
     residency_sets_fa,
     residency_sets_fa.length().to_int64(),
     residency_sets_fa.length().to_int64(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTLCommandBuffer` configured with
+/// `MTLCommandBuffer::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLCommandBuffer::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLCommandBuffer {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLCommandBuffer"),
+  )
+  MTLCommandBuffer::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MTLCommandBuffer::implement"),
   )
 }
 
@@ -43985,6 +44471,26 @@ pub fn MTLComputeCommandEncoder::sample_counters_in_buffer(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTLComputeCommandEncoder` configured with
+/// `MTLComputeCommandEncoder::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLComputeCommandEncoder::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLComputeCommandEncoder {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLComputeCommandEncoder"),
+  )
+  MTLComputeCommandEncoder::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTLComputeCommandEncoder::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-dispatchType` (protocol `MTLComputeCommandEncoder`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -45169,6 +45675,23 @@ pub fn MTLCommandQueue::remove_residency_sets_count(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTLCommandQueue` configured with
+/// `MTLCommandQueue::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLCommandQueue::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLCommandQueue {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLCommandQueue"),
+  )
+  MTLCommandQueue::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MTLCommandQueue::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-label` (protocol `MTLCommandQueue`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -45436,6 +45959,26 @@ pub fn MTLDepthStencilState::gpu_resource_id_f0(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTLDepthStencilState` configured with
+/// `MTLDepthStencilState::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLDepthStencilState::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLDepthStencilState {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLDepthStencilState"),
+  )
+  MTLDepthStencilState::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTLDepthStencilState::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-label` (protocol `MTLDepthStencilState`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -45565,6 +46108,23 @@ pub fn MTLDrawable::drawable_id(self : MTLDrawable) -> UInt64 {
     self.as_object(),
     @Objc2Runtime.sel_register(b"drawableID"),
   ).reinterpret_as_uint64()
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTLDrawable` configured with
+/// `MTLDrawable::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLDrawable::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLDrawable {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLDrawable"),
+  )
+  MTLDrawable::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MTLDrawable::implement"),
+  )
 }
 
 ///|
@@ -46122,6 +46682,26 @@ pub fn MTLComputePipelineState::forward_progress_usage(
         @Objc2Runtime.sel_register(b"forwardProgressUsage"),
       ),
     ) : MTLForwardProgressUsage)
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTLComputePipelineState` configured with
+/// `MTLComputePipelineState::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLComputePipelineState::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLComputePipelineState {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLComputePipelineState"),
+  )
+  MTLComputePipelineState::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTLComputePipelineState::implement",
+    ),
+  )
 }
 
 ///|
@@ -50231,6 +50811,26 @@ pub fn MTLRenderCommandEncoder::set_color_attachment_map(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTLRenderCommandEncoder` configured with
+/// `MTLRenderCommandEncoder::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLRenderCommandEncoder::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLRenderCommandEncoder {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLRenderCommandEncoder"),
+  )
+  MTLRenderCommandEncoder::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTLRenderCommandEncoder::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-setRenderPipelineState:` (protocol `MTLRenderCommandEncoder`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -53862,6 +54462,26 @@ pub fn MTLFunctionHandle::gpu_resource_id_f0(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTLFunctionHandle` configured with
+/// `MTLFunctionHandle::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLFunctionHandle::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLFunctionHandle {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLFunctionHandle"),
+  )
+  MTLFunctionHandle::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTLFunctionHandle::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-functionType` (protocol `MTLFunctionHandle`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -53978,6 +54598,26 @@ pub fn MTLVisibleFunctionTable::set_functions(
     functions_fa.length().to_int64(),
     range.location.reinterpret_as_int64(),
     range.length.reinterpret_as_int64(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTLVisibleFunctionTable` configured with
+/// `MTLVisibleFunctionTable::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLVisibleFunctionTable::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLVisibleFunctionTable {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLVisibleFunctionTable"),
+  )
+  MTLVisibleFunctionTable::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTLVisibleFunctionTable::implement",
+    ),
   )
 }
 
@@ -54609,6 +55249,26 @@ pub fn MTLRenderPipelineState::required_threads_per_mesh_threadgroup(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTLRenderPipelineState` configured with
+/// `MTLRenderPipelineState::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLRenderPipelineState::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLRenderPipelineState {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLRenderPipelineState"),
+  )
+  MTLRenderPipelineState::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTLRenderPipelineState::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-label` (protocol `MTLRenderPipelineState`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -55068,6 +55728,28 @@ pub fn MTLParallelRenderCommandEncoder::set_stencil_store_action_options(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTLParallelRenderCommandEncoder` configured with
+/// `MTLParallelRenderCommandEncoder::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLParallelRenderCommandEncoder::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLParallelRenderCommandEncoder {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "MTLParallelRenderCommandEncoder",
+    ),
+  )
+  MTLParallelRenderCommandEncoder::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTLParallelRenderCommandEncoder::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-renderCommandEncoder` (protocol `MTLParallelRenderCommandEncoder`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -55277,6 +55959,23 @@ pub fn MTLSamplerState::gpu_resource_id_f0(self : MTLSamplerState) -> UInt64 {
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTLSamplerState` configured with
+/// `MTLSamplerState::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLSamplerState::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLSamplerState {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLSamplerState"),
+  )
+  MTLSamplerState::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MTLSamplerState::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-label` (protocol `MTLSamplerState`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -55335,6 +56034,26 @@ pub fn MTLAccelerationStructure::gpu_resource_id_f0(
   self : MTLAccelerationStructure,
 ) -> UInt64 {
   mtlaccelerationstructure_gpuResourceID_f0(self.as_object()).reinterpret_as_uint64()
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTLAccelerationStructure` configured with
+/// `MTLAccelerationStructure::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLAccelerationStructure::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLAccelerationStructure {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLAccelerationStructure"),
+  )
+  MTLAccelerationStructure::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTLAccelerationStructure::implement",
+    ),
+  )
 }
 
 ///|
@@ -55784,6 +56503,21 @@ pub fn MTLHeap::new_acceleration_structure_with_descriptor_offset(
     None => None
     Some(o) => Some(MTLAccelerationStructure::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTLHeap` configured with
+/// `MTLHeap::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLHeap::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLHeap {
+  let decl = configure(@Objc2Runtime.ClassDecl::anonymous().conform("MTLHeap"))
+  MTLHeap::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MTLHeap::implement"),
+  )
 }
 
 ///|
@@ -56733,6 +57467,26 @@ pub fn MTLArgumentEncoder::set_depth_stencil_states(
     depth_stencil_states_fa.length().to_int64(),
     range.location.reinterpret_as_int64(),
     range.length.reinterpret_as_int64(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTLArgumentEncoder` configured with
+/// `MTLArgumentEncoder::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLArgumentEncoder::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLArgumentEncoder {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLArgumentEncoder"),
+  )
+  MTLArgumentEncoder::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTLArgumentEncoder::implement",
+    ),
   )
 }
 
@@ -57780,6 +58534,26 @@ pub fn MTL4CommandEncoder::end_encoding(
   @Objc2Runtime.msg_send_void(
     self.as_object(),
     @Objc2Runtime.sel_register(b"endEncoding"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTL4CommandEncoder` configured with
+/// `MTL4CommandEncoder::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTL4CommandEncoder::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTL4CommandEncoder {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTL4CommandEncoder"),
+  )
+  MTL4CommandEncoder::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTL4CommandEncoder::implement",
+    ),
   )
 }
 
@@ -59724,6 +60498,26 @@ pub fn MTL4RenderCommandEncoder::write_timestamp_with_granularity(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTL4RenderCommandEncoder` configured with
+/// `MTL4RenderCommandEncoder::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTL4RenderCommandEncoder::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTL4RenderCommandEncoder {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTL4RenderCommandEncoder"),
+  )
+  MTL4RenderCommandEncoder::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTL4RenderCommandEncoder::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-tileWidth` (protocol `MTL4RenderCommandEncoder`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -61177,6 +61971,26 @@ pub fn MTL4CommandBuffer::resolve_counter_heap(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTL4CommandBuffer` configured with
+/// `MTL4CommandBuffer::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTL4CommandBuffer::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTL4CommandBuffer {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTL4CommandBuffer"),
+  )
+  MTL4CommandBuffer::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTL4CommandBuffer::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-device` (protocol `MTL4CommandBuffer`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -61552,6 +62366,21 @@ pub fn MTLEvent::set_label(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTLEvent` configured with
+/// `MTLEvent::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLEvent::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLEvent {
+  let decl = configure(@Objc2Runtime.ClassDecl::anonymous().conform("MTLEvent"))
+  MTLEvent::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MTLEvent::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-device` (protocol `MTLEvent`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -61715,6 +62544,23 @@ pub fn MTLSharedEvent::set_signaled_value(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTLSharedEvent` configured with
+/// `MTLSharedEvent::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLSharedEvent::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLSharedEvent {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLSharedEvent"),
+  )
+  MTLSharedEvent::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MTLSharedEvent::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-notifyListener:atValue:block:` (protocol `MTLSharedEvent`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@Q@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -61856,6 +62702,26 @@ pub fn MTL4CommitFeedback::gpu_end_time(
   @Objc2Runtime.msg_send_f64(
     self.as_object(),
     @Objc2Runtime.sel_register(b"GPUEndTime"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTL4CommitFeedback` configured with
+/// `MTL4CommitFeedback::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTL4CommitFeedback::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTL4CommitFeedback {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTL4CommitFeedback"),
+  )
+  MTL4CommitFeedback::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTL4CommitFeedback::implement",
+    ),
   )
 }
 
@@ -62684,6 +63550,23 @@ pub fn MTL4CommandQueue::copy_buffer_mappings_from_buffer_to_buffer_operations_c
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTL4CommandQueue` configured with
+/// `MTL4CommandQueue::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTL4CommandQueue::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTL4CommandQueue {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTL4CommandQueue"),
+  )
+  MTL4CommandQueue::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MTL4CommandQueue::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-device` (protocol `MTL4CommandQueue`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -63090,6 +63973,23 @@ pub fn MTLCaptureScope::mtl4_command_queue(
     None => None
     Some(o) => Some(MTL4CommandQueue::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTLCaptureScope` configured with
+/// `MTLCaptureScope::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLCaptureScope::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLCaptureScope {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLCaptureScope"),
+  )
+  MTLCaptureScope::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MTLCaptureScope::implement"),
+  )
 }
 
 ///|
@@ -63817,6 +64717,26 @@ pub fn MTLIndirectRenderCommand::reset(self : MTLIndirectRenderCommand) -> Unit 
   @Objc2Runtime.msg_send_void(
     self.as_object(),
     @Objc2Runtime.sel_register(b"reset"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTLIndirectRenderCommand` configured with
+/// `MTLIndirectRenderCommand::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLIndirectRenderCommand::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLIndirectRenderCommand {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLIndirectRenderCommand"),
+  )
+  MTLIndirectRenderCommand::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTLIndirectRenderCommand::implement",
+    ),
   )
 }
 
@@ -64605,6 +65525,26 @@ pub fn MTLIndirectComputeCommand::set_stage_in_region(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTLIndirectComputeCommand` configured with
+/// `MTLIndirectComputeCommand::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLIndirectComputeCommand::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLIndirectComputeCommand {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLIndirectComputeCommand"),
+  )
+  MTLIndirectComputeCommand::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTLIndirectComputeCommand::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-setComputePipelineState:` (protocol `MTLIndirectComputeCommand`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -64866,6 +65806,26 @@ pub fn MTLIndirectCommandBuffer::indirect_compute_command_at_index(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTLIndirectCommandBuffer` configured with
+/// `MTLIndirectCommandBuffer::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLIndirectCommandBuffer::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLIndirectCommandBuffer {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLIndirectCommandBuffer"),
+  )
+  MTLIndirectCommandBuffer::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTLIndirectCommandBuffer::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-size` (protocol `MTLIndirectCommandBuffer`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -65011,6 +65971,26 @@ pub fn MTLFunctionLogDebugLocation::column(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTLFunctionLogDebugLocation` configured with
+/// `MTLFunctionLogDebugLocation::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLFunctionLogDebugLocation::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLFunctionLogDebugLocation {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLFunctionLogDebugLocation"),
+  )
+  MTLFunctionLogDebugLocation::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTLFunctionLogDebugLocation::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-functionName` (protocol `MTLFunctionLogDebugLocation`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -65138,6 +66118,23 @@ pub fn MTLFunctionLog::debug_location(
     None => None
     Some(o) => Some(MTLFunctionLogDebugLocation::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTLFunctionLog` configured with
+/// `MTLFunctionLog::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLFunctionLog::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLFunctionLog {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLFunctionLog"),
+  )
+  MTLFunctionLog::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MTLFunctionLog::implement"),
+  )
 }
 
 ///|
@@ -65717,6 +66714,28 @@ pub fn MTLAccelerationStructureCommandEncoder::sample_counters_in_buffer(
     sample_buffer.as_object(),
     sample_index.reinterpret_as_int64(),
     barrier,
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTLAccelerationStructureCommandEncoder` configured with
+/// `MTLAccelerationStructureCommandEncoder::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLAccelerationStructureCommandEncoder::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLAccelerationStructureCommandEncoder {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "MTLAccelerationStructureCommandEncoder",
+    ),
+  )
+  MTLAccelerationStructureCommandEncoder::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTLAccelerationStructureCommandEncoder::implement",
+    ),
   )
 }
 
@@ -66327,6 +67346,26 @@ pub fn MTLRasterizationRateMap::map_physical_to_screen_coordinates(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTLRasterizationRateMap` configured with
+/// `MTLRasterizationRateMap::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLRasterizationRateMap::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLRasterizationRateMap {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLRasterizationRateMap"),
+  )
+  MTLRasterizationRateMap::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTLRasterizationRateMap::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-device` (protocol `MTLRasterizationRateMap`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -66474,6 +67513,26 @@ pub fn MTLDynamicLibrary::serialize_to_url(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTLDynamicLibrary` configured with
+/// `MTLDynamicLibrary::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLDynamicLibrary::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLDynamicLibrary {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLDynamicLibrary"),
+  )
+  MTLDynamicLibrary::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTLDynamicLibrary::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-label` (protocol `MTLDynamicLibrary`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -66615,6 +67674,23 @@ pub fn MTLLogState::add_log_handler_raw(
     self.as_object(),
     @Objc2Runtime.sel_register(b"addLogHandler:"),
     @Objc2Runtime.block_as_object(block),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTLLogState` configured with
+/// `MTLLogState::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLLogState::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLLogState {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLLogState"),
+  )
+  MTLLogState::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MTLLogState::implement"),
   )
 }
 
@@ -66878,6 +67954,23 @@ pub fn MTLBinaryArchive::add_function_with_descriptor(
     ),
   )
   @Objc2Runtime.check_nserror()
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTLBinaryArchive` configured with
+/// `MTLBinaryArchive::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLBinaryArchive::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLBinaryArchive {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLBinaryArchive"),
+  )
+  MTLBinaryArchive::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MTLBinaryArchive::implement"),
+  )
 }
 
 ///|
@@ -67376,6 +68469,26 @@ pub fn MTLIntersectionFunctionTable::set_visible_function_tables(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTLIntersectionFunctionTable` configured with
+/// `MTLIntersectionFunctionTable::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLIntersectionFunctionTable::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLIntersectionFunctionTable {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLIntersectionFunctionTable"),
+  )
+  MTLIntersectionFunctionTable::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTLIntersectionFunctionTable::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-setBuffer:offset:atIndex:` (protocol `MTLIntersectionFunctionTable`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@QQ`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -67768,6 +68881,26 @@ pub fn MTLIOCommandQueue::set_label(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTLIOCommandQueue` configured with
+/// `MTLIOCommandQueue::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLIOCommandQueue::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLIOCommandQueue {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLIOCommandQueue"),
+  )
+  MTLIOCommandQueue::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTLIOCommandQueue::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-enqueueBarrier` (protocol `MTLIOCommandQueue`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -67881,6 +69014,26 @@ pub fn MTLIOScratchBuffer::buffer(self : MTLIOScratchBuffer) -> MTLBuffer {
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTLIOScratchBuffer` configured with
+/// `MTLIOScratchBuffer::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLIOScratchBuffer::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLIOScratchBuffer {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLIOScratchBuffer"),
+  )
+  MTLIOScratchBuffer::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTLIOScratchBuffer::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-buffer` (protocol `MTLIOScratchBuffer`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -67924,6 +69077,26 @@ pub fn MTLIOScratchBufferAllocator::new_scratch_buffer_with_minimum_size(
 }
 
 ///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTLIOScratchBufferAllocator` configured with
+/// `MTLIOScratchBufferAllocator::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLIOScratchBufferAllocator::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLIOScratchBufferAllocator {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLIOScratchBufferAllocator"),
+  )
+  MTLIOScratchBufferAllocator::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTLIOScratchBufferAllocator::implement",
+    ),
+  )
+}
+
+///|
 /// An optional label for this handle.
 ///
 /// Docs: https://developer.apple.com/documentation/metal/mtliofilehandle/label
@@ -67952,6 +69125,23 @@ pub fn MTLIOFileHandle::set_label(
         Some(v) => Some(v.as_object())
       },
     ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTLIOFileHandle` configured with
+/// `MTLIOFileHandle::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLIOFileHandle::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLIOFileHandle {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLIOFileHandle"),
+  )
+  MTLIOFileHandle::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MTLIOFileHandle::implement"),
   )
 }
 
@@ -68344,6 +69534,26 @@ pub fn MTLIOCommandBuffer::error(
     None => None
     Some(o) => Some(@Foundation.NSError::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTLIOCommandBuffer` configured with
+/// `MTLIOCommandBuffer::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLIOCommandBuffer::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLIOCommandBuffer {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLIOCommandBuffer"),
+  )
+  MTLIOCommandBuffer::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTLIOCommandBuffer::implement",
+    ),
+  )
 }
 
 ///|
@@ -69011,6 +70221,23 @@ pub fn MTLResidencySet::commit(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTLResidencySet` configured with
+/// `MTLResidencySet::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLResidencySet::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLResidencySet {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLResidencySet"),
+  )
+  MTLResidencySet::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MTLResidencySet::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-device` (protocol `MTLResidencySet`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -69360,6 +70587,26 @@ pub fn MTLResourceViewPool::label(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTLResourceViewPool` configured with
+/// `MTLResourceViewPool::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLResourceViewPool::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLResourceViewPool {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLResourceViewPool"),
+  )
+  MTLResourceViewPool::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTLResourceViewPool::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-resourceViewCount` (protocol `MTLResourceViewPool`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -69419,6 +70666,26 @@ pub fn MTLResourceViewPool::on_label(
 ///|
 
 ///|
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTLTextureViewPool` configured with
+/// `MTLTextureViewPool::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLTextureViewPool::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLTextureViewPool {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLTextureViewPool"),
+  )
+  MTLTextureViewPool::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTLTextureViewPool::implement",
+    ),
+  )
+}
 
 ///|
 /// Binds a GPU address to a buffer binding slot.
@@ -69651,6 +70918,26 @@ pub fn MTL4ArgumentTable::label(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTL4ArgumentTable` configured with
+/// `MTL4ArgumentTable::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTL4ArgumentTable::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTL4ArgumentTable {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTL4ArgumentTable"),
+  )
+  MTL4ArgumentTable::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTL4ArgumentTable::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-setAddress:atIndex:` (protocol `MTL4ArgumentTable`) on the class `decl`
 /// declares; selector and `@encode` (`v@:QQ`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -69771,6 +71058,26 @@ pub fn MTL4BinaryFunction::function_type(
         @Objc2Runtime.sel_register(b"functionType"),
       ),
     ) : MTLFunctionType)
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTL4BinaryFunction` configured with
+/// `MTL4BinaryFunction::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTL4BinaryFunction::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTL4BinaryFunction {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTL4BinaryFunction"),
+  )
+  MTL4BinaryFunction::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTL4BinaryFunction::implement",
+    ),
+  )
 }
 
 ///|
@@ -69897,6 +71204,26 @@ pub fn MTL4CommandAllocator::reset(
   @Objc2Runtime.msg_send_void(
     self.as_object(),
     @Objc2Runtime.sel_register(b"reset"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTL4CommandAllocator` configured with
+/// `MTL4CommandAllocator::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTL4CommandAllocator::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTL4CommandAllocator {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTL4CommandAllocator"),
+  )
+  MTL4CommandAllocator::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTL4CommandAllocator::implement",
+    ),
   )
 }
 
@@ -71835,6 +73162,26 @@ pub fn MTL4ComputeCommandEncoder::write_timestamp_with_granularity(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTL4ComputeCommandEncoder` configured with
+/// `MTL4ComputeCommandEncoder::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTL4ComputeCommandEncoder::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTL4ComputeCommandEncoder {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTL4ComputeCommandEncoder"),
+  )
+  MTL4ComputeCommandEncoder::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTL4ComputeCommandEncoder::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-stages` (protocol `MTL4ComputeCommandEncoder`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -72368,6 +73715,28 @@ pub fn MTL4MachineLearningCommandEncoder::dispatch_network_with_intermediates_he
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTL4MachineLearningCommandEncoder` configured with
+/// `MTL4MachineLearningCommandEncoder::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTL4MachineLearningCommandEncoder::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTL4MachineLearningCommandEncoder {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "MTL4MachineLearningCommandEncoder",
+    ),
+  )
+  MTL4MachineLearningCommandEncoder::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTL4MachineLearningCommandEncoder::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-setPipelineState:` (protocol `MTL4MachineLearningCommandEncoder`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -72530,6 +73899,28 @@ pub fn MTL4MachineLearningPipelineState::intermediates_heap_size(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTL4MachineLearningPipelineState` configured with
+/// `MTL4MachineLearningPipelineState::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTL4MachineLearningPipelineState::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTL4MachineLearningPipelineState {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "MTL4MachineLearningPipelineState",
+    ),
+  )
+  MTL4MachineLearningPipelineState::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTL4MachineLearningPipelineState::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-label` (protocol `MTL4MachineLearningPipelineState`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -72666,6 +74057,28 @@ pub fn MTL4PipelineDataSetSerializer::serialize_as_pipelines_script_with(
   }
   @Objc2Runtime.check_nserror()
   @Objc2Runtime.nil_result(value)
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTL4PipelineDataSetSerializer` configured with
+/// `MTL4PipelineDataSetSerializer::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTL4PipelineDataSetSerializer::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTL4PipelineDataSetSerializer {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "MTL4PipelineDataSetSerializer",
+    ),
+  )
+  MTL4PipelineDataSetSerializer::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTL4PipelineDataSetSerializer::implement",
+    ),
+  )
 }
 
 ///|
@@ -72963,6 +74376,23 @@ pub fn MTL4Archive::new_binary_function_with_descriptor(
   }
   @Objc2Runtime.check_nserror()
   @Objc2Runtime.nil_result(value)
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTL4Archive` configured with
+/// `MTL4Archive::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTL4Archive::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTL4Archive {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTL4Archive"),
+  )
+  MTL4Archive::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MTL4Archive::implement"),
+  )
 }
 
 ///|

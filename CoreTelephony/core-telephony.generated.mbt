@@ -1787,6 +1787,26 @@ pub fn CTQuickSwitchManagerDelegate::quick_switch_manager(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `CTQuickSwitchManagerDelegate` configured with
+/// `CTQuickSwitchManagerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CTQuickSwitchManagerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CTQuickSwitchManagerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CTQuickSwitchManagerDelegate"),
+  )
+  CTQuickSwitchManagerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CTQuickSwitchManagerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-quickSwitchManager:didChangeToState:` (protocol `CTQuickSwitchManagerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -1824,6 +1844,26 @@ pub fn CTSubscriberDelegate::subscriber_token_refreshed(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `CTSubscriberDelegate` configured with
+/// `CTSubscriberDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CTSubscriberDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CTSubscriberDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CTSubscriberDelegate"),
+  )
+  CTSubscriberDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CTSubscriberDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-subscriberTokenRefreshed:` (protocol `CTSubscriberDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -1852,6 +1892,28 @@ pub fn[S : @Foundation.ToNSString] CTTelephonyNetworkInfoDelegate::data_service_
     self.as_object(),
     @Objc2Runtime.sel_register(b"dataServiceIdentifierDidChange:"),
     identifier.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `CTTelephonyNetworkInfoDelegate` configured with
+/// `CTTelephonyNetworkInfoDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CTTelephonyNetworkInfoDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CTTelephonyNetworkInfoDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "CTTelephonyNetworkInfoDelegate",
+    ),
+  )
+  CTTelephonyNetworkInfoDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CTTelephonyNetworkInfoDelegate::implement",
+    ),
   )
 }
 

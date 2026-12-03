@@ -1373,6 +1373,26 @@ pub fn OSLogEntryFromProcess::thread_identifier(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `OSLogEntryFromProcess` configured with
+/// `OSLogEntryFromProcess::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn OSLogEntryFromProcess::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> OSLogEntryFromProcess {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("OSLogEntryFromProcess"),
+  )
+  OSLogEntryFromProcess::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "OSLogEntryFromProcess::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-activityIdentifier` (protocol `OSLogEntryFromProcess`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -1524,6 +1544,26 @@ pub fn OSLogEntryWithPayload::subsystem(self : OSLogEntryWithPayload) -> String 
     @Objc2Runtime.sel_register(b"subsystem"),
     @Objc2Runtime.Other,
     "OSLogEntryWithPayload::subsystem",
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `OSLogEntryWithPayload` configured with
+/// `OSLogEntryWithPayload::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn OSLogEntryWithPayload::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> OSLogEntryWithPayload {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("OSLogEntryWithPayload"),
+  )
+  OSLogEntryWithPayload::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "OSLogEntryWithPayload::implement",
+    ),
   )
 }
 

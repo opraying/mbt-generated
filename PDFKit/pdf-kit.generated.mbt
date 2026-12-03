@@ -3932,6 +3932,26 @@ pub fn PDFDocumentDelegate::class_for_annotation_class(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `PDFDocumentDelegate` configured with
+/// `PDFDocumentDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn PDFDocumentDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> PDFDocumentDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("PDFDocumentDelegate"),
+  )
+  PDFDocumentDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "PDFDocumentDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-documentDidUnlock:` (protocol `PDFDocumentDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -4222,6 +4242,23 @@ pub fn PDFViewDelegate::pdf_view_parent_view_controller(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `PDFViewDelegate` configured with
+/// `PDFViewDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn PDFViewDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> PDFViewDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("PDFViewDelegate"),
+  )
+  PDFViewDelegate::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "PDFViewDelegate::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-PDFViewWillClickOnLink:withURL:` (protocol `PDFViewDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -4450,6 +4487,26 @@ pub fn PDFPageOverlayViewProvider::pdf_view_will_end_displaying_overlay_view(
     pdf_view.as_object(),
     overlay_view.as_object(),
     page.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `PDFPageOverlayViewProvider` configured with
+/// `PDFPageOverlayViewProvider::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn PDFPageOverlayViewProvider::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> PDFPageOverlayViewProvider {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("PDFPageOverlayViewProvider"),
+  )
+  PDFPageOverlayViewProvider::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "PDFPageOverlayViewProvider::implement",
+    ),
   )
 }
 

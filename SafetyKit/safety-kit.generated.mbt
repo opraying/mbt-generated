@@ -647,6 +647,26 @@ pub fn SACrashDetectionDelegate::crash_detection_manager(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `SACrashDetectionDelegate` configured with
+/// `SACrashDetectionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SACrashDetectionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SACrashDetectionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("SACrashDetectionDelegate"),
+  )
+  SACrashDetectionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "SACrashDetectionDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-crashDetectionManager:didDetectEvent:` (protocol `SACrashDetectionDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -693,6 +713,26 @@ pub fn SAEmergencyResponseDelegate::emergency_response_manager(
     ),
     emergency_response_manager.as_object(),
     @Objc2Runtime.enum_to_i64(voice_call_status),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `SAEmergencyResponseDelegate` configured with
+/// `SAEmergencyResponseDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SAEmergencyResponseDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SAEmergencyResponseDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("SAEmergencyResponseDelegate"),
+  )
+  SAEmergencyResponseDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "SAEmergencyResponseDelegate::implement",
+    ),
   )
 }
 

@@ -3461,6 +3461,26 @@ pub async fn SFSafariExtensionHandling::additional_request_headers_for_url_async
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `SFSafariExtensionHandling` configured with
+/// `SFSafariExtensionHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SFSafariExtensionHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SFSafariExtensionHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("SFSafariExtensionHandling"),
+  )
+  SFSafariExtensionHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "SFSafariExtensionHandling::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-messageReceivedWithName:fromPage:userInfo:` (protocol `SFSafariExtensionHandling`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -4020,6 +4040,28 @@ pub async fn SFAddToHomeScreenActivityItem::get_home_screen_web_app_info_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `SFAddToHomeScreenActivityItem` configured with
+/// `SFAddToHomeScreenActivityItem::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SFAddToHomeScreenActivityItem::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SFAddToHomeScreenActivityItem {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "SFAddToHomeScreenActivityItem",
+    ),
+  )
+  SFAddToHomeScreenActivityItem::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "SFAddToHomeScreenActivityItem::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-URL` (protocol `SFAddToHomeScreenActivityItem`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -4286,6 +4328,28 @@ pub fn SFSafariViewControllerDelegate::safari_view_controller_will_open_in_brows
     self.as_object(),
     @Objc2Runtime.sel_register(b"safariViewControllerWillOpenInBrowser:"),
     controller.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `SFSafariViewControllerDelegate` configured with
+/// `SFSafariViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SFSafariViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SFSafariViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "SFSafariViewControllerDelegate",
+    ),
+  )
+  SFSafariViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "SFSafariViewControllerDelegate::implement",
+    ),
   )
 }
 

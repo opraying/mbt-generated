@@ -3075,6 +3075,26 @@ pub fn MEFormatReaderExtension::format_reader_with_byte_source(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MEFormatReaderExtension` configured with
+/// `MEFormatReaderExtension::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MEFormatReaderExtension::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MEFormatReaderExtension {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MEFormatReaderExtension"),
+  )
+  MEFormatReaderExtension::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MEFormatReaderExtension::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-formatReaderWithByteSource:options:error:` (protocol `MEFormatReaderExtension`) on the class `decl`
 /// declares; selector and `@encode` (`@@:@@^@`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -3390,6 +3410,23 @@ pub async fn MEFormatReader::parse_additional_fragments_async(
   )
   objc2_box.raise_if_thrown()
   objc2_box.wait_i64_error().reinterpret_as_uint64()
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MEFormatReader` configured with
+/// `MEFormatReader::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MEFormatReader::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MEFormatReader {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MEFormatReader"),
+  )
+  MEFormatReader::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MEFormatReader::implement"),
+  )
 }
 
 ///|
@@ -4049,6 +4086,23 @@ pub async fn METrackReader::load_metadata_async(
     None => None
     Some(o) => Some(@Foundation.NSArray::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `METrackReader` configured with
+/// `METrackReader::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn METrackReader::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> METrackReader {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("METrackReader"),
+  )
+  METrackReader::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "METrackReader::implement"),
+  )
 }
 
 ///|
@@ -5044,6 +5098,23 @@ pub async fn MESampleCursor::load_post_decode_processing_metadata_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MESampleCursor` configured with
+/// `MESampleCursor::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MESampleCursor::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MESampleCursor {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MESampleCursor"),
+  )
+  MESampleCursor::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MESampleCursor::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-currentSampleFormatDescription` (protocol `MESampleCursor`) on the class `decl`
 /// declares; selector and `@encode` (`^{opaqueCMFormatDescription=}@:`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -5390,6 +5461,26 @@ pub fn MEVideoDecoderExtension::video_decoder_with_codec_type(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MEVideoDecoderExtension` configured with
+/// `MEVideoDecoderExtension::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MEVideoDecoderExtension::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MEVideoDecoderExtension {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MEVideoDecoderExtension"),
+  )
+  MEVideoDecoderExtension::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MEVideoDecoderExtension::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-videoDecoderWithCodecType:videoFormatDescription:videoDecoderSpecifications:extensionDecoderPixelBufferManager:error:` (protocol `MEVideoDecoderExtension`) on the class `decl`
 /// declares; selector and `@encode` (`@@:I^{opaqueCMFormatDescription=}@@^@`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -5699,6 +5790,23 @@ pub fn MEVideoDecoder::can_accept_format_description(
   mevideodecoder_canAcceptFormatDescription_(
     self.as_object(),
     format_description,
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MEVideoDecoder` configured with
+/// `MEVideoDecoder::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MEVideoDecoder::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MEVideoDecoder {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MEVideoDecoder"),
+  )
+  MEVideoDecoder::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MEVideoDecoder::implement"),
   )
 }
 
@@ -6025,6 +6133,26 @@ pub fn MERAWProcessorExtension::processor_with_format_description(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MERAWProcessorExtension` configured with
+/// `MERAWProcessorExtension::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MERAWProcessorExtension::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MERAWProcessorExtension {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MERAWProcessorExtension"),
+  )
+  MERAWProcessorExtension::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MERAWProcessorExtension::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-processorWithFormatDescription:extensionPixelBufferManager:error:` (protocol `MERAWProcessorExtension`) on the class `decl`
 /// declares; selector and `@encode` (`@@:^{opaqueCMFormatDescription=}@^@`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -6265,6 +6393,23 @@ pub fn MERAWProcessor::process_frame_from_image_buffer_raw(
     self.as_object(),
     input_frame,
     completion_handler,
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MERAWProcessor` configured with
+/// `MERAWProcessor::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MERAWProcessor::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MERAWProcessor {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MERAWProcessor"),
+  )
+  MERAWProcessor::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MERAWProcessor::implement"),
   )
 }
 

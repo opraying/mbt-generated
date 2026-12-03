@@ -2344,6 +2344,23 @@ pub fn GLKNamedEffect::prepare_to_draw(self : GLKNamedEffect) -> Unit {
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `GLKNamedEffect` configured with
+/// `GLKNamedEffect::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GLKNamedEffect::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GLKNamedEffect {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("GLKNamedEffect"),
+  )
+  GLKNamedEffect::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "GLKNamedEffect::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-prepareToDraw` (protocol `GLKNamedEffect`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -2374,6 +2391,23 @@ pub fn GLKViewDelegate::glk_view(
     rect.origin.y,
     rect.size.width,
     rect.size.height,
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `GLKViewDelegate` configured with
+/// `GLKViewDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GLKViewDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GLKViewDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("GLKViewDelegate"),
+  )
+  GLKViewDelegate::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "GLKViewDelegate::implement"),
   )
 }
 
@@ -2427,6 +2461,26 @@ pub fn GLKViewControllerDelegate::glk_view_controller(
     @Objc2Runtime.sel_register(b"glkViewController:willPause:"),
     controller.as_object(),
     pause,
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `GLKViewControllerDelegate` configured with
+/// `GLKViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GLKViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GLKViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("GLKViewControllerDelegate"),
+  )
+  GLKViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "GLKViewControllerDelegate::implement",
+    ),
   )
 }
 

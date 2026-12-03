@@ -2954,6 +2954,28 @@ pub async fn UNUserNotificationCenterDelegate::user_notification_center_did_rece
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UNUserNotificationCenterDelegate` configured with
+/// `UNUserNotificationCenterDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UNUserNotificationCenterDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UNUserNotificationCenterDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UNUserNotificationCenterDelegate",
+    ),
+  )
+  UNUserNotificationCenterDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UNUserNotificationCenterDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-userNotificationCenter:willPresentNotification:withCompletionHandler:` (protocol `UNUserNotificationCenterDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).

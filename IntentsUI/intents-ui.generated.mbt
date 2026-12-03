@@ -1239,6 +1239,28 @@ pub fn INUIAddVoiceShortcutButtonDelegate::present_edit_voice_shortcut_view_cont
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `INUIAddVoiceShortcutButtonDelegate` configured with
+/// `INUIAddVoiceShortcutButtonDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INUIAddVoiceShortcutButtonDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INUIAddVoiceShortcutButtonDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INUIAddVoiceShortcutButtonDelegate",
+    ),
+  )
+  INUIAddVoiceShortcutButtonDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INUIAddVoiceShortcutButtonDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-presentAddVoiceShortcutViewController:forAddVoiceShortcutButton:` (protocol `INUIAddVoiceShortcutButtonDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -1344,6 +1366,28 @@ pub fn INUIAddVoiceShortcutViewControllerDelegate::add_voice_shortcut_view_contr
     self.as_object(),
     @Objc2Runtime.sel_register(b"addVoiceShortcutViewControllerDidCancel:"),
     controller.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `INUIAddVoiceShortcutViewControllerDelegate` configured with
+/// `INUIAddVoiceShortcutViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INUIAddVoiceShortcutViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INUIAddVoiceShortcutViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INUIAddVoiceShortcutViewControllerDelegate",
+    ),
+  )
+  INUIAddVoiceShortcutViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INUIAddVoiceShortcutViewControllerDelegate::implement",
+    ),
   )
 }
 
@@ -1469,6 +1513,28 @@ pub fn INUIEditVoiceShortcutViewControllerDelegate::edit_voice_shortcut_view_con
     self.as_object(),
     @Objc2Runtime.sel_register(b"editVoiceShortcutViewControllerDidCancel:"),
     controller.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `INUIEditVoiceShortcutViewControllerDelegate` configured with
+/// `INUIEditVoiceShortcutViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INUIEditVoiceShortcutViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INUIEditVoiceShortcutViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INUIEditVoiceShortcutViewControllerDelegate",
+    ),
+  )
+  INUIEditVoiceShortcutViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INUIEditVoiceShortcutViewControllerDelegate::implement",
+    ),
   )
 }
 
@@ -1686,6 +1752,26 @@ pub fn INUIHostedViewControlling::configure_view_for_parameters_raw(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `INUIHostedViewControlling` configured with
+/// `INUIHostedViewControlling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INUIHostedViewControlling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INUIHostedViewControlling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("INUIHostedViewControlling"),
+  )
+  INUIHostedViewControlling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INUIHostedViewControlling::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-configureWithInteraction:context:completion:` (protocol `INUIHostedViewControlling`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@Q@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -1788,6 +1874,26 @@ pub fn INUIHostedViewSiriProviding::displays_payment_transaction(
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
     @Objc2Runtime.sel_register(b"displaysPaymentTransaction"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `INUIHostedViewSiriProviding` configured with
+/// `INUIHostedViewSiriProviding::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INUIHostedViewSiriProviding::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INUIHostedViewSiriProviding {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("INUIHostedViewSiriProviding"),
+  )
+  INUIHostedViewSiriProviding::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INUIHostedViewSiriProviding::implement",
+    ),
   )
 }
 

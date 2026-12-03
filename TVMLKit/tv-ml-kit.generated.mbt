@@ -3013,6 +3013,26 @@ pub fn TVPlaybackEventMarshaling::process_return_js_value(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `TVPlaybackEventMarshaling` configured with
+/// `TVPlaybackEventMarshaling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn TVPlaybackEventMarshaling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> TVPlaybackEventMarshaling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("TVPlaybackEventMarshaling"),
+  )
+  TVPlaybackEventMarshaling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "TVPlaybackEventMarshaling::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-properties` (protocol `TVPlaybackEventMarshaling`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -3154,6 +3174,28 @@ pub fn TVApplicationControllerDelegate::player_for_app_controller(
     None => None
     Some(o) => Some(TVPlayer::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `TVApplicationControllerDelegate` configured with
+/// `TVApplicationControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn TVApplicationControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> TVApplicationControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "TVApplicationControllerDelegate",
+    ),
+  )
+  TVApplicationControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "TVApplicationControllerDelegate::implement",
+    ),
+  )
 }
 
 ///|
@@ -3383,6 +3425,28 @@ pub fn[S : @Foundation.ToNSString] TVDocumentViewControllerDelegate::document_vi
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `TVDocumentViewControllerDelegate` configured with
+/// `TVDocumentViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn TVDocumentViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> TVDocumentViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "TVDocumentViewControllerDelegate",
+    ),
+  )
+  TVDocumentViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "TVDocumentViewControllerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-documentViewControllerWillUpdate:` (protocol `TVDocumentViewControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -3553,6 +3617,28 @@ pub fn TVBrowserViewControllerDataSource::browser_view_controller(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `TVBrowserViewControllerDataSource` configured with
+/// `TVBrowserViewControllerDataSource::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn TVBrowserViewControllerDataSource::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> TVBrowserViewControllerDataSource {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "TVBrowserViewControllerDataSource",
+    ),
+  )
+  TVBrowserViewControllerDataSource::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "TVBrowserViewControllerDataSource::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-browserViewController:documentViewControllerForElement:` (protocol `TVBrowserViewControllerDataSource`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -3612,6 +3698,28 @@ pub fn TVBrowserViewControllerDelegate::browser_view_controller_did_center_on_vi
     @Objc2Runtime.sel_register(b"browserViewController:didCenterOnViewElement:"),
     browser_view_controller.as_object(),
     view_element.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `TVBrowserViewControllerDelegate` configured with
+/// `TVBrowserViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn TVBrowserViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> TVBrowserViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "TVBrowserViewControllerDelegate",
+    ),
+  )
+  TVBrowserViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "TVBrowserViewControllerDelegate::implement",
+    ),
   )
 }
 
@@ -3813,6 +3921,26 @@ pub fn TVInterfaceCreating::player_view_controller_for_player(
     None => None
     Some(o) => Some(@UIKit.UIViewController::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `TVInterfaceCreating` configured with
+/// `TVInterfaceCreating::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn TVInterfaceCreating::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> TVInterfaceCreating {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("TVInterfaceCreating"),
+  )
+  TVInterfaceCreating::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "TVInterfaceCreating::implement",
+    ),
+  )
 }
 
 ///|

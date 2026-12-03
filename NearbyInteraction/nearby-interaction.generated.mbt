@@ -1513,6 +1513,26 @@ pub fn NIDeviceCapability::supports_bluetooth_channel_sounding(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NIDeviceCapability` configured with
+/// `NIDeviceCapability::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NIDeviceCapability::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NIDeviceCapability {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NIDeviceCapability"),
+  )
+  NIDeviceCapability::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NIDeviceCapability::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-supportsPreciseDistanceMeasurement` (protocol `NIDeviceCapability`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -1851,6 +1871,26 @@ pub fn NISessionDelegate::session_did_start_running(
     self.as_object(),
     @Objc2Runtime.sel_register(b"sessionDidStartRunning:"),
     session.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NISessionDelegate` configured with
+/// `NISessionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NISessionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NISessionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NISessionDelegate"),
+  )
+  NISessionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NISessionDelegate::implement",
+    ),
   )
 }
 

@@ -14463,6 +14463,28 @@ pub fn ASWebAuthenticationPresentationContextProviding::presentation_anchor_for_
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `ASWebAuthenticationPresentationContextProviding` configured with
+/// `ASWebAuthenticationPresentationContextProviding::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn ASWebAuthenticationPresentationContextProviding::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> ASWebAuthenticationPresentationContextProviding {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "ASWebAuthenticationPresentationContextProviding",
+    ),
+  )
+  ASWebAuthenticationPresentationContextProviding::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "ASWebAuthenticationPresentationContextProviding::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-presentationAnchorForWebAuthenticationSession:` (protocol `ASWebAuthenticationPresentationContextProviding`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -14517,6 +14539,28 @@ pub fn ASWebAuthenticationSessionRequestDelegate::authentication_session_request
     ),
     authentication_session_request.as_object(),
     error.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `ASWebAuthenticationSessionRequestDelegate` configured with
+/// `ASWebAuthenticationSessionRequestDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn ASWebAuthenticationSessionRequestDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> ASWebAuthenticationSessionRequestDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "ASWebAuthenticationSessionRequestDelegate",
+    ),
+  )
+  ASWebAuthenticationSessionRequestDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "ASWebAuthenticationSessionRequestDelegate::implement",
+    ),
   )
 }
 
@@ -14614,6 +14658,28 @@ pub fn ASWebAuthenticationSessionWebBrowserSessionHandling::cancel_web_authentic
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `ASWebAuthenticationSessionWebBrowserSessionHandling` configured with
+/// `ASWebAuthenticationSessionWebBrowserSessionHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn ASWebAuthenticationSessionWebBrowserSessionHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> ASWebAuthenticationSessionWebBrowserSessionHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "ASWebAuthenticationSessionWebBrowserSessionHandling",
+    ),
+  )
+  ASWebAuthenticationSessionWebBrowserSessionHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "ASWebAuthenticationSessionWebBrowserSessionHandling::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-beginHandlingWebAuthenticationSessionRequest:` (protocol `ASWebAuthenticationSessionWebBrowserSessionHandling`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -14668,6 +14734,26 @@ pub fn ASAuthorizationCredential::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"ASAuthorizationCredential"),
     @Objc2Runtime.sel_register(b"supportsSecureCoding"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `ASAuthorizationCredential` configured with
+/// `ASAuthorizationCredential::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn ASAuthorizationCredential::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> ASAuthorizationCredential {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("ASAuthorizationCredential"),
+  )
+  ASAuthorizationCredential::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "ASAuthorizationCredential::implement",
+    ),
   )
 }
 
@@ -14752,6 +14838,26 @@ pub fn ASCredentialIdentity::set_rank(
     self.as_object(),
     @Objc2Runtime.sel_register(b"setRank:"),
     value,
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `ASCredentialIdentity` configured with
+/// `ASCredentialIdentity::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn ASCredentialIdentity::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> ASCredentialIdentity {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("ASCredentialIdentity"),
+  )
+  ASCredentialIdentity::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "ASCredentialIdentity::implement",
+    ),
   )
 }
 
@@ -14901,6 +15007,28 @@ pub fn[S : @Foundation.ToNSString] ASAuthorizationControllerDelegate::authorizat
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `ASAuthorizationControllerDelegate` configured with
+/// `ASAuthorizationControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn ASAuthorizationControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> ASAuthorizationControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "ASAuthorizationControllerDelegate",
+    ),
+  )
+  ASAuthorizationControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "ASAuthorizationControllerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-authorizationController:didCompleteWithAuthorization:` (protocol `ASAuthorizationControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -15023,6 +15151,28 @@ pub fn ASAuthorizationControllerPresentationContextProviding::presentation_ancho
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `ASAuthorizationControllerPresentationContextProviding` configured with
+/// `ASAuthorizationControllerPresentationContextProviding::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn ASAuthorizationControllerPresentationContextProviding::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> ASAuthorizationControllerPresentationContextProviding {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "ASAuthorizationControllerPresentationContextProviding",
+    ),
+  )
+  ASAuthorizationControllerPresentationContextProviding::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "ASAuthorizationControllerPresentationContextProviding::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-presentationAnchorForAuthorizationController:` (protocol `ASAuthorizationControllerPresentationContextProviding`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -15073,6 +15223,28 @@ pub fn ASAuthorizationProviderExtensionAuthorizationRequestHandler::cancel_autho
     self.as_object(),
     @Objc2Runtime.sel_register(b"cancelAuthorizationWithRequest:"),
     request.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `ASAuthorizationProviderExtensionAuthorizationRequestHandler` configured with
+/// `ASAuthorizationProviderExtensionAuthorizationRequestHandler::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn ASAuthorizationProviderExtensionAuthorizationRequestHandler::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> ASAuthorizationProviderExtensionAuthorizationRequestHandler {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "ASAuthorizationProviderExtensionAuthorizationRequestHandler",
+    ),
+  )
+  ASAuthorizationProviderExtensionAuthorizationRequestHandler::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "ASAuthorizationProviderExtensionAuthorizationRequestHandler::implement",
+    ),
   )
 }
 
@@ -15349,6 +15521,28 @@ pub fn ASAuthorizationPublicKeyCredentialRegistrationRequest::supports_secure_co
       b"ASAuthorizationPublicKeyCredentialRegistrationRequest",
     ),
     @Objc2Runtime.sel_register(b"supportsSecureCoding"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `ASAuthorizationPublicKeyCredentialRegistrationRequest` configured with
+/// `ASAuthorizationPublicKeyCredentialRegistrationRequest::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn ASAuthorizationPublicKeyCredentialRegistrationRequest::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> ASAuthorizationPublicKeyCredentialRegistrationRequest {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "ASAuthorizationPublicKeyCredentialRegistrationRequest",
+    ),
+  )
+  ASAuthorizationPublicKeyCredentialRegistrationRequest::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "ASAuthorizationPublicKeyCredentialRegistrationRequest::implement",
+    ),
   )
 }
 
@@ -15721,6 +15915,26 @@ pub fn ASCredentialRequest::supports_secure_coding() -> Bool {
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `ASCredentialRequest` configured with
+/// `ASCredentialRequest::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn ASCredentialRequest::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> ASCredentialRequest {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("ASCredentialRequest"),
+  )
+  ASCredentialRequest::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "ASCredentialRequest::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-type` (protocol `ASCredentialRequest`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -15798,6 +16012,28 @@ pub fn ASAccountAuthenticationModificationControllerDelegate::account_authentica
     controller.as_object(),
     request.as_object(),
     error.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `ASAccountAuthenticationModificationControllerDelegate` configured with
+/// `ASAccountAuthenticationModificationControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn ASAccountAuthenticationModificationControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> ASAccountAuthenticationModificationControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "ASAccountAuthenticationModificationControllerDelegate",
+    ),
+  )
+  ASAccountAuthenticationModificationControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "ASAccountAuthenticationModificationControllerDelegate::implement",
+    ),
   )
 }
 
@@ -15896,6 +16132,28 @@ pub fn ASAccountAuthenticationModificationControllerPresentationContextProviding
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `ASAccountAuthenticationModificationControllerPresentationContextProviding` configured with
+/// `ASAccountAuthenticationModificationControllerPresentationContextProviding::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn ASAccountAuthenticationModificationControllerPresentationContextProviding::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> ASAccountAuthenticationModificationControllerPresentationContextProviding {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "ASAccountAuthenticationModificationControllerPresentationContextProviding",
+    ),
+  )
+  ASAccountAuthenticationModificationControllerPresentationContextProviding::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "ASAccountAuthenticationModificationControllerPresentationContextProviding::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-presentationAnchorForAccountAuthenticationModificationController:` (protocol `ASAccountAuthenticationModificationControllerPresentationContextProviding`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -15969,6 +16227,26 @@ pub fn ASPublicKeyCredential::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"ASPublicKeyCredential"),
     @Objc2Runtime.sel_register(b"supportsSecureCoding"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `ASPublicKeyCredential` configured with
+/// `ASPublicKeyCredential::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn ASPublicKeyCredential::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> ASPublicKeyCredential {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("ASPublicKeyCredential"),
+  )
+  ASPublicKeyCredential::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "ASPublicKeyCredential::implement",
+    ),
   )
 }
 
@@ -16069,6 +16347,28 @@ pub fn ASAuthorizationPublicKeyCredentialAssertion::supports_secure_coding() -> 
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"ASAuthorizationPublicKeyCredentialAssertion"),
     @Objc2Runtime.sel_register(b"supportsSecureCoding"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `ASAuthorizationPublicKeyCredentialAssertion` configured with
+/// `ASAuthorizationPublicKeyCredentialAssertion::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn ASAuthorizationPublicKeyCredentialAssertion::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> ASAuthorizationPublicKeyCredentialAssertion {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "ASAuthorizationPublicKeyCredentialAssertion",
+    ),
+  )
+  ASAuthorizationPublicKeyCredentialAssertion::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "ASAuthorizationPublicKeyCredentialAssertion::implement",
+    ),
   )
 }
 
@@ -16180,6 +16480,28 @@ pub fn ASAuthorizationPublicKeyCredentialDescriptor::supports_secure_coding() ->
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"ASAuthorizationPublicKeyCredentialDescriptor"),
     @Objc2Runtime.sel_register(b"supportsSecureCoding"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `ASAuthorizationPublicKeyCredentialDescriptor` configured with
+/// `ASAuthorizationPublicKeyCredentialDescriptor::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn ASAuthorizationPublicKeyCredentialDescriptor::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> ASAuthorizationPublicKeyCredentialDescriptor {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "ASAuthorizationPublicKeyCredentialDescriptor",
+    ),
+  )
+  ASAuthorizationPublicKeyCredentialDescriptor::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "ASAuthorizationPublicKeyCredentialDescriptor::implement",
+    ),
   )
 }
 
@@ -16368,6 +16690,28 @@ pub fn ASAuthorizationPublicKeyCredentialAssertionRequest::supports_secure_codin
       b"ASAuthorizationPublicKeyCredentialAssertionRequest",
     ),
     @Objc2Runtime.sel_register(b"supportsSecureCoding"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `ASAuthorizationPublicKeyCredentialAssertionRequest` configured with
+/// `ASAuthorizationPublicKeyCredentialAssertionRequest::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn ASAuthorizationPublicKeyCredentialAssertionRequest::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> ASAuthorizationPublicKeyCredentialAssertionRequest {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "ASAuthorizationPublicKeyCredentialAssertionRequest",
+    ),
+  )
+  ASAuthorizationPublicKeyCredentialAssertionRequest::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "ASAuthorizationPublicKeyCredentialAssertionRequest::implement",
+    ),
   )
 }
 
@@ -16596,6 +16940,28 @@ pub fn ASAuthorizationWebBrowserExternallyAuthenticatableRequest::set_authentica
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `ASAuthorizationWebBrowserExternallyAuthenticatableRequest` configured with
+/// `ASAuthorizationWebBrowserExternallyAuthenticatableRequest::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn ASAuthorizationWebBrowserExternallyAuthenticatableRequest::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> ASAuthorizationWebBrowserExternallyAuthenticatableRequest {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "ASAuthorizationWebBrowserExternallyAuthenticatableRequest",
+    ),
+  )
+  ASAuthorizationWebBrowserExternallyAuthenticatableRequest::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "ASAuthorizationWebBrowserExternallyAuthenticatableRequest::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-authenticatedContext` (protocol `ASAuthorizationWebBrowserExternallyAuthenticatableRequest`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -16698,6 +17064,28 @@ pub fn ASAuthorizationWebBrowserPlatformPublicKeyCredentialAssertionRequest::set
     self.as_object(),
     @Objc2Runtime.sel_register(b"setShouldShowHybridTransport:"),
     value,
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `ASAuthorizationWebBrowserPlatformPublicKeyCredentialAssertionRequest` configured with
+/// `ASAuthorizationWebBrowserPlatformPublicKeyCredentialAssertionRequest::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn ASAuthorizationWebBrowserPlatformPublicKeyCredentialAssertionRequest::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> ASAuthorizationWebBrowserPlatformPublicKeyCredentialAssertionRequest {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "ASAuthorizationWebBrowserPlatformPublicKeyCredentialAssertionRequest",
+    ),
+  )
+  ASAuthorizationWebBrowserPlatformPublicKeyCredentialAssertionRequest::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "ASAuthorizationWebBrowserPlatformPublicKeyCredentialAssertionRequest::implement",
+    ),
   )
 }
 
@@ -16875,6 +17263,28 @@ pub fn ASAuthorizationWebBrowserPlatformPublicKeyCredentialRegistrationRequest::
     self.as_object(),
     @Objc2Runtime.sel_register(b"setShouldShowHybridTransport:"),
     value,
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `ASAuthorizationWebBrowserPlatformPublicKeyCredentialRegistrationRequest` configured with
+/// `ASAuthorizationWebBrowserPlatformPublicKeyCredentialRegistrationRequest::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn ASAuthorizationWebBrowserPlatformPublicKeyCredentialRegistrationRequest::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> ASAuthorizationWebBrowserPlatformPublicKeyCredentialRegistrationRequest {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "ASAuthorizationWebBrowserPlatformPublicKeyCredentialRegistrationRequest",
+    ),
+  )
+  ASAuthorizationWebBrowserPlatformPublicKeyCredentialRegistrationRequest::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "ASAuthorizationWebBrowserPlatformPublicKeyCredentialRegistrationRequest::implement",
+    ),
   )
 }
 
@@ -17107,6 +17517,28 @@ pub fn ASAuthorizationWebBrowserPlatformPublicKeyCredentialProvider::create_cred
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `ASAuthorizationWebBrowserPlatformPublicKeyCredentialProvider` configured with
+/// `ASAuthorizationWebBrowserPlatformPublicKeyCredentialProvider::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn ASAuthorizationWebBrowserPlatformPublicKeyCredentialProvider::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> ASAuthorizationWebBrowserPlatformPublicKeyCredentialProvider {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "ASAuthorizationWebBrowserPlatformPublicKeyCredentialProvider",
+    ),
+  )
+  ASAuthorizationWebBrowserPlatformPublicKeyCredentialProvider::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "ASAuthorizationWebBrowserPlatformPublicKeyCredentialProvider::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-createCredentialRegistrationRequestWithClientData:name:userID:` (protocol `ASAuthorizationWebBrowserPlatformPublicKeyCredentialProvider`) on the class `decl`
 /// declares; selector and `@encode` (`@@:@@@`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -17251,6 +17683,28 @@ pub fn ASAuthorizationPublicKeyCredentialRegistration::supports_secure_coding() 
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `ASAuthorizationPublicKeyCredentialRegistration` configured with
+/// `ASAuthorizationPublicKeyCredentialRegistration::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn ASAuthorizationPublicKeyCredentialRegistration::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> ASAuthorizationPublicKeyCredentialRegistration {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "ASAuthorizationPublicKeyCredentialRegistration",
+    ),
+  )
+  ASAuthorizationPublicKeyCredentialRegistration::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "ASAuthorizationPublicKeyCredentialRegistration::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-rawAttestationObject` (protocol `ASAuthorizationPublicKeyCredentialRegistration`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -17291,6 +17745,28 @@ pub fn ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialAssertionRequest::
     None => None
     Some(o) => Some(ASPublicKeyCredentialClientData::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialAssertionRequest` configured with
+/// `ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialAssertionRequest::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialAssertionRequest::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialAssertionRequest {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialAssertionRequest",
+    ),
+  )
+  ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialAssertionRequest::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialAssertionRequest::implement",
+    ),
+  )
 }
 
 ///|
@@ -17376,6 +17852,28 @@ pub fn ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialProvider::create_c
         @Objc2Runtime.Other,
       ),
       "ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialProvider::createCredentialAssertionRequestWithClientData:",
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialProvider` configured with
+/// `ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialProvider::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialProvider::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialProvider {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialProvider",
+    ),
+  )
+  ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialProvider::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialProvider::implement",
     ),
   )
 }
@@ -17475,6 +17973,28 @@ pub fn ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialRegistrationReques
     None => None
     Some(o) => Some(ASPublicKeyCredentialClientData::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialRegistrationRequest` configured with
+/// `ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialRegistrationRequest::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialRegistrationRequest::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialRegistrationRequest {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialRegistrationRequest",
+    ),
+  )
+  ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialRegistrationRequest::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialRegistrationRequest::implement",
+    ),
+  )
 }
 
 ///|
@@ -18062,6 +18582,28 @@ pub async fn ASAuthorizationProviderExtensionRegistrationHandler::profile_pictur
     None => None
     Some(o) => Some(@Foundation.NSData::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `ASAuthorizationProviderExtensionRegistrationHandler` configured with
+/// `ASAuthorizationProviderExtensionRegistrationHandler::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn ASAuthorizationProviderExtensionRegistrationHandler::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> ASAuthorizationProviderExtensionRegistrationHandler {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "ASAuthorizationProviderExtensionRegistrationHandler",
+    ),
+  )
+  ASAuthorizationProviderExtensionRegistrationHandler::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "ASAuthorizationProviderExtensionRegistrationHandler::implement",
+    ),
+  )
 }
 
 ///|

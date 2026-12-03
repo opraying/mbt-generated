@@ -41713,6 +41713,28 @@ pub async fn AVAsynchronousKeyValueLoading::load_values_asynchronously_for_keys_
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `AVAsynchronousKeyValueLoading` configured with
+/// `AVAsynchronousKeyValueLoading::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVAsynchronousKeyValueLoading::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVAsynchronousKeyValueLoading {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVAsynchronousKeyValueLoading",
+    ),
+  )
+  AVAsynchronousKeyValueLoading::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVAsynchronousKeyValueLoading::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-loadValuesAsynchronouslyForKeys:completionHandler:` (protocol `AVAsynchronousKeyValueLoading`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -41948,6 +41970,26 @@ pub fn AVContentKeySessionDelegate::content_key_session_did_provide_content_key_
         None => None
         Some(v) => Some(v.as_object())
       },
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `AVContentKeySessionDelegate` configured with
+/// `AVContentKeySessionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVContentKeySessionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVContentKeySessionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("AVContentKeySessionDelegate"),
+  )
+  AVContentKeySessionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVContentKeySessionDelegate::implement",
     ),
   )
 }
@@ -42328,6 +42370,26 @@ pub fn AVContentKeyRecipient::may_require_content_keys_for_media_data_processing
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `AVContentKeyRecipient` configured with
+/// `AVContentKeyRecipient::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVContentKeyRecipient::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVContentKeyRecipient {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("AVContentKeyRecipient"),
+  )
+  AVContentKeyRecipient::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVContentKeyRecipient::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-contentKeySession:didProvideContentKey:` (protocol `AVContentKeyRecipient`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -42381,6 +42443,26 @@ pub fn AVFragmentMinding::is_associated_with_fragment_minder(
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
     @Objc2Runtime.sel_register(b"isAssociatedWithFragmentMinder"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `AVFragmentMinding` configured with
+/// `AVFragmentMinding::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVFragmentMinding::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVFragmentMinding {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("AVFragmentMinding"),
+  )
+  AVFragmentMinding::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVFragmentMinding::implement",
+    ),
   )
 }
 
@@ -42627,6 +42709,26 @@ pub fn AVVideoCompositing::preroll_for_rendering_using_hint(
     self.as_object(),
     @Objc2Runtime.sel_register(b"prerollForRenderingUsingHint:"),
     render_hint.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `AVVideoCompositing` configured with
+/// `AVVideoCompositing::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVVideoCompositing::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVVideoCompositing {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("AVVideoCompositing"),
+  )
+  AVVideoCompositing::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVVideoCompositing::implement",
+    ),
   )
 }
 
@@ -42968,6 +43070,28 @@ pub fn AVVideoCompositionValidationHandling::video_composition_should_continue_v
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `AVVideoCompositionValidationHandling` configured with
+/// `AVVideoCompositionValidationHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVVideoCompositionValidationHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVVideoCompositionValidationHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVVideoCompositionValidationHandling",
+    ),
+  )
+  AVVideoCompositionValidationHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVVideoCompositionValidationHandling::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-videoComposition:shouldContinueValidatingAfterFindingInvalidValueForKey:` (protocol `AVVideoCompositionValidationHandling`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -43109,6 +43233,28 @@ pub fn AVAssetReaderCaptionValidationHandling::caption_adaptor(
     adaptor.as_object(),
     caption.as_object(),
     syntax_elements.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `AVAssetReaderCaptionValidationHandling` configured with
+/// `AVAssetReaderCaptionValidationHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVAssetReaderCaptionValidationHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVAssetReaderCaptionValidationHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVAssetReaderCaptionValidationHandling",
+    ),
+  )
+  AVAssetReaderCaptionValidationHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVAssetReaderCaptionValidationHandling::implement",
+    ),
   )
 }
 
@@ -43286,6 +43432,28 @@ pub fn AVAssetResourceLoaderDelegate::resource_loader_did_cancel_authentication_
     ),
     resource_loader.as_object(),
     authentication_challenge.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `AVAssetResourceLoaderDelegate` configured with
+/// `AVAssetResourceLoaderDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVAssetResourceLoaderDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVAssetResourceLoaderDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVAssetResourceLoaderDelegate",
+    ),
+  )
+  AVAssetResourceLoaderDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVAssetResourceLoaderDelegate::implement",
+    ),
   )
 }
 
@@ -43543,6 +43711,26 @@ pub fn AVAssetWriterDelegate::asset_writer_did_output_segment_data_segment_type(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `AVAssetWriterDelegate` configured with
+/// `AVAssetWriterDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVAssetWriterDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVAssetWriterDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("AVAssetWriterDelegate"),
+  )
+  AVAssetWriterDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVAssetWriterDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-assetWriter:didOutputSegmentData:segmentType:segmentReport:` (protocol `AVAssetWriterDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@q@`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -43642,6 +43830,28 @@ pub fn AVMetricEventStreamSubscriber::publisher(
     @Objc2Runtime.sel_register(b"publisher:didReceiveEvent:"),
     publisher.as_object(),
     event.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `AVMetricEventStreamSubscriber` configured with
+/// `AVMetricEventStreamSubscriber::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVMetricEventStreamSubscriber::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVMetricEventStreamSubscriber {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVMetricEventStreamSubscriber",
+    ),
+  )
+  AVMetricEventStreamSubscriber::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVMetricEventStreamSubscriber::implement",
+    ),
   )
 }
 
@@ -44010,6 +44220,26 @@ pub fn AVAssetDownloadDelegate::url_session_asset_download_task_did_receive_metr
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `AVAssetDownloadDelegate` configured with
+/// `AVAssetDownloadDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVAssetDownloadDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVAssetDownloadDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("AVAssetDownloadDelegate"),
+  )
+  AVAssetDownloadDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVAssetDownloadDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-URLSession:assetDownloadTask:didFinishDownloadingToURL:` (protocol `AVAssetDownloadDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -44320,6 +44550,28 @@ pub fn AVPlayerPlaybackCoordinatorDelegate::playback_coordinator_interstitial_ti
     ),
   )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `AVPlayerPlaybackCoordinatorDelegate` configured with
+/// `AVPlayerPlaybackCoordinatorDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVPlayerPlaybackCoordinatorDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVPlayerPlaybackCoordinatorDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVPlayerPlaybackCoordinatorDelegate",
+    ),
+  )
+  AVPlayerPlaybackCoordinatorDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVPlayerPlaybackCoordinatorDelegate::implement",
+    ),
+  )
 }
 
 ///|
@@ -44673,6 +44925,28 @@ pub async fn AVPlaybackCoordinatorPlaybackControlDelegate::playback_coordinator_
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `AVPlaybackCoordinatorPlaybackControlDelegate` configured with
+/// `AVPlaybackCoordinatorPlaybackControlDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVPlaybackCoordinatorPlaybackControlDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVPlaybackCoordinatorPlaybackControlDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVPlaybackCoordinatorPlaybackControlDelegate",
+    ),
+  )
+  AVPlaybackCoordinatorPlaybackControlDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVPlaybackCoordinatorPlaybackControlDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-playbackCoordinator:didIssuePlayCommand:completionHandler:` (protocol `AVPlaybackCoordinatorPlaybackControlDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -44866,6 +45140,28 @@ pub fn AVPlayerItemMetadataCollectorPushDelegate::metadata_collector(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `AVPlayerItemMetadataCollectorPushDelegate` configured with
+/// `AVPlayerItemMetadataCollectorPushDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVPlayerItemMetadataCollectorPushDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVPlayerItemMetadataCollectorPushDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVPlayerItemMetadataCollectorPushDelegate",
+    ),
+  )
+  AVPlayerItemMetadataCollectorPushDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVPlayerItemMetadataCollectorPushDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-metadataCollector:didCollectDateRangeMetadataGroups:indexesOfNewGroups:indexesOfModifiedGroups:` (protocol `AVPlayerItemMetadataCollectorPushDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@@@`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -44937,6 +45233,28 @@ pub fn AVPlayerItemOutputPullDelegate::output_sequence_was_flushed(
     self.as_object(),
     @Objc2Runtime.sel_register(b"outputSequenceWasFlushed:"),
     output.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `AVPlayerItemOutputPullDelegate` configured with
+/// `AVPlayerItemOutputPullDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVPlayerItemOutputPullDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVPlayerItemOutputPullDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVPlayerItemOutputPullDelegate",
+    ),
+  )
+  AVPlayerItemOutputPullDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVPlayerItemOutputPullDelegate::implement",
+    ),
   )
 }
 
@@ -45041,6 +45359,28 @@ pub fn AVPlayerItemLegibleOutputPushDelegate::legible_output(
 }
 
 ///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `AVPlayerItemLegibleOutputPushDelegate` configured with
+/// `AVPlayerItemLegibleOutputPushDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVPlayerItemLegibleOutputPushDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVPlayerItemLegibleOutputPushDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVPlayerItemLegibleOutputPushDelegate",
+    ),
+  )
+  AVPlayerItemLegibleOutputPushDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVPlayerItemLegibleOutputPushDelegate::implement",
+    ),
+  )
+}
+
+///|
 /// A method invoked when the output is commencing a new sequence of media data.
 ///
 ///   This method is invoked after any seeking and change in playback direction. If you are maintaining any queued future media data, received previously, you may want to discard these after receiving this message.
@@ -45054,6 +45394,28 @@ pub fn AVPlayerItemOutputPushDelegate::output_sequence_was_flushed(
     self.as_object(),
     @Objc2Runtime.sel_register(b"outputSequenceWasFlushed:"),
     output.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `AVPlayerItemOutputPushDelegate` configured with
+/// `AVPlayerItemOutputPushDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVPlayerItemOutputPushDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVPlayerItemOutputPushDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVPlayerItemOutputPushDelegate",
+    ),
+  )
+  AVPlayerItemOutputPushDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVPlayerItemOutputPushDelegate::implement",
+    ),
   )
 }
 
@@ -45121,6 +45483,28 @@ pub fn AVPlayerItemMetadataOutputPushDelegate::metadata_output(
         None => None
         Some(v) => Some(v.as_object())
       },
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `AVPlayerItemMetadataOutputPushDelegate` configured with
+/// `AVPlayerItemMetadataOutputPushDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVPlayerItemMetadataOutputPushDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVPlayerItemMetadataOutputPushDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVPlayerItemMetadataOutputPushDelegate",
+    ),
+  )
+  AVPlayerItemMetadataOutputPushDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVPlayerItemMetadataOutputPushDelegate::implement",
     ),
   )
 }
@@ -45212,6 +45596,28 @@ pub fn AVPlayerItemRenderedLegibleOutputPushDelegate::rendered_legible_output(
 }
 
 ///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `AVPlayerItemRenderedLegibleOutputPushDelegate` configured with
+/// `AVPlayerItemRenderedLegibleOutputPushDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVPlayerItemRenderedLegibleOutputPushDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVPlayerItemRenderedLegibleOutputPushDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVPlayerItemRenderedLegibleOutputPushDelegate",
+    ),
+  )
+  AVPlayerItemRenderedLegibleOutputPushDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVPlayerItemRenderedLegibleOutputPushDelegate::implement",
+    ),
+  )
+}
+
+///|
 /// Invoked when the output becomes ready to deliver a sample buffer.
 ///
 /// Since: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
@@ -45255,6 +45661,28 @@ pub fn AVPlayerItemSampleBufferOutputDelegate::output_sequence_was_restarted(
     self.as_object(),
     @Objc2Runtime.sel_register(b"outputSequenceWasRestarted:"),
     output.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `AVPlayerItemSampleBufferOutputDelegate` configured with
+/// `AVPlayerItemSampleBufferOutputDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVPlayerItemSampleBufferOutputDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVPlayerItemSampleBufferOutputDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVPlayerItemSampleBufferOutputDelegate",
+    ),
+  )
+  AVPlayerItemSampleBufferOutputDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVPlayerItemSampleBufferOutputDelegate::implement",
+    ),
   )
 }
 
@@ -45467,6 +45895,28 @@ pub fn AVQueuedSampleBufferRendering::has_sufficient_media_data_for_reliable_pla
     self.as_object(),
     @Objc2Runtime.sel_register(
       b"hasSufficientMediaDataForReliablePlaybackStart",
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `AVQueuedSampleBufferRendering` configured with
+/// `AVQueuedSampleBufferRendering::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVQueuedSampleBufferRendering::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVQueuedSampleBufferRendering {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVQueuedSampleBufferRendering",
+    ),
+  )
+  AVQueuedSampleBufferRendering::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVQueuedSampleBufferRendering::implement",
     ),
   )
 }
@@ -45731,6 +46181,28 @@ pub fn AVCaptureSessionControlsDelegate::session_controls_did_become_inactive(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `AVCaptureSessionControlsDelegate` configured with
+/// `AVCaptureSessionControlsDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVCaptureSessionControlsDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVCaptureSessionControlsDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVCaptureSessionControlsDelegate",
+    ),
+  )
+  AVCaptureSessionControlsDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVCaptureSessionControlsDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-sessionControlsDidBecomeActive:` (protocol `AVCaptureSessionControlsDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -45871,6 +46343,28 @@ pub fn AVCaptureSessionDeferredStartDelegate::session_did_run_deferred_start(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `AVCaptureSessionDeferredStartDelegate` configured with
+/// `AVCaptureSessionDeferredStartDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVCaptureSessionDeferredStartDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVCaptureSessionDeferredStartDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVCaptureSessionDeferredStartDelegate",
+    ),
+  )
+  AVCaptureSessionDeferredStartDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVCaptureSessionDeferredStartDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-sessionWillRunDeferredStart:` (protocol `AVCaptureSessionDeferredStartDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -45952,6 +46446,28 @@ pub fn AVCaptureAudioDataOutputSampleBufferDelegate::capture_output(
     output.as_object(),
     sample_buffer,
     connection.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `AVCaptureAudioDataOutputSampleBufferDelegate` configured with
+/// `AVCaptureAudioDataOutputSampleBufferDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVCaptureAudioDataOutputSampleBufferDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVCaptureAudioDataOutputSampleBufferDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVCaptureAudioDataOutputSampleBufferDelegate",
+    ),
+  )
+  AVCaptureAudioDataOutputSampleBufferDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVCaptureAudioDataOutputSampleBufferDelegate::implement",
+    ),
   )
 }
 
@@ -46122,6 +46638,28 @@ pub fn AVCaptureTimecodeGeneratorDelegate::timecode_generator(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `AVCaptureTimecodeGeneratorDelegate` configured with
+/// `AVCaptureTimecodeGeneratorDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVCaptureTimecodeGeneratorDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVCaptureTimecodeGeneratorDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVCaptureTimecodeGeneratorDelegate",
+    ),
+  )
+  AVCaptureTimecodeGeneratorDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVCaptureTimecodeGeneratorDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-timecodeGenerator:transitionedToSynchronizationStatus:forSource:` (protocol `AVCaptureTimecodeGeneratorDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@q@`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -46239,6 +46777,28 @@ pub fn AVCaptureBroadcastVideoOutputDelegate::broadcast_video_output(
 }
 
 ///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `AVCaptureBroadcastVideoOutputDelegate` configured with
+/// `AVCaptureBroadcastVideoOutputDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVCaptureBroadcastVideoOutputDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVCaptureBroadcastVideoOutputDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVCaptureBroadcastVideoOutputDelegate",
+    ),
+  )
+  AVCaptureBroadcastVideoOutputDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVCaptureBroadcastVideoOutputDelegate::implement",
+    ),
+  )
+}
+
+///|
 #borrow(obj, output, depth_data, connection)
 extern "C" fn avcapturedepthdataoutputdelegate_depthDataOutput_didOutputDepthData_timestamp_connection_(
   obj : Object,
@@ -46341,6 +46901,28 @@ pub fn AVCaptureDepthDataOutputDelegate::depth_data_output_did_drop_depth_data(
     timestamp.epoch,
     connection.as_object(),
     @Objc2Runtime.enum_to_i64(reason),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `AVCaptureDepthDataOutputDelegate` configured with
+/// `AVCaptureDepthDataOutputDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVCaptureDepthDataOutputDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVCaptureDepthDataOutputDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVCaptureDepthDataOutputDelegate",
+    ),
+  )
+  AVCaptureDepthDataOutputDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVCaptureDepthDataOutputDelegate::implement",
+    ),
   )
 }
 
@@ -46614,6 +47196,28 @@ pub fn AVCaptureFileOutputRecordingDelegate::capture_output_did_finish_recording
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `AVCaptureFileOutputRecordingDelegate` configured with
+/// `AVCaptureFileOutputRecordingDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVCaptureFileOutputRecordingDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVCaptureFileOutputRecordingDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVCaptureFileOutputRecordingDelegate",
+    ),
+  )
+  AVCaptureFileOutputRecordingDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVCaptureFileOutputRecordingDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-captureOutput:didStartRecordingToOutputFileAtURL:fromConnections:` (protocol `AVCaptureFileOutputRecordingDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -46865,6 +47469,26 @@ pub fn AVCaptureFileOutputDelegate::capture_output(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `AVCaptureFileOutputDelegate` configured with
+/// `AVCaptureFileOutputDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVCaptureFileOutputDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVCaptureFileOutputDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("AVCaptureFileOutputDelegate"),
+  )
+  AVCaptureFileOutputDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVCaptureFileOutputDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-captureOutputShouldProvideSampleAccurateRecordingStart:` (protocol `AVCaptureFileOutputDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -46964,6 +47588,28 @@ pub fn AVCaptureMetadataOutputObjectsDelegate::capture_output(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `AVCaptureMetadataOutputObjectsDelegate` configured with
+/// `AVCaptureMetadataOutputObjectsDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVCaptureMetadataOutputObjectsDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVCaptureMetadataOutputObjectsDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVCaptureMetadataOutputObjectsDelegate",
+    ),
+  )
+  AVCaptureMetadataOutputObjectsDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVCaptureMetadataOutputObjectsDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-captureOutput:didOutputMetadataObjects:fromConnection:` (protocol `AVCaptureMetadataOutputObjectsDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -47021,6 +47667,28 @@ pub fn AVCapturePhotoOutputReadinessCoordinatorDelegate::readiness_coordinator(
     ),
     coordinator.as_object(),
     @Objc2Runtime.enum_to_i64(capture_readiness),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `AVCapturePhotoOutputReadinessCoordinatorDelegate` configured with
+/// `AVCapturePhotoOutputReadinessCoordinatorDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVCapturePhotoOutputReadinessCoordinatorDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVCapturePhotoOutputReadinessCoordinatorDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVCapturePhotoOutputReadinessCoordinatorDelegate",
+    ),
+  )
+  AVCapturePhotoOutputReadinessCoordinatorDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVCapturePhotoOutputReadinessCoordinatorDelegate::implement",
+    ),
   )
 }
 
@@ -47491,6 +48159,28 @@ pub fn AVCapturePhotoCaptureDelegate::capture_output_did_finish_processing_live_
         None => None
         Some(v) => Some(v.as_object())
       },
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `AVCapturePhotoCaptureDelegate` configured with
+/// `AVCapturePhotoCaptureDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVCapturePhotoCaptureDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVCapturePhotoCaptureDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVCapturePhotoCaptureDelegate",
+    ),
+  )
+  AVCapturePhotoCaptureDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVCapturePhotoCaptureDelegate::implement",
     ),
   )
 }
@@ -48070,6 +48760,28 @@ pub fn AVCapturePhotoFileDataRepresentationCustomizer::replacement_apple_pro_raw
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `AVCapturePhotoFileDataRepresentationCustomizer` configured with
+/// `AVCapturePhotoFileDataRepresentationCustomizer::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVCapturePhotoFileDataRepresentationCustomizer::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVCapturePhotoFileDataRepresentationCustomizer {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVCapturePhotoFileDataRepresentationCustomizer",
+    ),
+  )
+  AVCapturePhotoFileDataRepresentationCustomizer::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVCapturePhotoFileDataRepresentationCustomizer::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-replacementMetadataForPhoto:` (protocol `AVCapturePhotoFileDataRepresentationCustomizer`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -48325,6 +49037,28 @@ pub fn AVCaptureVideoDataOutputSampleBufferDelegate::capture_output_did_drop_sam
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `AVCaptureVideoDataOutputSampleBufferDelegate` configured with
+/// `AVCaptureVideoDataOutputSampleBufferDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVCaptureVideoDataOutputSampleBufferDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVCaptureVideoDataOutputSampleBufferDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVCaptureVideoDataOutputSampleBufferDelegate",
+    ),
+  )
+  AVCaptureVideoDataOutputSampleBufferDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVCaptureVideoDataOutputSampleBufferDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-captureOutput:didOutputSampleBuffer:fromConnection:` (protocol `AVCaptureVideoDataOutputSampleBufferDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@^{opaqueCMSampleBuffer=}@`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -48427,6 +49161,28 @@ pub fn AVCaptureDataOutputSynchronizerDelegate::data_output_synchronizer(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `AVCaptureDataOutputSynchronizerDelegate` configured with
+/// `AVCaptureDataOutputSynchronizerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVCaptureDataOutputSynchronizerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVCaptureDataOutputSynchronizerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVCaptureDataOutputSynchronizerDelegate",
+    ),
+  )
+  AVCaptureDataOutputSynchronizerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVCaptureDataOutputSynchronizerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-dataOutputSynchronizer:didOutputSynchronizedDataCollection:` (protocol `AVCaptureDataOutputSynchronizerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -48500,6 +49256,26 @@ pub fn AVExternalSyncDeviceDelegate::external_sync_device(
         None => None
         Some(v) => Some(v.as_object())
       },
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `AVExternalSyncDeviceDelegate` configured with
+/// `AVExternalSyncDeviceDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVExternalSyncDeviceDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVExternalSyncDeviceDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("AVExternalSyncDeviceDelegate"),
+  )
+  AVExternalSyncDeviceDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVExternalSyncDeviceDelegate::implement",
     ),
   )
 }

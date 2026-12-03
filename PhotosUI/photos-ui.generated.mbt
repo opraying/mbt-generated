@@ -4259,6 +4259,26 @@ pub fn PHLivePhotoViewDelegate::live_photo_view_extra_minimum_touch_duration_for
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `PHLivePhotoViewDelegate` configured with
+/// `PHLivePhotoViewDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn PHLivePhotoViewDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> PHLivePhotoViewDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("PHLivePhotoViewDelegate"),
+  )
+  PHLivePhotoViewDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "PHLivePhotoViewDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-livePhotoView:canBeginPlaybackWithStyle:` (protocol `PHLivePhotoViewDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`B@:@q`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -4402,6 +4422,28 @@ pub fn PHPickerViewControllerDelegate::picker(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `PHPickerViewControllerDelegate` configured with
+/// `PHPickerViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn PHPickerViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> PHPickerViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "PHPickerViewControllerDelegate",
+    ),
+  )
+  PHPickerViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "PHPickerViewControllerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-picker:didFinishPicking:` (protocol `PHPickerViewControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -4519,6 +4561,26 @@ pub async fn PHContentEditingController::finish_content_editing_async(
     None => None
     Some(o) => Some(@Photos.PHContentEditingOutput::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `PHContentEditingController` configured with
+/// `PHContentEditingController::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn PHContentEditingController::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> PHContentEditingController {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("PHContentEditingController"),
+  )
+  PHContentEditingController::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "PHContentEditingController::implement",
+    ),
+  )
 }
 
 ///|
@@ -4674,6 +4736,28 @@ pub fn PHSharedAlbumCreationViewControllerDelegate::shared_album_creation_view_c
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `PHSharedAlbumCreationViewControllerDelegate` configured with
+/// `PHSharedAlbumCreationViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn PHSharedAlbumCreationViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> PHSharedAlbumCreationViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "PHSharedAlbumCreationViewControllerDelegate",
+    ),
+  )
+  PHSharedAlbumCreationViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "PHSharedAlbumCreationViewControllerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-sharedAlbumCreationViewController:didCompleteWithError:` (protocol `PHSharedAlbumCreationViewControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -4736,6 +4820,28 @@ pub fn PHSharedAlbumCustomizationViewControllerDelegate::shared_album_customizat
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `PHSharedAlbumCustomizationViewControllerDelegate` configured with
+/// `PHSharedAlbumCustomizationViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn PHSharedAlbumCustomizationViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> PHSharedAlbumCustomizationViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "PHSharedAlbumCustomizationViewControllerDelegate",
+    ),
+  )
+  PHSharedAlbumCustomizationViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "PHSharedAlbumCustomizationViewControllerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-sharedAlbumCustomizationViewController:didCompleteWithError:` (protocol `PHSharedAlbumCustomizationViewControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -4791,6 +4897,28 @@ pub fn PHSharedAlbumPostingViewControllerDelegate::shared_album_posting_view_con
         None => None
         Some(v) => Some(v.as_object())
       },
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `PHSharedAlbumPostingViewControllerDelegate` configured with
+/// `PHSharedAlbumPostingViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn PHSharedAlbumPostingViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> PHSharedAlbumPostingViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "PHSharedAlbumPostingViewControllerDelegate",
+    ),
+  )
+  PHSharedAlbumPostingViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "PHSharedAlbumPostingViewControllerDelegate::implement",
     ),
   )
 }
@@ -4918,6 +5046,28 @@ pub fn PHProjectTypeDescriptionDataSource::extension_will_discard_data_source(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `PHProjectTypeDescriptionDataSource` configured with
+/// `PHProjectTypeDescriptionDataSource::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn PHProjectTypeDescriptionDataSource::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> PHProjectTypeDescriptionDataSource {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "PHProjectTypeDescriptionDataSource",
+    ),
+  )
+  PHProjectTypeDescriptionDataSource::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "PHProjectTypeDescriptionDataSource::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-subtypesForProjectType:` (protocol `PHProjectTypeDescriptionDataSource`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -5038,6 +5188,28 @@ pub fn[S : @Foundation.ToNSString] PHProjectTypeDescriptionInvalidator::invalida
     self.as_object(),
     @Objc2Runtime.sel_register(b"invalidateFooterTextForSubtypesOfProjectType:"),
     project_type.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `PHProjectTypeDescriptionInvalidator` configured with
+/// `PHProjectTypeDescriptionInvalidator::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn PHProjectTypeDescriptionInvalidator::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> PHProjectTypeDescriptionInvalidator {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "PHProjectTypeDescriptionInvalidator",
+    ),
+  )
+  PHProjectTypeDescriptionInvalidator::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "PHProjectTypeDescriptionInvalidator::implement",
+    ),
   )
 }
 
@@ -5287,6 +5459,26 @@ pub async fn PHProjectExtensionController::finish_project_async(
   PHProjectExtensionController::finish_project_raw(self, objc2_box.block_void())
   objc2_box.raise_if_thrown()
   objc2_box.wait_void()
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `PHProjectExtensionController` configured with
+/// `PHProjectExtensionController::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn PHProjectExtensionController::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> PHProjectExtensionController {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("PHProjectExtensionController"),
+  )
+  PHProjectExtensionController::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "PHProjectExtensionController::implement",
+    ),
+  )
 }
 
 ///|

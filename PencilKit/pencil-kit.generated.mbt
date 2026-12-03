@@ -3102,6 +3102,26 @@ pub fn PKToolPickerObserver::tool_picker_frames_obscured_did_change(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `PKToolPickerObserver` configured with
+/// `PKToolPickerObserver::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn PKToolPickerObserver::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> PKToolPickerObserver {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("PKToolPickerObserver"),
+  )
+  PKToolPickerObserver::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "PKToolPickerObserver::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-toolPickerSelectedToolDidChange:` (protocol `PKToolPickerObserver`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -3219,6 +3239,26 @@ pub fn PKToolPickerDelegate::tool_picker_will_dismiss(
     self.as_object(),
     @Objc2Runtime.sel_register(b"toolPickerWillDismiss:"),
     tool_picker.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `PKToolPickerDelegate` configured with
+/// `PKToolPickerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn PKToolPickerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> PKToolPickerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("PKToolPickerDelegate"),
+  )
+  PKToolPickerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "PKToolPickerDelegate::implement",
+    ),
   )
 }
 
@@ -3345,6 +3385,26 @@ pub fn PKCanvasViewDelegate::canvas_view_selection_did_change(
     self.as_object(),
     @Objc2Runtime.sel_register(b"canvasViewSelectionDidChange:"),
     canvas_view.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `PKCanvasViewDelegate` configured with
+/// `PKCanvasViewDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn PKCanvasViewDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> PKCanvasViewDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("PKCanvasViewDelegate"),
+  )
+  PKCanvasViewDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "PKCanvasViewDelegate::implement",
+    ),
   )
 }
 

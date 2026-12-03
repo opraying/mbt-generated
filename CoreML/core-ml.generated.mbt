@@ -6587,6 +6587,26 @@ pub fn[S : @Foundation.ToNSString] MLFeatureProvider::feature_value_for_name(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MLFeatureProvider` configured with
+/// `MLFeatureProvider::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MLFeatureProvider::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MLFeatureProvider {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MLFeatureProvider"),
+  )
+  MLFeatureProvider::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MLFeatureProvider::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-featureNames` (protocol `MLFeatureProvider`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -6655,6 +6675,23 @@ pub fn MLBatchProvider::features_at_index(
       ),
       "MLBatchProvider::featuresAtIndex:",
     ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MLBatchProvider` configured with
+/// `MLBatchProvider::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MLBatchProvider::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MLBatchProvider {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MLBatchProvider"),
+  )
+  MLBatchProvider::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MLBatchProvider::implement"),
   )
 }
 
@@ -6795,6 +6832,23 @@ pub fn MLCustomLayer::encode_to_command_buffer(
     ),
   )
   @Objc2Runtime.check_nserror()
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MLCustomLayer` configured with
+/// `MLCustomLayer::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MLCustomLayer::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MLCustomLayer {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MLCustomLayer"),
+  )
+  MLCustomLayer::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MLCustomLayer::implement"),
+  )
 }
 
 ///|
@@ -6989,6 +7043,23 @@ pub fn MLCustomModel::predictions_from_batch(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MLCustomModel` configured with
+/// `MLCustomModel::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MLCustomModel::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MLCustomModel {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MLCustomModel"),
+  )
+  MLCustomModel::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MLCustomModel::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-predictionFromFeatures:options:error:` (protocol `MLCustomModel`) on the class `decl`
 /// declares; selector and `@encode` (`@@:@@^@`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -7060,6 +7131,23 @@ pub fn MLWritable::write_to_url(
     ),
   )
   @Objc2Runtime.check_nserror()
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MLWritable` configured with
+/// `MLWritable::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MLWritable::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MLWritable {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MLWritable"),
+  )
+  MLWritable::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MLWritable::implement"),
+  )
 }
 
 ///|

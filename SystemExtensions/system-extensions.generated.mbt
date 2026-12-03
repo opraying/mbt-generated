@@ -971,6 +971,28 @@ pub fn OSSystemExtensionRequestDelegate::request_found_properties(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `OSSystemExtensionRequestDelegate` configured with
+/// `OSSystemExtensionRequestDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn OSSystemExtensionRequestDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> OSSystemExtensionRequestDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "OSSystemExtensionRequestDelegate",
+    ),
+  )
+  OSSystemExtensionRequestDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "OSSystemExtensionRequestDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-request:actionForReplacingExtension:withExtension:` (protocol `OSSystemExtensionRequestDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`q@:@@@`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -1172,6 +1194,28 @@ pub fn OSSystemExtensionsWorkspaceObserver::system_extension_will_become_inactiv
     self.as_object(),
     @Objc2Runtime.sel_register(b"systemExtensionWillBecomeInactive:"),
     system_extension_info.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `OSSystemExtensionsWorkspaceObserver` configured with
+/// `OSSystemExtensionsWorkspaceObserver::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn OSSystemExtensionsWorkspaceObserver::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> OSSystemExtensionsWorkspaceObserver {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "OSSystemExtensionsWorkspaceObserver",
+    ),
+  )
+  OSSystemExtensionsWorkspaceObserver::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "OSSystemExtensionsWorkspaceObserver::implement",
+    ),
   )
 }
 

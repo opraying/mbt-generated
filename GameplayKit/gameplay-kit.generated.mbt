@@ -7477,6 +7477,23 @@ pub fn GKAgentDelegate::agent_did_update(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `GKAgentDelegate` configured with
+/// `GKAgentDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GKAgentDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GKAgentDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("GKAgentDelegate"),
+  )
+  GKAgentDelegate::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "GKAgentDelegate::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-agentWillUpdate:` (protocol `GKAgentDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -7543,6 +7560,26 @@ pub fn GKGameModelUpdate::set_value(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `GKGameModelUpdate` configured with
+/// `GKGameModelUpdate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GKGameModelUpdate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GKGameModelUpdate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("GKGameModelUpdate"),
+  )
+  GKGameModelUpdate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "GKGameModelUpdate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-value` (protocol `GKGameModelUpdate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -7584,6 +7621,26 @@ pub fn GKGameModelPlayer::player_id(self : GKGameModelPlayer) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
     @Objc2Runtime.sel_register(b"playerId"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `GKGameModelPlayer` configured with
+/// `GKGameModelPlayer::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GKGameModelPlayer::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GKGameModelPlayer {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("GKGameModelPlayer"),
+  )
+  GKGameModelPlayer::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "GKGameModelPlayer::implement",
+    ),
   )
 }
 
@@ -7762,6 +7819,23 @@ pub fn GKGameModel::unapply_game_model_update(
     self.as_object(),
     @Objc2Runtime.sel_register(b"unapplyGameModelUpdate:"),
     game_model_update.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `GKGameModel` configured with
+/// `GKGameModel::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GKGameModel::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GKGameModel {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("GKGameModel"),
+  )
+  GKGameModel::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "GKGameModel::implement"),
   )
 }
 
@@ -8027,6 +8101,21 @@ pub fn GKRandom::next_bool(self : GKRandom) -> Bool {
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `GKRandom` configured with
+/// `GKRandom::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GKRandom::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GKRandom {
+  let decl = configure(@Objc2Runtime.ClassDecl::anonymous().conform("GKRandom"))
+  GKRandom::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "GKRandom::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-nextInt` (protocol `GKRandom`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -8187,6 +8276,23 @@ pub fn GKStrategist::best_move_for_active_player(
     None => None
     Some(o) => Some(GKGameModelUpdate::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `GKStrategist` configured with
+/// `GKStrategist::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GKStrategist::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GKStrategist {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("GKStrategist"),
+  )
+  GKStrategist::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "GKStrategist::implement"),
+  )
 }
 
 ///|

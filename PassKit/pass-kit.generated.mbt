@@ -12291,6 +12291,28 @@ pub async fn PKPaymentAuthorizationViewControllerDelegate::payment_authorization
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `PKPaymentAuthorizationViewControllerDelegate` configured with
+/// `PKPaymentAuthorizationViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn PKPaymentAuthorizationViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> PKPaymentAuthorizationViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "PKPaymentAuthorizationViewControllerDelegate",
+    ),
+  )
+  PKPaymentAuthorizationViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "PKPaymentAuthorizationViewControllerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-paymentAuthorizationViewControllerDidFinish:` (protocol `PKPaymentAuthorizationViewControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -13388,6 +13410,28 @@ pub async fn PKPaymentAuthorizationControllerDelegate::payment_authorization_con
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `PKPaymentAuthorizationControllerDelegate` configured with
+/// `PKPaymentAuthorizationControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn PKPaymentAuthorizationControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> PKPaymentAuthorizationControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "PKPaymentAuthorizationControllerDelegate",
+    ),
+  )
+  PKPaymentAuthorizationControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "PKPaymentAuthorizationControllerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-paymentAuthorizationControllerDidFinish:` (protocol `PKPaymentAuthorizationControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -13990,6 +14034,28 @@ pub async fn PKPaymentInformationRequestHandling::handle_configuration_request_a
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `PKPaymentInformationRequestHandling` configured with
+/// `PKPaymentInformationRequestHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn PKPaymentInformationRequestHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> PKPaymentInformationRequestHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "PKPaymentInformationRequestHandling",
+    ),
+  )
+  PKPaymentInformationRequestHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "PKPaymentInformationRequestHandling::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-handleInformationRequest:completion:` (protocol `PKPaymentInformationRequestHandling`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -14126,6 +14192,28 @@ pub fn PKIssuerProvisioningExtensionAuthorizationProviding::set_raw(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `PKIssuerProvisioningExtensionAuthorizationProviding` configured with
+/// `PKIssuerProvisioningExtensionAuthorizationProviding::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn PKIssuerProvisioningExtensionAuthorizationProviding::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> PKIssuerProvisioningExtensionAuthorizationProviding {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "PKIssuerProvisioningExtensionAuthorizationProviding",
+    ),
+  )
+  PKIssuerProvisioningExtensionAuthorizationProviding::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "PKIssuerProvisioningExtensionAuthorizationProviding::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-setCompletionHandler:` (protocol `PKIssuerProvisioningExtensionAuthorizationProviding`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -14173,6 +14261,26 @@ pub fn PKVehicleConnectionDelegate::session_did_receive_data(
     self.as_object(),
     @Objc2Runtime.sel_register(b"sessionDidReceiveData:"),
     data.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `PKVehicleConnectionDelegate` configured with
+/// `PKVehicleConnectionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn PKVehicleConnectionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> PKVehicleConnectionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("PKVehicleConnectionDelegate"),
+  )
+  PKVehicleConnectionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "PKVehicleConnectionDelegate::implement",
+    ),
   )
 }
 
@@ -14345,6 +14453,26 @@ pub fn PKIdentityDocumentDescriptor::add_elements(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `PKIdentityDocumentDescriptor` configured with
+/// `PKIdentityDocumentDescriptor::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn PKIdentityDocumentDescriptor::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> PKIdentityDocumentDescriptor {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("PKIdentityDocumentDescriptor"),
+  )
+  PKIdentityDocumentDescriptor::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "PKIdentityDocumentDescriptor::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-elements` (protocol `PKIdentityDocumentDescriptor`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -14475,6 +14603,28 @@ pub fn PKAddPassesViewControllerDelegate::add_passes_view_controller_did_finish(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `PKAddPassesViewControllerDelegate` configured with
+/// `PKAddPassesViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn PKAddPassesViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> PKAddPassesViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "PKAddPassesViewControllerDelegate",
+    ),
+  )
+  PKAddPassesViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "PKAddPassesViewControllerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-addPassesViewControllerDidFinish:` (protocol `PKAddPassesViewControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -14596,6 +14746,28 @@ pub async fn PKAddPaymentPassViewControllerDelegate::add_payment_pass_view_contr
     None => None
     Some(o) => Some(PKAddPaymentPassRequest::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `PKAddPaymentPassViewControllerDelegate` configured with
+/// `PKAddPaymentPassViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn PKAddPaymentPassViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> PKAddPaymentPassViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "PKAddPaymentPassViewControllerDelegate",
+    ),
+  )
+  PKAddPaymentPassViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "PKAddPaymentPassViewControllerDelegate::implement",
+    ),
+  )
 }
 
 ///|
@@ -14743,6 +14915,28 @@ pub fn PKAddSecureElementPassViewControllerDelegate::add_secure_element_pass_vie
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `PKAddSecureElementPassViewControllerDelegate` configured with
+/// `PKAddSecureElementPassViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn PKAddSecureElementPassViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> PKAddSecureElementPassViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "PKAddSecureElementPassViewControllerDelegate",
+    ),
+  )
+  PKAddSecureElementPassViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "PKAddSecureElementPassViewControllerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-addSecureElementPassViewController:didFinishAddingSecureElementPass:error:` (protocol `PKAddSecureElementPassViewControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -14856,6 +15050,28 @@ pub fn PKShareSecureElementPassViewControllerDelegate::share_secure_element_pass
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `PKShareSecureElementPassViewControllerDelegate` configured with
+/// `PKShareSecureElementPassViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn PKShareSecureElementPassViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> PKShareSecureElementPassViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "PKShareSecureElementPassViewControllerDelegate",
+    ),
+  )
+  PKShareSecureElementPassViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "PKShareSecureElementPassViewControllerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-shareSecureElementPassViewController:didFinishWithResult:` (protocol `PKShareSecureElementPassViewControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -14929,6 +15145,26 @@ pub fn PKPayLaterViewDelegate::pay_later_view_did_update_height(
     self.as_object(),
     @Objc2Runtime.sel_register(b"payLaterViewDidUpdateHeight:"),
     view.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `PKPayLaterViewDelegate` configured with
+/// `PKPayLaterViewDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn PKPayLaterViewDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> PKPayLaterViewDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("PKPayLaterViewDelegate"),
+  )
+  PKPayLaterViewDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "PKPayLaterViewDelegate::implement",
+    ),
   )
 }
 

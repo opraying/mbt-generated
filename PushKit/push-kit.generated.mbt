@@ -978,6 +978,26 @@ pub async fn PKPushRegistryDelegate::push_registry_did_receive_incoming_vo_ip_pu
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `PKPushRegistryDelegate` configured with
+/// `PKPushRegistryDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn PKPushRegistryDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> PKPushRegistryDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("PKPushRegistryDelegate"),
+  )
+  PKPushRegistryDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "PKPushRegistryDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-pushRegistry:didUpdatePushCredentials:forType:` (protocol `PKPushRegistryDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.

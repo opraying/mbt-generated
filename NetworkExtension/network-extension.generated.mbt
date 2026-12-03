@@ -11159,6 +11159,26 @@ pub fn NEAppPushDelegate::app_push_manager(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NEAppPushDelegate` configured with
+/// `NEAppPushDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NEAppPushDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NEAppPushDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NEAppPushDelegate"),
+  )
+  NEAppPushDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NEAppPushDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-appPushManager:didReceiveIncomingCallWithUserInfo:` (protocol `NEAppPushDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -11329,6 +11349,28 @@ pub fn NWTCPConnectionAuthenticationDelegate::evaluate_trust_for_connection_raw(
     connection.as_object(),
     peer_certificate_chain.as_object(),
     @Objc2Runtime.block_as_object(completion),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NWTCPConnectionAuthenticationDelegate` configured with
+/// `NWTCPConnectionAuthenticationDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NWTCPConnectionAuthenticationDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NWTCPConnectionAuthenticationDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "NWTCPConnectionAuthenticationDelegate",
+    ),
+  )
+  NWTCPConnectionAuthenticationDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NWTCPConnectionAuthenticationDelegate::implement",
+    ),
   )
 }
 

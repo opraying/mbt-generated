@@ -13794,6 +13794,26 @@ pub fn VNRequestRevisionProviding::request_revision(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `VNRequestRevisionProviding` configured with
+/// `VNRequestRevisionProviding::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn VNRequestRevisionProviding::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> VNRequestRevisionProviding {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("VNRequestRevisionProviding"),
+  )
+  VNRequestRevisionProviding::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "VNRequestRevisionProviding::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-requestRevision` (protocol `VNRequestRevisionProviding`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -13879,6 +13899,26 @@ pub fn VNRequestProgressProviding::indeterminate(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `VNRequestProgressProviding` configured with
+/// `VNRequestProgressProviding::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn VNRequestProgressProviding::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> VNRequestProgressProviding {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("VNRequestProgressProviding"),
+  )
+  VNRequestProgressProviding::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "VNRequestProgressProviding::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-setProgressHandler:` (protocol `VNRequestProgressProviding`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -13951,6 +13991,26 @@ pub fn VNFaceObservationAccepting::set_input_face_observations(
         None => None
         Some(v) => Some(v.as_object())
       },
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `VNFaceObservationAccepting` configured with
+/// `VNFaceObservationAccepting::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn VNFaceObservationAccepting::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> VNFaceObservationAccepting {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("VNFaceObservationAccepting"),
+  )
+  VNFaceObservationAccepting::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "VNFaceObservationAccepting::implement",
     ),
   )
 }

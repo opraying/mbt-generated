@@ -1439,6 +1439,26 @@ pub fn MCSessionDelegate::session_did_receive_certificate_from_peer_certificate_
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MCSessionDelegate` configured with
+/// `MCSessionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MCSessionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MCSessionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MCSessionDelegate"),
+  )
+  MCSessionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MCSessionDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-session:peer:didChangeState:` (protocol `MCSessionDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -1714,6 +1734,28 @@ pub fn MCNearbyServiceAdvertiserDelegate::advertiser(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MCNearbyServiceAdvertiserDelegate` configured with
+/// `MCNearbyServiceAdvertiserDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MCNearbyServiceAdvertiserDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MCNearbyServiceAdvertiserDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "MCNearbyServiceAdvertiserDelegate",
+    ),
+  )
+  MCNearbyServiceAdvertiserDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MCNearbyServiceAdvertiserDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-advertiser:didReceiveInvitationFromPeer:withContext:invitationHandler:` (protocol `MCNearbyServiceAdvertiserDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -1846,6 +1888,28 @@ pub fn MCNearbyServiceBrowserDelegate::browser_did_not_start_browsing_for_peers(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MCNearbyServiceBrowserDelegate` configured with
+/// `MCNearbyServiceBrowserDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MCNearbyServiceBrowserDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MCNearbyServiceBrowserDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "MCNearbyServiceBrowserDelegate",
+    ),
+  )
+  MCNearbyServiceBrowserDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MCNearbyServiceBrowserDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-browser:foundPeer:withDiscoveryInfo:` (protocol `MCNearbyServiceBrowserDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -1962,6 +2026,28 @@ pub fn MCAdvertiserAssistantDelegate::advertiser_assistant_did_dismiss_invitatio
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MCAdvertiserAssistantDelegate` configured with
+/// `MCAdvertiserAssistantDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MCAdvertiserAssistantDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MCAdvertiserAssistantDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "MCAdvertiserAssistantDelegate",
+    ),
+  )
+  MCAdvertiserAssistantDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MCAdvertiserAssistantDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-advertiserAssistantWillPresentInvitation:` (protocol `MCAdvertiserAssistantDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -2057,6 +2143,28 @@ pub fn MCBrowserViewControllerDelegate::browser_view_controller(
         None => None
         Some(v) => Some(v.as_object())
       },
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MCBrowserViewControllerDelegate` configured with
+/// `MCBrowserViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MCBrowserViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MCBrowserViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "MCBrowserViewControllerDelegate",
+    ),
+  )
+  MCBrowserViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MCBrowserViewControllerDelegate::implement",
     ),
   )
 }

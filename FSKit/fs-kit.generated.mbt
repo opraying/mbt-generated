@@ -10297,6 +10297,28 @@ pub fn FSManageableResourceMaintenanceOperations::start_format_with_task(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `FSManageableResourceMaintenanceOperations` configured with
+/// `FSManageableResourceMaintenanceOperations::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn FSManageableResourceMaintenanceOperations::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> FSManageableResourceMaintenanceOperations {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "FSManageableResourceMaintenanceOperations",
+    ),
+  )
+  FSManageableResourceMaintenanceOperations::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "FSManageableResourceMaintenanceOperations::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-startCheckWithTask:options:error:` (protocol `FSManageableResourceMaintenanceOperations`) on the class `decl`
 /// declares; selector and `@encode` (`@@:@@^@`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -10544,6 +10566,26 @@ pub fn FSVolumePathConfOperations::maximum_file_size_in_bits(
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
     @Objc2Runtime.sel_register(b"maximumFileSizeInBits"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `FSVolumePathConfOperations` configured with
+/// `FSVolumePathConfOperations::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn FSVolumePathConfOperations::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> FSVolumePathConfOperations {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("FSVolumePathConfOperations"),
+  )
+  FSVolumePathConfOperations::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "FSVolumePathConfOperations::implement",
+    ),
   )
 }
 
@@ -11087,6 +11129,26 @@ pub async fn FSVolumeCommonOperations::reclaim_item_async(
   )
   objc2_box.raise_if_thrown()
   objc2_box.wait_error()
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `FSVolumeCommonOperations` configured with
+/// `FSVolumeCommonOperations::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn FSVolumeCommonOperations::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> FSVolumeCommonOperations {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("FSVolumeCommonOperations"),
+  )
+  FSVolumeCommonOperations::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "FSVolumeCommonOperations::implement",
+    ),
+  )
 }
 
 ///|
@@ -12677,6 +12739,26 @@ pub async fn FSVolumeOperations::read_symbolic_link_async(
     None => None
     Some(o) => Some(FSFileName::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `FSVolumeOperations` configured with
+/// `FSVolumeOperations::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn FSVolumeOperations::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> FSVolumeOperations {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("FSVolumeOperations"),
+  )
+  FSVolumeOperations::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "FSVolumeOperations::implement",
+    ),
+  )
 }
 
 ///|
@@ -14922,6 +15004,23 @@ pub async fn FSVolumeHandler::read_symbolic_link_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `FSVolumeHandler` configured with
+/// `FSVolumeHandler::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn FSVolumeHandler::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> FSVolumeHandler {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("FSVolumeHandler"),
+  )
+  FSVolumeHandler::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "FSVolumeHandler::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-supportedVolumeCapabilities` (protocol `FSVolumeHandler`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -15965,6 +16064,26 @@ pub async fn FSVolumeXattrOperations::list_xattrs_of_item_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `FSVolumeXattrOperations` configured with
+/// `FSVolumeXattrOperations::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn FSVolumeXattrOperations::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> FSVolumeXattrOperations {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("FSVolumeXattrOperations"),
+  )
+  FSVolumeXattrOperations::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "FSVolumeXattrOperations::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-xattrOperationsInhibited` (protocol `FSVolumeXattrOperations`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -16524,6 +16643,26 @@ pub async fn FSVolumeXattrHandler::list_xattrs_of_item_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `FSVolumeXattrHandler` configured with
+/// `FSVolumeXattrHandler::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn FSVolumeXattrHandler::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> FSVolumeXattrHandler {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("FSVolumeXattrHandler"),
+  )
+  FSVolumeXattrHandler::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "FSVolumeXattrHandler::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-xattrOperationsInhibited` (protocol `FSVolumeXattrHandler`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -16916,6 +17055,26 @@ pub async fn FSVolumeOpenCloseOperations::close_item_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `FSVolumeOpenCloseOperations` configured with
+/// `FSVolumeOpenCloseOperations::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn FSVolumeOpenCloseOperations::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> FSVolumeOpenCloseOperations {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("FSVolumeOpenCloseOperations"),
+  )
+  FSVolumeOpenCloseOperations::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "FSVolumeOpenCloseOperations::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-isOpenCloseInhibited` (protocol `FSVolumeOpenCloseOperations`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -17248,6 +17407,26 @@ pub async fn FSVolumeOpenCloseHandler::close_item_async(
   )
   objc2_box.raise_if_thrown()
   objc2_box.wait_error()
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `FSVolumeOpenCloseHandler` configured with
+/// `FSVolumeOpenCloseHandler::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn FSVolumeOpenCloseHandler::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> FSVolumeOpenCloseHandler {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("FSVolumeOpenCloseHandler"),
+  )
+  FSVolumeOpenCloseHandler::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "FSVolumeOpenCloseHandler::implement",
+    ),
+  )
 }
 
 ///|
@@ -17591,6 +17770,26 @@ pub async fn FSVolumeReadWriteOperations::write_contents_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `FSVolumeReadWriteOperations` configured with
+/// `FSVolumeReadWriteOperations::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn FSVolumeReadWriteOperations::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> FSVolumeReadWriteOperations {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("FSVolumeReadWriteOperations"),
+  )
+  FSVolumeReadWriteOperations::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "FSVolumeReadWriteOperations::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-readFromFile:offset:length:intoBuffer:replyHandler:` (protocol `FSVolumeReadWriteOperations`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@qQ@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -17927,6 +18126,26 @@ pub async fn FSVolumeReadWriteHandler::write_contents_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `FSVolumeReadWriteHandler` configured with
+/// `FSVolumeReadWriteHandler::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn FSVolumeReadWriteHandler::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> FSVolumeReadWriteHandler {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("FSVolumeReadWriteHandler"),
+  )
+  FSVolumeReadWriteHandler::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "FSVolumeReadWriteHandler::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-readFromFile:offset:length:intoBuffer:replyHandler:` (protocol `FSVolumeReadWriteHandler`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@qQ@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -18151,6 +18370,28 @@ pub async fn FSVolumeAccessCheckOperations::check_access_to_item_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `FSVolumeAccessCheckOperations` configured with
+/// `FSVolumeAccessCheckOperations::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn FSVolumeAccessCheckOperations::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> FSVolumeAccessCheckOperations {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "FSVolumeAccessCheckOperations",
+    ),
+  )
+  FSVolumeAccessCheckOperations::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "FSVolumeAccessCheckOperations::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-isAccessCheckInhibited` (protocol `FSVolumeAccessCheckOperations`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -18361,6 +18602,26 @@ pub async fn FSVolumeAccessCheckHandler::check_access_to_item_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `FSVolumeAccessCheckHandler` configured with
+/// `FSVolumeAccessCheckHandler::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn FSVolumeAccessCheckHandler::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> FSVolumeAccessCheckHandler {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("FSVolumeAccessCheckHandler"),
+  )
+  FSVolumeAccessCheckHandler::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "FSVolumeAccessCheckHandler::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-isAccessCheckInhibited` (protocol `FSVolumeAccessCheckHandler`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -18547,6 +18808,26 @@ pub async fn FSVolumeRenameOperations::set_volume_name_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `FSVolumeRenameOperations` configured with
+/// `FSVolumeRenameOperations::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn FSVolumeRenameOperations::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> FSVolumeRenameOperations {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("FSVolumeRenameOperations"),
+  )
+  FSVolumeRenameOperations::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "FSVolumeRenameOperations::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-isVolumeRenameInhibited` (protocol `FSVolumeRenameOperations`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -18719,6 +19000,26 @@ pub async fn FSVolumeRenameHandler::set_volume_name_async(
     None => None
     Some(o) => Some(FSVolumeRenameResult::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `FSVolumeRenameHandler` configured with
+/// `FSVolumeRenameHandler::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn FSVolumeRenameHandler::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> FSVolumeRenameHandler {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("FSVolumeRenameHandler"),
+  )
+  FSVolumeRenameHandler::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "FSVolumeRenameHandler::implement",
+    ),
+  )
 }
 
 ///|
@@ -18936,6 +19237,28 @@ pub async fn FSVolumePreallocateOperations::preallocate_space_for_item_async(
   )
   objc2_box.raise_if_thrown()
   objc2_box.wait_i64_error().reinterpret_as_uint64()
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `FSVolumePreallocateOperations` configured with
+/// `FSVolumePreallocateOperations::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn FSVolumePreallocateOperations::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> FSVolumePreallocateOperations {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "FSVolumePreallocateOperations",
+    ),
+  )
+  FSVolumePreallocateOperations::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "FSVolumePreallocateOperations::implement",
+    ),
+  )
 }
 
 ///|
@@ -19172,6 +19495,26 @@ pub async fn FSVolumePreallocateHandler::preallocate_space_for_item_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `FSVolumePreallocateHandler` configured with
+/// `FSVolumePreallocateHandler::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn FSVolumePreallocateHandler::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> FSVolumePreallocateHandler {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("FSVolumePreallocateHandler"),
+  )
+  FSVolumePreallocateHandler::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "FSVolumePreallocateHandler::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-isPreallocateInhibited` (protocol `FSVolumePreallocateHandler`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -19346,6 +19689,26 @@ pub async fn FSVolumeItemDeactivation::deactivate_item_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `FSVolumeItemDeactivation` configured with
+/// `FSVolumeItemDeactivation::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn FSVolumeItemDeactivation::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> FSVolumeItemDeactivation {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("FSVolumeItemDeactivation"),
+  )
+  FSVolumeItemDeactivation::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "FSVolumeItemDeactivation::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-itemDeactivationPolicy` (protocol `FSVolumeItemDeactivation`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -19510,6 +19873,28 @@ pub async fn FSVolumeItemDeactivationHandler::deactivate_item_async(
     None => None
     Some(o) => Some(FSDeactivateItemResult::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `FSVolumeItemDeactivationHandler` configured with
+/// `FSVolumeItemDeactivationHandler::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn FSVolumeItemDeactivationHandler::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> FSVolumeItemDeactivationHandler {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "FSVolumeItemDeactivationHandler",
+    ),
+  )
+  FSVolumeItemDeactivationHandler::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "FSVolumeItemDeactivationHandler::implement",
+    ),
+  )
 }
 
 ///|
@@ -19709,6 +20094,26 @@ pub async fn FSVolumeSeekRegionHandler::seek_within_item_async(
     None => None
     Some(o) => Some(FSSeekRegionResult::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `FSVolumeSeekRegionHandler` configured with
+/// `FSVolumeSeekRegionHandler::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn FSVolumeSeekRegionHandler::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> FSVolumeSeekRegionHandler {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("FSVolumeSeekRegionHandler"),
+  )
+  FSVolumeSeekRegionHandler::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "FSVolumeSeekRegionHandler::implement",
+    ),
+  )
 }
 
 ///|
@@ -20132,6 +20537,26 @@ pub async fn FSVolumeDataCacheHandler::upgrade_item_async(
     None => None
     Some(o) => Some(FSUpgradeItemResult::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `FSVolumeDataCacheHandler` configured with
+/// `FSVolumeDataCacheHandler::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn FSVolumeDataCacheHandler::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> FSVolumeDataCacheHandler {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("FSVolumeDataCacheHandler"),
+  )
+  FSVolumeDataCacheHandler::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "FSVolumeDataCacheHandler::implement",
+    ),
+  )
 }
 
 ///|
@@ -20939,6 +21364,28 @@ pub async fn FSVolumeKernelOffloadedIOOperations::preallocate_space_for_file_asy
   )
   objc2_box.raise_if_thrown()
   objc2_box.wait_i64_error().reinterpret_as_uint64()
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `FSVolumeKernelOffloadedIOOperations` configured with
+/// `FSVolumeKernelOffloadedIOOperations::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn FSVolumeKernelOffloadedIOOperations::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> FSVolumeKernelOffloadedIOOperations {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "FSVolumeKernelOffloadedIOOperations",
+    ),
+  )
+  FSVolumeKernelOffloadedIOOperations::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "FSVolumeKernelOffloadedIOOperations::implement",
+    ),
+  )
 }
 
 ///|
@@ -21876,6 +22323,28 @@ pub async fn FSVolumeKernelOffloadedIOHandler::preallocate_space_for_file_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `FSVolumeKernelOffloadedIOHandler` configured with
+/// `FSVolumeKernelOffloadedIOHandler::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn FSVolumeKernelOffloadedIOHandler::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> FSVolumeKernelOffloadedIOHandler {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "FSVolumeKernelOffloadedIOHandler",
+    ),
+  )
+  FSVolumeKernelOffloadedIOHandler::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "FSVolumeKernelOffloadedIOHandler::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-blockmapFile:offset:length:flags:operationID:packer:replyHandler:` (protocol `FSVolumeKernelOffloadedIOHandler`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@qQQQ@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -22286,6 +22755,23 @@ pub async fn FSFileSystemBase::wipe_resource_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `FSFileSystemBase` configured with
+/// `FSFileSystemBase::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn FSFileSystemBase::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> FSFileSystemBase {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("FSFileSystemBase"),
+  )
+  FSFileSystemBase::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "FSFileSystemBase::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-containerStatus` (protocol `FSFileSystemBase`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -22620,6 +23106,26 @@ pub async fn FSUnaryFileSystemOperations::unload_resource_async(
   )
   objc2_box.raise_if_thrown()
   objc2_box.wait_error()
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `FSUnaryFileSystemOperations` configured with
+/// `FSUnaryFileSystemOperations::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn FSUnaryFileSystemOperations::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> FSUnaryFileSystemOperations {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("FSUnaryFileSystemOperations"),
+  )
+  FSUnaryFileSystemOperations::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "FSUnaryFileSystemOperations::implement",
+    ),
+  )
 }
 
 ///|

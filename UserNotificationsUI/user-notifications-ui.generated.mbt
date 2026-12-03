@@ -396,6 +396,28 @@ pub async fn UNNotificationContentExtension::did_receive_notification_response_a
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UNNotificationContentExtension` configured with
+/// `UNNotificationContentExtension::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UNNotificationContentExtension::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UNNotificationContentExtension {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UNNotificationContentExtension",
+    ),
+  )
+  UNNotificationContentExtension::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UNNotificationContentExtension::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-didReceiveNotification:` (protocol `UNNotificationContentExtension`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.

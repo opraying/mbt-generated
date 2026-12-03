@@ -100190,6 +100190,23 @@ pub fn NSTextLocation::hash(self : NSTextLocation) -> UInt64 {
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSTextLocation` configured with
+/// `NSTextLocation::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSTextLocation::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSTextLocation {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSTextLocation"),
+  )
+  NSTextLocation::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "NSTextLocation::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-compare:` (protocol `NSTextLocation`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -100429,6 +100446,26 @@ pub fn NSTextAttachmentLayout::view_provider_for_parent_view(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSTextAttachmentLayout` configured with
+/// `NSTextAttachmentLayout::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSTextAttachmentLayout::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSTextAttachmentLayout {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSTextAttachmentLayout"),
+  )
+  NSTextAttachmentLayout::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSTextAttachmentLayout::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-imageForBounds:attributes:location:textContainer:` (protocol `NSTextAttachmentLayout`) on the class `decl`
 /// declares; selector and `@encode` (`@@:{CGRect={CGPoint=dd}{CGSize=dd}}@@@`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -100645,6 +100682,26 @@ pub fn NSTextAttachmentContainer::attachment_bounds_for_text_container(
         height: @Objc2Runtime.lane_f64(3),
       },
     } : @CoreFoundation.CGRect)
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSTextAttachmentContainer` configured with
+/// `NSTextAttachmentContainer::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSTextAttachmentContainer::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSTextAttachmentContainer {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSTextAttachmentContainer"),
+  )
+  NSTextAttachmentContainer::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSTextAttachmentContainer::implement",
+    ),
+  )
 }
 
 ///|
@@ -101161,6 +101218,26 @@ pub fn NSTextSelectionDataSource::convert_interaction_point(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSTextSelectionDataSource` configured with
+/// `NSTextSelectionDataSource::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSTextSelectionDataSource::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSTextSelectionDataSource {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSTextSelectionDataSource"),
+  )
+  NSTextSelectionDataSource::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSTextSelectionDataSource::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-documentRange` (protocol `NSTextSelectionDataSource`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -101637,6 +101714,28 @@ pub fn NSTextViewportLayoutControllerDelegate::text_viewport_layout_controller_r
       b"textViewportLayoutControllerReceivedSetNeedsLayout:",
     ),
     text_viewport_layout_controller.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSTextViewportLayoutControllerDelegate` configured with
+/// `NSTextViewportLayoutControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSTextViewportLayoutControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSTextViewportLayoutControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "NSTextViewportLayoutControllerDelegate",
+    ),
+  )
+  NSTextViewportLayoutControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSTextViewportLayoutControllerDelegate::implement",
+    ),
   )
 }
 
@@ -102135,6 +102234,26 @@ pub async fn NSTextElementProvider::synchronize_to_backing_store_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSTextElementProvider` configured with
+/// `NSTextElementProvider::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSTextElementProvider::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSTextElementProvider {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSTextElementProvider"),
+  )
+  NSTextElementProvider::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSTextElementProvider::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-documentRange` (protocol `NSTextElementProvider`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -102369,6 +102488,26 @@ pub fn NSTextContentManagerDelegate::text_content_manager_should_enumerate_text_
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSTextContentManagerDelegate` configured with
+/// `NSTextContentManagerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSTextContentManagerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSTextContentManagerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSTextContentManagerDelegate"),
+  )
+  NSTextContentManagerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSTextContentManagerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-textContentManager:textElementAtLocation:` (protocol `NSTextContentManagerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -102459,6 +102598,26 @@ pub fn NSTextContentStorageDelegate::text_content_storage(
       text_content_storage.as_object(),
       range.location.reinterpret_as_int64(),
       range.length.reinterpret_as_int64(),
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSTextContentStorageDelegate` configured with
+/// `NSTextContentStorageDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSTextContentStorageDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSTextContentStorageDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSTextContentStorageDelegate"),
+  )
+  NSTextContentStorageDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSTextContentStorageDelegate::implement",
     ),
   )
 }
@@ -102688,6 +102847,26 @@ pub fn NSTextLayoutManagerDelegate::text_layout_manager(
     None => None
     Some(o) => Some(NSTextAttachmentViewProvider::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSTextLayoutManagerDelegate` configured with
+/// `NSTextLayoutManagerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSTextLayoutManagerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSTextLayoutManagerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSTextLayoutManagerDelegate"),
+  )
+  NSTextLayoutManagerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSTextLayoutManagerDelegate::implement",
+    ),
+  )
 }
 
 ///|
@@ -102944,6 +103123,26 @@ pub fn NSTextStorageDelegate::text_storage_did_process_editing(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSTextStorageDelegate` configured with
+/// `NSTextStorageDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSTextStorageDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSTextStorageDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSTextStorageDelegate"),
+  )
+  NSTextStorageDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSTextStorageDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-textStorage:willProcessEditing:range:changeInLength:` (protocol `NSTextStorageDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@Q{_NSRange=QQ}q`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -103158,6 +103357,26 @@ pub fn NSTextStorageObserving::perform_editing_transaction_for_text_storage_raw(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSTextStorageObserving` configured with
+/// `NSTextStorageObserving::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSTextStorageObserving::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSTextStorageObserving {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSTextStorageObserving"),
+  )
+  NSTextStorageObserving::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSTextStorageObserving::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-textStorage` (protocol `NSTextStorageObserving`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -103283,6 +103502,28 @@ pub fn NSTextLayoutOrientationProvider::layout_orientation(
         @Objc2Runtime.sel_register(b"layoutOrientation"),
       ),
     ) : NSTextLayoutOrientation)
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSTextLayoutOrientationProvider` configured with
+/// `NSTextLayoutOrientationProvider::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSTextLayoutOrientationProvider::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSTextLayoutOrientationProvider {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "NSTextLayoutOrientationProvider",
+    ),
+  )
+  NSTextLayoutOrientationProvider::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSTextLayoutOrientationProvider::implement",
+    ),
+  )
 }
 
 ///|
@@ -103675,6 +103916,26 @@ pub fn NSLayoutManagerDelegate::layout_manager_text_container(
     text_container.as_object(),
     old_size.width,
     old_size.height,
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSLayoutManagerDelegate` configured with
+/// `NSLayoutManagerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSLayoutManagerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSLayoutManagerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSLayoutManagerDelegate"),
+  )
+  NSLayoutManagerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSLayoutManagerDelegate::implement",
+    ),
   )
 }
 
@@ -104116,6 +104377,28 @@ pub fn UIItemProviderPresentationSizeProviding::preferred_presentation_size_for_
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIItemProviderPresentationSizeProviding` configured with
+/// `UIItemProviderPresentationSizeProviding::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIItemProviderPresentationSizeProviding::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIItemProviderPresentationSizeProviding {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIItemProviderPresentationSizeProviding",
+    ),
+  )
+  UIItemProviderPresentationSizeProviding::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIItemProviderPresentationSizeProviding::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-preferredPresentationSizeForItemProvider` (protocol `UIItemProviderPresentationSizeProviding`) on the class `decl`
 /// declares; selector and `@encode` (`{CGSize=dd}@:`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -104227,6 +104510,28 @@ pub fn UIItemProviderReadingAugmentationProviding::additional_trailing_readable_
 }
 
 ///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIItemProviderReadingAugmentationProviding` configured with
+/// `UIItemProviderReadingAugmentationProviding::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIItemProviderReadingAugmentationProviding::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIItemProviderReadingAugmentationProviding {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIItemProviderReadingAugmentationProviding",
+    ),
+  )
+  UIItemProviderReadingAugmentationProviding::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIItemProviderReadingAugmentationProviding::implement",
+    ),
+  )
+}
+
+///|
 /// Since: watchOS 10.4 (floor watchOS 10.0); older systems raise CocoaError (is_unavailable()).
 pub fn UIItemProviderReadingAugmentationDesignating::_ui_augmenting_ns_item_provider_reading_class() -> Class raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_os(
@@ -104295,6 +104600,28 @@ pub fn[S : @Foundation.ToNSString] UIItemProviderReadingAugmentationDesignating:
 }
 
 ///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIItemProviderReadingAugmentationDesignating` configured with
+/// `UIItemProviderReadingAugmentationDesignating::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIItemProviderReadingAugmentationDesignating::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIItemProviderReadingAugmentationDesignating {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIItemProviderReadingAugmentationDesignating",
+    ),
+  )
+  UIItemProviderReadingAugmentationDesignating::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIItemProviderReadingAugmentationDesignating::implement",
+    ),
+  )
+}
+
+///|
 /// Deprecated: iOS 5.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiaccelerometerdelegate/accelerometer:didaccelerate:
@@ -104309,6 +104636,26 @@ pub fn UIAccelerometerDelegate::accelerometer(
     @Objc2Runtime.sel_register(b"accelerometer:didAccelerate:"),
     accelerometer.as_object(),
     acceleration.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIAccelerometerDelegate` configured with
+/// `UIAccelerometerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIAccelerometerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIAccelerometerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIAccelerometerDelegate"),
+  )
+  UIAccelerometerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIAccelerometerDelegate::implement",
+    ),
   )
 }
 
@@ -104696,6 +105043,23 @@ pub fn UIMenuLeaf::perform_with_sender(
         Some(v) => Some(v.as_object())
       },
     ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIMenuLeaf` configured with
+/// `UIMenuLeaf::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIMenuLeaf::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIMenuLeaf {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIMenuLeaf"),
+  )
+  UIMenuLeaf::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "UIMenuLeaf::implement"),
   )
 }
 
@@ -105188,6 +105552,28 @@ pub fn UIPasteConfigurationSupporting::can_paste_item_providers(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIPasteConfigurationSupporting` configured with
+/// `UIPasteConfigurationSupporting::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIPasteConfigurationSupporting::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIPasteConfigurationSupporting {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIPasteConfigurationSupporting",
+    ),
+  )
+  UIPasteConfigurationSupporting::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIPasteConfigurationSupporting::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-pasteConfiguration` (protocol `UIPasteConfigurationSupporting`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -105284,6 +105670,26 @@ pub fn UIUserActivityRestoring::restore_user_activity_state(
     self.as_object(),
     @Objc2Runtime.sel_register(b"restoreUserActivityState:"),
     user_activity.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIUserActivityRestoring` configured with
+/// `UIUserActivityRestoring::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIUserActivityRestoring::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIUserActivityRestoring {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIUserActivityRestoring"),
+  )
+  UIUserActivityRestoring::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIUserActivityRestoring::implement",
+    ),
   )
 }
 
@@ -106010,6 +106416,28 @@ pub fn UIResponderStandardEditActions::show_writing_tools(
     self.as_object(),
     @Objc2Runtime.sel_register(b"showWritingTools:"),
     sender.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIResponderStandardEditActions` configured with
+/// `UIResponderStandardEditActions::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIResponderStandardEditActions::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIResponderStandardEditActions {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIResponderStandardEditActions",
+    ),
+  )
+  UIResponderStandardEditActions::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIResponderStandardEditActions::implement",
+    ),
   )
 }
 
@@ -106839,6 +107267,23 @@ pub fn UIAppearance::appearance_for_trait_collection_when_contained_in_instances
 }
 
 ///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIAppearance` configured with
+/// `UIAppearance::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIAppearance::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIAppearance {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIAppearance"),
+  )
+  UIAppearance::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "UIAppearance::implement"),
+  )
+}
+
+///|
 /// Docs: https://developer.apple.com/documentation/uikit/uidynamicitem/center
 pub fn UIDynamicItem::center(self : UIDynamicItem) -> @CoreFoundation.CGPoint {
   let (objc2_v0, objc2_v1) = @Objc2Runtime.msg_send_d2_tuple(
@@ -106948,6 +107393,23 @@ pub fn UIDynamicItem::collision_bounding_path(
       ),
       "UIDynamicItem::collisionBoundingPath",
     ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIDynamicItem` configured with
+/// `UIDynamicItem::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIDynamicItem::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIDynamicItem {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIDynamicItem"),
+  )
+  UIDynamicItem::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "UIDynamicItem::implement"),
   )
 }
 
@@ -107123,6 +107585,23 @@ pub fn UILayoutSupport::height_anchor(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UILayoutSupport` configured with
+/// `UILayoutSupport::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UILayoutSupport::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UILayoutSupport {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UILayoutSupport"),
+  )
+  UILayoutSupport::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "UILayoutSupport::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-length` (protocol `UILayoutSupport`) on the class `decl`
 /// declares; selector and `@encode` (`d@:`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -107249,6 +107728,26 @@ pub fn UITraitDefinition::affects_color_appearance() -> Bool {
 }
 
 ///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UITraitDefinition` configured with
+/// `UITraitDefinition::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITraitDefinition::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITraitDefinition {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UITraitDefinition"),
+  )
+  UITraitDefinition::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UITraitDefinition::implement",
+    ),
+  )
+}
+
+///|
 /// The default value for this trait in a trait collection when no value has been set.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uicgfloattraitdefinition/defaultvalue
@@ -107300,6 +107799,26 @@ pub fn UICGFloatTraitDefinition::affects_color_appearance() -> Bool {
 }
 
 ///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UICGFloatTraitDefinition` configured with
+/// `UICGFloatTraitDefinition::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UICGFloatTraitDefinition::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UICGFloatTraitDefinition {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UICGFloatTraitDefinition"),
+  )
+  UICGFloatTraitDefinition::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UICGFloatTraitDefinition::implement",
+    ),
+  )
+}
+
+///|
 /// The default value for this trait in a trait collection when no value has been set.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uinsintegertraitdefinition/defaultvalue
@@ -107347,6 +107866,26 @@ pub fn UINSIntegerTraitDefinition::affects_color_appearance() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UINSIntegerTraitDefinition"),
     @Objc2Runtime.sel_register(b"affectsColorAppearance"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UINSIntegerTraitDefinition` configured with
+/// `UINSIntegerTraitDefinition::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UINSIntegerTraitDefinition::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UINSIntegerTraitDefinition {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UINSIntegerTraitDefinition"),
+  )
+  UINSIntegerTraitDefinition::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UINSIntegerTraitDefinition::implement",
+    ),
   )
 }
 
@@ -107407,6 +107946,26 @@ pub fn UIObjectTraitDefinition::affects_color_appearance() -> Bool {
 }
 
 ///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIObjectTraitDefinition` configured with
+/// `UIObjectTraitDefinition::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIObjectTraitDefinition::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIObjectTraitDefinition {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIObjectTraitDefinition"),
+  )
+  UIObjectTraitDefinition::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIObjectTraitDefinition::implement",
+    ),
+  )
+}
+
+///|
 /// Docs: https://developer.apple.com/documentation/uikit/uiinputviewaudiofeedback/enableinputclickswhenvisible
 pub fn UIInputViewAudioFeedback::enable_input_clicks_when_visible(
   self : UIInputViewAudioFeedback,
@@ -107414,6 +107973,26 @@ pub fn UIInputViewAudioFeedback::enable_input_clicks_when_visible(
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
     @Objc2Runtime.sel_register(b"enableInputClicksWhenVisible"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIInputViewAudioFeedback` configured with
+/// `UIInputViewAudioFeedback::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIInputViewAudioFeedback::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIInputViewAudioFeedback {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIInputViewAudioFeedback"),
+  )
+  UIInputViewAudioFeedback::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIInputViewAudioFeedback::implement",
+    ),
   )
 }
 
@@ -108188,6 +108767,23 @@ pub fn UIMutableTraits::set_system_prefers_reduced_resource_usage(
     self.as_object(),
     @Objc2Runtime.sel_register(b"setSystemPrefersReducedResourceUsage:"),
     value,
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIMutableTraits` configured with
+/// `UIMutableTraits::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIMutableTraits::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIMutableTraits {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIMutableTraits"),
+  )
+  UIMutableTraits::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "UIMutableTraits::implement"),
   )
 }
 
@@ -109138,6 +109734,26 @@ pub fn UITraitEnvironment::trait_collection_did_change(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UITraitEnvironment` configured with
+/// `UITraitEnvironment::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITraitEnvironment::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITraitEnvironment {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UITraitEnvironment"),
+  )
+  UITraitEnvironment::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UITraitEnvironment::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-traitCollection` (protocol `UITraitEnvironment`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -109203,6 +109819,23 @@ pub fn UITraitOverrides::remove_trait(
 }
 
 ///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UITraitOverrides` configured with
+/// `UITraitOverrides::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITraitOverrides::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITraitOverrides {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UITraitOverrides"),
+  )
+  UITraitOverrides::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "UITraitOverrides::implement"),
+  )
+}
+
+///|
 /// Docs: https://developer.apple.com/documentation/uikit/uitraitchangeobservable-7qoet/unregisterfortraitchanges:
 pub fn UITraitChangeObservable::unregister_for_trait_changes(
   self : UITraitChangeObservable,
@@ -109212,6 +109845,26 @@ pub fn UITraitChangeObservable::unregister_for_trait_changes(
     self.as_object(),
     @Objc2Runtime.sel_register(b"unregisterForTraitChanges:"),
     registration.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UITraitChangeObservable` configured with
+/// `UITraitChangeObservable::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITraitChangeObservable::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITraitChangeObservable {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UITraitChangeObservable"),
+  )
+  UITraitChangeObservable::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UITraitChangeObservable::implement",
+    ),
   )
 }
 
@@ -109248,6 +109901,26 @@ pub fn UIFocusAnimationContext::duration(
   @Objc2Runtime.msg_send_f64(
     self.as_object(),
     @Objc2Runtime.sel_register(b"duration"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIFocusAnimationContext` configured with
+/// `UIFocusAnimationContext::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIFocusAnimationContext::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIFocusAnimationContext {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIFocusAnimationContext"),
+  )
+  UIFocusAnimationContext::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIFocusAnimationContext::implement",
+    ),
   )
 }
 
@@ -109445,6 +110118,26 @@ pub fn UIFocusEnvironment::sound_identifier_for_focus_update_in_context(
     None => None
     Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIFocusEnvironment` configured with
+/// `UIFocusEnvironment::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIFocusEnvironment::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIFocusEnvironment {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIFocusEnvironment"),
+  )
+  UIFocusEnvironment::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIFocusEnvironment::implement",
+    ),
+  )
 }
 
 ///|
@@ -109770,6 +110463,23 @@ pub fn UIFocusItem::did_hint_focus_movement(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIFocusItem` configured with
+/// `UIFocusItem::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIFocusItem::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIFocusItem {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIFocusItem"),
+  )
+  UIFocusItem::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "UIFocusItem::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-canBecomeFocused` (protocol `UIFocusItem`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -109957,6 +110667,26 @@ pub fn UIFocusItemContainer::focus_items_in_rect(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIFocusItemContainer` configured with
+/// `UIFocusItemContainer::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIFocusItemContainer::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIFocusItemContainer {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIFocusItemContainer"),
+  )
+  UIFocusItemContainer::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIFocusItemContainer::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-coordinateSpace` (protocol `UIFocusItemContainer`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -110059,6 +110789,28 @@ pub fn UIFocusItemScrollableContainer::visible_size(
     @Objc2Runtime.sel_register(b"visibleSize"),
   )
   ({ width: objc2_v0, height: objc2_v1, } : @CoreFoundation.CGSize)
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIFocusItemScrollableContainer` configured with
+/// `UIFocusItemScrollableContainer::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIFocusItemScrollableContainer::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIFocusItemScrollableContainer {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIFocusItemScrollableContainer",
+    ),
+  )
+  UIFocusItemScrollableContainer::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIFocusItemScrollableContainer::implement",
+    ),
+  )
 }
 
 ///|
@@ -110177,6 +110929,26 @@ pub fn UIPickerViewDataSource::picker_view(
     self.as_object(),
     picker_view.as_object(),
     component,
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIPickerViewDataSource` configured with
+/// `UIPickerViewDataSource::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIPickerViewDataSource::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIPickerViewDataSource {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIPickerViewDataSource"),
+  )
+  UIPickerViewDataSource::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIPickerViewDataSource::implement",
+    ),
   )
 }
 
@@ -110373,6 +111145,26 @@ pub fn UIPickerViewDelegate::picker_view_did_select_row(
     picker_view.as_object(),
     row,
     component,
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIPickerViewDelegate` configured with
+/// `UIPickerViewDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIPickerViewDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIPickerViewDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIPickerViewDelegate"),
+  )
+  UIPickerViewDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIPickerViewDelegate::implement",
+    ),
   )
 }
 
@@ -110603,6 +111395,23 @@ pub fn UIInteraction::did_move_to_view(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIInteraction` configured with
+/// `UIInteraction::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIInteraction::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIInteraction {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIInteraction"),
+  )
+  UIInteraction::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "UIInteraction::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-view` (protocol `UIInteraction`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -110747,6 +111556,28 @@ pub async fn UIContextMenuInteractionAnimating::add_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIContextMenuInteractionAnimating` configured with
+/// `UIContextMenuInteractionAnimating::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIContextMenuInteractionAnimating::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIContextMenuInteractionAnimating {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIContextMenuInteractionAnimating",
+    ),
+  )
+  UIContextMenuInteractionAnimating::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIContextMenuInteractionAnimating::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-previewViewController` (protocol `UIContextMenuInteractionAnimating`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -110837,6 +111668,28 @@ pub fn UIContextMenuInteractionCommitAnimating::set_preferred_commit_style(
     self.as_object(),
     @Objc2Runtime.sel_register(b"setPreferredCommitStyle:"),
     @Objc2Runtime.enum_to_i64(value),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIContextMenuInteractionCommitAnimating` configured with
+/// `UIContextMenuInteractionCommitAnimating::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIContextMenuInteractionCommitAnimating::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIContextMenuInteractionCommitAnimating {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIContextMenuInteractionCommitAnimating",
+    ),
+  )
+  UIContextMenuInteractionCommitAnimating::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIContextMenuInteractionCommitAnimating::implement",
+    ),
   )
 }
 
@@ -111137,6 +111990,28 @@ pub fn UIContextMenuInteractionDelegate::context_menu_interaction_preview_for_di
     None => None
     Some(o) => Some(UITargetedPreview::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIContextMenuInteractionDelegate` configured with
+/// `UIContextMenuInteractionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIContextMenuInteractionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIContextMenuInteractionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIContextMenuInteractionDelegate",
+    ),
+  )
+  UIContextMenuInteractionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIContextMenuInteractionDelegate::implement",
+    ),
+  )
 }
 
 ///|
@@ -111659,6 +112534,26 @@ pub fn UIScrollViewDelegate::scroll_view_did_change_adjusted_content_inset(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIScrollViewDelegate` configured with
+/// `UIScrollViewDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIScrollViewDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIScrollViewDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIScrollViewDelegate"),
+  )
+  UIScrollViewDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIScrollViewDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-scrollViewDidScroll:` (protocol `UIScrollViewDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -112105,6 +113000,28 @@ pub fn UIPickerViewAccessibilityDelegate::picker_view_accessibility_attributed_u
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIPickerViewAccessibilityDelegate` configured with
+/// `UIPickerViewAccessibilityDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIPickerViewAccessibilityDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIPickerViewAccessibilityDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIPickerViewAccessibilityDelegate",
+    ),
+  )
+  UIPickerViewAccessibilityDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIPickerViewAccessibilityDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-pickerView:accessibilityLabelForComponent:` (protocol `UIPickerViewAccessibilityDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -112310,6 +113227,28 @@ pub fn UIScrollViewAccessibilityDelegate::accessibility_attributed_scroll_status
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIScrollViewAccessibilityDelegate` configured with
+/// `UIScrollViewAccessibilityDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIScrollViewAccessibilityDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIScrollViewAccessibilityDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIScrollViewAccessibilityDelegate",
+    ),
+  )
+  UIScrollViewAccessibilityDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIScrollViewAccessibilityDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-accessibilityScrollStatusForScrollView:` (protocol `UIScrollViewAccessibilityDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -112386,6 +113325,28 @@ pub fn UIAccessibilityContainerDataTableCell::accessibility_column_range(
       location: objc2_v0.reinterpret_as_uint64(),
       length: objc2_v1.reinterpret_as_uint64(),
     } : @Foundation.NSRange)
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIAccessibilityContainerDataTableCell` configured with
+/// `UIAccessibilityContainerDataTableCell::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIAccessibilityContainerDataTableCell::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIAccessibilityContainerDataTableCell {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIAccessibilityContainerDataTableCell",
+    ),
+  )
+  UIAccessibilityContainerDataTableCell::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIAccessibilityContainerDataTableCell::implement",
+    ),
+  )
 }
 
 ///|
@@ -112517,6 +113478,28 @@ pub fn UIAccessibilityContainerDataTable::accessibility_header_elements_for_colu
     Some(o) => Some(@Foundation.NSArray::from_object(o))
   }
   objc2_untyped.map(fn(a) { @Foundation.NSArrayOf::from_nsarray(a) })
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIAccessibilityContainerDataTable` configured with
+/// `UIAccessibilityContainerDataTable::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIAccessibilityContainerDataTable::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIAccessibilityContainerDataTable {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIAccessibilityContainerDataTable",
+    ),
+  )
+  UIAccessibilityContainerDataTable::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIAccessibilityContainerDataTable::implement",
+    ),
+  )
 }
 
 ///|
@@ -113260,6 +114243,26 @@ pub fn UITextInputTraits::set_allows_number_pad_popover(
     self.as_object(),
     @Objc2Runtime.sel_register(b"setAllowsNumberPadPopover:"),
     value,
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UITextInputTraits` configured with
+/// `UITextInputTraits::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITextInputTraits::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITextInputTraits {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UITextInputTraits"),
+  )
+  UITextInputTraits::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UITextInputTraits::implement",
+    ),
   )
 }
 
@@ -114115,6 +115118,23 @@ pub fn UIKeyInput::delete_backward(self : UIKeyInput) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
     @Objc2Runtime.sel_register(b"deleteBackward"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIKeyInput` configured with
+/// `UIKeyInput::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIKeyInput::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIKeyInput {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIKeyInput"),
+  )
+  UIKeyInput::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "UIKeyInput::implement"),
   )
 }
 
@@ -115326,6 +116346,23 @@ pub fn UITextInput::unobscured_content_rect(
       origin: { x: objc2_v0, y: objc2_v1, },
       size: { width: objc2_v2, height: objc2_v3, },
     } : @CoreFoundation.CGRect)
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UITextInput` configured with
+/// `UITextInput::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITextInput::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITextInput {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UITextInput"),
+  )
+  UITextInput::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "UITextInput::implement"),
+  )
 }
 
 ///|
@@ -116930,6 +117967,26 @@ pub fn UITextInputDelegate::conversation_context(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UITextInputDelegate` configured with
+/// `UITextInputDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITextInputDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITextInputDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UITextInputDelegate"),
+  )
+  UITextInputDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UITextInputDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-selectionWillChange:` (protocol `UITextInputDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -117139,6 +118196,26 @@ pub fn UITextInputTokenizer::is_position_within_text_unit(
     position.as_object(),
     @Objc2Runtime.enum_to_i64(granularity),
     direction,
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UITextInputTokenizer` configured with
+/// `UITextInputTokenizer::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITextInputTokenizer::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITextInputTokenizer {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UITextInputTokenizer"),
+  )
+  UITextInputTokenizer::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UITextInputTokenizer::implement",
+    ),
   )
 }
 
@@ -117419,6 +118496,26 @@ pub fn UIDropInteractionDelegate::drop_interaction_item(
     interaction.as_object(),
     item.as_object(),
     animator.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIDropInteractionDelegate` configured with
+/// `UIDropInteractionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIDropInteractionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIDropInteractionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIDropInteractionDelegate"),
+  )
+  UIDropInteractionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIDropInteractionDelegate::implement",
+    ),
   )
 }
 
@@ -117797,6 +118894,23 @@ pub fn UIViewAnimating::finish_animation_at_position(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIViewAnimating` configured with
+/// `UIViewAnimating::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIViewAnimating::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIViewAnimating {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIViewAnimating"),
+  )
+  UIViewAnimating::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "UIViewAnimating::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-state` (protocol `UIViewAnimating`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -118120,6 +119234,26 @@ pub async fn UIViewImplicitlyAnimating::add_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIViewImplicitlyAnimating` configured with
+/// `UIViewImplicitlyAnimating::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIViewImplicitlyAnimating::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIViewImplicitlyAnimating {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIViewImplicitlyAnimating"),
+  )
+  UIViewImplicitlyAnimating::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIViewImplicitlyAnimating::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-addAnimations:delayFactor:` (protocol `UIViewImplicitlyAnimating`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@?d`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -118277,6 +119411,23 @@ pub async fn UIDragAnimating::add_async(
   UIDragAnimating::add_raw(self, objc2_box.block_i64())
   objc2_box.raise_if_thrown()
   objc2_box.wait_i64()
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIDragAnimating` configured with
+/// `UIDragAnimating::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIDragAnimating::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIDragAnimating {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIDragAnimating"),
+  )
+  UIDragAnimating::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "UIDragAnimating::implement"),
+  )
 }
 
 ///|
@@ -118646,6 +119797,26 @@ pub fn UIDragInteractionDelegate::drag_interaction_item(
     interaction.as_object(),
     item.as_object(),
     animator.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIDragInteractionDelegate` configured with
+/// `UIDragInteractionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIDragInteractionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIDragInteractionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIDragInteractionDelegate"),
+  )
+  UIDragInteractionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIDragInteractionDelegate::implement",
+    ),
   )
 }
 
@@ -119259,6 +120430,23 @@ pub fn UITextDraggable::set_text_drag_options(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UITextDraggable` configured with
+/// `UITextDraggable::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITextDraggable::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITextDraggable {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UITextDraggable"),
+  )
+  UITextDraggable::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "UITextDraggable::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-textDragDelegate` (protocol `UITextDraggable`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -119473,6 +120661,26 @@ pub fn UITextDragDelegate::text_draggable_view_drag_session_did_end(
     text_draggable_view.as_object(),
     session.as_object(),
     @Objc2Runtime.enum_to_i64(operation),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UITextDragDelegate` configured with
+/// `UITextDragDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITextDragDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITextDragDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UITextDragDelegate"),
+  )
+  UITextDragDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UITextDragDelegate::implement",
+    ),
   )
 }
 
@@ -119700,6 +120908,26 @@ pub fn UITextDragRequest::drag_session(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UITextDragRequest` configured with
+/// `UITextDragRequest::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITextDragRequest::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITextDragRequest {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UITextDragRequest"),
+  )
+  UITextDragRequest::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UITextDragRequest::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-dragRange` (protocol `UITextDragRequest`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -119878,6 +121106,26 @@ pub fn UITextPasteDelegate::text_paste_configuration_supporting_should_animate_p
     text_paste_configuration_supporting.as_object(),
     attributed_string.as_object(),
     text_range.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UITextPasteDelegate` configured with
+/// `UITextPasteDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITextPasteDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITextPasteDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UITextPasteDelegate"),
+  )
+  UITextPasteDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UITextPasteDelegate::implement",
+    ),
   )
 }
 
@@ -120133,6 +121381,23 @@ pub fn UITextPasteItem::set_default_result(self : UITextPasteItem) -> Unit {
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UITextPasteItem` configured with
+/// `UITextPasteItem::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITextPasteItem::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITextPasteItem {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UITextPasteItem"),
+  )
+  UITextPasteItem::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "UITextPasteItem::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-itemProvider` (protocol `UITextPasteItem`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -120323,6 +121588,28 @@ pub fn UITextPasteConfigurationSupporting::set_paste_delegate(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UITextPasteConfigurationSupporting` configured with
+/// `UITextPasteConfigurationSupporting::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITextPasteConfigurationSupporting::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITextPasteConfigurationSupporting {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UITextPasteConfigurationSupporting",
+    ),
+  )
+  UITextPasteConfigurationSupporting::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UITextPasteConfigurationSupporting::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-pasteDelegate` (protocol `UITextPasteConfigurationSupporting`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -120419,6 +121706,23 @@ pub fn UITextDroppable::is_text_drop_active(self : UITextDroppable) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
     @Objc2Runtime.sel_register(b"isTextDropActive"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UITextDroppable` configured with
+/// `UITextDroppable::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITextDroppable::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITextDroppable {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UITextDroppable"),
+  )
+  UITextDroppable::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "UITextDroppable::implement"),
   )
 }
 
@@ -120636,6 +121940,26 @@ pub fn UITextDropDelegate::text_droppable_view_drop_session_did_end(
     @Objc2Runtime.sel_register(b"textDroppableView:dropSessionDidEnd:"),
     text_droppable_view.as_object(),
     session.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UITextDropDelegate` configured with
+/// `UITextDropDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITextDropDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITextDropDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UITextDropDelegate"),
+  )
+  UITextDropDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UITextDropDelegate::implement",
+    ),
   )
 }
 
@@ -120908,6 +122232,26 @@ pub fn UITextDropRequest::drop_session(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UITextDropRequest` configured with
+/// `UITextDropRequest::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITextDropRequest::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITextDropRequest {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UITextDropRequest"),
+  )
+  UITextDropRequest::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UITextDropRequest::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-dropPosition` (protocol `UITextDropRequest`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -121006,6 +122350,28 @@ pub fn UIContentSizeCategoryAdjusting::set_adjusts_font_for_content_size_categor
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIContentSizeCategoryAdjusting` configured with
+/// `UIContentSizeCategoryAdjusting::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIContentSizeCategoryAdjusting::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIContentSizeCategoryAdjusting {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIContentSizeCategoryAdjusting",
+    ),
+  )
+  UIContentSizeCategoryAdjusting::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIContentSizeCategoryAdjusting::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-adjustsFontForContentSizeCategory` (protocol `UIContentSizeCategoryAdjusting`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -121072,6 +122438,26 @@ pub fn UILetterformAwareAdjusting::set_sizing_rule(
     self.as_object(),
     @Objc2Runtime.sel_register(b"setSizingRule:"),
     @Objc2Runtime.enum_to_i64(value),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UILetterformAwareAdjusting` configured with
+/// `UILetterformAwareAdjusting::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UILetterformAwareAdjusting::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UILetterformAwareAdjusting {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UILetterformAwareAdjusting"),
+  )
+  UILetterformAwareAdjusting::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UILetterformAwareAdjusting::implement",
+    ),
   )
 }
 
@@ -121438,6 +122824,26 @@ pub fn UITextFieldDelegate::text_field_insert_input_suggestion(
     @Objc2Runtime.sel_register(b"textField:insertInputSuggestion:"),
     text_field.as_object(),
     input_suggestion.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UITextFieldDelegate` configured with
+/// `UITextFieldDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITextFieldDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITextFieldDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UITextFieldDelegate"),
+  )
+  UITextFieldDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UITextFieldDelegate::implement",
+    ),
   )
 }
 
@@ -121945,6 +123351,26 @@ pub fn UIActionSheetDelegate::action_sheet_did_dismiss_with_button_index(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIActionSheetDelegate` configured with
+/// `UIActionSheetDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIActionSheetDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIActionSheetDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIActionSheetDelegate"),
+  )
+  UIActionSheetDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIActionSheetDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-actionSheet:clickedButtonAtIndex:` (protocol `UIActionSheetDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -122186,6 +123612,26 @@ pub fn UIAlertViewDelegate::alert_view_should_enable_first_other_button(
     self.as_object(),
     @Objc2Runtime.sel_register(b"alertViewShouldEnableFirstOtherButton:"),
     alert_view.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIAlertViewDelegate` configured with
+/// `UIAlertViewDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIAlertViewDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIAlertViewDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIAlertViewDelegate"),
+  )
+  UIAlertViewDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIAlertViewDelegate::implement",
+    ),
   )
 }
 
@@ -123741,6 +125187,26 @@ pub async fn UIApplicationDelegate::application_handle_watch_kit_extension_reque
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIApplicationDelegate` configured with
+/// `UIApplicationDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIApplicationDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIApplicationDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIApplicationDelegate"),
+  )
+  UIApplicationDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIApplicationDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-applicationDidFinishLaunching:` (protocol `UIApplicationDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -125268,6 +126734,26 @@ pub fn UIViewControllerRestoration::view_controller_with_restoration_identifier_
 }
 
 ///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIViewControllerRestoration` configured with
+/// `UIViewControllerRestoration::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIViewControllerRestoration::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIViewControllerRestoration {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIViewControllerRestoration"),
+  )
+  UIViewControllerRestoration::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIViewControllerRestoration::implement",
+    ),
+  )
+}
+
+///|
 /// Docs: https://developer.apple.com/documentation/uikit/uidatasourcemodelassociation/modelidentifierforelement(at:in:)
 pub fn UIDataSourceModelAssociation::model_identifier_for_element_at_index_path(
   self : UIDataSourceModelAssociation,
@@ -125314,6 +126800,26 @@ pub fn[S : @Foundation.ToNSString] UIDataSourceModelAssociation::index_path_for_
     None => None
     Some(o) => Some(@Foundation.NSIndexPath::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIDataSourceModelAssociation` configured with
+/// `UIDataSourceModelAssociation::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIDataSourceModelAssociation::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIDataSourceModelAssociation {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIDataSourceModelAssociation"),
+  )
+  UIDataSourceModelAssociation::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIDataSourceModelAssociation::implement",
+    ),
+  )
 }
 
 ///|
@@ -125441,6 +126947,23 @@ pub fn UIStateRestoring::application_finished_restoring_state(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIStateRestoring` configured with
+/// `UIStateRestoring::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIStateRestoring::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIStateRestoring {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIStateRestoring"),
+  )
+  UIStateRestoring::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "UIStateRestoring::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-restorationParent` (protocol `UIStateRestoring`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -125534,6 +127057,26 @@ pub fn UIObjectRestoration::object_with_restoration_identifier_path(
     None => None
     Some(o) => Some(UIStateRestoring::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIObjectRestoration` configured with
+/// `UIObjectRestoration::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIObjectRestoration::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIObjectRestoration {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIObjectRestoration"),
+  )
+  UIObjectRestoration::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIObjectRestoration::implement",
+    ),
+  )
 }
 
 ///|
@@ -125733,6 +127276,23 @@ pub fn UISceneDelegate::scene_did_update_user_activity(
     @Objc2Runtime.sel_register(b"scene:didUpdateUserActivity:"),
     scene.as_object(),
     user_activity.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UISceneDelegate` configured with
+/// `UISceneDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UISceneDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UISceneDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UISceneDelegate"),
+  )
+  UISceneDelegate::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "UISceneDelegate::implement"),
   )
 }
 
@@ -126161,6 +127721,26 @@ pub fn UIContentContainer::will_transition_to_trait_collection(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIContentContainer` configured with
+/// `UIContentContainer::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIContentContainer::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIContentContainer {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIContentContainer"),
+  )
+  UIContentContainer::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIContentContainer::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-preferredContentSize` (protocol `UIContentContainer`) on the class `decl`
 /// declares; selector and `@encode` (`{CGSize=dd}@:`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -126425,6 +128005,26 @@ pub fn UIViewControllerPreviewing::set_source_rect(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIViewControllerPreviewing` configured with
+/// `UIViewControllerPreviewing::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIViewControllerPreviewing::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIViewControllerPreviewing {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIViewControllerPreviewing"),
+  )
+  UIViewControllerPreviewing::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIViewControllerPreviewing::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-previewingGestureRecognizerForFailureRelationship` (protocol `UIViewControllerPreviewing`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -126577,6 +128177,28 @@ pub fn UIViewControllerPreviewingDelegate::previewing_context_commit_view_contro
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIViewControllerPreviewingDelegate` configured with
+/// `UIViewControllerPreviewingDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIViewControllerPreviewingDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIViewControllerPreviewingDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIViewControllerPreviewingDelegate",
+    ),
+  )
+  UIViewControllerPreviewingDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIViewControllerPreviewingDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-previewingContext:viewControllerForLocation:` (protocol `UIViewControllerPreviewingDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`@@:@{CGPoint=dd}`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -126653,6 +128275,26 @@ pub fn UIPreviewActionItem::title(self : UIPreviewActionItem) -> String {
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIPreviewActionItem` configured with
+/// `UIPreviewActionItem::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIPreviewActionItem::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIPreviewActionItem {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIPreviewActionItem"),
+  )
+  UIPreviewActionItem::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIPreviewActionItem::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-title` (protocol `UIPreviewActionItem`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -126690,6 +128332,28 @@ pub fn UISpringLoadedInteractionSupporting::set_spring_loaded(
     self.as_object(),
     @Objc2Runtime.sel_register(b"setSpringLoaded:"),
     value,
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UISpringLoadedInteractionSupporting` configured with
+/// `UISpringLoadedInteractionSupporting::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UISpringLoadedInteractionSupporting::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UISpringLoadedInteractionSupporting {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UISpringLoadedInteractionSupporting",
+    ),
+  )
+  UISpringLoadedInteractionSupporting::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UISpringLoadedInteractionSupporting::implement",
+    ),
   )
 }
 
@@ -126757,6 +128421,28 @@ pub fn UIAccessibilityIdentification::set_accessibility_identifier(
         None => None
         Some(v) => Some(v.as_object())
       },
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIAccessibilityIdentification` configured with
+/// `UIAccessibilityIdentification::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIAccessibilityIdentification::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIAccessibilityIdentification {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIAccessibilityIdentification",
+    ),
+  )
+  UIAccessibilityIdentification::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIAccessibilityIdentification::implement",
     ),
   )
 }
@@ -126880,6 +128566,28 @@ pub fn[S : @Foundation.ToNSString] UIGuidedAccessRestrictionDelegate::detail_tex
     None => None
     Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIGuidedAccessRestrictionDelegate` configured with
+/// `UIGuidedAccessRestrictionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIGuidedAccessRestrictionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIGuidedAccessRestrictionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIGuidedAccessRestrictionDelegate",
+    ),
+  )
+  UIGuidedAccessRestrictionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIGuidedAccessRestrictionDelegate::implement",
+    ),
+  )
 }
 
 ///|
@@ -127094,6 +128802,28 @@ pub fn UIAccessibilityReadingContent::accessibility_attributed_page_content(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIAccessibilityReadingContent` configured with
+/// `UIAccessibilityReadingContent::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIAccessibilityReadingContent::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIAccessibilityReadingContent {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIAccessibilityReadingContent",
+    ),
+  )
+  UIAccessibilityReadingContent::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIAccessibilityReadingContent::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-accessibilityLineNumberForPoint:` (protocol `UIAccessibilityReadingContent`) on the class `decl`
 /// declares; selector and `@encode` (`q@:{CGPoint=dd}`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -127279,6 +129009,28 @@ pub fn UIAccessibilityContentSizeCategoryImageAdjusting::set_adjusts_image_size_
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIAccessibilityContentSizeCategoryImageAdjusting` configured with
+/// `UIAccessibilityContentSizeCategoryImageAdjusting::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIAccessibilityContentSizeCategoryImageAdjusting::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIAccessibilityContentSizeCategoryImageAdjusting {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIAccessibilityContentSizeCategoryImageAdjusting",
+    ),
+  )
+  UIAccessibilityContentSizeCategoryImageAdjusting::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIAccessibilityContentSizeCategoryImageAdjusting::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-adjustsImageSizeForAccessibilityContentSizeCategory` (protocol `UIAccessibilityContentSizeCategoryImageAdjusting`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -127336,6 +129088,23 @@ pub fn UIBarPositioning::bar_position(self : UIBarPositioning) -> UIBarPosition 
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIBarPositioning` configured with
+/// `UIBarPositioning::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIBarPositioning::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIBarPositioning {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIBarPositioning"),
+  )
+  UIBarPositioning::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "UIBarPositioning::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-barPosition` (protocol `UIBarPositioning`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -127366,6 +129135,26 @@ pub fn UIBarPositioningDelegate::position_for_bar(
         bar.as_object(),
       ),
     ) : UIBarPosition)
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIBarPositioningDelegate` configured with
+/// `UIBarPositioningDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIBarPositioningDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIBarPositioningDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIBarPositioningDelegate"),
+  )
+  UIBarPositioningDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIBarPositioningDelegate::implement",
+    ),
+  )
 }
 
 ///|
@@ -127496,6 +129285,26 @@ pub fn UIDataSourceTranslating::perform_using_presentation_values_raw(
     self.as_object(),
     @Objc2Runtime.sel_register(b"performUsingPresentationValues:"),
     @Objc2Runtime.block_as_object(actions_to_translate),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIDataSourceTranslating` configured with
+/// `UIDataSourceTranslating::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIDataSourceTranslating::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIDataSourceTranslating {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIDataSourceTranslating"),
+  )
+  UIDataSourceTranslating::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIDataSourceTranslating::implement",
+    ),
   )
 }
 
@@ -127785,6 +129594,26 @@ pub fn[S : @Foundation.ToNSString] UICollectionViewDataSource::collection_view_i
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UICollectionViewDataSource` configured with
+/// `UICollectionViewDataSource::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UICollectionViewDataSource::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UICollectionViewDataSource {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UICollectionViewDataSource"),
+  )
+  UICollectionViewDataSource::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UICollectionViewDataSource::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-collectionView:numberOfItemsInSection:` (protocol `UICollectionViewDataSource`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -128044,6 +129873,28 @@ pub fn UICollectionViewDataSourcePrefetching::collection_view_cancel_prefetching
     ),
     collection_view.as_object(),
     index_paths.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UICollectionViewDataSourcePrefetching` configured with
+/// `UICollectionViewDataSourcePrefetching::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UICollectionViewDataSourcePrefetching::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UICollectionViewDataSourcePrefetching {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UICollectionViewDataSourcePrefetching",
+    ),
+  )
+  UICollectionViewDataSourcePrefetching::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UICollectionViewDataSourcePrefetching::implement",
+    ),
   )
 }
 
@@ -129078,6 +130929,26 @@ pub fn UICollectionViewDelegate::collection_view_preview_for_dismissing_context_
     None => None
     Some(o) => Some(UITargetedPreview::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UICollectionViewDelegate` configured with
+/// `UICollectionViewDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UICollectionViewDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UICollectionViewDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UICollectionViewDelegate"),
+  )
+  UICollectionViewDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UICollectionViewDelegate::implement",
+    ),
+  )
 }
 
 ///|
@@ -130541,6 +132412,26 @@ pub fn UICollectionViewDragDelegate::collection_view_drag_session_is_restricted_
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UICollectionViewDragDelegate` configured with
+/// `UICollectionViewDragDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UICollectionViewDragDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UICollectionViewDragDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UICollectionViewDragDelegate"),
+  )
+  UICollectionViewDragDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UICollectionViewDragDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-collectionView:itemsForBeginningDragSession:atIndexPath:` (protocol `UICollectionViewDragDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`@@:@@@`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -130884,6 +132775,26 @@ pub fn UICollectionViewDropDelegate::collection_view_drop_preview_parameters_for
     None => None
     Some(o) => Some(UIDragPreviewParameters::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UICollectionViewDropDelegate` configured with
+/// `UICollectionViewDropDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UICollectionViewDropDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UICollectionViewDropDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UICollectionViewDropDelegate"),
+  )
+  UICollectionViewDropDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UICollectionViewDropDelegate::implement",
+    ),
+  )
 }
 
 ///|
@@ -131259,6 +133170,28 @@ pub fn UICollectionViewDropCoordinator::drop_item_to_target(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UICollectionViewDropCoordinator` configured with
+/// `UICollectionViewDropCoordinator::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UICollectionViewDropCoordinator::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UICollectionViewDropCoordinator {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UICollectionViewDropCoordinator",
+    ),
+  )
+  UICollectionViewDropCoordinator::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UICollectionViewDropCoordinator::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-items` (protocol `UICollectionViewDropCoordinator`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -131507,6 +133440,26 @@ pub fn UICollectionViewDropItem::preview_size(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UICollectionViewDropItem` configured with
+/// `UICollectionViewDropItem::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UICollectionViewDropItem::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UICollectionViewDropItem {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UICollectionViewDropItem"),
+  )
+  UICollectionViewDropItem::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UICollectionViewDropItem::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-dragItem` (protocol `UICollectionViewDropItem`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -131628,6 +133581,28 @@ pub fn UICollectionViewDropPlaceholderContext::set_needs_cell_update(
   @Objc2Runtime.msg_send_void(
     self.as_object(),
     @Objc2Runtime.sel_register(b"setNeedsCellUpdate"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UICollectionViewDropPlaceholderContext` configured with
+/// `UICollectionViewDropPlaceholderContext::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UICollectionViewDropPlaceholderContext::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UICollectionViewDropPlaceholderContext {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UICollectionViewDropPlaceholderContext",
+    ),
+  )
+  UICollectionViewDropPlaceholderContext::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UICollectionViewDropPlaceholderContext::implement",
+    ),
   )
 }
 
@@ -131890,6 +133865,28 @@ pub fn UICollectionViewDelegateFlowLayout::collection_view_layout_reference_size
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UICollectionViewDelegateFlowLayout` configured with
+/// `UICollectionViewDelegateFlowLayout::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UICollectionViewDelegateFlowLayout::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UICollectionViewDelegateFlowLayout {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UICollectionViewDelegateFlowLayout",
+    ),
+  )
+  UICollectionViewDelegateFlowLayout::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UICollectionViewDelegateFlowLayout::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-collectionView:layout:sizeForItemAtIndexPath:` (protocol `UICollectionViewDelegateFlowLayout`) on the class `decl`
 /// declares; selector and `@encode` (`{CGSize=dd}@:@@@`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -132136,6 +134133,26 @@ pub fn NSCollectionLayoutContainer::effective_content_insets(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSCollectionLayoutContainer` configured with
+/// `NSCollectionLayoutContainer::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSCollectionLayoutContainer::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSCollectionLayoutContainer {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSCollectionLayoutContainer"),
+  )
+  NSCollectionLayoutContainer::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSCollectionLayoutContainer::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-contentSize` (protocol `NSCollectionLayoutContainer`) on the class `decl`
 /// declares; selector and `@encode` (`{CGSize=dd}@:`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -132203,6 +134220,28 @@ pub fn NSCollectionLayoutEnvironment::trait_collection(
         @Objc2Runtime.Other,
       ),
       "NSCollectionLayoutEnvironment::traitCollection",
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSCollectionLayoutEnvironment` configured with
+/// `NSCollectionLayoutEnvironment::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSCollectionLayoutEnvironment::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSCollectionLayoutEnvironment {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "NSCollectionLayoutEnvironment",
+    ),
+  )
+  NSCollectionLayoutEnvironment::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSCollectionLayoutEnvironment::implement",
     ),
   )
 }
@@ -132554,6 +134593,28 @@ pub fn NSCollectionLayoutVisibleItem::represented_element_kind(
     self.as_object(),
     @Objc2Runtime.sel_register(b"representedElementKind"),
     @Objc2Runtime.Other,
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSCollectionLayoutVisibleItem` configured with
+/// `NSCollectionLayoutVisibleItem::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSCollectionLayoutVisibleItem::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSCollectionLayoutVisibleItem {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "NSCollectionLayoutVisibleItem",
+    ),
+  )
+  NSCollectionLayoutVisibleItem::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSCollectionLayoutVisibleItem::implement",
+    ),
   )
 }
 
@@ -132960,6 +135021,26 @@ pub fn UIGestureRecognizerDelegate::gesture_recognizer_should_receive_event(
     @Objc2Runtime.sel_register(b"gestureRecognizer:shouldReceiveEvent:"),
     gesture_recognizer.as_object(),
     event.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIGestureRecognizerDelegate` configured with
+/// `UIGestureRecognizerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIGestureRecognizerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIGestureRecognizerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIGestureRecognizerDelegate"),
+  )
+  UIGestureRecognizerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIGestureRecognizerDelegate::implement",
+    ),
   )
 }
 
@@ -134273,6 +136354,26 @@ pub fn UITableViewDelegate::table_view_will_end_context_menu_interaction_with_co
         None => None
         Some(v) => Some(v.as_object())
       },
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UITableViewDelegate` configured with
+/// `UITableViewDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITableViewDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITableViewDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UITableViewDelegate"),
+  )
+  UITableViewDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UITableViewDelegate::implement",
     ),
   )
 }
@@ -136011,6 +138112,26 @@ pub fn UITableViewDataSource::table_view_move_row_at_index_path(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UITableViewDataSource` configured with
+/// `UITableViewDataSource::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITableViewDataSource::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITableViewDataSource {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UITableViewDataSource"),
+  )
+  UITableViewDataSource::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UITableViewDataSource::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-tableView:numberOfRowsInSection:` (protocol `UITableViewDataSource`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -136346,6 +138467,28 @@ pub fn UITableViewDataSourcePrefetching::table_view_cancel_prefetching_for_rows_
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UITableViewDataSourcePrefetching` configured with
+/// `UITableViewDataSourcePrefetching::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITableViewDataSourcePrefetching::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITableViewDataSourcePrefetching {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UITableViewDataSourcePrefetching",
+    ),
+  )
+  UITableViewDataSourcePrefetching::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UITableViewDataSourcePrefetching::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-tableView:prefetchRowsAtIndexPaths:` (protocol `UITableViewDataSourcePrefetching`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -136542,6 +138685,26 @@ pub fn UITableViewDragDelegate::table_view_drag_session_is_restricted_to_draggin
     ),
     table_view.as_object(),
     session.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UITableViewDragDelegate` configured with
+/// `UITableViewDragDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITableViewDragDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITableViewDragDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UITableViewDragDelegate"),
+  )
+  UITableViewDragDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UITableViewDragDelegate::implement",
+    ),
   )
 }
 
@@ -136889,6 +139052,26 @@ pub fn UITableViewDropDelegate::table_view_drop_preview_parameters_for_row_at_in
     None => None
     Some(o) => Some(UIDragPreviewParameters::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UITableViewDropDelegate` configured with
+/// `UITableViewDropDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITableViewDropDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITableViewDropDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UITableViewDropDelegate"),
+  )
+  UITableViewDropDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UITableViewDropDelegate::implement",
+    ),
+  )
 }
 
 ///|
@@ -137254,6 +139437,26 @@ pub fn UITableViewDropCoordinator::drop_item_to_target(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UITableViewDropCoordinator` configured with
+/// `UITableViewDropCoordinator::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITableViewDropCoordinator::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITableViewDropCoordinator {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UITableViewDropCoordinator"),
+  )
+  UITableViewDropCoordinator::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UITableViewDropCoordinator::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-items` (protocol `UITableViewDropCoordinator`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -137488,6 +139691,26 @@ pub fn UITableViewDropItem::preview_size(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UITableViewDropItem` configured with
+/// `UITableViewDropItem::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITableViewDropItem::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITableViewDropItem {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UITableViewDropItem"),
+  )
+  UITableViewDropItem::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UITableViewDropItem::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-dragItem` (protocol `UITableViewDropItem`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -137598,6 +139821,28 @@ pub fn UITableViewDropPlaceholderContext::delete_placeholder(
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
     @Objc2Runtime.sel_register(b"deletePlaceholder"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UITableViewDropPlaceholderContext` configured with
+/// `UITableViewDropPlaceholderContext::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITableViewDropPlaceholderContext::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITableViewDropPlaceholderContext {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UITableViewDropPlaceholderContext",
+    ),
+  )
+  UITableViewDropPlaceholderContext::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UITableViewDropPlaceholderContext::implement",
+    ),
   )
 }
 
@@ -137815,6 +140060,26 @@ pub fn UIConfigurationState::supports_secure_coding() -> Bool {
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIConfigurationState` configured with
+/// `UIConfigurationState::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIConfigurationState::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIConfigurationState {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIConfigurationState"),
+  )
+  UIConfigurationState::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIConfigurationState::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-traitCollection` (protocol `UIConfigurationState`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -137991,6 +140256,26 @@ pub fn UIContentConfiguration::updated_configuration_for_state(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIContentConfiguration` configured with
+/// `UIContentConfiguration::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIContentConfiguration::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIContentConfiguration {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIContentConfiguration"),
+  )
+  UIContentConfiguration::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIContentConfiguration::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-makeContentView` (protocol `UIContentConfiguration`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -138079,6 +140364,23 @@ pub fn UIContentView::supports_configuration(
     self.as_object(),
     @Objc2Runtime.sel_register(b"supportsConfiguration:"),
     configuration.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIContentView` configured with
+/// `UIContentView::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIContentView::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIContentView {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIContentView"),
+  )
+  UIContentView::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "UIContentView::implement"),
   )
 }
 
@@ -138230,6 +140532,28 @@ pub fn[S : @Foundation.ToNSString] UINavigationItemRenameDelegate::navigation_it
     @Objc2Runtime.sel_register(b"navigationItem:shouldEndRenamingWithTitle:"),
     navigation_item.as_object(),
     title.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UINavigationItemRenameDelegate` configured with
+/// `UINavigationItemRenameDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UINavigationItemRenameDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UINavigationItemRenameDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UINavigationItemRenameDelegate",
+    ),
+  )
+  UINavigationItemRenameDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UINavigationItemRenameDelegate::implement",
+    ),
   )
 }
 
@@ -138398,6 +140722,26 @@ pub fn UIDocumentPickerDelegate::document_picker_did_pick_document_at_url(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIDocumentPickerDelegate` configured with
+/// `UIDocumentPickerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIDocumentPickerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIDocumentPickerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIDocumentPickerDelegate"),
+  )
+  UIDocumentPickerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIDocumentPickerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-documentPicker:didPickDocumentsAtURLs:` (protocol `UIDocumentPickerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -138506,6 +140850,26 @@ pub fn UIDocumentMenuDelegate::document_menu_was_cancelled(
     self.as_object(),
     @Objc2Runtime.sel_register(b"documentMenuWasCancelled:"),
     document_menu.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIDocumentMenuDelegate` configured with
+/// `UIDocumentMenuDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIDocumentMenuDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIDocumentMenuDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIDocumentMenuDelegate"),
+  )
+  UIDocumentMenuDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIDocumentMenuDelegate::implement",
+    ),
   )
 }
 
@@ -138656,6 +141020,28 @@ pub fn UICloudSharingControllerDelegate::cloud_sharing_controller_did_stop_shari
     self.as_object(),
     @Objc2Runtime.sel_register(b"cloudSharingControllerDidStopSharing:"),
     csc.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UICloudSharingControllerDelegate` configured with
+/// `UICloudSharingControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UICloudSharingControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UICloudSharingControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UICloudSharingControllerDelegate",
+    ),
+  )
+  UICloudSharingControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UICloudSharingControllerDelegate::implement",
+    ),
   )
 }
 
@@ -138836,6 +141222,28 @@ pub fn UIFontPickerViewControllerDelegate::font_picker_view_controller_did_pick_
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIFontPickerViewControllerDelegate` configured with
+/// `UIFontPickerViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIFontPickerViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIFontPickerViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIFontPickerViewControllerDelegate",
+    ),
+  )
+  UIFontPickerViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIFontPickerViewControllerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-fontPickerViewControllerDidCancel:` (protocol `UIFontPickerViewControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -139003,6 +141411,28 @@ pub fn UINavigationControllerDelegate::navigation_controller_animation_controlle
       @Objc2Runtime.enum_to_i64(operation),
       from_vc.as_object(),
       to_vc.as_object(),
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UINavigationControllerDelegate` configured with
+/// `UINavigationControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UINavigationControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UINavigationControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UINavigationControllerDelegate",
+    ),
+  )
+  UINavigationControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UINavigationControllerDelegate::implement",
     ),
   )
 }
@@ -139272,6 +141702,28 @@ pub fn UIImagePickerControllerDelegate::image_picker_controller_did_cancel(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIImagePickerControllerDelegate` configured with
+/// `UIImagePickerControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIImagePickerControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIImagePickerControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIImagePickerControllerDelegate",
+    ),
+  )
+  UIImagePickerControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIImagePickerControllerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-imagePickerController:didFinishPickingImage:editingInfo:` (protocol `UIImagePickerControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -139464,6 +141916,26 @@ pub fn UITextDocumentProxy::unmark_text(self : UITextDocumentProxy) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
     @Objc2Runtime.sel_register(b"unmarkText"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UITextDocumentProxy` configured with
+/// `UITextDocumentProxy::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITextDocumentProxy::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITextDocumentProxy {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UITextDocumentProxy"),
+  )
+  UITextDocumentProxy::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UITextDocumentProxy::implement",
+    ),
   )
 }
 
@@ -139714,6 +142186,26 @@ pub fn UILargeContentViewerItem::large_content_image_insets(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UILargeContentViewerItem` configured with
+/// `UILargeContentViewerItem::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UILargeContentViewerItem::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UILargeContentViewerItem {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UILargeContentViewerItem"),
+  )
+  UILargeContentViewerItem::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UILargeContentViewerItem::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-showsLargeContentViewer` (protocol `UILargeContentViewerItem`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -139876,6 +142368,28 @@ pub fn UILargeContentViewerInteractionDelegate::view_controller_for_large_conten
         @Objc2Runtime.Other,
       ),
       "UILargeContentViewerInteractionDelegate::viewControllerForLargeContentViewerInteraction:",
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UILargeContentViewerInteractionDelegate` configured with
+/// `UILargeContentViewerInteractionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UILargeContentViewerInteractionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UILargeContentViewerInteractionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UILargeContentViewerInteractionDelegate",
+    ),
+  )
+  UILargeContentViewerInteractionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UILargeContentViewerInteractionDelegate::implement",
     ),
   )
 }
@@ -140198,6 +142712,26 @@ pub async fn UIWindowSceneDelegate::window_scene_perform_action_for_shortcut_ite
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIWindowSceneDelegate` configured with
+/// `UIWindowSceneDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIWindowSceneDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIWindowSceneDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIWindowSceneDelegate"),
+  )
+  UIWindowSceneDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIWindowSceneDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-window` (protocol `UIWindowSceneDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -140437,6 +142971,23 @@ pub fn UIShapeProvider::resolved_shape_in_context(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIShapeProvider` configured with
+/// `UIShapeProvider::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIShapeProvider::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIShapeProvider {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIShapeProvider"),
+  )
+  UIShapeProvider::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "UIShapeProvider::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-resolvedShapeInContext:` (protocol `UIShapeProvider`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -140533,6 +143084,26 @@ pub fn UINavigationBarDelegate::navigation_bar_ns_toolbar_section(
         navigation_bar.as_object(),
       ),
     ) : UINavigationBarNSToolbarSection)
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UINavigationBarDelegate` configured with
+/// `UINavigationBarDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UINavigationBarDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UINavigationBarDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UINavigationBarDelegate"),
+  )
+  UINavigationBarDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UINavigationBarDelegate::implement",
+    ),
+  )
 }
 
 ///|
@@ -140716,6 +143287,28 @@ pub fn UIPageControlProgressDelegate::page_control_progress_visibility_did_chang
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIPageControlProgressDelegate` configured with
+/// `UIPageControlProgressDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIPageControlProgressDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIPageControlProgressDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIPageControlProgressDelegate",
+    ),
+  )
+  UIPageControlProgressDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIPageControlProgressDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-pageControlProgress:initialProgressForPage:` (protocol `UIPageControlProgressDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`f@:@q`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -140793,6 +143386,28 @@ pub fn UIPageControlTimerProgressDelegate::page_control_timer_progress(
     @Objc2Runtime.sel_register(b"pageControlTimerProgress:shouldAdvanceToPage:"),
     progress.as_object(),
     page,
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIPageControlTimerProgressDelegate` configured with
+/// `UIPageControlTimerProgressDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIPageControlTimerProgressDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIPageControlTimerProgressDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIPageControlTimerProgressDelegate",
+    ),
+  )
+  UIPageControlTimerProgressDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIPageControlTimerProgressDelegate::implement",
+    ),
   )
 }
 
@@ -140955,6 +143570,26 @@ pub fn UIPageViewControllerDelegate::page_view_controller_preferred_interface_or
         page_view_controller.as_object(),
       ),
     ) : UIInterfaceOrientation)
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIPageViewControllerDelegate` configured with
+/// `UIPageViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIPageViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIPageViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIPageViewControllerDelegate"),
+  )
+  UIPageViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIPageViewControllerDelegate::implement",
+    ),
+  )
 }
 
 ///|
@@ -141187,6 +143822,28 @@ pub fn UIPageViewControllerDataSource::presentation_index_for_page_view_controll
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIPageViewControllerDataSource` configured with
+/// `UIPageViewControllerDataSource::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIPageViewControllerDataSource::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIPageViewControllerDataSource {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIPageViewControllerDataSource",
+    ),
+  )
+  UIPageViewControllerDataSource::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIPageViewControllerDataSource::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-pageViewController:viewControllerBeforeViewController:` (protocol `UIPageViewControllerDataSource`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -141361,6 +144018,26 @@ pub fn UIPopoverControllerDelegate::popover_controller_will_reposition_popover_t
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIPopoverControllerDelegate` configured with
+/// `UIPopoverControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIPopoverControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIPopoverControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIPopoverControllerDelegate"),
+  )
+  UIPopoverControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIPopoverControllerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-popoverControllerShouldDismissPopover:` (protocol `UIPopoverControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -141474,6 +144151,28 @@ pub fn UIPopoverBackgroundViewMethods::arrow_height() -> Double {
 }
 
 ///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIPopoverBackgroundViewMethods` configured with
+/// `UIPopoverBackgroundViewMethods::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIPopoverBackgroundViewMethods::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIPopoverBackgroundViewMethods {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIPopoverBackgroundViewMethods",
+    ),
+  )
+  UIPopoverBackgroundViewMethods::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIPopoverBackgroundViewMethods::implement",
+    ),
+  )
+}
+
+///|
 /// Enable or disable 'Look To Dictate' on the receiver.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uilooktodictatecapable/islooktodictateenabled
@@ -141498,6 +144197,26 @@ pub fn UILookToDictateCapable::set_look_to_dictate_enabled(
     self.as_object(),
     @Objc2Runtime.sel_register(b"setLookToDictateEnabled:"),
     value,
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UILookToDictateCapable` configured with
+/// `UILookToDictateCapable::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UILookToDictateCapable::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UILookToDictateCapable {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UILookToDictateCapable"),
+  )
+  UILookToDictateCapable::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UILookToDictateCapable::implement",
+    ),
   )
 }
 
@@ -141738,6 +144457,26 @@ pub fn UISearchBarDelegate::search_bar_selected_scope_button_index_did_change(
     @Objc2Runtime.sel_register(b"searchBar:selectedScopeButtonIndexDidChange:"),
     search_bar.as_object(),
     selected_scope,
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UISearchBarDelegate` configured with
+/// `UISearchBarDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UISearchBarDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UISearchBarDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UISearchBarDelegate"),
+  )
+  UISearchBarDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UISearchBarDelegate::implement",
+    ),
   )
 }
 
@@ -142226,6 +144965,28 @@ pub fn UIViewControllerTransitionCoordinatorContext::target_transform(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIViewControllerTransitionCoordinatorContext` configured with
+/// `UIViewControllerTransitionCoordinatorContext::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIViewControllerTransitionCoordinatorContext::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIViewControllerTransitionCoordinatorContext {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIViewControllerTransitionCoordinatorContext",
+    ),
+  )
+  UIViewControllerTransitionCoordinatorContext::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIViewControllerTransitionCoordinatorContext::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-isAnimated` (protocol `UIViewControllerTransitionCoordinatorContext`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -142656,6 +145417,28 @@ pub fn UIViewControllerTransitionCoordinator::notify_when_interaction_changes_us
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIViewControllerTransitionCoordinator` configured with
+/// `UIViewControllerTransitionCoordinator::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIViewControllerTransitionCoordinator::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIViewControllerTransitionCoordinator {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIViewControllerTransitionCoordinator",
+    ),
+  )
+  UIViewControllerTransitionCoordinator::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIViewControllerTransitionCoordinator::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-animateAlongsideTransition:completion:` (protocol `UIViewControllerTransitionCoordinator`) on the class `decl`
 /// declares; selector and `@encode` (`B@:@?@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -142937,6 +145720,28 @@ pub fn UIAdaptivePresentationControllerDelegate::presentation_controller_did_att
     self.as_object(),
     @Objc2Runtime.sel_register(b"presentationControllerDidAttemptToDismiss:"),
     presentation_controller.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIAdaptivePresentationControllerDelegate` configured with
+/// `UIAdaptivePresentationControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIAdaptivePresentationControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIAdaptivePresentationControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIAdaptivePresentationControllerDelegate",
+    ),
+  )
+  UIAdaptivePresentationControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIAdaptivePresentationControllerDelegate::implement",
+    ),
   )
 }
 
@@ -143248,6 +146053,26 @@ pub fn UITimingCurveProvider::spring_timing_parameters(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UITimingCurveProvider` configured with
+/// `UITimingCurveProvider::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITimingCurveProvider::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITimingCurveProvider {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UITimingCurveProvider"),
+  )
+  UITimingCurveProvider::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UITimingCurveProvider::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-timingCurveType` (protocol `UITimingCurveProvider`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -143535,6 +146360,28 @@ pub fn UIViewControllerContextTransitioning::final_frame_for_view_controller(
         height: @Objc2Runtime.lane_f64(3),
       },
     } : @CoreFoundation.CGRect)
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIViewControllerContextTransitioning` configured with
+/// `UIViewControllerContextTransitioning::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIViewControllerContextTransitioning::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIViewControllerContextTransitioning {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIViewControllerContextTransitioning",
+    ),
+  )
+  UIViewControllerContextTransitioning::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIViewControllerContextTransitioning::implement",
+    ),
+  )
 }
 
 ///|
@@ -143913,6 +146760,28 @@ pub fn UIViewControllerAnimatedTransitioning::animation_ended(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIViewControllerAnimatedTransitioning` configured with
+/// `UIViewControllerAnimatedTransitioning::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIViewControllerAnimatedTransitioning::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIViewControllerAnimatedTransitioning {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIViewControllerAnimatedTransitioning",
+    ),
+  )
+  UIViewControllerAnimatedTransitioning::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIViewControllerAnimatedTransitioning::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-transitionDuration:` (protocol `UIViewControllerAnimatedTransitioning`) on the class `decl`
 /// declares; selector and `@encode` (`d@:@`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -144060,6 +146929,28 @@ pub fn UIViewControllerInteractiveTransitioning::wants_interactive_start(
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
     @Objc2Runtime.sel_register(b"wantsInteractiveStart"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIViewControllerInteractiveTransitioning` configured with
+/// `UIViewControllerInteractiveTransitioning::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIViewControllerInteractiveTransitioning::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIViewControllerInteractiveTransitioning {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIViewControllerInteractiveTransitioning",
+    ),
+  )
+  UIViewControllerInteractiveTransitioning::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIViewControllerInteractiveTransitioning::implement",
+    ),
   )
 }
 
@@ -144259,6 +147150,28 @@ pub fn UIViewControllerTransitioningDelegate::presentation_controller_for_presen
     None => None
     Some(o) => Some(UIPresentationController::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIViewControllerTransitioningDelegate` configured with
+/// `UIViewControllerTransitioningDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIViewControllerTransitioningDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIViewControllerTransitioningDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIViewControllerTransitioningDelegate",
+    ),
+  )
+  UIViewControllerTransitioningDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIViewControllerTransitioningDelegate::implement",
+    ),
+  )
 }
 
 ///|
@@ -144521,6 +147434,26 @@ pub fn UISearchControllerDelegate::search_controller_did_change_from_search_bar_
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UISearchControllerDelegate` configured with
+/// `UISearchControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UISearchControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UISearchControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UISearchControllerDelegate"),
+  )
+  UISearchControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UISearchControllerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-willPresentSearchController:` (protocol `UISearchControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -144724,6 +147657,26 @@ pub fn UISearchResultsUpdating::update_search_results_for_search_controller_sele
     ),
     search_controller.as_object(),
     search_suggestion.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UISearchResultsUpdating` configured with
+/// `UISearchResultsUpdating::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UISearchResultsUpdating::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UISearchResultsUpdating {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UISearchResultsUpdating"),
+  )
+  UISearchResultsUpdating::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UISearchResultsUpdating::implement",
+    ),
   )
 }
 
@@ -144968,6 +147921,26 @@ pub fn UISearchDisplayDelegate::search_display_controller_should_reload_table_fo
     ),
     controller.as_object(),
     search_option,
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UISearchDisplayDelegate` configured with
+/// `UISearchDisplayDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UISearchDisplayDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UISearchDisplayDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UISearchDisplayDelegate"),
+  )
+  UISearchDisplayDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UISearchDisplayDelegate::implement",
+    ),
   )
 }
 
@@ -145340,6 +148313,26 @@ pub fn UISearchTextFieldDelegate::search_text_field_did_select_suggestion(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UISearchTextFieldDelegate` configured with
+/// `UISearchTextFieldDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UISearchTextFieldDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UISearchTextFieldDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UISearchTextFieldDelegate"),
+  )
+  UISearchTextFieldDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UISearchTextFieldDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-searchTextField:itemProviderForCopyingToken:` (protocol `UISearchTextFieldDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -145403,6 +148396,26 @@ pub fn UISearchTextFieldPasteItem::set_search_token_result(
     self.as_object(),
     @Objc2Runtime.sel_register(b"setSearchTokenResult:"),
     token.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UISearchTextFieldPasteItem` configured with
+/// `UISearchTextFieldPasteItem::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UISearchTextFieldPasteItem::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UISearchTextFieldPasteItem {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UISearchTextFieldPasteItem"),
+  )
+  UISearchTextFieldPasteItem::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UISearchTextFieldPasteItem::implement",
+    ),
   )
 }
 
@@ -145893,6 +148906,28 @@ pub fn UISplitViewControllerDelegate::split_view_controller_interactive_presenta
       b"splitViewControllerInteractivePresentationGestureDidEnd:",
     ),
     svc.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UISplitViewControllerDelegate` configured with
+/// `UISplitViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UISplitViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UISplitViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UISplitViewControllerDelegate",
+    ),
+  )
+  UISplitViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UISplitViewControllerDelegate::implement",
+    ),
   )
 }
 
@@ -146660,6 +149695,23 @@ pub fn UITextCursorView::reset_blink_animation(self : UITextCursorView) -> Unit 
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UITextCursorView` configured with
+/// `UITextCursorView::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITextCursorView::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITextCursorView {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UITextCursorView"),
+  )
+  UITextCursorView::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "UITextCursorView::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-isBlinking` (protocol `UITextCursorView`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -146792,6 +149844,23 @@ pub fn UITabBarDelegate::tab_bar_did_end_customizing_items(
     tab_bar.as_object(),
     items.as_object(),
     changed,
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UITabBarDelegate` configured with
+/// `UITabBarDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITabBarDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITabBarDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UITabBarDelegate"),
+  )
+  UITabBarDelegate::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "UITabBarDelegate::implement"),
   )
 }
 
@@ -147354,6 +150423,26 @@ pub fn UITabBarControllerDelegate::tab_bar_controller_animation_controller_for_t
     None => None
     Some(o) => Some(UIViewControllerAnimatedTransitioning::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UITabBarControllerDelegate` configured with
+/// `UITabBarControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITabBarControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITabBarControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UITabBarControllerDelegate"),
+  )
+  UITabBarControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UITabBarControllerDelegate::implement",
+    ),
+  )
 }
 
 ///|
@@ -148011,6 +151100,26 @@ pub fn UITextSelectionHandleView::preferred_frame_for_rect(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UITextSelectionHandleView` configured with
+/// `UITextSelectionHandleView::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITextSelectionHandleView::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITextSelectionHandleView {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UITextSelectionHandleView"),
+  )
+  UITextSelectionHandleView::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UITextSelectionHandleView::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-direction` (protocol `UITextSelectionHandleView`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -148185,6 +151294,26 @@ pub fn UITextSelectionHighlightView::set_selection_rects(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UITextSelectionHighlightView` configured with
+/// `UITextSelectionHighlightView::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITextSelectionHighlightView::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITextSelectionHighlightView {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UITextSelectionHighlightView"),
+  )
+  UITextSelectionHighlightView::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UITextSelectionHighlightView::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-selectionRects` (protocol `UITextSelectionHighlightView`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -148248,6 +151377,28 @@ pub fn UITextSelectionDisplayInteractionDelegate::selection_container_view_below
     None => None
     Some(o) => Some(UIView::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UITextSelectionDisplayInteractionDelegate` configured with
+/// `UITextSelectionDisplayInteractionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITextSelectionDisplayInteractionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITextSelectionDisplayInteractionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UITextSelectionDisplayInteractionDelegate",
+    ),
+  )
+  UITextSelectionDisplayInteractionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UITextSelectionDisplayInteractionDelegate::implement",
+    ),
+  )
 }
 
 ///|
@@ -148385,6 +151536,26 @@ pub fn UITextSearchAggregator::finished_searching(
   @Objc2Runtime.msg_send_void(
     self.as_object(),
     @Objc2Runtime.sel_register(b"finishedSearching"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UITextSearchAggregator` configured with
+/// `UITextSearchAggregator::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITextSearchAggregator::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITextSearchAggregator {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UITextSearchAggregator"),
+  )
+  UITextSearchAggregator::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UITextSearchAggregator::implement",
+    ),
   )
 }
 
@@ -148851,6 +152022,23 @@ pub fn UITextSearching::compare_order_from_document(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UITextSearching` configured with
+/// `UITextSearching::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITextSearching::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITextSearching {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UITextSearching"),
+  )
+  UITextSearching::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "UITextSearching::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-selectedTextRange` (protocol `UITextSearching`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -149264,6 +152452,26 @@ pub fn UIFindInteractionDelegate::find_interaction_did_end_find_session(
     @Objc2Runtime.sel_register(b"findInteraction:didEndFindSession:"),
     interaction.as_object(),
     session.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIFindInteractionDelegate` configured with
+/// `UIFindInteractionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIFindInteractionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIFindInteractionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIFindInteractionDelegate"),
+  )
+  UIFindInteractionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIFindInteractionDelegate::implement",
+    ),
   )
 }
 
@@ -150081,6 +153289,26 @@ pub fn UITextViewDelegate::text_view_insert_input_suggestion(
     @Objc2Runtime.sel_register(b"textView:insertInputSuggestion:"),
     text_view.as_object(),
     input_suggestion.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UITextViewDelegate` configured with
+/// `UITextViewDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITextViewDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITextViewDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UITextViewDelegate"),
+  )
+  UITextViewDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UITextViewDelegate::implement",
+    ),
   )
 }
 
@@ -150975,6 +154203,28 @@ pub fn UIVideoEditorControllerDelegate::video_editor_controller_did_cancel(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIVideoEditorControllerDelegate` configured with
+/// `UIVideoEditorControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIVideoEditorControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIVideoEditorControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIVideoEditorControllerDelegate",
+    ),
+  )
+  UIVideoEditorControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIVideoEditorControllerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-videoEditorController:didSaveEditedVideoToPath:` (protocol `UIVideoEditorControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -151129,6 +154379,26 @@ pub fn UIWebViewDelegate::web_view(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIWebViewDelegate` configured with
+/// `UIWebViewDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIWebViewDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIWebViewDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIWebViewDelegate"),
+  )
+  UIWebViewDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIWebViewDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-webView:shouldStartLoadWithRequest:navigationType:` (protocol `UIWebViewDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`B@:@@q`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -151262,6 +154532,26 @@ pub fn UILayoutGuideAspectFitting::set_aspect_ratio(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UILayoutGuideAspectFitting` configured with
+/// `UILayoutGuideAspectFitting::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UILayoutGuideAspectFitting::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UILayoutGuideAspectFitting {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UILayoutGuideAspectFitting"),
+  )
+  UILayoutGuideAspectFitting::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UILayoutGuideAspectFitting::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-aspectRatio` (protocol `UILayoutGuideAspectFitting`) on the class `decl`
 /// declares; selector and `@encode` (`d@:`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -151381,6 +154671,26 @@ pub fn UIDragDropSession::can_load_objects_of_class(
     self.as_object(),
     @Objc2Runtime.sel_register(b"canLoadObjectsOfClass:"),
     a_class,
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIDragDropSession` configured with
+/// `UIDragDropSession::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIDragDropSession::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIDragDropSession {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIDragDropSession"),
+  )
+  UIDragDropSession::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIDragDropSession::implement",
+    ),
   )
 }
 
@@ -151517,6 +154827,23 @@ pub fn UIDragSession::set_local_context(
         Some(v) => Some(v.as_object())
       },
     ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIDragSession` configured with
+/// `UIDragSession::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIDragSession::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIDragSession {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIDragSession"),
+  )
+  UIDragSession::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "UIDragSession::implement"),
   )
 }
 
@@ -151672,6 +154999,23 @@ pub async fn UIDropSession::load_objects_of_class_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIDropSession` configured with
+/// `UIDropSession::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIDropSession::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIDropSession {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIDropSession"),
+  )
+  UIDropSession::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "UIDropSession::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-localDragSession` (protocol `UIDropSession`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -151776,6 +155120,28 @@ pub fn UISpringLoadedInteractionBehavior::interaction_did_finish(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UISpringLoadedInteractionBehavior` configured with
+/// `UISpringLoadedInteractionBehavior::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UISpringLoadedInteractionBehavior::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UISpringLoadedInteractionBehavior {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UISpringLoadedInteractionBehavior",
+    ),
+  )
+  UISpringLoadedInteractionBehavior::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UISpringLoadedInteractionBehavior::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-shouldAllowInteraction:withContext:` (protocol `UISpringLoadedInteractionBehavior`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -151844,6 +155210,28 @@ pub fn UISpringLoadedInteractionEffect::interaction(
     @Objc2Runtime.sel_register(b"interaction:didChangeWithContext:"),
     interaction.as_object(),
     context.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UISpringLoadedInteractionEffect` configured with
+/// `UISpringLoadedInteractionEffect::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UISpringLoadedInteractionEffect::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UISpringLoadedInteractionEffect {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UISpringLoadedInteractionEffect",
+    ),
+  )
+  UISpringLoadedInteractionEffect::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UISpringLoadedInteractionEffect::implement",
+    ),
   )
 }
 
@@ -152000,6 +155388,28 @@ pub fn UISpringLoadedInteractionContext::location_in_view(
     ),
   )
   ({ x: objc2_v0, y: @Objc2Runtime.lane_f64(1), } : @CoreFoundation.CGPoint)
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UISpringLoadedInteractionContext` configured with
+/// `UISpringLoadedInteractionContext::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UISpringLoadedInteractionContext::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UISpringLoadedInteractionContext {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UISpringLoadedInteractionContext",
+    ),
+  )
+  UISpringLoadedInteractionContext::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UISpringLoadedInteractionContext::implement",
+    ),
+  )
 }
 
 ///|
@@ -152260,6 +155670,28 @@ pub fn UIActivityItemsConfigurationReading::application_activities_for_activity_
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIActivityItemsConfigurationReading` configured with
+/// `UIActivityItemsConfigurationReading::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIActivityItemsConfigurationReading::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIActivityItemsConfigurationReading {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIActivityItemsConfigurationReading",
+    ),
+  )
+  UIActivityItemsConfigurationReading::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIActivityItemsConfigurationReading::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-itemProvidersForActivityItemsConfiguration` (protocol `UIActivityItemsConfigurationReading`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -152433,6 +155865,28 @@ pub fn UIActivityItemsConfigurationProviding::activity_items_configuration(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIActivityItemsConfigurationProviding` configured with
+/// `UIActivityItemsConfigurationProviding::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIActivityItemsConfigurationProviding::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIActivityItemsConfigurationProviding {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIActivityItemsConfigurationProviding",
+    ),
+  )
+  UIActivityItemsConfigurationProviding::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIActivityItemsConfigurationProviding::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-activityItemsConfiguration` (protocol `UIActivityItemsConfigurationProviding`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -152547,6 +156001,26 @@ pub fn UISearchSuggestion::set_represented_object(
         None => None
         Some(v) => Some(v.as_object())
       },
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UISearchSuggestion` configured with
+/// `UISearchSuggestion::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UISearchSuggestion::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UISearchSuggestion {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UISearchSuggestion"),
+  )
+  UISearchSuggestion::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UISearchSuggestion::implement",
     ),
   )
 }
@@ -152757,6 +156231,28 @@ pub fn UIScribbleInteractionDelegate::scribble_interaction_did_finish_writing(
     self.as_object(),
     @Objc2Runtime.sel_register(b"scribbleInteractionDidFinishWriting:"),
     interaction.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIScribbleInteractionDelegate` configured with
+/// `UIScribbleInteractionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIScribbleInteractionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIScribbleInteractionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIScribbleInteractionDelegate",
+    ),
+  )
+  UIScribbleInteractionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIScribbleInteractionDelegate::implement",
+    ),
   )
 }
 
@@ -153180,6 +156676,28 @@ pub async fn UIIndirectScribbleInteractionDelegate::indirect_scribble_interactio
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIIndirectScribbleInteractionDelegate` configured with
+/// `UIIndirectScribbleInteractionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIIndirectScribbleInteractionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIIndirectScribbleInteractionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIIndirectScribbleInteractionDelegate",
+    ),
+  )
+  UIIndirectScribbleInteractionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIIndirectScribbleInteractionDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-indirectScribbleInteraction:requestElementsInRect:completion:` (protocol `UIIndirectScribbleInteractionDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@{CGRect={CGPoint=dd}{CGSize=dd}}@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -153510,6 +157028,26 @@ pub fn UIPreviewInteractionDelegate::preview_interaction_did_update_commit_trans
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIPreviewInteractionDelegate` configured with
+/// `UIPreviewInteractionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIPreviewInteractionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIPreviewInteractionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIPreviewInteractionDelegate"),
+  )
+  UIPreviewInteractionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIPreviewInteractionDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-previewInteraction:didUpdatePreviewTransition:ended:` (protocol `UIPreviewInteractionDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@dB`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -153644,6 +157182,28 @@ pub fn UISheetPresentationControllerDetentResolutionContext::maximum_detent_valu
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UISheetPresentationControllerDetentResolutionContext` configured with
+/// `UISheetPresentationControllerDetentResolutionContext::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UISheetPresentationControllerDetentResolutionContext::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UISheetPresentationControllerDetentResolutionContext {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UISheetPresentationControllerDetentResolutionContext",
+    ),
+  )
+  UISheetPresentationControllerDetentResolutionContext::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UISheetPresentationControllerDetentResolutionContext::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-containerTraitCollection` (protocol `UISheetPresentationControllerDetentResolutionContext`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -153704,6 +157264,28 @@ pub fn UISheetPresentationControllerDelegate::sheet_presentation_controller_did_
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UISheetPresentationControllerDelegate` configured with
+/// `UISheetPresentationControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UISheetPresentationControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UISheetPresentationControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UISheetPresentationControllerDelegate",
+    ),
+  )
+  UISheetPresentationControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UISheetPresentationControllerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-sheetPresentationControllerDidChangeSelectedDetentIdentifier:` (protocol `UISheetPresentationControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -153752,6 +157334,28 @@ pub fn UIPopoverPresentationControllerSourceItem::frame_in_view(
         height: @Objc2Runtime.lane_f64(3),
       },
     } : @CoreFoundation.CGRect)
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIPopoverPresentationControllerSourceItem` configured with
+/// `UIPopoverPresentationControllerSourceItem::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIPopoverPresentationControllerSourceItem::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIPopoverPresentationControllerSourceItem {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIPopoverPresentationControllerSourceItem",
+    ),
+  )
+  UIPopoverPresentationControllerSourceItem::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIPopoverPresentationControllerSourceItem::implement",
+    ),
+  )
 }
 
 ///|
@@ -153867,6 +157471,28 @@ pub fn UIPopoverPresentationControllerDelegate::popover_presentation_controller_
     } : @CoreFoundation.CGRect)
   view.val = UIView::adopt(@Objc2Runtime.take_out_id(0))
   objc2_so0
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIPopoverPresentationControllerDelegate` configured with
+/// `UIPopoverPresentationControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIPopoverPresentationControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIPopoverPresentationControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIPopoverPresentationControllerDelegate",
+    ),
+  )
+  UIPopoverPresentationControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIPopoverPresentationControllerDelegate::implement",
+    ),
+  )
 }
 
 ///|
@@ -154002,6 +157628,26 @@ pub fn UIDynamicAnimatorDelegate::dynamic_animator_did_pause(
     self.as_object(),
     @Objc2Runtime.sel_register(b"dynamicAnimatorDidPause:"),
     animator.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIDynamicAnimatorDelegate` configured with
+/// `UIDynamicAnimatorDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIDynamicAnimatorDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIDynamicAnimatorDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIDynamicAnimatorDelegate"),
+  )
+  UIDynamicAnimatorDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIDynamicAnimatorDelegate::implement",
+    ),
   )
 }
 
@@ -154157,6 +157803,26 @@ pub fn UICollisionBehaviorDelegate::collision_behavior_ended_contact_for_item_wi
         None => None
         Some(v) => Some(v.as_object())
       },
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UICollisionBehaviorDelegate` configured with
+/// `UICollisionBehaviorDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UICollisionBehaviorDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UICollisionBehaviorDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UICollisionBehaviorDelegate"),
+  )
+  UICollisionBehaviorDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UICollisionBehaviorDelegate::implement",
     ),
   )
 }
@@ -154371,6 +158037,26 @@ pub fn UITextInteractionDelegate::interaction_did_end(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UITextInteractionDelegate` configured with
+/// `UITextInteractionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITextInteractionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITextInteractionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UITextInteractionDelegate"),
+  )
+  UITextInteractionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UITextInteractionDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-interactionShouldBegin:atPoint:` (protocol `UITextInteractionDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`B@:@{CGPoint=dd}`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -154527,6 +158213,26 @@ pub fn UIPencilInteractionDelegate::pencil_interaction_did_receive_squeeze(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIPencilInteractionDelegate` configured with
+/// `UIPencilInteractionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIPencilInteractionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIPencilInteractionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIPencilInteractionDelegate"),
+  )
+  UIPencilInteractionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIPencilInteractionDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-pencilInteractionDidTap:` (protocol `UIPencilInteractionDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -154656,6 +158362,26 @@ pub fn UIScreenshotServiceDelegate::screenshot_service_raw(
     ),
     screenshot_service.as_object(),
     @Objc2Runtime.block_as_object(completion_handler),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIScreenshotServiceDelegate` configured with
+/// `UIScreenshotServiceDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIScreenshotServiceDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIScreenshotServiceDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIScreenshotServiceDelegate"),
+  )
+  UIScreenshotServiceDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIScreenshotServiceDelegate::implement",
+    ),
   )
 }
 
@@ -155399,6 +159125,23 @@ pub fn UIMenuBuilder::remove_command_for_action(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIMenuBuilder` configured with
+/// `UIMenuBuilder::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIMenuBuilder::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIMenuBuilder {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIMenuBuilder"),
+  )
+  UIMenuBuilder::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "UIMenuBuilder::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-system` (protocol `UIMenuBuilder`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -156077,6 +159820,28 @@ pub fn UITextFormattingCoordinatorDelegate::update_text_attributes_with_conversi
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UITextFormattingCoordinatorDelegate` configured with
+/// `UITextFormattingCoordinatorDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITextFormattingCoordinatorDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITextFormattingCoordinatorDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UITextFormattingCoordinatorDelegate",
+    ),
+  )
+  UITextFormattingCoordinatorDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UITextFormattingCoordinatorDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-updateTextAttributesWithConversionHandler:` (protocol `UITextFormattingCoordinatorDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -156204,6 +159969,26 @@ pub fn UIPointerInteractionDelegate::pointer_interaction_will_exit_region(
     interaction.as_object(),
     region.as_object(),
     animator.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIPointerInteractionDelegate` configured with
+/// `UIPointerInteractionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIPointerInteractionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIPointerInteractionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIPointerInteractionDelegate"),
+  )
+  UIPointerInteractionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIPointerInteractionDelegate::implement",
+    ),
   )
 }
 
@@ -156412,6 +160197,28 @@ pub async fn UIPointerInteractionAnimating::add_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIPointerInteractionAnimating` configured with
+/// `UIPointerInteractionAnimating::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIPointerInteractionAnimating::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIPointerInteractionAnimating {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIPointerInteractionAnimating",
+    ),
+  )
+  UIPointerInteractionAnimating::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIPointerInteractionAnimating::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-addAnimations:` (protocol `UIPointerInteractionAnimating`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -156512,6 +160319,28 @@ pub fn UIColorPickerViewControllerDelegate::color_picker_view_controller_did_fin
     self.as_object(),
     @Objc2Runtime.sel_register(b"colorPickerViewControllerDidFinish:"),
     view_controller.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIColorPickerViewControllerDelegate` configured with
+/// `UIColorPickerViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIColorPickerViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIColorPickerViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIColorPickerViewControllerDelegate",
+    ),
+  )
+  UIColorPickerViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIColorPickerViewControllerDelegate::implement",
+    ),
   )
 }
 
@@ -156635,6 +160464,26 @@ pub fn UIToolTipInteractionDelegate::tool_tip_interaction(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIToolTipInteractionDelegate` configured with
+/// `UIToolTipInteractionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIToolTipInteractionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIToolTipInteractionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIToolTipInteractionDelegate"),
+  )
+  UIToolTipInteractionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIToolTipInteractionDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-toolTipInteraction:configurationAtPoint:` (protocol `UIToolTipInteractionDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`@@:@{CGPoint=dd}`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -156716,6 +160565,26 @@ pub fn UICalendarViewDelegate::calendar_view_did_change_visible_date_components_
     ),
     calendar_view.as_object(),
     previous_date_components.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UICalendarViewDelegate` configured with
+/// `UICalendarViewDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UICalendarViewDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UICalendarViewDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UICalendarViewDelegate"),
+  )
+  UICalendarViewDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UICalendarViewDelegate::implement",
+    ),
   )
 }
 
@@ -156824,6 +160693,28 @@ pub fn UICalendarSelectionSingleDateDelegate::date_selection_can_select_date(
         None => None
         Some(v) => Some(v.as_object())
       },
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UICalendarSelectionSingleDateDelegate` configured with
+/// `UICalendarSelectionSingleDateDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UICalendarSelectionSingleDateDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UICalendarSelectionSingleDateDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UICalendarSelectionSingleDateDelegate",
+    ),
+  )
+  UICalendarSelectionSingleDateDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UICalendarSelectionSingleDateDelegate::implement",
     ),
   )
 }
@@ -156969,6 +160860,28 @@ pub fn UICalendarSelectionMultiDateDelegate::multi_date_selection_can_deselect_d
     @Objc2Runtime.sel_register(b"multiDateSelection:canDeselectDate:"),
     selection.as_object(),
     date_components.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UICalendarSelectionMultiDateDelegate` configured with
+/// `UICalendarSelectionMultiDateDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UICalendarSelectionMultiDateDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UICalendarSelectionMultiDateDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UICalendarSelectionMultiDateDelegate",
+    ),
+  )
+  UICalendarSelectionMultiDateDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UICalendarSelectionMultiDateDelegate::implement",
+    ),
   )
 }
 
@@ -157157,6 +161070,28 @@ pub fn UICalendarSelectionWeekOfYearDelegate::week_of_year_selection_can_select_
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UICalendarSelectionWeekOfYearDelegate` configured with
+/// `UICalendarSelectionWeekOfYearDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UICalendarSelectionWeekOfYearDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UICalendarSelectionWeekOfYearDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UICalendarSelectionWeekOfYearDelegate",
+    ),
+  )
+  UICalendarSelectionWeekOfYearDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UICalendarSelectionWeekOfYearDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-weekOfYearSelection:didSelectWeekOfYear:` (protocol `UICalendarSelectionWeekOfYearDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -157279,6 +161214,28 @@ pub async fn UIEditMenuInteractionAnimating::add_async(
   UIEditMenuInteractionAnimating::add_raw(self, objc2_box.block_void())
   objc2_box.raise_if_thrown()
   objc2_box.wait_void()
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIEditMenuInteractionAnimating` configured with
+/// `UIEditMenuInteractionAnimating::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIEditMenuInteractionAnimating::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIEditMenuInteractionAnimating {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIEditMenuInteractionAnimating",
+    ),
+  )
+  UIEditMenuInteractionAnimating::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIEditMenuInteractionAnimating::implement",
+    ),
+  )
 }
 
 ///|
@@ -157452,6 +161409,28 @@ pub fn UIEditMenuInteractionDelegate::edit_menu_interaction_will_dismiss_menu_fo
     interaction.as_object(),
     configuration.as_object(),
     animator.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIEditMenuInteractionDelegate` configured with
+/// `UIEditMenuInteractionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIEditMenuInteractionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIEditMenuInteractionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIEditMenuInteractionDelegate",
+    ),
+  )
+  UIEditMenuInteractionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIEditMenuInteractionDelegate::implement",
+    ),
   )
 }
 
@@ -157679,6 +161658,28 @@ pub async fn UITabBarControllerSidebarAnimating::add_async(
   UITabBarControllerSidebarAnimating::add_raw(self, objc2_box.block_void())
   objc2_box.raise_if_thrown()
   objc2_box.wait_void()
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UITabBarControllerSidebarAnimating` configured with
+/// `UITabBarControllerSidebarAnimating::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITabBarControllerSidebarAnimating::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITabBarControllerSidebarAnimating {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UITabBarControllerSidebarAnimating",
+    ),
+  )
+  UITabBarControllerSidebarAnimating::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UITabBarControllerSidebarAnimating::implement",
+    ),
+  )
 }
 
 ///|
@@ -158142,6 +162143,28 @@ pub fn UITabBarControllerSidebarDelegate::tab_bar_controller_sidebar_sidebar_act
     sidebar_action.as_object(),
     group.as_object(),
     session.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UITabBarControllerSidebarDelegate` configured with
+/// `UITabBarControllerSidebarDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITabBarControllerSidebarDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITabBarControllerSidebarDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UITabBarControllerSidebarDelegate",
+    ),
+  )
+  UITabBarControllerSidebarDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UITabBarControllerSidebarDelegate::implement",
+    ),
   )
 }
 
@@ -158782,6 +162805,28 @@ pub fn UITextFormattingViewControllerDelegate::text_formatting_did_finish(
     self.as_object(),
     @Objc2Runtime.sel_register(b"textFormattingDidFinish:"),
     view_controller.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UITextFormattingViewControllerDelegate` configured with
+/// `UITextFormattingViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UITextFormattingViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UITextFormattingViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UITextFormattingViewControllerDelegate",
+    ),
+  )
+  UITextFormattingViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UITextFormattingViewControllerDelegate::implement",
+    ),
   )
 }
 
@@ -160978,6 +165023,28 @@ pub async fn UIWritingToolsCoordinatorDelegate::writing_tools_coordinator_reques
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIWritingToolsCoordinatorDelegate` configured with
+/// `UIWritingToolsCoordinatorDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIWritingToolsCoordinatorDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIWritingToolsCoordinatorDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIWritingToolsCoordinatorDelegate",
+    ),
+  )
+  UIWritingToolsCoordinatorDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIWritingToolsCoordinatorDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-writingToolsCoordinator:requestsContextsForScope:completion:` (protocol `UIWritingToolsCoordinatorDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@q@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -161817,6 +165884,28 @@ pub fn UIDocumentBrowserViewControllerDelegate::document_browser_will_present_ac
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIDocumentBrowserViewControllerDelegate` configured with
+/// `UIDocumentBrowserViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIDocumentBrowserViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIDocumentBrowserViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIDocumentBrowserViewControllerDelegate",
+    ),
+  )
+  UIDocumentBrowserViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIDocumentBrowserViewControllerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-documentBrowser:didPickDocumentURLs:` (protocol `UIDocumentBrowserViewControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -162174,6 +166263,26 @@ pub fn UIActivityItemSource::activity_view_controller_thumbnail_image_for_activi
       ),
       size.width,
       size.height,
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIActivityItemSource` configured with
+/// `UIActivityItemSource::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIActivityItemSource::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIActivityItemSource {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("UIActivityItemSource"),
+  )
+  UIActivityItemSource::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIActivityItemSource::implement",
     ),
   )
 }
@@ -162566,6 +166675,28 @@ pub fn UIDocumentInteractionControllerDelegate::document_interaction_controller_
     self.as_object(),
     controller.as_object(),
     action.unwrap_or(@Objc2Runtime.Sel::null()),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIDocumentInteractionControllerDelegate` configured with
+/// `UIDocumentInteractionControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIDocumentInteractionControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIDocumentInteractionControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIDocumentInteractionControllerDelegate",
+    ),
+  )
+  UIDocumentInteractionControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIDocumentInteractionControllerDelegate::implement",
+    ),
   )
 }
 
@@ -163040,6 +167171,28 @@ pub fn UIPrinterPickerControllerDelegate::printer_picker_controller_did_select_p
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `UIPrinterPickerControllerDelegate` configured with
+/// `UIPrinterPickerControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIPrinterPickerControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIPrinterPickerControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIPrinterPickerControllerDelegate",
+    ),
+  )
+  UIPrinterPickerControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIPrinterPickerControllerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-printerPickerControllerParentViewController:` (protocol `UIPrinterPickerControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -163372,6 +167525,28 @@ pub fn UIPrintInteractionControllerDelegate::print_interaction_controller_choose
         available_behaviors.as_object(),
       ),
     ) : UIPrinterCutterBehavior)
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `UIPrintInteractionControllerDelegate` configured with
+/// `UIPrintInteractionControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn UIPrintInteractionControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> UIPrintInteractionControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "UIPrintInteractionControllerDelegate",
+    ),
+  )
+  UIPrintInteractionControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "UIPrintInteractionControllerDelegate::implement",
+    ),
+  )
 }
 
 ///|
@@ -200759,6 +204934,15 @@ pub fn UIResponder::subclass(name : String) -> @Objc2Runtime.ClassDecl {
 ///|
 
 ///|
+/// Declare an anonymous MoonBit subclass of `UIResponder`; identical override
+/// sets share one canonical Objective-C class (zero per-instance class leak).
+pub fn UIResponder::subclass_anonymous() -> @Objc2Runtime.ClassDecl {
+  @Objc2Runtime.ClassDecl::deriving_anonymous(UIResponder::static_class())
+}
+
+///|
+
+///|
 /// Implement `-nextResponder` (override of `UIResponder`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -226993,6 +231177,15 @@ pub fn UIView::subclass(name : String) -> @Objc2Runtime.ClassDecl {
 ///|
 
 ///|
+/// Declare an anonymous MoonBit subclass of `UIView`; identical override
+/// sets share one canonical Objective-C class (zero per-instance class leak).
+pub fn UIView::subclass_anonymous() -> @Objc2Runtime.ClassDecl {
+  @Objc2Runtime.ClassDecl::deriving_anonymous(UIView::static_class())
+}
+
+///|
+
+///|
 /// Implement `-isUserInteractionEnabled` (override of `UIView`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -236086,6 +240279,15 @@ pub fn UIControl::subclass(name : String) -> @Objc2Runtime.ClassDecl {
 ///|
 
 ///|
+/// Declare an anonymous MoonBit subclass of `UIControl`; identical override
+/// sets share one canonical Objective-C class (zero per-instance class leak).
+pub fn UIControl::subclass_anonymous() -> @Objc2Runtime.ClassDecl {
+  @Objc2Runtime.ClassDecl::deriving_anonymous(UIControl::static_class())
+}
+
+///|
+
+///|
 /// Implement `-isEnabled` (override of `UIControl`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -242492,6 +246694,15 @@ pub fn UIScrollView::subclass(name : String) -> @Objc2Runtime.ClassDecl {
 ///|
 
 ///|
+/// Declare an anonymous MoonBit subclass of `UIScrollView`; identical override
+/// sets share one canonical Objective-C class (zero per-instance class leak).
+pub fn UIScrollView::subclass_anonymous() -> @Objc2Runtime.ClassDecl {
+  @Objc2Runtime.ClassDecl::deriving_anonymous(UIScrollView::static_class())
+}
+
+///|
+
+///|
 /// Implement `-contentOffset` (override of `UIScrollView`) on the class `decl`
 /// declares; selector and `@encode` (`{CGPoint=dd}@:`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -248613,6 +252824,15 @@ pub fn UITextPosition::subclass(name : String) -> @Objc2Runtime.ClassDecl {
 }
 
 ///|
+
+///|
+/// Declare an anonymous MoonBit subclass of `UITextPosition`; identical override
+/// sets share one canonical Objective-C class (zero per-instance class leak).
+pub fn UITextPosition::subclass_anonymous() -> @Objc2Runtime.ClassDecl {
+  @Objc2Runtime.ClassDecl::deriving_anonymous(UITextPosition::static_class())
+}
+
+///|
 /// Docs: https://developer.apple.com/documentation/uikit/uitextrange/isempty
 pub fn UITextRange::is_empty(self : UITextRange) -> Bool {
   @Objc2Runtime.msg_send_bool(
@@ -248978,6 +253198,15 @@ pub fn UITextRange::class_for_keyed_unarchiver() -> Class {
 /// `UITextRange::on_*` (and protocol `on_*`), then `instance()`.
 pub fn UITextRange::subclass(name : String) -> @Objc2Runtime.ClassDecl {
   @Objc2Runtime.ClassDecl::deriving(name, UITextRange::static_class())
+}
+
+///|
+
+///|
+/// Declare an anonymous MoonBit subclass of `UITextRange`; identical override
+/// sets share one canonical Objective-C class (zero per-instance class leak).
+pub fn UITextRange::subclass_anonymous() -> @Objc2Runtime.ClassDecl {
+  @Objc2Runtime.ClassDecl::deriving_anonymous(UITextRange::static_class())
 }
 
 ///|
@@ -257449,6 +261678,15 @@ pub fn UITextField::new_with_frame_primary_action(
 /// `UITextField::on_*` (and protocol `on_*`), then `instance()`.
 pub fn UITextField::subclass(name : String) -> @Objc2Runtime.ClassDecl {
   @Objc2Runtime.ClassDecl::deriving(name, UITextField::static_class())
+}
+
+///|
+
+///|
+/// Declare an anonymous MoonBit subclass of `UITextField`; identical override
+/// sets share one canonical Objective-C class (zero per-instance class leak).
+pub fn UITextField::subclass_anonymous() -> @Objc2Runtime.ClassDecl {
+  @Objc2Runtime.ClassDecl::deriving_anonymous(UITextField::static_class())
 }
 
 ///|
@@ -268911,6 +273149,15 @@ pub fn UIViewController::new_with_coder(
 /// `UIViewController::on_*` (and protocol `on_*`), then `instance()`.
 pub fn UIViewController::subclass(name : String) -> @Objc2Runtime.ClassDecl {
   @Objc2Runtime.ClassDecl::deriving(name, UIViewController::static_class())
+}
+
+///|
+
+///|
+/// Declare an anonymous MoonBit subclass of `UIViewController`; identical override
+/// sets share one canonical Objective-C class (zero per-instance class leak).
+pub fn UIViewController::subclass_anonymous() -> @Objc2Runtime.ClassDecl {
+  @Objc2Runtime.ClassDecl::deriving_anonymous(UIViewController::static_class())
 }
 
 ///|
@@ -322721,6 +326968,17 @@ pub fn UIGestureRecognizer::subclass(name : String) -> @Objc2Runtime.ClassDecl {
 ///|
 
 ///|
+/// Declare an anonymous MoonBit subclass of `UIGestureRecognizer`; identical override
+/// sets share one canonical Objective-C class (zero per-instance class leak).
+pub fn UIGestureRecognizer::subclass_anonymous() -> @Objc2Runtime.ClassDecl {
+  @Objc2Runtime.ClassDecl::deriving_anonymous(
+    UIGestureRecognizer::static_class(),
+  )
+}
+
+///|
+
+///|
 /// Implement `-addTarget:action:` (override of `UIGestureRecognizer`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@:`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -368794,6 +373052,17 @@ pub fn UINavigationController::subclass(
 ) -> @Objc2Runtime.ClassDecl {
   @Objc2Runtime.ClassDecl::deriving(
     name,
+    UINavigationController::static_class(),
+  )
+}
+
+///|
+
+///|
+/// Declare an anonymous MoonBit subclass of `UINavigationController`; identical override
+/// sets share one canonical Objective-C class (zero per-instance class leak).
+pub fn UINavigationController::subclass_anonymous() -> @Objc2Runtime.ClassDecl {
+  @Objc2Runtime.ClassDecl::deriving_anonymous(
     UINavigationController::static_class(),
   )
 }
@@ -436326,6 +440595,15 @@ pub fn UITabBar::subclass(name : String) -> @Objc2Runtime.ClassDecl {
 ///|
 
 ///|
+/// Declare an anonymous MoonBit subclass of `UITabBar`; identical override
+/// sets share one canonical Objective-C class (zero per-instance class leak).
+pub fn UITabBar::subclass_anonymous() -> @Objc2Runtime.ClassDecl {
+  @Objc2Runtime.ClassDecl::deriving_anonymous(UITabBar::static_class())
+}
+
+///|
+
+///|
 /// Implement `-delegate` (override of `UITabBar`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -448240,6 +452518,15 @@ pub fn UITextView::subclass(name : String) -> @Objc2Runtime.ClassDecl {
 ///|
 
 ///|
+/// Declare an anonymous MoonBit subclass of `UITextView`; identical override
+/// sets share one canonical Objective-C class (zero per-instance class leak).
+pub fn UITextView::subclass_anonymous() -> @Objc2Runtime.ClassDecl {
+  @Objc2Runtime.ClassDecl::deriving_anonymous(UITextView::static_class())
+}
+
+///|
+
+///|
 /// Implement `-delegate` (override of `UITextView`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -455753,6 +460040,15 @@ pub fn UIWindow::new_with_coder(coder : @Foundation.NSCoder) -> UIWindow? {
 /// `UIWindow::on_*` (and protocol `on_*`), then `instance()`.
 pub fn UIWindow::subclass(name : String) -> @Objc2Runtime.ClassDecl {
   @Objc2Runtime.ClassDecl::deriving(name, UIWindow::static_class())
+}
+
+///|
+
+///|
+/// Declare an anonymous MoonBit subclass of `UIWindow`; identical override
+/// sets share one canonical Objective-C class (zero per-instance class leak).
+pub fn UIWindow::subclass_anonymous() -> @Objc2Runtime.ClassDecl {
+  @Objc2Runtime.ClassDecl::deriving_anonymous(UIWindow::static_class())
 }
 
 ///|

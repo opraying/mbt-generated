@@ -3327,6 +3327,28 @@ pub fn IOBluetoothDeviceAsyncCallbacks::sdp_query_complete(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `IOBluetoothDeviceAsyncCallbacks` configured with
+/// `IOBluetoothDeviceAsyncCallbacks::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn IOBluetoothDeviceAsyncCallbacks::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> IOBluetoothDeviceAsyncCallbacks {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "IOBluetoothDeviceAsyncCallbacks",
+    ),
+  )
+  IOBluetoothDeviceAsyncCallbacks::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "IOBluetoothDeviceAsyncCallbacks::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-remoteNameRequestComplete:status:` (protocol `IOBluetoothDeviceAsyncCallbacks`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@i`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -3529,6 +3551,28 @@ pub fn IOBluetoothDeviceInquiryDelegate::device_inquiry_complete(
     sender.as_object(),
     error,
     aborted,
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `IOBluetoothDeviceInquiryDelegate` configured with
+/// `IOBluetoothDeviceInquiryDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn IOBluetoothDeviceInquiryDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> IOBluetoothDeviceInquiryDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "IOBluetoothDeviceInquiryDelegate",
+    ),
+  )
+  IOBluetoothDeviceInquiryDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "IOBluetoothDeviceInquiryDelegate::implement",
+    ),
   )
 }
 
@@ -3857,6 +3901,28 @@ pub fn IOBluetoothDevicePairDelegate::device_simple_pairing_complete(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `IOBluetoothDevicePairDelegate` configured with
+/// `IOBluetoothDevicePairDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn IOBluetoothDevicePairDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> IOBluetoothDevicePairDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "IOBluetoothDevicePairDelegate",
+    ),
+  )
+  IOBluetoothDevicePairDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "IOBluetoothDevicePairDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-devicePairingStarted:` (protocol `IOBluetoothDevicePairDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -4162,6 +4228,28 @@ pub fn IOBluetoothL2CAPChannelDelegate::l2cap_channel_queue_space_available(
     self.as_object(),
     @Objc2Runtime.sel_register(b"l2capChannelQueueSpaceAvailable:"),
     l2cap_channel.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `IOBluetoothL2CAPChannelDelegate` configured with
+/// `IOBluetoothL2CAPChannelDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn IOBluetoothL2CAPChannelDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> IOBluetoothL2CAPChannelDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "IOBluetoothL2CAPChannelDelegate",
+    ),
+  )
+  IOBluetoothL2CAPChannelDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "IOBluetoothL2CAPChannelDelegate::implement",
+    ),
   )
 }
 
@@ -4478,6 +4566,28 @@ pub fn IOBluetoothRFCOMMChannelDelegate::rfcomm_channel_queue_space_available(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `IOBluetoothRFCOMMChannelDelegate` configured with
+/// `IOBluetoothRFCOMMChannelDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn IOBluetoothRFCOMMChannelDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> IOBluetoothRFCOMMChannelDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "IOBluetoothRFCOMMChannelDelegate",
+    ),
+  )
+  IOBluetoothRFCOMMChannelDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "IOBluetoothRFCOMMChannelDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-rfcommChannelData:data:length:` (protocol `IOBluetoothRFCOMMChannelDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@^vQ`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -4784,6 +4894,26 @@ pub fn IOBluetoothHandsFreeDelegate::hands_free_sco_connection_closed(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `IOBluetoothHandsFreeDelegate` configured with
+/// `IOBluetoothHandsFreeDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn IOBluetoothHandsFreeDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> IOBluetoothHandsFreeDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("IOBluetoothHandsFreeDelegate"),
+  )
+  IOBluetoothHandsFreeDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "IOBluetoothHandsFreeDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-handsFree:connected:` (protocol `IOBluetoothHandsFreeDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -4920,6 +5050,28 @@ pub fn IOBluetoothHandsFreeAudioGatewayDelegate::hands_free_redial(
     @Objc2Runtime.sel_register(b"handsFree:redial:"),
     device.as_object(),
     redial.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `IOBluetoothHandsFreeAudioGatewayDelegate` configured with
+/// `IOBluetoothHandsFreeAudioGatewayDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn IOBluetoothHandsFreeAudioGatewayDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> IOBluetoothHandsFreeAudioGatewayDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "IOBluetoothHandsFreeAudioGatewayDelegate",
+    ),
+  )
+  IOBluetoothHandsFreeAudioGatewayDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "IOBluetoothHandsFreeAudioGatewayDelegate::implement",
+    ),
   )
 }
 
@@ -5260,6 +5412,28 @@ pub fn[S : @Foundation.ToNSString] IOBluetoothHandsFreeDeviceDelegate::hands_fre
     @Objc2Runtime.sel_register(b"handsFree:unhandledResultCode:"),
     device.as_object(),
     result_code.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `IOBluetoothHandsFreeDeviceDelegate` configured with
+/// `IOBluetoothHandsFreeDeviceDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn IOBluetoothHandsFreeDeviceDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> IOBluetoothHandsFreeDeviceDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "IOBluetoothHandsFreeDeviceDelegate",
+    ),
+  )
+  IOBluetoothHandsFreeDeviceDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "IOBluetoothHandsFreeDeviceDelegate::implement",
+    ),
   )
 }
 

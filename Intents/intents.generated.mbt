@@ -47674,6 +47674,26 @@ pub fn INIntentHandlerProviding::handler_for_intent(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `INIntentHandlerProviding` configured with
+/// `INIntentHandlerProviding::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INIntentHandlerProviding::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INIntentHandlerProviding {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("INIntentHandlerProviding"),
+  )
+  INIntentHandlerProviding::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INIntentHandlerProviding::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-handlerForIntent:` (protocol `INIntentHandlerProviding`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -47828,6 +47848,26 @@ pub async fn INAnswerCallIntentHandling::confirm_answer_call_async(
     None => None
     Some(o) => Some(INAnswerCallIntentResponse::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `INAnswerCallIntentHandling` configured with
+/// `INAnswerCallIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INAnswerCallIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INAnswerCallIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("INAnswerCallIntentHandling"),
+  )
+  INAnswerCallIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INAnswerCallIntentHandling::implement",
+    ),
+  )
 }
 
 ///|
@@ -48018,6 +48058,26 @@ pub async fn INHangUpCallIntentHandling::confirm_hang_up_call_async(
     None => None
     Some(o) => Some(INHangUpCallIntentResponse::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `INHangUpCallIntentHandling` configured with
+/// `INHangUpCallIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INHangUpCallIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INHangUpCallIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("INHangUpCallIntentHandling"),
+  )
+  INHangUpCallIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INHangUpCallIntentHandling::implement",
+    ),
+  )
 }
 
 ///|
@@ -48512,6 +48572,28 @@ pub async fn INSearchCallHistoryIntentHandling::resolve_unseen_for_search_call_h
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `INSearchCallHistoryIntentHandling` configured with
+/// `INSearchCallHistoryIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INSearchCallHistoryIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INSearchCallHistoryIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INSearchCallHistoryIntentHandling",
+    ),
+  )
+  INSearchCallHistoryIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INSearchCallHistoryIntentHandling::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-handleSearchCallHistory:completion:` (protocol `INSearchCallHistoryIntentHandling`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -48995,6 +49077,28 @@ pub async fn INStartAudioCallIntentHandling::resolve_destination_type_for_start_
     None => None
     Some(o) => Some(INCallDestinationTypeResolutionResult::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `INStartAudioCallIntentHandling` configured with
+/// `INStartAudioCallIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INStartAudioCallIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INStartAudioCallIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INStartAudioCallIntentHandling",
+    ),
+  )
+  INStartAudioCallIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INStartAudioCallIntentHandling::implement",
+    ),
+  )
 }
 
 ///|
@@ -49486,6 +49590,26 @@ pub async fn INStartCallIntentHandling::resolve_call_capability_for_start_call_a
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `INStartCallIntentHandling` configured with
+/// `INStartCallIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INStartCallIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INStartCallIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("INStartCallIntentHandling"),
+  )
+  INStartCallIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INStartCallIntentHandling::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-handleStartCall:completion:` (protocol `INStartCallIntentHandling`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -49884,6 +50008,28 @@ pub async fn INStartVideoCallIntentHandling::resolve_contacts_for_start_video_ca
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `INStartVideoCallIntentHandling` configured with
+/// `INStartVideoCallIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INStartVideoCallIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INStartVideoCallIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INStartVideoCallIntentHandling",
+    ),
+  )
+  INStartVideoCallIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INStartVideoCallIntentHandling::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-handleStartVideoCall:completion:` (protocol `INStartVideoCallIntentHandling`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -50240,6 +50386,28 @@ pub async fn INActivateCarSignalIntentHandling::resolve_signals_for_activate_car
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `INActivateCarSignalIntentHandling` configured with
+/// `INActivateCarSignalIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INActivateCarSignalIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INActivateCarSignalIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INActivateCarSignalIntentHandling",
+    ),
+  )
+  INActivateCarSignalIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INActivateCarSignalIntentHandling::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-handleActivateCarSignal:completion:` (protocol `INActivateCarSignalIntentHandling`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -50570,6 +50738,28 @@ pub async fn INGetCarLockStatusIntentHandling::resolve_car_name_for_get_car_lock
     None => None
     Some(o) => Some(INSpeakableStringResolutionResult::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `INGetCarLockStatusIntentHandling` configured with
+/// `INGetCarLockStatusIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INGetCarLockStatusIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INGetCarLockStatusIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INGetCarLockStatusIntentHandling",
+    ),
+  )
+  INGetCarLockStatusIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INGetCarLockStatusIntentHandling::implement",
+    ),
+  )
 }
 
 ///|
@@ -50907,6 +51097,28 @@ pub async fn INGetCarPowerLevelStatusIntentHandling::resolve_car_name_for_get_ca
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `INGetCarPowerLevelStatusIntentHandling` configured with
+/// `INGetCarPowerLevelStatusIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INGetCarPowerLevelStatusIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INGetCarPowerLevelStatusIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INGetCarPowerLevelStatusIntentHandling",
+    ),
+  )
+  INGetCarPowerLevelStatusIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INGetCarPowerLevelStatusIntentHandling::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-handleGetCarPowerLevelStatus:completion:` (protocol `INGetCarPowerLevelStatusIntentHandling`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -51068,6 +51280,28 @@ pub fn INGetCarPowerLevelStatusIntentResponseObserver::get_car_power_level_statu
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `INGetCarPowerLevelStatusIntentResponseObserver` configured with
+/// `INGetCarPowerLevelStatusIntentResponseObserver::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INGetCarPowerLevelStatusIntentResponseObserver::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INGetCarPowerLevelStatusIntentResponseObserver {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INGetCarPowerLevelStatusIntentResponseObserver",
+    ),
+  )
+  INGetCarPowerLevelStatusIntentResponseObserver::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INGetCarPowerLevelStatusIntentResponseObserver::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-getCarPowerLevelStatusResponseDidUpdate:` (protocol `INGetCarPowerLevelStatusIntentResponseObserver`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -51223,6 +51457,26 @@ pub async fn INListCarsIntentHandling::confirm_list_cars_async(
     None => None
     Some(o) => Some(INListCarsIntentResponse::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `INListCarsIntentHandling` configured with
+/// `INListCarsIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INListCarsIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INListCarsIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("INListCarsIntentHandling"),
+  )
+  INListCarsIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INListCarsIntentHandling::implement",
+    ),
+  )
 }
 
 ///|
@@ -51549,6 +51803,28 @@ pub async fn INSaveProfileInCarIntentHandling::resolve_profile_name_for_save_pro
     None => None
     Some(o) => Some(INStringResolutionResult::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `INSaveProfileInCarIntentHandling` configured with
+/// `INSaveProfileInCarIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INSaveProfileInCarIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INSaveProfileInCarIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INSaveProfileInCarIntentHandling",
+    ),
+  )
+  INSaveProfileInCarIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INSaveProfileInCarIntentHandling::implement",
+    ),
+  )
 }
 
 ///|
@@ -51956,6 +52232,28 @@ pub async fn INSetAudioSourceInCarIntentHandling::resolve_relative_audio_source_
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `INSetAudioSourceInCarIntentHandling` configured with
+/// `INSetAudioSourceInCarIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INSetAudioSourceInCarIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INSetAudioSourceInCarIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INSetAudioSourceInCarIntentHandling",
+    ),
+  )
+  INSetAudioSourceInCarIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INSetAudioSourceInCarIntentHandling::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-handleSetAudioSourceInCar:completion:` (protocol `INSetAudioSourceInCarIntentHandling`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -52337,6 +52635,28 @@ pub async fn INSetCarLockStatusIntentHandling::resolve_car_name_for_set_car_lock
     None => None
     Some(o) => Some(INSpeakableStringResolutionResult::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `INSetCarLockStatusIntentHandling` configured with
+/// `INSetCarLockStatusIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INSetCarLockStatusIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INSetCarLockStatusIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INSetCarLockStatusIntentHandling",
+    ),
+  )
+  INSetCarLockStatusIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INSetCarLockStatusIntentHandling::implement",
+    ),
+  )
 }
 
 ///|
@@ -53276,6 +53596,28 @@ pub async fn INSetClimateSettingsInCarIntentHandling::resolve_car_name_for_set_c
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `INSetClimateSettingsInCarIntentHandling` configured with
+/// `INSetClimateSettingsInCarIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INSetClimateSettingsInCarIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INSetClimateSettingsInCarIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INSetClimateSettingsInCarIntentHandling",
+    ),
+  )
+  INSetClimateSettingsInCarIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INSetClimateSettingsInCarIntentHandling::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-handleSetClimateSettingsInCar:completion:` (protocol `INSetClimateSettingsInCarIntentHandling`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -54051,6 +54393,28 @@ pub async fn INSetDefrosterSettingsInCarIntentHandling::resolve_car_name_for_set
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `INSetDefrosterSettingsInCarIntentHandling` configured with
+/// `INSetDefrosterSettingsInCarIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INSetDefrosterSettingsInCarIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INSetDefrosterSettingsInCarIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INSetDefrosterSettingsInCarIntentHandling",
+    ),
+  )
+  INSetDefrosterSettingsInCarIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INSetDefrosterSettingsInCarIntentHandling::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-handleSetDefrosterSettingsInCar:completion:` (protocol `INSetDefrosterSettingsInCarIntentHandling`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -54589,6 +54953,28 @@ pub async fn INSetProfileInCarIntentHandling::resolve_default_profile_for_set_pr
     None => None
     Some(o) => Some(INBooleanResolutionResult::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `INSetProfileInCarIntentHandling` configured with
+/// `INSetProfileInCarIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INSetProfileInCarIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INSetProfileInCarIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INSetProfileInCarIntentHandling",
+    ),
+  )
+  INSetProfileInCarIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INSetProfileInCarIntentHandling::implement",
+    ),
+  )
 }
 
 ///|
@@ -55323,6 +55709,28 @@ pub async fn INSetSeatSettingsInCarIntentHandling::resolve_car_name_for_set_seat
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `INSetSeatSettingsInCarIntentHandling` configured with
+/// `INSetSeatSettingsInCarIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INSetSeatSettingsInCarIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INSetSeatSettingsInCarIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INSetSeatSettingsInCarIntentHandling",
+    ),
+  )
+  INSetSeatSettingsInCarIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INSetSeatSettingsInCarIntentHandling::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-handleSetSeatSettingsInCar:completion:` (protocol `INSetSeatSettingsInCarIntentHandling`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -55814,6 +56222,28 @@ pub async fn INCancelWorkoutIntentHandling::resolve_workout_name_for_cancel_work
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `INCancelWorkoutIntentHandling` configured with
+/// `INCancelWorkoutIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INCancelWorkoutIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INCancelWorkoutIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INCancelWorkoutIntentHandling",
+    ),
+  )
+  INCancelWorkoutIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INCancelWorkoutIntentHandling::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-handleCancelWorkout:completion:` (protocol `INCancelWorkoutIntentHandling`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -56105,6 +56535,26 @@ pub async fn INEndWorkoutIntentHandling::resolve_workout_name_for_end_workout_as
     None => None
     Some(o) => Some(INSpeakableStringResolutionResult::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `INEndWorkoutIntentHandling` configured with
+/// `INEndWorkoutIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INEndWorkoutIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INEndWorkoutIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("INEndWorkoutIntentHandling"),
+  )
+  INEndWorkoutIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INEndWorkoutIntentHandling::implement",
+    ),
+  )
 }
 
 ///|
@@ -56403,6 +56853,26 @@ pub async fn INPauseWorkoutIntentHandling::resolve_workout_name_for_pause_workou
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `INPauseWorkoutIntentHandling` configured with
+/// `INPauseWorkoutIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INPauseWorkoutIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INPauseWorkoutIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("INPauseWorkoutIntentHandling"),
+  )
+  INPauseWorkoutIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INPauseWorkoutIntentHandling::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-handlePauseWorkout:completion:` (protocol `INPauseWorkoutIntentHandling`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -56691,6 +57161,28 @@ pub async fn INResumeWorkoutIntentHandling::resolve_workout_name_for_resume_work
     None => None
     Some(o) => Some(INSpeakableStringResolutionResult::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `INResumeWorkoutIntentHandling` configured with
+/// `INResumeWorkoutIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INResumeWorkoutIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INResumeWorkoutIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INResumeWorkoutIntentHandling",
+    ),
+  )
+  INResumeWorkoutIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INResumeWorkoutIntentHandling::implement",
+    ),
+  )
 }
 
 ///|
@@ -57200,6 +57692,26 @@ pub async fn INStartWorkoutIntentHandling::resolve_is_open_ended_for_start_worko
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `INStartWorkoutIntentHandling` configured with
+/// `INStartWorkoutIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INStartWorkoutIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INStartWorkoutIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("INStartWorkoutIntentHandling"),
+  )
+  INStartWorkoutIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INStartWorkoutIntentHandling::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-handleStartWorkout:completion:` (protocol `INStartWorkoutIntentHandling`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -57554,6 +58066,28 @@ pub async fn INShareFocusStatusIntentHandling::confirm_share_focus_status_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `INShareFocusStatusIntentHandling` configured with
+/// `INShareFocusStatusIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INShareFocusStatusIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INShareFocusStatusIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INShareFocusStatusIntentHandling",
+    ),
+  )
+  INShareFocusStatusIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INShareFocusStatusIntentHandling::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-handleShareFocusStatus:completion:` (protocol `INShareFocusStatusIntentHandling`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -57867,6 +58401,26 @@ pub async fn INAddMediaIntentHandling::resolve_media_destination_for_add_media_a
     None => None
     Some(o) => Some(INAddMediaMediaDestinationResolutionResult::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `INAddMediaIntentHandling` configured with
+/// `INAddMediaIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INAddMediaIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INAddMediaIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("INAddMediaIntentHandling"),
+  )
+  INAddMediaIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INAddMediaIntentHandling::implement",
+    ),
+  )
 }
 
 ///|
@@ -58454,6 +59008,26 @@ pub async fn INPlayMediaIntentHandling::resolve_playback_speed_for_play_media_as
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `INPlayMediaIntentHandling` configured with
+/// `INPlayMediaIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INPlayMediaIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INPlayMediaIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("INPlayMediaIntentHandling"),
+  )
+  INPlayMediaIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INPlayMediaIntentHandling::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-handlePlayMedia:completion:` (protocol `INPlayMediaIntentHandling`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -58905,6 +59479,28 @@ pub async fn INSearchForMediaIntentHandling::resolve_media_items_for_search_for_
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `INSearchForMediaIntentHandling` configured with
+/// `INSearchForMediaIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INSearchForMediaIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INSearchForMediaIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INSearchForMediaIntentHandling",
+    ),
+  )
+  INSearchForMediaIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INSearchForMediaIntentHandling::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-handleSearchForMedia:completion:` (protocol `INSearchForMediaIntentHandling`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -59254,6 +59850,28 @@ pub async fn INUpdateMediaAffinityIntentHandling::resolve_affinity_type_for_upda
     None => None
     Some(o) => Some(INMediaAffinityTypeResolutionResult::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `INUpdateMediaAffinityIntentHandling` configured with
+/// `INUpdateMediaAffinityIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INUpdateMediaAffinityIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INUpdateMediaAffinityIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INUpdateMediaAffinityIntentHandling",
+    ),
+  )
+  INUpdateMediaAffinityIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INUpdateMediaAffinityIntentHandling::implement",
+    ),
+  )
 }
 
 ///|
@@ -59816,6 +60434,28 @@ pub async fn INSetRadioStationIntentHandling::resolve_preset_number_for_set_radi
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `INSetRadioStationIntentHandling` configured with
+/// `INSetRadioStationIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INSetRadioStationIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INSetRadioStationIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INSetRadioStationIntentHandling",
+    ),
+  )
+  INSetRadioStationIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INSetRadioStationIntentHandling::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-handleSetRadioStation:completion:` (protocol `INSetRadioStationIntentHandling`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -60236,6 +60876,26 @@ pub async fn INEditMessageIntentHandling::resolve_edited_content_for_edit_messag
     None => None
     Some(o) => Some(INStringResolutionResult::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `INEditMessageIntentHandling` configured with
+/// `INEditMessageIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INEditMessageIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INEditMessageIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("INEditMessageIntentHandling"),
+  )
+  INEditMessageIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INEditMessageIntentHandling::implement",
+    ),
+  )
 }
 
 ///|
@@ -60794,6 +61454,28 @@ pub async fn INSearchForMessagesIntentHandling::resolve_speakable_group_names_fo
     None => None
     Some(o) => Some(@Foundation.NSArray::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `INSearchForMessagesIntentHandling` configured with
+/// `INSearchForMessagesIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INSearchForMessagesIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INSearchForMessagesIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INSearchForMessagesIntentHandling",
+    ),
+  )
+  INSearchForMessagesIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INSearchForMessagesIntentHandling::implement",
+    ),
+  )
 }
 
 ///|
@@ -61513,6 +62195,26 @@ pub async fn INSendMessageIntentHandling::resolve_speakable_group_name_for_send_
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `INSendMessageIntentHandling` configured with
+/// `INSendMessageIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INSendMessageIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INSendMessageIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("INSendMessageIntentHandling"),
+  )
+  INSendMessageIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INSendMessageIntentHandling::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-handleSendMessage:completion:` (protocol `INSendMessageIntentHandling`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -61969,6 +62671,28 @@ pub async fn INSetMessageAttributeIntentHandling::resolve_attribute_for_set_mess
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `INSetMessageAttributeIntentHandling` configured with
+/// `INSetMessageAttributeIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INSetMessageAttributeIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INSetMessageAttributeIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INSetMessageAttributeIntentHandling",
+    ),
+  )
+  INSetMessageAttributeIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INSetMessageAttributeIntentHandling::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-handleSetMessageAttribute:completion:` (protocol `INSetMessageAttributeIntentHandling`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -62192,6 +62916,28 @@ pub async fn INUnsendMessagesIntentHandling::confirm_unsend_messages_async(
     None => None
     Some(o) => Some(INUnsendMessagesIntentResponse::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `INUnsendMessagesIntentHandling` configured with
+/// `INUnsendMessagesIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INUnsendMessagesIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INUnsendMessagesIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INUnsendMessagesIntentHandling",
+    ),
+  )
+  INUnsendMessagesIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INUnsendMessagesIntentHandling::implement",
+    ),
+  )
 }
 
 ///|
@@ -62773,6 +63519,26 @@ pub async fn INAddTasksIntentHandling::resolve_priority_for_add_tasks_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `INAddTasksIntentHandling` configured with
+/// `INAddTasksIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INAddTasksIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INAddTasksIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("INAddTasksIntentHandling"),
+  )
+  INAddTasksIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INAddTasksIntentHandling::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-handleAddTasks:completion:` (protocol `INAddTasksIntentHandling`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -63318,6 +64084,26 @@ pub async fn INAppendToNoteIntentHandling::resolve_content_for_append_to_note_as
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `INAppendToNoteIntentHandling` configured with
+/// `INAppendToNoteIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INAppendToNoteIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INAppendToNoteIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("INAppendToNoteIntentHandling"),
+  )
+  INAppendToNoteIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INAppendToNoteIntentHandling::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-handleAppendToNote:completion:` (protocol `INAppendToNoteIntentHandling`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -63736,6 +64522,26 @@ pub async fn INCreateNoteIntentHandling::resolve_group_name_for_create_note_asyn
     None => None
     Some(o) => Some(INSpeakableStringResolutionResult::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `INCreateNoteIntentHandling` configured with
+/// `INCreateNoteIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INCreateNoteIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INCreateNoteIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("INCreateNoteIntentHandling"),
+  )
+  INCreateNoteIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INCreateNoteIntentHandling::implement",
+    ),
+  )
 }
 
 ///|
@@ -64214,6 +65020,28 @@ pub async fn INCreateTaskListIntentHandling::resolve_group_name_for_create_task_
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `INCreateTaskListIntentHandling` configured with
+/// `INCreateTaskListIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INCreateTaskListIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INCreateTaskListIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INCreateTaskListIntentHandling",
+    ),
+  )
+  INCreateTaskListIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INCreateTaskListIntentHandling::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-handleCreateTaskList:completion:` (protocol `INCreateTaskListIntentHandling`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -64633,6 +65461,26 @@ pub async fn INDeleteTasksIntentHandling::resolve_tasks_for_delete_tasks_async(
     None => None
     Some(o) => Some(@Foundation.NSArray::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `INDeleteTasksIntentHandling` configured with
+/// `INDeleteTasksIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INDeleteTasksIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INDeleteTasksIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("INDeleteTasksIntentHandling"),
+  )
+  INDeleteTasksIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INDeleteTasksIntentHandling::implement",
+    ),
+  )
 }
 
 ///|
@@ -65433,6 +66281,28 @@ pub async fn INSearchForNotebookItemsIntentHandling::resolve_task_priority_for_s
     None => None
     Some(o) => Some(INTaskPriorityResolutionResult::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `INSearchForNotebookItemsIntentHandling` configured with
+/// `INSearchForNotebookItemsIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INSearchForNotebookItemsIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INSearchForNotebookItemsIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INSearchForNotebookItemsIntentHandling",
+    ),
+  )
+  INSearchForNotebookItemsIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INSearchForNotebookItemsIntentHandling::implement",
+    ),
+  )
 }
 
 ///|
@@ -66346,6 +67216,28 @@ pub async fn INSetTaskAttributeIntentHandling::resolve_temporal_event_trigger_fo
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `INSetTaskAttributeIntentHandling` configured with
+/// `INSetTaskAttributeIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INSetTaskAttributeIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INSetTaskAttributeIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INSetTaskAttributeIntentHandling",
+    ),
+  )
+  INSetTaskAttributeIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INSetTaskAttributeIntentHandling::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-handleSetTaskAttribute:completion:` (protocol `INSetTaskAttributeIntentHandling`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -66881,6 +67773,26 @@ pub async fn INSnoozeTasksIntentHandling::resolve_next_trigger_time_for_snooze_t
     None => None
     Some(o) => Some(INDateComponentsRangeResolutionResult::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `INSnoozeTasksIntentHandling` configured with
+/// `INSnoozeTasksIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INSnoozeTasksIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INSnoozeTasksIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("INSnoozeTasksIntentHandling"),
+  )
+  INSnoozeTasksIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INSnoozeTasksIntentHandling::implement",
+    ),
+  )
 }
 
 ///|
@@ -67533,6 +68445,26 @@ pub async fn INPayBillIntentHandling::resolve_due_date_for_pay_bill_async(
     None => None
     Some(o) => Some(INDateComponentsRangeResolutionResult::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `INPayBillIntentHandling` configured with
+/// `INPayBillIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INPayBillIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INPayBillIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("INPayBillIntentHandling"),
+  )
+  INPayBillIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INPayBillIntentHandling::implement",
+    ),
+  )
 }
 
 ///|
@@ -68231,6 +69163,28 @@ pub async fn INRequestPaymentIntentHandling::resolve_note_for_request_payment_as
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `INRequestPaymentIntentHandling` configured with
+/// `INRequestPaymentIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INRequestPaymentIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INRequestPaymentIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INRequestPaymentIntentHandling",
+    ),
+  )
+  INRequestPaymentIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INRequestPaymentIntentHandling::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-handleRequestPayment:completion:` (protocol `INRequestPaymentIntentHandling`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -68811,6 +69765,28 @@ pub async fn INSearchForAccountsIntentHandling::resolve_requested_balance_type_f
     None => None
     Some(o) => Some(INBalanceTypeResolutionResult::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `INSearchForAccountsIntentHandling` configured with
+/// `INSearchForAccountsIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INSearchForAccountsIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INSearchForAccountsIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INSearchForAccountsIntentHandling",
+    ),
+  )
+  INSearchForAccountsIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INSearchForAccountsIntentHandling::implement",
+    ),
+  )
 }
 
 ///|
@@ -69434,6 +70410,28 @@ pub async fn INSearchForBillsIntentHandling::resolve_due_date_range_for_search_f
     None => None
     Some(o) => Some(INDateComponentsRangeResolutionResult::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `INSearchForBillsIntentHandling` configured with
+/// `INSearchForBillsIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INSearchForBillsIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INSearchForBillsIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INSearchForBillsIntentHandling",
+    ),
+  )
+  INSearchForBillsIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INSearchForBillsIntentHandling::implement",
+    ),
+  )
 }
 
 ///|
@@ -70071,6 +71069,26 @@ pub async fn INSendPaymentIntentHandling::resolve_note_for_send_payment_async(
     None => None
     Some(o) => Some(INStringResolutionResult::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `INSendPaymentIntentHandling` configured with
+/// `INSendPaymentIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INSendPaymentIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INSendPaymentIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("INSendPaymentIntentHandling"),
+  )
+  INSendPaymentIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INSendPaymentIntentHandling::implement",
+    ),
+  )
 }
 
 ///|
@@ -70719,6 +71737,28 @@ pub async fn INTransferMoneyIntentHandling::resolve_transaction_note_for_transfe
     None => None
     Some(o) => Some(INStringResolutionResult::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `INTransferMoneyIntentHandling` configured with
+/// `INTransferMoneyIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INTransferMoneyIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INTransferMoneyIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INTransferMoneyIntentHandling",
+    ),
+  )
+  INTransferMoneyIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INTransferMoneyIntentHandling::implement",
+    ),
+  )
 }
 
 ///|
@@ -71376,6 +72416,28 @@ pub async fn INSearchForPhotosIntentHandling::resolve_search_terms_for_search_fo
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `INSearchForPhotosIntentHandling` configured with
+/// `INSearchForPhotosIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INSearchForPhotosIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INSearchForPhotosIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INSearchForPhotosIntentHandling",
+    ),
+  )
+  INSearchForPhotosIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INSearchForPhotosIntentHandling::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-handleSearchForPhotos:completion:` (protocol `INSearchForPhotosIntentHandling`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -71978,6 +73040,28 @@ pub async fn INStartPhotoPlaybackIntentHandling::resolve_people_in_photo_for_sta
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `INStartPhotoPlaybackIntentHandling` configured with
+/// `INStartPhotoPlaybackIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INStartPhotoPlaybackIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INStartPhotoPlaybackIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INStartPhotoPlaybackIntentHandling",
+    ),
+  )
+  INStartPhotoPlaybackIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INStartPhotoPlaybackIntentHandling::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-handleStartPhotoPlayback:completion:` (protocol `INStartPhotoPlaybackIntentHandling`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -72331,6 +73415,28 @@ pub async fn INGetRideStatusIntentHandling::confirm_get_ride_status_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `INGetRideStatusIntentHandling` configured with
+/// `INGetRideStatusIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INGetRideStatusIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INGetRideStatusIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INGetRideStatusIntentHandling",
+    ),
+  )
+  INGetRideStatusIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INGetRideStatusIntentHandling::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-handleGetRideStatus:completion:` (protocol `INGetRideStatusIntentHandling`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -72452,6 +73558,28 @@ pub fn INGetRideStatusIntentResponseObserver::get_ride_status_response_did_updat
     self.as_object(),
     @Objc2Runtime.sel_register(b"getRideStatusResponseDidUpdate:"),
     response.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `INGetRideStatusIntentResponseObserver` configured with
+/// `INGetRideStatusIntentResponseObserver::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INGetRideStatusIntentResponseObserver::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INGetRideStatusIntentResponseObserver {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INGetRideStatusIntentResponseObserver",
+    ),
+  )
+  INGetRideStatusIntentResponseObserver::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INGetRideStatusIntentResponseObserver::implement",
+    ),
   )
 }
 
@@ -72734,6 +73862,28 @@ pub async fn INListRideOptionsIntentHandling::resolve_drop_off_location_for_list
     None => None
     Some(o) => Some(INPlacemarkResolutionResult::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `INListRideOptionsIntentHandling` configured with
+/// `INListRideOptionsIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INListRideOptionsIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INListRideOptionsIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INListRideOptionsIntentHandling",
+    ),
+  )
+  INListRideOptionsIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INListRideOptionsIntentHandling::implement",
+    ),
+  )
 }
 
 ///|
@@ -73276,6 +74426,26 @@ pub async fn INRequestRideIntentHandling::resolve_scheduled_pickup_time_for_requ
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `INRequestRideIntentHandling` configured with
+/// `INRequestRideIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INRequestRideIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INRequestRideIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("INRequestRideIntentHandling"),
+  )
+  INRequestRideIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INRequestRideIntentHandling::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-handleRequestRide:completion:` (protocol `INRequestRideIntentHandling`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -73626,6 +74796,26 @@ pub async fn INCancelRideIntentHandling::confirm_cancel_ride_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `INCancelRideIntentHandling` configured with
+/// `INCancelRideIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INCancelRideIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INCancelRideIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("INCancelRideIntentHandling"),
+  )
+  INCancelRideIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INCancelRideIntentHandling::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-handleCancelRide:completion:` (protocol `INCancelRideIntentHandling`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -73815,6 +75005,28 @@ pub async fn INSendRideFeedbackIntentHandling::confirm_send_ride_feedback_async(
     None => None
     Some(o) => Some(INSendRideFeedbackIntentResponse::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `INSendRideFeedbackIntentHandling` configured with
+/// `INSendRideFeedbackIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INSendRideFeedbackIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INSendRideFeedbackIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INSendRideFeedbackIntentHandling",
+    ),
+  )
+  INSendRideFeedbackIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INSendRideFeedbackIntentHandling::implement",
+    ),
+  )
 }
 
 ///|
@@ -74099,6 +75311,28 @@ pub async fn INGetVisualCodeIntentHandling::resolve_visual_code_type_for_get_vis
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `INGetVisualCodeIntentHandling` configured with
+/// `INGetVisualCodeIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INGetVisualCodeIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INGetVisualCodeIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INGetVisualCodeIntentHandling",
+    ),
+  )
+  INGetVisualCodeIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INGetVisualCodeIntentHandling::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-handleGetVisualCode:completion:` (protocol `INGetVisualCodeIntentHandling`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -74237,6 +75471,23 @@ pub fn INSpeakable::identifier(self : INSpeakable) -> String? {
     self.as_object(),
     @Objc2Runtime.sel_register(b"identifier"),
     @Objc2Runtime.Other,
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `INSpeakable` configured with
+/// `INSpeakable::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INSpeakable::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INSpeakable {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("INSpeakable"),
+  )
+  INSpeakable::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "INSpeakable::implement"),
   )
 }
 
@@ -74752,6 +76003,28 @@ pub async fn INBookRestaurantReservationIntentHandling::resolve_guest_provided_s
     None => None
     Some(o) => Some(INStringResolutionResult::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `INBookRestaurantReservationIntentHandling` configured with
+/// `INBookRestaurantReservationIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INBookRestaurantReservationIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INBookRestaurantReservationIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INBookRestaurantReservationIntentHandling",
+    ),
+  )
+  INBookRestaurantReservationIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INBookRestaurantReservationIntentHandling::implement",
+    ),
+  )
 }
 
 ///|
@@ -75321,6 +76594,28 @@ pub async fn INGetAvailableRestaurantReservationBookingsIntentHandling::resolve_
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `INGetAvailableRestaurantReservationBookingsIntentHandling` configured with
+/// `INGetAvailableRestaurantReservationBookingsIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INGetAvailableRestaurantReservationBookingsIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INGetAvailableRestaurantReservationBookingsIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INGetAvailableRestaurantReservationBookingsIntentHandling",
+    ),
+  )
+  INGetAvailableRestaurantReservationBookingsIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INGetAvailableRestaurantReservationBookingsIntentHandling::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-handleGetAvailableRestaurantReservationBookings:completion:` (protocol `INGetAvailableRestaurantReservationBookingsIntentHandling`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -75746,6 +77041,28 @@ pub async fn INGetUserCurrentRestaurantReservationBookingsIntentHandling::resolv
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `INGetUserCurrentRestaurantReservationBookingsIntentHandling` configured with
+/// `INGetUserCurrentRestaurantReservationBookingsIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INGetUserCurrentRestaurantReservationBookingsIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INGetUserCurrentRestaurantReservationBookingsIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INGetUserCurrentRestaurantReservationBookingsIntentHandling",
+    ),
+  )
+  INGetUserCurrentRestaurantReservationBookingsIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INGetUserCurrentRestaurantReservationBookingsIntentHandling::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-handleGetUserCurrentRestaurantReservationBookings:completion:` (protocol `INGetUserCurrentRestaurantReservationBookingsIntentHandling`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -76095,6 +77412,28 @@ pub async fn INGetAvailableRestaurantReservationBookingDefaultsIntentHandling::r
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `INGetAvailableRestaurantReservationBookingDefaultsIntentHandling` configured with
+/// `INGetAvailableRestaurantReservationBookingDefaultsIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INGetAvailableRestaurantReservationBookingDefaultsIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INGetAvailableRestaurantReservationBookingDefaultsIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INGetAvailableRestaurantReservationBookingDefaultsIntentHandling",
+    ),
+  )
+  INGetAvailableRestaurantReservationBookingDefaultsIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INGetAvailableRestaurantReservationBookingDefaultsIntentHandling::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-handleGetAvailableRestaurantReservationBookingDefaults:completion:` (protocol `INGetAvailableRestaurantReservationBookingDefaultsIntentHandling`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -76348,6 +77687,28 @@ pub async fn INGetRestaurantGuestIntentHandling::confirm_get_restaurant_guest_as
     None => None
     Some(o) => Some(INGetRestaurantGuestIntentResponse::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `INGetRestaurantGuestIntentHandling` configured with
+/// `INGetRestaurantGuestIntentHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn INGetRestaurantGuestIntentHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> INGetRestaurantGuestIntentHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "INGetRestaurantGuestIntentHandling",
+    ),
+  )
+  INGetRestaurantGuestIntentHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "INGetRestaurantGuestIntentHandling::implement",
+    ),
+  )
 }
 
 ///|

@@ -19032,6 +19032,28 @@ pub fn VZCustomVirtioDeviceConfigurationDelegate::custom_virtio_configuration(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `VZCustomVirtioDeviceConfigurationDelegate` configured with
+/// `VZCustomVirtioDeviceConfigurationDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn VZCustomVirtioDeviceConfigurationDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> VZCustomVirtioDeviceConfigurationDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "VZCustomVirtioDeviceConfigurationDelegate",
+    ),
+  )
+  VZCustomVirtioDeviceConfigurationDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "VZCustomVirtioDeviceConfigurationDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-customVirtioConfiguration:didCreateDevice:` (protocol `VZCustomVirtioDeviceConfigurationDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -19283,6 +19305,26 @@ pub fn VZCustomVirtioDeviceDelegate::custom_virtio_device_should_restore(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `VZCustomVirtioDeviceDelegate` configured with
+/// `VZCustomVirtioDeviceDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn VZCustomVirtioDeviceDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> VZCustomVirtioDeviceDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("VZCustomVirtioDeviceDelegate"),
+  )
+  VZCustomVirtioDeviceDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "VZCustomVirtioDeviceDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-customVirtioDevice:didReceiveNotificationForQueue:` (protocol `VZCustomVirtioDeviceDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -19521,6 +19563,26 @@ pub fn VZGraphicsDisplayObserver::display_did_end_reconfiguration(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `VZGraphicsDisplayObserver` configured with
+/// `VZGraphicsDisplayObserver::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn VZGraphicsDisplayObserver::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> VZGraphicsDisplayObserver {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("VZGraphicsDisplayObserver"),
+  )
+  VZGraphicsDisplayObserver::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "VZGraphicsDisplayObserver::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-displayDidBeginReconfiguration:` (protocol `VZGraphicsDisplayObserver`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -19608,6 +19670,28 @@ pub fn VZNetworkBlockDeviceStorageDeviceAttachmentDelegate::attachment(
     @Objc2Runtime.sel_register(b"attachment:didEncounterError:"),
     attachment.as_object(),
     error.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `VZNetworkBlockDeviceStorageDeviceAttachmentDelegate` configured with
+/// `VZNetworkBlockDeviceStorageDeviceAttachmentDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn VZNetworkBlockDeviceStorageDeviceAttachmentDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> VZNetworkBlockDeviceStorageDeviceAttachmentDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "VZNetworkBlockDeviceStorageDeviceAttachmentDelegate",
+    ),
+  )
+  VZNetworkBlockDeviceStorageDeviceAttachmentDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "VZNetworkBlockDeviceStorageDeviceAttachmentDelegate::implement",
+    ),
   )
 }
 
@@ -19703,6 +19787,26 @@ pub fn VZUSBControllerDelegate::usb_controller(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `VZUSBControllerDelegate` configured with
+/// `VZUSBControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn VZUSBControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> VZUSBControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("VZUSBControllerDelegate"),
+  )
+  VZUSBControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "VZUSBControllerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-usbController:usbPassthroughDeviceDidDisconnect:` (protocol `VZUSBControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -19776,6 +19880,23 @@ pub fn VZUSBDevice::uuid(
       ),
       "VZUSBDevice::uuid",
     ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `VZUSBDevice` configured with
+/// `VZUSBDevice::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn VZUSBDevice::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> VZUSBDevice {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("VZUSBDevice"),
+  )
+  VZUSBDevice::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "VZUSBDevice::implement"),
   )
 }
 
@@ -19870,6 +19991,26 @@ pub fn VZUSBDeviceConfiguration::set_uuid(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `VZUSBDeviceConfiguration` configured with
+/// `VZUSBDeviceConfiguration::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn VZUSBDeviceConfiguration::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> VZUSBDeviceConfiguration {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("VZUSBDeviceConfiguration"),
+  )
+  VZUSBDeviceConfiguration::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "VZUSBDeviceConfiguration::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-uuid` (protocol `VZUSBDeviceConfiguration`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -19952,6 +20093,28 @@ pub fn VZVirtioConsoleDeviceDelegate::console_device_did_close_port(
     @Objc2Runtime.sel_register(b"consoleDevice:didClosePort:"),
     console_device.as_object(),
     console_port.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `VZVirtioConsoleDeviceDelegate` configured with
+/// `VZVirtioConsoleDeviceDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn VZVirtioConsoleDeviceDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> VZVirtioConsoleDeviceDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "VZVirtioConsoleDeviceDelegate",
+    ),
+  )
+  VZVirtioConsoleDeviceDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "VZVirtioConsoleDeviceDelegate::implement",
+    ),
   )
 }
 
@@ -20043,6 +20206,28 @@ pub fn VZVirtioSocketListenerDelegate::listener(
     listener.as_object(),
     connection.as_object(),
     socket_device.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `VZVirtioSocketListenerDelegate` configured with
+/// `VZVirtioSocketListenerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn VZVirtioSocketListenerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> VZVirtioSocketListenerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "VZVirtioSocketListenerDelegate",
+    ),
+  )
+  VZVirtioSocketListenerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "VZVirtioSocketListenerDelegate::implement",
+    ),
   )
 }
 
@@ -20150,6 +20335,26 @@ pub fn VZVirtualMachineDelegate::virtual_machine_network_device(
     virtual_machine.as_object(),
     network_device.as_object(),
     error.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `VZVirtualMachineDelegate` configured with
+/// `VZVirtualMachineDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn VZVirtualMachineDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> VZVirtualMachineDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("VZVirtualMachineDelegate"),
+  )
+  VZVirtualMachineDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "VZVirtualMachineDelegate::implement",
+    ),
   )
 }
 

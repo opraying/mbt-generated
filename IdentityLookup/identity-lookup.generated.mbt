@@ -2166,6 +2166,26 @@ pub async fn ILMessageFilterQueryHandling::handle_query_request_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `ILMessageFilterQueryHandling` configured with
+/// `ILMessageFilterQueryHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn ILMessageFilterQueryHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> ILMessageFilterQueryHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("ILMessageFilterQueryHandling"),
+  )
+  ILMessageFilterQueryHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "ILMessageFilterQueryHandling::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-handleQueryRequest:context:completion:` (protocol `ILMessageFilterQueryHandling`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -2280,6 +2300,28 @@ pub async fn ILMessageFilterCapabilitiesQueryHandling::handle_capabilities_query
     None => None
     Some(o) => Some(ILMessageFilterCapabilitiesQueryResponse::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `ILMessageFilterCapabilitiesQueryHandling` configured with
+/// `ILMessageFilterCapabilitiesQueryHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn ILMessageFilterCapabilitiesQueryHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> ILMessageFilterCapabilitiesQueryHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "ILMessageFilterCapabilitiesQueryHandling",
+    ),
+  )
+  ILMessageFilterCapabilitiesQueryHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "ILMessageFilterCapabilitiesQueryHandling::implement",
+    ),
+  )
 }
 
 ///|

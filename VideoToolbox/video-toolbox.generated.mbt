@@ -2776,6 +2776,28 @@ pub fn VTFrameProcessorConfiguration::minimum_dimensions() -> (Int32, Int32) rai
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `VTFrameProcessorConfiguration` configured with
+/// `VTFrameProcessorConfiguration::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn VTFrameProcessorConfiguration::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> VTFrameProcessorConfiguration {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "VTFrameProcessorConfiguration",
+    ),
+  )
+  VTFrameProcessorConfiguration::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "VTFrameProcessorConfiguration::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-frameSupportedPixelFormats` (protocol `VTFrameProcessorConfiguration`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -2950,6 +2972,26 @@ pub fn VTFrameProcessorParameters::destination_frames(
     )
   }
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `VTFrameProcessorParameters` configured with
+/// `VTFrameProcessorParameters::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn VTFrameProcessorParameters::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> VTFrameProcessorParameters {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("VTFrameProcessorParameters"),
+  )
+  VTFrameProcessorParameters::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "VTFrameProcessorParameters::implement",
+    ),
+  )
 }
 
 ///|

@@ -1340,6 +1340,26 @@ pub fn[S : @Foundation.ToNSString] CLSDataStoreDelegate::create_context_for_iden
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `CLSDataStoreDelegate` configured with
+/// `CLSDataStoreDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CLSDataStoreDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CLSDataStoreDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CLSDataStoreDelegate"),
+  )
+  CLSDataStoreDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CLSDataStoreDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-createContextForIdentifier:parentContext:parentIdentifierPath:` (protocol `CLSDataStoreDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`@@:@@@`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -1437,6 +1457,26 @@ pub async fn CLSContextProvider::update_descendants_of_context_async(
   )
   objc2_box.raise_if_thrown()
   objc2_box.wait_error()
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `CLSContextProvider` configured with
+/// `CLSContextProvider::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CLSContextProvider::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CLSContextProvider {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CLSContextProvider"),
+  )
+  CLSContextProvider::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CLSContextProvider::implement",
+    ),
+  )
 }
 
 ///|

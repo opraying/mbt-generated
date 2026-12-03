@@ -1671,6 +1671,26 @@ pub fn VSAccountManagerDelegate::account_manager_dismiss_view_controller(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `VSAccountManagerDelegate` configured with
+/// `VSAccountManagerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn VSAccountManagerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> VSAccountManagerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("VSAccountManagerDelegate"),
+  )
+  VSAccountManagerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "VSAccountManagerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-accountManager:shouldAuthenticateAccountProviderWithIdentifier:` (protocol `VSAccountManagerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.

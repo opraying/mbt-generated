@@ -7853,6 +7853,28 @@ pub fn GKGameCenterControllerDelegate::game_center_view_controller_did_finish(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `GKGameCenterControllerDelegate` configured with
+/// `GKGameCenterControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GKGameCenterControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GKGameCenterControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "GKGameCenterControllerDelegate",
+    ),
+  )
+  GKGameCenterControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "GKGameCenterControllerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-gameCenterViewControllerDidFinish:` (protocol `GKGameCenterControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -7887,6 +7909,28 @@ pub fn GKAchievementViewControllerDelegate::achievement_view_controller_did_fini
     self.as_object(),
     @Objc2Runtime.sel_register(b"achievementViewControllerDidFinish:"),
     view_controller.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `GKAchievementViewControllerDelegate` configured with
+/// `GKAchievementViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GKAchievementViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GKAchievementViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "GKAchievementViewControllerDelegate",
+    ),
+  )
+  GKAchievementViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "GKAchievementViewControllerDelegate::implement",
+    ),
   )
 }
 
@@ -8031,6 +8075,28 @@ pub fn GKChallengeEventHandlerDelegate::remote_player_did_complete_challenge(
     self.as_object(),
     @Objc2Runtime.sel_register(b"remotePlayerDidCompleteChallenge:"),
     challenge.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `GKChallengeEventHandlerDelegate` configured with
+/// `GKChallengeEventHandlerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GKChallengeEventHandlerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GKChallengeEventHandlerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "GKChallengeEventHandlerDelegate",
+    ),
+  )
+  GKChallengeEventHandlerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "GKChallengeEventHandlerDelegate::implement",
+    ),
   )
 }
 
@@ -8211,6 +8277,28 @@ pub fn GKChallengesViewControllerDelegate::challenges_view_controller_did_finish
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `GKChallengesViewControllerDelegate` configured with
+/// `GKChallengesViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GKChallengesViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GKChallengesViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "GKChallengesViewControllerDelegate",
+    ),
+  )
+  GKChallengesViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "GKChallengesViewControllerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-challengesViewControllerDidFinish:` (protocol `GKChallengesViewControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -8312,6 +8400,26 @@ pub fn GKChallengeListener::player_issued_challenge_was_completed(
     player.as_object(),
     challenge.as_object(),
     friend_player.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `GKChallengeListener` configured with
+/// `GKChallengeListener::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GKChallengeListener::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GKChallengeListener {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("GKChallengeListener"),
+  )
+  GKChallengeListener::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "GKChallengeListener::implement",
+    ),
   )
 }
 
@@ -8449,6 +8557,28 @@ pub fn GKFriendRequestComposeViewControllerDelegate::friend_request_compose_view
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `GKFriendRequestComposeViewControllerDelegate` configured with
+/// `GKFriendRequestComposeViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GKFriendRequestComposeViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GKFriendRequestComposeViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "GKFriendRequestComposeViewControllerDelegate",
+    ),
+  )
+  GKFriendRequestComposeViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "GKFriendRequestComposeViewControllerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-friendRequestComposeViewControllerDidFinish:` (protocol `GKFriendRequestComposeViewControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -8545,6 +8675,26 @@ pub async fn GKGameActivityListener::player_async(
   )
   objc2_box.raise_if_thrown()
   objc2_box.wait_bool()
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `GKGameActivityListener` configured with
+/// `GKGameActivityListener::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GKGameActivityListener::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GKGameActivityListener {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("GKGameActivityListener"),
+  )
+  GKGameActivityListener::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "GKGameActivityListener::implement",
+    ),
+  )
 }
 
 ///|
@@ -8692,6 +8842,26 @@ pub fn[S : @Foundation.ToNSString] GKGameSessionEventListener::session_did_recei
     message.as_object(),
     data.as_object(),
     player.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `GKGameSessionEventListener` configured with
+/// `GKGameSessionEventListener::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GKGameSessionEventListener::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GKGameSessionEventListener {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("GKGameSessionEventListener"),
+  )
+  GKGameSessionEventListener::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "GKGameSessionEventListener::implement",
+    ),
   )
 }
 
@@ -8907,6 +9077,28 @@ pub fn GKLeaderboardViewControllerDelegate::leaderboard_view_controller_did_fini
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `GKLeaderboardViewControllerDelegate` configured with
+/// `GKLeaderboardViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GKLeaderboardViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GKLeaderboardViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "GKLeaderboardViewControllerDelegate",
+    ),
+  )
+  GKLeaderboardViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "GKLeaderboardViewControllerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-leaderboardViewControllerDidFinish:` (protocol `GKLeaderboardViewControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -9089,6 +9281,26 @@ pub fn GKTurnBasedEventListener::player_did_request_match_with_players(
     @Objc2Runtime.sel_register(b"player:didRequestMatchWithPlayers:"),
     player.as_object(),
     player_ids_to_invite.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `GKTurnBasedEventListener` configured with
+/// `GKTurnBasedEventListener::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GKTurnBasedEventListener::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GKTurnBasedEventListener {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("GKTurnBasedEventListener"),
+  )
+  GKTurnBasedEventListener::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "GKTurnBasedEventListener::implement",
+    ),
   )
 }
 
@@ -9396,6 +9608,28 @@ pub fn GKTurnBasedEventHandlerDelegate::handle_match_ended(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `GKTurnBasedEventHandlerDelegate` configured with
+/// `GKTurnBasedEventHandlerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GKTurnBasedEventHandlerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GKTurnBasedEventHandlerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "GKTurnBasedEventHandlerDelegate",
+    ),
+  )
+  GKTurnBasedEventHandlerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "GKTurnBasedEventHandlerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-handleInviteFromGameCenter:` (protocol `GKTurnBasedEventHandlerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -9542,6 +9776,26 @@ pub fn GKInviteEventListener::player_did_request_match_with_players(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `GKInviteEventListener` configured with
+/// `GKInviteEventListener::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GKInviteEventListener::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GKInviteEventListener {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("GKInviteEventListener"),
+  )
+  GKInviteEventListener::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "GKInviteEventListener::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-player:didAcceptInvite:` (protocol `GKInviteEventListener`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -9646,6 +9900,26 @@ pub fn GKSavedGameListener::player_has_conflicting_saved_games(
     @Objc2Runtime.sel_register(b"player:hasConflictingSavedGames:"),
     player.as_object(),
     saved_games.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `GKSavedGameListener` configured with
+/// `GKSavedGameListener::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GKSavedGameListener::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GKSavedGameListener {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("GKSavedGameListener"),
+  )
+  GKSavedGameListener::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "GKSavedGameListener::implement",
+    ),
   )
 }
 
@@ -9855,6 +10129,23 @@ pub fn[S : @Foundation.ToNSString] GKMatchDelegate::match_should_reinvite_player
     @Objc2Runtime.sel_register(b"match:shouldReinvitePlayer:"),
     match_.as_object(),
     player_id.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `GKMatchDelegate` configured with
+/// `GKMatchDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GKMatchDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GKMatchDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("GKMatchDelegate"),
+  )
+  GKMatchDelegate::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "GKMatchDelegate::implement"),
   )
 }
 
@@ -10283,6 +10574,28 @@ pub async fn GKMatchmakerViewControllerDelegate::matchmaker_view_controller_get_
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `GKMatchmakerViewControllerDelegate` configured with
+/// `GKMatchmakerViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GKMatchmakerViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GKMatchmakerViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "GKMatchmakerViewControllerDelegate",
+    ),
+  )
+  GKMatchmakerViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "GKMatchmakerViewControllerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-matchmakerViewControllerWasCancelled:` (protocol `GKMatchmakerViewControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -10620,6 +10933,26 @@ pub fn GKSessionDelegate::session_did_fail_with_error(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `GKSessionDelegate` configured with
+/// `GKSessionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GKSessionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GKSessionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("GKSessionDelegate"),
+  )
+  GKSessionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "GKSessionDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-session:peer:didChangeState:` (protocol `GKSessionDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@i`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -10892,6 +11225,26 @@ pub fn[S : @Foundation.ToNSString] GKVoiceChatClient::voice_chat_service_did_rec
     voice_chat_service.as_object(),
     participant_id.as_object(),
     call_id,
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `GKVoiceChatClient` configured with
+/// `GKVoiceChatClient::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GKVoiceChatClient::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GKVoiceChatClient {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("GKVoiceChatClient"),
+  )
+  GKVoiceChatClient::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "GKVoiceChatClient::implement",
+    ),
   )
 }
 
@@ -11193,6 +11546,28 @@ pub fn GKTurnBasedMatchmakerViewControllerDelegate::turn_based_matchmaker_view_c
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `GKTurnBasedMatchmakerViewControllerDelegate` configured with
+/// `GKTurnBasedMatchmakerViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GKTurnBasedMatchmakerViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GKTurnBasedMatchmakerViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "GKTurnBasedMatchmakerViewControllerDelegate",
+    ),
+  )
+  GKTurnBasedMatchmakerViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "GKTurnBasedMatchmakerViewControllerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-turnBasedMatchmakerViewControllerWasCancelled:` (protocol `GKTurnBasedMatchmakerViewControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -11398,6 +11773,28 @@ pub fn GKPeerPickerControllerDelegate::peer_picker_controller_did_cancel(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `GKPeerPickerControllerDelegate` configured with
+/// `GKPeerPickerControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GKPeerPickerControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GKPeerPickerControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "GKPeerPickerControllerDelegate",
+    ),
+  )
+  GKPeerPickerControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "GKPeerPickerControllerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-peerPickerController:didSelectConnectionType:` (protocol `GKPeerPickerControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -11538,6 +11935,28 @@ pub fn GKGameSessionSharingViewControllerDelegate::sharing_view_controller(
         None => None
         Some(v) => Some(v.as_object())
       },
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `GKGameSessionSharingViewControllerDelegate` configured with
+/// `GKGameSessionSharingViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GKGameSessionSharingViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GKGameSessionSharingViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "GKGameSessionSharingViewControllerDelegate",
+    ),
+  )
+  GKGameSessionSharingViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "GKGameSessionSharingViewControllerDelegate::implement",
     ),
   )
 }

@@ -3036,6 +3036,26 @@ pub fn NFCReaderSessionDelegate::reader_session_did_detect_tags(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NFCReaderSessionDelegate` configured with
+/// `NFCReaderSessionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NFCReaderSessionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NFCReaderSessionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NFCReaderSessionDelegate"),
+  )
+  NFCReaderSessionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NFCReaderSessionDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-readerSessionDidBecomeActive:` (protocol `NFCReaderSessionDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -3219,6 +3239,21 @@ pub fn NFCTag::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NFCTag"),
     @Objc2Runtime.sel_register(b"supportsSecureCoding"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NFCTag` configured with
+/// `NFCTag::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NFCTag::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NFCTag {
+  let decl = configure(@Objc2Runtime.ClassDecl::anonymous().conform("NFCTag"))
+  NFCTag::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "NFCTag::implement"),
   )
 }
 
@@ -3419,6 +3454,26 @@ pub fn NFCTagReaderSessionDelegate::tag_reader_session_did_detect_tags(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NFCTagReaderSessionDelegate` configured with
+/// `NFCTagReaderSessionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NFCTagReaderSessionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NFCTagReaderSessionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NFCTagReaderSessionDelegate"),
+  )
+  NFCTagReaderSessionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NFCTagReaderSessionDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-tagReaderSession:didInvalidateWithError:` (protocol `NFCTagReaderSessionDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -3578,6 +3633,26 @@ pub fn NFCNDEFReaderSessionDelegate::reader_session_did_become_active(
     self.as_object(),
     @Objc2Runtime.sel_register(b"readerSessionDidBecomeActive:"),
     session.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NFCNDEFReaderSessionDelegate` configured with
+/// `NFCNDEFReaderSessionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NFCNDEFReaderSessionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NFCNDEFReaderSessionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NFCNDEFReaderSessionDelegate"),
+  )
+  NFCNDEFReaderSessionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NFCNDEFReaderSessionDelegate::implement",
+    ),
   )
 }
 
@@ -6327,6 +6402,23 @@ pub async fn NFCISO15693Tag::extended_fast_read_multiple_blocks_with_request_fla
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NFCISO15693Tag` configured with
+/// `NFCISO15693Tag::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NFCISO15693Tag::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NFCISO15693Tag {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NFCISO15693Tag"),
+  )
+  NFCISO15693Tag::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "NFCISO15693Tag::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-identifier` (protocol `NFCISO15693Tag`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -7811,6 +7903,23 @@ pub async fn NFCNDEFTag::write_lock_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NFCNDEFTag` configured with
+/// `NFCNDEFTag::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NFCNDEFTag::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NFCNDEFTag {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NFCNDEFTag"),
+  )
+  NFCNDEFTag::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "NFCNDEFTag::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-isAvailable` (protocol `NFCNDEFTag`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -8634,6 +8743,23 @@ pub async fn NFCFeliCaTag::send_feli_ca_command_packet_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NFCFeliCaTag` configured with
+/// `NFCFeliCaTag::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NFCFeliCaTag::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NFCFeliCaTag {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NFCFeliCaTag"),
+  )
+  NFCFeliCaTag::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "NFCFeliCaTag::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-currentSystemCode` (protocol `NFCFeliCaTag`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -9142,6 +9268,23 @@ pub fn NFCISO7816Tag::supports_secure_coding() -> Bool {
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NFCISO7816Tag` configured with
+/// `NFCISO7816Tag::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NFCISO7816Tag::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NFCISO7816Tag {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NFCISO7816Tag"),
+  )
+  NFCISO7816Tag::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "NFCISO7816Tag::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-initialSelectedAID` (protocol `NFCISO7816Tag`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -9456,6 +9599,23 @@ pub async fn NFCMiFareTag::send_mi_fare_command_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NFCMiFareTag` configured with
+/// `NFCMiFareTag::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NFCMiFareTag::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NFCMiFareTag {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NFCMiFareTag"),
+  )
+  NFCMiFareTag::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "NFCMiFareTag::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-mifareFamily` (protocol `NFCMiFareTag`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -9632,6 +9792,26 @@ pub fn NFCVASReaderSessionDelegate::reader_session_did_receive_vas_responses(
     @Objc2Runtime.sel_register(b"readerSession:didReceiveVASResponses:"),
     session.as_object(),
     responses.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NFCVASReaderSessionDelegate` configured with
+/// `NFCVASReaderSessionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NFCVASReaderSessionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NFCVASReaderSessionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NFCVASReaderSessionDelegate"),
+  )
+  NFCVASReaderSessionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NFCVASReaderSessionDelegate::implement",
+    ),
   )
 }
 

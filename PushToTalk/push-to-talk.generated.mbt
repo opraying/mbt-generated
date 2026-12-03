@@ -968,6 +968,26 @@ pub async fn PTChannelManagerDelegate::incoming_service_update_push_for_channel_
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `PTChannelManagerDelegate` configured with
+/// `PTChannelManagerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn PTChannelManagerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> PTChannelManagerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("PTChannelManagerDelegate"),
+  )
+  PTChannelManagerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "PTChannelManagerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-channelManager:didJoinChannelWithUUID:reason:` (protocol `PTChannelManagerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -1433,6 +1453,26 @@ pub fn PTChannelRestorationDelegate::channel_descriptor_for_restored_channel_uui
         @Objc2Runtime.Other,
       ),
       "PTChannelRestorationDelegate::channelDescriptorForRestoredChannelUUID:",
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `PTChannelRestorationDelegate` configured with
+/// `PTChannelRestorationDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn PTChannelRestorationDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> PTChannelRestorationDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("PTChannelRestorationDelegate"),
+  )
+  PTChannelRestorationDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "PTChannelRestorationDelegate::implement",
     ),
   )
 }

@@ -842,6 +842,23 @@ pub fn MTKViewDelegate::draw_in_mtk_view(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTKViewDelegate` configured with
+/// `MTKViewDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTKViewDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTKViewDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTKViewDelegate"),
+  )
+  MTKViewDelegate::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MTKViewDelegate::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-mtkView:drawableSizeWillChange:` (protocol `MTKViewDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.

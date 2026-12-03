@@ -3981,6 +3981,26 @@ pub fn[S : @Foundation.ToNSString] CIFilterConstructor::filter_with_name(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `CIFilterConstructor` configured with
+/// `CIFilterConstructor::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CIFilterConstructor::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CIFilterConstructor {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CIFilterConstructor"),
+  )
+  CIFilterConstructor::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CIFilterConstructor::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-filterWithName:` (protocol `CIFilterConstructor`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -4156,6 +4176,26 @@ pub fn CIImageProcessorInput::roi_tile_count(
     self.as_object(),
     @Objc2Runtime.sel_register(b"roiTileCount"),
   ).reinterpret_as_uint64()
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `CIImageProcessorInput` configured with
+/// `CIImageProcessorInput::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CIImageProcessorInput::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CIImageProcessorInput {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CIImageProcessorInput"),
+  )
+  CIImageProcessorInput::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CIImageProcessorInput::implement",
+    ),
+  )
 }
 
 ///|
@@ -4632,6 +4672,26 @@ pub fn[S : @Foundation.ToNSString] CIImageProcessorOutput::temporary_pixel_buffe
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `CIImageProcessorOutput` configured with
+/// `CIImageProcessorOutput::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CIImageProcessorOutput::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CIImageProcessorOutput {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CIImageProcessorOutput"),
+  )
+  CIImageProcessorOutput::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CIImageProcessorOutput::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-region` (protocol `CIImageProcessorOutput`) on the class `decl`
 /// declares; selector and `@encode` (`{CGRect={CGPoint=dd}{CGSize=dd}}@:`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -4917,6 +4977,26 @@ pub fn CIPlugInRegistration::load(
   host : Bytes,
 ) -> Bool {
   cipluginregistration_load_(self.as_object(), host)
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `CIPlugInRegistration` configured with
+/// `CIPlugInRegistration::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CIPlugInRegistration::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CIPlugInRegistration {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CIPlugInRegistration"),
+  )
+  CIPlugInRegistration::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CIPlugInRegistration::implement",
+    ),
+  )
 }
 
 ///|

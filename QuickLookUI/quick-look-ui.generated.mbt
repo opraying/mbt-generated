@@ -1258,6 +1258,23 @@ pub fn QLPreviewItem::preview_item_display_state(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `QLPreviewItem` configured with
+/// `QLPreviewItem::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn QLPreviewItem::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> QLPreviewItem {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("QLPreviewItem"),
+  )
+  QLPreviewItem::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "QLPreviewItem::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-previewItemURL` (protocol `QLPreviewItem`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -1360,6 +1377,26 @@ pub fn QLPreviewPanelDataSource::preview_panel(
     None => None
     Some(o) => Some(QLPreviewItem::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `QLPreviewPanelDataSource` configured with
+/// `QLPreviewPanelDataSource::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn QLPreviewPanelDataSource::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> QLPreviewPanelDataSource {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("QLPreviewPanelDataSource"),
+  )
+  QLPreviewPanelDataSource::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "QLPreviewPanelDataSource::implement",
+    ),
+  )
 }
 
 ///|
@@ -1532,6 +1569,26 @@ pub fn QLPreviewPanelDelegate::preview_panel_transition_image_for_preview_item_c
       },
     } : @CoreFoundation.CGRect)
   (objc2_ret, objc2_so0)
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `QLPreviewPanelDelegate` configured with
+/// `QLPreviewPanelDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn QLPreviewPanelDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> QLPreviewPanelDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("QLPreviewPanelDelegate"),
+  )
+  QLPreviewPanelDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "QLPreviewPanelDelegate::implement",
+    ),
+  )
 }
 
 ///|
@@ -1842,6 +1899,26 @@ pub async fn QLPreviewingController::provide_preview_for_file_request_async(
     None => None
     Some(o) => Some(QLPreviewReply::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `QLPreviewingController` configured with
+/// `QLPreviewingController::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn QLPreviewingController::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> QLPreviewingController {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("QLPreviewingController"),
+  )
+  QLPreviewingController::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "QLPreviewingController::implement",
+    ),
+  )
 }
 
 ///|

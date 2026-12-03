@@ -12247,6 +12247,26 @@ pub fn CLKComplicationDataSource::widget_migrator(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `CLKComplicationDataSource` configured with
+/// `CLKComplicationDataSource::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CLKComplicationDataSource::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CLKComplicationDataSource {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CLKComplicationDataSource"),
+  )
+  CLKComplicationDataSource::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CLKComplicationDataSource::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-getTimelineEndDateForComplication:withHandler:` (protocol `CLKComplicationDataSource`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -12791,6 +12811,28 @@ pub async fn CLKComplicationWidgetMigrator::get_widget_configuration_from_async(
     None => None
     Some(o) => Some(CLKComplicationWidgetMigrationConfiguration::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `CLKComplicationWidgetMigrator` configured with
+/// `CLKComplicationWidgetMigrator::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CLKComplicationWidgetMigrator::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CLKComplicationWidgetMigrator {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "CLKComplicationWidgetMigrator",
+    ),
+  )
+  CLKComplicationWidgetMigrator::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CLKComplicationWidgetMigrator::implement",
+    ),
+  )
 }
 
 ///|

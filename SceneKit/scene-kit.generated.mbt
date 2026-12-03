@@ -9960,6 +9960,23 @@ pub fn[S : @Foundation.ToNSString] SCNAnimatable::is_animation_for_key_paused(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `SCNAnimatable` configured with
+/// `SCNAnimatable::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SCNAnimatable::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SCNAnimatable {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("SCNAnimatable"),
+  )
+  SCNAnimatable::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "SCNAnimatable::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-addAnimation:forKey:` (protocol `SCNAnimatable`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -10363,6 +10380,26 @@ pub fn SCNBoundingVolume::get_bounding_sphere_center_radius(
     @Objc2Runtime.lane_f64(2),
   )
   (objc2_ret, objc2_so0)
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `SCNBoundingVolume` configured with
+/// `SCNBoundingVolume::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SCNBoundingVolume::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SCNBoundingVolume {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("SCNBoundingVolume"),
+  )
+  SCNBoundingVolume::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "SCNBoundingVolume::implement",
+    ),
+  )
 }
 
 ///|
@@ -11368,6 +11405,23 @@ pub async fn SCNSceneRenderer::prepare_objects_async(
   SCNSceneRenderer::prepare_objects_raw(self, objects, objc2_box.block_bool())
   objc2_box.raise_if_thrown()
   objc2_box.wait_bool()
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `SCNSceneRenderer` configured with
+/// `SCNSceneRenderer::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SCNSceneRenderer::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SCNSceneRenderer {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("SCNSceneRenderer"),
+  )
+  SCNSceneRenderer::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "SCNSceneRenderer::implement"),
+  )
 }
 
 ///|
@@ -12460,6 +12514,26 @@ pub fn SCNSceneRendererDelegate::renderer_did_render_scene(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `SCNSceneRendererDelegate` configured with
+/// `SCNSceneRendererDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SCNSceneRendererDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SCNSceneRendererDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("SCNSceneRendererDelegate"),
+  )
+  SCNSceneRendererDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "SCNSceneRendererDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-renderer:updateAtTime:` (protocol `SCNSceneRendererDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -12614,6 +12688,23 @@ pub fn SCNBufferStream::write_bytes(
     @Objc2Runtime.sel_register(b"writeBytes:length:"),
     bytes,
     length.reinterpret_as_int64(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `SCNBufferStream` configured with
+/// `SCNBufferStream::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SCNBufferStream::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SCNBufferStream {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("SCNBufferStream"),
+  )
+  SCNBufferStream::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "SCNBufferStream::implement"),
   )
 }
 
@@ -12951,6 +13042,23 @@ pub fn SCNShadable::set_minimum_language_version(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `SCNShadable` configured with
+/// `SCNShadable::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SCNShadable::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SCNShadable {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("SCNShadable"),
+  )
+  SCNShadable::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "SCNShadable::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-program` (protocol `SCNShadable`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -13258,6 +13366,26 @@ pub fn SCNProgramDelegate::program_is_opaque(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `SCNProgramDelegate` configured with
+/// `SCNProgramDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SCNProgramDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SCNProgramDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("SCNProgramDelegate"),
+  )
+  SCNProgramDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "SCNProgramDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-program:bindValueForSymbol:atLocation:programID:renderer:` (protocol `SCNProgramDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`B@:@@II@`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -13421,6 +13549,26 @@ pub fn SCNTechniqueSupport::set_technique(
         None => None
         Some(v) => Some(v.as_object())
       },
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `SCNTechniqueSupport` configured with
+/// `SCNTechniqueSupport::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SCNTechniqueSupport::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SCNTechniqueSupport {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("SCNTechniqueSupport"),
+  )
+  SCNTechniqueSupport::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "SCNTechniqueSupport::implement",
     ),
   )
 }
@@ -13607,6 +13755,28 @@ pub fn SCNCameraControlConfiguration::set_rotation_sensitivity(
     self.as_object(),
     @Objc2Runtime.sel_register(b"setRotationSensitivity:"),
     value,
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `SCNCameraControlConfiguration` configured with
+/// `SCNCameraControlConfiguration::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SCNCameraControlConfiguration::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SCNCameraControlConfiguration {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "SCNCameraControlConfiguration",
+    ),
+  )
+  SCNCameraControlConfiguration::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "SCNCameraControlConfiguration::implement",
+    ),
   )
 }
 
@@ -13880,6 +14050,26 @@ pub fn SCNSceneExportDelegate::write_image(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `SCNSceneExportDelegate` configured with
+/// `SCNSceneExportDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SCNSceneExportDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SCNSceneExportDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("SCNSceneExportDelegate"),
+  )
+  SCNSceneExportDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "SCNSceneExportDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-writeImage:withSceneDocumentURL:originalImageURL:` (protocol `SCNSceneExportDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`@@:@@@`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -14146,6 +14336,23 @@ pub async fn SCNActionable::run_action_for_key_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `SCNActionable` configured with
+/// `SCNActionable::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SCNActionable::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SCNActionable {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("SCNActionable"),
+  )
+  SCNActionable::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "SCNActionable::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-runAction:` (protocol `SCNActionable`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -14370,6 +14577,26 @@ pub fn SCNNodeRendererDelegate::render_node(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `SCNNodeRendererDelegate` configured with
+/// `SCNNodeRendererDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SCNNodeRendererDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SCNNodeRendererDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("SCNNodeRendererDelegate"),
+  )
+  SCNNodeRendererDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "SCNNodeRendererDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-renderNode:renderer:arguments:` (protocol `SCNNodeRendererDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -14431,6 +14658,28 @@ pub fn SCNAvoidOccluderConstraintDelegate::avoid_occluder_constraint_did_avoid_o
     constraint.as_object(),
     occluder.as_object(),
     node.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `SCNAvoidOccluderConstraintDelegate` configured with
+/// `SCNAvoidOccluderConstraintDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SCNAvoidOccluderConstraintDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SCNAvoidOccluderConstraintDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "SCNAvoidOccluderConstraintDelegate",
+    ),
+  )
+  SCNAvoidOccluderConstraintDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "SCNAvoidOccluderConstraintDelegate::implement",
+    ),
   )
 }
 
@@ -14559,6 +14808,26 @@ pub fn SCNPhysicsContactDelegate::physics_world_did_end_contact(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `SCNPhysicsContactDelegate` configured with
+/// `SCNPhysicsContactDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SCNPhysicsContactDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SCNPhysicsContactDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("SCNPhysicsContactDelegate"),
+  )
+  SCNPhysicsContactDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "SCNPhysicsContactDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-physicsWorld:didBeginContact:` (protocol `SCNPhysicsContactDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -14654,6 +14923,26 @@ pub fn SCNCameraControllerDelegate::camera_inertia_did_end_for_controller(
     self.as_object(),
     @Objc2Runtime.sel_register(b"cameraInertiaDidEndForController:"),
     camera_controller.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `SCNCameraControllerDelegate` configured with
+/// `SCNCameraControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SCNCameraControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SCNCameraControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("SCNCameraControllerDelegate"),
+  )
+  SCNCameraControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "SCNCameraControllerDelegate::implement",
+    ),
   )
 }
 

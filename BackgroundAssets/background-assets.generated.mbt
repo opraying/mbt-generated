@@ -1460,6 +1460,26 @@ pub fn BADownloaderExtension::extension_will_terminate(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `BADownloaderExtension` configured with
+/// `BADownloaderExtension::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn BADownloaderExtension::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> BADownloaderExtension {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("BADownloaderExtension"),
+  )
+  BADownloaderExtension::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "BADownloaderExtension::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-downloadsForRequest:manifestURL:extensionInfo:` (protocol `BADownloaderExtension`) on the class `decl`
 /// declares; selector and `@encode` (`@@:q@@`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -1795,6 +1815,26 @@ pub fn BADownloadManagerDelegate::download_finished_with_file_url(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `BADownloadManagerDelegate` configured with
+/// `BADownloadManagerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn BADownloadManagerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> BADownloadManagerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("BADownloadManagerDelegate"),
+  )
+  BADownloadManagerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "BADownloadManagerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-downloadDidBegin:` (protocol `BADownloadManagerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -2076,6 +2116,28 @@ pub fn BAManagedAssetPackDownloadDelegate::download_of_asset_pack_failed_with_er
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `BAManagedAssetPackDownloadDelegate` configured with
+/// `BAManagedAssetPackDownloadDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn BAManagedAssetPackDownloadDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> BAManagedAssetPackDownloadDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "BAManagedAssetPackDownloadDelegate",
+    ),
+  )
+  BAManagedAssetPackDownloadDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "BAManagedAssetPackDownloadDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-downloadOfAssetPackBegan:` (protocol `BAManagedAssetPackDownloadDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -2214,6 +2276,26 @@ pub fn BAManagedDownloaderExtension::should_download_asset_pack(
     self.as_object(),
     @Objc2Runtime.sel_register(b"shouldDownloadAssetPack:"),
     asset_pack.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `BAManagedDownloaderExtension` configured with
+/// `BAManagedDownloaderExtension::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn BAManagedDownloaderExtension::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> BAManagedDownloaderExtension {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("BAManagedDownloaderExtension"),
+  )
+  BAManagedDownloaderExtension::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "BAManagedDownloaderExtension::implement",
+    ),
   )
 }
 

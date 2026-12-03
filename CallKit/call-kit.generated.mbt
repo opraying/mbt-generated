@@ -3077,6 +3077,26 @@ pub fn CXProviderDelegate::provider_perform_set_translating_call_action(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `CXProviderDelegate` configured with
+/// `CXProviderDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CXProviderDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CXProviderDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CXProviderDelegate"),
+  )
+  CXProviderDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CXProviderDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-providerDidReset:` (protocol `CXProviderDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -3437,6 +3457,26 @@ pub fn CXCallObserverDelegate::call_observer(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `CXCallObserverDelegate` configured with
+/// `CXCallObserverDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CXCallObserverDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CXCallObserverDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CXCallObserverDelegate"),
+  )
+  CXCallObserverDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CXCallObserverDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-callObserver:callChanged:` (protocol `CXCallObserverDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -3472,6 +3512,28 @@ pub fn CXCallDirectoryExtensionContextDelegate::request_failed_for_extension_con
     @Objc2Runtime.sel_register(b"requestFailedForExtensionContext:withError:"),
     extension_context.as_object(),
     error.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `CXCallDirectoryExtensionContextDelegate` configured with
+/// `CXCallDirectoryExtensionContextDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CXCallDirectoryExtensionContextDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CXCallDirectoryExtensionContextDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "CXCallDirectoryExtensionContextDelegate",
+    ),
+  )
+  CXCallDirectoryExtensionContextDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CXCallDirectoryExtensionContextDelegate::implement",
+    ),
   )
 }
 

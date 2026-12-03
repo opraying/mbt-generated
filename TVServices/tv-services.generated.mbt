@@ -1986,6 +1986,26 @@ pub fn TVTopShelfProvider::top_shelf_items(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `TVTopShelfProvider` configured with
+/// `TVTopShelfProvider::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn TVTopShelfProvider::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> TVTopShelfProvider {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("TVTopShelfProvider"),
+  )
+  TVTopShelfProvider::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "TVTopShelfProvider::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-topShelfStyle` (protocol `TVTopShelfProvider`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.

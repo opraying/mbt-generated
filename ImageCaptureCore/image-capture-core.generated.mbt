@@ -2933,6 +2933,23 @@ pub fn ICDeviceDelegate::device_did_change_sharing_state(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `ICDeviceDelegate` configured with
+/// `ICDeviceDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn ICDeviceDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> ICDeviceDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("ICDeviceDelegate"),
+  )
+  ICDeviceDelegate::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "ICDeviceDelegate::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-device:didCloseSessionWithError:` (protocol `ICDeviceDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -3481,6 +3498,26 @@ pub fn ICCameraDeviceDelegate::camera_device_did_receive_metadata_for_item(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `ICCameraDeviceDelegate` configured with
+/// `ICCameraDeviceDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn ICCameraDeviceDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> ICCameraDeviceDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("ICCameraDeviceDelegate"),
+  )
+  ICCameraDeviceDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "ICCameraDeviceDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-cameraDevice:didAddItems:` (protocol `ICCameraDeviceDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -3994,6 +4031,28 @@ pub fn ICCameraDeviceDownloadDelegate::did_receive_download_progress_for_file(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `ICCameraDeviceDownloadDelegate` configured with
+/// `ICCameraDeviceDownloadDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn ICCameraDeviceDownloadDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> ICCameraDeviceDownloadDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "ICCameraDeviceDownloadDelegate",
+    ),
+  )
+  ICCameraDeviceDownloadDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "ICCameraDeviceDownloadDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-didDownloadFile:error:options:contextInfo:` (protocol `ICCameraDeviceDownloadDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@@^v`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -4248,6 +4307,26 @@ pub fn ICDeviceBrowserDelegate::device_browser_did_resume_operations(
     self.as_object(),
     @Objc2Runtime.sel_register(b"deviceBrowserDidResumeOperations:"),
     browser.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `ICDeviceBrowserDelegate` configured with
+/// `ICDeviceBrowserDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn ICDeviceBrowserDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> ICDeviceBrowserDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("ICDeviceBrowserDelegate"),
+  )
+  ICDeviceBrowserDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "ICDeviceBrowserDelegate::implement",
+    ),
   )
 }
 
@@ -4640,6 +4719,26 @@ pub fn ICScannerDeviceDelegate::scanner_device_did_complete_scan_with_error(
         None => None
         Some(v) => Some(v.as_object())
       },
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `ICScannerDeviceDelegate` configured with
+/// `ICScannerDeviceDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn ICScannerDeviceDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> ICScannerDeviceDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("ICScannerDeviceDelegate"),
+  )
+  ICScannerDeviceDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "ICScannerDeviceDelegate::implement",
     ),
   )
 }

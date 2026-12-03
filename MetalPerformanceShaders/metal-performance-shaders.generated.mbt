@@ -63381,6 +63381,26 @@ pub fn MPSDeviceProvider::mps_mtl_device(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MPSDeviceProvider` configured with
+/// `MPSDeviceProvider::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MPSDeviceProvider::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MPSDeviceProvider {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MPSDeviceProvider"),
+  )
+  MPSDeviceProvider::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MPSDeviceProvider::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-mpsMTLDevice` (protocol `MPSDeviceProvider`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -63487,6 +63507,26 @@ pub fn MPSImageAllocator::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPSImageAllocator"),
     @Objc2Runtime.sel_register(b"supportsSecureCoding"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MPSImageAllocator` configured with
+/// `MPSImageAllocator::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MPSImageAllocator::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MPSImageAllocator {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MPSImageAllocator"),
+  )
+  MPSImageAllocator::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MPSImageAllocator::implement",
+    ),
   )
 }
 
@@ -63627,6 +63667,23 @@ pub fn MPSHeapProvider::retire_heap(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MPSHeapProvider` configured with
+/// `MPSHeapProvider::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MPSHeapProvider::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MPSHeapProvider {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MPSHeapProvider"),
+  )
+  MPSHeapProvider::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MPSHeapProvider::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-retireHeap:cacheDelay:` (protocol `MPSHeapProvider`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -63690,6 +63747,26 @@ pub fn MPSNDArrayAllocator::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPSNDArrayAllocator"),
     @Objc2Runtime.sel_register(b"supportsSecureCoding"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MPSNDArrayAllocator` configured with
+/// `MPSNDArrayAllocator::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MPSNDArrayAllocator::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MPSNDArrayAllocator {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MPSNDArrayAllocator"),
+  )
+  MPSNDArrayAllocator::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MPSNDArrayAllocator::implement",
+    ),
   )
 }
 
@@ -63866,6 +63943,23 @@ pub fn MPSNNPadding::supports_secure_coding() -> Bool {
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MPSNNPadding` configured with
+/// `MPSNNPadding::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MPSNNPadding::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MPSNNPadding {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MPSNNPadding"),
+  )
+  MPSNNPadding::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MPSNNPadding::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-paddingMethod` (protocol `MPSNNPadding`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -63986,6 +64080,26 @@ pub fn MPSImageSizeEncodingState::source_height(
     self.as_object(),
     @Objc2Runtime.sel_register(b"sourceHeight"),
   ).reinterpret_as_uint64()
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MPSImageSizeEncodingState` configured with
+/// `MPSImageSizeEncodingState::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MPSImageSizeEncodingState::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MPSImageSizeEncodingState {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MPSImageSizeEncodingState"),
+  )
+  MPSImageSizeEncodingState::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MPSImageSizeEncodingState::implement",
+    ),
+  )
 }
 
 ///|
@@ -64354,6 +64468,26 @@ pub fn MPSCNNConvolutionDataSource::kernel_weights_data_type(
         @Objc2Runtime.sel_register(b"kernelWeightsDataType"),
       ),
     ) : MPSDataType)
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MPSCNNConvolutionDataSource` configured with
+/// `MPSCNNConvolutionDataSource::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MPSCNNConvolutionDataSource::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MPSCNNConvolutionDataSource {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MPSCNNConvolutionDataSource"),
+  )
+  MPSCNNConvolutionDataSource::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MPSCNNConvolutionDataSource::implement",
+    ),
+  )
 }
 
 ///|
@@ -64970,6 +65104,28 @@ pub fn MPSCNNBatchNormalizationDataSource::supports_secure_coding() -> Bool {
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MPSCNNBatchNormalizationDataSource` configured with
+/// `MPSCNNBatchNormalizationDataSource::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MPSCNNBatchNormalizationDataSource::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MPSCNNBatchNormalizationDataSource {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "MPSCNNBatchNormalizationDataSource",
+    ),
+  )
+  MPSCNNBatchNormalizationDataSource::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MPSCNNBatchNormalizationDataSource::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-numberOfFeatureChannels` (protocol `MPSCNNBatchNormalizationDataSource`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -65496,6 +65652,28 @@ pub fn MPSCNNInstanceNormalizationDataSource::purge(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MPSCNNInstanceNormalizationDataSource` configured with
+/// `MPSCNNInstanceNormalizationDataSource::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MPSCNNInstanceNormalizationDataSource::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MPSCNNInstanceNormalizationDataSource {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "MPSCNNInstanceNormalizationDataSource",
+    ),
+  )
+  MPSCNNInstanceNormalizationDataSource::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MPSCNNInstanceNormalizationDataSource::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-gamma` (protocol `MPSCNNInstanceNormalizationDataSource`) on the class `decl`
 /// declares; selector and `@encode` (`^f@:`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -65930,6 +66108,28 @@ pub fn MPSCNNGroupNormalizationDataSource::supports_secure_coding() -> Bool {
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MPSCNNGroupNormalizationDataSource` configured with
+/// `MPSCNNGroupNormalizationDataSource::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MPSCNNGroupNormalizationDataSource::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MPSCNNGroupNormalizationDataSource {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "MPSCNNGroupNormalizationDataSource",
+    ),
+  )
+  MPSCNNGroupNormalizationDataSource::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MPSCNNGroupNormalizationDataSource::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-gamma` (protocol `MPSCNNGroupNormalizationDataSource`) on the class `decl`
 /// declares; selector and `@encode` (`^f@:`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -66172,6 +66372,23 @@ pub fn MPSHandle::supports_secure_coding() -> Bool {
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MPSHandle` configured with
+/// `MPSHandle::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MPSHandle::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MPSHandle {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MPSHandle"),
+  )
+  MPSHandle::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MPSHandle::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-label` (protocol `MPSHandle`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -66219,6 +66436,26 @@ pub fn MPSNNTrainableNode::set_training_style(
     self.as_object(),
     @Objc2Runtime.sel_register(b"setTrainingStyle:"),
     value.bits(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MPSNNTrainableNode` configured with
+/// `MPSNNTrainableNode::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MPSNNTrainableNode::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MPSNNTrainableNode {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MPSNNTrainableNode"),
+  )
+  MPSNNTrainableNode::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MPSNNTrainableNode::implement",
+    ),
   )
 }
 
@@ -66305,6 +66542,26 @@ pub fn MPSImageTransformProvider::supports_secure_coding() -> Bool {
 }
 
 ///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MPSImageTransformProvider` configured with
+/// `MPSImageTransformProvider::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MPSImageTransformProvider::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MPSImageTransformProvider {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MPSImageTransformProvider"),
+  )
+  MPSImageTransformProvider::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MPSImageTransformProvider::implement",
+    ),
+  )
+}
+
+///|
 #borrow(obj, source_image, destination_image)
 extern "C" fn mpsnngrammatrixcallback_alphaForSourceImage_destinationImage_(
   obj : Object,
@@ -66339,6 +66596,26 @@ pub fn MPSNNGramMatrixCallback::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPSNNGramMatrixCallback"),
     @Objc2Runtime.sel_register(b"supportsSecureCoding"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MPSNNGramMatrixCallback` configured with
+/// `MPSNNGramMatrixCallback::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MPSNNGramMatrixCallback::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MPSNNGramMatrixCallback {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MPSNNGramMatrixCallback"),
+  )
+  MPSNNGramMatrixCallback::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MPSNNGramMatrixCallback::implement",
+    ),
   )
 }
 
@@ -66411,6 +66688,26 @@ pub fn MPSNNLossCallback::supports_secure_coding() -> Bool {
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MPSNNLossCallback` configured with
+/// `MPSNNLossCallback::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MPSNNLossCallback::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MPSNNLossCallback {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MPSNNLossCallback"),
+  )
+  MPSNNLossCallback::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MPSNNLossCallback::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-scalarWeightForSourceImage:destinationImage:` (protocol `MPSNNLossCallback`) on the class `decl`
 /// declares; selector and `@encode` (`f@:@@`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -66474,6 +66771,26 @@ pub fn MPSSVGFTextureAllocator::return_texture(
     self.as_object(),
     @Objc2Runtime.sel_register(b"returnTexture:"),
     texture.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MPSSVGFTextureAllocator` configured with
+/// `MPSSVGFTextureAllocator::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MPSSVGFTextureAllocator::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MPSSVGFTextureAllocator {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MPSSVGFTextureAllocator"),
+  )
+  MPSSVGFTextureAllocator::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MPSSVGFTextureAllocator::implement",
+    ),
   )
 }
 

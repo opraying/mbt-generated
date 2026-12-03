@@ -7906,6 +7906,23 @@ pub fn MPMediaPlayback::end_seeking(self : MPMediaPlayback) -> Unit {
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MPMediaPlayback` configured with
+/// `MPMediaPlayback::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MPMediaPlayback::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MPMediaPlayback {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MPMediaPlayback"),
+  )
+  MPMediaPlayback::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MPMediaPlayback::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-prepareToPlay` (protocol `MPMediaPlayback`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -8139,6 +8156,28 @@ pub fn MPSystemMusicPlayerController::open_to_play_queue_descriptor(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MPSystemMusicPlayerController` configured with
+/// `MPSystemMusicPlayerController::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MPSystemMusicPlayerController::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MPSystemMusicPlayerController {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "MPSystemMusicPlayerController",
+    ),
+  )
+  MPSystemMusicPlayerController::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MPSystemMusicPlayerController::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-openToPlayQueueDescriptor:` (protocol `MPSystemMusicPlayerController`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -8186,6 +8225,26 @@ pub fn MPNowPlayingSessionDelegate::now_playing_session_did_change_can_become_ac
     self.as_object(),
     @Objc2Runtime.sel_register(b"nowPlayingSessionDidChangeCanBecomeActive:"),
     now_playing_session.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MPNowPlayingSessionDelegate` configured with
+/// `MPNowPlayingSessionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MPNowPlayingSessionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MPNowPlayingSessionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MPNowPlayingSessionDelegate"),
+  )
+  MPNowPlayingSessionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MPNowPlayingSessionDelegate::implement",
+    ),
   )
 }
 
@@ -8438,6 +8497,26 @@ pub async fn[S : @Foundation.ToNSString] MPPlayableContentDataSource::content_it
     None => None
     Some(o) => Some(MPContentItem::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MPPlayableContentDataSource` configured with
+/// `MPPlayableContentDataSource::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MPPlayableContentDataSource::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MPPlayableContentDataSource {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MPPlayableContentDataSource"),
+  )
+  MPPlayableContentDataSource::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MPPlayableContentDataSource::implement",
+    ),
+  )
 }
 
 ///|
@@ -8819,6 +8898,26 @@ pub async fn MPPlayableContentDelegate::playable_content_manager_initialize_play
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MPPlayableContentDelegate` configured with
+/// `MPPlayableContentDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MPPlayableContentDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MPPlayableContentDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MPPlayableContentDelegate"),
+  )
+  MPPlayableContentDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MPPlayableContentDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-playableContentManager:initiatePlaybackOfContentItemAtIndexPath:completionHandler:` (protocol `MPPlayableContentDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -8978,6 +9077,28 @@ pub fn MPMediaPickerControllerDelegate::media_picker_did_cancel(
     self.as_object(),
     @Objc2Runtime.sel_register(b"mediaPickerDidCancel:"),
     media_picker.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MPMediaPickerControllerDelegate` configured with
+/// `MPMediaPickerControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MPMediaPickerControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MPMediaPickerControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "MPMediaPickerControllerDelegate",
+    ),
+  )
+  MPMediaPickerControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MPMediaPickerControllerDelegate::implement",
+    ),
   )
 }
 

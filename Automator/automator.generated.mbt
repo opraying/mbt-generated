@@ -1196,6 +1196,26 @@ pub fn AMWorkflowControllerDelegate::workflow_controller_did_error(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `AMWorkflowControllerDelegate` configured with
+/// `AMWorkflowControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AMWorkflowControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AMWorkflowControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("AMWorkflowControllerDelegate"),
+  )
+  AMWorkflowControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AMWorkflowControllerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-workflowControllerWillRun:` (protocol `AMWorkflowControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.

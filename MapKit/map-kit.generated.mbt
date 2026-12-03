@@ -11567,6 +11567,23 @@ pub fn MKAnnotation::set_coordinate(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MKAnnotation` configured with
+/// `MKAnnotation::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MKAnnotation::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MKAnnotation {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MKAnnotation"),
+  )
+  MKAnnotation::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MKAnnotation::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-title` (protocol `MKAnnotation`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -11655,6 +11672,23 @@ pub fn MKOverlay::can_replace_map_content(self : MKOverlay) -> Bool {
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MKOverlay` configured with
+/// `MKOverlay::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MKOverlay::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MKOverlay {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MKOverlay"),
+  )
+  MKOverlay::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MKOverlay::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-canReplaceMapContent` (protocol `MKOverlay`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -11695,6 +11729,28 @@ pub fn MKLocalSearchCompleterDelegate::completer(
     @Objc2Runtime.sel_register(b"completer:didFailWithError:"),
     completer.as_object(),
     error.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MKLocalSearchCompleterDelegate` configured with
+/// `MKLocalSearchCompleterDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MKLocalSearchCompleterDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MKLocalSearchCompleterDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "MKLocalSearchCompleterDelegate",
+    ),
+  )
+  MKLocalSearchCompleterDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MKLocalSearchCompleterDelegate::implement",
+    ),
   )
 }
 
@@ -12213,6 +12269,26 @@ pub fn MKMapViewDelegate::map_view_did_add_overlay_views(
     @Objc2Runtime.sel_register(b"mapView:didAddOverlayViews:"),
     map_view.as_object(),
     overlay_views.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MKMapViewDelegate` configured with
+/// `MKMapViewDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MKMapViewDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MKMapViewDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MKMapViewDelegate"),
+  )
+  MKMapViewDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MKMapViewDelegate::implement",
+    ),
   )
 }
 
@@ -12971,6 +13047,28 @@ pub fn MKLookAroundViewControllerDelegate::look_around_view_controller_did_dismi
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MKLookAroundViewControllerDelegate` configured with
+/// `MKLookAroundViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MKLookAroundViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MKLookAroundViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "MKLookAroundViewControllerDelegate",
+    ),
+  )
+  MKLookAroundViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MKLookAroundViewControllerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-lookAroundViewControllerWillUpdateScene:` (protocol `MKLookAroundViewControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -13128,6 +13226,28 @@ pub fn MKMapItemDetailViewControllerDelegate::map_item_detail_view_controller_di
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MKMapItemDetailViewControllerDelegate` configured with
+/// `MKMapItemDetailViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MKMapItemDetailViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MKMapItemDetailViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "MKMapItemDetailViewControllerDelegate",
+    ),
+  )
+  MKMapItemDetailViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MKMapItemDetailViewControllerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-mapItemDetailViewControllerDidFinish:` (protocol `MKMapItemDetailViewControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -13175,6 +13295,26 @@ pub fn MKReverseGeocoderDelegate::reverse_geocoder_did_fail_with_error(
     @Objc2Runtime.sel_register(b"reverseGeocoder:didFailWithError:"),
     geocoder.as_object(),
     error.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MKReverseGeocoderDelegate` configured with
+/// `MKReverseGeocoderDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MKReverseGeocoderDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MKReverseGeocoderDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MKReverseGeocoderDelegate"),
+  )
+  MKReverseGeocoderDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MKReverseGeocoderDelegate::implement",
+    ),
   )
 }
 

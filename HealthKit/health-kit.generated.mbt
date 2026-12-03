@@ -14271,6 +14271,26 @@ pub fn HKLiveWorkoutBuilderDelegate::workout_builder_did_end_activity(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `HKLiveWorkoutBuilderDelegate` configured with
+/// `HKLiveWorkoutBuilderDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn HKLiveWorkoutBuilderDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> HKLiveWorkoutBuilderDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("HKLiveWorkoutBuilderDelegate"),
+  )
+  HKLiveWorkoutBuilderDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "HKLiveWorkoutBuilderDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-workoutBuilder:didCollectDataOfTypes:` (protocol `HKLiveWorkoutBuilderDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -14533,6 +14553,26 @@ pub fn HKWorkoutSessionDelegate::workout_session_did_disconnect_from_remote_devi
         None => None
         Some(v) => Some(v.as_object())
       },
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `HKWorkoutSessionDelegate` configured with
+/// `HKWorkoutSessionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn HKWorkoutSessionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> HKWorkoutSessionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("HKWorkoutSessionDelegate"),
+  )
+  HKWorkoutSessionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "HKWorkoutSessionDelegate::implement",
     ),
   )
 }

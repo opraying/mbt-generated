@@ -4998,6 +4998,26 @@ pub async fn CMFallDetectionDelegate::fall_detection_manager_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `CMFallDetectionDelegate` configured with
+/// `CMFallDetectionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CMFallDetectionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CMFallDetectionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CMFallDetectionDelegate"),
+  )
+  CMFallDetectionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CMFallDetectionDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-fallDetectionManager:didDetectEvent:completionHandler:` (protocol `CMFallDetectionDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -5076,6 +5096,28 @@ pub fn CMHeadphoneMotionManagerDelegate::headphone_motion_manager_did_disconnect
     self.as_object(),
     @Objc2Runtime.sel_register(b"headphoneMotionManagerDidDisconnect:"),
     manager.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `CMHeadphoneMotionManagerDelegate` configured with
+/// `CMHeadphoneMotionManagerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CMHeadphoneMotionManagerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CMHeadphoneMotionManagerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "CMHeadphoneMotionManagerDelegate",
+    ),
+  )
+  CMHeadphoneMotionManagerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CMHeadphoneMotionManagerDelegate::implement",
+    ),
   )
 }
 
@@ -5182,6 +5224,28 @@ pub fn CMWaterSubmersionManagerDelegate::manager_error_occurred(
     @Objc2Runtime.sel_register(b"manager:errorOccurred:"),
     manager.as_object(),
     error.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `CMWaterSubmersionManagerDelegate` configured with
+/// `CMWaterSubmersionManagerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CMWaterSubmersionManagerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CMWaterSubmersionManagerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "CMWaterSubmersionManagerDelegate",
+    ),
+  )
+  CMWaterSubmersionManagerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CMWaterSubmersionManagerDelegate::implement",
+    ),
   )
 }
 

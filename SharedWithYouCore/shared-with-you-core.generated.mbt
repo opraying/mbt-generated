@@ -1800,6 +1800,26 @@ pub fn SWCollaborationActionHandler::collaboration_coordinator_handle_update_col
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `SWCollaborationActionHandler` configured with
+/// `SWCollaborationActionHandler::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SWCollaborationActionHandler::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SWCollaborationActionHandler {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("SWCollaborationActionHandler"),
+  )
+  SWCollaborationActionHandler::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "SWCollaborationActionHandler::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-collaborationCoordinator:handleStartCollaborationAction:` (protocol `SWCollaborationActionHandler`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.

@@ -4707,6 +4707,23 @@ pub fn[S : @Foundation.ToNSString] CAMediaTiming::set_fill_mode(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `CAMediaTiming` configured with
+/// `CAMediaTiming::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CAMediaTiming::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CAMediaTiming {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CAMediaTiming"),
+  )
+  CAMediaTiming::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "CAMediaTiming::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-beginTime` (protocol `CAMediaTiming`) on the class `decl`
 /// declares; selector and `@encode` (`d@:`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -5058,6 +5075,23 @@ pub fn CALayoutManager::layout_sublayers_of_layer(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `CALayoutManager` configured with
+/// `CALayoutManager::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CALayoutManager::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CALayoutManager {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CALayoutManager"),
+  )
+  CALayoutManager::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "CALayoutManager::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-preferredSizeOfLayer:` (protocol `CALayoutManager`) on the class `decl`
 /// declares; selector and `@encode` (`{CGSize=dd}@:@`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -5139,6 +5173,21 @@ pub fn[S : @Foundation.ToNSString] CAAction::run_action_for_key(
         Some(v) => Some(v.as_object())
       },
     ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `CAAction` configured with
+/// `CAAction::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CAAction::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CAAction {
+  let decl = configure(@Objc2Runtime.ClassDecl::anonymous().conform("CAAction"))
+  CAAction::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "CAAction::implement"),
   )
 }
 
@@ -5256,6 +5305,23 @@ pub fn[S : @Foundation.ToNSString] CALayerDelegate::action_for_layer(
     None => None
     Some(o) => Some(CAAction::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `CALayerDelegate` configured with
+/// `CALayerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CALayerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CALayerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CALayerDelegate"),
+  )
+  CALayerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "CALayerDelegate::implement"),
+  )
 }
 
 ///|
@@ -5400,6 +5466,26 @@ pub fn CAAnimationDelegate::animation_did_stop(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `CAAnimationDelegate` configured with
+/// `CAAnimationDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CAAnimationDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CAAnimationDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CAAnimationDelegate"),
+  )
+  CAAnimationDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CAAnimationDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-animationDidStart:` (protocol `CAAnimationDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -5471,6 +5557,23 @@ pub fn CAMetalDrawable::layer(self : CAMetalDrawable) -> CAMetalLayer {
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `CAMetalDrawable` configured with
+/// `CAMetalDrawable::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CAMetalDrawable::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CAMetalDrawable {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CAMetalDrawable"),
+  )
+  CAMetalDrawable::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "CAMetalDrawable::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-texture` (protocol `CAMetalDrawable`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -5519,6 +5622,26 @@ pub fn CAMetalDisplayLinkDelegate::metal_display_link(
     @Objc2Runtime.sel_register(b"metalDisplayLink:needsUpdate:"),
     link.as_object(),
     update.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `CAMetalDisplayLinkDelegate` configured with
+/// `CAMetalDisplayLinkDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CAMetalDisplayLinkDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CAMetalDisplayLinkDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CAMetalDisplayLinkDelegate"),
+  )
+  CAMetalDisplayLinkDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CAMetalDisplayLinkDelegate::implement",
+    ),
   )
 }
 
@@ -8378,6 +8501,15 @@ pub fn CALayer::new_with_layer(layer : @Foundation.NSObject) -> CALayer {
 /// `CALayer::on_*` (and protocol `on_*`), then `instance()`.
 pub fn CALayer::subclass(name : String) -> @Objc2Runtime.ClassDecl {
   @Objc2Runtime.ClassDecl::deriving(name, CALayer::static_class())
+}
+
+///|
+
+///|
+/// Declare an anonymous MoonBit subclass of `CALayer`; identical override
+/// sets share one canonical Objective-C class (zero per-instance class leak).
+pub fn CALayer::subclass_anonymous() -> @Objc2Runtime.ClassDecl {
+  @Objc2Runtime.ClassDecl::deriving_anonymous(CALayer::static_class())
 }
 
 ///|

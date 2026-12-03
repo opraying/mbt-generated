@@ -2229,6 +2229,26 @@ pub fn AUCustomViewPersistentData::set_custom_view_persistent_data(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `AUCustomViewPersistentData` configured with
+/// `AUCustomViewPersistentData::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AUCustomViewPersistentData::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AUCustomViewPersistentData {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("AUCustomViewPersistentData"),
+  )
+  AUCustomViewPersistentData::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AUCustomViewPersistentData::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-customViewPersistentData` (protocol `AUCustomViewPersistentData`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.

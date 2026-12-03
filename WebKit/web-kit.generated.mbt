@@ -27324,6 +27324,26 @@ pub async fn WKDownloadDelegate::download_did_receive_placeholder_url_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `WKDownloadDelegate` configured with
+/// `WKDownloadDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn WKDownloadDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> WKDownloadDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("WKDownloadDelegate"),
+  )
+  WKDownloadDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "WKDownloadDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-download:decideDestinationUsingResponse:suggestedFilename:completionHandler:` (protocol `WKDownloadDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -27596,6 +27616,26 @@ pub fn WKHTTPCookieStoreObserver::cookies_did_change_in_cookie_store(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `WKHTTPCookieStoreObserver` configured with
+/// `WKHTTPCookieStoreObserver::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn WKHTTPCookieStoreObserver::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> WKHTTPCookieStoreObserver {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("WKHTTPCookieStoreObserver"),
+  )
+  WKHTTPCookieStoreObserver::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "WKHTTPCookieStoreObserver::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-cookiesDidChangeInCookieStore:` (protocol `WKHTTPCookieStoreObserver`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -27860,6 +27900,28 @@ pub async fn WKImmersiveEnvironmentDelegate::web_view_dismiss_immersive_environm
   )
   objc2_box.raise_if_thrown()
   objc2_box.wait_void()
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `WKImmersiveEnvironmentDelegate` configured with
+/// `WKImmersiveEnvironmentDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn WKImmersiveEnvironmentDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> WKImmersiveEnvironmentDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "WKImmersiveEnvironmentDelegate",
+    ),
+  )
+  WKImmersiveEnvironmentDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "WKImmersiveEnvironmentDelegate::implement",
+    ),
+  )
 }
 
 ///|
@@ -28546,6 +28608,26 @@ pub async fn WKNavigationDelegate::web_view_should_go_to_back_forward_list_item_
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `WKNavigationDelegate` configured with
+/// `WKNavigationDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn WKNavigationDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> WKNavigationDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("WKNavigationDelegate"),
+  )
+  WKNavigationDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "WKNavigationDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-webView:decidePolicyForNavigationAction:decisionHandler:` (protocol `WKNavigationDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -29078,6 +29160,26 @@ pub fn WKScriptMessageHandler::user_content_controller(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `WKScriptMessageHandler` configured with
+/// `WKScriptMessageHandler::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn WKScriptMessageHandler::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> WKScriptMessageHandler {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("WKScriptMessageHandler"),
+  )
+  WKScriptMessageHandler::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "WKScriptMessageHandler::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-userContentController:didReceiveScriptMessage:` (protocol `WKScriptMessageHandler`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -29257,6 +29359,28 @@ pub async fn WKScriptMessageHandlerWithReply::user_content_controller_async(
     Some(o) => Some(@Foundation.NSString::from_object(o))
   }
   (v0, v1)
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `WKScriptMessageHandlerWithReply` configured with
+/// `WKScriptMessageHandlerWithReply::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn WKScriptMessageHandlerWithReply::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> WKScriptMessageHandlerWithReply {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "WKScriptMessageHandlerWithReply",
+    ),
+  )
+  WKScriptMessageHandlerWithReply::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "WKScriptMessageHandlerWithReply::implement",
+    ),
+  )
 }
 
 ///|
@@ -30346,6 +30470,23 @@ pub async fn[S : @Foundation.ToNSString] WKUIDelegate::web_view_show_lockdown_mo
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `WKUIDelegate` configured with
+/// `WKUIDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn WKUIDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> WKUIDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("WKUIDelegate"),
+  )
+  WKUIDelegate::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "WKUIDelegate::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-webView:createWebViewWithConfiguration:forNavigationAction:windowFeatures:` (protocol `WKUIDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`@@:@@@@`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -31022,6 +31163,26 @@ pub fn WKURLSchemeHandler::web_view_stop_url_scheme_task(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `WKURLSchemeHandler` configured with
+/// `WKURLSchemeHandler::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn WKURLSchemeHandler::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> WKURLSchemeHandler {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("WKURLSchemeHandler"),
+  )
+  WKURLSchemeHandler::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "WKURLSchemeHandler::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-webView:startURLSchemeTask:` (protocol `WKURLSchemeHandler`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -31169,6 +31330,23 @@ pub fn WKURLSchemeTask::did_fail_with_error(
     self.as_object(),
     @Objc2Runtime.sel_register(b"didFailWithError:"),
     error.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `WKURLSchemeTask` configured with
+/// `WKURLSchemeTask::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn WKURLSchemeTask::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> WKURLSchemeTask {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("WKURLSchemeTask"),
+  )
+  WKURLSchemeTask::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "WKURLSchemeTask::implement"),
   )
 }
 
@@ -33209,6 +33387,26 @@ pub async fn WKWebExtensionTab::close_for_web_extension_context_async(
   )
   objc2_box.raise_if_thrown()
   objc2_box.wait_error()
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `WKWebExtensionTab` configured with
+/// `WKWebExtensionTab::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn WKWebExtensionTab::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> WKWebExtensionTab {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("WKWebExtensionTab"),
+  )
+  WKWebExtensionTab::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "WKWebExtensionTab::implement",
+    ),
+  )
 }
 
 ///|
@@ -35288,6 +35486,28 @@ pub async fn WKWebExtensionControllerDelegate::web_extension_controller_connect_
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `WKWebExtensionControllerDelegate` configured with
+/// `WKWebExtensionControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn WKWebExtensionControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> WKWebExtensionControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "WKWebExtensionControllerDelegate",
+    ),
+  )
+  WKWebExtensionControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "WKWebExtensionControllerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-webExtensionController:openWindowsForExtensionContext:` (protocol `WKWebExtensionControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -36403,6 +36623,26 @@ pub async fn WKWebExtensionWindow::close_for_web_extension_context_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `WKWebExtensionWindow` configured with
+/// `WKWebExtensionWindow::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn WKWebExtensionWindow::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> WKWebExtensionWindow {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("WKWebExtensionWindow"),
+  )
+  WKWebExtensionWindow::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "WKWebExtensionWindow::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-tabsForWebExtensionContext:` (protocol `WKWebExtensionWindow`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -36818,6 +37058,23 @@ pub fn[S : @Foundation.ToNSString] DOMEventTarget::remove_event_listener(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `DOMEventTarget` configured with
+/// `DOMEventTarget::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn DOMEventTarget::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> DOMEventTarget {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("DOMEventTarget"),
+  )
+  DOMEventTarget::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "DOMEventTarget::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-addEventListener:listener:useCapture:` (protocol `DOMEventTarget`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@B`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -36951,6 +37208,23 @@ pub fn DOMEventListener::handle_event(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `DOMEventListener` configured with
+/// `DOMEventListener::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn DOMEventListener::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> DOMEventListener {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("DOMEventListener"),
+  )
+  DOMEventListener::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "DOMEventListener::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-handleEvent:` (protocol `DOMEventListener`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -36977,6 +37251,23 @@ pub fn DOMNodeFilter::accept_node(self : DOMNodeFilter, n : DOMNode) -> Int32 {
     self.as_object(),
     @Objc2Runtime.sel_register(b"acceptNode:"),
     n.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `DOMNodeFilter` configured with
+/// `DOMNodeFilter::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn DOMNodeFilter::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> DOMNodeFilter {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("DOMNodeFilter"),
+  )
+  DOMNodeFilter::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "DOMNodeFilter::implement"),
   )
 }
 
@@ -37021,6 +37312,26 @@ pub fn[S : @Foundation.ToNSString] DOMXPathNSResolver::lookup_namespace_uri(
     None => None
     Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `DOMXPathNSResolver` configured with
+/// `DOMXPathNSResolver::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn DOMXPathNSResolver::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> DOMXPathNSResolver {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("DOMXPathNSResolver"),
+  )
+  DOMXPathNSResolver::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "DOMXPathNSResolver::implement",
+    ),
+  )
 }
 
 ///|
@@ -37152,6 +37463,23 @@ pub fn WebDocumentView::view_did_move_to_host_window(
   @Objc2Runtime.msg_send_void(
     self.as_object(),
     @Objc2Runtime.sel_register(b"viewDidMoveToHostWindow"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `WebDocumentView` configured with
+/// `WebDocumentView::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn WebDocumentView::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> WebDocumentView {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("WebDocumentView"),
+  )
+  WebDocumentView::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "WebDocumentView::implement"),
   )
 }
 
@@ -37317,6 +37645,26 @@ pub fn[S : @Foundation.ToNSString] WebDocumentSearching::search_for(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `WebDocumentSearching` configured with
+/// `WebDocumentSearching::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn WebDocumentSearching::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> WebDocumentSearching {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("WebDocumentSearching"),
+  )
+  WebDocumentSearching::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "WebDocumentSearching::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-searchFor:direction:caseSensitive:wrap:` (protocol `WebDocumentSearching`) on the class `decl`
 /// declares; selector and `@encode` (`B@:@BBB`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -37449,6 +37797,23 @@ pub fn WebDocumentText::deselect_all(self : WebDocumentText) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
     @Objc2Runtime.sel_register(b"deselectAll"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `WebDocumentText` configured with
+/// `WebDocumentText::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn WebDocumentText::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> WebDocumentText {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("WebDocumentText"),
+  )
+  WebDocumentText::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "WebDocumentText::implement"),
   )
 }
 
@@ -37720,6 +38085,26 @@ pub fn WebDocumentRepresentation::title(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `WebDocumentRepresentation` configured with
+/// `WebDocumentRepresentation::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn WebDocumentRepresentation::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> WebDocumentRepresentation {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("WebDocumentRepresentation"),
+  )
+  WebDocumentRepresentation::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "WebDocumentRepresentation::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-setDataSource:` (protocol `WebDocumentRepresentation`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -37888,6 +38273,26 @@ pub fn WebDownloadDelegate::download_window_for_authentication_sheet(
     None => None
     Some(o) => Some(@AppKit.NSWindow::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `WebDownloadDelegate` configured with
+/// `WebDownloadDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn WebDownloadDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> WebDownloadDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("WebDownloadDelegate"),
+  )
+  WebDownloadDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "WebDownloadDelegate::implement",
+    ),
+  )
 }
 
 ///|
@@ -38226,6 +38631,26 @@ pub fn WebEditingDelegate::undo_manager_for_web_view(
     None => None
     Some(o) => Some(@Foundation.NSUndoManager::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `WebEditingDelegate` configured with
+/// `WebEditingDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn WebEditingDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> WebEditingDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("WebEditingDelegate"),
+  )
+  WebEditingDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "WebEditingDelegate::implement",
+    ),
+  )
 }
 
 ///|
@@ -39099,6 +39524,26 @@ pub fn WebFrameLoadDelegate::web_view_did_create_java_script_context(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `WebFrameLoadDelegate` configured with
+/// `WebFrameLoadDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn WebFrameLoadDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> WebFrameLoadDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("WebFrameLoadDelegate"),
+  )
+  WebFrameLoadDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "WebFrameLoadDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-webView:didStartProvisionalLoadForFrame:` (protocol `WebFrameLoadDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -39568,6 +40013,26 @@ pub fn WebPlugInViewFactory::plug_in_view_with_arguments(
 }
 
 ///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `WebPlugInViewFactory` configured with
+/// `WebPlugInViewFactory::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn WebPlugInViewFactory::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> WebPlugInViewFactory {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("WebPlugInViewFactory"),
+  )
+  WebPlugInViewFactory::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "WebPlugInViewFactory::implement",
+    ),
+  )
+}
+
+///|
 /// Use the resource
 ///
 /// If there remain more policy decisions to be made, then
@@ -39633,6 +40098,26 @@ pub fn WebPolicyDecisionListener::ignore(
   @Objc2Runtime.msg_send_void(
     self.as_object(),
     @Objc2Runtime.sel_register(b"ignore"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `WebPolicyDecisionListener` configured with
+/// `WebPolicyDecisionListener::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn WebPolicyDecisionListener::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> WebPolicyDecisionListener {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("WebPolicyDecisionListener"),
+  )
+  WebPolicyDecisionListener::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "WebPolicyDecisionListener::implement",
+    ),
   )
 }
 
@@ -39834,6 +40319,26 @@ pub fn WebPolicyDelegate::web_view(
     web_view.as_object(),
     error.as_object(),
     frame.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `WebPolicyDelegate` configured with
+/// `WebPolicyDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn WebPolicyDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> WebPolicyDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("WebPolicyDelegate"),
+  )
+  WebPolicyDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "WebPolicyDelegate::implement",
+    ),
   )
 }
 
@@ -40315,6 +40820,26 @@ pub fn WebResourceLoadDelegate::web_view_plug_in_failed_with_error(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `WebResourceLoadDelegate` configured with
+/// `WebResourceLoadDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn WebResourceLoadDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> WebResourceLoadDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("WebResourceLoadDelegate"),
+  )
+  WebResourceLoadDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "WebResourceLoadDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-webView:identifierForInitialRequest:fromDataSource:` (protocol `WebResourceLoadDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`@@:@@@`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -40694,6 +41219,26 @@ pub fn WebOpenPanelResultListener::cancel(
   @Objc2Runtime.msg_send_void(
     self.as_object(),
     @Objc2Runtime.sel_register(b"cancel"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `WebOpenPanelResultListener` configured with
+/// `WebOpenPanelResultListener::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn WebOpenPanelResultListener::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> WebOpenPanelResultListener {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("WebOpenPanelResultListener"),
+  )
+  WebOpenPanelResultListener::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "WebOpenPanelResultListener::implement",
+    ),
   )
 }
 
@@ -42013,6 +42558,23 @@ pub fn WebUIDelegate::web_view_content_rect(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `WebUIDelegate` configured with
+/// `WebUIDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn WebUIDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> WebUIDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("WebUIDelegate"),
+  )
+  WebUIDelegate::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "WebUIDelegate::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-webView:createWebViewWithRequest:` (protocol `WebUIDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -43168,6 +43730,26 @@ pub fn WKPreviewActionItem::identifier(self : WKPreviewActionItem) -> String? {
     self.as_object(),
     @Objc2Runtime.sel_register(b"identifier"),
     @Objc2Runtime.Other,
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `WKPreviewActionItem` configured with
+/// `WKPreviewActionItem::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn WKPreviewActionItem::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> WKPreviewActionItem {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("WKPreviewActionItem"),
+  )
+  WKPreviewActionItem::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "WKPreviewActionItem::implement",
+    ),
   )
 }
 

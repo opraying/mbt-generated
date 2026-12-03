@@ -710,6 +710,21 @@ pub fn PGDevice::reset(self : PGDevice) -> Unit {
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `PGDevice` configured with
+/// `PGDevice::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn PGDevice::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> PGDevice {
+  let decl = configure(@Objc2Runtime.ClassDecl::anonymous().conform("PGDevice"))
+  PGDevice::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "PGDevice::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-mmioReadAtOffset:` (protocol `PGDevice`) on the class `decl`
 /// declares; selector and `@encode` (`I@:Q`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -1170,6 +1185,23 @@ pub fn PGDisplay::encode_current_frame_to_command_buffer(
     region.size.width.reinterpret_as_int64(),
     region.size.height.reinterpret_as_int64(),
     region.size.depth.reinterpret_as_int64(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `PGDisplay` configured with
+/// `PGDisplay::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn PGDisplay::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> PGDisplay {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("PGDisplay"),
+  )
+  PGDisplay::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "PGDisplay::implement"),
   )
 }
 

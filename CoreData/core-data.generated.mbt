@@ -7962,6 +7962,26 @@ pub fn NSFetchedResultsSectionInfo::objects(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSFetchedResultsSectionInfo` configured with
+/// `NSFetchedResultsSectionInfo::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSFetchedResultsSectionInfo::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSFetchedResultsSectionInfo {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSFetchedResultsSectionInfo"),
+  )
+  NSFetchedResultsSectionInfo::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSFetchedResultsSectionInfo::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-name` (protocol `NSFetchedResultsSectionInfo`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -8174,6 +8194,28 @@ pub fn[S : @Foundation.ToNSString] NSFetchedResultsControllerDelegate::controlle
     None => None
     Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSFetchedResultsControllerDelegate` configured with
+/// `NSFetchedResultsControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSFetchedResultsControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSFetchedResultsControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "NSFetchedResultsControllerDelegate",
+    ),
+  )
+  NSFetchedResultsControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSFetchedResultsControllerDelegate::implement",
+    ),
+  )
 }
 
 ///|

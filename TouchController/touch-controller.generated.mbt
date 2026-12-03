@@ -2347,6 +2347,23 @@ pub fn TCControlLayout::position(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `TCControlLayout` configured with
+/// `TCControlLayout::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn TCControlLayout::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> TCControlLayout {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("TCControlLayout"),
+  )
+  TCControlLayout::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "TCControlLayout::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-anchor` (protocol `TCControlLayout`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -2776,6 +2793,23 @@ pub fn TCControl::set_highlight_duration(
     self.as_object(),
     @Objc2Runtime.sel_register(b"setHighlightDuration:"),
     value,
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `TCControl` configured with
+/// `TCControl::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn TCControl::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> TCControl {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("TCControl"),
+  )
+  TCControl::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "TCControl::implement"),
   )
 }
 

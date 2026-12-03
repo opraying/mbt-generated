@@ -5049,6 +5049,26 @@ pub fn SRSensorReaderDelegate::sensor_reader_fetch_devices_did_fail_with_error(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `SRSensorReaderDelegate` configured with
+/// `SRSensorReaderDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SRSensorReaderDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SRSensorReaderDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("SRSensorReaderDelegate"),
+  )
+  SRSensorReaderDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "SRSensorReaderDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-sensorReader:fetchingRequest:didFetchResult:` (protocol `SRSensorReaderDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`B@:@@@`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).

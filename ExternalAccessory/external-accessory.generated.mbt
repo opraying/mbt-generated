@@ -800,6 +800,26 @@ pub fn EAAccessoryDelegate::accessory_did_disconnect(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `EAAccessoryDelegate` configured with
+/// `EAAccessoryDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn EAAccessoryDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> EAAccessoryDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("EAAccessoryDelegate"),
+  )
+  EAAccessoryDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "EAAccessoryDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-accessoryDidDisconnect:` (protocol `EAAccessoryDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -912,6 +932,28 @@ pub fn EAWiFiUnconfiguredAccessoryBrowserDelegate::accessory_browser_did_finish_
     browser.as_object(),
     accessory.as_object(),
     @Objc2Runtime.enum_to_i64(status),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `EAWiFiUnconfiguredAccessoryBrowserDelegate` configured with
+/// `EAWiFiUnconfiguredAccessoryBrowserDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn EAWiFiUnconfiguredAccessoryBrowserDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> EAWiFiUnconfiguredAccessoryBrowserDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "EAWiFiUnconfiguredAccessoryBrowserDelegate",
+    ),
+  )
+  EAWiFiUnconfiguredAccessoryBrowserDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "EAWiFiUnconfiguredAccessoryBrowserDelegate::implement",
+    ),
   )
 }
 

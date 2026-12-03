@@ -1012,6 +1012,26 @@ pub fn AEAssessmentSessionDelegate::assessment_session_failed_to_update_to_confi
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `AEAssessmentSessionDelegate` configured with
+/// `AEAssessmentSessionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AEAssessmentSessionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AEAssessmentSessionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("AEAssessmentSessionDelegate"),
+  )
+  AEAssessmentSessionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AEAssessmentSessionDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-assessmentSessionDidBegin:` (protocol `AEAssessmentSessionDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.

@@ -1844,6 +1844,23 @@ pub fn SWHighlightEvent::supports_secure_coding() -> Bool {
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `SWHighlightEvent` configured with
+/// `SWHighlightEvent::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SWHighlightEvent::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SWHighlightEvent {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("SWHighlightEvent"),
+  )
+  SWHighlightEvent::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "SWHighlightEvent::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-highlightURL` (protocol `SWHighlightEvent`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -1874,6 +1891,26 @@ pub fn SWHighlightCenterDelegate::highlight_center_highlights_did_change(
     self.as_object(),
     @Objc2Runtime.sel_register(b"highlightCenterHighlightsDidChange:"),
     highlight_center.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `SWHighlightCenterDelegate` configured with
+/// `SWHighlightCenterDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SWHighlightCenterDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SWHighlightCenterDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("SWHighlightCenterDelegate"),
+  )
+  SWHighlightCenterDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "SWHighlightCenterDelegate::implement",
+    ),
   )
 }
 
@@ -1936,6 +1973,26 @@ pub fn SWCollaborationViewDelegate::collaboration_view_did_dismiss_popover(
     self.as_object(),
     @Objc2Runtime.sel_register(b"collaborationViewDidDismissPopover:"),
     collaboration_view.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `SWCollaborationViewDelegate` configured with
+/// `SWCollaborationViewDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SWCollaborationViewDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SWCollaborationViewDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("SWCollaborationViewDelegate"),
+  )
+  SWCollaborationViewDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "SWCollaborationViewDelegate::implement",
+    ),
   )
 }
 

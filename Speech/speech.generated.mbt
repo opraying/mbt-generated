@@ -2095,6 +2095,28 @@ pub fn SFSpeechRecognitionTaskDelegate::speech_recognition_task_did_process_audi
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `SFSpeechRecognitionTaskDelegate` configured with
+/// `SFSpeechRecognitionTaskDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SFSpeechRecognitionTaskDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SFSpeechRecognitionTaskDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "SFSpeechRecognitionTaskDelegate",
+    ),
+  )
+  SFSpeechRecognitionTaskDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "SFSpeechRecognitionTaskDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-speechRecognitionDidDetectSpeech:` (protocol `SFSpeechRecognitionTaskDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -2298,6 +2320,26 @@ pub fn SFSpeechRecognizerDelegate::speech_recognizer(
     @Objc2Runtime.sel_register(b"speechRecognizer:availabilityDidChange:"),
     speech_recognizer.as_object(),
     available,
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `SFSpeechRecognizerDelegate` configured with
+/// `SFSpeechRecognizerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SFSpeechRecognizerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SFSpeechRecognizerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("SFSpeechRecognizerDelegate"),
+  )
+  SFSpeechRecognizerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "SFSpeechRecognizerDelegate::implement",
+    ),
   )
 }
 

@@ -1268,6 +1268,23 @@ pub fn[S : @Foundation.ToNSString] CWEventDelegate::scan_cache_updated_for_wi_fi
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `CWEventDelegate` configured with
+/// `CWEventDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CWEventDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CWEventDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CWEventDelegate"),
+  )
+  CWEventDelegate::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "CWEventDelegate::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-clientConnectionInterrupted` (protocol `CWEventDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.

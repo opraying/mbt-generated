@@ -1898,6 +1898,28 @@ pub fn MSMessagesAppTranscriptPresentation::invalidate_message_tint_color(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MSMessagesAppTranscriptPresentation` configured with
+/// `MSMessagesAppTranscriptPresentation::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MSMessagesAppTranscriptPresentation::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MSMessagesAppTranscriptPresentation {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "MSMessagesAppTranscriptPresentation",
+    ),
+  )
+  MSMessagesAppTranscriptPresentation::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MSMessagesAppTranscriptPresentation::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-contentSizeThatFits:` (protocol `MSMessagesAppTranscriptPresentation`) on the class `decl`
 /// declares; selector and `@encode` (`{CGSize=dd}@:{CGSize=dd}`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -2029,6 +2051,28 @@ pub fn MSStickerBrowserViewDataSource::sticker_browser_view(
         @Objc2Runtime.Other,
       ),
       "MSStickerBrowserViewDataSource::stickerBrowserView:stickerAtIndex:",
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MSStickerBrowserViewDataSource` configured with
+/// `MSStickerBrowserViewDataSource::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MSStickerBrowserViewDataSource::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MSStickerBrowserViewDataSource {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "MSStickerBrowserViewDataSource",
+    ),
+  )
+  MSStickerBrowserViewDataSource::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MSStickerBrowserViewDataSource::implement",
     ),
   )
 }

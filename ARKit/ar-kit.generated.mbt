@@ -6967,6 +6967,23 @@ pub fn ARAnchorCopying::init_with_anchor(
 }
 
 ///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `ARAnchorCopying` configured with
+/// `ARAnchorCopying::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn ARAnchorCopying::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> ARAnchorCopying {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("ARAnchorCopying"),
+  )
+  ARAnchorCopying::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "ARAnchorCopying::implement"),
+  )
+}
+
+///|
 /// Tracking state of the anchor.
 ///
 /// The `isTracked` value is used to determine the anchor transform's validity. When the object being tracked is no longer detected in the
@@ -6977,6 +6994,23 @@ pub fn ARTrackable::is_tracked(self : ARTrackable) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
     @Objc2Runtime.sel_register(b"isTracked"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `ARTrackable` configured with
+/// `ARTrackable::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn ARTrackable::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> ARTrackable {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("ARTrackable"),
+  )
+  ARTrackable::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "ARTrackable::implement"),
   )
 }
 
@@ -7212,6 +7246,26 @@ pub fn ARSessionObserver::session_did_change_view_rotation_angle(
     @Objc2Runtime.sel_register(b"session:didChangeViewRotationAngle:"),
     session.as_object(),
     view_rotation_angle,
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `ARSessionObserver` configured with
+/// `ARSessionObserver::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn ARSessionObserver::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> ARSessionObserver {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("ARSessionObserver"),
+  )
+  ARSessionObserver::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "ARSessionObserver::implement",
+    ),
   )
 }
 
@@ -7514,6 +7568,26 @@ pub fn ARSessionDelegate::session_did_remove_anchors(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `ARSessionDelegate` configured with
+/// `ARSessionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn ARSessionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> ARSessionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("ARSessionDelegate"),
+  )
+  ARSessionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "ARSessionDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-session:didUpdateFrame:` (protocol `ARSessionDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -7626,6 +7700,26 @@ pub fn ARSessionProviding::session(self : ARSessionProviding) -> ARSession {
         @Objc2Runtime.Other,
       ),
       "ARSessionProviding::session",
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `ARSessionProviding` configured with
+/// `ARSessionProviding::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn ARSessionProviding::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> ARSessionProviding {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("ARSessionProviding"),
+  )
+  ARSessionProviding::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "ARSessionProviding::implement",
     ),
   )
 }
@@ -7779,6 +7873,26 @@ pub fn ARSCNViewDelegate::renderer_did_remove_node(
     renderer.as_object(),
     node.as_object(),
     anchor.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `ARSCNViewDelegate` configured with
+/// `ARSCNViewDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn ARSCNViewDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> ARSCNViewDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("ARSCNViewDelegate"),
+  )
+  ARSCNViewDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "ARSCNViewDelegate::implement",
+    ),
   )
 }
 
@@ -8005,6 +8119,28 @@ pub fn ARCoachingOverlayViewDelegate::coaching_overlay_view_did_deactivate(
     self.as_object(),
     @Objc2Runtime.sel_register(b"coachingOverlayViewDidDeactivate:"),
     coaching_overlay_view.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `ARCoachingOverlayViewDelegate` configured with
+/// `ARCoachingOverlayViewDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn ARCoachingOverlayViewDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> ARCoachingOverlayViewDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "ARCoachingOverlayViewDelegate",
+    ),
+  )
+  ARCoachingOverlayViewDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "ARCoachingOverlayViewDelegate::implement",
+    ),
   )
 }
 

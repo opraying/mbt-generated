@@ -566,6 +566,26 @@ pub fn AAUSBAccessoryListener::usb_accessory_did_disconnect(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `AAUSBAccessoryListener` configured with
+/// `AAUSBAccessoryListener::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AAUSBAccessoryListener::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AAUSBAccessoryListener {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("AAUSBAccessoryListener"),
+  )
+  AAUSBAccessoryListener::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AAUSBAccessoryListener::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-usbAccessoryDidConnect:` (protocol `AAUSBAccessoryListener`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.

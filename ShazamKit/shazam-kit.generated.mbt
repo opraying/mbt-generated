@@ -1317,6 +1317,26 @@ pub fn SHSessionDelegate::session_did_not_find_match_for_signature(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `SHSessionDelegate` configured with
+/// `SHSessionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SHSessionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SHSessionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("SHSessionDelegate"),
+  )
+  SHSessionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "SHSessionDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-session:didFindMatch:` (protocol `SHSessionDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.

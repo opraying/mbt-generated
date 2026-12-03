@@ -890,6 +890,26 @@ pub fn EKEventEditViewDelegate::event_edit_view_controller_default_calendar_for_
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `EKEventEditViewDelegate` configured with
+/// `EKEventEditViewDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn EKEventEditViewDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> EKEventEditViewDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("EKEventEditViewDelegate"),
+  )
+  EKEventEditViewDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "EKEventEditViewDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-eventEditViewController:didCompleteWithAction:` (protocol `EKEventEditViewDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -976,6 +996,26 @@ pub fn EKEventViewDelegate::event_view_controller(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `EKEventViewDelegate` configured with
+/// `EKEventViewDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn EKEventViewDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> EKEventViewDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("EKEventViewDelegate"),
+  )
+  EKEventViewDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "EKEventViewDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-eventViewController:didCompleteWithAction:` (protocol `EKEventViewDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -1037,6 +1077,26 @@ pub fn EKCalendarChooserDelegate::calendar_chooser_did_cancel(
     self.as_object(),
     @Objc2Runtime.sel_register(b"calendarChooserDidCancel:"),
     calendar_chooser.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `EKCalendarChooserDelegate` configured with
+/// `EKCalendarChooserDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn EKCalendarChooserDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> EKCalendarChooserDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("EKCalendarChooserDelegate"),
+  )
+  EKCalendarChooserDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "EKCalendarChooserDelegate::implement",
+    ),
   )
 }
 

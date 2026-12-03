@@ -7573,6 +7573,26 @@ pub fn[S : @Foundation.ToNSString] HMAccessoryDelegate::accessory_did_update_fir
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `HMAccessoryDelegate` configured with
+/// `HMAccessoryDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn HMAccessoryDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> HMAccessoryDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("HMAccessoryDelegate"),
+  )
+  HMAccessoryDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "HMAccessoryDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-accessoryDidUpdateName:` (protocol `HMAccessoryDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -7833,6 +7853,26 @@ pub fn HMAccessoryBrowserDelegate::accessory_browser_did_remove_new_accessory(
     @Objc2Runtime.sel_register(b"accessoryBrowser:didRemoveNewAccessory:"),
     browser.as_object(),
     accessory.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `HMAccessoryBrowserDelegate` configured with
+/// `HMAccessoryBrowserDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn HMAccessoryBrowserDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> HMAccessoryBrowserDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("HMAccessoryBrowserDelegate"),
+  )
+  HMAccessoryBrowserDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "HMAccessoryBrowserDelegate::implement",
+    ),
   )
 }
 
@@ -8610,6 +8650,23 @@ pub fn HMHomeDelegate::home_did_update_supported_features(
     self.as_object(),
     @Objc2Runtime.sel_register(b"homeDidUpdateSupportedFeatures:"),
     home.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `HMHomeDelegate` configured with
+/// `HMHomeDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn HMHomeDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> HMHomeDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("HMHomeDelegate"),
+  )
+  HMHomeDelegate::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "HMHomeDelegate::implement"),
   )
 }
 
@@ -9555,6 +9612,26 @@ pub fn HMHomeManagerDelegate::home_manager_did_receive_add_accessory_request(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `HMHomeManagerDelegate` configured with
+/// `HMHomeManagerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn HMHomeManagerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> HMHomeManagerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("HMHomeManagerDelegate"),
+  )
+  HMHomeManagerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "HMHomeManagerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-homeManager:didUpdateAuthorizationStatus:` (protocol `HMHomeManagerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -9724,6 +9801,28 @@ pub fn HMNetworkConfigurationProfileDelegate::profile_did_update_network_access_
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `HMNetworkConfigurationProfileDelegate` configured with
+/// `HMNetworkConfigurationProfileDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn HMNetworkConfigurationProfileDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> HMNetworkConfigurationProfileDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "HMNetworkConfigurationProfileDelegate",
+    ),
+  )
+  HMNetworkConfigurationProfileDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "HMNetworkConfigurationProfileDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-profileDidUpdateNetworkAccessMode:` (protocol `HMNetworkConfigurationProfileDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -9786,6 +9885,28 @@ pub fn HMCameraStreamControlDelegate::camera_stream_control(
         None => None
         Some(v) => Some(v.as_object())
       },
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `HMCameraStreamControlDelegate` configured with
+/// `HMCameraStreamControlDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn HMCameraStreamControlDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> HMCameraStreamControlDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "HMCameraStreamControlDelegate",
+    ),
+  )
+  HMCameraStreamControlDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "HMCameraStreamControlDelegate::implement",
     ),
   )
 }
@@ -9899,6 +10020,28 @@ pub fn HMCameraSnapshotControlDelegate::camera_snapshot_control_did_update_most_
       b"cameraSnapshotControlDidUpdateMostRecentSnapshot:",
     ),
     camera_snapshot_control.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `HMCameraSnapshotControlDelegate` configured with
+/// `HMCameraSnapshotControlDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn HMCameraSnapshotControlDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> HMCameraSnapshotControlDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "HMCameraSnapshotControlDelegate",
+    ),
+  )
+  HMCameraSnapshotControlDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "HMCameraSnapshotControlDelegate::implement",
+    ),
   )
 }
 

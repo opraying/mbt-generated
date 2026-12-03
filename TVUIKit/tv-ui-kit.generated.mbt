@@ -3014,6 +3014,26 @@ pub fn TVLockupViewComponent::update_appearance_for_lockup_view_state(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `TVLockupViewComponent` configured with
+/// `TVLockupViewComponent::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn TVLockupViewComponent::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> TVLockupViewComponent {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("TVLockupViewComponent"),
+  )
+  TVLockupViewComponent::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "TVLockupViewComponent::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-updateAppearanceForLockupViewState:` (protocol `TVLockupViewComponent`) on the class `decl`
 /// declares; selector and `@encode` (`v@:Q`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -3071,6 +3091,28 @@ pub fn TVCollectionViewDelegateFullScreenLayout::collection_view_layout_did_cent
     collection_view.as_object(),
     collection_view_layout.as_object(),
     index_path.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `TVCollectionViewDelegateFullScreenLayout` configured with
+/// `TVCollectionViewDelegateFullScreenLayout::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn TVCollectionViewDelegateFullScreenLayout::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> TVCollectionViewDelegateFullScreenLayout {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "TVCollectionViewDelegateFullScreenLayout",
+    ),
+  )
+  TVCollectionViewDelegateFullScreenLayout::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "TVCollectionViewDelegateFullScreenLayout::implement",
+    ),
   )
 }
 

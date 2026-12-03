@@ -42550,6 +42550,21 @@ pub fn NSCoding::init_with_coder(self : NSCoding, coder : NSCoder) -> NSCoding? 
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSCoding` configured with
+/// `NSCoding::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSCoding::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSCoding {
+  let decl = configure(@Objc2Runtime.ClassDecl::anonymous().conform("NSCoding"))
+  NSCoding::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "NSCoding::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-encodeWithCoder:` (protocol `NSCoding`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -42577,6 +42592,23 @@ pub fn NSSecureCoding::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSSecureCoding"),
     @Objc2Runtime.sel_register(b"supportsSecureCoding"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSSecureCoding` configured with
+/// `NSSecureCoding::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSSecureCoding::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSSecureCoding {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSSecureCoding"),
+  )
+  NSSecureCoding::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "NSSecureCoding::implement"),
   )
 }
 
@@ -42629,6 +42661,26 @@ pub fn NSDiscardableContent::is_content_discarded(
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
     @Objc2Runtime.sel_register(b"isContentDiscarded"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSDiscardableContent` configured with
+/// `NSDiscardableContent::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSDiscardableContent::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSDiscardableContent {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSDiscardableContent"),
+  )
+  NSDiscardableContent::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSDiscardableContent::implement",
+    ),
   )
 }
 
@@ -42706,6 +42758,26 @@ pub fn NSDiscardableContent::on_is_content_discarded(
       f(NSDiscardableContent::from_object(me))
     })
   })
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSFastEnumeration` configured with
+/// `NSFastEnumeration::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSFastEnumeration::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSFastEnumeration {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSFastEnumeration"),
+  )
+  NSFastEnumeration::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSFastEnumeration::implement",
+    ),
+  )
 }
 
 ///|
@@ -53460,6 +53532,26 @@ pub async fn[S : ToNSString] NSItemProviderWriting::load_data_with_type_identifi
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSItemProviderWriting` configured with
+/// `NSItemProviderWriting::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSItemProviderWriting::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSItemProviderWriting {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSItemProviderWriting"),
+  )
+  NSItemProviderWriting::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSItemProviderWriting::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-writableTypeIdentifiersForItemProvider` (protocol `NSItemProviderWriting`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -53579,6 +53671,26 @@ pub fn[S : ToNSString] NSItemProviderReading::object_with_item_provider_data(
   }
   @Objc2Runtime.check_nserror()
   @Objc2Runtime.nil_result(value)
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSItemProviderReading` configured with
+/// `NSItemProviderReading::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSItemProviderReading::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSItemProviderReading {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSItemProviderReading"),
+  )
+  NSItemProviderReading::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSItemProviderReading::implement",
+    ),
+  )
 }
 
 ///|
@@ -72370,6 +72482,26 @@ pub fn NSProgressReporting::progress(self : NSProgressReporting) -> NSProgress {
         @Objc2Runtime.Other,
       ),
       "NSProgressReporting::progress",
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSProgressReporting` configured with
+/// `NSProgressReporting::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSProgressReporting::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSProgressReporting {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSProgressReporting"),
+  )
+  NSProgressReporting::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSProgressReporting::implement",
     ),
   )
 }
@@ -122327,6 +122459,26 @@ pub fn NSDecimalNumberBehaviors::exception_during_operation(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSDecimalNumberBehaviors` configured with
+/// `NSDecimalNumberBehaviors::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSDecimalNumberBehaviors::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSDecimalNumberBehaviors {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSDecimalNumberBehaviors"),
+  )
+  NSDecimalNumberBehaviors::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSDecimalNumberBehaviors::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-roundingMode` (protocol `NSDecimalNumberBehaviors`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -127884,6 +128036,26 @@ pub fn[S : ToNSString] NSURLHandleClient::url_handle_resource_did_fail_loading_w
     @Objc2Runtime.sel_register(b"URLHandle:resourceDidFailLoadingWithReason:"),
     sender.as_object(),
     reason.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSURLHandleClient` configured with
+/// `NSURLHandleClient::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSURLHandleClient::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSURLHandleClient {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSURLHandleClient"),
+  )
+  NSURLHandleClient::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSURLHandleClient::implement",
+    ),
   )
 }
 
@@ -137276,6 +137448,26 @@ pub fn NSFileManagerDelegate::file_manager_should_proceed_after_error_removing_i
     file_manager.as_object(),
     error.as_object(),
     url.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSFileManagerDelegate` configured with
+/// `NSFileManagerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSFileManagerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSFileManagerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSFileManagerDelegate"),
+  )
+  NSFileManagerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSFileManagerDelegate::implement",
+    ),
   )
 }
 
@@ -151813,6 +152005,26 @@ pub fn NSKeyedArchiverDelegate::archiver_did_finish(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSKeyedArchiverDelegate` configured with
+/// `NSKeyedArchiverDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSKeyedArchiverDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSKeyedArchiverDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSKeyedArchiverDelegate"),
+  )
+  NSKeyedArchiverDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSKeyedArchiverDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-archiver:willEncodeObject:` (protocol `NSKeyedArchiverDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -152022,6 +152234,26 @@ pub fn NSKeyedUnarchiverDelegate::unarchiver_did_finish(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSKeyedUnarchiverDelegate` configured with
+/// `NSKeyedUnarchiverDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSKeyedUnarchiverDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSKeyedUnarchiverDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSKeyedUnarchiverDelegate"),
+  )
+  NSKeyedUnarchiverDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSKeyedUnarchiverDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-unarchiver:willReplaceObject:withObject:` (protocol `NSKeyedUnarchiverDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -152116,6 +152348,23 @@ pub fn NSLocking::unlock(self : NSLocking) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
     @Objc2Runtime.sel_register(b"unlock"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSLocking` configured with
+/// `NSLocking::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSLocking::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSLocking {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSLocking"),
+  )
+  NSLocking::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "NSLocking::implement"),
   )
 }
 
@@ -163050,6 +163299,23 @@ pub fn NSPortDelegate::handle_port_message(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSPortDelegate` configured with
+/// `NSPortDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSPortDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSPortDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSPortDelegate"),
+  )
+  NSPortDelegate::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "NSPortDelegate::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-handlePortMessage:` (protocol `NSPortDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -163626,6 +163892,26 @@ pub fn NSMachPortDelegate::handle_mach_message(
     self.as_object(),
     @Objc2Runtime.sel_register(b"handleMachMessage:"),
     msg,
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSMachPortDelegate` configured with
+/// `NSMachPortDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSMachPortDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSMachPortDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSMachPortDelegate"),
+  )
+  NSMachPortDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSMachPortDelegate::implement",
+    ),
   )
 }
 
@@ -171158,6 +171444,23 @@ pub fn NSStreamDelegate::stream(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSStreamDelegate` configured with
+/// `NSStreamDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSStreamDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSStreamDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSStreamDelegate"),
+  )
+  NSStreamDelegate::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "NSStreamDelegate::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-stream:handleEvent:` (protocol `NSStreamDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -174068,6 +174371,28 @@ pub fn NSURLAuthenticationChallengeSender::reject_protection_space_and_continue_
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSURLAuthenticationChallengeSender` configured with
+/// `NSURLAuthenticationChallengeSender::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSURLAuthenticationChallengeSender::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSURLAuthenticationChallengeSender {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "NSURLAuthenticationChallengeSender",
+    ),
+  )
+  NSURLAuthenticationChallengeSender::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSURLAuthenticationChallengeSender::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-useCredential:forAuthenticationChallenge:` (protocol `NSURLAuthenticationChallengeSender`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -176965,6 +177290,26 @@ pub fn NSURLConnectionDelegate::connection_did_cancel_authentication_challenge(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSURLConnectionDelegate` configured with
+/// `NSURLConnectionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSURLConnectionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSURLConnectionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSURLConnectionDelegate"),
+  )
+  NSURLConnectionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSURLConnectionDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-connection:didFailWithError:` (protocol `NSURLConnectionDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -177284,6 +177629,26 @@ pub fn NSURLConnectionDataDelegate::connection_did_finish_loading(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSURLConnectionDataDelegate` configured with
+/// `NSURLConnectionDataDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSURLConnectionDataDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSURLConnectionDataDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSURLConnectionDataDelegate"),
+  )
+  NSURLConnectionDataDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSURLConnectionDataDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-connection:willSendRequest:redirectResponse:` (protocol `NSURLConnectionDataDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`@@:@@@`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -177542,6 +177907,28 @@ pub fn NSURLConnectionDownloadDelegate::connection_did_finish_downloading(
     ),
     connection.as_object(),
     destination_url.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSURLConnectionDownloadDelegate` configured with
+/// `NSURLConnectionDownloadDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSURLConnectionDownloadDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSURLConnectionDownloadDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "NSURLConnectionDownloadDelegate",
+    ),
+  )
+  NSURLConnectionDownloadDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSURLConnectionDownloadDelegate::implement",
+    ),
   )
 }
 
@@ -179682,6 +180069,26 @@ pub fn NSURLProtocolClient::url_protocol_did_cancel_authentication_challenge(
     @Objc2Runtime.sel_register(b"URLProtocol:didCancelAuthenticationChallenge:"),
     protocol.as_object(),
     challenge.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSURLProtocolClient` configured with
+/// `NSURLProtocolClient::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSURLProtocolClient::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSURLProtocolClient {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSURLProtocolClient"),
+  )
+  NSURLProtocolClient::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSURLProtocolClient::implement",
+    ),
   )
 }
 
@@ -187304,6 +187711,26 @@ pub fn NSXMLParserDelegate::parser_validation_error_occurred(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSXMLParserDelegate` configured with
+/// `NSXMLParserDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSXMLParserDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSXMLParserDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSXMLParserDelegate"),
+  )
+  NSXMLParserDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSXMLParserDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-parserDidStartDocument:` (protocol `NSXMLParserDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -187966,6 +188393,26 @@ pub fn NSXPCProxyCreating::synchronous_remote_object_proxy_with_error_handler_ra
         @Objc2Runtime.Other,
       ),
       "NSXPCProxyCreating::synchronousRemoteObjectProxyWithErrorHandler:",
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSXPCProxyCreating` configured with
+/// `NSXPCProxyCreating::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSXPCProxyCreating::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSXPCProxyCreating {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSXPCProxyCreating"),
+  )
+  NSXPCProxyCreating::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSXPCProxyCreating::implement",
     ),
   )
 }
@@ -189541,6 +189988,26 @@ pub fn NSXPCListenerDelegate::listener(
     @Objc2Runtime.sel_register(b"listener:shouldAcceptNewConnection:"),
     listener.as_object(),
     new_connection.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSXPCListenerDelegate` configured with
+/// `NSXPCListenerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSXPCListenerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSXPCListenerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSXPCListenerDelegate"),
+  )
+  NSXPCListenerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSXPCListenerDelegate::implement",
+    ),
   )
 }
 
@@ -192246,6 +192713,23 @@ pub fn NSCacheDelegate::cache(
     @Objc2Runtime.sel_register(b"cache:willEvictObject:"),
     cache.as_object(),
     obj.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSCacheDelegate` configured with
+/// `NSCacheDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSCacheDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSCacheDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSCacheDelegate"),
+  )
+  NSCacheDelegate::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "NSCacheDelegate::implement"),
   )
 }
 
@@ -197294,6 +197778,26 @@ pub fn NSExtensionRequestHandling::begin_request_with_extension_context(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSExtensionRequestHandling` configured with
+/// `NSExtensionRequestHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSExtensionRequestHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSExtensionRequestHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSExtensionRequestHandling"),
+  )
+  NSExtensionRequestHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSExtensionRequestHandling::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-beginRequestWithExtensionContext:` (protocol `NSExtensionRequestHandling`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -199201,6 +199705,23 @@ pub async fn NSFilePresenter::accommodate_presented_subitem_deletion_at_url_asyn
   )
   objc2_box.raise_if_thrown()
   objc2_box.wait_error()
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSFilePresenter` configured with
+/// `NSFilePresenter::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSFilePresenter::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSFilePresenter {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSFilePresenter"),
+  )
+  NSFilePresenter::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "NSFilePresenter::implement"),
+  )
 }
 
 ///|
@@ -204147,6 +204668,26 @@ pub fn[S : ToNSString] NSMetadataQueryDelegate::metadata_query_replacement_value
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSMetadataQueryDelegate` configured with
+/// `NSMetadataQueryDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSMetadataQueryDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSMetadataQueryDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSMetadataQueryDelegate"),
+  )
+  NSMetadataQueryDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSMetadataQueryDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-metadataQuery:replacementObjectForResultObject:` (protocol `NSMetadataQueryDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -207117,6 +207658,26 @@ pub fn NSNetServiceDelegate::net_service_did_accept_connection_with_input_stream
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSNetServiceDelegate` configured with
+/// `NSNetServiceDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSNetServiceDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSNetServiceDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSNetServiceDelegate"),
+  )
+  NSNetServiceDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSNetServiceDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-netServiceWillPublish:` (protocol `NSNetServiceDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -207487,6 +208048,26 @@ pub fn NSNetServiceBrowserDelegate::net_service_browser_did_remove_service(
     browser.as_object(),
     service.as_object(),
     more_coming,
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSNetServiceBrowserDelegate` configured with
+/// `NSNetServiceBrowserDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSNetServiceBrowserDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSNetServiceBrowserDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSNetServiceBrowserDelegate"),
+  )
+  NSNetServiceBrowserDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSNetServiceBrowserDelegate::implement",
+    ),
   )
 }
 
@@ -216878,6 +217459,26 @@ pub fn NSURLSessionDelegate::url_session_did_finish_events_for_background_url_se
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSURLSessionDelegate` configured with
+/// `NSURLSessionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSURLSessionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSURLSessionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSURLSessionDelegate"),
+  )
+  NSURLSessionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSURLSessionDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-URLSession:didBecomeInvalidWithError:` (protocol `NSURLSessionDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -217456,6 +218057,26 @@ pub async fn NSURLSessionTaskDelegate::url_session_task_need_new_body_stream_fro
     None => None
     Some(o) => Some(NSInputStream::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSURLSessionTaskDelegate` configured with
+/// `NSURLSessionTaskDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSURLSessionTaskDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSURLSessionTaskDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSURLSessionTaskDelegate"),
+  )
+  NSURLSessionTaskDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSURLSessionTaskDelegate::implement",
+    ),
+  )
 }
 
 ///|
@@ -218088,6 +218709,26 @@ pub async fn NSURLSessionDataDelegate::url_session_data_task_will_cache_response
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSURLSessionDataDelegate` configured with
+/// `NSURLSessionDataDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSURLSessionDataDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSURLSessionDataDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSURLSessionDataDelegate"),
+  )
+  NSURLSessionDataDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSURLSessionDataDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-URLSession:dataTask:didReceiveResponse:completionHandler:` (protocol `NSURLSessionDataDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -218363,6 +219004,26 @@ pub fn NSURLSessionDownloadDelegate::url_session_download_task(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSURLSessionDownloadDelegate` configured with
+/// `NSURLSessionDownloadDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSURLSessionDownloadDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSURLSessionDownloadDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSURLSessionDownloadDelegate"),
+  )
+  NSURLSessionDownloadDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSURLSessionDownloadDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-URLSession:downloadTask:didFinishDownloadingToURL:` (protocol `NSURLSessionDownloadDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -218573,6 +219234,26 @@ pub fn NSURLSessionStreamDelegate::url_session_stream_task(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSURLSessionStreamDelegate` configured with
+/// `NSURLSessionStreamDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSURLSessionStreamDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSURLSessionStreamDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSURLSessionStreamDelegate"),
+  )
+  NSURLSessionStreamDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSURLSessionStreamDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-URLSession:readClosedForStreamTask:` (protocol `NSURLSessionStreamDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -218750,6 +219431,28 @@ pub fn NSURLSessionWebSocketDelegate::url_session_web_socket_task(
         None => None
         Some(v) => Some(v.as_object())
       },
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSURLSessionWebSocketDelegate` configured with
+/// `NSURLSessionWebSocketDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSURLSessionWebSocketDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSURLSessionWebSocketDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "NSURLSessionWebSocketDelegate",
+    ),
+  )
+  NSURLSessionWebSocketDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSURLSessionWebSocketDelegate::implement",
     ),
   )
 }
@@ -221398,6 +222101,26 @@ pub fn NSUserActivityDelegate::user_activity(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSUserActivityDelegate` configured with
+/// `NSUserActivityDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSUserActivityDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSUserActivityDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSUserActivityDelegate"),
+  )
+  NSUserActivityDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSUserActivityDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-userActivityWillSave:` (protocol `NSUserActivityDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -222037,6 +222760,26 @@ pub fn NSPredicateValidating::visit_expression_key_path(
     ),
   )
   @Objc2Runtime.check_nserror()
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSPredicateValidating` configured with
+/// `NSPredicateValidating::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSPredicateValidating::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSPredicateValidating {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSPredicateValidating"),
+  )
+  NSPredicateValidating::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSPredicateValidating::implement",
+    ),
+  )
 }
 
 ///|
@@ -228074,6 +228817,26 @@ pub fn NSConnectionDelegate::connection_handle_request(
     @Objc2Runtime.sel_register(b"connection:handleRequest:"),
     connection.as_object(),
     doreq.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSConnectionDelegate` configured with
+/// `NSConnectionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSConnectionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSConnectionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSConnectionDelegate"),
+  )
+  NSConnectionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSConnectionDelegate::implement",
+    ),
   )
 }
 
@@ -241431,6 +242194,26 @@ pub fn NSURLDownloadDelegate::download_did_fail_with_error(
     @Objc2Runtime.sel_register(b"download:didFailWithError:"),
     download.as_object(),
     error.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSURLDownloadDelegate` configured with
+/// `NSURLDownloadDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSURLDownloadDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSURLDownloadDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSURLDownloadDelegate"),
+  )
+  NSURLDownloadDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSURLDownloadDelegate::implement",
+    ),
   )
 }
 
@@ -262544,6 +263327,26 @@ pub fn[S : ToNSString, S2 : ToNSString, S3 : ToNSString] NSSpellServerDelegate::
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSSpellServerDelegate` configured with
+/// `NSSpellServerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSSpellServerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSSpellServerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSSpellServerDelegate"),
+  )
+  NSSpellServerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSSpellServerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-spellServer:findMisspelledWordInString:language:wordCount:countOnly:` (protocol `NSSpellServerDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`{_NSRange=QQ}@:@@@^qB`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -265190,6 +265993,28 @@ pub fn NSUserNotificationCenterDelegate::user_notification_center_should_present
     ),
     center.as_object(),
     notification.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSUserNotificationCenterDelegate` configured with
+/// `NSUserNotificationCenterDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSUserNotificationCenterDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSUserNotificationCenterDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "NSUserNotificationCenterDelegate",
+    ),
+  )
+  NSUserNotificationCenterDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSUserNotificationCenterDelegate::implement",
+    ),
   )
 }
 

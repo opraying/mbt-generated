@@ -2397,6 +2397,28 @@ pub fn MIDICIProfileResponderDelegate::handle_data_for_profile(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MIDICIProfileResponderDelegate` configured with
+/// `MIDICIProfileResponderDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MIDICIProfileResponderDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MIDICIProfileResponderDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "MIDICIProfileResponderDelegate",
+    ),
+  )
+  MIDICIProfileResponderDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MIDICIProfileResponderDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-connectInitiator:withDeviceInfo:` (protocol `MIDICIProfileResponderDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.

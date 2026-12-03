@@ -916,6 +916,26 @@ pub async fn NCWidgetProviding::widget_perform_update_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NCWidgetProviding` configured with
+/// `NCWidgetProviding::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NCWidgetProviding::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NCWidgetProviding {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NCWidgetProviding"),
+  )
+  NCWidgetProviding::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NCWidgetProviding::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-widgetPerformUpdateWithCompletionHandler:` (protocol `NCWidgetProviding`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -1135,6 +1155,26 @@ pub fn NCWidgetListViewDelegate::widget_list_did_remove_row(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NCWidgetListViewDelegate` configured with
+/// `NCWidgetListViewDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NCWidgetListViewDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NCWidgetListViewDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NCWidgetListViewDelegate"),
+  )
+  NCWidgetListViewDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NCWidgetListViewDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-widgetList:viewControllerForRow:` (protocol `NCWidgetListViewDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -1324,6 +1364,26 @@ pub fn NCWidgetSearchViewDelegate::widget_search(
     @Objc2Runtime.sel_register(b"widgetSearch:resultSelected:"),
     controller.as_object(),
     object.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NCWidgetSearchViewDelegate` configured with
+/// `NCWidgetSearchViewDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NCWidgetSearchViewDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NCWidgetSearchViewDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NCWidgetSearchViewDelegate"),
+  )
+  NCWidgetSearchViewDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NCWidgetSearchViewDelegate::implement",
+    ),
   )
 }
 

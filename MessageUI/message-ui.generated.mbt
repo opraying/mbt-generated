@@ -1071,6 +1071,28 @@ pub fn MFComposeAssistantViewControllerDelegate::compose_assistant_view_controll
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MFComposeAssistantViewControllerDelegate` configured with
+/// `MFComposeAssistantViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MFComposeAssistantViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MFComposeAssistantViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "MFComposeAssistantViewControllerDelegate",
+    ),
+  )
+  MFComposeAssistantViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MFComposeAssistantViewControllerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-composeAssistantViewController:didComposeDraft:` (protocol `MFComposeAssistantViewControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -1141,6 +1163,28 @@ pub fn MFMailComposeViewControllerDelegate::mail_compose_controller(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MFMailComposeViewControllerDelegate` configured with
+/// `MFMailComposeViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MFMailComposeViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MFMailComposeViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "MFMailComposeViewControllerDelegate",
+    ),
+  )
+  MFMailComposeViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MFMailComposeViewControllerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-mailComposeController:didFinishWithResult:error:` (protocol `MFMailComposeViewControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@q@`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -1202,6 +1246,28 @@ pub fn MFMessageComposeViewControllerDelegate::message_compose_view_controller(
     ),
     controller.as_object(),
     @Objc2Runtime.enum_to_i64(result),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MFMessageComposeViewControllerDelegate` configured with
+/// `MFMessageComposeViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MFMessageComposeViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MFMessageComposeViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "MFMessageComposeViewControllerDelegate",
+    ),
+  )
+  MFMessageComposeViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MFMessageComposeViewControllerDelegate::implement",
+    ),
   )
 }
 

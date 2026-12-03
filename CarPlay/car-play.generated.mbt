@@ -13834,6 +13834,26 @@ pub fn CPBarButtonProviding::set_back_button(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `CPBarButtonProviding` configured with
+/// `CPBarButtonProviding::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CPBarButtonProviding::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CPBarButtonProviding {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CPBarButtonProviding"),
+  )
+  CPBarButtonProviding::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CPBarButtonProviding::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-leadingNavigationBarButtons` (protocol `CPBarButtonProviding`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -14019,6 +14039,28 @@ pub fn CPInterfaceControllerDelegate::template_did_disappear(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `CPInterfaceControllerDelegate` configured with
+/// `CPInterfaceControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CPInterfaceControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CPInterfaceControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "CPInterfaceControllerDelegate",
+    ),
+  )
+  CPInterfaceControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CPInterfaceControllerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-templateWillAppear:animated:` (protocol `CPInterfaceControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@B`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -14192,6 +14234,26 @@ pub fn CPApplicationDelegate::application_did_select_maneuver(
     @Objc2Runtime.sel_register(b"application:didSelectManeuver:"),
     application.as_object(),
     maneuver.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `CPApplicationDelegate` configured with
+/// `CPApplicationDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CPApplicationDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CPApplicationDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CPApplicationDelegate"),
+  )
+  CPApplicationDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CPApplicationDelegate::implement",
+    ),
   )
 }
 
@@ -14406,6 +14468,28 @@ pub fn CPInstrumentClusterControllerDelegate::instrument_cluster_controller_did_
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `CPInstrumentClusterControllerDelegate` configured with
+/// `CPInstrumentClusterControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CPInstrumentClusterControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CPInstrumentClusterControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "CPInstrumentClusterControllerDelegate",
+    ),
+  )
+  CPInstrumentClusterControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CPInstrumentClusterControllerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-instrumentClusterControllerDidConnectWindow:` (protocol `CPInstrumentClusterControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -14608,6 +14692,23 @@ pub fn CPPlayableItem::set_playback_configuration(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `CPPlayableItem` configured with
+/// `CPPlayableItem::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CPPlayableItem::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CPPlayableItem {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CPPlayableItem"),
+  )
+  CPPlayableItem::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "CPPlayableItem::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-playbackConfiguration` (protocol `CPPlayableItem`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -14723,6 +14824,26 @@ pub fn CPListTemplateItem::set_enabled(
     self.as_object(),
     @Objc2Runtime.sel_register(b"setEnabled:"),
     value,
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `CPListTemplateItem` configured with
+/// `CPListTemplateItem::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CPListTemplateItem::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CPListTemplateItem {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CPListTemplateItem"),
+  )
+  CPListTemplateItem::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CPListTemplateItem::implement",
+    ),
   )
 }
 
@@ -14857,6 +14978,26 @@ pub fn CPSelectableListItem::set_handler(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `CPSelectableListItem` configured with
+/// `CPSelectableListItem::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CPSelectableListItem::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CPSelectableListItem {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CPSelectableListItem"),
+  )
+  CPSelectableListItem::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CPSelectableListItem::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-setHandler:` (protocol `CPSelectableListItem`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -14962,6 +15103,26 @@ pub async fn CPListTemplateDelegate::list_template_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `CPListTemplateDelegate` configured with
+/// `CPListTemplateDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CPListTemplateDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CPListTemplateDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CPListTemplateDelegate"),
+  )
+  CPListTemplateDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CPListTemplateDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-listTemplate:didSelectListItem:completionHandler:` (protocol `CPListTemplateDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -15040,6 +15201,26 @@ pub fn CPMapPanelDelegate::panel_did_hide(
     self.as_object(),
     @Objc2Runtime.sel_register(b"panelDidHide:"),
     panel.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `CPMapPanelDelegate` configured with
+/// `CPMapPanelDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CPMapPanelDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CPMapPanelDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CPMapPanelDelegate"),
+  )
+  CPMapPanelDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CPMapPanelDelegate::implement",
+    ),
   )
 }
 
@@ -16191,6 +16372,26 @@ pub async fn CPMapTemplateDelegate::map_template_did_request_multi_stop_card_con
     None => None
     Some(o) => Some(CPMultiStopCardConfiguration::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `CPMapTemplateDelegate` configured with
+/// `CPMapTemplateDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CPMapTemplateDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CPMapTemplateDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CPMapTemplateDelegate"),
+  )
+  CPMapTemplateDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CPMapTemplateDelegate::implement",
+    ),
+  )
 }
 
 ///|
@@ -17411,6 +17612,26 @@ pub fn CPNowPlayingTemplateObserver::now_playing_template_album_artist_button_ta
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `CPNowPlayingTemplateObserver` configured with
+/// `CPNowPlayingTemplateObserver::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CPNowPlayingTemplateObserver::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CPNowPlayingTemplateObserver {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CPNowPlayingTemplateObserver"),
+  )
+  CPNowPlayingTemplateObserver::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CPNowPlayingTemplateObserver::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-nowPlayingTemplateUpNextButtonTapped:` (protocol `CPNowPlayingTemplateObserver`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -17491,6 +17712,28 @@ pub fn CPPointOfInterestTemplateDelegate::point_of_interest_template_did_select_
     ),
     point_of_interest_template.as_object(),
     point_of_interest.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `CPPointOfInterestTemplateDelegate` configured with
+/// `CPPointOfInterestTemplateDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CPPointOfInterestTemplateDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CPPointOfInterestTemplateDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "CPPointOfInterestTemplateDelegate",
+    ),
+  )
+  CPPointOfInterestTemplateDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CPPointOfInterestTemplateDelegate::implement",
+    ),
   )
 }
 
@@ -17692,6 +17935,26 @@ pub async fn CPSearchTemplateDelegate::search_template_selected_result_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `CPSearchTemplateDelegate` configured with
+/// `CPSearchTemplateDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CPSearchTemplateDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CPSearchTemplateDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CPSearchTemplateDelegate"),
+  )
+  CPSearchTemplateDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CPSearchTemplateDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-searchTemplate:updatedSearchText:completionHandler:` (protocol `CPSearchTemplateDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -17812,6 +18075,28 @@ pub fn CPSessionConfigurationDelegate::session_configuration_content_style_chang
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `CPSessionConfigurationDelegate` configured with
+/// `CPSessionConfigurationDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CPSessionConfigurationDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CPSessionConfigurationDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "CPSessionConfigurationDelegate",
+    ),
+  )
+  CPSessionConfigurationDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CPSessionConfigurationDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-sessionConfiguration:limitedUserInterfacesChanged:` (protocol `CPSessionConfigurationDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -17894,6 +18179,26 @@ pub fn CPTabBarTemplateDelegate::tab_bar_template(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `CPTabBarTemplateDelegate` configured with
+/// `CPTabBarTemplateDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CPTabBarTemplateDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CPTabBarTemplateDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CPTabBarTemplateDelegate"),
+  )
+  CPTabBarTemplateDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CPTabBarTemplateDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-tabBarTemplate:didSelectTemplate:` (protocol `CPTabBarTemplateDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -17962,6 +18267,28 @@ pub fn CPTemplateApplicationDashboardSceneDelegate::template_application_dashboa
     template_application_dashboard_scene.as_object(),
     dashboard_controller.as_object(),
     window.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `CPTemplateApplicationDashboardSceneDelegate` configured with
+/// `CPTemplateApplicationDashboardSceneDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CPTemplateApplicationDashboardSceneDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CPTemplateApplicationDashboardSceneDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "CPTemplateApplicationDashboardSceneDelegate",
+    ),
+  )
+  CPTemplateApplicationDashboardSceneDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CPTemplateApplicationDashboardSceneDelegate::implement",
+    ),
   )
 }
 
@@ -18085,6 +18412,28 @@ pub fn CPTemplateApplicationInstrumentClusterSceneDelegate::content_style_did_ch
     self.as_object(),
     @Objc2Runtime.sel_register(b"contentStyleDidChange:"),
     @Objc2Runtime.enum_to_i64(content_style),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `CPTemplateApplicationInstrumentClusterSceneDelegate` configured with
+/// `CPTemplateApplicationInstrumentClusterSceneDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CPTemplateApplicationInstrumentClusterSceneDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CPTemplateApplicationInstrumentClusterSceneDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "CPTemplateApplicationInstrumentClusterSceneDelegate",
+    ),
+  )
+  CPTemplateApplicationInstrumentClusterSceneDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CPTemplateApplicationInstrumentClusterSceneDelegate::implement",
+    ),
   )
 }
 
@@ -18325,6 +18674,28 @@ pub fn CPTemplateApplicationSceneDelegate::content_style_did_change(
     self.as_object(),
     @Objc2Runtime.sel_register(b"contentStyleDidChange:"),
     @Objc2Runtime.enum_to_i64(content_style),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `CPTemplateApplicationSceneDelegate` configured with
+/// `CPTemplateApplicationSceneDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CPTemplateApplicationSceneDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CPTemplateApplicationSceneDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "CPTemplateApplicationSceneDelegate",
+    ),
+  )
+  CPTemplateApplicationSceneDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CPTemplateApplicationSceneDelegate::implement",
+    ),
   )
 }
 

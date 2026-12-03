@@ -4996,6 +4996,23 @@ pub fn[S : @Foundation.ToNSString] QCPlugInContext::output_image_provider_from_t
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `QCPlugInContext` configured with
+/// `QCPlugInContext::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn QCPlugInContext::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> QCPlugInContext {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("QCPlugInContext"),
+  )
+  QCPlugInContext::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "QCPlugInContext::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-compositionURL` (protocol `QCPlugInContext`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -5563,6 +5580,26 @@ pub fn QCPlugInInputImageSource::unlock_texture_representation(
   @Objc2Runtime.msg_send_void(
     self.as_object(),
     @Objc2Runtime.sel_register(b"unlockTextureRepresentation"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `QCPlugInInputImageSource` configured with
+/// `QCPlugInInputImageSource::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn QCPlugInInputImageSource::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> QCPlugInInputImageSource {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("QCPlugInInputImageSource"),
+  )
+  QCPlugInInputImageSource::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "QCPlugInInputImageSource::implement",
+    ),
   )
 }
 
@@ -6288,6 +6325,26 @@ pub fn QCPlugInOutputImageProvider::render_with_cgl_context(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `QCPlugInOutputImageProvider` configured with
+/// `QCPlugInOutputImageProvider::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn QCPlugInOutputImageProvider::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> QCPlugInOutputImageProvider {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("QCPlugInOutputImageProvider"),
+  )
+  QCPlugInOutputImageProvider::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "QCPlugInOutputImageProvider::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-imageBounds` (protocol `QCPlugInOutputImageProvider`) on the class `decl`
 /// declares; selector and `@encode` (`{CGRect={CGPoint=dd}{CGSize=dd}}@:`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -6712,6 +6769,26 @@ pub fn QCCompositionRenderer::user_info(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `QCCompositionRenderer` configured with
+/// `QCCompositionRenderer::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn QCCompositionRenderer::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> QCCompositionRenderer {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("QCCompositionRenderer"),
+  )
+  QCCompositionRenderer::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "QCCompositionRenderer::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-attributes` (protocol `QCCompositionRenderer`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -6951,6 +7028,26 @@ pub fn IKFilterCustomUIProvider::provide_view_for_ui_configuration(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `IKFilterCustomUIProvider` configured with
+/// `IKFilterCustomUIProvider::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn IKFilterCustomUIProvider::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> IKFilterCustomUIProvider {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("IKFilterCustomUIProvider"),
+  )
+  IKFilterCustomUIProvider::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "IKFilterCustomUIProvider::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-provideViewForUIConfiguration:excludedKeys:` (protocol `IKFilterCustomUIProvider`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -7097,6 +7194,26 @@ pub fn IKSlideshowDataSource::slideshow_did_change_current_index(
     self.as_object(),
     @Objc2Runtime.sel_register(b"slideshowDidChangeCurrentIndex:"),
     new_index.reinterpret_as_int64(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `IKSlideshowDataSource` configured with
+/// `IKSlideshowDataSource::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn IKSlideshowDataSource::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> IKSlideshowDataSource {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("IKSlideshowDataSource"),
+  )
+  IKSlideshowDataSource::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "IKSlideshowDataSource::implement",
+    ),
   )
 }
 
@@ -7371,6 +7488,26 @@ pub fn IKImageEditPanelDataSource::has_details_mode(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `IKImageEditPanelDataSource` configured with
+/// `IKImageEditPanelDataSource::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn IKImageEditPanelDataSource::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> IKImageEditPanelDataSource {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("IKImageEditPanelDataSource"),
+  )
+  IKImageEditPanelDataSource::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "IKImageEditPanelDataSource::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-image` (protocol `IKImageEditPanelDataSource`) on the class `decl`
 /// declares; selector and `@encode` (`^{CGImage=}@:`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -7562,6 +7699,26 @@ pub fn IKDeviceBrowserViewDelegate::device_browser_view_did_encounter_error(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `IKDeviceBrowserViewDelegate` configured with
+/// `IKDeviceBrowserViewDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn IKDeviceBrowserViewDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> IKDeviceBrowserViewDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("IKDeviceBrowserViewDelegate"),
+  )
+  IKDeviceBrowserViewDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "IKDeviceBrowserViewDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-deviceBrowserView:selectionDidChange:` (protocol `IKDeviceBrowserViewDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -7672,6 +7829,26 @@ pub fn IKCameraDeviceViewDelegate::camera_device_view(
     @Objc2Runtime.sel_register(b"cameraDeviceView:didEncounterError:"),
     camera_device_view.as_object(),
     error.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `IKCameraDeviceViewDelegate` configured with
+/// `IKCameraDeviceViewDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn IKCameraDeviceViewDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> IKCameraDeviceViewDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("IKCameraDeviceViewDelegate"),
+  )
+  IKCameraDeviceViewDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "IKCameraDeviceViewDelegate::implement",
+    ),
   )
 }
 
@@ -7849,6 +8026,26 @@ pub fn IKScannerDeviceViewDelegate::scanner_device_view(
     @Objc2Runtime.sel_register(b"scannerDeviceView:didEncounterError:"),
     scanner_device_view.as_object(),
     error.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `IKScannerDeviceViewDelegate` configured with
+/// `IKScannerDeviceViewDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn IKScannerDeviceViewDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> IKScannerDeviceViewDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("IKScannerDeviceViewDelegate"),
+  )
+  IKScannerDeviceViewDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "IKScannerDeviceViewDelegate::implement",
+    ),
   )
 }
 

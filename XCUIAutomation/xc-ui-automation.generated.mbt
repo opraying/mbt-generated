@@ -2276,6 +2276,26 @@ pub fn XCUIElementAttributes::has_focus(self : XCUIElementAttributes) -> Bool {
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `XCUIElementAttributes` configured with
+/// `XCUIElementAttributes::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn XCUIElementAttributes::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> XCUIElementAttributes {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("XCUIElementAttributes"),
+  )
+  XCUIElementAttributes::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "XCUIElementAttributes::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-identifier` (protocol `XCUIElementAttributes`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -3919,6 +3939,26 @@ pub fn XCUIElementTypeQueryProvider::first_match(
         @Objc2Runtime.Other,
       ),
       "XCUIElementTypeQueryProvider::firstMatch",
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `XCUIElementTypeQueryProvider` configured with
+/// `XCUIElementTypeQueryProvider::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn XCUIElementTypeQueryProvider::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> XCUIElementTypeQueryProvider {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("XCUIElementTypeQueryProvider"),
+  )
+  XCUIElementTypeQueryProvider::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "XCUIElementTypeQueryProvider::implement",
     ),
   )
 }
@@ -5691,6 +5731,26 @@ pub fn XCUIScreenshotProviding::screenshot(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `XCUIScreenshotProviding` configured with
+/// `XCUIScreenshotProviding::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn XCUIScreenshotProviding::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> XCUIScreenshotProviding {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("XCUIScreenshotProviding"),
+  )
+  XCUIScreenshotProviding::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "XCUIScreenshotProviding::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-screenshot` (protocol `XCUIScreenshotProviding`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -5750,6 +5810,26 @@ pub fn XCUIElementSnapshot::dictionary_representation(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `XCUIElementSnapshot` configured with
+/// `XCUIElementSnapshot::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn XCUIElementSnapshot::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> XCUIElementSnapshot {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("XCUIElementSnapshot"),
+  )
+  XCUIElementSnapshot::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "XCUIElementSnapshot::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-children` (protocol `XCUIElementSnapshot`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -5803,6 +5883,26 @@ pub fn XCUIElementSnapshotProviding::snapshot_with(
   }
   @Objc2Runtime.check_nserror()
   @Objc2Runtime.nil_result(value)
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `XCUIElementSnapshotProviding` configured with
+/// `XCUIElementSnapshotProviding::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn XCUIElementSnapshotProviding::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> XCUIElementSnapshotProviding {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("XCUIElementSnapshotProviding"),
+  )
+  XCUIElementSnapshotProviding::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "XCUIElementSnapshotProviding::implement",
+    ),
+  )
 }
 
 ///|

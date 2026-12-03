@@ -7875,6 +7875,21 @@ pub fn GCDevice::physical_input_profile(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `GCDevice` configured with
+/// `GCDevice::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GCDevice::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GCDevice {
+  let decl = configure(@Objc2Runtime.ClassDecl::anonymous().conform("GCDevice"))
+  GCDevice::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "GCDevice::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-handlerQueue` (protocol `GCDevice`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -8021,6 +8036,26 @@ pub fn GCPhysicalInputElement::sf_symbols_name(
     self.as_object(),
     @Objc2Runtime.sel_register(b"sfSymbolsName"),
     @Objc2Runtime.Other,
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `GCPhysicalInputElement` configured with
+/// `GCPhysicalInputElement::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GCPhysicalInputElement::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GCPhysicalInputElement {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("GCPhysicalInputElement"),
+  )
+  GCPhysicalInputElement::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "GCPhysicalInputElement::implement",
+    ),
   )
 }
 
@@ -8258,6 +8293,23 @@ pub fn GCLinearInput::sources(
     ),
   )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `GCLinearInput` configured with
+/// `GCLinearInput::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GCLinearInput::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GCLinearInput {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("GCLinearInput"),
+  )
+  GCLinearInput::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "GCLinearInput::implement"),
+  )
 }
 
 ///|
@@ -8537,6 +8589,26 @@ pub fn GCPressedStateInput::sources(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `GCPressedStateInput` configured with
+/// `GCPressedStateInput::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GCPressedStateInput::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GCPressedStateInput {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("GCPressedStateInput"),
+  )
+  GCPressedStateInput::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "GCPressedStateInput::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-setPressedDidChangeHandler:` (protocol `GCPressedStateInput`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -8750,6 +8822,26 @@ pub fn GCTouchedStateInput::sources(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `GCTouchedStateInput` configured with
+/// `GCTouchedStateInput::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GCTouchedStateInput::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GCTouchedStateInput {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("GCTouchedStateInput"),
+  )
+  GCTouchedStateInput::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "GCTouchedStateInput::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-setTouchedDidChangeHandler:` (protocol `GCTouchedStateInput`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -8905,6 +8997,23 @@ pub fn GCButtonElement::force_input(
     None => None
     Some(o) => Some(GCLinearInput::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `GCButtonElement` configured with
+/// `GCButtonElement::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GCButtonElement::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GCButtonElement {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("GCButtonElement"),
+  )
+  GCButtonElement::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "GCButtonElement::implement"),
+  )
 }
 
 ///|
@@ -9117,6 +9226,23 @@ pub fn GCAxisInput::sources(
     ),
   )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `GCAxisInput` configured with
+/// `GCAxisInput::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GCAxisInput::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GCAxisInput {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("GCAxisInput"),
+  )
+  GCAxisInput::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "GCAxisInput::implement"),
+  )
 }
 
 ///|
@@ -9385,6 +9511,23 @@ pub fn GCRelativeInput::sources(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `GCRelativeInput` configured with
+/// `GCRelativeInput::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GCRelativeInput::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GCRelativeInput {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("GCRelativeInput"),
+  )
+  GCRelativeInput::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "GCRelativeInput::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-setDeltaDidChangeHandler:` (protocol `GCRelativeInput`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -9532,6 +9675,23 @@ pub fn GCAxisElement::relative_input(self : GCAxisElement) -> GCRelativeInput {
       ),
       "GCAxisElement::relativeInput",
     ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `GCAxisElement` configured with
+/// `GCAxisElement::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GCAxisElement::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GCAxisElement {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("GCAxisElement"),
+  )
+  GCAxisElement::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "GCAxisElement::implement"),
   )
 }
 
@@ -9746,6 +9906,26 @@ pub fn GCSwitchPositionInput::sources(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `GCSwitchPositionInput` configured with
+/// `GCSwitchPositionInput::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GCSwitchPositionInput::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GCSwitchPositionInput {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("GCSwitchPositionInput"),
+  )
+  GCSwitchPositionInput::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "GCSwitchPositionInput::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-setPositionDidChangeHandler:` (protocol `GCSwitchPositionInput`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -9912,6 +10092,23 @@ pub fn GCSwitchElement::position_input(
       ),
       "GCSwitchElement::positionInput",
     ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `GCSwitchElement` configured with
+/// `GCSwitchElement::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GCSwitchElement::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GCSwitchElement {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("GCSwitchElement"),
+  )
+  GCSwitchElement::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "GCSwitchElement::implement"),
   )
 }
 
@@ -10144,6 +10341,23 @@ pub fn GCAxis2DInput::sources(
     )
   }
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `GCAxis2DInput` configured with
+/// `GCAxis2DInput::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GCAxis2DInput::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GCAxis2DInput {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("GCAxis2DInput"),
+  )
+  GCAxis2DInput::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "GCAxis2DInput::implement"),
+  )
 }
 
 ///|
@@ -10389,6 +10603,26 @@ pub fn GCDirectionPadElement::right(
         @Objc2Runtime.Other,
       ),
       "GCDirectionPadElement::right",
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `GCDirectionPadElement` configured with
+/// `GCDirectionPadElement::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GCDirectionPadElement::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GCDirectionPadElement {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("GCDirectionPadElement"),
+  )
+  GCDirectionPadElement::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "GCDirectionPadElement::implement",
     ),
   )
 }
@@ -10704,6 +10938,26 @@ pub fn[S : @Foundation.ToNSString] GCDevicePhysicalInputState::object_for_keyed_
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `GCDevicePhysicalInputState` configured with
+/// `GCDevicePhysicalInputState::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GCDevicePhysicalInputState::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GCDevicePhysicalInputState {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("GCDevicePhysicalInputState"),
+  )
+  GCDevicePhysicalInputState::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "GCDevicePhysicalInputState::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-device` (protocol `GCDevicePhysicalInputState`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -10921,6 +11175,28 @@ pub fn GCDevicePhysicalInputStateDiff::changed_elements(
     None => None
     Some(o) => Some(@Foundation.NSEnumerator::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `GCDevicePhysicalInputStateDiff` configured with
+/// `GCDevicePhysicalInputStateDiff::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GCDevicePhysicalInputStateDiff::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GCDevicePhysicalInputStateDiff {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "GCDevicePhysicalInputStateDiff",
+    ),
+  )
+  GCDevicePhysicalInputStateDiff::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "GCDevicePhysicalInputStateDiff::implement",
+    ),
+  )
 }
 
 ///|
@@ -11334,6 +11610,26 @@ pub fn GCDevicePhysicalInput::input_state_for_spatial_accessory_anchor_timestamp
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `GCDevicePhysicalInput` configured with
+/// `GCDevicePhysicalInput::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GCDevicePhysicalInput::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GCDevicePhysicalInput {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("GCDevicePhysicalInput"),
+  )
+  GCDevicePhysicalInput::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "GCDevicePhysicalInput::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-device` (protocol `GCDevicePhysicalInput`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -11609,6 +11905,26 @@ pub fn GCPhysicalInputSource::direction(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `GCPhysicalInputSource` configured with
+/// `GCPhysicalInputSource::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GCPhysicalInputSource::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GCPhysicalInputSource {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("GCPhysicalInputSource"),
+  )
+  GCPhysicalInputSource::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "GCPhysicalInputSource::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-elementAliases` (protocol `GCPhysicalInputSource`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -11744,6 +12060,26 @@ pub fn GCPhysicalInputExtents::maximum_value(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `GCPhysicalInputExtents` configured with
+/// `GCPhysicalInputExtents::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GCPhysicalInputExtents::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GCPhysicalInputExtents {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("GCPhysicalInputExtents"),
+  )
+  GCPhysicalInputExtents::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "GCPhysicalInputExtents::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-scaledValue` (protocol `GCPhysicalInputExtents`) on the class `decl`
 /// declares; selector and `@encode` (`d@:`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -11826,6 +12162,28 @@ pub fn GCGameControllerSceneDelegate::scene(
     @Objc2Runtime.sel_register(b"scene:didActivateGameControllerWithContext:"),
     scene.as_object(),
     context.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `GCGameControllerSceneDelegate` configured with
+/// `GCGameControllerSceneDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn GCGameControllerSceneDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> GCGameControllerSceneDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "GCGameControllerSceneDelegate",
+    ),
+  )
+  GCGameControllerSceneDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "GCGameControllerSceneDelegate::implement",
+    ),
   )
 }
 

@@ -4732,6 +4732,23 @@ pub fn CNKeyDescriptor::supports_secure_coding() -> Bool {
 }
 
 ///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `CNKeyDescriptor` configured with
+/// `CNKeyDescriptor::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CNKeyDescriptor::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CNKeyDescriptor {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CNKeyDescriptor"),
+  )
+  CNKeyDescriptor::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "CNKeyDescriptor::implement"),
+  )
+}
+
+///|
 /// Docs: https://developer.apple.com/documentation/contacts/cnchangehistoryeventvisitor/visit(_:)-2yhz3
 pub fn CNChangeHistoryEventVisitor::visit_drop_everything_event(
   self : CNChangeHistoryEventVisitor,
@@ -4871,6 +4888,26 @@ pub fn CNChangeHistoryEventVisitor::visit_remove_subgroup_from_group_event(
     self.as_object(),
     @Objc2Runtime.sel_register(b"visitRemoveSubgroupFromGroupEvent:"),
     event.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `CNChangeHistoryEventVisitor` configured with
+/// `CNChangeHistoryEventVisitor::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CNChangeHistoryEventVisitor::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CNChangeHistoryEventVisitor {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CNChangeHistoryEventVisitor"),
+  )
+  CNChangeHistoryEventVisitor::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CNChangeHistoryEventVisitor::implement",
+    ),
   )
 }
 

@@ -2178,6 +2178,26 @@ pub fn LAEnvironmentObserver::environment(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `LAEnvironmentObserver` configured with
+/// `LAEnvironmentObserver::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn LAEnvironmentObserver::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> LAEnvironmentObserver {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("LAEnvironmentObserver"),
+  )
+  LAEnvironmentObserver::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "LAEnvironmentObserver::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-environment:stateDidChangeFromOldState:` (protocol `LAEnvironmentObserver`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.

@@ -2768,6 +2768,26 @@ pub fn SCRecordingOutputDelegate::recording_output_did_finish_recording(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `SCRecordingOutputDelegate` configured with
+/// `SCRecordingOutputDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SCRecordingOutputDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SCRecordingOutputDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("SCRecordingOutputDelegate"),
+  )
+  SCRecordingOutputDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "SCRecordingOutputDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-recordingOutputDidStartRecording:` (protocol `SCRecordingOutputDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -2921,6 +2941,28 @@ pub fn SCClipBufferingOutputDelegate::clip_buffering_output_did_stop_buffering(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `SCClipBufferingOutputDelegate` configured with
+/// `SCClipBufferingOutputDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SCClipBufferingOutputDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SCClipBufferingOutputDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "SCClipBufferingOutputDelegate",
+    ),
+  )
+  SCClipBufferingOutputDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "SCClipBufferingOutputDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-clipBufferingOutputDidStartBuffering:` (protocol `SCClipBufferingOutputDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -3031,6 +3073,23 @@ pub fn SCStreamOutput::stream(
     stream.as_object(),
     sample_buffer,
     @Objc2Runtime.enum_to_i64(type_),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `SCStreamOutput` configured with
+/// `SCStreamOutput::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SCStreamOutput::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SCStreamOutput {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("SCStreamOutput"),
+  )
+  SCStreamOutput::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "SCStreamOutput::implement"),
   )
 }
 
@@ -3195,6 +3254,23 @@ pub fn SCStreamDelegate::stream_did_become_inactive(
     self.as_object(),
     @Objc2Runtime.sel_register(b"streamDidBecomeInactive:"),
     stream.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `SCStreamDelegate` configured with
+/// `SCStreamDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SCStreamDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SCStreamDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("SCStreamDelegate"),
+  )
+  SCStreamDelegate::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "SCStreamDelegate::implement"),
   )
 }
 
@@ -3407,6 +3483,28 @@ pub fn SCContentSharingPickerObserver::content_sharing_picker_start_did_fail_wit
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `SCContentSharingPickerObserver` configured with
+/// `SCContentSharingPickerObserver::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SCContentSharingPickerObserver::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SCContentSharingPickerObserver {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "SCContentSharingPickerObserver",
+    ),
+  )
+  SCContentSharingPickerObserver::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "SCContentSharingPickerObserver::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-contentSharingPicker:didCancelForStream:` (protocol `SCContentSharingPickerObserver`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -3537,6 +3635,26 @@ pub fn SCRecordingEditorDelegate::recording_editor(
     @Objc2Runtime.sel_register(b"recordingEditor:didFailWithError:"),
     editor.as_object(),
     error.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `SCRecordingEditorDelegate` configured with
+/// `SCRecordingEditorDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SCRecordingEditorDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SCRecordingEditorDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("SCRecordingEditorDelegate"),
+  )
+  SCRecordingEditorDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "SCRecordingEditorDelegate::implement",
+    ),
   )
 }
 

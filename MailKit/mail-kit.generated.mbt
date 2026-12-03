@@ -2712,6 +2712,23 @@ pub fn MEExtension::handler_for_message_security(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MEExtension` configured with
+/// `MEExtension::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MEExtension::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MEExtension {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MEExtension"),
+  )
+  MEExtension::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MEExtension::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-handlerForComposeSession:` (protocol `MEExtension`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -2878,6 +2895,26 @@ pub async fn MEMessageActionHandler::decide_action_for_message_async(
     None => None
     Some(o) => Some(MEMessageActionDecision::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MEMessageActionHandler` configured with
+/// `MEMessageActionHandler::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MEMessageActionHandler::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MEMessageActionHandler {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MEMessageActionHandler"),
+  )
+  MEMessageActionHandler::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MEMessageActionHandler::implement",
+    ),
+  )
 }
 
 ///|
@@ -3130,6 +3167,26 @@ pub async fn MEComposeSessionHandler::session_can_send_message_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MEComposeSessionHandler` configured with
+/// `MEComposeSessionHandler::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MEComposeSessionHandler::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MEComposeSessionHandler {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MEComposeSessionHandler"),
+  )
+  MEComposeSessionHandler::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MEComposeSessionHandler::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-mailComposeSessionDidBegin:` (protocol `MEComposeSessionHandler`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -3305,6 +3362,23 @@ pub fn MEContentBlocker::content_rules_json(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MEContentBlocker` configured with
+/// `MEContentBlocker::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MEContentBlocker::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MEContentBlocker {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MEContentBlocker"),
+  )
+  MEContentBlocker::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MEContentBlocker::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-contentRulesJSON` (protocol `MEContentBlocker`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -3474,6 +3548,23 @@ pub async fn MEMessageEncoder::encode_message_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MEMessageEncoder` configured with
+/// `MEMessageEncoder::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MEMessageEncoder::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MEMessageEncoder {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MEMessageEncoder"),
+  )
+  MEMessageEncoder::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MEMessageEncoder::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-getEncodingStatusForMessage:composeContext:completionHandler:` (protocol `MEMessageEncoder`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -3562,6 +3653,23 @@ pub fn MEMessageDecoder::decoded_message_for_message_data(
     None => None
     Some(o) => Some(MEDecodedMessage::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MEMessageDecoder` configured with
+/// `MEMessageDecoder::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MEMessageDecoder::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MEMessageDecoder {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MEMessageDecoder"),
+  )
+  MEMessageDecoder::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MEMessageDecoder::implement"),
+  )
 }
 
 ///|
@@ -3687,6 +3795,26 @@ pub async fn MEMessageSecurityHandler::primary_action_clicked_for_message_contex
     None => None
     Some(o) => Some(MEExtensionViewController::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MEMessageSecurityHandler` configured with
+/// `MEMessageSecurityHandler::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MEMessageSecurityHandler::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MEMessageSecurityHandler {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MEMessageSecurityHandler"),
+  )
+  MEMessageSecurityHandler::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MEMessageSecurityHandler::implement",
+    ),
+  )
 }
 
 ///|

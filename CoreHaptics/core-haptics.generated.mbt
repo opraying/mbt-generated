@@ -1295,6 +1295,26 @@ pub fn CHHapticParameterAttributes::default_value(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `CHHapticParameterAttributes` configured with
+/// `CHHapticParameterAttributes::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CHHapticParameterAttributes::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CHHapticParameterAttributes {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CHHapticParameterAttributes"),
+  )
+  CHHapticParameterAttributes::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CHHapticParameterAttributes::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-minValue` (protocol `CHHapticParameterAttributes`) on the class `decl`
 /// declares; selector and `@encode` (`f@:`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -1449,6 +1469,26 @@ pub fn[S : @Foundation.ToNSString] CHHapticDeviceCapability::attributes_for_dyna
   }
   @Objc2Runtime.check_nserror()
   @Objc2Runtime.nil_result(value)
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `CHHapticDeviceCapability` configured with
+/// `CHHapticDeviceCapability::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CHHapticDeviceCapability::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CHHapticDeviceCapability {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CHHapticDeviceCapability"),
+  )
+  CHHapticDeviceCapability::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CHHapticDeviceCapability::implement",
+    ),
+  )
 }
 
 ///|
@@ -1700,6 +1740,26 @@ pub fn CHHapticPatternPlayer::set_is_muted(
     self.as_object(),
     @Objc2Runtime.sel_register(b"setIsMuted:"),
     value,
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `CHHapticPatternPlayer` configured with
+/// `CHHapticPatternPlayer::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CHHapticPatternPlayer::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CHHapticPatternPlayer {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CHHapticPatternPlayer"),
+  )
+  CHHapticPatternPlayer::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CHHapticPatternPlayer::implement",
+    ),
   )
 }
 
@@ -2108,6 +2168,28 @@ pub fn CHHapticAdvancedPatternPlayer::set_raw(
     self.as_object(),
     @Objc2Runtime.sel_register(b"setCompletionHandler:"),
     @Objc2Runtime.block_as_object(value),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `CHHapticAdvancedPatternPlayer` configured with
+/// `CHHapticAdvancedPatternPlayer::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CHHapticAdvancedPatternPlayer::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CHHapticAdvancedPatternPlayer {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "CHHapticAdvancedPatternPlayer",
+    ),
+  )
+  CHHapticAdvancedPatternPlayer::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CHHapticAdvancedPatternPlayer::implement",
+    ),
   )
 }
 

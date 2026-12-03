@@ -6703,6 +6703,23 @@ pub fn SKWarpable::set_subdivision_levels(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `SKWarpable` configured with
+/// `SKWarpable::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SKWarpable::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SKWarpable {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("SKWarpable"),
+  )
+  SKWarpable::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "SKWarpable::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-warpGeometry` (protocol `SKWarpable`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -6848,6 +6865,23 @@ pub fn SKSceneDelegate::did_finish_update_for_scene(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `SKSceneDelegate` configured with
+/// `SKSceneDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SKSceneDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SKSceneDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("SKSceneDelegate"),
+  )
+  SKSceneDelegate::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "SKSceneDelegate::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-update:forScene:` (protocol `SKSceneDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`v@:d@`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -6977,6 +7011,23 @@ pub fn SKViewDelegate::view(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `SKViewDelegate` configured with
+/// `SKViewDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SKViewDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SKViewDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("SKViewDelegate"),
+  )
+  SKViewDelegate::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "SKViewDelegate::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-view:shouldRenderAtTime:` (protocol `SKViewDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`B@:@d`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -7019,6 +7070,26 @@ pub fn SKPhysicsContactDelegate::did_end_contact(
     self.as_object(),
     @Objc2Runtime.sel_register(b"didEndContact:"),
     contact.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `SKPhysicsContactDelegate` configured with
+/// `SKPhysicsContactDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SKPhysicsContactDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SKPhysicsContactDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("SKPhysicsContactDelegate"),
+  )
+  SKPhysicsContactDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "SKPhysicsContactDelegate::implement",
+    ),
   )
 }
 

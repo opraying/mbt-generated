@@ -7174,6 +7174,26 @@ pub async fn WKExtensionDelegate::did_receive_remote_notification_fetch_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `WKExtensionDelegate` configured with
+/// `WKExtensionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn WKExtensionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> WKExtensionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("WKExtensionDelegate"),
+  )
+  WKExtensionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "WKExtensionDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-applicationDidFinishLaunching` (protocol `WKExtensionDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -8058,6 +8078,26 @@ pub async fn WKApplicationDelegate::did_receive_remote_notification_fetch_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `WKApplicationDelegate` configured with
+/// `WKApplicationDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn WKApplicationDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> WKApplicationDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("WKApplicationDelegate"),
+  )
+  WKApplicationDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "WKApplicationDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-applicationDidFinishLaunching` (protocol `WKApplicationDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -8504,6 +8544,26 @@ pub fn WKImageAnimatable::stop_animating(self : WKImageAnimatable) -> Unit {
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `WKImageAnimatable` configured with
+/// `WKImageAnimatable::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn WKImageAnimatable::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> WKImageAnimatable {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("WKImageAnimatable"),
+  )
+  WKImageAnimatable::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "WKImageAnimatable::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-startAnimating` (protocol `WKImageAnimatable`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -8604,6 +8664,23 @@ pub fn WKCrownDelegate::crown_did_become_idle(
         Some(v) => Some(v.as_object())
       },
     ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `WKCrownDelegate` configured with
+/// `WKCrownDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn WKCrownDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> WKCrownDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("WKCrownDelegate"),
+  )
+  WKCrownDelegate::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "WKCrownDelegate::implement"),
   )
 }
 
@@ -8719,6 +8796,28 @@ pub fn WKExtendedRuntimeSessionDelegate::extended_runtime_session_will_expire(
     self.as_object(),
     @Objc2Runtime.sel_register(b"extendedRuntimeSessionWillExpire:"),
     extended_runtime_session.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `WKExtendedRuntimeSessionDelegate` configured with
+/// `WKExtendedRuntimeSessionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn WKExtendedRuntimeSessionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> WKExtendedRuntimeSessionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "WKExtendedRuntimeSessionDelegate",
+    ),
+  )
+  WKExtendedRuntimeSessionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "WKExtendedRuntimeSessionDelegate::implement",
+    ),
   )
 }
 

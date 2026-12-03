@@ -580,6 +580,26 @@ pub fn SBApplicationDelegate::event_did_fail(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `SBApplicationDelegate` configured with
+/// `SBApplicationDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SBApplicationDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SBApplicationDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("SBApplicationDelegate"),
+  )
+  SBApplicationDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "SBApplicationDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-eventDidFail:withError:` (protocol `SBApplicationDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`@@:^{AEDesc=I^^{OpaqueAEDataStorageType}}@`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).

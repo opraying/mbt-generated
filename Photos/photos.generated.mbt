@@ -5722,6 +5722,26 @@ pub fn PHPhotoLibraryChangeObserver::photo_library_did_change(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `PHPhotoLibraryChangeObserver` configured with
+/// `PHPhotoLibraryChangeObserver::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn PHPhotoLibraryChangeObserver::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> PHPhotoLibraryChangeObserver {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("PHPhotoLibraryChangeObserver"),
+  )
+  PHPhotoLibraryChangeObserver::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "PHPhotoLibraryChangeObserver::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-photoLibraryDidChange:` (protocol `PHPhotoLibraryChangeObserver`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -5751,6 +5771,28 @@ pub fn PHPhotoLibraryAvailabilityObserver::photo_library_did_become_unavailable(
     self.as_object(),
     @Objc2Runtime.sel_register(b"photoLibraryDidBecomeUnavailable:"),
     photo_library.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `PHPhotoLibraryAvailabilityObserver` configured with
+/// `PHPhotoLibraryAvailabilityObserver::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn PHPhotoLibraryAvailabilityObserver::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> PHPhotoLibraryAvailabilityObserver {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "PHPhotoLibraryAvailabilityObserver",
+    ),
+  )
+  PHPhotoLibraryAvailabilityObserver::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "PHPhotoLibraryAvailabilityObserver::implement",
+    ),
   )
 }
 
@@ -5791,6 +5833,28 @@ pub fn PHPhotoLibraryPersistentChangesObserver::photo_library_persistent_changes
     self.as_object(),
     @Objc2Runtime.sel_register(b"photoLibraryPersistentChangesDidUpdate:"),
     photo_library.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `PHPhotoLibraryPersistentChangesObserver` configured with
+/// `PHPhotoLibraryPersistentChangesObserver::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn PHPhotoLibraryPersistentChangesObserver::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> PHPhotoLibraryPersistentChangesObserver {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "PHPhotoLibraryPersistentChangesObserver",
+    ),
+  )
+  PHPhotoLibraryPersistentChangesObserver::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "PHPhotoLibraryPersistentChangesObserver::implement",
+    ),
   )
 }
 
@@ -5872,6 +5936,23 @@ pub fn PHLivePhotoFrame::render_scale(self : PHLivePhotoFrame) -> Double {
   @Objc2Runtime.msg_send_f64(
     self.as_object(),
     @Objc2Runtime.sel_register(b"renderScale"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `PHLivePhotoFrame` configured with
+/// `PHLivePhotoFrame::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn PHLivePhotoFrame::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> PHLivePhotoFrame {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("PHLivePhotoFrame"),
+  )
+  PHLivePhotoFrame::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "PHLivePhotoFrame::implement"),
   )
 }
 

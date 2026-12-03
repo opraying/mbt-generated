@@ -10568,6 +10568,23 @@ pub fn AVAudioMixing::set_volume(self : AVAudioMixing, value : Double) -> Unit {
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `AVAudioMixing` configured with
+/// `AVAudioMixing::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVAudioMixing::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVAudioMixing {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("AVAudioMixing"),
+  )
+  AVAudioMixing::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "AVAudioMixing::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-destinationForMixer:bus:` (protocol `AVAudioMixing`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -10658,6 +10675,26 @@ pub fn AVAudioStereoMixing::set_pan(
     self.as_object(),
     @Objc2Runtime.sel_register(b"setPan:"),
     value,
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `AVAudioStereoMixing` configured with
+/// `AVAudioStereoMixing::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVAudioStereoMixing::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVAudioStereoMixing {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("AVAudioStereoMixing"),
+  )
+  AVAudioStereoMixing::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVAudioStereoMixing::implement",
+    ),
   )
 }
 
@@ -11025,6 +11062,23 @@ pub fn AVAudio3DMixing::set_position(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `AVAudio3DMixing` configured with
+/// `AVAudio3DMixing::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVAudio3DMixing::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVAudio3DMixing {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("AVAudio3DMixing"),
+  )
+  AVAudio3DMixing::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "AVAudio3DMixing::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-renderingAlgorithm` (protocol `AVAudio3DMixing`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -11358,6 +11412,26 @@ pub fn AVAudioSessionDelegate::input_is_available_changed(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `AVAudioSessionDelegate` configured with
+/// `AVAudioSessionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVAudioSessionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVAudioSessionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("AVAudioSessionDelegate"),
+  )
+  AVAudioSessionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVAudioSessionDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-beginInterruption` (protocol `AVAudioSessionDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -11520,6 +11594,26 @@ pub fn AVAudioPlayerDelegate::audio_player_end_interruption(
     self.as_object(),
     @Objc2Runtime.sel_register(b"audioPlayerEndInterruption:"),
     player.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `AVAudioPlayerDelegate` configured with
+/// `AVAudioPlayerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVAudioPlayerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVAudioPlayerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("AVAudioPlayerDelegate"),
+  )
+  AVAudioPlayerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVAudioPlayerDelegate::implement",
+    ),
   )
 }
 
@@ -11776,6 +11870,26 @@ pub fn AVAudioRecorderDelegate::audio_recorder_end_interruption(
     self.as_object(),
     @Objc2Runtime.sel_register(b"audioRecorderEndInterruption:"),
     recorder.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `AVAudioRecorderDelegate` configured with
+/// `AVAudioRecorderDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVAudioRecorderDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVAudioRecorderDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("AVAudioRecorderDelegate"),
+  )
+  AVAudioRecorderDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVAudioRecorderDelegate::implement",
+    ),
   )
 }
 
@@ -12046,6 +12160,26 @@ pub fn AVSpeechSynthesizerDelegate::speech_synthesizer_will_speak_marker(
     synthesizer.as_object(),
     marker.as_object(),
     utterance.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `AVSpeechSynthesizerDelegate` configured with
+/// `AVSpeechSynthesizerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVSpeechSynthesizerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVSpeechSynthesizerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("AVSpeechSynthesizerDelegate"),
+  )
+  AVSpeechSynthesizerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVSpeechSynthesizerDelegate::implement",
+    ),
   )
 }
 

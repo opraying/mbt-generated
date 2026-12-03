@@ -2657,6 +2657,26 @@ pub fn CBCentralManagerDelegate::central_manager_did_update_ancs_authorization_f
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `CBCentralManagerDelegate` configured with
+/// `CBCentralManagerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CBCentralManagerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CBCentralManagerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CBCentralManagerDelegate"),
+  )
+  CBCentralManagerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CBCentralManagerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-centralManagerDidUpdateState:` (protocol `CBCentralManagerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -3280,6 +3300,26 @@ pub fn CBPeripheralManagerDelegate::peripheral_manager_did_open_l2_cap_channel(
         None => None
         Some(v) => Some(v.as_object())
       },
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `CBPeripheralManagerDelegate` configured with
+/// `CBPeripheralManagerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CBPeripheralManagerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CBPeripheralManagerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CBPeripheralManagerDelegate"),
+  )
+  CBPeripheralManagerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CBPeripheralManagerDelegate::implement",
     ),
   )
 }
@@ -4158,6 +4198,26 @@ pub fn CBPeripheralDelegate::peripheral_did_complete_channel_sounding_session(
         None => None
         Some(v) => Some(v.as_object())
       },
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `CBPeripheralDelegate` configured with
+/// `CBPeripheralDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CBPeripheralDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CBPeripheralDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CBPeripheralDelegate"),
+  )
+  CBPeripheralDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CBPeripheralDelegate::implement",
     ),
   )
 }

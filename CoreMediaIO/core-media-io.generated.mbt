@@ -1937,6 +1937,26 @@ pub fn CMIOExtensionProviderSource::set_provider_properties(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `CMIOExtensionProviderSource` configured with
+/// `CMIOExtensionProviderSource::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CMIOExtensionProviderSource::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CMIOExtensionProviderSource {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CMIOExtensionProviderSource"),
+  )
+  CMIOExtensionProviderSource::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CMIOExtensionProviderSource::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-connectClient:error:` (protocol `CMIOExtensionProviderSource`) on the class `decl`
 /// declares; selector and `@encode` (`B@:@^@`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -2147,6 +2167,26 @@ pub fn CMIOExtensionDeviceSource::set_device_properties(
     ),
   )
   @Objc2Runtime.check_nserror()
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `CMIOExtensionDeviceSource` configured with
+/// `CMIOExtensionDeviceSource::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CMIOExtensionDeviceSource::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CMIOExtensionDeviceSource {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CMIOExtensionDeviceSource"),
+  )
+  CMIOExtensionDeviceSource::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CMIOExtensionDeviceSource::implement",
+    ),
+  )
 }
 
 ///|
@@ -2396,6 +2436,26 @@ pub fn CMIOExtensionStreamSource::stop_stream(
     ),
   )
   @Objc2Runtime.check_nserror()
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `CMIOExtensionStreamSource` configured with
+/// `CMIOExtensionStreamSource::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CMIOExtensionStreamSource::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CMIOExtensionStreamSource {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CMIOExtensionStreamSource"),
+  )
+  CMIOExtensionStreamSource::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CMIOExtensionStreamSource::implement",
+    ),
+  )
 }
 
 ///|

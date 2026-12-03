@@ -3162,6 +3162,26 @@ pub fn MTLFXTemporalScalerBase::set_fence(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTLFXTemporalScalerBase` configured with
+/// `MTLFXTemporalScalerBase::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLFXTemporalScalerBase::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLFXTemporalScalerBase {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLFXTemporalScalerBase"),
+  )
+  MTLFXTemporalScalerBase::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTLFXTemporalScalerBase::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-colorTextureUsage` (protocol `MTLFXTemporalScalerBase`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -4545,6 +4565,26 @@ pub fn MTLFXTemporalScaler::encode_to_command_buffer(
     self.as_object(),
     @Objc2Runtime.sel_register(b"encodeToCommandBuffer:"),
     command_buffer.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTLFXTemporalScaler` configured with
+/// `MTLFXTemporalScaler::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLFXTemporalScaler::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLFXTemporalScaler {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLFXTemporalScaler"),
+  )
+  MTLFXTemporalScaler::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTLFXTemporalScaler::implement",
+    ),
   )
 }
 
@@ -6667,6 +6707,28 @@ pub fn MTLFXTemporalDenoisedScalerBase::set_fence(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTLFXTemporalDenoisedScalerBase` configured with
+/// `MTLFXTemporalDenoisedScalerBase::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLFXTemporalDenoisedScalerBase::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLFXTemporalDenoisedScalerBase {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "MTLFXTemporalDenoisedScalerBase",
+    ),
+  )
+  MTLFXTemporalDenoisedScalerBase::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTLFXTemporalDenoisedScalerBase::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-colorTextureUsage` (protocol `MTLFXTemporalDenoisedScalerBase`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -8227,6 +8289,26 @@ pub fn MTLFXTemporalDenoisedScaler::encode_to_command_buffer(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTLFXTemporalDenoisedScaler` configured with
+/// `MTLFXTemporalDenoisedScaler::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLFXTemporalDenoisedScaler::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLFXTemporalDenoisedScaler {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLFXTemporalDenoisedScaler"),
+  )
+  MTLFXTemporalDenoisedScaler::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTLFXTemporalDenoisedScaler::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-encodeToCommandBuffer:` (protocol `MTLFXTemporalDenoisedScaler`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -8547,6 +8629,26 @@ pub fn MTLFXSpatialScalerBase::set_fence(
         None => None
         Some(v) => Some(v.as_object())
       },
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTLFXSpatialScalerBase` configured with
+/// `MTLFXSpatialScalerBase::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLFXSpatialScalerBase::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLFXSpatialScalerBase {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLFXSpatialScalerBase"),
+  )
+  MTLFXSpatialScalerBase::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTLFXSpatialScalerBase::implement",
     ),
   )
 }
@@ -8936,6 +9038,26 @@ pub fn MTLFXSpatialScaler::encode_to_command_buffer(
     self.as_object(),
     @Objc2Runtime.sel_register(b"encodeToCommandBuffer:"),
     command_buffer.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTLFXSpatialScaler` configured with
+/// `MTLFXSpatialScaler::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLFXSpatialScaler::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLFXSpatialScaler {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLFXSpatialScaler"),
+  )
+  MTLFXSpatialScaler::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTLFXSpatialScaler::implement",
+    ),
   )
 }
 
@@ -11044,6 +11166,26 @@ pub fn MTLFXFrameInterpolatorBase::set_depth_reversed(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTLFXFrameInterpolatorBase` configured with
+/// `MTLFXFrameInterpolatorBase::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLFXFrameInterpolatorBase::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLFXFrameInterpolatorBase {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLFXFrameInterpolatorBase"),
+  )
+  MTLFXFrameInterpolatorBase::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTLFXFrameInterpolatorBase::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-colorTextureUsage` (protocol `MTLFXFrameInterpolatorBase`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -12629,6 +12771,26 @@ pub fn MTLFXFrameInterpolator::encode_to_command_buffer(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTLFXFrameInterpolator` configured with
+/// `MTLFXFrameInterpolator::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTLFXFrameInterpolator::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTLFXFrameInterpolator {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTLFXFrameInterpolator"),
+  )
+  MTLFXFrameInterpolator::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTLFXFrameInterpolator::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-encodeToCommandBuffer:` (protocol `MTLFXFrameInterpolator`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -12670,6 +12832,26 @@ pub fn MTL4FXSpatialScaler::encode_to_command_buffer(
     self.as_object(),
     @Objc2Runtime.sel_register(b"encodeToCommandBuffer:"),
     command_buffer.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTL4FXSpatialScaler` configured with
+/// `MTL4FXSpatialScaler::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTL4FXSpatialScaler::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTL4FXSpatialScaler {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTL4FXSpatialScaler"),
+  )
+  MTL4FXSpatialScaler::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTL4FXSpatialScaler::implement",
+    ),
   )
 }
 
@@ -12723,6 +12905,26 @@ pub fn MTL4FXTemporalScaler::encode_to_command_buffer(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTL4FXTemporalScaler` configured with
+/// `MTL4FXTemporalScaler::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTL4FXTemporalScaler::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTL4FXTemporalScaler {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTL4FXTemporalScaler"),
+  )
+  MTL4FXTemporalScaler::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTL4FXTemporalScaler::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-encodeToCommandBuffer:` (protocol `MTL4FXTemporalScaler`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -12770,6 +12972,26 @@ pub fn MTL4FXTemporalDenoisedScaler::encode_to_command_buffer(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MTL4FXTemporalDenoisedScaler` configured with
+/// `MTL4FXTemporalDenoisedScaler::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTL4FXTemporalDenoisedScaler::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTL4FXTemporalDenoisedScaler {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTL4FXTemporalDenoisedScaler"),
+  )
+  MTL4FXTemporalDenoisedScaler::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTL4FXTemporalDenoisedScaler::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-encodeToCommandBuffer:` (protocol `MTL4FXTemporalDenoisedScaler`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -12811,6 +13033,26 @@ pub fn MTL4FXFrameInterpolator::encode_to_command_buffer(
     self.as_object(),
     @Objc2Runtime.sel_register(b"encodeToCommandBuffer:"),
     command_buffer.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MTL4FXFrameInterpolator` configured with
+/// `MTL4FXFrameInterpolator::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MTL4FXFrameInterpolator::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MTL4FXFrameInterpolator {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MTL4FXFrameInterpolator"),
+  )
+  MTL4FXFrameInterpolator::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MTL4FXFrameInterpolator::implement",
+    ),
   )
 }
 

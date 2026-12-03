@@ -681,6 +681,23 @@ pub fn IMKStateSetting::show_preferences(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `IMKStateSetting` configured with
+/// `IMKStateSetting::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn IMKStateSetting::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> IMKStateSetting {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("IMKStateSetting"),
+  )
+  IMKStateSetting::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "IMKStateSetting::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-activateServer:` (protocol `IMKStateSetting`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -945,6 +962,23 @@ pub fn IMKMouseHandling::mouse_moved_on_character_index(
     point.y,
     flags.reinterpret_as_int64(),
     sender.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `IMKMouseHandling` configured with
+/// `IMKMouseHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn IMKMouseHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> IMKMouseHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("IMKMouseHandling"),
+  )
+  IMKMouseHandling::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "IMKMouseHandling::implement"),
   )
 }
 

@@ -7783,6 +7783,26 @@ pub fn AVCaptureViewDelegate::capture_view(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `AVCaptureViewDelegate` configured with
+/// `AVCaptureViewDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVCaptureViewDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVCaptureViewDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("AVCaptureViewDelegate"),
+  )
+  AVCaptureViewDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVCaptureViewDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-captureView:startRecordingToFileOutput:` (protocol `AVCaptureViewDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -7969,6 +7989,28 @@ pub async fn AVPictureInPictureControllerDelegate::picture_in_picture_controller
   )
   objc2_box.raise_if_thrown()
   objc2_box.wait_bool()
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `AVPictureInPictureControllerDelegate` configured with
+/// `AVPictureInPictureControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVPictureInPictureControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVPictureInPictureControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVPictureInPictureControllerDelegate",
+    ),
+  )
+  AVPictureInPictureControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVPictureInPictureControllerDelegate::implement",
+    ),
+  )
 }
 
 ///|
@@ -8384,6 +8426,28 @@ pub async fn AVPictureInPictureSampleBufferPlaybackDelegate::picture_in_picture_
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `AVPictureInPictureSampleBufferPlaybackDelegate` configured with
+/// `AVPictureInPictureSampleBufferPlaybackDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVPictureInPictureSampleBufferPlaybackDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVPictureInPictureSampleBufferPlaybackDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVPictureInPictureSampleBufferPlaybackDelegate",
+    ),
+  )
+  AVPictureInPictureSampleBufferPlaybackDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVPictureInPictureSampleBufferPlaybackDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-pictureInPictureController:setPlaying:` (protocol `AVPictureInPictureSampleBufferPlaybackDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@B`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -8604,6 +8668,26 @@ pub async fn AVPlayerViewDelegate::player_view_restore_user_interface_for_full_s
   )
   objc2_box.raise_if_thrown()
   objc2_box.wait_bool()
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `AVPlayerViewDelegate` configured with
+/// `AVPlayerViewDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVPlayerViewDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVPlayerViewDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("AVPlayerViewDelegate"),
+  )
+  AVPlayerViewDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVPlayerViewDelegate::implement",
+    ),
+  )
 }
 
 ///|
@@ -8895,6 +8979,28 @@ pub async fn AVPlayerViewPictureInPictureDelegate::player_view_restore_user_inte
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `AVPlayerViewPictureInPictureDelegate` configured with
+/// `AVPlayerViewPictureInPictureDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVPlayerViewPictureInPictureDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVPlayerViewPictureInPictureDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVPlayerViewPictureInPictureDelegate",
+    ),
+  )
+  AVPlayerViewPictureInPictureDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVPlayerViewPictureInPictureDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-playerViewWillStartPictureInPicture:` (protocol `AVPlayerViewPictureInPictureDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -9100,6 +9206,26 @@ pub fn AVRoutePickerViewDelegate::route_picker_view_did_end_presenting_routes(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `AVRoutePickerViewDelegate` configured with
+/// `AVRoutePickerViewDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVRoutePickerViewDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVRoutePickerViewDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("AVRoutePickerViewDelegate"),
+  )
+  AVRoutePickerViewDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVRoutePickerViewDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-routePickerViewWillBeginPresentingRoutes:` (protocol `AVRoutePickerViewDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -9238,6 +9364,28 @@ pub fn AVLegibleMediaOptionsMenuControllerDelegate::legible_menu_controller_did_
       b"legibleMenuControllerDidRequestStoppingSubtitleCaptionPreview:",
     ),
     menu_controller.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `AVLegibleMediaOptionsMenuControllerDelegate` configured with
+/// `AVLegibleMediaOptionsMenuControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVLegibleMediaOptionsMenuControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVLegibleMediaOptionsMenuControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVLegibleMediaOptionsMenuControllerDelegate",
+    ),
+  )
+  AVLegibleMediaOptionsMenuControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVLegibleMediaOptionsMenuControllerDelegate::implement",
+    ),
   )
 }
 
@@ -9395,6 +9543,28 @@ pub fn AVInputPickerInteractionDelegate::input_picker_interaction_did_end_dismis
     self.as_object(),
     @Objc2Runtime.sel_register(b"inputPickerInteractionDidEndDismissing:"),
     input_picker_interaction.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `AVInputPickerInteractionDelegate` configured with
+/// `AVInputPickerInteractionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVInputPickerInteractionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVInputPickerInteractionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVInputPickerInteractionDelegate",
+    ),
+  )
+  AVInputPickerInteractionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVInputPickerInteractionDelegate::implement",
+    ),
   )
 }
 
@@ -9761,6 +9931,28 @@ pub fn AVPlaybackUserInterfacePlaybackControllable::error(
     None => None
     Some(o) => Some(@Foundation.NSError::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `AVPlaybackUserInterfacePlaybackControllable` configured with
+/// `AVPlaybackUserInterfacePlaybackControllable::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVPlaybackUserInterfacePlaybackControllable::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVPlaybackUserInterfacePlaybackControllable {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVPlaybackUserInterfacePlaybackControllable",
+    ),
+  )
+  AVPlaybackUserInterfacePlaybackControllable::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVPlaybackUserInterfacePlaybackControllable::implement",
+    ),
+  )
 }
 
 ///|
@@ -10252,6 +10444,28 @@ pub fn AVPlaybackUserInterfaceTimeControllable::seekable_time_ranges(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `AVPlaybackUserInterfaceTimeControllable` configured with
+/// `AVPlaybackUserInterfaceTimeControllable::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVPlaybackUserInterfaceTimeControllable::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVPlaybackUserInterfaceTimeControllable {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVPlaybackUserInterfaceTimeControllable",
+    ),
+  )
+  AVPlaybackUserInterfaceTimeControllable::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVPlaybackUserInterfaceTimeControllable::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-playbackPosition` (protocol `AVPlaybackUserInterfaceTimeControllable`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -10569,6 +10783,28 @@ pub fn AVPlaybackUserInterfaceMediaSelectionControllable::legible_options(
     )
   }
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `AVPlaybackUserInterfaceMediaSelectionControllable` configured with
+/// `AVPlaybackUserInterfaceMediaSelectionControllable::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVPlaybackUserInterfaceMediaSelectionControllable::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVPlaybackUserInterfaceMediaSelectionControllable {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVPlaybackUserInterfaceMediaSelectionControllable",
+    ),
+  )
+  AVPlaybackUserInterfaceMediaSelectionControllable::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVPlaybackUserInterfaceMediaSelectionControllable::implement",
+    ),
+  )
 }
 
 ///|
@@ -10894,6 +11130,28 @@ pub fn AVPlaybackUserInterfaceVolumeControllable::set_volume(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `AVPlaybackUserInterfaceVolumeControllable` configured with
+/// `AVPlaybackUserInterfaceVolumeControllable::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVPlaybackUserInterfaceVolumeControllable::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVPlaybackUserInterfaceVolumeControllable {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVPlaybackUserInterfaceVolumeControllable",
+    ),
+  )
+  AVPlaybackUserInterfaceVolumeControllable::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVPlaybackUserInterfaceVolumeControllable::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-hasAudio` (protocol `AVPlaybackUserInterfaceVolumeControllable`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -11014,6 +11272,28 @@ pub fn AVPlaybackUserInterfaceMetadataProviding::metadata(
         @Objc2Runtime.Other,
       ),
       "AVPlaybackUserInterfaceMetadataProviding::metadata",
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `AVPlaybackUserInterfaceMetadataProviding` configured with
+/// `AVPlaybackUserInterfaceMetadataProviding::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVPlaybackUserInterfaceMetadataProviding::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVPlaybackUserInterfaceMetadataProviding {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVPlaybackUserInterfaceMetadataProviding",
+    ),
+  )
+  AVPlaybackUserInterfaceMetadataProviding::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVPlaybackUserInterfaceMetadataProviding::implement",
     ),
   )
 }
@@ -11944,6 +12224,28 @@ pub async fn AVPlayerViewControllerDelegate::player_view_controller_skip_to_prev
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `AVPlayerViewControllerDelegate` configured with
+/// `AVPlayerViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVPlayerViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVPlayerViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVPlayerViewControllerDelegate",
+    ),
+  )
+  AVPlayerViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVPlayerViewControllerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-playerViewController:willBeginFullScreenPresentationWithAnimationCoordinator:` (protocol `AVPlayerViewControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -12756,6 +13058,28 @@ pub async fn AVPlayerViewControllerAnimationCoordinator::add_coordinated_animati
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `AVPlayerViewControllerAnimationCoordinator` configured with
+/// `AVPlayerViewControllerAnimationCoordinator::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVPlayerViewControllerAnimationCoordinator::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVPlayerViewControllerAnimationCoordinator {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVPlayerViewControllerAnimationCoordinator",
+    ),
+  )
+  AVPlayerViewControllerAnimationCoordinator::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVPlayerViewControllerAnimationCoordinator::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-addCoordinatedAnimations:completion:` (protocol `AVPlayerViewControllerAnimationCoordinator`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@?@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -12841,6 +13165,28 @@ pub fn AVContinuityDevicePickerViewControllerDelegate::continuity_device_picker_
     self.as_object(),
     @Objc2Runtime.sel_register(b"continuityDevicePickerDidEndPresenting:"),
     picker_view_controller.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `AVContinuityDevicePickerViewControllerDelegate` configured with
+/// `AVContinuityDevicePickerViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVContinuityDevicePickerViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVContinuityDevicePickerViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVContinuityDevicePickerViewControllerDelegate",
+    ),
+  )
+  AVContinuityDevicePickerViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVContinuityDevicePickerViewControllerDelegate::implement",
+    ),
   )
 }
 
@@ -13143,6 +13489,28 @@ pub fn AVInterfacePlaybackControllable::playback_error(
     None => None
     Some(o) => Some(@Foundation.NSError::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `AVInterfacePlaybackControllable` configured with
+/// `AVInterfacePlaybackControllable::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVInterfacePlaybackControllable::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVInterfacePlaybackControllable {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVInterfacePlaybackControllable",
+    ),
+  )
+  AVInterfacePlaybackControllable::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVInterfacePlaybackControllable::implement",
+    ),
+  )
 }
 
 ///|
@@ -13578,6 +13946,26 @@ pub fn AVInterfaceTimeControllable::seekable_time_ranges(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `AVInterfaceTimeControllable` configured with
+/// `AVInterfaceTimeControllable::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVInterfaceTimeControllable::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVInterfaceTimeControllable {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("AVInterfaceTimeControllable"),
+  )
+  AVInterfaceTimeControllable::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVInterfaceTimeControllable::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-segments` (protocol `AVInterfaceTimeControllable`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -13758,6 +14146,28 @@ pub fn AVInterfaceMediaSelectionControllable::legible_options(
     ),
   )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `AVInterfaceMediaSelectionControllable` configured with
+/// `AVInterfaceMediaSelectionControllable::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVInterfaceMediaSelectionControllable::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVInterfaceMediaSelectionControllable {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVInterfaceMediaSelectionControllable",
+    ),
+  )
+  AVInterfaceMediaSelectionControllable::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVInterfaceMediaSelectionControllable::implement",
+    ),
+  )
 }
 
 ///|
@@ -13968,6 +14378,28 @@ pub fn AVInterfaceVolumeControllable::set_volume(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `AVInterfaceVolumeControllable` configured with
+/// `AVInterfaceVolumeControllable::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVInterfaceVolumeControllable::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVInterfaceVolumeControllable {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "AVInterfaceVolumeControllable",
+    ),
+  )
+  AVInterfaceVolumeControllable::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVInterfaceVolumeControllable::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-hasAudio` (protocol `AVInterfaceVolumeControllable`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -14080,6 +14512,26 @@ pub fn AVInterfaceMetadataProviding::metadata(
         @Objc2Runtime.Other,
       ),
       "AVInterfaceMetadataProviding::metadata",
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `AVInterfaceMetadataProviding` configured with
+/// `AVInterfaceMetadataProviding::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AVInterfaceMetadataProviding::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AVInterfaceMetadataProviding {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("AVInterfaceMetadataProviding"),
+  )
+  AVInterfaceMetadataProviding::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AVInterfaceMetadataProviding::implement",
     ),
   )
 }

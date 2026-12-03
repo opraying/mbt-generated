@@ -4212,6 +4212,21 @@ pub fn AXChart::set_accessibility_chart_descriptor(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `AXChart` configured with
+/// `AXChart::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AXChart::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AXChart {
+  let decl = configure(@Objc2Runtime.ClassDecl::anonymous().conform("AXChart"))
+  AXChart::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "AXChart::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-accessibilityChartDescriptor` (protocol `AXChart`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -4312,6 +4327,26 @@ pub fn AXDataAxisDescriptor::set_attributed_title(
     self.as_object(),
     @Objc2Runtime.sel_register(b"setAttributedTitle:"),
     value.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `AXDataAxisDescriptor` configured with
+/// `AXDataAxisDescriptor::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AXDataAxisDescriptor::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AXDataAxisDescriptor {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("AXDataAxisDescriptor"),
+  )
+  AXDataAxisDescriptor::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AXDataAxisDescriptor::implement",
+    ),
   )
 }
 
@@ -4473,6 +4508,26 @@ pub fn AXBrailleMapRenderer::set_accessibility_braille_map_renderer_raw(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `AXBrailleMapRenderer` configured with
+/// `AXBrailleMapRenderer::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AXBrailleMapRenderer::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AXBrailleMapRenderer {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("AXBrailleMapRenderer"),
+  )
+  AXBrailleMapRenderer::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AXBrailleMapRenderer::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-accessibilityBrailleMapRenderRegion` (protocol `AXBrailleMapRenderer`) on the class `decl`
 /// declares; selector and `@encode` (`{CGRect={CGPoint=dd}{CGSize=dd}}@:`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -4623,6 +4678,26 @@ pub fn AXCustomContentProvider::set_accessibility_custom_content_block_raw(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `AXCustomContentProvider` configured with
+/// `AXCustomContentProvider::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AXCustomContentProvider::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AXCustomContentProvider {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("AXCustomContentProvider"),
+  )
+  AXCustomContentProvider::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AXCustomContentProvider::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-accessibilityCustomContent` (protocol `AXCustomContentProvider`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -4705,6 +4780,26 @@ pub fn AXMathExpressionProvider::accessibility_math_expression(
     None => None
     Some(o) => Some(AXMathExpression::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `AXMathExpressionProvider` configured with
+/// `AXMathExpressionProvider::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AXMathExpressionProvider::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AXMathExpressionProvider {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("AXMathExpressionProvider"),
+  )
+  AXMathExpressionProvider::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AXMathExpressionProvider::implement",
+    ),
+  )
 }
 
 ///|

@@ -579,6 +579,26 @@ pub fn EXHostViewControllerDelegate::host_view_controller_will_deactivate(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `EXHostViewControllerDelegate` configured with
+/// `EXHostViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn EXHostViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> EXHostViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("EXHostViewControllerDelegate"),
+  )
+  EXHostViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "EXHostViewControllerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-hostViewControllerDidActivate:` (protocol `EXHostViewControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.

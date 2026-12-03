@@ -2816,6 +2816,23 @@ pub fn AUMessageChannel::set_call_host_block_raw(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `AUMessageChannel` configured with
+/// `AUMessageChannel::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AUMessageChannel::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AUMessageChannel {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("AUMessageChannel"),
+  )
+  AUMessageChannel::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "AUMessageChannel::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-callAudioUnit:` (protocol `AUMessageChannel`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -2895,6 +2912,26 @@ pub fn AUAudioUnitFactory::create_audio_unit_with_component_description(
   )
   @Objc2Runtime.check_nserror()
   @Objc2Runtime.nil_result(value)
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `AUAudioUnitFactory` configured with
+/// `AUAudioUnitFactory::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn AUAudioUnitFactory::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> AUAudioUnitFactory {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("AUAudioUnitFactory"),
+  )
+  AUAudioUnitFactory::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "AUAudioUnitFactory::implement",
+    ),
+  )
 }
 
 ///|

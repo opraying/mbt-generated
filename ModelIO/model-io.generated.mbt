@@ -9009,6 +9009,23 @@ pub fn[S : @Foundation.ToNSString] MDLAssetResolver::resolve_asset_named(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MDLAssetResolver` configured with
+/// `MDLAssetResolver::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MDLAssetResolver::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MDLAssetResolver {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MDLAssetResolver"),
+  )
+  MDLAssetResolver::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MDLAssetResolver::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-canResolveAssetNamed:` (protocol `MDLAssetResolver`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -9074,6 +9091,21 @@ pub fn[S : @Foundation.ToNSString] MDLNamed::set_name(
     self.as_object(),
     @Objc2Runtime.sel_register(b"setName:"),
     value.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MDLNamed` configured with
+/// `MDLNamed::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MDLNamed::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MDLNamed {
+  let decl = configure(@Objc2Runtime.ClassDecl::anonymous().conform("MDLNamed"))
+  MDLNamed::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MDLNamed::implement"),
   )
 }
 
@@ -9188,6 +9220,26 @@ pub fn MDLObjectContainerComponent::objects(
     ),
   )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MDLObjectContainerComponent` configured with
+/// `MDLObjectContainerComponent::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MDLObjectContainerComponent::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MDLObjectContainerComponent {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MDLObjectContainerComponent"),
+  )
+  MDLObjectContainerComponent::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MDLObjectContainerComponent::implement",
+    ),
+  )
 }
 
 ///|
@@ -9747,6 +9799,26 @@ pub fn MDLTransformComponent::global_transform_with_object(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MDLTransformComponent` configured with
+/// `MDLTransformComponent::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MDLTransformComponent::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MDLTransformComponent {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MDLTransformComponent"),
+  )
+  MDLTransformComponent::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MDLTransformComponent::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-resetsTransform` (protocol `MDLTransformComponent`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -9957,6 +10029,23 @@ pub fn MDLMeshBuffer::type_(self : MDLMeshBuffer) -> MDLMeshBufferType {
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `MDLMeshBuffer` configured with
+/// `MDLMeshBuffer::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MDLMeshBuffer::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MDLMeshBuffer {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MDLMeshBuffer"),
+  )
+  MDLMeshBuffer::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MDLMeshBuffer::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-fillData:offset:` (protocol `MDLMeshBuffer`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -10099,6 +10188,26 @@ pub fn MDLMeshBufferZone::allocator(
         @Objc2Runtime.Other,
       ),
       "MDLMeshBufferZone::allocator",
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MDLMeshBufferZone` configured with
+/// `MDLMeshBufferZone::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MDLMeshBufferZone::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MDLMeshBufferZone {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MDLMeshBufferZone"),
+  )
+  MDLMeshBufferZone::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MDLMeshBufferZone::implement",
     ),
   )
 }
@@ -10342,6 +10451,26 @@ pub fn MDLMeshBufferAllocator::new_buffer_from_zone_data(
 }
 
 ///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MDLMeshBufferAllocator` configured with
+/// `MDLMeshBufferAllocator::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MDLMeshBufferAllocator::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MDLMeshBufferAllocator {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MDLMeshBufferAllocator"),
+  )
+  MDLMeshBufferAllocator::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MDLMeshBufferAllocator::implement",
+    ),
+  )
+}
+
+///|
 #borrow(obj)
 extern "C" fn mdllightprobeirradiancedatasource_boundingBox_pack(
   obj : Object,
@@ -10457,6 +10586,28 @@ pub fn MDLLightProbeIrradianceDataSource::spherical_harmonics_coefficients_at_po
         position.2,
       ),
       "MDLLightProbeIrradianceDataSource::sphericalHarmonicsCoefficientsAtPosition:",
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MDLLightProbeIrradianceDataSource` configured with
+/// `MDLLightProbeIrradianceDataSource::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MDLLightProbeIrradianceDataSource::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MDLLightProbeIrradianceDataSource {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "MDLLightProbeIrradianceDataSource",
+    ),
+  )
+  MDLLightProbeIrradianceDataSource::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "MDLLightProbeIrradianceDataSource::implement",
     ),
   )
 }
@@ -10618,6 +10769,23 @@ pub fn MDLTransformOp::is_inverse_op(self : MDLTransformOp) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
     @Objc2Runtime.sel_register(b"IsInverseOp"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `MDLTransformOp` configured with
+/// `MDLTransformOp::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn MDLTransformOp::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> MDLTransformOp {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("MDLTransformOp"),
+  )
+  MDLTransformOp::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "MDLTransformOp::implement"),
   )
 }
 

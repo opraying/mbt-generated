@@ -4780,6 +4780,26 @@ pub fn BEExtensionProcess::invalidate(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `BEExtensionProcess` configured with
+/// `BEExtensionProcess::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn BEExtensionProcess::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> BEExtensionProcess {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("BEExtensionProcess"),
+  )
+  BEExtensionProcess::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "BEExtensionProcess::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-invalidate` (protocol `BEExtensionProcess`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -4948,6 +4968,26 @@ pub fn BETextInputDelegate::invalidate_text_entry_context_for_text_input(
     self.as_object(),
     @Objc2Runtime.sel_register(b"invalidateTextEntryContextForTextInput:"),
     text_input.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `BETextInputDelegate` configured with
+/// `BETextInputDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn BETextInputDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> BETextInputDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("BETextInputDelegate"),
+  )
+  BETextInputDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "BETextInputDelegate::implement",
+    ),
   )
 }
 
@@ -5138,6 +5178,26 @@ pub fn BETextInteractionDelegate::system_did_change_selection_for_interaction(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `BETextInteractionDelegate` configured with
+/// `BETextInteractionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn BETextInteractionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> BETextInteractionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("BETextInteractionDelegate"),
+  )
+  BETextInteractionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "BETextInteractionDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-systemWillChangeSelectionForInteraction:` (protocol `BETextInteractionDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -5214,6 +5274,26 @@ pub fn BEProcessCapabilityGrant::is_valid(
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
     @Objc2Runtime.sel_register(b"isValid"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `BEProcessCapabilityGrant` configured with
+/// `BEProcessCapabilityGrant::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn BEProcessCapabilityGrant::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> BEProcessCapabilityGrant {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("BEProcessCapabilityGrant"),
+  )
+  BEProcessCapabilityGrant::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "BEProcessCapabilityGrant::implement",
+    ),
   )
 }
 
@@ -5615,6 +5695,28 @@ pub fn BEAccessibilityTextMarkerSupport::accessibility_range_for_text_marker_ran
       location: objc2_v0.reinterpret_as_uint64(),
       length: @Objc2Runtime.lane_i64(1).reinterpret_as_uint64(),
     } : @Foundation.NSRange)
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `BEAccessibilityTextMarkerSupport` configured with
+/// `BEAccessibilityTextMarkerSupport::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn BEAccessibilityTextMarkerSupport::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> BEAccessibilityTextMarkerSupport {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "BEAccessibilityTextMarkerSupport",
+    ),
+  )
+  BEAccessibilityTextMarkerSupport::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "BEAccessibilityTextMarkerSupport::implement",
+    ),
+  )
 }
 
 ///|
@@ -6048,6 +6150,26 @@ pub fn BEDragInteractionDelegate::drag_interaction_items_for_adding_to_session_r
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `BEDragInteractionDelegate` configured with
+/// `BEDragInteractionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn BEDragInteractionDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> BEDragInteractionDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("BEDragInteractionDelegate"),
+  )
+  BEDragInteractionDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "BEDragInteractionDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-dragInteraction:prepareDragSession:completion:` (protocol `BEDragInteractionDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -6208,6 +6330,26 @@ pub async fn BEScrollViewDelegate::scroll_view_async(
   )
   objc2_box.raise_if_thrown()
   objc2_box.wait_bool()
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `BEScrollViewDelegate` configured with
+/// `BEScrollViewDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn BEScrollViewDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> BEScrollViewDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("BEScrollViewDelegate"),
+  )
+  BEScrollViewDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "BEScrollViewDelegate::implement",
+    ),
+  )
 }
 
 ///|
@@ -6473,6 +6615,26 @@ pub fn BEResponderEditActions::transliterate_chinese(
         None => None
         Some(v) => Some(v.as_object())
       },
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `BEResponderEditActions` configured with
+/// `BEResponderEditActions::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn BEResponderEditActions::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> BEResponderEditActions {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("BEResponderEditActions"),
+  )
+  BEResponderEditActions::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "BEResponderEditActions::implement",
     ),
   )
 }
@@ -6756,6 +6918,28 @@ pub fn BETextSelectionDirectionNavigation::extend_in_storage_direction(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `BETextSelectionDirectionNavigation` configured with
+/// `BETextSelectionDirectionNavigation::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn BETextSelectionDirectionNavigation::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> BETextSelectionDirectionNavigation {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "BETextSelectionDirectionNavigation",
+    ),
+  )
+  BETextSelectionDirectionNavigation::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "BETextSelectionDirectionNavigation::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-moveInLayoutDirection:` (protocol `BETextSelectionDirectionNavigation`) on the class `decl`
 /// declares; selector and `@encode` (`v@:q`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -6973,6 +7157,26 @@ pub fn BEExtendedTextInputTraits::selection_highlight_color(
     None => None
     Some(o) => Some(@UIKit.UIColor::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `BEExtendedTextInputTraits` configured with
+/// `BEExtendedTextInputTraits::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn BEExtendedTextInputTraits::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> BEExtendedTextInputTraits {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("BEExtendedTextInputTraits"),
+  )
+  BEExtendedTextInputTraits::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "BEExtendedTextInputTraits::implement",
+    ),
+  )
 }
 
 ///|
@@ -9559,6 +9763,23 @@ pub async fn BETextInput::remove_text_placeholder_async(
   )
   objc2_box.raise_if_thrown()
   objc2_box.wait_void()
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `BETextInput` configured with
+/// `BETextInput::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn BETextInput::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> BETextInput {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("BETextInput"),
+  )
+  BETextInput::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "BETextInput::implement"),
+  )
 }
 
 ///|

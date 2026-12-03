@@ -814,6 +814,26 @@ pub fn CNContactPickerDelegate::contact_picker_did_select_contact_properties(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `CNContactPickerDelegate` configured with
+/// `CNContactPickerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CNContactPickerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CNContactPickerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CNContactPickerDelegate"),
+  )
+  CNContactPickerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CNContactPickerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-contactPicker:didSelectContact:` (protocol `CNContactPickerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -1041,6 +1061,28 @@ pub fn CNContactViewControllerDelegate::contact_view_controller_did_complete_wit
         None => None
         Some(v) => Some(v.as_object())
       },
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `CNContactViewControllerDelegate` configured with
+/// `CNContactViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CNContactViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CNContactViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "CNContactViewControllerDelegate",
+    ),
+  )
+  CNContactViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CNContactViewControllerDelegate::implement",
     ),
   )
 }

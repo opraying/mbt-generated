@@ -604,6 +604,23 @@ pub fn IMKTextInput::first_rect_for_character_range_actual_range(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `IMKTextInput` configured with
+/// `IMKTextInput::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn IMKTextInput::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> IMKTextInput {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("IMKTextInput"),
+  )
+  IMKTextInput::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "IMKTextInput::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-insertText:replacementRange:` (protocol `IMKTextInput`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@{_NSRange=QQ}`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -1069,6 +1086,26 @@ pub fn IMKUnicodeTextInput::insert_text(
     self.as_object(),
     @Objc2Runtime.sel_register(b"insertText:"),
     string.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `IMKUnicodeTextInput` configured with
+/// `IMKUnicodeTextInput::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn IMKUnicodeTextInput::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> IMKUnicodeTextInput {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("IMKUnicodeTextInput"),
+  )
+  IMKUnicodeTextInput::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "IMKUnicodeTextInput::implement",
+    ),
   )
 }
 

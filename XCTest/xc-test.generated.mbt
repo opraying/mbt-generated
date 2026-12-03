@@ -4656,6 +4656,23 @@ pub fn XCTActivity::add_attachment(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `XCTActivity` configured with
+/// `XCTActivity::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn XCTActivity::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> XCTActivity {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("XCTActivity"),
+  )
+  XCTActivity::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "XCTActivity::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-name` (protocol `XCTActivity`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -4993,6 +5010,26 @@ pub fn[S : @Foundation.ToNSString] XCTestObservation::test_case_did_fail_with_de
       },
     ),
     line_number.reinterpret_as_int64(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `XCTestObservation` configured with
+/// `XCTestObservation::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn XCTestObservation::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> XCTestObservation {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("XCTestObservation"),
+  )
+  XCTestObservation::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "XCTestObservation::implement",
+    ),
   )
 }
 
@@ -5363,6 +5400,23 @@ pub fn XCTMetric::did_stop_measuring(self : XCTMetric) -> Unit {
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `XCTMetric` configured with
+/// `XCTMetric::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn XCTMetric::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> XCTMetric {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("XCTMetric"),
+  )
+  XCTMetric::from_object(
+    @Objc2Runtime.nonnull_result(decl.instance(), "XCTMetric::implement"),
+  )
+}
+
+///|
+
+///|
 /// Implement `-reportMeasurementsFromStartTime:toEndTime:error:` (protocol `XCTMetric`) on the class `decl`
 /// declares; selector and `@encode` (`@@:@@^@`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -5507,6 +5561,26 @@ pub fn XCTWaiterDelegate::nested_waiter(
     @Objc2Runtime.sel_register(b"nestedWaiter:wasInterruptedByTimedOutWaiter:"),
     waiter.as_object(),
     outer_waiter.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `XCTWaiterDelegate` configured with
+/// `XCTWaiterDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn XCTWaiterDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> XCTWaiterDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("XCTWaiterDelegate"),
+  )
+  XCTWaiterDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "XCTWaiterDelegate::implement",
+    ),
   )
 }
 

@@ -141,6 +141,26 @@ pub fn CTAdaptiveImageProviding::image_for_proposed_size_scale_factor_image_offs
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `CTAdaptiveImageProviding` configured with
+/// `CTAdaptiveImageProviding::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn CTAdaptiveImageProviding::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> CTAdaptiveImageProviding {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("CTAdaptiveImageProviding"),
+  )
+  CTAdaptiveImageProviding::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "CTAdaptiveImageProviding::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-imageForProposedSize:scaleFactor:imageOffset:imageSize:` (protocol `CTAdaptiveImageProviding`) on the class `decl`
 /// declares; selector and `@encode` (`^{CGImage=}@:{CGSize=dd}d^{CGPoint=dd}^{CGSize=dd}`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).

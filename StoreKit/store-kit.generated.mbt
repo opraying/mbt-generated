@@ -3900,6 +3900,28 @@ pub fn SKCloudServiceSetupViewControllerDelegate::cloud_service_setup_view_contr
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `SKCloudServiceSetupViewControllerDelegate` configured with
+/// `SKCloudServiceSetupViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SKCloudServiceSetupViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SKCloudServiceSetupViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "SKCloudServiceSetupViewControllerDelegate",
+    ),
+  )
+  SKCloudServiceSetupViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "SKCloudServiceSetupViewControllerDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-cloudServiceSetupViewControllerDidDismiss:` (protocol `SKCloudServiceSetupViewControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -3995,6 +4017,26 @@ pub fn SKOverlayDelegate::store_overlay_did_finish_dismissal(
     @Objc2Runtime.sel_register(b"storeOverlay:didFinishDismissal:"),
     overlay.as_object(),
     transition_context.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `SKOverlayDelegate` configured with
+/// `SKOverlayDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SKOverlayDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SKOverlayDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("SKOverlayDelegate"),
+  )
+  SKOverlayDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "SKOverlayDelegate::implement",
+    ),
   )
 }
 
@@ -4154,6 +4196,26 @@ pub fn SKPaymentQueueDelegate::payment_queue_should_show_price_consent(
     self.as_object(),
     @Objc2Runtime.sel_register(b"paymentQueueShouldShowPriceConsent:"),
     payment_queue.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `SKPaymentQueueDelegate` configured with
+/// `SKPaymentQueueDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SKPaymentQueueDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SKPaymentQueueDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("SKPaymentQueueDelegate"),
+  )
+  SKPaymentQueueDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "SKPaymentQueueDelegate::implement",
+    ),
   )
 }
 
@@ -4345,6 +4407,26 @@ pub fn SKPaymentTransactionObserver::payment_queue_did_revoke_entitlements_for_p
     ),
     queue.as_object(),
     product_identifiers.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `SKPaymentTransactionObserver` configured with
+/// `SKPaymentTransactionObserver::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SKPaymentTransactionObserver::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SKPaymentTransactionObserver {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("SKPaymentTransactionObserver"),
+  )
+  SKPaymentTransactionObserver::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "SKPaymentTransactionObserver::implement",
+    ),
   )
 }
 
@@ -4590,6 +4672,26 @@ pub fn SKRequestDelegate::request(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `SKRequestDelegate` configured with
+/// `SKRequestDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SKRequestDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SKRequestDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("SKRequestDelegate"),
+  )
+  SKRequestDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "SKRequestDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-requestDidFinish:` (protocol `SKRequestDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -4651,6 +4753,26 @@ pub fn SKProductsRequestDelegate::products_request(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `SKProductsRequestDelegate` configured with
+/// `SKProductsRequestDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SKProductsRequestDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SKProductsRequestDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("SKProductsRequestDelegate"),
+  )
+  SKProductsRequestDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "SKProductsRequestDelegate::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-productsRequest:didReceiveResponse:` (protocol `SKProductsRequestDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -4683,6 +4805,28 @@ pub fn SKStoreProductViewControllerDelegate::product_view_controller_did_finish(
     self.as_object(),
     @Objc2Runtime.sel_register(b"productViewControllerDidFinish:"),
     view_controller.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `SKStoreProductViewControllerDelegate` configured with
+/// `SKStoreProductViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn SKStoreProductViewControllerDelegate::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> SKStoreProductViewControllerDelegate {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "SKStoreProductViewControllerDelegate",
+    ),
+  )
+  SKStoreProductViewControllerDelegate::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "SKStoreProductViewControllerDelegate::implement",
+    ),
   )
 }
 

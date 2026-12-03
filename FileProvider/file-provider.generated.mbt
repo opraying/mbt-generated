@@ -5454,6 +5454,26 @@ pub fn NSFileProviderItem::version_identifier(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSFileProviderItem` configured with
+/// `NSFileProviderItem::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSFileProviderItem::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSFileProviderItem {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSFileProviderItem"),
+  )
+  NSFileProviderItem::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSFileProviderItem::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-itemIdentifier` (protocol `NSFileProviderItem`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -6149,6 +6169,28 @@ pub fn NSFileProviderEnumerationObserver::suggested_page_size(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSFileProviderEnumerationObserver` configured with
+/// `NSFileProviderEnumerationObserver::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSFileProviderEnumerationObserver::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSFileProviderEnumerationObserver {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "NSFileProviderEnumerationObserver",
+    ),
+  )
+  NSFileProviderEnumerationObserver::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSFileProviderEnumerationObserver::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-didEnumerateItems:` (protocol `NSFileProviderEnumerationObserver`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -6340,6 +6382,26 @@ pub fn NSFileProviderChangeObserver::suggested_batch_size(
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
     @Objc2Runtime.sel_register(b"suggestedBatchSize"),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSFileProviderChangeObserver` configured with
+/// `NSFileProviderChangeObserver::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSFileProviderChangeObserver::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSFileProviderChangeObserver {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSFileProviderChangeObserver"),
+  )
+  NSFileProviderChangeObserver::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSFileProviderChangeObserver::implement",
+    ),
   )
 }
 
@@ -6636,6 +6698,26 @@ pub async fn NSFileProviderEnumerator::current_sync_anchor_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSFileProviderEnumerator` configured with
+/// `NSFileProviderEnumerator::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSFileProviderEnumerator::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSFileProviderEnumerator {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSFileProviderEnumerator"),
+  )
+  NSFileProviderEnumerator::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSFileProviderEnumerator::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-invalidate` (protocol `NSFileProviderEnumerator`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -6795,6 +6877,28 @@ pub fn NSFileProviderPendingSetEnumerator::is_maximum_size_reached(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSFileProviderPendingSetEnumerator` configured with
+/// `NSFileProviderPendingSetEnumerator::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSFileProviderPendingSetEnumerator::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSFileProviderPendingSetEnumerator {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "NSFileProviderPendingSetEnumerator",
+    ),
+  )
+  NSFileProviderPendingSetEnumerator::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSFileProviderPendingSetEnumerator::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-domainVersion` (protocol `NSFileProviderPendingSetEnumerator`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -6915,6 +7019,26 @@ pub fn NSFileProviderServiceSource::is_restricted(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSFileProviderServiceSource` configured with
+/// `NSFileProviderServiceSource::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSFileProviderServiceSource::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSFileProviderServiceSource {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSFileProviderServiceSource"),
+  )
+  NSFileProviderServiceSource::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSFileProviderServiceSource::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-serviceName` (protocol `NSFileProviderServiceSource`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -7005,6 +7129,26 @@ pub fn NSFileProviderItemDecorating::decorations(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSFileProviderItemDecorating` configured with
+/// `NSFileProviderItemDecorating::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSFileProviderItemDecorating::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSFileProviderItemDecorating {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSFileProviderItemDecorating"),
+  )
+  NSFileProviderItemDecorating::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSFileProviderItemDecorating::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-decorations` (protocol `NSFileProviderItemDecorating`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -7088,6 +7232,26 @@ pub fn[S : @Foundation.ToNSString] NSFileProviderEnumerating::enumerator_for_con
   }
   @Objc2Runtime.check_nserror()
   @Objc2Runtime.nil_result(value)
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSFileProviderEnumerating` configured with
+/// `NSFileProviderEnumerating::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSFileProviderEnumerating::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSFileProviderEnumerating {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSFileProviderEnumerating"),
+  )
+  NSFileProviderEnumerating::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSFileProviderEnumerating::implement",
+    ),
+  )
 }
 
 ///|
@@ -8291,6 +8455,28 @@ pub async fn NSFileProviderReplicatedExtension::pending_items_did_change_async(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSFileProviderReplicatedExtension` configured with
+/// `NSFileProviderReplicatedExtension::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSFileProviderReplicatedExtension::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSFileProviderReplicatedExtension {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "NSFileProviderReplicatedExtension",
+    ),
+  )
+  NSFileProviderReplicatedExtension::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSFileProviderReplicatedExtension::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-invalidate` (protocol `NSFileProviderReplicatedExtension`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -8763,6 +8949,28 @@ pub async fn[S : @Foundation.ToNSString] NSFileProviderIncrementalContentFetchin
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSFileProviderIncrementalContentFetching` configured with
+/// `NSFileProviderIncrementalContentFetching::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSFileProviderIncrementalContentFetching::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSFileProviderIncrementalContentFetching {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "NSFileProviderIncrementalContentFetching",
+    ),
+  )
+  NSFileProviderIncrementalContentFetching::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSFileProviderIncrementalContentFetching::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-fetchContentsForItemWithIdentifier:version:usingExistingContentsAtURL:existingVersion:request:completionHandler:` (protocol `NSFileProviderIncrementalContentFetching`) on the class `decl`
 /// declares; selector and `@encode` (`@@:@@@@@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -8925,6 +9133,26 @@ pub async fn[S : @Foundation.ToNSString] NSFileProviderServicing::supported_serv
     None => None
     Some(o) => Some(@Foundation.NSArray::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSFileProviderServicing` configured with
+/// `NSFileProviderServicing::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSFileProviderServicing::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSFileProviderServicing {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSFileProviderServicing"),
+  )
+  NSFileProviderServicing::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSFileProviderServicing::implement",
+    ),
+  )
 }
 
 ///|
@@ -9158,6 +9386,26 @@ pub async fn NSFileProviderThumbnailing::fetch_thumbnails_for_item_identifiers_a
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSFileProviderThumbnailing` configured with
+/// `NSFileProviderThumbnailing::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSFileProviderThumbnailing::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSFileProviderThumbnailing {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSFileProviderThumbnailing"),
+  )
+  NSFileProviderThumbnailing::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSFileProviderThumbnailing::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-fetchThumbnailsForItemIdentifiers:requestedSize:perThumbnailCompletionHandler:completionHandler:` (protocol `NSFileProviderThumbnailing`) on the class `decl`
 /// declares; selector and `@encode` (`@@:@{CGSize=dd}@?@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -9306,6 +9554,26 @@ pub async fn[S : @Foundation.ToNSString] NSFileProviderCustomAction::perform_act
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSFileProviderCustomAction` configured with
+/// `NSFileProviderCustomAction::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSFileProviderCustomAction::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSFileProviderCustomAction {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSFileProviderCustomAction"),
+  )
+  NSFileProviderCustomAction::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSFileProviderCustomAction::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-performActionWithIdentifier:onItemsWithIdentifiers:completionHandler:` (protocol `NSFileProviderCustomAction`) on the class `decl`
 /// declares; selector and `@encode` (`@@:@@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -9391,6 +9659,28 @@ pub fn[S : @Foundation.ToNSString] NSFileProviderUserInteractionSuppressing::is_
     self.as_object(),
     @Objc2Runtime.sel_register(b"isInteractionSuppressedForIdentifier:"),
     suppression_identifier.as_object(),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSFileProviderUserInteractionSuppressing` configured with
+/// `NSFileProviderUserInteractionSuppressing::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSFileProviderUserInteractionSuppressing::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSFileProviderUserInteractionSuppressing {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "NSFileProviderUserInteractionSuppressing",
+    ),
+  )
+  NSFileProviderUserInteractionSuppressing::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSFileProviderUserInteractionSuppressing::implement",
+    ),
   )
 }
 
@@ -9504,6 +9794,26 @@ pub fn NSFileProviderDomainState::user_info(
         @Objc2Runtime.Other,
       ),
       "NSFileProviderDomainState::userInfo",
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSFileProviderDomainState` configured with
+/// `NSFileProviderDomainState::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSFileProviderDomainState::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSFileProviderDomainState {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSFileProviderDomainState"),
+  )
+  NSFileProviderDomainState::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSFileProviderDomainState::implement",
     ),
   )
 }
@@ -9688,6 +9998,28 @@ pub fn[S : @Foundation.ToNSString] NSFileProviderPartialContentFetching::fetch_p
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSFileProviderPartialContentFetching` configured with
+/// `NSFileProviderPartialContentFetching::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSFileProviderPartialContentFetching::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSFileProviderPartialContentFetching {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "NSFileProviderPartialContentFetching",
+    ),
+  )
+  NSFileProviderPartialContentFetching::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSFileProviderPartialContentFetching::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-fetchPartialContentsForItemWithIdentifier:version:request:minimalRange:aligningTo:options:completionHandler:` (protocol `NSFileProviderPartialContentFetching`) on the class `decl`
 /// declares; selector and `@encode` (`@@:@@@{_NSRange=QQ}QQ@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
@@ -9837,6 +10169,28 @@ pub async fn NSFileProviderExternalVolumeHandling::should_connect_external_domai
   )
   objc2_box.raise_if_thrown()
   objc2_box.wait_error()
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSFileProviderExternalVolumeHandling` configured with
+/// `NSFileProviderExternalVolumeHandling::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSFileProviderExternalVolumeHandling::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSFileProviderExternalVolumeHandling {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "NSFileProviderExternalVolumeHandling",
+    ),
+  )
+  NSFileProviderExternalVolumeHandling::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSFileProviderExternalVolumeHandling::implement",
+    ),
+  )
 }
 
 ///|
@@ -10010,6 +10364,26 @@ pub fn NSFileProviderSearchResult::document_size(
     None => None
     Some(o) => Some(@Foundation.NSNumber::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSFileProviderSearchResult` configured with
+/// `NSFileProviderSearchResult::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSFileProviderSearchResult::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSFileProviderSearchResult {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSFileProviderSearchResult"),
+  )
+  NSFileProviderSearchResult::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSFileProviderSearchResult::implement",
+    ),
+  )
 }
 
 ///|
@@ -10246,6 +10620,28 @@ pub fn NSFileProviderSearchEnumerationObserver::maximum_number_of_results_per_pa
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSFileProviderSearchEnumerationObserver` configured with
+/// `NSFileProviderSearchEnumerationObserver::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSFileProviderSearchEnumerationObserver::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSFileProviderSearchEnumerationObserver {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "NSFileProviderSearchEnumerationObserver",
+    ),
+  )
+  NSFileProviderSearchEnumerationObserver::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSFileProviderSearchEnumerationObserver::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-didEnumerateSearchResults:` (protocol `NSFileProviderSearchEnumerationObserver`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -10396,6 +10792,28 @@ pub fn NSFileProviderSearchEnumerator::enumerate_search_results_for_observer(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSFileProviderSearchEnumerator` configured with
+/// `NSFileProviderSearchEnumerator::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSFileProviderSearchEnumerator::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSFileProviderSearchEnumerator {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "NSFileProviderSearchEnumerator",
+    ),
+  )
+  NSFileProviderSearchEnumerator::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSFileProviderSearchEnumerator::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-invalidate` (protocol `NSFileProviderSearchEnumerator`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -10467,6 +10885,26 @@ pub fn NSFileProviderSearching::search_enumerator_for_string_search_request(
         @Objc2Runtime.Other,
       ),
       "NSFileProviderSearching::searchEnumeratorForStringSearchRequest:",
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSFileProviderSearching` configured with
+/// `NSFileProviderSearching::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSFileProviderSearching::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSFileProviderSearching {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSFileProviderSearching"),
+  )
+  NSFileProviderSearching::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSFileProviderSearching::implement",
     ),
   )
 }
@@ -10668,6 +11106,28 @@ pub fn NSFileProviderTestingOperation::as_collision_resolution(
     None => None
     Some(o) => Some(NSFileProviderTestingCollisionResolution::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSFileProviderTestingOperation` configured with
+/// `NSFileProviderTestingOperation::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSFileProviderTestingOperation::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSFileProviderTestingOperation {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "NSFileProviderTestingOperation",
+    ),
+  )
+  NSFileProviderTestingOperation::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSFileProviderTestingOperation::implement",
+    ),
+  )
 }
 
 ///|
@@ -10913,6 +11373,28 @@ pub fn NSFileProviderTestingIngestion::item(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSFileProviderTestingIngestion` configured with
+/// `NSFileProviderTestingIngestion::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSFileProviderTestingIngestion::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSFileProviderTestingIngestion {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "NSFileProviderTestingIngestion",
+    ),
+  )
+  NSFileProviderTestingIngestion::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSFileProviderTestingIngestion::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-side` (protocol `NSFileProviderTestingIngestion`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -11007,6 +11489,26 @@ pub fn NSFileProviderTestingLookup::item_identifier(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSFileProviderTestingLookup` configured with
+/// `NSFileProviderTestingLookup::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSFileProviderTestingLookup::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSFileProviderTestingLookup {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("NSFileProviderTestingLookup"),
+  )
+  NSFileProviderTestingLookup::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSFileProviderTestingLookup::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-side` (protocol `NSFileProviderTestingLookup`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -11095,6 +11597,28 @@ pub fn NSFileProviderTestingCreation::domain_version(
     None => None
     Some(o) => Some(NSFileProviderDomainVersion::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSFileProviderTestingCreation` configured with
+/// `NSFileProviderTestingCreation::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSFileProviderTestingCreation::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSFileProviderTestingCreation {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "NSFileProviderTestingCreation",
+    ),
+  )
+  NSFileProviderTestingCreation::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSFileProviderTestingCreation::implement",
+    ),
+  )
 }
 
 ///|
@@ -11260,6 +11784,28 @@ pub fn NSFileProviderTestingModification::domain_version(
     None => None
     Some(o) => Some(NSFileProviderDomainVersion::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSFileProviderTestingModification` configured with
+/// `NSFileProviderTestingModification::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSFileProviderTestingModification::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSFileProviderTestingModification {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "NSFileProviderTestingModification",
+    ),
+  )
+  NSFileProviderTestingModification::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSFileProviderTestingModification::implement",
+    ),
+  )
 }
 
 ///|
@@ -11474,6 +12020,28 @@ pub fn NSFileProviderTestingDeletion::domain_version(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSFileProviderTestingDeletion` configured with
+/// `NSFileProviderTestingDeletion::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSFileProviderTestingDeletion::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSFileProviderTestingDeletion {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "NSFileProviderTestingDeletion",
+    ),
+  )
+  NSFileProviderTestingDeletion::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSFileProviderTestingDeletion::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-targetSide` (protocol `NSFileProviderTestingDeletion`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -11610,6 +12178,28 @@ pub fn NSFileProviderTestingContentFetch::item_identifier(
 ///|
 
 ///|
+/// Create an anonymous `NSObject` conforming to `NSFileProviderTestingContentFetch` configured with
+/// `NSFileProviderTestingContentFetch::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSFileProviderTestingContentFetch::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSFileProviderTestingContentFetch {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "NSFileProviderTestingContentFetch",
+    ),
+  )
+  NSFileProviderTestingContentFetch::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSFileProviderTestingContentFetch::implement",
+    ),
+  )
+}
+
+///|
+
+///|
 /// Implement `-side` (protocol `NSFileProviderTestingContentFetch`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
@@ -11677,6 +12267,28 @@ pub fn NSFileProviderTestingChildrenEnumeration::item_identifier(
     @Objc2Runtime.sel_register(b"itemIdentifier"),
     @Objc2Runtime.Other,
     "NSFileProviderTestingChildrenEnumeration::itemIdentifier",
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSFileProviderTestingChildrenEnumeration` configured with
+/// `NSFileProviderTestingChildrenEnumeration::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSFileProviderTestingChildrenEnumeration::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSFileProviderTestingChildrenEnumeration {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "NSFileProviderTestingChildrenEnumeration",
+    ),
+  )
+  NSFileProviderTestingChildrenEnumeration::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSFileProviderTestingChildrenEnumeration::implement",
+    ),
   )
 }
 
@@ -11753,6 +12365,28 @@ pub fn NSFileProviderTestingCollisionResolution::renamed_item(
         @Objc2Runtime.Other,
       ),
       "NSFileProviderTestingCollisionResolution::renamedItem",
+    ),
+  )
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSFileProviderTestingCollisionResolution` configured with
+/// `NSFileProviderTestingCollisionResolution::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSFileProviderTestingCollisionResolution::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSFileProviderTestingCollisionResolution {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "NSFileProviderTestingCollisionResolution",
+    ),
+  )
+  NSFileProviderTestingCollisionResolution::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSFileProviderTestingCollisionResolution::implement",
     ),
   )
 }
@@ -11880,6 +12514,28 @@ pub async fn NSFileProviderKnownFolderSupporting::get_known_folder_locations_asy
     None => None
     Some(o) => Some(NSFileProviderKnownFolderLocations::from_object(o))
   }
+}
+
+///|
+
+///|
+/// Create an anonymous `NSObject` conforming to `NSFileProviderKnownFolderSupporting` configured with
+/// `NSFileProviderKnownFolderSupporting::on_*` hooks. Identical hook sets share one canonical Objective-C
+/// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+pub fn NSFileProviderKnownFolderSupporting::implement(
+  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
+) -> NSFileProviderKnownFolderSupporting {
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "NSFileProviderKnownFolderSupporting",
+    ),
+  )
+  NSFileProviderKnownFolderSupporting::from_object(
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "NSFileProviderKnownFolderSupporting::implement",
+    ),
+  )
 }
 
 ///|
