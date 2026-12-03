@@ -611,11 +611,11 @@ pub fn IXAudio2::create_source_voice(self : IXAudio2, pp_source_voice : UInt64, 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2::CreateSourceVoice`.
 pub fn IXAudio2::create_source_voice_checked(self : IXAudio2, p_source_format : UInt64, flags : UInt32, max_frequency_ratio : Float, p_callback : IXAudio2VoiceCallback, p_send_list : UInt64, p_effect_chain : UInt64) -> IXAudio2SourceVoice raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
   defer @Win32Runtime.keep_alive_com(p_callback.as_com_ptr())
-  @Win32Runtime.check_hresult(self.create_source_voice(@Win32Runtime.fixed_bytes_ptr(w_out_0), p_source_format, flags, max_frequency_ratio, p_callback.raw_ptr(), p_send_list, p_effect_chain))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IXAudio2SourceVoice::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  @Win32Runtime.check_hresult(self.create_source_voice(w_out_0, p_source_format, flags, max_frequency_ratio, p_callback.raw_ptr(), p_send_list, p_effect_chain))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IXAudio2SourceVoice::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -629,10 +629,10 @@ pub fn IXAudio2::create_submix_voice(self : IXAudio2, pp_submix_voice : UInt64, 
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2::CreateSubmixVoice`.
 pub fn IXAudio2::create_submix_voice_checked(self : IXAudio2, input_channels : UInt32, input_sample_rate : UInt32, flags : UInt32, processing_stage : UInt32, p_send_list : UInt64, p_effect_chain : UInt64) -> IXAudio2SubmixVoice raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_submix_voice(@Win32Runtime.fixed_bytes_ptr(w_out_0), input_channels, input_sample_rate, flags, processing_stage, p_send_list, p_effect_chain))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IXAudio2SubmixVoice::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_submix_voice(w_out_0, input_channels, input_sample_rate, flags, processing_stage, p_send_list, p_effect_chain))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IXAudio2SubmixVoice::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -646,12 +646,12 @@ pub fn IXAudio2::create_mastering_voice(self : IXAudio2, pp_mastering_voice : UI
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2::CreateMasteringVoice`.
 pub fn IXAudio2::create_mastering_voice_checked(self : IXAudio2, input_channels : UInt32, input_sample_rate : UInt32, flags : UInt32, p_effect_chain : UInt64, stream_category : Int32, sz_device_id? : String) -> IXAudio2MasteringVoice raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
   let w_str_4 = sz_device_id.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(w_str_4)
-  @Win32Runtime.check_hresult(self.create_mastering_voice(@Win32Runtime.fixed_bytes_ptr(w_out_0), input_channels, input_sample_rate, flags, @Win32Runtime.wide_cstr_ptr_opt(w_str_4), p_effect_chain, stream_category))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IXAudio2MasteringVoice::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  @Win32Runtime.check_hresult(self.create_mastering_voice(w_out_0, input_channels, input_sample_rate, flags, @Win32Runtime.wide_cstr_ptr_opt(w_str_4), p_effect_chain, stream_category))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IXAudio2MasteringVoice::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1067,10 +1067,10 @@ pub fn IXAudio2MasteringVoice::get_channel_mask(self : IXAudio2MasteringVoice, p
 ///|
 /// Checked `HRESULT` wrapper for `IXAudio2MasteringVoice::GetChannelMask`.
 pub fn IXAudio2MasteringVoice::get_channel_mask_checked(self : IXAudio2MasteringVoice) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_channel_mask(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_channel_mask(w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|

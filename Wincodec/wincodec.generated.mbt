@@ -750,12 +750,12 @@ pub fn IWICBitmap::get_size(self : IWICBitmap, pui_width : UInt64, pui_height : 
 ///|
 /// Checked `HRESULT` wrapper for `IWICBitmap::GetSize`.
 pub fn IWICBitmap::get_size_checked(self : IWICBitmap) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  let w_out_1 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_size(@Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  (@Win32Runtime.read_u32_le_fixed(w_out_0, 0), @Win32Runtime.read_u32_le_fixed(w_out_1, 0))
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  let w_out_1 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_1)
+  @Win32Runtime.check_hresult(self.get_size(w_out_0, w_out_1))
+  (@Win32Runtime.com_out_slot_read_u32(w_out_0), @Win32Runtime.com_out_slot_read_u32(w_out_1))
 }
 
 ///|
@@ -779,12 +779,12 @@ pub fn IWICBitmap::get_resolution(self : IWICBitmap, p_dpi_x : UInt64, p_dpi_y :
 ///|
 /// Checked `HRESULT` wrapper for `IWICBitmap::GetResolution`.
 pub fn IWICBitmap::get_resolution_checked(self : IWICBitmap) -> (Double, Double) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  let w_out_1 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_resolution(@Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  (@Win32Runtime.read_f64_le_fixed(w_out_0, 0), @Win32Runtime.read_f64_le_fixed(w_out_1, 0))
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  let w_out_1 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_1)
+  @Win32Runtime.check_hresult(self.get_resolution(w_out_0, w_out_1))
+  (@Win32Runtime.com_out_slot_read_f64(w_out_0), @Win32Runtime.com_out_slot_read_f64(w_out_1))
 }
 
 ///|
@@ -826,10 +826,10 @@ pub fn IWICBitmap::lock(self : IWICBitmap, prc_lock : UInt64, flags : UInt32, pp
 pub fn IWICBitmap::lock_checked(self : IWICBitmap, prc_lock : WICRect, flags : UInt32) -> IWICBitmapLock raise @Win32Runtime.Win32Failure {
   let w_in_0 = prc_lock.to_bytes()
   defer @Win32Runtime.keep_alive(w_in_0)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.lock(@Win32Runtime.bytes_ptr(w_in_0), flags, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IWICBitmapLock::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.lock(@Win32Runtime.bytes_ptr(w_in_0), flags, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IWICBitmapLock::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1017,10 +1017,10 @@ pub fn IWICBitmapDecoder::query_capability(self : IWICBitmapDecoder, p_i_stream 
 ///|
 /// Checked `HRESULT` wrapper for `IWICBitmapDecoder::QueryCapability`.
 pub fn IWICBitmapDecoder::query_capability_checked(self : IWICBitmapDecoder, p_i_stream : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.query_capability(p_i_stream, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.query_capability(p_i_stream, w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -1062,10 +1062,10 @@ pub fn IWICBitmapDecoder::get_decoder_info(self : IWICBitmapDecoder, pp_i_decode
 ///|
 /// Checked `HRESULT` wrapper for `IWICBitmapDecoder::GetDecoderInfo`.
 pub fn IWICBitmapDecoder::get_decoder_info_checked(self : IWICBitmapDecoder) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_decoder_info(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_decoder_info(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1093,10 +1093,10 @@ pub fn IWICBitmapDecoder::get_metadata_query_reader(self : IWICBitmapDecoder, pp
 ///|
 /// Checked `HRESULT` wrapper for `IWICBitmapDecoder::GetMetadataQueryReader`.
 pub fn IWICBitmapDecoder::get_metadata_query_reader_checked(self : IWICBitmapDecoder) -> IWICMetadataQueryReader raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_metadata_query_reader(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IWICMetadataQueryReader::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_metadata_query_reader(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IWICMetadataQueryReader::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1110,10 +1110,10 @@ pub fn IWICBitmapDecoder::get_preview(self : IWICBitmapDecoder, pp_i_bitmap_sour
 ///|
 /// Checked `HRESULT` wrapper for `IWICBitmapDecoder::GetPreview`.
 pub fn IWICBitmapDecoder::get_preview_checked(self : IWICBitmapDecoder) -> IWICBitmapSource raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_preview(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IWICBitmapSource::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_preview(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IWICBitmapSource::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1127,10 +1127,10 @@ pub fn IWICBitmapDecoder::get_color_contexts(self : IWICBitmapDecoder, c_count :
 ///|
 /// Checked `HRESULT` wrapper for `IWICBitmapDecoder::GetColorContexts`.
 pub fn IWICBitmapDecoder::get_color_contexts_checked(self : IWICBitmapDecoder, c_count : UInt32, pp_i_color_contexts : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_color_contexts(c_count, pp_i_color_contexts, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_color_contexts(c_count, pp_i_color_contexts, w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -1144,10 +1144,10 @@ pub fn IWICBitmapDecoder::get_thumbnail(self : IWICBitmapDecoder, pp_i_thumbnail
 ///|
 /// Checked `HRESULT` wrapper for `IWICBitmapDecoder::GetThumbnail`.
 pub fn IWICBitmapDecoder::get_thumbnail_checked(self : IWICBitmapDecoder) -> IWICBitmapSource raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_thumbnail(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IWICBitmapSource::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_thumbnail(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IWICBitmapSource::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1161,10 +1161,10 @@ pub fn IWICBitmapDecoder::get_frame_count(self : IWICBitmapDecoder, p_count : UI
 ///|
 /// Checked `HRESULT` wrapper for `IWICBitmapDecoder::GetFrameCount`.
 pub fn IWICBitmapDecoder::get_frame_count_checked(self : IWICBitmapDecoder) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_frame_count(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_frame_count(w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -1178,10 +1178,10 @@ pub fn IWICBitmapDecoder::get_frame(self : IWICBitmapDecoder, index : UInt32, pp
 ///|
 /// Checked `HRESULT` wrapper for `IWICBitmapDecoder::GetFrame`.
 pub fn IWICBitmapDecoder::get_frame_checked(self : IWICBitmapDecoder, index : UInt32) -> IWICBitmapFrameDecode raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_frame(index, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IWICBitmapFrameDecode::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_frame(index, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IWICBitmapFrameDecode::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1369,10 +1369,10 @@ pub fn IWICBitmapEncoder::get_encoder_info(self : IWICBitmapEncoder, pp_i_encode
 ///|
 /// Checked `HRESULT` wrapper for `IWICBitmapEncoder::GetEncoderInfo`.
 pub fn IWICBitmapEncoder::get_encoder_info_checked(self : IWICBitmapEncoder) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_encoder_info(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_encoder_info(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1444,10 +1444,10 @@ pub fn IWICBitmapEncoder::create_new_frame(self : IWICBitmapEncoder, pp_i_frame_
 ///|
 /// Checked `HRESULT` wrapper for `IWICBitmapEncoder::CreateNewFrame`.
 pub fn IWICBitmapEncoder::create_new_frame_checked(self : IWICBitmapEncoder, pp_i_encoder_options : UInt64) -> IWICBitmapFrameEncode raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_new_frame(@Win32Runtime.fixed_bytes_ptr(w_out_0), pp_i_encoder_options))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IWICBitmapFrameEncode::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_new_frame(w_out_0, pp_i_encoder_options))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IWICBitmapFrameEncode::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1475,10 +1475,10 @@ pub fn IWICBitmapEncoder::get_metadata_query_writer(self : IWICBitmapEncoder, pp
 ///|
 /// Checked `HRESULT` wrapper for `IWICBitmapEncoder::GetMetadataQueryWriter`.
 pub fn IWICBitmapEncoder::get_metadata_query_writer_checked(self : IWICBitmapEncoder) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_metadata_query_writer(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_metadata_query_writer(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1642,12 +1642,12 @@ pub fn IWICBitmapFrameDecode::get_size(self : IWICBitmapFrameDecode, pui_width :
 ///|
 /// Checked `HRESULT` wrapper for `IWICBitmapFrameDecode::GetSize`.
 pub fn IWICBitmapFrameDecode::get_size_checked(self : IWICBitmapFrameDecode) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  let w_out_1 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_size(@Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  (@Win32Runtime.read_u32_le_fixed(w_out_0, 0), @Win32Runtime.read_u32_le_fixed(w_out_1, 0))
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  let w_out_1 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_1)
+  @Win32Runtime.check_hresult(self.get_size(w_out_0, w_out_1))
+  (@Win32Runtime.com_out_slot_read_u32(w_out_0), @Win32Runtime.com_out_slot_read_u32(w_out_1))
 }
 
 ///|
@@ -1671,12 +1671,12 @@ pub fn IWICBitmapFrameDecode::get_resolution(self : IWICBitmapFrameDecode, p_dpi
 ///|
 /// Checked `HRESULT` wrapper for `IWICBitmapFrameDecode::GetResolution`.
 pub fn IWICBitmapFrameDecode::get_resolution_checked(self : IWICBitmapFrameDecode) -> (Double, Double) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  let w_out_1 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_resolution(@Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  (@Win32Runtime.read_f64_le_fixed(w_out_0, 0), @Win32Runtime.read_f64_le_fixed(w_out_1, 0))
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  let w_out_1 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_1)
+  @Win32Runtime.check_hresult(self.get_resolution(w_out_0, w_out_1))
+  (@Win32Runtime.com_out_slot_read_f64(w_out_0), @Win32Runtime.com_out_slot_read_f64(w_out_1))
 }
 
 ///|
@@ -1716,10 +1716,10 @@ pub fn IWICBitmapFrameDecode::get_metadata_query_reader(self : IWICBitmapFrameDe
 ///|
 /// Checked `HRESULT` wrapper for `IWICBitmapFrameDecode::GetMetadataQueryReader`.
 pub fn IWICBitmapFrameDecode::get_metadata_query_reader_checked(self : IWICBitmapFrameDecode) -> IWICMetadataQueryReader raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_metadata_query_reader(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IWICMetadataQueryReader::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_metadata_query_reader(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IWICMetadataQueryReader::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1733,10 +1733,10 @@ pub fn IWICBitmapFrameDecode::get_color_contexts(self : IWICBitmapFrameDecode, c
 ///|
 /// Checked `HRESULT` wrapper for `IWICBitmapFrameDecode::GetColorContexts`.
 pub fn IWICBitmapFrameDecode::get_color_contexts_checked(self : IWICBitmapFrameDecode, c_count : UInt32, pp_i_color_contexts : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_color_contexts(c_count, pp_i_color_contexts, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_color_contexts(c_count, pp_i_color_contexts, w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -1750,10 +1750,10 @@ pub fn IWICBitmapFrameDecode::get_thumbnail(self : IWICBitmapFrameDecode, pp_i_t
 ///|
 /// Checked `HRESULT` wrapper for `IWICBitmapFrameDecode::GetThumbnail`.
 pub fn IWICBitmapFrameDecode::get_thumbnail_checked(self : IWICBitmapFrameDecode) -> IWICBitmapSource raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_thumbnail(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IWICBitmapSource::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_thumbnail(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IWICBitmapSource::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2057,10 +2057,10 @@ pub fn IWICBitmapFrameEncode::get_metadata_query_writer(self : IWICBitmapFrameEn
 ///|
 /// Checked `HRESULT` wrapper for `IWICBitmapFrameEncode::GetMetadataQueryWriter`.
 pub fn IWICBitmapFrameEncode::get_metadata_query_writer_checked(self : IWICBitmapFrameEncode) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_metadata_query_writer(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_metadata_query_writer(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2220,12 +2220,12 @@ pub fn IWICBitmapLock::get_size(self : IWICBitmapLock, pui_width : UInt64, pui_h
 ///|
 /// Checked `HRESULT` wrapper for `IWICBitmapLock::GetSize`.
 pub fn IWICBitmapLock::get_size_checked(self : IWICBitmapLock) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  let w_out_1 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_size(@Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  (@Win32Runtime.read_u32_le_fixed(w_out_0, 0), @Win32Runtime.read_u32_le_fixed(w_out_1, 0))
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  let w_out_1 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_1)
+  @Win32Runtime.check_hresult(self.get_size(w_out_0, w_out_1))
+  (@Win32Runtime.com_out_slot_read_u32(w_out_0), @Win32Runtime.com_out_slot_read_u32(w_out_1))
 }
 
 ///|
@@ -2239,10 +2239,10 @@ pub fn IWICBitmapLock::get_stride(self : IWICBitmapLock, pcb_stride : UInt64) ->
 ///|
 /// Checked `HRESULT` wrapper for `IWICBitmapLock::GetStride`.
 pub fn IWICBitmapLock::get_stride_checked(self : IWICBitmapLock) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_stride(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_stride(w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -2256,10 +2256,10 @@ pub fn IWICBitmapLock::get_data_pointer(self : IWICBitmapLock, pcb_buffer_size :
 ///|
 /// Checked `HRESULT` wrapper for `IWICBitmapLock::GetDataPointer`.
 pub fn IWICBitmapLock::get_data_pointer_checked(self : IWICBitmapLock, ppb_data : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_data_pointer(@Win32Runtime.fixed_bytes_ptr(w_out_0), ppb_data))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_data_pointer(w_out_0, ppb_data))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -2437,12 +2437,12 @@ pub fn IWICBitmapScaler::get_size(self : IWICBitmapScaler, pui_width : UInt64, p
 ///|
 /// Checked `HRESULT` wrapper for `IWICBitmapScaler::GetSize`.
 pub fn IWICBitmapScaler::get_size_checked(self : IWICBitmapScaler) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  let w_out_1 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_size(@Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  (@Win32Runtime.read_u32_le_fixed(w_out_0, 0), @Win32Runtime.read_u32_le_fixed(w_out_1, 0))
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  let w_out_1 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_1)
+  @Win32Runtime.check_hresult(self.get_size(w_out_0, w_out_1))
+  (@Win32Runtime.com_out_slot_read_u32(w_out_0), @Win32Runtime.com_out_slot_read_u32(w_out_1))
 }
 
 ///|
@@ -2466,12 +2466,12 @@ pub fn IWICBitmapScaler::get_resolution(self : IWICBitmapScaler, p_dpi_x : UInt6
 ///|
 /// Checked `HRESULT` wrapper for `IWICBitmapScaler::GetResolution`.
 pub fn IWICBitmapScaler::get_resolution_checked(self : IWICBitmapScaler) -> (Double, Double) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  let w_out_1 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_resolution(@Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  (@Win32Runtime.read_f64_le_fixed(w_out_0, 0), @Win32Runtime.read_f64_le_fixed(w_out_1, 0))
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  let w_out_1 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_1)
+  @Win32Runtime.check_hresult(self.get_resolution(w_out_0, w_out_1))
+  (@Win32Runtime.com_out_slot_read_f64(w_out_0), @Win32Runtime.com_out_slot_read_f64(w_out_1))
 }
 
 ///|
@@ -2672,12 +2672,12 @@ pub fn IWICBitmapSource::get_size(self : IWICBitmapSource, pui_width : UInt64, p
 ///|
 /// Checked `HRESULT` wrapper for `IWICBitmapSource::GetSize`.
 pub fn IWICBitmapSource::get_size_checked(self : IWICBitmapSource) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  let w_out_1 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_size(@Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  (@Win32Runtime.read_u32_le_fixed(w_out_0, 0), @Win32Runtime.read_u32_le_fixed(w_out_1, 0))
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  let w_out_1 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_1)
+  @Win32Runtime.check_hresult(self.get_size(w_out_0, w_out_1))
+  (@Win32Runtime.com_out_slot_read_u32(w_out_0), @Win32Runtime.com_out_slot_read_u32(w_out_1))
 }
 
 ///|
@@ -2705,12 +2705,12 @@ pub fn IWICBitmapSource::get_resolution(self : IWICBitmapSource, p_dpi_x : UInt6
 ///|
 /// Checked `HRESULT` wrapper for `IWICBitmapSource::GetResolution`.
 pub fn IWICBitmapSource::get_resolution_checked(self : IWICBitmapSource) -> (Double, Double) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  let w_out_1 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_resolution(@Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  (@Win32Runtime.read_f64_le_fixed(w_out_0, 0), @Win32Runtime.read_f64_le_fixed(w_out_1, 0))
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  let w_out_1 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_1)
+  @Win32Runtime.check_hresult(self.get_resolution(w_out_0, w_out_1))
+  (@Win32Runtime.com_out_slot_read_f64(w_out_0), @Win32Runtime.com_out_slot_read_f64(w_out_1))
 }
 
 ///|
@@ -2904,12 +2904,12 @@ pub fn IWICFormatConverter::get_size(self : IWICFormatConverter, pui_width : UIn
 ///|
 /// Checked `HRESULT` wrapper for `IWICFormatConverter::GetSize`.
 pub fn IWICFormatConverter::get_size_checked(self : IWICFormatConverter) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  let w_out_1 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_size(@Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  (@Win32Runtime.read_u32_le_fixed(w_out_0, 0), @Win32Runtime.read_u32_le_fixed(w_out_1, 0))
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  let w_out_1 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_1)
+  @Win32Runtime.check_hresult(self.get_size(w_out_0, w_out_1))
+  (@Win32Runtime.com_out_slot_read_u32(w_out_0), @Win32Runtime.com_out_slot_read_u32(w_out_1))
 }
 
 ///|
@@ -2933,12 +2933,12 @@ pub fn IWICFormatConverter::get_resolution(self : IWICFormatConverter, p_dpi_x :
 ///|
 /// Checked `HRESULT` wrapper for `IWICFormatConverter::GetResolution`.
 pub fn IWICFormatConverter::get_resolution_checked(self : IWICFormatConverter) -> (Double, Double) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  let w_out_1 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_resolution(@Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  (@Win32Runtime.read_f64_le_fixed(w_out_0, 0), @Win32Runtime.read_f64_le_fixed(w_out_1, 0))
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  let w_out_1 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_1)
+  @Win32Runtime.check_hresult(self.get_resolution(w_out_0, w_out_1))
+  (@Win32Runtime.com_out_slot_read_f64(w_out_0), @Win32Runtime.com_out_slot_read_f64(w_out_1))
 }
 
 ///|
@@ -2993,10 +2993,10 @@ pub fn IWICFormatConverter::can_convert(self : IWICFormatConverter, src_pixel_fo
 ///|
 /// Checked `HRESULT` wrapper for `IWICFormatConverter::CanConvert`.
 pub fn IWICFormatConverter::can_convert_checked(self : IWICFormatConverter, src_pixel_format : UInt64, dst_pixel_format : UInt64) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.can_convert(src_pixel_format, dst_pixel_format, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.can_convert(src_pixel_format, dst_pixel_format, w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -3158,10 +3158,10 @@ pub fn IWICImagingFactory::create_decoder_from_filename(self : IWICImagingFactor
 pub fn IWICImagingFactory::create_decoder_from_filename_checked(self : IWICImagingFactory, wz_filename : String, pguid_vendor : UInt64, dw_desired_access : UInt32, metadata_options : Int32) -> IWICBitmapDecoder raise @Win32Runtime.Win32Failure {
   let w_str_0 = @Win32Runtime.to_wide_cstr(wz_filename)
   defer @Win32Runtime.keep_alive(w_str_0)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_decoder_from_filename(@Win32Runtime.wide_cstr_ptr(w_str_0), pguid_vendor, dw_desired_access, metadata_options, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IWICBitmapDecoder::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_decoder_from_filename(@Win32Runtime.wide_cstr_ptr(w_str_0), pguid_vendor, dw_desired_access, metadata_options, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IWICBitmapDecoder::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3175,10 +3175,10 @@ pub fn IWICImagingFactory::create_decoder_from_stream(self : IWICImagingFactory,
 ///|
 /// Checked `HRESULT` wrapper for `IWICImagingFactory::CreateDecoderFromStream`.
 pub fn IWICImagingFactory::create_decoder_from_stream_checked(self : IWICImagingFactory, p_i_stream : UInt64, pguid_vendor : UInt64, metadata_options : Int32) -> IWICBitmapDecoder raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_decoder_from_stream(p_i_stream, pguid_vendor, metadata_options, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IWICBitmapDecoder::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_decoder_from_stream(p_i_stream, pguid_vendor, metadata_options, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IWICBitmapDecoder::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3192,10 +3192,10 @@ pub fn IWICImagingFactory::create_decoder_from_file_handle(self : IWICImagingFac
 ///|
 /// Checked `HRESULT` wrapper for `IWICImagingFactory::CreateDecoderFromFileHandle`.
 pub fn IWICImagingFactory::create_decoder_from_file_handle_checked(self : IWICImagingFactory, h_file : UInt64, pguid_vendor : UInt64, metadata_options : Int32) -> IWICBitmapDecoder raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_decoder_from_file_handle(h_file, pguid_vendor, metadata_options, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IWICBitmapDecoder::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_decoder_from_file_handle(h_file, pguid_vendor, metadata_options, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IWICBitmapDecoder::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3209,10 +3209,10 @@ pub fn IWICImagingFactory::create_component_info(self : IWICImagingFactory, clsi
 ///|
 /// Checked `HRESULT` wrapper for `IWICImagingFactory::CreateComponentInfo`.
 pub fn IWICImagingFactory::create_component_info_checked(self : IWICImagingFactory, clsid_component : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_component_info(clsid_component, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_component_info(clsid_component, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3226,10 +3226,10 @@ pub fn IWICImagingFactory::create_decoder(self : IWICImagingFactory, guid_contai
 ///|
 /// Checked `HRESULT` wrapper for `IWICImagingFactory::CreateDecoder`.
 pub fn IWICImagingFactory::create_decoder_checked(self : IWICImagingFactory, guid_container_format : UInt64, pguid_vendor : UInt64) -> IWICBitmapDecoder raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_decoder(guid_container_format, pguid_vendor, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IWICBitmapDecoder::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_decoder(guid_container_format, pguid_vendor, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IWICBitmapDecoder::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3243,10 +3243,10 @@ pub fn IWICImagingFactory::create_encoder(self : IWICImagingFactory, guid_contai
 ///|
 /// Checked `HRESULT` wrapper for `IWICImagingFactory::CreateEncoder`.
 pub fn IWICImagingFactory::create_encoder_checked(self : IWICImagingFactory, guid_container_format : UInt64, pguid_vendor : UInt64) -> IWICBitmapEncoder raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_encoder(guid_container_format, pguid_vendor, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IWICBitmapEncoder::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_encoder(guid_container_format, pguid_vendor, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IWICBitmapEncoder::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3260,10 +3260,10 @@ pub fn IWICImagingFactory::create_palette(self : IWICImagingFactory, pp_i_palett
 ///|
 /// Checked `HRESULT` wrapper for `IWICImagingFactory::CreatePalette`.
 pub fn IWICImagingFactory::create_palette_checked(self : IWICImagingFactory) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_palette(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_palette(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3277,10 +3277,10 @@ pub fn IWICImagingFactory::create_format_converter(self : IWICImagingFactory, pp
 ///|
 /// Checked `HRESULT` wrapper for `IWICImagingFactory::CreateFormatConverter`.
 pub fn IWICImagingFactory::create_format_converter_checked(self : IWICImagingFactory) -> IWICFormatConverter raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_format_converter(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IWICFormatConverter::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_format_converter(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IWICFormatConverter::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3294,10 +3294,10 @@ pub fn IWICImagingFactory::create_bitmap_scaler(self : IWICImagingFactory, pp_i_
 ///|
 /// Checked `HRESULT` wrapper for `IWICImagingFactory::CreateBitmapScaler`.
 pub fn IWICImagingFactory::create_bitmap_scaler_checked(self : IWICImagingFactory) -> IWICBitmapScaler raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_bitmap_scaler(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IWICBitmapScaler::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_bitmap_scaler(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IWICBitmapScaler::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3311,10 +3311,10 @@ pub fn IWICImagingFactory::create_bitmap_clipper(self : IWICImagingFactory, pp_i
 ///|
 /// Checked `HRESULT` wrapper for `IWICImagingFactory::CreateBitmapClipper`.
 pub fn IWICImagingFactory::create_bitmap_clipper_checked(self : IWICImagingFactory) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_bitmap_clipper(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_bitmap_clipper(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3328,10 +3328,10 @@ pub fn IWICImagingFactory::create_bitmap_flip_rotator(self : IWICImagingFactory,
 ///|
 /// Checked `HRESULT` wrapper for `IWICImagingFactory::CreateBitmapFlipRotator`.
 pub fn IWICImagingFactory::create_bitmap_flip_rotator_checked(self : IWICImagingFactory) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_bitmap_flip_rotator(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_bitmap_flip_rotator(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3345,10 +3345,10 @@ pub fn IWICImagingFactory::create_stream(self : IWICImagingFactory, pp_iwic_stre
 ///|
 /// Checked `HRESULT` wrapper for `IWICImagingFactory::CreateStream`.
 pub fn IWICImagingFactory::create_stream_checked(self : IWICImagingFactory) -> IWICStream raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_stream(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IWICStream::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_stream(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IWICStream::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3362,10 +3362,10 @@ pub fn IWICImagingFactory::create_color_context(self : IWICImagingFactory, pp_iw
 ///|
 /// Checked `HRESULT` wrapper for `IWICImagingFactory::CreateColorContext`.
 pub fn IWICImagingFactory::create_color_context_checked(self : IWICImagingFactory) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_color_context(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_color_context(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3379,10 +3379,10 @@ pub fn IWICImagingFactory::create_color_transformer(self : IWICImagingFactory, p
 ///|
 /// Checked `HRESULT` wrapper for `IWICImagingFactory::CreateColorTransformer`.
 pub fn IWICImagingFactory::create_color_transformer_checked(self : IWICImagingFactory) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_color_transformer(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_color_transformer(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3396,10 +3396,10 @@ pub fn IWICImagingFactory::create_bitmap(self : IWICImagingFactory, ui_width : U
 ///|
 /// Checked `HRESULT` wrapper for `IWICImagingFactory::CreateBitmap`.
 pub fn IWICImagingFactory::create_bitmap_checked(self : IWICImagingFactory, ui_width : UInt32, ui_height : UInt32, pixel_format : UInt64, option : Int32) -> IWICBitmap raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_bitmap(ui_width, ui_height, pixel_format, option, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IWICBitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_bitmap(ui_width, ui_height, pixel_format, option, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IWICBitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3414,10 +3414,10 @@ pub fn IWICImagingFactory::create_bitmap_from_source(self : IWICImagingFactory, 
 /// Checked `HRESULT` wrapper for `IWICImagingFactory::CreateBitmapFromSource`.
 pub fn IWICImagingFactory::create_bitmap_from_source_checked(self : IWICImagingFactory, p_i_bitmap_source : IWICBitmapSource, option : Int32) -> IWICBitmap raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(p_i_bitmap_source.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_bitmap_from_source(p_i_bitmap_source.raw_ptr(), option, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IWICBitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_bitmap_from_source(p_i_bitmap_source.raw_ptr(), option, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IWICBitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3432,10 +3432,10 @@ pub fn IWICImagingFactory::create_bitmap_from_source_rect(self : IWICImagingFact
 /// Checked `HRESULT` wrapper for `IWICImagingFactory::CreateBitmapFromSourceRect`.
 pub fn IWICImagingFactory::create_bitmap_from_source_rect_checked(self : IWICImagingFactory, p_i_bitmap_source : IWICBitmapSource, x : UInt32, y : UInt32, width : UInt32, height : UInt32) -> IWICBitmap raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(p_i_bitmap_source.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_bitmap_from_source_rect(p_i_bitmap_source.raw_ptr(), x, y, width, height, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IWICBitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_bitmap_from_source_rect(p_i_bitmap_source.raw_ptr(), x, y, width, height, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IWICBitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3449,10 +3449,10 @@ pub fn IWICImagingFactory::create_bitmap_from_memory(self : IWICImagingFactory, 
 ///|
 /// Checked `HRESULT` wrapper for `IWICImagingFactory::CreateBitmapFromMemory`.
 pub fn IWICImagingFactory::create_bitmap_from_memory_checked(self : IWICImagingFactory, ui_width : UInt32, ui_height : UInt32, pixel_format : UInt64, cb_stride : UInt32, cb_buffer_size : UInt32, pb_buffer : UInt64) -> IWICBitmap raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_bitmap_from_memory(ui_width, ui_height, pixel_format, cb_stride, cb_buffer_size, pb_buffer, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IWICBitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_bitmap_from_memory(ui_width, ui_height, pixel_format, cb_stride, cb_buffer_size, pb_buffer, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IWICBitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3466,10 +3466,10 @@ pub fn IWICImagingFactory::create_bitmap_from_hbitmap(self : IWICImagingFactory,
 ///|
 /// Checked `HRESULT` wrapper for `IWICImagingFactory::CreateBitmapFromHBITMAP`.
 pub fn IWICImagingFactory::create_bitmap_from_hbitmap_checked(self : IWICImagingFactory, h_bitmap : UInt64, h_palette : UInt64, options : Int32) -> IWICBitmap raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_bitmap_from_hbitmap(h_bitmap, h_palette, options, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IWICBitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_bitmap_from_hbitmap(h_bitmap, h_palette, options, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IWICBitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3483,10 +3483,10 @@ pub fn IWICImagingFactory::create_bitmap_from_hicon(self : IWICImagingFactory, h
 ///|
 /// Checked `HRESULT` wrapper for `IWICImagingFactory::CreateBitmapFromHICON`.
 pub fn IWICImagingFactory::create_bitmap_from_hicon_checked(self : IWICImagingFactory, h_icon : UInt64) -> IWICBitmap raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_bitmap_from_hicon(h_icon, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IWICBitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_bitmap_from_hicon(h_icon, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IWICBitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3500,10 +3500,10 @@ pub fn IWICImagingFactory::create_component_enumerator(self : IWICImagingFactory
 ///|
 /// Checked `HRESULT` wrapper for `IWICImagingFactory::CreateComponentEnumerator`.
 pub fn IWICImagingFactory::create_component_enumerator_checked(self : IWICImagingFactory, component_types : UInt32, options : UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_component_enumerator(component_types, options, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_component_enumerator(component_types, options, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3518,10 +3518,10 @@ pub fn IWICImagingFactory::create_fast_metadata_encoder_from_decoder(self : IWIC
 /// Checked `HRESULT` wrapper for `IWICImagingFactory::CreateFastMetadataEncoderFromDecoder`.
 pub fn IWICImagingFactory::create_fast_metadata_encoder_from_decoder_checked(self : IWICImagingFactory, p_i_decoder : IWICBitmapDecoder) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(p_i_decoder.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_fast_metadata_encoder_from_decoder(p_i_decoder.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_fast_metadata_encoder_from_decoder(p_i_decoder.raw_ptr(), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3536,10 +3536,10 @@ pub fn IWICImagingFactory::create_fast_metadata_encoder_from_frame_decode(self :
 /// Checked `HRESULT` wrapper for `IWICImagingFactory::CreateFastMetadataEncoderFromFrameDecode`.
 pub fn IWICImagingFactory::create_fast_metadata_encoder_from_frame_decode_checked(self : IWICImagingFactory, p_i_frame_decoder : IWICBitmapFrameDecode) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(p_i_frame_decoder.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_fast_metadata_encoder_from_frame_decode(p_i_frame_decoder.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_fast_metadata_encoder_from_frame_decode(p_i_frame_decoder.raw_ptr(), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3553,10 +3553,10 @@ pub fn IWICImagingFactory::create_query_writer(self : IWICImagingFactory, guid_m
 ///|
 /// Checked `HRESULT` wrapper for `IWICImagingFactory::CreateQueryWriter`.
 pub fn IWICImagingFactory::create_query_writer_checked(self : IWICImagingFactory, guid_metadata_format : UInt64, pguid_vendor : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_query_writer(guid_metadata_format, pguid_vendor, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_query_writer(guid_metadata_format, pguid_vendor, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3571,10 +3571,10 @@ pub fn IWICImagingFactory::create_query_writer_from_reader(self : IWICImagingFac
 /// Checked `HRESULT` wrapper for `IWICImagingFactory::CreateQueryWriterFromReader`.
 pub fn IWICImagingFactory::create_query_writer_from_reader_checked(self : IWICImagingFactory, p_i_query_reader : IWICMetadataQueryReader, pguid_vendor : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(p_i_query_reader.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_query_writer_from_reader(p_i_query_reader.raw_ptr(), pguid_vendor, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_query_writer_from_reader(p_i_query_reader.raw_ptr(), pguid_vendor, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3740,10 +3740,10 @@ pub fn IWICImagingFactory2::create_decoder_from_filename(self : IWICImagingFacto
 pub fn IWICImagingFactory2::create_decoder_from_filename_checked(self : IWICImagingFactory2, wz_filename : String, pguid_vendor : UInt64, dw_desired_access : UInt32, metadata_options : Int32) -> IWICBitmapDecoder raise @Win32Runtime.Win32Failure {
   let w_str_0 = @Win32Runtime.to_wide_cstr(wz_filename)
   defer @Win32Runtime.keep_alive(w_str_0)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_decoder_from_filename(@Win32Runtime.wide_cstr_ptr(w_str_0), pguid_vendor, dw_desired_access, metadata_options, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IWICBitmapDecoder::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_decoder_from_filename(@Win32Runtime.wide_cstr_ptr(w_str_0), pguid_vendor, dw_desired_access, metadata_options, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IWICBitmapDecoder::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3755,10 +3755,10 @@ pub fn IWICImagingFactory2::create_decoder_from_stream(self : IWICImagingFactory
 ///|
 /// Checked `HRESULT` wrapper for `IWICImagingFactory2::CreateDecoderFromStream`.
 pub fn IWICImagingFactory2::create_decoder_from_stream_checked(self : IWICImagingFactory2, p_i_stream : UInt64, pguid_vendor : UInt64, metadata_options : Int32) -> IWICBitmapDecoder raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_decoder_from_stream(p_i_stream, pguid_vendor, metadata_options, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IWICBitmapDecoder::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_decoder_from_stream(p_i_stream, pguid_vendor, metadata_options, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IWICBitmapDecoder::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3770,10 +3770,10 @@ pub fn IWICImagingFactory2::create_decoder_from_file_handle(self : IWICImagingFa
 ///|
 /// Checked `HRESULT` wrapper for `IWICImagingFactory2::CreateDecoderFromFileHandle`.
 pub fn IWICImagingFactory2::create_decoder_from_file_handle_checked(self : IWICImagingFactory2, h_file : UInt64, pguid_vendor : UInt64, metadata_options : Int32) -> IWICBitmapDecoder raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_decoder_from_file_handle(h_file, pguid_vendor, metadata_options, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IWICBitmapDecoder::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_decoder_from_file_handle(h_file, pguid_vendor, metadata_options, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IWICBitmapDecoder::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3785,10 +3785,10 @@ pub fn IWICImagingFactory2::create_component_info(self : IWICImagingFactory2, cl
 ///|
 /// Checked `HRESULT` wrapper for `IWICImagingFactory2::CreateComponentInfo`.
 pub fn IWICImagingFactory2::create_component_info_checked(self : IWICImagingFactory2, clsid_component : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_component_info(clsid_component, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_component_info(clsid_component, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3800,10 +3800,10 @@ pub fn IWICImagingFactory2::create_decoder(self : IWICImagingFactory2, guid_cont
 ///|
 /// Checked `HRESULT` wrapper for `IWICImagingFactory2::CreateDecoder`.
 pub fn IWICImagingFactory2::create_decoder_checked(self : IWICImagingFactory2, guid_container_format : UInt64, pguid_vendor : UInt64) -> IWICBitmapDecoder raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_decoder(guid_container_format, pguid_vendor, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IWICBitmapDecoder::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_decoder(guid_container_format, pguid_vendor, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IWICBitmapDecoder::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3815,10 +3815,10 @@ pub fn IWICImagingFactory2::create_encoder(self : IWICImagingFactory2, guid_cont
 ///|
 /// Checked `HRESULT` wrapper for `IWICImagingFactory2::CreateEncoder`.
 pub fn IWICImagingFactory2::create_encoder_checked(self : IWICImagingFactory2, guid_container_format : UInt64, pguid_vendor : UInt64) -> IWICBitmapEncoder raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_encoder(guid_container_format, pguid_vendor, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IWICBitmapEncoder::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_encoder(guid_container_format, pguid_vendor, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IWICBitmapEncoder::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3830,10 +3830,10 @@ pub fn IWICImagingFactory2::create_palette(self : IWICImagingFactory2, pp_i_pale
 ///|
 /// Checked `HRESULT` wrapper for `IWICImagingFactory2::CreatePalette`.
 pub fn IWICImagingFactory2::create_palette_checked(self : IWICImagingFactory2) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_palette(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_palette(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3845,10 +3845,10 @@ pub fn IWICImagingFactory2::create_format_converter(self : IWICImagingFactory2, 
 ///|
 /// Checked `HRESULT` wrapper for `IWICImagingFactory2::CreateFormatConverter`.
 pub fn IWICImagingFactory2::create_format_converter_checked(self : IWICImagingFactory2) -> IWICFormatConverter raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_format_converter(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IWICFormatConverter::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_format_converter(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IWICFormatConverter::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3860,10 +3860,10 @@ pub fn IWICImagingFactory2::create_bitmap_scaler(self : IWICImagingFactory2, pp_
 ///|
 /// Checked `HRESULT` wrapper for `IWICImagingFactory2::CreateBitmapScaler`.
 pub fn IWICImagingFactory2::create_bitmap_scaler_checked(self : IWICImagingFactory2) -> IWICBitmapScaler raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_bitmap_scaler(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IWICBitmapScaler::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_bitmap_scaler(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IWICBitmapScaler::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3875,10 +3875,10 @@ pub fn IWICImagingFactory2::create_bitmap_clipper(self : IWICImagingFactory2, pp
 ///|
 /// Checked `HRESULT` wrapper for `IWICImagingFactory2::CreateBitmapClipper`.
 pub fn IWICImagingFactory2::create_bitmap_clipper_checked(self : IWICImagingFactory2) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_bitmap_clipper(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_bitmap_clipper(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3890,10 +3890,10 @@ pub fn IWICImagingFactory2::create_bitmap_flip_rotator(self : IWICImagingFactory
 ///|
 /// Checked `HRESULT` wrapper for `IWICImagingFactory2::CreateBitmapFlipRotator`.
 pub fn IWICImagingFactory2::create_bitmap_flip_rotator_checked(self : IWICImagingFactory2) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_bitmap_flip_rotator(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_bitmap_flip_rotator(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3905,10 +3905,10 @@ pub fn IWICImagingFactory2::create_stream(self : IWICImagingFactory2, pp_iwic_st
 ///|
 /// Checked `HRESULT` wrapper for `IWICImagingFactory2::CreateStream`.
 pub fn IWICImagingFactory2::create_stream_checked(self : IWICImagingFactory2) -> IWICStream raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_stream(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IWICStream::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_stream(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IWICStream::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3920,10 +3920,10 @@ pub fn IWICImagingFactory2::create_color_context(self : IWICImagingFactory2, pp_
 ///|
 /// Checked `HRESULT` wrapper for `IWICImagingFactory2::CreateColorContext`.
 pub fn IWICImagingFactory2::create_color_context_checked(self : IWICImagingFactory2) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_color_context(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_color_context(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3935,10 +3935,10 @@ pub fn IWICImagingFactory2::create_color_transformer(self : IWICImagingFactory2,
 ///|
 /// Checked `HRESULT` wrapper for `IWICImagingFactory2::CreateColorTransformer`.
 pub fn IWICImagingFactory2::create_color_transformer_checked(self : IWICImagingFactory2) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_color_transformer(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_color_transformer(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3950,10 +3950,10 @@ pub fn IWICImagingFactory2::create_bitmap(self : IWICImagingFactory2, ui_width :
 ///|
 /// Checked `HRESULT` wrapper for `IWICImagingFactory2::CreateBitmap`.
 pub fn IWICImagingFactory2::create_bitmap_checked(self : IWICImagingFactory2, ui_width : UInt32, ui_height : UInt32, pixel_format : UInt64, option : Int32) -> IWICBitmap raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_bitmap(ui_width, ui_height, pixel_format, option, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IWICBitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_bitmap(ui_width, ui_height, pixel_format, option, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IWICBitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3966,10 +3966,10 @@ pub fn IWICImagingFactory2::create_bitmap_from_source(self : IWICImagingFactory2
 /// Checked `HRESULT` wrapper for `IWICImagingFactory2::CreateBitmapFromSource`.
 pub fn IWICImagingFactory2::create_bitmap_from_source_checked(self : IWICImagingFactory2, p_i_bitmap_source : IWICBitmapSource, option : Int32) -> IWICBitmap raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(p_i_bitmap_source.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_bitmap_from_source(p_i_bitmap_source.raw_ptr(), option, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IWICBitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_bitmap_from_source(p_i_bitmap_source.raw_ptr(), option, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IWICBitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3982,10 +3982,10 @@ pub fn IWICImagingFactory2::create_bitmap_from_source_rect(self : IWICImagingFac
 /// Checked `HRESULT` wrapper for `IWICImagingFactory2::CreateBitmapFromSourceRect`.
 pub fn IWICImagingFactory2::create_bitmap_from_source_rect_checked(self : IWICImagingFactory2, p_i_bitmap_source : IWICBitmapSource, x : UInt32, y : UInt32, width : UInt32, height : UInt32) -> IWICBitmap raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(p_i_bitmap_source.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_bitmap_from_source_rect(p_i_bitmap_source.raw_ptr(), x, y, width, height, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IWICBitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_bitmap_from_source_rect(p_i_bitmap_source.raw_ptr(), x, y, width, height, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IWICBitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3997,10 +3997,10 @@ pub fn IWICImagingFactory2::create_bitmap_from_memory(self : IWICImagingFactory2
 ///|
 /// Checked `HRESULT` wrapper for `IWICImagingFactory2::CreateBitmapFromMemory`.
 pub fn IWICImagingFactory2::create_bitmap_from_memory_checked(self : IWICImagingFactory2, ui_width : UInt32, ui_height : UInt32, pixel_format : UInt64, cb_stride : UInt32, cb_buffer_size : UInt32, pb_buffer : UInt64) -> IWICBitmap raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_bitmap_from_memory(ui_width, ui_height, pixel_format, cb_stride, cb_buffer_size, pb_buffer, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IWICBitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_bitmap_from_memory(ui_width, ui_height, pixel_format, cb_stride, cb_buffer_size, pb_buffer, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IWICBitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4012,10 +4012,10 @@ pub fn IWICImagingFactory2::create_bitmap_from_hbitmap(self : IWICImagingFactory
 ///|
 /// Checked `HRESULT` wrapper for `IWICImagingFactory2::CreateBitmapFromHBITMAP`.
 pub fn IWICImagingFactory2::create_bitmap_from_hbitmap_checked(self : IWICImagingFactory2, h_bitmap : UInt64, h_palette : UInt64, options : Int32) -> IWICBitmap raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_bitmap_from_hbitmap(h_bitmap, h_palette, options, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IWICBitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_bitmap_from_hbitmap(h_bitmap, h_palette, options, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IWICBitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4027,10 +4027,10 @@ pub fn IWICImagingFactory2::create_bitmap_from_hicon(self : IWICImagingFactory2,
 ///|
 /// Checked `HRESULT` wrapper for `IWICImagingFactory2::CreateBitmapFromHICON`.
 pub fn IWICImagingFactory2::create_bitmap_from_hicon_checked(self : IWICImagingFactory2, h_icon : UInt64) -> IWICBitmap raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_bitmap_from_hicon(h_icon, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IWICBitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_bitmap_from_hicon(h_icon, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IWICBitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4042,10 +4042,10 @@ pub fn IWICImagingFactory2::create_component_enumerator(self : IWICImagingFactor
 ///|
 /// Checked `HRESULT` wrapper for `IWICImagingFactory2::CreateComponentEnumerator`.
 pub fn IWICImagingFactory2::create_component_enumerator_checked(self : IWICImagingFactory2, component_types : UInt32, options : UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_component_enumerator(component_types, options, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_component_enumerator(component_types, options, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4058,10 +4058,10 @@ pub fn IWICImagingFactory2::create_fast_metadata_encoder_from_decoder(self : IWI
 /// Checked `HRESULT` wrapper for `IWICImagingFactory2::CreateFastMetadataEncoderFromDecoder`.
 pub fn IWICImagingFactory2::create_fast_metadata_encoder_from_decoder_checked(self : IWICImagingFactory2, p_i_decoder : IWICBitmapDecoder) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(p_i_decoder.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_fast_metadata_encoder_from_decoder(p_i_decoder.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_fast_metadata_encoder_from_decoder(p_i_decoder.raw_ptr(), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4074,10 +4074,10 @@ pub fn IWICImagingFactory2::create_fast_metadata_encoder_from_frame_decode(self 
 /// Checked `HRESULT` wrapper for `IWICImagingFactory2::CreateFastMetadataEncoderFromFrameDecode`.
 pub fn IWICImagingFactory2::create_fast_metadata_encoder_from_frame_decode_checked(self : IWICImagingFactory2, p_i_frame_decoder : IWICBitmapFrameDecode) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(p_i_frame_decoder.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_fast_metadata_encoder_from_frame_decode(p_i_frame_decoder.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_fast_metadata_encoder_from_frame_decode(p_i_frame_decoder.raw_ptr(), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4089,10 +4089,10 @@ pub fn IWICImagingFactory2::create_query_writer(self : IWICImagingFactory2, guid
 ///|
 /// Checked `HRESULT` wrapper for `IWICImagingFactory2::CreateQueryWriter`.
 pub fn IWICImagingFactory2::create_query_writer_checked(self : IWICImagingFactory2, guid_metadata_format : UInt64, pguid_vendor : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_query_writer(guid_metadata_format, pguid_vendor, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_query_writer(guid_metadata_format, pguid_vendor, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4105,10 +4105,10 @@ pub fn IWICImagingFactory2::create_query_writer_from_reader(self : IWICImagingFa
 /// Checked `HRESULT` wrapper for `IWICImagingFactory2::CreateQueryWriterFromReader`.
 pub fn IWICImagingFactory2::create_query_writer_from_reader_checked(self : IWICImagingFactory2, p_i_query_reader : IWICMetadataQueryReader, pguid_vendor : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(p_i_query_reader.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_query_writer_from_reader(p_i_query_reader.raw_ptr(), pguid_vendor, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_query_writer_from_reader(p_i_query_reader.raw_ptr(), pguid_vendor, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4122,10 +4122,10 @@ pub fn IWICImagingFactory2::create_image_encoder(self : IWICImagingFactory2, p_d
 ///|
 /// Checked `HRESULT` wrapper for `IWICImagingFactory2::CreateImageEncoder`.
 pub fn IWICImagingFactory2::create_image_encoder_checked(self : IWICImagingFactory2, p_d2d_device : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_image_encoder(p_d2d_device, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_image_encoder(p_d2d_device, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4299,10 +4299,10 @@ pub fn IWICMetadataQueryReader::get_location(self : IWICMetadataQueryReader, cch
 ///|
 /// Checked `HRESULT` wrapper for `IWICMetadataQueryReader::GetLocation`.
 pub fn IWICMetadataQueryReader::get_location_checked(self : IWICMetadataQueryReader, cch_max_length : UInt32, wz_namespace : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_location(cch_max_length, wz_namespace, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_location(cch_max_length, wz_namespace, w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -4332,10 +4332,10 @@ pub fn IWICMetadataQueryReader::get_enumerator(self : IWICMetadataQueryReader, p
 ///|
 /// Checked `HRESULT` wrapper for `IWICMetadataQueryReader::GetEnumerator`.
 pub fn IWICMetadataQueryReader::get_enumerator_checked(self : IWICMetadataQueryReader) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_enumerator(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_enumerator(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4613,10 +4613,10 @@ pub fn IWICStream::clone(self : IWICStream, ppstm : UInt64) -> Int32 {
 ///|
 /// Checked `HRESULT` wrapper for `IWICStream::Clone`.
 pub fn IWICStream::clone_checked(self : IWICStream) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.clone(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.clone(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|

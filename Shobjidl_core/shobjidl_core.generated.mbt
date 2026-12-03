@@ -671,10 +671,10 @@ pub fn IFileDialog::get_file_type_index(self : IFileDialog, pi_file_type : UInt6
 ///|
 /// Checked `HRESULT` wrapper for `IFileDialog::GetFileTypeIndex`.
 pub fn IFileDialog::get_file_type_index_checked(self : IFileDialog) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_file_type_index(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_file_type_index(w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -688,10 +688,10 @@ pub fn IFileDialog::advise(self : IFileDialog, pfde : UInt64, pdw_cookie : UInt6
 ///|
 /// Checked `HRESULT` wrapper for `IFileDialog::Advise`.
 pub fn IFileDialog::advise_checked(self : IFileDialog, pfde : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.advise(pfde, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.advise(pfde, w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -733,10 +733,10 @@ pub fn IFileDialog::get_options(self : IFileDialog, pfos : UInt64) -> Int32 {
 ///|
 /// Checked `HRESULT` wrapper for `IFileDialog::GetOptions`.
 pub fn IFileDialog::get_options_checked(self : IFileDialog) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_options(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_options(w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -780,10 +780,10 @@ pub fn IFileDialog::get_folder(self : IFileDialog, ppsi : UInt64) -> Int32 {
 ///|
 /// Checked `HRESULT` wrapper for `IFileDialog::GetFolder`.
 pub fn IFileDialog::get_folder_checked(self : IFileDialog) -> IShellItem raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_folder(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IShellItem::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_folder(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IShellItem::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -797,10 +797,10 @@ pub fn IFileDialog::get_current_selection(self : IFileDialog, ppsi : UInt64) -> 
 ///|
 /// Checked `HRESULT` wrapper for `IFileDialog::GetCurrentSelection`.
 pub fn IFileDialog::get_current_selection_checked(self : IFileDialog) -> IShellItem raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_current_selection(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IShellItem::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_current_selection(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IShellItem::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -892,10 +892,10 @@ pub fn IFileDialog::get_result(self : IFileDialog, ppsi : UInt64) -> Int32 {
 ///|
 /// Checked `HRESULT` wrapper for `IFileDialog::GetResult`.
 pub fn IFileDialog::get_result_checked(self : IFileDialog) -> IShellItem raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_result(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IShellItem::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_result(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IShellItem::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1182,10 +1182,10 @@ pub fn IFileOpenDialog::get_file_type_index(self : IFileOpenDialog, pi_file_type
 ///|
 /// Checked `HRESULT` wrapper for `IFileOpenDialog::GetFileTypeIndex`.
 pub fn IFileOpenDialog::get_file_type_index_checked(self : IFileOpenDialog) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_file_type_index(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_file_type_index(w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -1197,10 +1197,10 @@ pub fn IFileOpenDialog::advise(self : IFileOpenDialog, pfde : UInt64, pdw_cookie
 ///|
 /// Checked `HRESULT` wrapper for `IFileOpenDialog::Advise`.
 pub fn IFileOpenDialog::advise_checked(self : IFileOpenDialog, pfde : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.advise(pfde, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.advise(pfde, w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -1236,10 +1236,10 @@ pub fn IFileOpenDialog::get_options(self : IFileOpenDialog, pfos : UInt64) -> In
 ///|
 /// Checked `HRESULT` wrapper for `IFileOpenDialog::GetOptions`.
 pub fn IFileOpenDialog::get_options_checked(self : IFileOpenDialog) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_options(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_options(w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -1277,10 +1277,10 @@ pub fn IFileOpenDialog::get_folder(self : IFileOpenDialog, ppsi : UInt64) -> Int
 ///|
 /// Checked `HRESULT` wrapper for `IFileOpenDialog::GetFolder`.
 pub fn IFileOpenDialog::get_folder_checked(self : IFileOpenDialog) -> IShellItem raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_folder(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IShellItem::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_folder(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IShellItem::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1292,10 +1292,10 @@ pub fn IFileOpenDialog::get_current_selection(self : IFileOpenDialog, ppsi : UIn
 ///|
 /// Checked `HRESULT` wrapper for `IFileOpenDialog::GetCurrentSelection`.
 pub fn IFileOpenDialog::get_current_selection_checked(self : IFileOpenDialog) -> IShellItem raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_current_selection(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IShellItem::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_current_selection(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IShellItem::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1375,10 +1375,10 @@ pub fn IFileOpenDialog::get_result(self : IFileOpenDialog, ppsi : UInt64) -> Int
 ///|
 /// Checked `HRESULT` wrapper for `IFileOpenDialog::GetResult`.
 pub fn IFileOpenDialog::get_result_checked(self : IFileOpenDialog) -> IShellItem raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_result(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IShellItem::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_result(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IShellItem::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1467,10 +1467,10 @@ pub fn IFileOpenDialog::get_results(self : IFileOpenDialog, ppenum : UInt64) -> 
 ///|
 /// Checked `HRESULT` wrapper for `IFileOpenDialog::GetResults`.
 pub fn IFileOpenDialog::get_results_checked(self : IFileOpenDialog) -> IShellItemArray raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_results(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IShellItemArray::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_results(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IShellItemArray::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1484,10 +1484,10 @@ pub fn IFileOpenDialog::get_selected_items(self : IFileOpenDialog, ppsai : UInt6
 ///|
 /// Checked `HRESULT` wrapper for `IFileOpenDialog::GetSelectedItems`.
 pub fn IFileOpenDialog::get_selected_items_checked(self : IFileOpenDialog) -> IShellItemArray raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_selected_items(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IShellItemArray::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_selected_items(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IShellItemArray::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1647,10 +1647,10 @@ pub fn IFileOperation::advise(self : IFileOperation, pfops : UInt64, pdw_cookie 
 ///|
 /// Checked `HRESULT` wrapper for `IFileOperation::Advise`.
 pub fn IFileOperation::advise_checked(self : IFileOperation, pfops : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.advise(pfops, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.advise(pfops, w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -1940,10 +1940,10 @@ pub fn IFileOperation::get_any_operations_aborted(self : IFileOperation, pf_any_
 ///|
 /// Checked `HRESULT` wrapper for `IFileOperation::GetAnyOperationsAborted`.
 pub fn IFileOperation::get_any_operations_aborted_checked(self : IFileOperation) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_any_operations_aborted(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_any_operations_aborted(w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -2143,10 +2143,10 @@ pub fn IFileSaveDialog::get_file_type_index(self : IFileSaveDialog, pi_file_type
 ///|
 /// Checked `HRESULT` wrapper for `IFileSaveDialog::GetFileTypeIndex`.
 pub fn IFileSaveDialog::get_file_type_index_checked(self : IFileSaveDialog) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_file_type_index(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_file_type_index(w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -2158,10 +2158,10 @@ pub fn IFileSaveDialog::advise(self : IFileSaveDialog, pfde : UInt64, pdw_cookie
 ///|
 /// Checked `HRESULT` wrapper for `IFileSaveDialog::Advise`.
 pub fn IFileSaveDialog::advise_checked(self : IFileSaveDialog, pfde : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.advise(pfde, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.advise(pfde, w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -2197,10 +2197,10 @@ pub fn IFileSaveDialog::get_options(self : IFileSaveDialog, pfos : UInt64) -> In
 ///|
 /// Checked `HRESULT` wrapper for `IFileSaveDialog::GetOptions`.
 pub fn IFileSaveDialog::get_options_checked(self : IFileSaveDialog) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_options(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_options(w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -2238,10 +2238,10 @@ pub fn IFileSaveDialog::get_folder(self : IFileSaveDialog, ppsi : UInt64) -> Int
 ///|
 /// Checked `HRESULT` wrapper for `IFileSaveDialog::GetFolder`.
 pub fn IFileSaveDialog::get_folder_checked(self : IFileSaveDialog) -> IShellItem raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_folder(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IShellItem::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_folder(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IShellItem::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2253,10 +2253,10 @@ pub fn IFileSaveDialog::get_current_selection(self : IFileSaveDialog, ppsi : UIn
 ///|
 /// Checked `HRESULT` wrapper for `IFileSaveDialog::GetCurrentSelection`.
 pub fn IFileSaveDialog::get_current_selection_checked(self : IFileSaveDialog) -> IShellItem raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_current_selection(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IShellItem::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_current_selection(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IShellItem::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2336,10 +2336,10 @@ pub fn IFileSaveDialog::get_result(self : IFileSaveDialog, ppsi : UInt64) -> Int
 ///|
 /// Checked `HRESULT` wrapper for `IFileSaveDialog::GetResult`.
 pub fn IFileSaveDialog::get_result_checked(self : IFileSaveDialog) -> IShellItem raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_result(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IShellItem::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_result(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IShellItem::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2471,10 +2471,10 @@ pub fn IFileSaveDialog::get_properties(self : IFileSaveDialog, pp_store : UInt64
 ///|
 /// Checked `HRESULT` wrapper for `IFileSaveDialog::GetProperties`.
 pub fn IFileSaveDialog::get_properties_checked(self : IFileSaveDialog) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_properties(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_properties(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2809,10 +2809,10 @@ pub fn IShellItem::bind_to_handler(self : IShellItem, pbc : UInt64, bhid : UInt6
 ///|
 /// Checked `HRESULT` wrapper for `IShellItem::BindToHandler`.
 pub fn IShellItem::bind_to_handler_checked(self : IShellItem, pbc : UInt64, bhid : UInt64, riid : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.bind_to_handler(pbc, bhid, riid, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.bind_to_handler(pbc, bhid, riid, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2826,10 +2826,10 @@ pub fn IShellItem::get_parent(self : IShellItem, ppsi : UInt64) -> Int32 {
 ///|
 /// Checked `HRESULT` wrapper for `IShellItem::GetParent`.
 pub fn IShellItem::get_parent_checked(self : IShellItem) -> IShellItem raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_parent(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IShellItem::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_parent(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IShellItem::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2857,10 +2857,10 @@ pub fn IShellItem::get_attributes(self : IShellItem, sfgao_mask : UInt32, psfgao
 ///|
 /// Checked `HRESULT` wrapper for `IShellItem::GetAttributes`.
 pub fn IShellItem::get_attributes_checked(self : IShellItem, sfgao_mask : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_attributes(sfgao_mask, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_attributes(sfgao_mask, w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -2875,10 +2875,10 @@ pub fn IShellItem::compare(self : IShellItem, psi : UInt64, hint : UInt32, pi_or
 /// Checked `HRESULT` wrapper for `IShellItem::Compare`.
 pub fn IShellItem::compare_checked(self : IShellItem, psi : IShellItem, hint : UInt32) -> Int32 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(psi.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.compare(psi.raw_ptr(), hint, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.compare(psi.raw_ptr(), hint, w_out_0))
+  @Win32Runtime.com_out_slot_read_i32(w_out_0)
 }
 
 ///|
@@ -3042,10 +3042,10 @@ pub fn IShellItem2::bind_to_handler(self : IShellItem2, pbc : UInt64, bhid : UIn
 ///|
 /// Checked `HRESULT` wrapper for `IShellItem2::BindToHandler`.
 pub fn IShellItem2::bind_to_handler_checked(self : IShellItem2, pbc : UInt64, bhid : UInt64, riid : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.bind_to_handler(pbc, bhid, riid, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.bind_to_handler(pbc, bhid, riid, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3057,10 +3057,10 @@ pub fn IShellItem2::get_parent(self : IShellItem2, ppsi : UInt64) -> Int32 {
 ///|
 /// Checked `HRESULT` wrapper for `IShellItem2::GetParent`.
 pub fn IShellItem2::get_parent_checked(self : IShellItem2) -> IShellItem raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_parent(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IShellItem::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_parent(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IShellItem::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3084,10 +3084,10 @@ pub fn IShellItem2::get_attributes(self : IShellItem2, sfgao_mask : UInt32, psfg
 ///|
 /// Checked `HRESULT` wrapper for `IShellItem2::GetAttributes`.
 pub fn IShellItem2::get_attributes_checked(self : IShellItem2, sfgao_mask : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_attributes(sfgao_mask, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_attributes(sfgao_mask, w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -3100,10 +3100,10 @@ pub fn IShellItem2::compare(self : IShellItem2, psi : UInt64, hint : UInt32, pi_
 /// Checked `HRESULT` wrapper for `IShellItem2::Compare`.
 pub fn IShellItem2::compare_checked(self : IShellItem2, psi : IShellItem, hint : UInt32) -> Int32 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(psi.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.compare(psi.raw_ptr(), hint, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.compare(psi.raw_ptr(), hint, w_out_0))
+  @Win32Runtime.com_out_slot_read_i32(w_out_0)
 }
 
 ///|
@@ -3117,10 +3117,10 @@ pub fn IShellItem2::get_property_store(self : IShellItem2, flags : Int32, riid :
 ///|
 /// Checked `HRESULT` wrapper for `IShellItem2::GetPropertyStore`.
 pub fn IShellItem2::get_property_store_checked(self : IShellItem2, flags : Int32, riid : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_property_store(flags, riid, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_property_store(flags, riid, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3134,10 +3134,10 @@ pub fn IShellItem2::get_property_store_with_create_object(self : IShellItem2, fl
 ///|
 /// Checked `HRESULT` wrapper for `IShellItem2::GetPropertyStoreWithCreateObject`.
 pub fn IShellItem2::get_property_store_with_create_object_checked(self : IShellItem2, flags : Int32, punk_create_object : UInt64, riid : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_property_store_with_create_object(flags, punk_create_object, riid, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_property_store_with_create_object(flags, punk_create_object, riid, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3151,10 +3151,10 @@ pub fn IShellItem2::get_property_store_for_keys(self : IShellItem2, rg_keys : UI
 ///|
 /// Checked `HRESULT` wrapper for `IShellItem2::GetPropertyStoreForKeys`.
 pub fn IShellItem2::get_property_store_for_keys_checked(self : IShellItem2, rg_keys : UInt64, c_keys : UInt32, flags : Int32, riid : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_property_store_for_keys(rg_keys, c_keys, flags, riid, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_property_store_for_keys(rg_keys, c_keys, flags, riid, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3168,10 +3168,10 @@ pub fn IShellItem2::get_property_description_list(self : IShellItem2, key_type :
 ///|
 /// Checked `HRESULT` wrapper for `IShellItem2::GetPropertyDescriptionList`.
 pub fn IShellItem2::get_property_description_list_checked(self : IShellItem2, key_type : UInt64, riid : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_property_description_list(key_type, riid, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_property_description_list(key_type, riid, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3241,10 +3241,10 @@ pub fn IShellItem2::get_int32(self : IShellItem2, key : UInt64, pi : UInt64) -> 
 ///|
 /// Checked `HRESULT` wrapper for `IShellItem2::GetInt32`.
 pub fn IShellItem2::get_int32_checked(self : IShellItem2, key : UInt64) -> Int32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_int32(key, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_int32(key, w_out_0))
+  @Win32Runtime.com_out_slot_read_i32(w_out_0)
 }
 
 ///|
@@ -3272,10 +3272,10 @@ pub fn IShellItem2::get_u_int32(self : IShellItem2, key : UInt64, pui : UInt64) 
 ///|
 /// Checked `HRESULT` wrapper for `IShellItem2::GetUInt32`.
 pub fn IShellItem2::get_u_int32_checked(self : IShellItem2, key : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_u_int32(key, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_u_int32(key, w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -3289,10 +3289,10 @@ pub fn IShellItem2::get_u_int64(self : IShellItem2, key : UInt64, pull : UInt64)
 ///|
 /// Checked `HRESULT` wrapper for `IShellItem2::GetUInt64`.
 pub fn IShellItem2::get_u_int64_checked(self : IShellItem2, key : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_u_int64(key, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u64_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_u_int64(key, w_out_0))
+  @Win32Runtime.com_out_slot_read_u64(w_out_0)
 }
 
 ///|
@@ -3306,10 +3306,10 @@ pub fn IShellItem2::get_bool(self : IShellItem2, key : UInt64, pf : UInt64) -> I
 ///|
 /// Checked `HRESULT` wrapper for `IShellItem2::GetBool`.
 pub fn IShellItem2::get_bool_checked(self : IShellItem2, key : UInt64) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_bool(key, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_bool(key, w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -3469,10 +3469,10 @@ pub fn IShellItemArray::bind_to_handler(self : IShellItemArray, pbc : UInt64, bh
 ///|
 /// Checked `HRESULT` wrapper for `IShellItemArray::BindToHandler`.
 pub fn IShellItemArray::bind_to_handler_checked(self : IShellItemArray, pbc : UInt64, bhid : UInt64, riid : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.bind_to_handler(pbc, bhid, riid, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.bind_to_handler(pbc, bhid, riid, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3486,10 +3486,10 @@ pub fn IShellItemArray::get_property_store(self : IShellItemArray, flags : Int32
 ///|
 /// Checked `HRESULT` wrapper for `IShellItemArray::GetPropertyStore`.
 pub fn IShellItemArray::get_property_store_checked(self : IShellItemArray, flags : Int32, riid : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_property_store(flags, riid, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_property_store(flags, riid, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3503,10 +3503,10 @@ pub fn IShellItemArray::get_property_description_list(self : IShellItemArray, ke
 ///|
 /// Checked `HRESULT` wrapper for `IShellItemArray::GetPropertyDescriptionList`.
 pub fn IShellItemArray::get_property_description_list_checked(self : IShellItemArray, key_type : UInt64, riid : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_property_description_list(key_type, riid, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_property_description_list(key_type, riid, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3520,10 +3520,10 @@ pub fn IShellItemArray::get_attributes(self : IShellItemArray, attrib_flags : In
 ///|
 /// Checked `HRESULT` wrapper for `IShellItemArray::GetAttributes`.
 pub fn IShellItemArray::get_attributes_checked(self : IShellItemArray, attrib_flags : Int32, sfgao_mask : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_attributes(attrib_flags, sfgao_mask, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_attributes(attrib_flags, sfgao_mask, w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -3537,10 +3537,10 @@ pub fn IShellItemArray::get_count(self : IShellItemArray, pdw_num_items : UInt64
 ///|
 /// Checked `HRESULT` wrapper for `IShellItemArray::GetCount`.
 pub fn IShellItemArray::get_count_checked(self : IShellItemArray) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_count(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_count(w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -3554,10 +3554,10 @@ pub fn IShellItemArray::get_item_at(self : IShellItemArray, dw_index : UInt32, p
 ///|
 /// Checked `HRESULT` wrapper for `IShellItemArray::GetItemAt`.
 pub fn IShellItemArray::get_item_at_checked(self : IShellItemArray, dw_index : UInt32) -> IShellItem raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_item_at(dw_index, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IShellItem::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_item_at(dw_index, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IShellItem::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3571,10 +3571,10 @@ pub fn IShellItemArray::enum_items(self : IShellItemArray, ppenum_shell_items : 
 ///|
 /// Checked `HRESULT` wrapper for `IShellItemArray::EnumItems`.
 pub fn IShellItemArray::enum_items_checked(self : IShellItemArray) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.enum_items(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.enum_items(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3866,10 +3866,10 @@ pub fn IShellLinkW::get_hotkey(self : IShellLinkW, pw_hotkey : UInt64) -> Int32 
 ///|
 /// Checked `HRESULT` wrapper for `IShellLinkW::GetHotkey`.
 pub fn IShellLinkW::get_hotkey_checked(self : IShellLinkW) -> UInt16 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_hotkey(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u16_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_hotkey(w_out_0))
+  @Win32Runtime.com_out_slot_read_u16(w_out_0)
 }
 
 ///|
@@ -3897,10 +3897,10 @@ pub fn IShellLinkW::get_show_cmd(self : IShellLinkW, pi_show_cmd : UInt64) -> In
 ///|
 /// Checked `HRESULT` wrapper for `IShellLinkW::GetShowCmd`.
 pub fn IShellLinkW::get_show_cmd_checked(self : IShellLinkW) -> Int32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_show_cmd(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_show_cmd(w_out_0))
+  @Win32Runtime.com_out_slot_read_i32(w_out_0)
 }
 
 ///|
@@ -3928,10 +3928,10 @@ pub fn IShellLinkW::get_icon_location(self : IShellLinkW, psz_icon_path : UInt64
 ///|
 /// Checked `HRESULT` wrapper for `IShellLinkW::GetIconLocation`.
 pub fn IShellLinkW::get_icon_location_checked(self : IShellLinkW, psz_icon_path : UInt64, cch : Int32) -> Int32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_icon_location(psz_icon_path, cch, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_icon_location(psz_icon_path, cch, w_out_0))
+  @Win32Runtime.com_out_slot_read_i32(w_out_0)
 }
 
 ///|

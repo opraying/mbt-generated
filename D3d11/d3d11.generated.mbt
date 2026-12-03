@@ -1385,10 +1385,10 @@ pub fn ID3D11Device::create_buffer_checked(self : ID3D11Device, p_desc : D3D11_B
   defer @Win32Runtime.keep_alive(w_in_0)
   let w_in_1 = p_initial_data.map(v => v.to_bytes())
   defer @Win32Runtime.keep_alive_opt(w_in_1)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_buffer(@Win32Runtime.bytes_ptr(w_in_0), match w_in_1 { Some(x) => @Win32Runtime.bytes_ptr(x); None => 0UL }, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID3D11Buffer::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_buffer(@Win32Runtime.bytes_ptr(w_in_0), match w_in_1 { Some(x) => @Win32Runtime.bytes_ptr(x); None => 0UL }, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID3D11Buffer::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1404,10 +1404,10 @@ pub fn ID3D11Device::create_texture1d(self : ID3D11Device, p_desc : UInt64, p_in
 pub fn ID3D11Device::create_texture1d_checked(self : ID3D11Device, p_desc : UInt64, p_initial_data? : D3D11_SUBRESOURCE_DATA) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_in_1 = p_initial_data.map(v => v.to_bytes())
   defer @Win32Runtime.keep_alive_opt(w_in_1)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_texture1d(p_desc, match w_in_1 { Some(x) => @Win32Runtime.bytes_ptr(x); None => 0UL }, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_texture1d(p_desc, match w_in_1 { Some(x) => @Win32Runtime.bytes_ptr(x); None => 0UL }, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1423,10 +1423,10 @@ pub fn ID3D11Device::create_texture2d(self : ID3D11Device, p_desc : UInt64, p_in
 pub fn ID3D11Device::create_texture2d_checked(self : ID3D11Device, p_desc : UInt64, p_initial_data? : D3D11_SUBRESOURCE_DATA) -> ID3D11Texture2D raise @Win32Runtime.Win32Failure {
   let w_in_1 = p_initial_data.map(v => v.to_bytes())
   defer @Win32Runtime.keep_alive_opt(w_in_1)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_texture2d(p_desc, match w_in_1 { Some(x) => @Win32Runtime.bytes_ptr(x); None => 0UL }, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID3D11Texture2D::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_texture2d(p_desc, match w_in_1 { Some(x) => @Win32Runtime.bytes_ptr(x); None => 0UL }, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID3D11Texture2D::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1442,10 +1442,10 @@ pub fn ID3D11Device::create_texture3d(self : ID3D11Device, p_desc : UInt64, p_in
 pub fn ID3D11Device::create_texture3d_checked(self : ID3D11Device, p_desc : UInt64, p_initial_data? : D3D11_SUBRESOURCE_DATA) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_in_1 = p_initial_data.map(v => v.to_bytes())
   defer @Win32Runtime.keep_alive_opt(w_in_1)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_texture3d(p_desc, match w_in_1 { Some(x) => @Win32Runtime.bytes_ptr(x); None => 0UL }, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_texture3d(p_desc, match w_in_1 { Some(x) => @Win32Runtime.bytes_ptr(x); None => 0UL }, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1460,10 +1460,10 @@ pub fn ID3D11Device::create_shader_resource_view(self : ID3D11Device, p_resource
 /// Checked `HRESULT` wrapper for `ID3D11Device::CreateShaderResourceView`.
 pub fn ID3D11Device::create_shader_resource_view_checked(self : ID3D11Device, p_resource : ID3D11Resource, p_desc : UInt64) -> ID3D11ShaderResourceView raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(p_resource.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_shader_resource_view(p_resource.raw_ptr(), p_desc, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID3D11ShaderResourceView::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_shader_resource_view(p_resource.raw_ptr(), p_desc, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID3D11ShaderResourceView::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1478,10 +1478,10 @@ pub fn ID3D11Device::create_unordered_access_view(self : ID3D11Device, p_resourc
 /// Checked `HRESULT` wrapper for `ID3D11Device::CreateUnorderedAccessView`.
 pub fn ID3D11Device::create_unordered_access_view_checked(self : ID3D11Device, p_resource : ID3D11Resource, p_desc : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(p_resource.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_unordered_access_view(p_resource.raw_ptr(), p_desc, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_unordered_access_view(p_resource.raw_ptr(), p_desc, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1496,10 +1496,10 @@ pub fn ID3D11Device::create_render_target_view(self : ID3D11Device, p_resource :
 /// Checked `HRESULT` wrapper for `ID3D11Device::CreateRenderTargetView`.
 pub fn ID3D11Device::create_render_target_view_checked(self : ID3D11Device, p_resource : ID3D11Resource, p_desc : UInt64) -> ID3D11RenderTargetView raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(p_resource.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_render_target_view(p_resource.raw_ptr(), p_desc, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID3D11RenderTargetView::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_render_target_view(p_resource.raw_ptr(), p_desc, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID3D11RenderTargetView::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1514,10 +1514,10 @@ pub fn ID3D11Device::create_depth_stencil_view(self : ID3D11Device, p_resource :
 /// Checked `HRESULT` wrapper for `ID3D11Device::CreateDepthStencilView`.
 pub fn ID3D11Device::create_depth_stencil_view_checked(self : ID3D11Device, p_resource : ID3D11Resource, p_desc : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(p_resource.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_depth_stencil_view(p_resource.raw_ptr(), p_desc, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_depth_stencil_view(p_resource.raw_ptr(), p_desc, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1531,10 +1531,10 @@ pub fn ID3D11Device::create_input_layout(self : ID3D11Device, p_input_element_de
 ///|
 /// Checked `HRESULT` wrapper for `ID3D11Device::CreateInputLayout`.
 pub fn ID3D11Device::create_input_layout_checked(self : ID3D11Device, p_input_element_descs : UInt64, num_elements : UInt32, p_shader_bytecode_with_input_signature : UInt64, bytecode_length : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_input_layout(p_input_element_descs, num_elements, p_shader_bytecode_with_input_signature, bytecode_length, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_input_layout(p_input_element_descs, num_elements, p_shader_bytecode_with_input_signature, bytecode_length, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1548,10 +1548,10 @@ pub fn ID3D11Device::create_vertex_shader(self : ID3D11Device, p_shader_bytecode
 ///|
 /// Checked `HRESULT` wrapper for `ID3D11Device::CreateVertexShader`.
 pub fn ID3D11Device::create_vertex_shader_checked(self : ID3D11Device, p_shader_bytecode : UInt64, bytecode_length : UInt64, p_class_linkage : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_vertex_shader(p_shader_bytecode, bytecode_length, p_class_linkage, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_vertex_shader(p_shader_bytecode, bytecode_length, p_class_linkage, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1565,10 +1565,10 @@ pub fn ID3D11Device::create_geometry_shader(self : ID3D11Device, p_shader_byteco
 ///|
 /// Checked `HRESULT` wrapper for `ID3D11Device::CreateGeometryShader`.
 pub fn ID3D11Device::create_geometry_shader_checked(self : ID3D11Device, p_shader_bytecode : UInt64, bytecode_length : UInt64, p_class_linkage : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_geometry_shader(p_shader_bytecode, bytecode_length, p_class_linkage, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_geometry_shader(p_shader_bytecode, bytecode_length, p_class_linkage, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1582,10 +1582,10 @@ pub fn ID3D11Device::create_geometry_shader_with_stream_output(self : ID3D11Devi
 ///|
 /// Checked `HRESULT` wrapper for `ID3D11Device::CreateGeometryShaderWithStreamOutput`.
 pub fn ID3D11Device::create_geometry_shader_with_stream_output_checked(self : ID3D11Device, p_shader_bytecode : UInt64, bytecode_length : UInt64, p_so_declaration : UInt64, num_entries : UInt32, p_buffer_strides : UInt64, num_strides : UInt32, rasterized_stream : UInt32, p_class_linkage : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_geometry_shader_with_stream_output(p_shader_bytecode, bytecode_length, p_so_declaration, num_entries, p_buffer_strides, num_strides, rasterized_stream, p_class_linkage, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_geometry_shader_with_stream_output(p_shader_bytecode, bytecode_length, p_so_declaration, num_entries, p_buffer_strides, num_strides, rasterized_stream, p_class_linkage, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1599,10 +1599,10 @@ pub fn ID3D11Device::create_pixel_shader(self : ID3D11Device, p_shader_bytecode 
 ///|
 /// Checked `HRESULT` wrapper for `ID3D11Device::CreatePixelShader`.
 pub fn ID3D11Device::create_pixel_shader_checked(self : ID3D11Device, p_shader_bytecode : UInt64, bytecode_length : UInt64, p_class_linkage : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_pixel_shader(p_shader_bytecode, bytecode_length, p_class_linkage, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_pixel_shader(p_shader_bytecode, bytecode_length, p_class_linkage, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1616,10 +1616,10 @@ pub fn ID3D11Device::create_hull_shader(self : ID3D11Device, p_shader_bytecode :
 ///|
 /// Checked `HRESULT` wrapper for `ID3D11Device::CreateHullShader`.
 pub fn ID3D11Device::create_hull_shader_checked(self : ID3D11Device, p_shader_bytecode : UInt64, bytecode_length : UInt64, p_class_linkage : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_hull_shader(p_shader_bytecode, bytecode_length, p_class_linkage, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_hull_shader(p_shader_bytecode, bytecode_length, p_class_linkage, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1633,10 +1633,10 @@ pub fn ID3D11Device::create_domain_shader(self : ID3D11Device, p_shader_bytecode
 ///|
 /// Checked `HRESULT` wrapper for `ID3D11Device::CreateDomainShader`.
 pub fn ID3D11Device::create_domain_shader_checked(self : ID3D11Device, p_shader_bytecode : UInt64, bytecode_length : UInt64, p_class_linkage : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_domain_shader(p_shader_bytecode, bytecode_length, p_class_linkage, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_domain_shader(p_shader_bytecode, bytecode_length, p_class_linkage, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1650,10 +1650,10 @@ pub fn ID3D11Device::create_compute_shader(self : ID3D11Device, p_shader_bytecod
 ///|
 /// Checked `HRESULT` wrapper for `ID3D11Device::CreateComputeShader`.
 pub fn ID3D11Device::create_compute_shader_checked(self : ID3D11Device, p_shader_bytecode : UInt64, bytecode_length : UInt64, p_class_linkage : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_compute_shader(p_shader_bytecode, bytecode_length, p_class_linkage, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_compute_shader(p_shader_bytecode, bytecode_length, p_class_linkage, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1667,10 +1667,10 @@ pub fn ID3D11Device::create_class_linkage(self : ID3D11Device, pp_linkage : UInt
 ///|
 /// Checked `HRESULT` wrapper for `ID3D11Device::CreateClassLinkage`.
 pub fn ID3D11Device::create_class_linkage_checked(self : ID3D11Device) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_class_linkage(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_class_linkage(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1684,10 +1684,10 @@ pub fn ID3D11Device::create_blend_state(self : ID3D11Device, p_blend_state_desc 
 ///|
 /// Checked `HRESULT` wrapper for `ID3D11Device::CreateBlendState`.
 pub fn ID3D11Device::create_blend_state_checked(self : ID3D11Device, p_blend_state_desc : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_blend_state(p_blend_state_desc, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_blend_state(p_blend_state_desc, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1701,10 +1701,10 @@ pub fn ID3D11Device::create_depth_stencil_state(self : ID3D11Device, p_depth_ste
 ///|
 /// Checked `HRESULT` wrapper for `ID3D11Device::CreateDepthStencilState`.
 pub fn ID3D11Device::create_depth_stencil_state_checked(self : ID3D11Device, p_depth_stencil_desc : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_depth_stencil_state(p_depth_stencil_desc, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_depth_stencil_state(p_depth_stencil_desc, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1718,10 +1718,10 @@ pub fn ID3D11Device::create_rasterizer_state(self : ID3D11Device, p_rasterizer_d
 ///|
 /// Checked `HRESULT` wrapper for `ID3D11Device::CreateRasterizerState`.
 pub fn ID3D11Device::create_rasterizer_state_checked(self : ID3D11Device, p_rasterizer_desc : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_rasterizer_state(p_rasterizer_desc, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_rasterizer_state(p_rasterizer_desc, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1735,10 +1735,10 @@ pub fn ID3D11Device::create_sampler_state(self : ID3D11Device, p_sampler_desc : 
 ///|
 /// Checked `HRESULT` wrapper for `ID3D11Device::CreateSamplerState`.
 pub fn ID3D11Device::create_sampler_state_checked(self : ID3D11Device, p_sampler_desc : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_sampler_state(p_sampler_desc, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_sampler_state(p_sampler_desc, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1752,10 +1752,10 @@ pub fn ID3D11Device::create_query(self : ID3D11Device, p_query_desc : UInt64, pp
 ///|
 /// Checked `HRESULT` wrapper for `ID3D11Device::CreateQuery`.
 pub fn ID3D11Device::create_query_checked(self : ID3D11Device, p_query_desc : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_query(p_query_desc, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_query(p_query_desc, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1769,10 +1769,10 @@ pub fn ID3D11Device::create_predicate(self : ID3D11Device, p_predicate_desc : UI
 ///|
 /// Checked `HRESULT` wrapper for `ID3D11Device::CreatePredicate`.
 pub fn ID3D11Device::create_predicate_checked(self : ID3D11Device, p_predicate_desc : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_predicate(p_predicate_desc, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_predicate(p_predicate_desc, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1786,10 +1786,10 @@ pub fn ID3D11Device::create_counter(self : ID3D11Device, p_counter_desc : UInt64
 ///|
 /// Checked `HRESULT` wrapper for `ID3D11Device::CreateCounter`.
 pub fn ID3D11Device::create_counter_checked(self : ID3D11Device, p_counter_desc : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_counter(p_counter_desc, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_counter(p_counter_desc, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1803,10 +1803,10 @@ pub fn ID3D11Device::create_deferred_context(self : ID3D11Device, context_flags 
 ///|
 /// Checked `HRESULT` wrapper for `ID3D11Device::CreateDeferredContext`.
 pub fn ID3D11Device::create_deferred_context_checked(self : ID3D11Device, context_flags : UInt32) -> ID3D11DeviceContext raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_deferred_context(context_flags, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID3D11DeviceContext::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_deferred_context(context_flags, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID3D11DeviceContext::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1820,10 +1820,10 @@ pub fn ID3D11Device::open_shared_resource(self : ID3D11Device, h_resource : UInt
 ///|
 /// Checked `HRESULT` wrapper for `ID3D11Device::OpenSharedResource`.
 pub fn ID3D11Device::open_shared_resource_checked(self : ID3D11Device, h_resource : UInt64, returned_interface : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.open_shared_resource(h_resource, returned_interface, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.open_shared_resource(h_resource, returned_interface, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1837,10 +1837,10 @@ pub fn ID3D11Device::check_format_support(self : ID3D11Device, format : Int32, p
 ///|
 /// Checked `HRESULT` wrapper for `ID3D11Device::CheckFormatSupport`.
 pub fn ID3D11Device::check_format_support_checked(self : ID3D11Device, format : Int32) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.check_format_support(format, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.check_format_support(format, w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -1854,10 +1854,10 @@ pub fn ID3D11Device::check_multisample_quality_levels(self : ID3D11Device, forma
 ///|
 /// Checked `HRESULT` wrapper for `ID3D11Device::CheckMultisampleQualityLevels`.
 pub fn ID3D11Device::check_multisample_quality_levels_checked(self : ID3D11Device, format : Int32, sample_count : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.check_multisample_quality_levels(format, sample_count, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.check_multisample_quality_levels(format, sample_count, w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -1879,12 +1879,12 @@ pub fn ID3D11Device::check_counter(self : ID3D11Device, p_desc : UInt64, p_type 
 ///|
 /// Checked `HRESULT` wrapper for `ID3D11Device::CheckCounter`.
 pub fn ID3D11Device::check_counter_checked(self : ID3D11Device, p_desc : UInt64, sz_name? : UInt64 = 0UL, p_name_length? : UInt64 = 0UL, sz_units? : UInt64 = 0UL, p_units_length? : UInt64 = 0UL, sz_description? : UInt64 = 0UL, p_description_length? : UInt64 = 0UL) -> (Int32, UInt32) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  let w_out_1 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.check_counter(p_desc, @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1), sz_name, p_name_length, sz_units, p_units_length, sz_description, p_description_length))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0), @Win32Runtime.read_u32_le_fixed(w_out_1, 0))
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  let w_out_1 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_1)
+  @Win32Runtime.check_hresult(self.check_counter(p_desc, w_out_0, w_out_1, sz_name, p_name_length, sz_units, p_units_length, sz_description, p_description_length))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0), @Win32Runtime.com_out_slot_read_u32(w_out_1))
 }
 
 ///|
@@ -3071,10 +3071,10 @@ pub fn ID3D11DeviceContext::finish_command_list(self : ID3D11DeviceContext, rest
 ///|
 /// Checked `HRESULT` wrapper for `ID3D11DeviceContext::FinishCommandList`.
 pub fn ID3D11DeviceContext::finish_command_list_checked(self : ID3D11DeviceContext, restore_deferred_context_state : Bool) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.finish_command_list(if restore_deferred_context_state { 1 } else { 0 }, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.finish_command_list(if restore_deferred_context_state { 1 } else { 0 }, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|

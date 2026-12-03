@@ -230,12 +230,12 @@ pub fn IAudioCaptureClient::get_buffer(self : IAudioCaptureClient, pp_data : UIn
 ///|
 /// Checked `HRESULT` wrapper for `IAudioCaptureClient::GetBuffer`.
 pub fn IAudioCaptureClient::get_buffer_checked(self : IAudioCaptureClient, pp_data : UInt64, pu64device_position? : UInt64 = 0UL, pu64qpc_position? : UInt64 = 0UL) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  let w_out_1 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_buffer(pp_data, @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1), pu64device_position, pu64qpc_position))
-  (@Win32Runtime.read_u32_le_fixed(w_out_0, 0), @Win32Runtime.read_u32_le_fixed(w_out_1, 0))
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  let w_out_1 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_1)
+  @Win32Runtime.check_hresult(self.get_buffer(pp_data, w_out_0, w_out_1, pu64device_position, pu64qpc_position))
+  (@Win32Runtime.com_out_slot_read_u32(w_out_0), @Win32Runtime.com_out_slot_read_u32(w_out_1))
 }
 
 ///|
@@ -263,10 +263,10 @@ pub fn IAudioCaptureClient::get_next_packet_size(self : IAudioCaptureClient, p_n
 ///|
 /// Checked `HRESULT` wrapper for `IAudioCaptureClient::GetNextPacketSize`.
 pub fn IAudioCaptureClient::get_next_packet_size_checked(self : IAudioCaptureClient) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_next_packet_size(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_next_packet_size(w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -440,10 +440,10 @@ pub fn IAudioClient::get_buffer_size(self : IAudioClient, p_num_buffer_frames : 
 ///|
 /// Checked `HRESULT` wrapper for `IAudioClient::GetBufferSize`.
 pub fn IAudioClient::get_buffer_size_checked(self : IAudioClient) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_buffer_size(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_buffer_size(w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -457,10 +457,10 @@ pub fn IAudioClient::get_stream_latency(self : IAudioClient, phns_latency : UInt
 ///|
 /// Checked `HRESULT` wrapper for `IAudioClient::GetStreamLatency`.
 pub fn IAudioClient::get_stream_latency_checked(self : IAudioClient) -> Int64 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_stream_latency(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i64_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_stream_latency(w_out_0))
+  @Win32Runtime.com_out_slot_read_i64(w_out_0)
 }
 
 ///|
@@ -474,10 +474,10 @@ pub fn IAudioClient::get_current_padding(self : IAudioClient, p_num_padding_fram
 ///|
 /// Checked `HRESULT` wrapper for `IAudioClient::GetCurrentPadding`.
 pub fn IAudioClient::get_current_padding_checked(self : IAudioClient) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_current_padding(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_current_padding(w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -589,10 +589,10 @@ pub fn IAudioClient::get_service(self : IAudioClient, riid : UInt64, ppv : UInt6
 ///|
 /// Checked `HRESULT` wrapper for `IAudioClient::GetService`.
 pub fn IAudioClient::get_service_checked(self : IAudioClient, riid : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_service(riid, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_service(riid, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -752,10 +752,10 @@ pub fn IAudioClock::get_frequency(self : IAudioClock, pu64frequency : UInt64) ->
 ///|
 /// Checked `HRESULT` wrapper for `IAudioClock::GetFrequency`.
 pub fn IAudioClock::get_frequency_checked(self : IAudioClock) -> UInt64 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_frequency(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u64_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_frequency(w_out_0))
+  @Win32Runtime.com_out_slot_read_u64(w_out_0)
 }
 
 ///|
@@ -769,10 +769,10 @@ pub fn IAudioClock::get_position(self : IAudioClock, pu64position : UInt64, pu64
 ///|
 /// Checked `HRESULT` wrapper for `IAudioClock::GetPosition`.
 pub fn IAudioClock::get_position_checked(self : IAudioClock, pu64qpc_position? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_position(@Win32Runtime.fixed_bytes_ptr(w_out_0), pu64qpc_position))
-  @Win32Runtime.read_u64_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_position(w_out_0, pu64qpc_position))
+  @Win32Runtime.com_out_slot_read_u64(w_out_0)
 }
 
 ///|
@@ -786,10 +786,10 @@ pub fn IAudioClock::get_characteristics(self : IAudioClock, pdw_characteristics 
 ///|
 /// Checked `HRESULT` wrapper for `IAudioClock::GetCharacteristics`.
 pub fn IAudioClock::get_characteristics_checked(self : IAudioClock) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_characteristics(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_characteristics(w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -1137,10 +1137,10 @@ pub fn ISimpleAudioVolume::get_master_volume(self : ISimpleAudioVolume, pf_level
 ///|
 /// Checked `HRESULT` wrapper for `ISimpleAudioVolume::GetMasterVolume`.
 pub fn ISimpleAudioVolume::get_master_volume_checked(self : ISimpleAudioVolume) -> Float raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_master_volume(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_f32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_master_volume(w_out_0))
+  @Win32Runtime.com_out_slot_read_f32(w_out_0)
 }
 
 ///|
@@ -1168,10 +1168,10 @@ pub fn ISimpleAudioVolume::get_mute(self : ISimpleAudioVolume, pb_mute : UInt64)
 ///|
 /// Checked `HRESULT` wrapper for `ISimpleAudioVolume::GetMute`.
 pub fn ISimpleAudioVolume::get_mute_checked(self : ISimpleAudioVolume) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_mute(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_mute(w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|

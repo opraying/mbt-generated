@@ -463,10 +463,10 @@ pub fn IMMDevice::activate(self : IMMDevice, iid : UInt64, dw_cls_ctx : UInt32, 
 ///|
 /// Checked `HRESULT` wrapper for `IMMDevice::Activate`.
 pub fn IMMDevice::activate_checked(self : IMMDevice, iid : UInt64, dw_cls_ctx : UInt32, p_activation_params : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.activate(iid, dw_cls_ctx, p_activation_params, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.activate(iid, dw_cls_ctx, p_activation_params, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -480,10 +480,10 @@ pub fn IMMDevice::open_property_store(self : IMMDevice, stgm_access : UInt32, pp
 ///|
 /// Checked `HRESULT` wrapper for `IMMDevice::OpenPropertyStore`.
 pub fn IMMDevice::open_property_store_checked(self : IMMDevice, stgm_access : UInt32) -> IPropertyStore raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.open_property_store(stgm_access, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IPropertyStore::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.open_property_store(stgm_access, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IPropertyStore::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -511,10 +511,10 @@ pub fn IMMDevice::get_state(self : IMMDevice, pdw_state : UInt64) -> Int32 {
 ///|
 /// Checked `HRESULT` wrapper for `IMMDevice::GetState`.
 pub fn IMMDevice::get_state_checked(self : IMMDevice) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_state(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_state(w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -674,10 +674,10 @@ pub fn IMMDeviceCollection::get_count(self : IMMDeviceCollection, pc_devices : U
 ///|
 /// Checked `HRESULT` wrapper for `IMMDeviceCollection::GetCount`.
 pub fn IMMDeviceCollection::get_count_checked(self : IMMDeviceCollection) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_count(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_count(w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -691,10 +691,10 @@ pub fn IMMDeviceCollection::item(self : IMMDeviceCollection, n_device : UInt32, 
 ///|
 /// Checked `HRESULT` wrapper for `IMMDeviceCollection::Item`.
 pub fn IMMDeviceCollection::item_checked(self : IMMDeviceCollection, n_device : UInt32) -> IMMDevice raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.item(n_device, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IMMDevice::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.item(n_device, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IMMDevice::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -854,10 +854,10 @@ pub fn IMMDeviceEnumerator::enum_audio_endpoints(self : IMMDeviceEnumerator, dat
 ///|
 /// Checked `HRESULT` wrapper for `IMMDeviceEnumerator::EnumAudioEndpoints`.
 pub fn IMMDeviceEnumerator::enum_audio_endpoints_checked(self : IMMDeviceEnumerator, data_flow : Int32, dw_state_mask : UInt32) -> IMMDeviceCollection raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.enum_audio_endpoints(data_flow, dw_state_mask, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IMMDeviceCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.enum_audio_endpoints(data_flow, dw_state_mask, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IMMDeviceCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -871,10 +871,10 @@ pub fn IMMDeviceEnumerator::get_default_audio_endpoint(self : IMMDeviceEnumerato
 ///|
 /// Checked `HRESULT` wrapper for `IMMDeviceEnumerator::GetDefaultAudioEndpoint`.
 pub fn IMMDeviceEnumerator::get_default_audio_endpoint_checked(self : IMMDeviceEnumerator, data_flow : Int32, role : Int32) -> IMMDevice raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_default_audio_endpoint(data_flow, role, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IMMDevice::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_default_audio_endpoint(data_flow, role, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IMMDevice::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -890,10 +890,10 @@ pub fn IMMDeviceEnumerator::get_device(self : IMMDeviceEnumerator, pwstr_id : UI
 pub fn IMMDeviceEnumerator::get_device_checked(self : IMMDeviceEnumerator, pwstr_id : String) -> IMMDevice raise @Win32Runtime.Win32Failure {
   let w_str_0 = @Win32Runtime.to_wide_cstr(pwstr_id)
   defer @Win32Runtime.keep_alive(w_str_0)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_device(@Win32Runtime.wide_cstr_ptr(w_str_0), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IMMDevice::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_device(@Win32Runtime.wide_cstr_ptr(w_str_0), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IMMDevice::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1081,10 +1081,10 @@ pub fn IMMEndpoint::get_data_flow(self : IMMEndpoint, p_data_flow : UInt64) -> I
 ///|
 /// Checked `HRESULT` wrapper for `IMMEndpoint::GetDataFlow`.
 pub fn IMMEndpoint::get_data_flow_checked(self : IMMEndpoint) -> Int32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_data_flow(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_data_flow(w_out_0))
+  @Win32Runtime.com_out_slot_read_i32(w_out_0)
 }
 
 ///|
@@ -1244,10 +1244,10 @@ pub fn IPropertyStore::get_count(self : IPropertyStore, c_props : UInt64) -> Int
 ///|
 /// Checked `HRESULT` wrapper for `IPropertyStore::GetCount`.
 pub fn IPropertyStore::get_count_checked(self : IPropertyStore) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_count(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_count(w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|

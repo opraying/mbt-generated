@@ -589,10 +589,10 @@ pub fn IDataObject::enum_format_etc(self : IDataObject, dw_direction : UInt32, p
 ///|
 /// Checked `HRESULT` wrapper for `IDataObject::EnumFormatEtc`.
 pub fn IDataObject::enum_format_etc_checked(self : IDataObject, dw_direction : UInt32) -> IEnumFORMATETC raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.enum_format_etc(dw_direction, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IEnumFORMATETC::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.enum_format_etc(dw_direction, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IEnumFORMATETC::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -608,10 +608,10 @@ pub fn IDataObject::d_advise(self : IDataObject, pformatetc : UInt64, advf : UIn
 pub fn IDataObject::d_advise_checked(self : IDataObject, pformatetc : FORMATETC, advf : UInt32, p_adv_sink : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
   let w_in_0 = pformatetc.to_bytes()
   defer @Win32Runtime.keep_alive(w_in_0)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.d_advise(@Win32Runtime.bytes_ptr(w_in_0), advf, p_adv_sink, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.d_advise(@Win32Runtime.bytes_ptr(w_in_0), advf, p_adv_sink, w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -639,10 +639,10 @@ pub fn IDataObject::enum_d_advise(self : IDataObject, ppenum_advise : UInt64) ->
 ///|
 /// Checked `HRESULT` wrapper for `IDataObject::EnumDAdvise`.
 pub fn IDataObject::enum_d_advise_checked(self : IDataObject) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.enum_d_advise(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.enum_d_advise(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1225,10 +1225,10 @@ pub fn IEnumFORMATETC::clone(self : IEnumFORMATETC, ppenum : UInt64) -> Int32 {
 ///|
 /// Checked `HRESULT` wrapper for `IEnumFORMATETC::Clone`.
 pub fn IEnumFORMATETC::clone_checked(self : IEnumFORMATETC) -> IEnumFORMATETC raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.clone(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IEnumFORMATETC::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.clone(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IEnumFORMATETC::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1705,10 +1705,10 @@ pub fn IStream::clone(self : IStream, ppstm : UInt64) -> Int32 {
 ///|
 /// Checked `HRESULT` wrapper for `IStream::Clone`.
 pub fn IStream::clone_checked(self : IStream) -> IStream raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.clone(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IStream::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.clone(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IStream::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|

@@ -1599,10 +1599,10 @@ pub fn IExpandCollapseProvider::get_expand_collapse_state(self : IExpandCollapse
 ///|
 /// Checked `HRESULT` wrapper for `IExpandCollapseProvider::get_ExpandCollapseState`.
 pub fn IExpandCollapseProvider::get_expand_collapse_state_checked(self : IExpandCollapseProvider) -> Int32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_expand_collapse_state(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_expand_collapse_state(w_out_0))
+  @Win32Runtime.com_out_slot_read_i32(w_out_0)
 }
 
 ///|
@@ -1762,10 +1762,10 @@ pub fn IGridItemProvider::get_row(self : IGridItemProvider, p_ret_val : UInt64) 
 ///|
 /// Checked `HRESULT` wrapper for `IGridItemProvider::get_Row`.
 pub fn IGridItemProvider::get_row_checked(self : IGridItemProvider) -> Int32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_row(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_row(w_out_0))
+  @Win32Runtime.com_out_slot_read_i32(w_out_0)
 }
 
 ///|
@@ -1779,10 +1779,10 @@ pub fn IGridItemProvider::get_column(self : IGridItemProvider, p_ret_val : UInt6
 ///|
 /// Checked `HRESULT` wrapper for `IGridItemProvider::get_Column`.
 pub fn IGridItemProvider::get_column_checked(self : IGridItemProvider) -> Int32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_column(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_column(w_out_0))
+  @Win32Runtime.com_out_slot_read_i32(w_out_0)
 }
 
 ///|
@@ -1796,10 +1796,10 @@ pub fn IGridItemProvider::get_row_span(self : IGridItemProvider, p_ret_val : UIn
 ///|
 /// Checked `HRESULT` wrapper for `IGridItemProvider::get_RowSpan`.
 pub fn IGridItemProvider::get_row_span_checked(self : IGridItemProvider) -> Int32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_row_span(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_row_span(w_out_0))
+  @Win32Runtime.com_out_slot_read_i32(w_out_0)
 }
 
 ///|
@@ -1813,10 +1813,10 @@ pub fn IGridItemProvider::get_column_span(self : IGridItemProvider, p_ret_val : 
 ///|
 /// Checked `HRESULT` wrapper for `IGridItemProvider::get_ColumnSpan`.
 pub fn IGridItemProvider::get_column_span_checked(self : IGridItemProvider) -> Int32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_column_span(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_column_span(w_out_0))
+  @Win32Runtime.com_out_slot_read_i32(w_out_0)
 }
 
 ///|
@@ -1830,10 +1830,10 @@ pub fn IGridItemProvider::get_containing_grid(self : IGridItemProvider, p_ret_va
 ///|
 /// Checked `HRESULT` wrapper for `IGridItemProvider::get_ContainingGrid`.
 pub fn IGridItemProvider::get_containing_grid_checked(self : IGridItemProvider) -> IRawElementProviderSimple raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_containing_grid(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IRawElementProviderSimple::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_containing_grid(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IRawElementProviderSimple::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1993,10 +1993,10 @@ pub fn IGridProvider::get_item(self : IGridProvider, row : Int32, column : Int32
 ///|
 /// Checked `HRESULT` wrapper for `IGridProvider::GetItem`.
 pub fn IGridProvider::get_item_checked(self : IGridProvider, row : Int32, column : Int32) -> IRawElementProviderSimple raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_item(row, column, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IRawElementProviderSimple::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_item(row, column, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IRawElementProviderSimple::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2010,10 +2010,10 @@ pub fn IGridProvider::get_row_count(self : IGridProvider, p_ret_val : UInt64) ->
 ///|
 /// Checked `HRESULT` wrapper for `IGridProvider::get_RowCount`.
 pub fn IGridProvider::get_row_count_checked(self : IGridProvider) -> Int32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_row_count(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_row_count(w_out_0))
+  @Win32Runtime.com_out_slot_read_i32(w_out_0)
 }
 
 ///|
@@ -2027,10 +2027,10 @@ pub fn IGridProvider::get_column_count(self : IGridProvider, p_ret_val : UInt64)
 ///|
 /// Checked `HRESULT` wrapper for `IGridProvider::get_ColumnCount`.
 pub fn IGridProvider::get_column_count_checked(self : IGridProvider) -> Int32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_column_count(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_column_count(w_out_0))
+  @Win32Runtime.com_out_slot_read_i32(w_out_0)
 }
 
 ///|
@@ -2364,10 +2364,10 @@ pub fn IRangeValueProvider::get_value(self : IRangeValueProvider, p_ret_val : UI
 ///|
 /// Checked `HRESULT` wrapper for `IRangeValueProvider::get_Value`.
 pub fn IRangeValueProvider::get_value_checked(self : IRangeValueProvider) -> Double raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_value(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_f64_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_value(w_out_0))
+  @Win32Runtime.com_out_slot_read_f64(w_out_0)
 }
 
 ///|
@@ -2381,10 +2381,10 @@ pub fn IRangeValueProvider::get_is_read_only(self : IRangeValueProvider, p_ret_v
 ///|
 /// Checked `HRESULT` wrapper for `IRangeValueProvider::get_IsReadOnly`.
 pub fn IRangeValueProvider::get_is_read_only_checked(self : IRangeValueProvider) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_is_read_only(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_is_read_only(w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -2398,10 +2398,10 @@ pub fn IRangeValueProvider::get_maximum(self : IRangeValueProvider, p_ret_val : 
 ///|
 /// Checked `HRESULT` wrapper for `IRangeValueProvider::get_Maximum`.
 pub fn IRangeValueProvider::get_maximum_checked(self : IRangeValueProvider) -> Double raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_maximum(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_f64_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_maximum(w_out_0))
+  @Win32Runtime.com_out_slot_read_f64(w_out_0)
 }
 
 ///|
@@ -2415,10 +2415,10 @@ pub fn IRangeValueProvider::get_minimum(self : IRangeValueProvider, p_ret_val : 
 ///|
 /// Checked `HRESULT` wrapper for `IRangeValueProvider::get_Minimum`.
 pub fn IRangeValueProvider::get_minimum_checked(self : IRangeValueProvider) -> Double raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_minimum(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_f64_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_minimum(w_out_0))
+  @Win32Runtime.com_out_slot_read_f64(w_out_0)
 }
 
 ///|
@@ -2432,10 +2432,10 @@ pub fn IRangeValueProvider::get_large_change(self : IRangeValueProvider, p_ret_v
 ///|
 /// Checked `HRESULT` wrapper for `IRangeValueProvider::get_LargeChange`.
 pub fn IRangeValueProvider::get_large_change_checked(self : IRangeValueProvider) -> Double raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_large_change(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_f64_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_large_change(w_out_0))
+  @Win32Runtime.com_out_slot_read_f64(w_out_0)
 }
 
 ///|
@@ -2449,10 +2449,10 @@ pub fn IRangeValueProvider::get_small_change(self : IRangeValueProvider, p_ret_v
 ///|
 /// Checked `HRESULT` wrapper for `IRangeValueProvider::get_SmallChange`.
 pub fn IRangeValueProvider::get_small_change_checked(self : IRangeValueProvider) -> Double raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_small_change(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_f64_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_small_change(w_out_0))
+  @Win32Runtime.com_out_slot_read_f64(w_out_0)
 }
 
 ///|
@@ -2786,10 +2786,10 @@ pub fn IRawElementProviderFragment::navigate(self : IRawElementProviderFragment,
 ///|
 /// Checked `HRESULT` wrapper for `IRawElementProviderFragment::Navigate`.
 pub fn IRawElementProviderFragment::navigate_checked(self : IRawElementProviderFragment, direction : Int32) -> IRawElementProviderFragment raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.navigate(direction, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IRawElementProviderFragment::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.navigate(direction, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IRawElementProviderFragment::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2862,10 +2862,10 @@ pub fn IRawElementProviderFragment::get_fragment_root(self : IRawElementProvider
 ///|
 /// Checked `HRESULT` wrapper for `IRawElementProviderFragment::get_FragmentRoot`.
 pub fn IRawElementProviderFragment::get_fragment_root_checked(self : IRawElementProviderFragment) -> IRawElementProviderFragmentRoot raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_fragment_root(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IRawElementProviderFragmentRoot::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_fragment_root(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IRawElementProviderFragmentRoot::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3025,10 +3025,10 @@ pub fn IRawElementProviderFragmentRoot::element_provider_from_point(self : IRawE
 ///|
 /// Checked `HRESULT` wrapper for `IRawElementProviderFragmentRoot::ElementProviderFromPoint`.
 pub fn IRawElementProviderFragmentRoot::element_provider_from_point_checked(self : IRawElementProviderFragmentRoot, x : Double, y : Double) -> IRawElementProviderFragment raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.element_provider_from_point(x, y, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IRawElementProviderFragment::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.element_provider_from_point(x, y, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IRawElementProviderFragment::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3042,10 +3042,10 @@ pub fn IRawElementProviderFragmentRoot::get_focus(self : IRawElementProviderFrag
 ///|
 /// Checked `HRESULT` wrapper for `IRawElementProviderFragmentRoot::GetFocus`.
 pub fn IRawElementProviderFragmentRoot::get_focus_checked(self : IRawElementProviderFragmentRoot) -> IRawElementProviderFragment raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_focus(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IRawElementProviderFragment::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_focus(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IRawElementProviderFragment::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3205,10 +3205,10 @@ pub fn IRawElementProviderSimple::get_provider_options(self : IRawElementProvide
 ///|
 /// Checked `HRESULT` wrapper for `IRawElementProviderSimple::get_ProviderOptions`.
 pub fn IRawElementProviderSimple::get_provider_options_checked(self : IRawElementProviderSimple) -> Int32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_provider_options(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_provider_options(w_out_0))
+  @Win32Runtime.com_out_slot_read_i32(w_out_0)
 }
 
 ///|
@@ -3222,10 +3222,10 @@ pub fn IRawElementProviderSimple::get_pattern_provider(self : IRawElementProvide
 ///|
 /// Checked `HRESULT` wrapper for `IRawElementProviderSimple::GetPatternProvider`.
 pub fn IRawElementProviderSimple::get_pattern_provider_checked(self : IRawElementProviderSimple, pattern_id : Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_pattern_provider(pattern_id, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_pattern_provider(pattern_id, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3253,10 +3253,10 @@ pub fn IRawElementProviderSimple::get_host_raw_element_provider(self : IRawEleme
 ///|
 /// Checked `HRESULT` wrapper for `IRawElementProviderSimple::get_HostRawElementProvider`.
 pub fn IRawElementProviderSimple::get_host_raw_element_provider_checked(self : IRawElementProviderSimple) -> IRawElementProviderSimple raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_host_raw_element_provider(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IRawElementProviderSimple::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_host_raw_element_provider(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IRawElementProviderSimple::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3420,10 +3420,10 @@ pub fn IRawElementProviderSimple2::get_provider_options(self : IRawElementProvid
 ///|
 /// Checked `HRESULT` wrapper for `IRawElementProviderSimple2::get_ProviderOptions`.
 pub fn IRawElementProviderSimple2::get_provider_options_checked(self : IRawElementProviderSimple2) -> Int32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_provider_options(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_provider_options(w_out_0))
+  @Win32Runtime.com_out_slot_read_i32(w_out_0)
 }
 
 ///|
@@ -3435,10 +3435,10 @@ pub fn IRawElementProviderSimple2::get_pattern_provider(self : IRawElementProvid
 ///|
 /// Checked `HRESULT` wrapper for `IRawElementProviderSimple2::GetPatternProvider`.
 pub fn IRawElementProviderSimple2::get_pattern_provider_checked(self : IRawElementProviderSimple2, pattern_id : Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_pattern_provider(pattern_id, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_pattern_provider(pattern_id, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3462,10 +3462,10 @@ pub fn IRawElementProviderSimple2::get_host_raw_element_provider(self : IRawElem
 ///|
 /// Checked `HRESULT` wrapper for `IRawElementProviderSimple2::get_HostRawElementProvider`.
 pub fn IRawElementProviderSimple2::get_host_raw_element_provider_checked(self : IRawElementProviderSimple2) -> IRawElementProviderSimple raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_host_raw_element_provider(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IRawElementProviderSimple::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_host_raw_element_provider(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IRawElementProviderSimple::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3827,10 +3827,10 @@ pub fn IScrollProvider::get_horizontal_scroll_percent(self : IScrollProvider, p_
 ///|
 /// Checked `HRESULT` wrapper for `IScrollProvider::get_HorizontalScrollPercent`.
 pub fn IScrollProvider::get_horizontal_scroll_percent_checked(self : IScrollProvider) -> Double raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_horizontal_scroll_percent(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_f64_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_horizontal_scroll_percent(w_out_0))
+  @Win32Runtime.com_out_slot_read_f64(w_out_0)
 }
 
 ///|
@@ -3844,10 +3844,10 @@ pub fn IScrollProvider::get_vertical_scroll_percent(self : IScrollProvider, p_re
 ///|
 /// Checked `HRESULT` wrapper for `IScrollProvider::get_VerticalScrollPercent`.
 pub fn IScrollProvider::get_vertical_scroll_percent_checked(self : IScrollProvider) -> Double raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_vertical_scroll_percent(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_f64_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_vertical_scroll_percent(w_out_0))
+  @Win32Runtime.com_out_slot_read_f64(w_out_0)
 }
 
 ///|
@@ -3861,10 +3861,10 @@ pub fn IScrollProvider::get_horizontal_view_size(self : IScrollProvider, p_ret_v
 ///|
 /// Checked `HRESULT` wrapper for `IScrollProvider::get_HorizontalViewSize`.
 pub fn IScrollProvider::get_horizontal_view_size_checked(self : IScrollProvider) -> Double raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_horizontal_view_size(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_f64_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_horizontal_view_size(w_out_0))
+  @Win32Runtime.com_out_slot_read_f64(w_out_0)
 }
 
 ///|
@@ -3878,10 +3878,10 @@ pub fn IScrollProvider::get_vertical_view_size(self : IScrollProvider, p_ret_val
 ///|
 /// Checked `HRESULT` wrapper for `IScrollProvider::get_VerticalViewSize`.
 pub fn IScrollProvider::get_vertical_view_size_checked(self : IScrollProvider) -> Double raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_vertical_view_size(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_f64_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_vertical_view_size(w_out_0))
+  @Win32Runtime.com_out_slot_read_f64(w_out_0)
 }
 
 ///|
@@ -3895,10 +3895,10 @@ pub fn IScrollProvider::get_horizontally_scrollable(self : IScrollProvider, p_re
 ///|
 /// Checked `HRESULT` wrapper for `IScrollProvider::get_HorizontallyScrollable`.
 pub fn IScrollProvider::get_horizontally_scrollable_checked(self : IScrollProvider) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_horizontally_scrollable(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_horizontally_scrollable(w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -3912,10 +3912,10 @@ pub fn IScrollProvider::get_vertically_scrollable(self : IScrollProvider, p_ret_
 ///|
 /// Checked `HRESULT` wrapper for `IScrollProvider::get_VerticallyScrollable`.
 pub fn IScrollProvider::get_vertically_scrollable_checked(self : IScrollProvider) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_vertically_scrollable(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_vertically_scrollable(w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -4117,10 +4117,10 @@ pub fn ISelectionItemProvider::get_is_selected(self : ISelectionItemProvider, p_
 ///|
 /// Checked `HRESULT` wrapper for `ISelectionItemProvider::get_IsSelected`.
 pub fn ISelectionItemProvider::get_is_selected_checked(self : ISelectionItemProvider) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_is_selected(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_is_selected(w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -4134,10 +4134,10 @@ pub fn ISelectionItemProvider::get_selection_container(self : ISelectionItemProv
 ///|
 /// Checked `HRESULT` wrapper for `ISelectionItemProvider::get_SelectionContainer`.
 pub fn ISelectionItemProvider::get_selection_container_checked(self : ISelectionItemProvider) -> IRawElementProviderSimple raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_selection_container(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IRawElementProviderSimple::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_selection_container(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IRawElementProviderSimple::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4311,10 +4311,10 @@ pub fn ISelectionProvider::get_can_select_multiple(self : ISelectionProvider, p_
 ///|
 /// Checked `HRESULT` wrapper for `ISelectionProvider::get_CanSelectMultiple`.
 pub fn ISelectionProvider::get_can_select_multiple_checked(self : ISelectionProvider) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_can_select_multiple(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_can_select_multiple(w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -4328,10 +4328,10 @@ pub fn ISelectionProvider::get_is_selection_required(self : ISelectionProvider, 
 ///|
 /// Checked `HRESULT` wrapper for `ISelectionProvider::get_IsSelectionRequired`.
 pub fn ISelectionProvider::get_is_selection_required_checked(self : ISelectionProvider) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_is_selection_required(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_is_selection_required(w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -4505,10 +4505,10 @@ pub fn IToggleProvider::get_toggle_state(self : IToggleProvider, p_ret_val : UIn
 ///|
 /// Checked `HRESULT` wrapper for `IToggleProvider::get_ToggleState`.
 pub fn IToggleProvider::get_toggle_state_checked(self : IToggleProvider) -> Int32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_toggle_state(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_toggle_state(w_out_0))
+  @Win32Runtime.com_out_slot_read_i32(w_out_0)
 }
 
 ///|
@@ -4710,10 +4710,10 @@ pub fn ITransformProvider::get_can_move(self : ITransformProvider, p_ret_val : U
 ///|
 /// Checked `HRESULT` wrapper for `ITransformProvider::get_CanMove`.
 pub fn ITransformProvider::get_can_move_checked(self : ITransformProvider) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_can_move(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_can_move(w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -4727,10 +4727,10 @@ pub fn ITransformProvider::get_can_resize(self : ITransformProvider, p_ret_val :
 ///|
 /// Checked `HRESULT` wrapper for `ITransformProvider::get_CanResize`.
 pub fn ITransformProvider::get_can_resize_checked(self : ITransformProvider) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_can_resize(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_can_resize(w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -4744,10 +4744,10 @@ pub fn ITransformProvider::get_can_rotate(self : ITransformProvider, p_ret_val :
 ///|
 /// Checked `HRESULT` wrapper for `ITransformProvider::get_CanRotate`.
 pub fn ITransformProvider::get_can_rotate_checked(self : ITransformProvider) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_can_rotate(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_can_rotate(w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -4909,10 +4909,10 @@ pub fn IUIAutomation::compare_elements(self : IUIAutomation, el1 : UInt64, el2 :
 pub fn IUIAutomation::compare_elements_checked(self : IUIAutomation, el1 : IUIAutomationElement, el2 : IUIAutomationElement) -> Bool raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(el1.as_com_ptr())
   defer @Win32Runtime.keep_alive_com(el2.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.compare_elements(el1.raw_ptr(), el2.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.compare_elements(el1.raw_ptr(), el2.raw_ptr(), w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -4926,10 +4926,10 @@ pub fn IUIAutomation::compare_runtime_ids(self : IUIAutomation, runtime_id1 : UI
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomation::CompareRuntimeIds`.
 pub fn IUIAutomation::compare_runtime_ids_checked(self : IUIAutomation, runtime_id1 : UInt64, runtime_id2 : UInt64) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.compare_runtime_ids(runtime_id1, runtime_id2, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.compare_runtime_ids(runtime_id1, runtime_id2, w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -4943,10 +4943,10 @@ pub fn IUIAutomation::get_root_element(self : IUIAutomation, root : UInt64) -> I
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomation::GetRootElement`.
 pub fn IUIAutomation::get_root_element_checked(self : IUIAutomation) -> IUIAutomationElement raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_root_element(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_root_element(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4960,10 +4960,10 @@ pub fn IUIAutomation::element_from_handle(self : IUIAutomation, hwnd : UInt64, e
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomation::ElementFromHandle`.
 pub fn IUIAutomation::element_from_handle_checked(self : IUIAutomation, hwnd : UInt64) -> IUIAutomationElement raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.element_from_handle(hwnd, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.element_from_handle(hwnd, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4977,10 +4977,10 @@ pub fn IUIAutomation::element_from_point(self : IUIAutomation, pt : Int64, eleme
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomation::ElementFromPoint`.
 pub fn IUIAutomation::element_from_point_checked(self : IUIAutomation, pt : Int64) -> IUIAutomationElement raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.element_from_point(pt, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.element_from_point(pt, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4994,10 +4994,10 @@ pub fn IUIAutomation::get_focused_element(self : IUIAutomation, element : UInt64
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomation::GetFocusedElement`.
 pub fn IUIAutomation::get_focused_element_checked(self : IUIAutomation) -> IUIAutomationElement raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_focused_element(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_focused_element(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5011,10 +5011,10 @@ pub fn IUIAutomation::get_root_element_build_cache(self : IUIAutomation, cache_r
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomation::GetRootElementBuildCache`.
 pub fn IUIAutomation::get_root_element_build_cache_checked(self : IUIAutomation, cache_request : UInt64) -> IUIAutomationElement raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_root_element_build_cache(cache_request, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_root_element_build_cache(cache_request, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5028,10 +5028,10 @@ pub fn IUIAutomation::element_from_handle_build_cache(self : IUIAutomation, hwnd
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomation::ElementFromHandleBuildCache`.
 pub fn IUIAutomation::element_from_handle_build_cache_checked(self : IUIAutomation, hwnd : UInt64, cache_request : UInt64) -> IUIAutomationElement raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.element_from_handle_build_cache(hwnd, cache_request, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.element_from_handle_build_cache(hwnd, cache_request, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5045,10 +5045,10 @@ pub fn IUIAutomation::element_from_point_build_cache(self : IUIAutomation, pt : 
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomation::ElementFromPointBuildCache`.
 pub fn IUIAutomation::element_from_point_build_cache_checked(self : IUIAutomation, pt : Int64, cache_request : UInt64) -> IUIAutomationElement raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.element_from_point_build_cache(pt, cache_request, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.element_from_point_build_cache(pt, cache_request, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5062,10 +5062,10 @@ pub fn IUIAutomation::get_focused_element_build_cache(self : IUIAutomation, cach
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomation::GetFocusedElementBuildCache`.
 pub fn IUIAutomation::get_focused_element_build_cache_checked(self : IUIAutomation, cache_request : UInt64) -> IUIAutomationElement raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_focused_element_build_cache(cache_request, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_focused_element_build_cache(cache_request, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5080,10 +5080,10 @@ pub fn IUIAutomation::create_tree_walker(self : IUIAutomation, p_condition : UIn
 /// Checked `HRESULT` wrapper for `IUIAutomation::CreateTreeWalker`.
 pub fn IUIAutomation::create_tree_walker_checked(self : IUIAutomation, p_condition : IUIAutomationCondition) -> IUIAutomationTreeWalker raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(p_condition.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_tree_walker(p_condition.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationTreeWalker::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_tree_walker(p_condition.raw_ptr(), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationTreeWalker::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5097,10 +5097,10 @@ pub fn IUIAutomation::get_control_view_walker(self : IUIAutomation, walker : UIn
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomation::get_ControlViewWalker`.
 pub fn IUIAutomation::get_control_view_walker_checked(self : IUIAutomation) -> IUIAutomationTreeWalker raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_control_view_walker(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationTreeWalker::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_control_view_walker(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationTreeWalker::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5114,10 +5114,10 @@ pub fn IUIAutomation::get_content_view_walker(self : IUIAutomation, walker : UIn
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomation::get_ContentViewWalker`.
 pub fn IUIAutomation::get_content_view_walker_checked(self : IUIAutomation) -> IUIAutomationTreeWalker raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_content_view_walker(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationTreeWalker::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_content_view_walker(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationTreeWalker::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5131,10 +5131,10 @@ pub fn IUIAutomation::get_raw_view_walker(self : IUIAutomation, walker : UInt64)
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomation::get_RawViewWalker`.
 pub fn IUIAutomation::get_raw_view_walker_checked(self : IUIAutomation) -> IUIAutomationTreeWalker raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_raw_view_walker(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationTreeWalker::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_raw_view_walker(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationTreeWalker::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5148,10 +5148,10 @@ pub fn IUIAutomation::get_raw_view_condition(self : IUIAutomation, condition : U
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomation::get_RawViewCondition`.
 pub fn IUIAutomation::get_raw_view_condition_checked(self : IUIAutomation) -> IUIAutomationCondition raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_raw_view_condition(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationCondition::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_raw_view_condition(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationCondition::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5165,10 +5165,10 @@ pub fn IUIAutomation::get_control_view_condition(self : IUIAutomation, condition
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomation::get_ControlViewCondition`.
 pub fn IUIAutomation::get_control_view_condition_checked(self : IUIAutomation) -> IUIAutomationCondition raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_control_view_condition(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationCondition::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_control_view_condition(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationCondition::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5182,10 +5182,10 @@ pub fn IUIAutomation::get_content_view_condition(self : IUIAutomation, condition
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomation::get_ContentViewCondition`.
 pub fn IUIAutomation::get_content_view_condition_checked(self : IUIAutomation) -> IUIAutomationCondition raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_content_view_condition(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationCondition::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_content_view_condition(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationCondition::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5199,10 +5199,10 @@ pub fn IUIAutomation::create_cache_request(self : IUIAutomation, cache_request :
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomation::CreateCacheRequest`.
 pub fn IUIAutomation::create_cache_request_checked(self : IUIAutomation) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_cache_request(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_cache_request(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5216,10 +5216,10 @@ pub fn IUIAutomation::create_true_condition(self : IUIAutomation, new_condition 
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomation::CreateTrueCondition`.
 pub fn IUIAutomation::create_true_condition_checked(self : IUIAutomation) -> IUIAutomationCondition raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_true_condition(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationCondition::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_true_condition(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationCondition::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5233,10 +5233,10 @@ pub fn IUIAutomation::create_false_condition(self : IUIAutomation, new_condition
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomation::CreateFalseCondition`.
 pub fn IUIAutomation::create_false_condition_checked(self : IUIAutomation) -> IUIAutomationCondition raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_false_condition(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationCondition::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_false_condition(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationCondition::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5254,10 +5254,10 @@ pub fn IUIAutomation::create_property_condition(self : IUIAutomation, property_i
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomation::CreatePropertyCondition`.
 pub fn IUIAutomation::create_property_condition_checked(self : IUIAutomation, property_id : Int32, value : Bytes) -> IUIAutomationCondition raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_property_condition(property_id, value, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationCondition::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_property_condition(property_id, value, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationCondition::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5275,10 +5275,10 @@ pub fn IUIAutomation::create_property_condition_ex(self : IUIAutomation, propert
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomation::CreatePropertyConditionEx`.
 pub fn IUIAutomation::create_property_condition_ex_checked(self : IUIAutomation, property_id : Int32, value : Bytes, flags : Int32) -> IUIAutomationCondition raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_property_condition_ex(property_id, value, flags, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationCondition::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_property_condition_ex(property_id, value, flags, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationCondition::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5294,10 +5294,10 @@ pub fn IUIAutomation::create_and_condition(self : IUIAutomation, condition1 : UI
 pub fn IUIAutomation::create_and_condition_checked(self : IUIAutomation, condition1 : IUIAutomationCondition, condition2 : IUIAutomationCondition) -> IUIAutomationCondition raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(condition1.as_com_ptr())
   defer @Win32Runtime.keep_alive_com(condition2.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_and_condition(condition1.raw_ptr(), condition2.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationCondition::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_and_condition(condition1.raw_ptr(), condition2.raw_ptr(), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationCondition::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5311,10 +5311,10 @@ pub fn IUIAutomation::create_and_condition_from_array(self : IUIAutomation, cond
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomation::CreateAndConditionFromArray`.
 pub fn IUIAutomation::create_and_condition_from_array_checked(self : IUIAutomation, conditions : UInt64) -> IUIAutomationCondition raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_and_condition_from_array(conditions, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationCondition::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_and_condition_from_array(conditions, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationCondition::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5328,10 +5328,10 @@ pub fn IUIAutomation::create_and_condition_from_native_array(self : IUIAutomatio
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomation::CreateAndConditionFromNativeArray`.
 pub fn IUIAutomation::create_and_condition_from_native_array_checked(self : IUIAutomation, conditions : UInt64, condition_count : Int32) -> IUIAutomationCondition raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_and_condition_from_native_array(conditions, condition_count, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationCondition::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_and_condition_from_native_array(conditions, condition_count, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationCondition::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5347,10 +5347,10 @@ pub fn IUIAutomation::create_or_condition(self : IUIAutomation, condition1 : UIn
 pub fn IUIAutomation::create_or_condition_checked(self : IUIAutomation, condition1 : IUIAutomationCondition, condition2 : IUIAutomationCondition) -> IUIAutomationCondition raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(condition1.as_com_ptr())
   defer @Win32Runtime.keep_alive_com(condition2.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_or_condition(condition1.raw_ptr(), condition2.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationCondition::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_or_condition(condition1.raw_ptr(), condition2.raw_ptr(), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationCondition::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5364,10 +5364,10 @@ pub fn IUIAutomation::create_or_condition_from_array(self : IUIAutomation, condi
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomation::CreateOrConditionFromArray`.
 pub fn IUIAutomation::create_or_condition_from_array_checked(self : IUIAutomation, conditions : UInt64) -> IUIAutomationCondition raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_or_condition_from_array(conditions, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationCondition::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_or_condition_from_array(conditions, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationCondition::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5381,10 +5381,10 @@ pub fn IUIAutomation::create_or_condition_from_native_array(self : IUIAutomation
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomation::CreateOrConditionFromNativeArray`.
 pub fn IUIAutomation::create_or_condition_from_native_array_checked(self : IUIAutomation, conditions : UInt64, condition_count : Int32) -> IUIAutomationCondition raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_or_condition_from_native_array(conditions, condition_count, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationCondition::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_or_condition_from_native_array(conditions, condition_count, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationCondition::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5399,10 +5399,10 @@ pub fn IUIAutomation::create_not_condition(self : IUIAutomation, condition : UIn
 /// Checked `HRESULT` wrapper for `IUIAutomation::CreateNotCondition`.
 pub fn IUIAutomation::create_not_condition_checked(self : IUIAutomation, condition : IUIAutomationCondition) -> IUIAutomationCondition raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(condition.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_not_condition(condition.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationCondition::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_not_condition(condition.raw_ptr(), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationCondition::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5577,10 +5577,10 @@ pub fn IUIAutomation::int_safe_array_to_native_array(self : IUIAutomation, int_a
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomation::IntSafeArrayToNativeArray`.
 pub fn IUIAutomation::int_safe_array_to_native_array_checked(self : IUIAutomation, int_array : UInt64, array : UInt64) -> Int32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.int_safe_array_to_native_array(int_array, array, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.int_safe_array_to_native_array(int_array, array, w_out_0))
+  @Win32Runtime.com_out_slot_read_i32(w_out_0)
 }
 
 ///|
@@ -5630,10 +5630,10 @@ pub fn IUIAutomation::safe_array_to_rect_native_array(self : IUIAutomation, rect
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomation::SafeArrayToRectNativeArray`.
 pub fn IUIAutomation::safe_array_to_rect_native_array_checked(self : IUIAutomation, rects : UInt64, rect_array : UInt64) -> Int32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.safe_array_to_rect_native_array(rects, rect_array, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.safe_array_to_rect_native_array(rects, rect_array, w_out_0))
+  @Win32Runtime.com_out_slot_read_i32(w_out_0)
 }
 
 ///|
@@ -5647,10 +5647,10 @@ pub fn IUIAutomation::create_proxy_factory_entry(self : IUIAutomation, factory :
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomation::CreateProxyFactoryEntry`.
 pub fn IUIAutomation::create_proxy_factory_entry_checked(self : IUIAutomation, factory : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_proxy_factory_entry(factory, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_proxy_factory_entry(factory, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5664,10 +5664,10 @@ pub fn IUIAutomation::get_proxy_factory_mapping(self : IUIAutomation, factory_ma
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomation::get_ProxyFactoryMapping`.
 pub fn IUIAutomation::get_proxy_factory_mapping_checked(self : IUIAutomation) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_proxy_factory_mapping(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_proxy_factory_mapping(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5743,10 +5743,10 @@ pub fn IUIAutomation::check_not_supported(self : IUIAutomation, value : Bytes, i
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomation::CheckNotSupported`.
 pub fn IUIAutomation::check_not_supported_checked(self : IUIAutomation, value : Bytes) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.check_not_supported(value, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.check_not_supported(value, w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -5760,10 +5760,10 @@ pub fn IUIAutomation::get_reserved_not_supported_value(self : IUIAutomation, not
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomation::get_ReservedNotSupportedValue`.
 pub fn IUIAutomation::get_reserved_not_supported_value_checked(self : IUIAutomation) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_reserved_not_supported_value(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_reserved_not_supported_value(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5777,10 +5777,10 @@ pub fn IUIAutomation::get_reserved_mixed_attribute_value(self : IUIAutomation, m
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomation::get_ReservedMixedAttributeValue`.
 pub fn IUIAutomation::get_reserved_mixed_attribute_value_checked(self : IUIAutomation) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_reserved_mixed_attribute_value(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_reserved_mixed_attribute_value(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5794,10 +5794,10 @@ pub fn IUIAutomation::element_from_i_accessible(self : IUIAutomation, accessible
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomation::ElementFromIAccessible`.
 pub fn IUIAutomation::element_from_i_accessible_checked(self : IUIAutomation, accessible : UInt64, child_id : Int32) -> IUIAutomationElement raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.element_from_i_accessible(accessible, child_id, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.element_from_i_accessible(accessible, child_id, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5811,10 +5811,10 @@ pub fn IUIAutomation::element_from_i_accessible_build_cache(self : IUIAutomation
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomation::ElementFromIAccessibleBuildCache`.
 pub fn IUIAutomation::element_from_i_accessible_build_cache_checked(self : IUIAutomation, accessible : UInt64, child_id : Int32, cache_request : UInt64) -> IUIAutomationElement raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.element_from_i_accessible_build_cache(accessible, child_id, cache_request, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.element_from_i_accessible_build_cache(accessible, child_id, cache_request, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -6149,10 +6149,10 @@ pub fn IUIAutomationElement::find_first(self : IUIAutomationElement, scope : Int
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::FindFirst`.
 pub fn IUIAutomationElement::find_first_checked(self : IUIAutomationElement, scope : Int32, condition : IUIAutomationCondition) -> IUIAutomationElement raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(condition.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.find_first(scope, condition.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.find_first(scope, condition.raw_ptr(), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -6167,10 +6167,10 @@ pub fn IUIAutomationElement::find_all(self : IUIAutomationElement, scope : Int32
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::FindAll`.
 pub fn IUIAutomationElement::find_all_checked(self : IUIAutomationElement, scope : Int32, condition : IUIAutomationCondition) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(condition.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.find_all(scope, condition.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.find_all(scope, condition.raw_ptr(), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -6185,10 +6185,10 @@ pub fn IUIAutomationElement::find_first_build_cache(self : IUIAutomationElement,
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::FindFirstBuildCache`.
 pub fn IUIAutomationElement::find_first_build_cache_checked(self : IUIAutomationElement, scope : Int32, condition : IUIAutomationCondition, cache_request : UInt64) -> IUIAutomationElement raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(condition.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.find_first_build_cache(scope, condition.raw_ptr(), cache_request, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.find_first_build_cache(scope, condition.raw_ptr(), cache_request, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -6203,10 +6203,10 @@ pub fn IUIAutomationElement::find_all_build_cache(self : IUIAutomationElement, s
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::FindAllBuildCache`.
 pub fn IUIAutomationElement::find_all_build_cache_checked(self : IUIAutomationElement, scope : Int32, condition : IUIAutomationCondition, cache_request : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(condition.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.find_all_build_cache(scope, condition.raw_ptr(), cache_request, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.find_all_build_cache(scope, condition.raw_ptr(), cache_request, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -6220,10 +6220,10 @@ pub fn IUIAutomationElement::build_updated_cache(self : IUIAutomationElement, ca
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::BuildUpdatedCache`.
 pub fn IUIAutomationElement::build_updated_cache_checked(self : IUIAutomationElement, cache_request : UInt64) -> IUIAutomationElement raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.build_updated_cache(cache_request, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.build_updated_cache(cache_request, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -6293,10 +6293,10 @@ pub fn IUIAutomationElement::get_current_pattern_as(self : IUIAutomationElement,
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::GetCurrentPatternAs`.
 pub fn IUIAutomationElement::get_current_pattern_as_checked(self : IUIAutomationElement, pattern_id : Int32, riid : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_current_pattern_as(pattern_id, riid, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_current_pattern_as(pattern_id, riid, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -6310,10 +6310,10 @@ pub fn IUIAutomationElement::get_cached_pattern_as(self : IUIAutomationElement, 
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::GetCachedPatternAs`.
 pub fn IUIAutomationElement::get_cached_pattern_as_checked(self : IUIAutomationElement, pattern_id : Int32, riid : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_cached_pattern_as(pattern_id, riid, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_cached_pattern_as(pattern_id, riid, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -6327,10 +6327,10 @@ pub fn IUIAutomationElement::get_current_pattern(self : IUIAutomationElement, pa
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::GetCurrentPattern`.
 pub fn IUIAutomationElement::get_current_pattern_checked(self : IUIAutomationElement, pattern_id : Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_current_pattern(pattern_id, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_current_pattern(pattern_id, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -6344,10 +6344,10 @@ pub fn IUIAutomationElement::get_cached_pattern(self : IUIAutomationElement, pat
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::GetCachedPattern`.
 pub fn IUIAutomationElement::get_cached_pattern_checked(self : IUIAutomationElement, pattern_id : Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_cached_pattern(pattern_id, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_cached_pattern(pattern_id, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -6361,10 +6361,10 @@ pub fn IUIAutomationElement::get_cached_parent(self : IUIAutomationElement, pare
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::GetCachedParent`.
 pub fn IUIAutomationElement::get_cached_parent_checked(self : IUIAutomationElement) -> IUIAutomationElement raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_cached_parent(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_cached_parent(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -6378,10 +6378,10 @@ pub fn IUIAutomationElement::get_cached_children(self : IUIAutomationElement, ch
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::GetCachedChildren`.
 pub fn IUIAutomationElement::get_cached_children_checked(self : IUIAutomationElement) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_cached_children(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_cached_children(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -6395,10 +6395,10 @@ pub fn IUIAutomationElement::get_current_process_id(self : IUIAutomationElement,
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::get_CurrentProcessId`.
 pub fn IUIAutomationElement::get_current_process_id_checked(self : IUIAutomationElement) -> Int32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_current_process_id(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_current_process_id(w_out_0))
+  @Win32Runtime.com_out_slot_read_i32(w_out_0)
 }
 
 ///|
@@ -6412,10 +6412,10 @@ pub fn IUIAutomationElement::get_current_control_type(self : IUIAutomationElemen
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::get_CurrentControlType`.
 pub fn IUIAutomationElement::get_current_control_type_checked(self : IUIAutomationElement) -> Int32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_current_control_type(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_current_control_type(w_out_0))
+  @Win32Runtime.com_out_slot_read_i32(w_out_0)
 }
 
 ///|
@@ -6485,10 +6485,10 @@ pub fn IUIAutomationElement::get_current_has_keyboard_focus(self : IUIAutomation
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::get_CurrentHasKeyboardFocus`.
 pub fn IUIAutomationElement::get_current_has_keyboard_focus_checked(self : IUIAutomationElement) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_current_has_keyboard_focus(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_current_has_keyboard_focus(w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -6502,10 +6502,10 @@ pub fn IUIAutomationElement::get_current_is_keyboard_focusable(self : IUIAutomat
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::get_CurrentIsKeyboardFocusable`.
 pub fn IUIAutomationElement::get_current_is_keyboard_focusable_checked(self : IUIAutomationElement) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_current_is_keyboard_focusable(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_current_is_keyboard_focusable(w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -6519,10 +6519,10 @@ pub fn IUIAutomationElement::get_current_is_enabled(self : IUIAutomationElement,
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::get_CurrentIsEnabled`.
 pub fn IUIAutomationElement::get_current_is_enabled_checked(self : IUIAutomationElement) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_current_is_enabled(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_current_is_enabled(w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -6578,10 +6578,10 @@ pub fn IUIAutomationElement::get_current_culture(self : IUIAutomationElement, re
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::get_CurrentCulture`.
 pub fn IUIAutomationElement::get_current_culture_checked(self : IUIAutomationElement) -> Int32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_current_culture(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_current_culture(w_out_0))
+  @Win32Runtime.com_out_slot_read_i32(w_out_0)
 }
 
 ///|
@@ -6595,10 +6595,10 @@ pub fn IUIAutomationElement::get_current_is_control_element(self : IUIAutomation
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::get_CurrentIsControlElement`.
 pub fn IUIAutomationElement::get_current_is_control_element_checked(self : IUIAutomationElement) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_current_is_control_element(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_current_is_control_element(w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -6612,10 +6612,10 @@ pub fn IUIAutomationElement::get_current_is_content_element(self : IUIAutomation
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::get_CurrentIsContentElement`.
 pub fn IUIAutomationElement::get_current_is_content_element_checked(self : IUIAutomationElement) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_current_is_content_element(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_current_is_content_element(w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -6629,10 +6629,10 @@ pub fn IUIAutomationElement::get_current_is_password(self : IUIAutomationElement
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::get_CurrentIsPassword`.
 pub fn IUIAutomationElement::get_current_is_password_checked(self : IUIAutomationElement) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_current_is_password(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_current_is_password(w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -6645,11 +6645,11 @@ pub fn IUIAutomationElement::get_current_native_window_handle(self : IUIAutomati
 
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::get_CurrentNativeWindowHandle`.
-pub fn IUIAutomationElement::get_current_native_window_handle_checked(self : IUIAutomationElement) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_current_native_window_handle(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IUIAutomationElement::get_current_native_window_handle_checked(self : IUIAutomationElement) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_current_native_window_handle(w_out_0))
+  @Win32Runtime.com_out_slot_read_u64(w_out_0)
 }
 
 ///|
@@ -6677,10 +6677,10 @@ pub fn IUIAutomationElement::get_current_is_offscreen(self : IUIAutomationElemen
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::get_CurrentIsOffscreen`.
 pub fn IUIAutomationElement::get_current_is_offscreen_checked(self : IUIAutomationElement) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_current_is_offscreen(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_current_is_offscreen(w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -6694,10 +6694,10 @@ pub fn IUIAutomationElement::get_current_orientation(self : IUIAutomationElement
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::get_CurrentOrientation`.
 pub fn IUIAutomationElement::get_current_orientation_checked(self : IUIAutomationElement) -> Int32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_current_orientation(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_current_orientation(w_out_0))
+  @Win32Runtime.com_out_slot_read_i32(w_out_0)
 }
 
 ///|
@@ -6725,10 +6725,10 @@ pub fn IUIAutomationElement::get_current_is_required_for_form(self : IUIAutomati
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::get_CurrentIsRequiredForForm`.
 pub fn IUIAutomationElement::get_current_is_required_for_form_checked(self : IUIAutomationElement) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_current_is_required_for_form(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_current_is_required_for_form(w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -6770,10 +6770,10 @@ pub fn IUIAutomationElement::get_current_labeled_by(self : IUIAutomationElement,
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::get_CurrentLabeledBy`.
 pub fn IUIAutomationElement::get_current_labeled_by_checked(self : IUIAutomationElement) -> IUIAutomationElement raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_current_labeled_by(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_current_labeled_by(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -6815,10 +6815,10 @@ pub fn IUIAutomationElement::get_current_is_data_valid_for_form(self : IUIAutoma
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::get_CurrentIsDataValidForForm`.
 pub fn IUIAutomationElement::get_current_is_data_valid_for_form_checked(self : IUIAutomationElement) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_current_is_data_valid_for_form(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_current_is_data_valid_for_form(w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -6832,10 +6832,10 @@ pub fn IUIAutomationElement::get_current_controller_for(self : IUIAutomationElem
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::get_CurrentControllerFor`.
 pub fn IUIAutomationElement::get_current_controller_for_checked(self : IUIAutomationElement) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_current_controller_for(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_current_controller_for(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -6849,10 +6849,10 @@ pub fn IUIAutomationElement::get_current_described_by(self : IUIAutomationElemen
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::get_CurrentDescribedBy`.
 pub fn IUIAutomationElement::get_current_described_by_checked(self : IUIAutomationElement) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_current_described_by(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_current_described_by(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -6866,10 +6866,10 @@ pub fn IUIAutomationElement::get_current_flows_to(self : IUIAutomationElement, r
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::get_CurrentFlowsTo`.
 pub fn IUIAutomationElement::get_current_flows_to_checked(self : IUIAutomationElement) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_current_flows_to(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_current_flows_to(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -6897,10 +6897,10 @@ pub fn IUIAutomationElement::get_cached_process_id(self : IUIAutomationElement, 
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::get_CachedProcessId`.
 pub fn IUIAutomationElement::get_cached_process_id_checked(self : IUIAutomationElement) -> Int32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_cached_process_id(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_cached_process_id(w_out_0))
+  @Win32Runtime.com_out_slot_read_i32(w_out_0)
 }
 
 ///|
@@ -6914,10 +6914,10 @@ pub fn IUIAutomationElement::get_cached_control_type(self : IUIAutomationElement
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::get_CachedControlType`.
 pub fn IUIAutomationElement::get_cached_control_type_checked(self : IUIAutomationElement) -> Int32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_cached_control_type(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_cached_control_type(w_out_0))
+  @Win32Runtime.com_out_slot_read_i32(w_out_0)
 }
 
 ///|
@@ -6987,10 +6987,10 @@ pub fn IUIAutomationElement::get_cached_has_keyboard_focus(self : IUIAutomationE
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::get_CachedHasKeyboardFocus`.
 pub fn IUIAutomationElement::get_cached_has_keyboard_focus_checked(self : IUIAutomationElement) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_cached_has_keyboard_focus(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_cached_has_keyboard_focus(w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -7004,10 +7004,10 @@ pub fn IUIAutomationElement::get_cached_is_keyboard_focusable(self : IUIAutomati
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::get_CachedIsKeyboardFocusable`.
 pub fn IUIAutomationElement::get_cached_is_keyboard_focusable_checked(self : IUIAutomationElement) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_cached_is_keyboard_focusable(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_cached_is_keyboard_focusable(w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -7021,10 +7021,10 @@ pub fn IUIAutomationElement::get_cached_is_enabled(self : IUIAutomationElement, 
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::get_CachedIsEnabled`.
 pub fn IUIAutomationElement::get_cached_is_enabled_checked(self : IUIAutomationElement) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_cached_is_enabled(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_cached_is_enabled(w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -7080,10 +7080,10 @@ pub fn IUIAutomationElement::get_cached_culture(self : IUIAutomationElement, ret
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::get_CachedCulture`.
 pub fn IUIAutomationElement::get_cached_culture_checked(self : IUIAutomationElement) -> Int32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_cached_culture(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_cached_culture(w_out_0))
+  @Win32Runtime.com_out_slot_read_i32(w_out_0)
 }
 
 ///|
@@ -7097,10 +7097,10 @@ pub fn IUIAutomationElement::get_cached_is_control_element(self : IUIAutomationE
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::get_CachedIsControlElement`.
 pub fn IUIAutomationElement::get_cached_is_control_element_checked(self : IUIAutomationElement) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_cached_is_control_element(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_cached_is_control_element(w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -7114,10 +7114,10 @@ pub fn IUIAutomationElement::get_cached_is_content_element(self : IUIAutomationE
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::get_CachedIsContentElement`.
 pub fn IUIAutomationElement::get_cached_is_content_element_checked(self : IUIAutomationElement) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_cached_is_content_element(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_cached_is_content_element(w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -7131,10 +7131,10 @@ pub fn IUIAutomationElement::get_cached_is_password(self : IUIAutomationElement,
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::get_CachedIsPassword`.
 pub fn IUIAutomationElement::get_cached_is_password_checked(self : IUIAutomationElement) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_cached_is_password(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_cached_is_password(w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -7147,11 +7147,11 @@ pub fn IUIAutomationElement::get_cached_native_window_handle(self : IUIAutomatio
 
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::get_CachedNativeWindowHandle`.
-pub fn IUIAutomationElement::get_cached_native_window_handle_checked(self : IUIAutomationElement) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_cached_native_window_handle(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IUIAutomationElement::get_cached_native_window_handle_checked(self : IUIAutomationElement) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_cached_native_window_handle(w_out_0))
+  @Win32Runtime.com_out_slot_read_u64(w_out_0)
 }
 
 ///|
@@ -7179,10 +7179,10 @@ pub fn IUIAutomationElement::get_cached_is_offscreen(self : IUIAutomationElement
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::get_CachedIsOffscreen`.
 pub fn IUIAutomationElement::get_cached_is_offscreen_checked(self : IUIAutomationElement) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_cached_is_offscreen(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_cached_is_offscreen(w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -7196,10 +7196,10 @@ pub fn IUIAutomationElement::get_cached_orientation(self : IUIAutomationElement,
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::get_CachedOrientation`.
 pub fn IUIAutomationElement::get_cached_orientation_checked(self : IUIAutomationElement) -> Int32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_cached_orientation(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_cached_orientation(w_out_0))
+  @Win32Runtime.com_out_slot_read_i32(w_out_0)
 }
 
 ///|
@@ -7227,10 +7227,10 @@ pub fn IUIAutomationElement::get_cached_is_required_for_form(self : IUIAutomatio
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::get_CachedIsRequiredForForm`.
 pub fn IUIAutomationElement::get_cached_is_required_for_form_checked(self : IUIAutomationElement) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_cached_is_required_for_form(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_cached_is_required_for_form(w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -7272,10 +7272,10 @@ pub fn IUIAutomationElement::get_cached_labeled_by(self : IUIAutomationElement, 
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::get_CachedLabeledBy`.
 pub fn IUIAutomationElement::get_cached_labeled_by_checked(self : IUIAutomationElement) -> IUIAutomationElement raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_cached_labeled_by(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_cached_labeled_by(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -7317,10 +7317,10 @@ pub fn IUIAutomationElement::get_cached_is_data_valid_for_form(self : IUIAutomat
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::get_CachedIsDataValidForForm`.
 pub fn IUIAutomationElement::get_cached_is_data_valid_for_form_checked(self : IUIAutomationElement) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_cached_is_data_valid_for_form(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_cached_is_data_valid_for_form(w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -7334,10 +7334,10 @@ pub fn IUIAutomationElement::get_cached_controller_for(self : IUIAutomationEleme
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::get_CachedControllerFor`.
 pub fn IUIAutomationElement::get_cached_controller_for_checked(self : IUIAutomationElement) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_cached_controller_for(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_cached_controller_for(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -7351,10 +7351,10 @@ pub fn IUIAutomationElement::get_cached_described_by(self : IUIAutomationElement
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::get_CachedDescribedBy`.
 pub fn IUIAutomationElement::get_cached_described_by_checked(self : IUIAutomationElement) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_cached_described_by(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_cached_described_by(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -7368,10 +7368,10 @@ pub fn IUIAutomationElement::get_cached_flows_to(self : IUIAutomationElement, re
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::get_CachedFlowsTo`.
 pub fn IUIAutomationElement::get_cached_flows_to_checked(self : IUIAutomationElement) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_cached_flows_to(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_cached_flows_to(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -7399,10 +7399,10 @@ pub fn IUIAutomationElement::get_clickable_point(self : IUIAutomationElement, cl
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationElement::GetClickablePoint`.
 pub fn IUIAutomationElement::get_clickable_point_checked(self : IUIAutomationElement, clickable : UInt64) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_clickable_point(clickable, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_clickable_point(clickable, w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -7563,10 +7563,10 @@ pub fn IUIAutomationTreeWalker::get_parent_element(self : IUIAutomationTreeWalke
 /// Checked `HRESULT` wrapper for `IUIAutomationTreeWalker::GetParentElement`.
 pub fn IUIAutomationTreeWalker::get_parent_element_checked(self : IUIAutomationTreeWalker, element : IUIAutomationElement) -> IUIAutomationElement raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(element.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_parent_element(element.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_parent_element(element.raw_ptr(), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -7581,10 +7581,10 @@ pub fn IUIAutomationTreeWalker::get_first_child_element(self : IUIAutomationTree
 /// Checked `HRESULT` wrapper for `IUIAutomationTreeWalker::GetFirstChildElement`.
 pub fn IUIAutomationTreeWalker::get_first_child_element_checked(self : IUIAutomationTreeWalker, element : IUIAutomationElement) -> IUIAutomationElement raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(element.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_first_child_element(element.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_first_child_element(element.raw_ptr(), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -7599,10 +7599,10 @@ pub fn IUIAutomationTreeWalker::get_last_child_element(self : IUIAutomationTreeW
 /// Checked `HRESULT` wrapper for `IUIAutomationTreeWalker::GetLastChildElement`.
 pub fn IUIAutomationTreeWalker::get_last_child_element_checked(self : IUIAutomationTreeWalker, element : IUIAutomationElement) -> IUIAutomationElement raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(element.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_last_child_element(element.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_last_child_element(element.raw_ptr(), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -7617,10 +7617,10 @@ pub fn IUIAutomationTreeWalker::get_next_sibling_element(self : IUIAutomationTre
 /// Checked `HRESULT` wrapper for `IUIAutomationTreeWalker::GetNextSiblingElement`.
 pub fn IUIAutomationTreeWalker::get_next_sibling_element_checked(self : IUIAutomationTreeWalker, element : IUIAutomationElement) -> IUIAutomationElement raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(element.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_next_sibling_element(element.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_next_sibling_element(element.raw_ptr(), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -7635,10 +7635,10 @@ pub fn IUIAutomationTreeWalker::get_previous_sibling_element(self : IUIAutomatio
 /// Checked `HRESULT` wrapper for `IUIAutomationTreeWalker::GetPreviousSiblingElement`.
 pub fn IUIAutomationTreeWalker::get_previous_sibling_element_checked(self : IUIAutomationTreeWalker, element : IUIAutomationElement) -> IUIAutomationElement raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(element.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_previous_sibling_element(element.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_previous_sibling_element(element.raw_ptr(), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -7653,10 +7653,10 @@ pub fn IUIAutomationTreeWalker::normalize_element(self : IUIAutomationTreeWalker
 /// Checked `HRESULT` wrapper for `IUIAutomationTreeWalker::NormalizeElement`.
 pub fn IUIAutomationTreeWalker::normalize_element_checked(self : IUIAutomationTreeWalker, element : IUIAutomationElement) -> IUIAutomationElement raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(element.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.normalize_element(element.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.normalize_element(element.raw_ptr(), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -7671,10 +7671,10 @@ pub fn IUIAutomationTreeWalker::get_parent_element_build_cache(self : IUIAutomat
 /// Checked `HRESULT` wrapper for `IUIAutomationTreeWalker::GetParentElementBuildCache`.
 pub fn IUIAutomationTreeWalker::get_parent_element_build_cache_checked(self : IUIAutomationTreeWalker, element : IUIAutomationElement, cache_request : UInt64) -> IUIAutomationElement raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(element.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_parent_element_build_cache(element.raw_ptr(), cache_request, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_parent_element_build_cache(element.raw_ptr(), cache_request, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -7689,10 +7689,10 @@ pub fn IUIAutomationTreeWalker::get_first_child_element_build_cache(self : IUIAu
 /// Checked `HRESULT` wrapper for `IUIAutomationTreeWalker::GetFirstChildElementBuildCache`.
 pub fn IUIAutomationTreeWalker::get_first_child_element_build_cache_checked(self : IUIAutomationTreeWalker, element : IUIAutomationElement, cache_request : UInt64) -> IUIAutomationElement raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(element.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_first_child_element_build_cache(element.raw_ptr(), cache_request, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_first_child_element_build_cache(element.raw_ptr(), cache_request, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -7707,10 +7707,10 @@ pub fn IUIAutomationTreeWalker::get_last_child_element_build_cache(self : IUIAut
 /// Checked `HRESULT` wrapper for `IUIAutomationTreeWalker::GetLastChildElementBuildCache`.
 pub fn IUIAutomationTreeWalker::get_last_child_element_build_cache_checked(self : IUIAutomationTreeWalker, element : IUIAutomationElement, cache_request : UInt64) -> IUIAutomationElement raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(element.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_last_child_element_build_cache(element.raw_ptr(), cache_request, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_last_child_element_build_cache(element.raw_ptr(), cache_request, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -7725,10 +7725,10 @@ pub fn IUIAutomationTreeWalker::get_next_sibling_element_build_cache(self : IUIA
 /// Checked `HRESULT` wrapper for `IUIAutomationTreeWalker::GetNextSiblingElementBuildCache`.
 pub fn IUIAutomationTreeWalker::get_next_sibling_element_build_cache_checked(self : IUIAutomationTreeWalker, element : IUIAutomationElement, cache_request : UInt64) -> IUIAutomationElement raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(element.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_next_sibling_element_build_cache(element.raw_ptr(), cache_request, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_next_sibling_element_build_cache(element.raw_ptr(), cache_request, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -7743,10 +7743,10 @@ pub fn IUIAutomationTreeWalker::get_previous_sibling_element_build_cache(self : 
 /// Checked `HRESULT` wrapper for `IUIAutomationTreeWalker::GetPreviousSiblingElementBuildCache`.
 pub fn IUIAutomationTreeWalker::get_previous_sibling_element_build_cache_checked(self : IUIAutomationTreeWalker, element : IUIAutomationElement, cache_request : UInt64) -> IUIAutomationElement raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(element.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_previous_sibling_element_build_cache(element.raw_ptr(), cache_request, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_previous_sibling_element_build_cache(element.raw_ptr(), cache_request, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -7761,10 +7761,10 @@ pub fn IUIAutomationTreeWalker::normalize_element_build_cache(self : IUIAutomati
 /// Checked `HRESULT` wrapper for `IUIAutomationTreeWalker::NormalizeElementBuildCache`.
 pub fn IUIAutomationTreeWalker::normalize_element_build_cache_checked(self : IUIAutomationTreeWalker, element : IUIAutomationElement, cache_request : UInt64) -> IUIAutomationElement raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(element.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.normalize_element_build_cache(element.raw_ptr(), cache_request, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.normalize_element_build_cache(element.raw_ptr(), cache_request, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -7778,10 +7778,10 @@ pub fn IUIAutomationTreeWalker::get_condition(self : IUIAutomationTreeWalker, co
 ///|
 /// Checked `HRESULT` wrapper for `IUIAutomationTreeWalker::get_Condition`.
 pub fn IUIAutomationTreeWalker::get_condition_checked(self : IUIAutomationTreeWalker) -> IUIAutomationCondition raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_condition(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationCondition::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_condition(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IUIAutomationCondition::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -7971,10 +7971,10 @@ pub fn IValueProvider::get_is_read_only(self : IValueProvider, p_ret_val : UInt6
 ///|
 /// Checked `HRESULT` wrapper for `IValueProvider::get_IsReadOnly`.
 pub fn IValueProvider::get_is_read_only_checked(self : IValueProvider) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_is_read_only(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_is_read_only(w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -8162,10 +8162,10 @@ pub fn IWindowProvider::wait_for_input_idle(self : IWindowProvider, milliseconds
 ///|
 /// Checked `HRESULT` wrapper for `IWindowProvider::WaitForInputIdle`.
 pub fn IWindowProvider::wait_for_input_idle_checked(self : IWindowProvider, milliseconds : Int32) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.wait_for_input_idle(milliseconds, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.wait_for_input_idle(milliseconds, w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -8179,10 +8179,10 @@ pub fn IWindowProvider::get_can_maximize(self : IWindowProvider, p_ret_val : UIn
 ///|
 /// Checked `HRESULT` wrapper for `IWindowProvider::get_CanMaximize`.
 pub fn IWindowProvider::get_can_maximize_checked(self : IWindowProvider) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_can_maximize(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_can_maximize(w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -8196,10 +8196,10 @@ pub fn IWindowProvider::get_can_minimize(self : IWindowProvider, p_ret_val : UIn
 ///|
 /// Checked `HRESULT` wrapper for `IWindowProvider::get_CanMinimize`.
 pub fn IWindowProvider::get_can_minimize_checked(self : IWindowProvider) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_can_minimize(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_can_minimize(w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -8213,10 +8213,10 @@ pub fn IWindowProvider::get_is_modal(self : IWindowProvider, p_ret_val : UInt64)
 ///|
 /// Checked `HRESULT` wrapper for `IWindowProvider::get_IsModal`.
 pub fn IWindowProvider::get_is_modal_checked(self : IWindowProvider) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_is_modal(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_is_modal(w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -8230,10 +8230,10 @@ pub fn IWindowProvider::get_window_visual_state(self : IWindowProvider, p_ret_va
 ///|
 /// Checked `HRESULT` wrapper for `IWindowProvider::get_WindowVisualState`.
 pub fn IWindowProvider::get_window_visual_state_checked(self : IWindowProvider) -> Int32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_window_visual_state(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_window_visual_state(w_out_0))
+  @Win32Runtime.com_out_slot_read_i32(w_out_0)
 }
 
 ///|
@@ -8247,10 +8247,10 @@ pub fn IWindowProvider::get_window_interaction_state(self : IWindowProvider, p_r
 ///|
 /// Checked `HRESULT` wrapper for `IWindowProvider::get_WindowInteractionState`.
 pub fn IWindowProvider::get_window_interaction_state_checked(self : IWindowProvider) -> Int32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_window_interaction_state(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_window_interaction_state(w_out_0))
+  @Win32Runtime.com_out_slot_read_i32(w_out_0)
 }
 
 ///|
@@ -8264,10 +8264,10 @@ pub fn IWindowProvider::get_is_topmost(self : IWindowProvider, p_ret_val : UInt6
 ///|
 /// Checked `HRESULT` wrapper for `IWindowProvider::get_IsTopmost`.
 pub fn IWindowProvider::get_is_topmost_checked(self : IWindowProvider) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_is_topmost(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_is_topmost(w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|

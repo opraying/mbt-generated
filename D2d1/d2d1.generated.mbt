@@ -3260,6 +3260,196 @@ pub fn ID2D1DeviceContext::fill_opacity_mask_v91(self : ID2D1DeviceContext, opac
 pub extend ID2D1DeviceContext with @Win32Runtime.AsComPtr::{tap}
 
 ///|
+/// `IID_ID2D1DrawingStateBlock` = `{28506e39-ebf6-46a1-bb47-fd85565ab957}`.
+pub fn iid_id2d1_drawing_state_block() -> @Win32Runtime.Guid {
+  @Win32Runtime.Guid::new(
+    0x28506E39U,
+    0xEBF6,
+    0x46A1,
+    b'\xBB',
+    b'\x47',
+    b'\xFD',
+    b'\x85',
+    b'\x56',
+    b'\x5A',
+    b'\xB9',
+    b'\x57',
+  )
+}
+
+///|
+/// COM interface `ID2D1DrawingStateBlock` (inherits `ID2D1Resource`).
+/// Represents the drawing state of a render target:_the antialiasing mode, transform, tags, and text-rendering options.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nn-d2d1-id2d1drawingstateblock>
+pub struct ID2D1DrawingStateBlock(@Win32Runtime.ComPtr)
+
+///|
+/// Adopt an owned `ComPtr` that already is a `ID2D1DrawingStateBlock` (no QueryInterface).
+pub fn ID2D1DrawingStateBlock::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> ID2D1DrawingStateBlock {
+  ID2D1DrawingStateBlock(ptr)
+}
+
+///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
+pub fn ID2D1DrawingStateBlock::from_raw(raw : UInt64) -> ID2D1DrawingStateBlock? {
+  match @Win32Runtime.ComPtr::from_raw(raw) {
+    Some(ptr) => Some(ID2D1DrawingStateBlock(ptr))
+    None => None
+  }
+}
+
+///|
+/// The underlying `ComPtr` (still owned by `self`).
+pub fn ID2D1DrawingStateBlock::as_com_ptr(self : ID2D1DrawingStateBlock) -> @Win32Runtime.ComPtr {
+  self.0
+}
+
+///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
+pub fn ID2D1DrawingStateBlock::raw_ptr(self : ID2D1DrawingStateBlock) -> UInt64 {
+  self.0.raw()
+}
+
+///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
+pub fn ID2D1DrawingStateBlock::release(self : ID2D1DrawingStateBlock) -> UInt32 {
+  self.0.release()
+}
+
+///|
+/// IID of `ID2D1DrawingStateBlock`.
+pub fn ID2D1DrawingStateBlock::iid() -> @Win32Runtime.Guid {
+  iid_id2d1_drawing_state_block()
+}
+
+///|
+/// `QueryInterface` `obj` for `ID2D1DrawingStateBlock`.
+pub fn ID2D1DrawingStateBlock::query(obj : @Win32Runtime.ComPtr) -> ID2D1DrawingStateBlock raise @Win32Runtime.Win32Failure {
+  ID2D1DrawingStateBlock(obj.query_interface(ID2D1DrawingStateBlock::iid()))
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ID2D1DrawingStateBlock with com_iid(_) {
+  ID2D1DrawingStateBlock::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ID2D1DrawingStateBlock with com_from_ptr(p) {
+  ID2D1DrawingStateBlock::from_com_ptr(p)
+}
+
+///|
+#deprecated("use ID2D1DrawingStateBlock::iid / ID2D1DrawingStateBlock::from_com_ptr")
+pub extend ID2D1DrawingStateBlock with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1DrawingStateBlock with iid() {
+  ID2D1DrawingStateBlock::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1DrawingStateBlock with from_com_ptr(p) {
+  ID2D1DrawingStateBlock::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1DrawingStateBlock with as_com_ptr(self) {
+  self.0
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for ID2D1DrawingStateBlock with as_com_ptr(self) {
+  self.0
+}
+
+///|
+/// `IUnknown::QueryInterface` for an arbitrary IID.
+pub fn ID2D1DrawingStateBlock::query_interface(self : ID2D1DrawingStateBlock, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  self.0.query_interface(iid)
+}
+
+///|
+/// Query this COM object for another typed COM interface `T`.
+pub fn[T : @Win32Runtime.ComInterface] ID2D1DrawingStateBlock::cast(self : ID2D1DrawingStateBlock) -> T raise @Win32Runtime.Win32Failure {
+  self.0.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1DrawingStateBlock::query_as(self : ID2D1DrawingStateBlock) -> T raise @Win32Runtime.Win32Failure {
+  self.0.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1DrawingStateBlock::cast_as(self : ID2D1DrawingStateBlock) -> T? {
+  try Some(self.0.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
+/// Upcast `ID2D1DrawingStateBlock` to its base interface `ID2D1Resource` (increments refcount).
+pub fn ID2D1DrawingStateBlock::to_id2d1_resource(self : ID2D1DrawingStateBlock) -> ID2D1Resource {
+  ID2D1Resource::from_com_ptr(self.0.clone())
+}
+
+///|
+/// vtable[0]: `ID2D1DrawingStateBlock::QueryInterface`
+pub fn ID2D1DrawingStateBlock::query_interface_v0(self : ID2D1DrawingStateBlock, riid : UInt64, ppv_object : UInt64) -> Int32 {
+  self.0.call2(0, riid, ppv_object)
+}
+
+///|
+/// vtable[1]: `ID2D1DrawingStateBlock::AddRef`
+pub fn ID2D1DrawingStateBlock::add_ref(self : ID2D1DrawingStateBlock) -> UInt32 {
+  self.0.call0(1).reinterpret_as_uint()
+}
+
+// vtable[2]: Release -> see ID2D1DrawingStateBlock::release()
+
+///|
+/// vtable[3]: `ID2D1DrawingStateBlock::GetFactory`
+pub fn ID2D1DrawingStateBlock::get_factory(self : ID2D1DrawingStateBlock, factory : UInt64) -> Unit {
+  ignore(self.0.call1(3, factory))
+}
+
+///|
+/// vtable[4]: `ID2D1DrawingStateBlock::GetDescription`
+/// Retrieves the antialiasing mode, transform, and tags portion of the drawing state.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1drawingstateblock-getdescription>
+pub fn ID2D1DrawingStateBlock::get_description(self : ID2D1DrawingStateBlock, state_description : UInt64) -> Unit {
+  ignore(self.0.call1(4, state_description))
+}
+
+///|
+/// vtable[5]: `ID2D1DrawingStateBlock::SetDescription`
+/// Specifies the antialiasing mode, transform, and tags portion of the drawing state.
+/// Docs: <https://learn.microsoft.com/windows/win32/Direct2D/id2d1drawingstateblock-setdescription>
+pub fn ID2D1DrawingStateBlock::set_description(self : ID2D1DrawingStateBlock, state_description : UInt64) -> Unit {
+  ignore(self.0.call1(5, state_description))
+}
+
+///|
+/// vtable[6]: `ID2D1DrawingStateBlock::SetTextRenderingParams`
+/// Specifies the text-rendering configuration of the drawing state.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1drawingstateblock-settextrenderingparams>
+pub fn ID2D1DrawingStateBlock::set_text_rendering_params(self : ID2D1DrawingStateBlock, text_rendering_params : UInt64) -> Unit {
+  ignore(self.0.call1(6, text_rendering_params))
+}
+
+///|
+/// vtable[7]: `ID2D1DrawingStateBlock::GetTextRenderingParams`
+/// Retrieves the text-rendering configuration of the drawing state.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1drawingstateblock-gettextrenderingparams>
+pub fn ID2D1DrawingStateBlock::get_text_rendering_params(self : ID2D1DrawingStateBlock, text_rendering_params : UInt64) -> Unit {
+  ignore(self.0.call1(7, text_rendering_params))
+}
+
+///|
+pub extend ID2D1DrawingStateBlock with @Win32Runtime.AsComPtr::{tap}
+
+///|
 /// `IID_ID2D1Effect` = `{28211a43-7d89-476f-8181-2d6159b220ad}`.
 pub fn iid_id2d1_effect() -> @Win32Runtime.Guid {
   @Win32Runtime.Guid::new(
@@ -3788,11 +3978,11 @@ pub fn ID2D1Factory::create_geometry_group(self : ID2D1Factory, fill_mode : Int3
 
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1Factory::CreateGeometryGroup`.
-pub fn ID2D1Factory::create_geometry_group_checked(self : ID2D1Factory, fill_mode : Int32, geometries : UInt64, geometries_count : UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn ID2D1Factory::create_geometry_group_checked(self : ID2D1Factory, fill_mode : Int32, geometries : UInt64, geometries_count : UInt32) -> ID2D1GeometryGroup raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.create_geometry_group(fill_mode, geometries, geometries_count, w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1GeometryGroup::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3857,11 +4047,11 @@ pub fn ID2D1Factory::create_drawing_state_block(self : ID2D1Factory, drawing_sta
 
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1Factory::CreateDrawingStateBlock`.
-pub fn ID2D1Factory::create_drawing_state_block_checked(self : ID2D1Factory, drawing_state_description : UInt64, text_rendering_params : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn ID2D1Factory::create_drawing_state_block_checked(self : ID2D1Factory, drawing_state_description : UInt64, text_rendering_params : UInt64) -> ID2D1DrawingStateBlock raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.create_drawing_state_block(drawing_state_description, text_rendering_params, w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1DrawingStateBlock::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4157,11 +4347,11 @@ pub fn ID2D1Factory1::create_geometry_group(self : ID2D1Factory1, fill_mode : In
 
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1Factory1::CreateGeometryGroup`.
-pub fn ID2D1Factory1::create_geometry_group_checked(self : ID2D1Factory1, fill_mode : Int32, geometries : UInt64, geometries_count : UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn ID2D1Factory1::create_geometry_group_checked(self : ID2D1Factory1, fill_mode : Int32, geometries : UInt64, geometries_count : UInt32) -> ID2D1GeometryGroup raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.create_geometry_group(fill_mode, geometries, geometries_count, w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1GeometryGroup::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4224,11 +4414,11 @@ pub fn ID2D1Factory1::create_drawing_state_block(self : ID2D1Factory1, drawing_s
 
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1Factory1::CreateDrawingStateBlock`.
-pub fn ID2D1Factory1::create_drawing_state_block_checked(self : ID2D1Factory1, drawing_state_description : UInt64, text_rendering_params : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn ID2D1Factory1::create_drawing_state_block_checked(self : ID2D1Factory1, drawing_state_description : UInt64, text_rendering_params : UInt64) -> ID2D1DrawingStateBlock raise @Win32Runtime.Win32Failure {
   let w_out_0 = @Win32Runtime.com_out_slot_alloc()
   defer @Win32Runtime.com_out_slot_free(w_out_0)
   @Win32Runtime.check_hresult(self.create_drawing_state_block(drawing_state_description, text_rendering_params, w_out_0))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1DrawingStateBlock::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4830,6 +5020,381 @@ pub fn ID2D1Geometry::widen_checked(self : ID2D1Geometry, stroke_width : Float, 
 
 ///|
 pub extend ID2D1Geometry with @Win32Runtime.AsComPtr::{tap}
+
+///|
+/// `IID_ID2D1GeometryGroup` = `{2cd906a6-12e2-11dc-9fed-001143a055f9}`.
+pub fn iid_id2d1_geometry_group() -> @Win32Runtime.Guid {
+  @Win32Runtime.Guid::new(
+    0x2CD906A6U,
+    0x12E2,
+    0x11DC,
+    b'\x9F',
+    b'\xED',
+    b'\x00',
+    b'\x11',
+    b'\x43',
+    b'\xA0',
+    b'\x55',
+    b'\xF9',
+  )
+}
+
+///|
+/// COM interface `ID2D1GeometryGroup` (inherits `ID2D1Geometry`).
+/// Represents a composite geometry, composed of other ID2D1Geometry objects.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nn-d2d1-id2d1geometrygroup>
+pub struct ID2D1GeometryGroup(@Win32Runtime.ComPtr)
+
+///|
+/// Adopt an owned `ComPtr` that already is a `ID2D1GeometryGroup` (no QueryInterface).
+pub fn ID2D1GeometryGroup::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> ID2D1GeometryGroup {
+  ID2D1GeometryGroup(ptr)
+}
+
+///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
+pub fn ID2D1GeometryGroup::from_raw(raw : UInt64) -> ID2D1GeometryGroup? {
+  match @Win32Runtime.ComPtr::from_raw(raw) {
+    Some(ptr) => Some(ID2D1GeometryGroup(ptr))
+    None => None
+  }
+}
+
+///|
+/// The underlying `ComPtr` (still owned by `self`).
+pub fn ID2D1GeometryGroup::as_com_ptr(self : ID2D1GeometryGroup) -> @Win32Runtime.ComPtr {
+  self.0
+}
+
+///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
+pub fn ID2D1GeometryGroup::raw_ptr(self : ID2D1GeometryGroup) -> UInt64 {
+  self.0.raw()
+}
+
+///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
+pub fn ID2D1GeometryGroup::release(self : ID2D1GeometryGroup) -> UInt32 {
+  self.0.release()
+}
+
+///|
+/// IID of `ID2D1GeometryGroup`.
+pub fn ID2D1GeometryGroup::iid() -> @Win32Runtime.Guid {
+  iid_id2d1_geometry_group()
+}
+
+///|
+/// `QueryInterface` `obj` for `ID2D1GeometryGroup`.
+pub fn ID2D1GeometryGroup::query(obj : @Win32Runtime.ComPtr) -> ID2D1GeometryGroup raise @Win32Runtime.Win32Failure {
+  ID2D1GeometryGroup(obj.query_interface(ID2D1GeometryGroup::iid()))
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ID2D1GeometryGroup with com_iid(_) {
+  ID2D1GeometryGroup::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ID2D1GeometryGroup with com_from_ptr(p) {
+  ID2D1GeometryGroup::from_com_ptr(p)
+}
+
+///|
+#deprecated("use ID2D1GeometryGroup::iid / ID2D1GeometryGroup::from_com_ptr")
+pub extend ID2D1GeometryGroup with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1GeometryGroup with iid() {
+  ID2D1GeometryGroup::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1GeometryGroup with from_com_ptr(p) {
+  ID2D1GeometryGroup::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1GeometryGroup with as_com_ptr(self) {
+  self.0
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for ID2D1GeometryGroup with as_com_ptr(self) {
+  self.0
+}
+
+///|
+/// `IUnknown::QueryInterface` for an arbitrary IID.
+pub fn ID2D1GeometryGroup::query_interface(self : ID2D1GeometryGroup, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  self.0.query_interface(iid)
+}
+
+///|
+/// Query this COM object for another typed COM interface `T`.
+pub fn[T : @Win32Runtime.ComInterface] ID2D1GeometryGroup::cast(self : ID2D1GeometryGroup) -> T raise @Win32Runtime.Win32Failure {
+  self.0.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1GeometryGroup::query_as(self : ID2D1GeometryGroup) -> T raise @Win32Runtime.Win32Failure {
+  self.0.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1GeometryGroup::cast_as(self : ID2D1GeometryGroup) -> T? {
+  try Some(self.0.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
+/// Upcast `ID2D1GeometryGroup` to its base interface `ID2D1Geometry` (increments refcount).
+pub fn ID2D1GeometryGroup::to_id2d1_geometry(self : ID2D1GeometryGroup) -> ID2D1Geometry {
+  ID2D1Geometry::from_com_ptr(self.0.clone())
+}
+
+///|
+/// vtable[0]: `ID2D1GeometryGroup::QueryInterface`
+pub fn ID2D1GeometryGroup::query_interface_v0(self : ID2D1GeometryGroup, riid : UInt64, ppv_object : UInt64) -> Int32 {
+  self.0.call2(0, riid, ppv_object)
+}
+
+///|
+/// vtable[1]: `ID2D1GeometryGroup::AddRef`
+pub fn ID2D1GeometryGroup::add_ref(self : ID2D1GeometryGroup) -> UInt32 {
+  self.0.call0(1).reinterpret_as_uint()
+}
+
+// vtable[2]: Release -> see ID2D1GeometryGroup::release()
+
+///|
+/// vtable[3]: `ID2D1GeometryGroup::GetFactory`
+pub fn ID2D1GeometryGroup::get_factory(self : ID2D1GeometryGroup, factory : UInt64) -> Unit {
+  ignore(self.0.call1(3, factory))
+}
+
+///|
+/// vtable[4]: `ID2D1GeometryGroup::GetBounds`
+pub fn ID2D1GeometryGroup::get_bounds(self : ID2D1GeometryGroup, world_transform : UInt64, bounds : UInt64) -> Int32 {
+  self.0.call2(4, world_transform, bounds)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID2D1GeometryGroup::GetBounds`.
+pub fn ID2D1GeometryGroup::get_bounds_checked(self : ID2D1GeometryGroup, world_transform : UInt64) -> D2D_RECT_F raise @Win32Runtime.Win32Failure {
+  let w_out_0 = FixedArray::make(16, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  @Win32Runtime.check_hresult(self.get_bounds(world_transform, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  D2D_RECT_F::from_fixed(w_out_0)
+}
+
+///|
+/// vtable[5]: `ID2D1GeometryGroup::GetWidenedBounds`
+pub fn ID2D1GeometryGroup::get_widened_bounds(self : ID2D1GeometryGroup, stroke_width : Float, stroke_style : UInt64, world_transform : UInt64, flattening_tolerance : Float, bounds : UInt64) -> Int32 {
+  self.0.callf_i64(5, @Win32Runtime.f32_arg(stroke_width), stroke_style, world_transform, @Win32Runtime.f32_arg(flattening_tolerance), bounds, 0UL, 9).to_int()
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID2D1GeometryGroup::GetWidenedBounds`.
+pub fn ID2D1GeometryGroup::get_widened_bounds_checked(self : ID2D1GeometryGroup, stroke_width : Float, stroke_style : ID2D1StrokeStyle, world_transform : UInt64, flattening_tolerance : Float) -> D2D_RECT_F raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(stroke_style.as_com_ptr())
+  let w_out_0 = FixedArray::make(16, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  @Win32Runtime.check_hresult(self.get_widened_bounds(stroke_width, stroke_style.raw_ptr(), world_transform, flattening_tolerance, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  D2D_RECT_F::from_fixed(w_out_0)
+}
+
+///|
+/// vtable[6]: `ID2D1GeometryGroup::StrokeContainsPoint`
+/// `point`: `D2D_POINT_2F` by value (8 bytes, passed in an integer register).
+pub fn ID2D1GeometryGroup::stroke_contains_point(self : ID2D1GeometryGroup, point : Bytes, stroke_width : Float, stroke_style : UInt64, world_transform : UInt64, flattening_tolerance : Float, contains : UInt64) -> Int32 {
+  self.0.callf_i64(6, @Win32Runtime.struct_arg(point, 8), @Win32Runtime.f32_arg(stroke_width), stroke_style, world_transform, @Win32Runtime.f32_arg(flattening_tolerance), contains, 18).to_int()
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID2D1GeometryGroup::StrokeContainsPoint`.
+pub fn ID2D1GeometryGroup::stroke_contains_point_checked(self : ID2D1GeometryGroup, point : D2D_POINT_2F, stroke_width : Float, stroke_style : ID2D1StrokeStyle, world_transform : UInt64, flattening_tolerance : Float) -> Bool raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(stroke_style.as_com_ptr())
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.stroke_contains_point(point.to_bytes(), stroke_width, stroke_style.raw_ptr(), world_transform, flattening_tolerance, w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
+}
+
+///|
+/// vtable[7]: `ID2D1GeometryGroup::FillContainsPoint`
+/// `point`: `D2D_POINT_2F` by value (8 bytes, passed in an integer register).
+pub fn ID2D1GeometryGroup::fill_contains_point(self : ID2D1GeometryGroup, point : Bytes, world_transform : UInt64, flattening_tolerance : Float, contains : UInt64) -> Int32 {
+  self.0.callf_i64(7, @Win32Runtime.struct_arg(point, 8), world_transform, @Win32Runtime.f32_arg(flattening_tolerance), contains, 0UL, 0UL, 4).to_int()
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID2D1GeometryGroup::FillContainsPoint`.
+pub fn ID2D1GeometryGroup::fill_contains_point_checked(self : ID2D1GeometryGroup, point : D2D_POINT_2F, world_transform : UInt64, flattening_tolerance : Float) -> Bool raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.fill_contains_point(point.to_bytes(), world_transform, flattening_tolerance, w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
+}
+
+///|
+/// vtable[8]: `ID2D1GeometryGroup::CompareWithGeometry`
+pub fn ID2D1GeometryGroup::compare_with_geometry(self : ID2D1GeometryGroup, input_geometry : UInt64, input_geometry_transform : UInt64, flattening_tolerance : Float, relation : UInt64) -> Int32 {
+  self.0.callf_i64(8, input_geometry, input_geometry_transform, @Win32Runtime.f32_arg(flattening_tolerance), relation, 0UL, 0UL, 4).to_int()
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID2D1GeometryGroup::CompareWithGeometry`.
+pub fn ID2D1GeometryGroup::compare_with_geometry_checked(self : ID2D1GeometryGroup, input_geometry : ID2D1Geometry, input_geometry_transform : UInt64, flattening_tolerance : Float) -> Int32 raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(input_geometry.as_com_ptr())
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.compare_with_geometry(input_geometry.raw_ptr(), input_geometry_transform, flattening_tolerance, w_out_0))
+  @Win32Runtime.com_out_slot_read_i32(w_out_0)
+}
+
+///|
+/// vtable[9]: `ID2D1GeometryGroup::Simplify`
+pub fn ID2D1GeometryGroup::simplify(self : ID2D1GeometryGroup, simplification_option : Int32, world_transform : UInt64, flattening_tolerance : Float, geometry_sink : UInt64) -> Int32 {
+  self.0.callf_i64(9, simplification_option.to_int64().reinterpret_as_uint64(), world_transform, @Win32Runtime.f32_arg(flattening_tolerance), geometry_sink, 0UL, 0UL, 4).to_int()
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID2D1GeometryGroup::Simplify`.
+pub fn ID2D1GeometryGroup::simplify_checked(self : ID2D1GeometryGroup, simplification_option : Int32, world_transform : UInt64, flattening_tolerance : Float, geometry_sink : ID2D1SimplifiedGeometrySink) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(geometry_sink.as_com_ptr())
+  @Win32Runtime.check_hresult(self.simplify(simplification_option, world_transform, flattening_tolerance, geometry_sink.raw_ptr()))
+}
+
+///|
+/// vtable[10]: `ID2D1GeometryGroup::Tessellate`
+pub fn ID2D1GeometryGroup::tessellate(self : ID2D1GeometryGroup, world_transform : UInt64, flattening_tolerance : Float, tessellation_sink : UInt64) -> Int32 {
+  self.0.callf_i64(10, world_transform, @Win32Runtime.f32_arg(flattening_tolerance), tessellation_sink, 0UL, 0UL, 0UL, 2).to_int()
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID2D1GeometryGroup::Tessellate`.
+pub fn ID2D1GeometryGroup::tessellate_checked(self : ID2D1GeometryGroup, world_transform : UInt64, flattening_tolerance : Float, tessellation_sink : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.tessellate(world_transform, flattening_tolerance, tessellation_sink))
+}
+
+///|
+/// vtable[11]: `ID2D1GeometryGroup::CombineWithGeometry`
+pub fn ID2D1GeometryGroup::combine_with_geometry(self : ID2D1GeometryGroup, input_geometry : UInt64, combine_mode : Int32, input_geometry_transform : UInt64, flattening_tolerance : Float, geometry_sink : UInt64) -> Int32 {
+  self.0.callf_i64(11, input_geometry, combine_mode.to_int64().reinterpret_as_uint64(), input_geometry_transform, @Win32Runtime.f32_arg(flattening_tolerance), geometry_sink, 0UL, 8).to_int()
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID2D1GeometryGroup::CombineWithGeometry`.
+pub fn ID2D1GeometryGroup::combine_with_geometry_checked(self : ID2D1GeometryGroup, input_geometry : ID2D1Geometry, combine_mode : Int32, input_geometry_transform : UInt64, flattening_tolerance : Float, geometry_sink : ID2D1SimplifiedGeometrySink) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(input_geometry.as_com_ptr())
+  defer @Win32Runtime.keep_alive_com(geometry_sink.as_com_ptr())
+  @Win32Runtime.check_hresult(self.combine_with_geometry(input_geometry.raw_ptr(), combine_mode, input_geometry_transform, flattening_tolerance, geometry_sink.raw_ptr()))
+}
+
+///|
+/// vtable[12]: `ID2D1GeometryGroup::Outline`
+pub fn ID2D1GeometryGroup::outline(self : ID2D1GeometryGroup, world_transform : UInt64, flattening_tolerance : Float, geometry_sink : UInt64) -> Int32 {
+  self.0.callf_i64(12, world_transform, @Win32Runtime.f32_arg(flattening_tolerance), geometry_sink, 0UL, 0UL, 0UL, 2).to_int()
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID2D1GeometryGroup::Outline`.
+pub fn ID2D1GeometryGroup::outline_checked(self : ID2D1GeometryGroup, world_transform : UInt64, flattening_tolerance : Float, geometry_sink : ID2D1SimplifiedGeometrySink) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(geometry_sink.as_com_ptr())
+  @Win32Runtime.check_hresult(self.outline(world_transform, flattening_tolerance, geometry_sink.raw_ptr()))
+}
+
+///|
+/// vtable[13]: `ID2D1GeometryGroup::ComputeArea`
+pub fn ID2D1GeometryGroup::compute_area(self : ID2D1GeometryGroup, world_transform : UInt64, flattening_tolerance : Float, area : UInt64) -> Int32 {
+  self.0.callf_i64(13, world_transform, @Win32Runtime.f32_arg(flattening_tolerance), area, 0UL, 0UL, 0UL, 2).to_int()
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID2D1GeometryGroup::ComputeArea`.
+pub fn ID2D1GeometryGroup::compute_area_checked(self : ID2D1GeometryGroup, world_transform : UInt64, flattening_tolerance : Float) -> Float raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.compute_area(world_transform, flattening_tolerance, w_out_0))
+  @Win32Runtime.com_out_slot_read_f32(w_out_0)
+}
+
+///|
+/// vtable[14]: `ID2D1GeometryGroup::ComputeLength`
+pub fn ID2D1GeometryGroup::compute_length(self : ID2D1GeometryGroup, world_transform : UInt64, flattening_tolerance : Float, length : UInt64) -> Int32 {
+  self.0.callf_i64(14, world_transform, @Win32Runtime.f32_arg(flattening_tolerance), length, 0UL, 0UL, 0UL, 2).to_int()
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID2D1GeometryGroup::ComputeLength`.
+pub fn ID2D1GeometryGroup::compute_length_checked(self : ID2D1GeometryGroup, world_transform : UInt64, flattening_tolerance : Float) -> Float raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.compute_length(world_transform, flattening_tolerance, w_out_0))
+  @Win32Runtime.com_out_slot_read_f32(w_out_0)
+}
+
+///|
+/// vtable[15]: `ID2D1GeometryGroup::ComputePointAtLength`
+pub fn ID2D1GeometryGroup::compute_point_at_length(self : ID2D1GeometryGroup, length : Float, world_transform : UInt64, flattening_tolerance : Float, point : UInt64, unit_tangent_vector : UInt64) -> Int32 {
+  self.0.callf_i64(15, @Win32Runtime.f32_arg(length), world_transform, @Win32Runtime.f32_arg(flattening_tolerance), point, unit_tangent_vector, 0UL, 5).to_int()
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID2D1GeometryGroup::ComputePointAtLength`.
+pub fn ID2D1GeometryGroup::compute_point_at_length_checked(self : ID2D1GeometryGroup, length : Float, world_transform : UInt64, flattening_tolerance : Float) -> (D2D_POINT_2F, D2D_POINT_2F) raise @Win32Runtime.Win32Failure {
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  let w_out_1 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_1)
+  @Win32Runtime.check_hresult(self.compute_point_at_length(length, world_transform, flattening_tolerance, @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
+  (D2D_POINT_2F::from_fixed(w_out_0), D2D_POINT_2F::from_fixed(w_out_1))
+}
+
+///|
+/// vtable[16]: `ID2D1GeometryGroup::Widen`
+pub fn ID2D1GeometryGroup::widen(self : ID2D1GeometryGroup, stroke_width : Float, stroke_style : UInt64, world_transform : UInt64, flattening_tolerance : Float, geometry_sink : UInt64) -> Int32 {
+  self.0.callf_i64(16, @Win32Runtime.f32_arg(stroke_width), stroke_style, world_transform, @Win32Runtime.f32_arg(flattening_tolerance), geometry_sink, 0UL, 9).to_int()
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID2D1GeometryGroup::Widen`.
+pub fn ID2D1GeometryGroup::widen_checked(self : ID2D1GeometryGroup, stroke_width : Float, stroke_style : ID2D1StrokeStyle, world_transform : UInt64, flattening_tolerance : Float, geometry_sink : ID2D1SimplifiedGeometrySink) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(stroke_style.as_com_ptr())
+  defer @Win32Runtime.keep_alive_com(geometry_sink.as_com_ptr())
+  @Win32Runtime.check_hresult(self.widen(stroke_width, stroke_style.raw_ptr(), world_transform, flattening_tolerance, geometry_sink.raw_ptr()))
+}
+
+///|
+/// vtable[17]: `ID2D1GeometryGroup::GetFillMode`
+/// Indicates how the intersecting areas of the geometries contained in this geometry group are combined.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1geometrygroup-getfillmode>
+pub fn ID2D1GeometryGroup::get_fill_mode(self : ID2D1GeometryGroup) -> Int32 {
+  self.0.call0(17)
+}
+
+///|
+/// vtable[18]: `ID2D1GeometryGroup::GetSourceGeometryCount`
+/// Indicates the number of geometry objects in the geometry group.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1geometrygroup-getsourcegeometrycount>
+pub fn ID2D1GeometryGroup::get_source_geometry_count(self : ID2D1GeometryGroup) -> UInt32 {
+  self.0.call0(18).reinterpret_as_uint()
+}
+
+///|
+/// vtable[19]: `ID2D1GeometryGroup::GetSourceGeometries`
+/// Retrieves the geometries in the geometry group.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1geometrygroup-getsourcegeometries>
+pub fn ID2D1GeometryGroup::get_source_geometries(self : ID2D1GeometryGroup, geometries : UInt64, geometries_count : UInt32) -> Unit {
+  ignore(self.0.call2(19, geometries, geometries_count.to_uint64()))
+}
+
+///|
+pub extend ID2D1GeometryGroup with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_ID2D1GeometrySink` = `{2cd9069f-12e2-11dc-9fed-001143a055f9}`.

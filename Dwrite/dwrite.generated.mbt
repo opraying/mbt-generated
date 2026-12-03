@@ -26,6 +26,16 @@ pub const SIZEOF_DWRITE_CLUSTER_METRICS : Int = 8
 /// Docs: <https://learn.microsoft.com/windows/win32/DirectWrite/dwrite-color-f>
 pub const SIZEOF_DWRITE_COLOR_F : Int = 16
 ///|
+/// `sizeof(DWRITE_COLOR_GLYPH_RUN)` (x64 bytes).
+/// Contains the information needed by renderers to draw glyph runs with glyph color information.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite_2/ns-dwrite_2-dwrite_color_glyph_run>
+pub const SIZEOF_DWRITE_COLOR_GLYPH_RUN : Int = 88
+///|
+/// `sizeof(DWRITE_FONT_FEATURE)` (x64 bytes).
+/// Specifies properties used to identify and execute typographic features in the current font face.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/ns-dwrite-dwrite_font_feature>
+pub const SIZEOF_DWRITE_FONT_FEATURE : Int = 8
+///|
 /// `sizeof(DWRITE_FONT_METRICS)` (x64 bytes).
 /// The DWRITE_FONT_METRICS structure specifies the metrics that are applicable to all glyphs within the font face.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/ns-dwrite-dwrite_font_metrics>
@@ -35,6 +45,11 @@ pub const SIZEOF_DWRITE_FONT_METRICS : Int = 20
 /// The DWRITE_FONT_METRICS1 structure specifies the metrics that are applicable to all glyphs within the font face.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite_1/ns-dwrite_1-dwrite_font_metrics1>
 pub const SIZEOF_DWRITE_FONT_METRICS1 : Int = 48
+///|
+/// `sizeof(DWRITE_FONT_PROPERTY)` (x64 bytes).
+/// Font property used for filtering font sets and building a font set with explicit properties.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite_3/ns-dwrite_3-dwrite_font_property>
+pub const SIZEOF_DWRITE_FONT_PROPERTY : Int = 24
 ///|
 /// `sizeof(DWRITE_GLYPH_METRICS)` (x64 bytes).
 /// Specifies the metrics of an individual glyph.
@@ -86,6 +101,21 @@ pub const SIZEOF_DWRITE_OVERHANG_METRICS : Int = 16
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite_1/ns-dwrite_1-dwrite_panose>
 pub const SIZEOF_DWRITE_PANOSE : Int = 10
 ///|
+/// `sizeof(DWRITE_SCRIPT_ANALYSIS)` (x64 bytes).
+/// Stores the association of text and its writing system script, as well as some display attributes.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/ns-dwrite-dwrite_script_analysis>
+pub const SIZEOF_DWRITE_SCRIPT_ANALYSIS : Int = 8
+///|
+/// `sizeof(DWRITE_SHAPING_GLYPH_PROPERTIES)` (x64 bytes).
+/// Contains shaping output properties for an output glyph.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/ns-dwrite-dwrite_shaping_glyph_properties>
+pub const SIZEOF_DWRITE_SHAPING_GLYPH_PROPERTIES : Int = 2
+///|
+/// `sizeof(DWRITE_SHAPING_TEXT_PROPERTIES)` (x64 bytes).
+/// Shaping output properties for an output glyph.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/ns-dwrite-dwrite_shaping_text_properties>
+pub const SIZEOF_DWRITE_SHAPING_TEXT_PROPERTIES : Int = 2
+///|
 /// `sizeof(DWRITE_STRIKETHROUGH)` (x64 bytes).
 /// Contains information regarding the size and placement of strikethroughs.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/ns-dwrite-dwrite_strikethrough>
@@ -106,6 +136,11 @@ pub const SIZEOF_DWRITE_TEXT_RANGE : Int = 8
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/ns-dwrite-dwrite_trimming>
 pub const SIZEOF_DWRITE_TRIMMING : Int = 12
 ///|
+/// `sizeof(DWRITE_TYPOGRAPHIC_FEATURES)` (x64 bytes).
+/// Contains a set of typographic features to be applied during text shaping.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/ns-dwrite-dwrite_typographic_features>
+pub const SIZEOF_DWRITE_TYPOGRAPHIC_FEATURES : Int = 16
+///|
 /// `sizeof(DWRITE_UNDERLINE)` (x64 bytes).
 /// Contains information about the width, thickness, offset, run height, reading direction, and flow direction of an underline.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/ns-dwrite-dwrite_underline>
@@ -120,6 +155,16 @@ pub const SIZEOF_DWRITE_UNICODE_RANGE : Int = 8
 /// Describes FILETIME and provides syntax, members, and additional remarks.
 /// Docs: <https://learn.microsoft.com/office/client-developer/outlook/mapi/filetime>
 pub const SIZEOF_FILETIME : Int = 8
+///|
+/// `sizeof(LOGFONTW)` (x64 bytes).
+/// Defines the attributes of a font. (LOGFONTW)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shtypes/ns-shtypes-logfontw>
+pub const SIZEOF_LOGFONTW : Int = 92
+///|
+/// `sizeof(RECT)` (x64 bytes).
+/// The RECT structure defines a rectangle by the coordinates of its upper-left and lower-right corners.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/windef/ns-windef-rect>
+pub const SIZEOF_RECT : Int = 16
 
 ///|
 /// `offsetof(D2D_POINT_2F, x)` (x64 bytes).
@@ -157,6 +202,30 @@ pub const OFF_DWRITE_COLOR_F_b : Int = 8
 ///|
 /// `offsetof(DWRITE_COLOR_F, a)` (x64 bytes).
 pub const OFF_DWRITE_COLOR_F_a : Int = 12
+///|
+/// `offsetof(DWRITE_COLOR_GLYPH_RUN, glyphRun)` (x64 bytes).
+pub const OFF_DWRITE_COLOR_GLYPH_RUN_glyphRun : Int = 0
+///|
+/// `offsetof(DWRITE_COLOR_GLYPH_RUN, glyphRunDescription)` (x64 bytes).
+pub const OFF_DWRITE_COLOR_GLYPH_RUN_glyphRunDescription : Int = 48
+///|
+/// `offsetof(DWRITE_COLOR_GLYPH_RUN, baselineOriginX)` (x64 bytes).
+pub const OFF_DWRITE_COLOR_GLYPH_RUN_baselineOriginX : Int = 56
+///|
+/// `offsetof(DWRITE_COLOR_GLYPH_RUN, baselineOriginY)` (x64 bytes).
+pub const OFF_DWRITE_COLOR_GLYPH_RUN_baselineOriginY : Int = 60
+///|
+/// `offsetof(DWRITE_COLOR_GLYPH_RUN, runColor)` (x64 bytes).
+pub const OFF_DWRITE_COLOR_GLYPH_RUN_runColor : Int = 64
+///|
+/// `offsetof(DWRITE_COLOR_GLYPH_RUN, paletteIndex)` (x64 bytes).
+pub const OFF_DWRITE_COLOR_GLYPH_RUN_paletteIndex : Int = 80
+///|
+/// `offsetof(DWRITE_FONT_FEATURE, nameTag)` (x64 bytes).
+pub const OFF_DWRITE_FONT_FEATURE_nameTag : Int = 0
+///|
+/// `offsetof(DWRITE_FONT_FEATURE, parameter)` (x64 bytes).
+pub const OFF_DWRITE_FONT_FEATURE_parameter : Int = 4
 ///|
 /// `offsetof(DWRITE_FONT_METRICS, designUnitsPerEm)` (x64 bytes).
 pub const OFF_DWRITE_FONT_METRICS_designUnitsPerEm : Int = 0
@@ -229,6 +298,15 @@ pub const OFF_DWRITE_FONT_METRICS1_superscriptSizeY : Int = 42
 ///|
 /// `offsetof(DWRITE_FONT_METRICS1, hasTypographicMetrics)` (x64 bytes).
 pub const OFF_DWRITE_FONT_METRICS1_hasTypographicMetrics : Int = 44
+///|
+/// `offsetof(DWRITE_FONT_PROPERTY, propertyId)` (x64 bytes).
+pub const OFF_DWRITE_FONT_PROPERTY_propertyId : Int = 0
+///|
+/// `offsetof(DWRITE_FONT_PROPERTY, propertyValue)` (x64 bytes).
+pub const OFF_DWRITE_FONT_PROPERTY_propertyValue : Int = 8
+///|
+/// `offsetof(DWRITE_FONT_PROPERTY, localeName)` (x64 bytes).
+pub const OFF_DWRITE_FONT_PROPERTY_localeName : Int = 16
 ///|
 /// `offsetof(DWRITE_GLYPH_METRICS, leftSideBearing)` (x64 bytes).
 pub const OFF_DWRITE_GLYPH_METRICS_leftSideBearing : Int = 0
@@ -491,6 +569,18 @@ pub const OFF_DWRITE_PANOSE_xAscent : Int = 9
 /// `offsetof(DWRITE_PANOSE, xHeight)` (x64 bytes).
 pub const OFF_DWRITE_PANOSE_xHeight : Int = 9
 ///|
+/// `offsetof(DWRITE_SCRIPT_ANALYSIS, script)` (x64 bytes).
+pub const OFF_DWRITE_SCRIPT_ANALYSIS_script : Int = 0
+///|
+/// `offsetof(DWRITE_SCRIPT_ANALYSIS, shapes)` (x64 bytes).
+pub const OFF_DWRITE_SCRIPT_ANALYSIS_shapes : Int = 4
+///|
+/// `offsetof(DWRITE_SHAPING_GLYPH_PROPERTIES, _bitfield)` (x64 bytes).
+pub const OFF_DWRITE_SHAPING_GLYPH_PROPERTIES__bitfield : Int = 0
+///|
+/// `offsetof(DWRITE_SHAPING_TEXT_PROPERTIES, _bitfield)` (x64 bytes).
+pub const OFF_DWRITE_SHAPING_TEXT_PROPERTIES__bitfield : Int = 0
+///|
 /// `offsetof(DWRITE_STRIKETHROUGH, width)` (x64 bytes).
 pub const OFF_DWRITE_STRIKETHROUGH_width : Int = 0
 ///|
@@ -554,6 +644,12 @@ pub const OFF_DWRITE_TRIMMING_delimiter : Int = 4
 /// `offsetof(DWRITE_TRIMMING, delimiterCount)` (x64 bytes).
 pub const OFF_DWRITE_TRIMMING_delimiterCount : Int = 8
 ///|
+/// `offsetof(DWRITE_TYPOGRAPHIC_FEATURES, features)` (x64 bytes).
+pub const OFF_DWRITE_TYPOGRAPHIC_FEATURES_features : Int = 0
+///|
+/// `offsetof(DWRITE_TYPOGRAPHIC_FEATURES, featureCount)` (x64 bytes).
+pub const OFF_DWRITE_TYPOGRAPHIC_FEATURES_featureCount : Int = 8
+///|
 /// `offsetof(DWRITE_UNDERLINE, width)` (x64 bytes).
 pub const OFF_DWRITE_UNDERLINE_width : Int = 0
 ///|
@@ -589,6 +685,60 @@ pub const OFF_FILETIME_dwLowDateTime : Int = 0
 ///|
 /// `offsetof(FILETIME, dwHighDateTime)` (x64 bytes).
 pub const OFF_FILETIME_dwHighDateTime : Int = 4
+///|
+/// `offsetof(LOGFONTW, lfHeight)` (x64 bytes).
+pub const OFF_LOGFONTW_lfHeight : Int = 0
+///|
+/// `offsetof(LOGFONTW, lfWidth)` (x64 bytes).
+pub const OFF_LOGFONTW_lfWidth : Int = 4
+///|
+/// `offsetof(LOGFONTW, lfEscapement)` (x64 bytes).
+pub const OFF_LOGFONTW_lfEscapement : Int = 8
+///|
+/// `offsetof(LOGFONTW, lfOrientation)` (x64 bytes).
+pub const OFF_LOGFONTW_lfOrientation : Int = 12
+///|
+/// `offsetof(LOGFONTW, lfWeight)` (x64 bytes).
+pub const OFF_LOGFONTW_lfWeight : Int = 16
+///|
+/// `offsetof(LOGFONTW, lfItalic)` (x64 bytes).
+pub const OFF_LOGFONTW_lfItalic : Int = 20
+///|
+/// `offsetof(LOGFONTW, lfUnderline)` (x64 bytes).
+pub const OFF_LOGFONTW_lfUnderline : Int = 21
+///|
+/// `offsetof(LOGFONTW, lfStrikeOut)` (x64 bytes).
+pub const OFF_LOGFONTW_lfStrikeOut : Int = 22
+///|
+/// `offsetof(LOGFONTW, lfCharSet)` (x64 bytes).
+pub const OFF_LOGFONTW_lfCharSet : Int = 23
+///|
+/// `offsetof(LOGFONTW, lfOutPrecision)` (x64 bytes).
+pub const OFF_LOGFONTW_lfOutPrecision : Int = 24
+///|
+/// `offsetof(LOGFONTW, lfClipPrecision)` (x64 bytes).
+pub const OFF_LOGFONTW_lfClipPrecision : Int = 25
+///|
+/// `offsetof(LOGFONTW, lfQuality)` (x64 bytes).
+pub const OFF_LOGFONTW_lfQuality : Int = 26
+///|
+/// `offsetof(LOGFONTW, lfPitchAndFamily)` (x64 bytes).
+pub const OFF_LOGFONTW_lfPitchAndFamily : Int = 27
+///|
+/// `offsetof(LOGFONTW, lfFaceName)` (x64 bytes).
+pub const OFF_LOGFONTW_lfFaceName : Int = 28
+///|
+/// `offsetof(RECT, left)` (x64 bytes).
+pub const OFF_RECT_left : Int = 0
+///|
+/// `offsetof(RECT, top)` (x64 bytes).
+pub const OFF_RECT_top : Int = 4
+///|
+/// `offsetof(RECT, right)` (x64 bytes).
+pub const OFF_RECT_right : Int = 8
+///|
+/// `offsetof(RECT, bottom)` (x64 bytes).
+pub const OFF_RECT_bottom : Int = 12
 
 ///|
 /// Fixed inline array length of `DWRITE_PANOSE.values`.
@@ -596,6 +746,12 @@ pub const LEN_DWRITE_PANOSE_values : Int = 10
 ///|
 /// Element byte size of `DWRITE_PANOSE.values`.
 pub const ELEM_SIZE_DWRITE_PANOSE_values : Int = 1
+///|
+/// Fixed inline array length of `LOGFONTW.lfFaceName`.
+pub const LEN_LOGFONTW_lfFaceName : Int = 32
+///|
+/// Element byte size of `LOGFONTW.lfFaceName`.
+pub const ELEM_SIZE_LOGFONTW_lfFaceName : Int = 2
 ///|
 /// `offsetof(DWRITE_CLUSTER_METRICS, canWrapLineAfter)` backing field (x64 bytes).
 pub const OFF_DWRITE_CLUSTER_METRICS_canWrapLineAfter : Int = 6
@@ -650,6 +806,87 @@ pub const BITOFF_DWRITE_CLUSTER_METRICS_padding : Int = 5
 ///|
 /// Bit length of `DWRITE_CLUSTER_METRICS.padding`.
 pub const BITLEN_DWRITE_CLUSTER_METRICS_padding : Int = 11
+///|
+/// `offsetof(DWRITE_SHAPING_GLYPH_PROPERTIES, justification)` backing field (x64 bytes).
+pub const OFF_DWRITE_SHAPING_GLYPH_PROPERTIES_justification : Int = 0
+///|
+/// Bit offset of `DWRITE_SHAPING_GLYPH_PROPERTIES.justification`.
+pub const BITOFF_DWRITE_SHAPING_GLYPH_PROPERTIES_justification : Int = 0
+///|
+/// Bit length of `DWRITE_SHAPING_GLYPH_PROPERTIES.justification`.
+pub const BITLEN_DWRITE_SHAPING_GLYPH_PROPERTIES_justification : Int = 4
+///|
+/// `offsetof(DWRITE_SHAPING_GLYPH_PROPERTIES, isClusterStart)` backing field (x64 bytes).
+pub const OFF_DWRITE_SHAPING_GLYPH_PROPERTIES_isClusterStart : Int = 0
+///|
+/// Bit offset of `DWRITE_SHAPING_GLYPH_PROPERTIES.isClusterStart`.
+pub const BITOFF_DWRITE_SHAPING_GLYPH_PROPERTIES_isClusterStart : Int = 4
+///|
+/// Bit length of `DWRITE_SHAPING_GLYPH_PROPERTIES.isClusterStart`.
+pub const BITLEN_DWRITE_SHAPING_GLYPH_PROPERTIES_isClusterStart : Int = 1
+///|
+/// `offsetof(DWRITE_SHAPING_GLYPH_PROPERTIES, isDiacritic)` backing field (x64 bytes).
+pub const OFF_DWRITE_SHAPING_GLYPH_PROPERTIES_isDiacritic : Int = 0
+///|
+/// Bit offset of `DWRITE_SHAPING_GLYPH_PROPERTIES.isDiacritic`.
+pub const BITOFF_DWRITE_SHAPING_GLYPH_PROPERTIES_isDiacritic : Int = 5
+///|
+/// Bit length of `DWRITE_SHAPING_GLYPH_PROPERTIES.isDiacritic`.
+pub const BITLEN_DWRITE_SHAPING_GLYPH_PROPERTIES_isDiacritic : Int = 1
+///|
+/// `offsetof(DWRITE_SHAPING_GLYPH_PROPERTIES, isZeroWidthSpace)` backing field (x64 bytes).
+pub const OFF_DWRITE_SHAPING_GLYPH_PROPERTIES_isZeroWidthSpace : Int = 0
+///|
+/// Bit offset of `DWRITE_SHAPING_GLYPH_PROPERTIES.isZeroWidthSpace`.
+pub const BITOFF_DWRITE_SHAPING_GLYPH_PROPERTIES_isZeroWidthSpace : Int = 6
+///|
+/// Bit length of `DWRITE_SHAPING_GLYPH_PROPERTIES.isZeroWidthSpace`.
+pub const BITLEN_DWRITE_SHAPING_GLYPH_PROPERTIES_isZeroWidthSpace : Int = 1
+///|
+/// `offsetof(DWRITE_SHAPING_GLYPH_PROPERTIES, reserved)` backing field (x64 bytes).
+pub const OFF_DWRITE_SHAPING_GLYPH_PROPERTIES_reserved : Int = 0
+///|
+/// Bit offset of `DWRITE_SHAPING_GLYPH_PROPERTIES.reserved`.
+pub const BITOFF_DWRITE_SHAPING_GLYPH_PROPERTIES_reserved : Int = 7
+///|
+/// Bit length of `DWRITE_SHAPING_GLYPH_PROPERTIES.reserved`.
+pub const BITLEN_DWRITE_SHAPING_GLYPH_PROPERTIES_reserved : Int = 9
+///|
+/// `offsetof(DWRITE_SHAPING_TEXT_PROPERTIES, isShapedAlone)` backing field (x64 bytes).
+pub const OFF_DWRITE_SHAPING_TEXT_PROPERTIES_isShapedAlone : Int = 0
+///|
+/// Bit offset of `DWRITE_SHAPING_TEXT_PROPERTIES.isShapedAlone`.
+pub const BITOFF_DWRITE_SHAPING_TEXT_PROPERTIES_isShapedAlone : Int = 0
+///|
+/// Bit length of `DWRITE_SHAPING_TEXT_PROPERTIES.isShapedAlone`.
+pub const BITLEN_DWRITE_SHAPING_TEXT_PROPERTIES_isShapedAlone : Int = 1
+///|
+/// `offsetof(DWRITE_SHAPING_TEXT_PROPERTIES, reserved1)` backing field (x64 bytes).
+pub const OFF_DWRITE_SHAPING_TEXT_PROPERTIES_reserved1 : Int = 0
+///|
+/// Bit offset of `DWRITE_SHAPING_TEXT_PROPERTIES.reserved1`.
+pub const BITOFF_DWRITE_SHAPING_TEXT_PROPERTIES_reserved1 : Int = 1
+///|
+/// Bit length of `DWRITE_SHAPING_TEXT_PROPERTIES.reserved1`.
+pub const BITLEN_DWRITE_SHAPING_TEXT_PROPERTIES_reserved1 : Int = 1
+///|
+/// `offsetof(DWRITE_SHAPING_TEXT_PROPERTIES, canBreakShapingAfter)` backing field (x64 bytes).
+pub const OFF_DWRITE_SHAPING_TEXT_PROPERTIES_canBreakShapingAfter : Int = 0
+///|
+/// Bit offset of `DWRITE_SHAPING_TEXT_PROPERTIES.canBreakShapingAfter`.
+pub const BITOFF_DWRITE_SHAPING_TEXT_PROPERTIES_canBreakShapingAfter : Int = 2
+///|
+/// Bit length of `DWRITE_SHAPING_TEXT_PROPERTIES.canBreakShapingAfter`.
+pub const BITLEN_DWRITE_SHAPING_TEXT_PROPERTIES_canBreakShapingAfter : Int = 1
+///|
+/// `offsetof(DWRITE_SHAPING_TEXT_PROPERTIES, reserved)` backing field (x64 bytes).
+pub const OFF_DWRITE_SHAPING_TEXT_PROPERTIES_reserved : Int = 0
+///|
+/// Bit offset of `DWRITE_SHAPING_TEXT_PROPERTIES.reserved`.
+pub const BITOFF_DWRITE_SHAPING_TEXT_PROPERTIES_reserved : Int = 3
+///|
+/// Bit length of `DWRITE_SHAPING_TEXT_PROPERTIES.reserved`.
+pub const BITLEN_DWRITE_SHAPING_TEXT_PROPERTIES_reserved : Int = 13
 
 ///|
 /// Typed Win32 struct `DWRITE_FONT_METRICS` (20 bytes, x64 layout).
@@ -1146,6 +1383,183 @@ pub const DWRITE_WORD_WRAPPING_WRAP : Int32 = 0
 pub extern "C" fn d_write_create_factory(factory_type : Int32, iid : Bytes, factory : Bytes) -> Int32 = "DWriteCreateFactory"
 
 ///|
+/// `IID_IDWriteColorGlyphRunEnumerator` = `{d31fbe17-f157-41a2-8d24-cb779e0560e8}`.
+pub fn iid_id_write_color_glyph_run_enumerator() -> @Win32Runtime.Guid {
+  @Win32Runtime.Guid::new(
+    0xD31FBE17U,
+    0xF157,
+    0x41A2,
+    b'\x8D',
+    b'\x24',
+    b'\xCB',
+    b'\x77',
+    b'\x9E',
+    b'\x05',
+    b'\x60',
+    b'\xE8',
+  )
+}
+
+///|
+/// COM interface `IDWriteColorGlyphRunEnumerator` (inherits `IUnknown`).
+/// This interface allows the application to enumerate through the color glyph runs.
+/// Docs: <https://learn.microsoft.com/windows/win32/DirectWrite/idwritecolorglyphrunenumerator>
+pub struct IDWriteColorGlyphRunEnumerator(@Win32Runtime.ComPtr)
+
+///|
+/// Adopt an owned `ComPtr` that already is a `IDWriteColorGlyphRunEnumerator` (no QueryInterface).
+pub fn IDWriteColorGlyphRunEnumerator::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDWriteColorGlyphRunEnumerator {
+  IDWriteColorGlyphRunEnumerator(ptr)
+}
+
+///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
+pub fn IDWriteColorGlyphRunEnumerator::from_raw(raw : UInt64) -> IDWriteColorGlyphRunEnumerator? {
+  match @Win32Runtime.ComPtr::from_raw(raw) {
+    Some(ptr) => Some(IDWriteColorGlyphRunEnumerator(ptr))
+    None => None
+  }
+}
+
+///|
+/// The underlying `ComPtr` (still owned by `self`).
+pub fn IDWriteColorGlyphRunEnumerator::as_com_ptr(self : IDWriteColorGlyphRunEnumerator) -> @Win32Runtime.ComPtr {
+  self.0
+}
+
+///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
+pub fn IDWriteColorGlyphRunEnumerator::raw_ptr(self : IDWriteColorGlyphRunEnumerator) -> UInt64 {
+  self.0.raw()
+}
+
+///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
+pub fn IDWriteColorGlyphRunEnumerator::release(self : IDWriteColorGlyphRunEnumerator) -> UInt32 {
+  self.0.release()
+}
+
+///|
+/// IID of `IDWriteColorGlyphRunEnumerator`.
+pub fn IDWriteColorGlyphRunEnumerator::iid() -> @Win32Runtime.Guid {
+  iid_id_write_color_glyph_run_enumerator()
+}
+
+///|
+/// `QueryInterface` `obj` for `IDWriteColorGlyphRunEnumerator`.
+pub fn IDWriteColorGlyphRunEnumerator::query(obj : @Win32Runtime.ComPtr) -> IDWriteColorGlyphRunEnumerator raise @Win32Runtime.Win32Failure {
+  IDWriteColorGlyphRunEnumerator(obj.query_interface(IDWriteColorGlyphRunEnumerator::iid()))
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IDWriteColorGlyphRunEnumerator with com_iid(_) {
+  IDWriteColorGlyphRunEnumerator::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IDWriteColorGlyphRunEnumerator with com_from_ptr(p) {
+  IDWriteColorGlyphRunEnumerator::from_com_ptr(p)
+}
+
+///|
+#deprecated("use IDWriteColorGlyphRunEnumerator::iid / IDWriteColorGlyphRunEnumerator::from_com_ptr")
+pub extend IDWriteColorGlyphRunEnumerator with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteColorGlyphRunEnumerator with iid() {
+  IDWriteColorGlyphRunEnumerator::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteColorGlyphRunEnumerator with from_com_ptr(p) {
+  IDWriteColorGlyphRunEnumerator::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteColorGlyphRunEnumerator with as_com_ptr(self) {
+  self.0
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDWriteColorGlyphRunEnumerator with as_com_ptr(self) {
+  self.0
+}
+
+///|
+/// `IUnknown::QueryInterface` for an arbitrary IID.
+pub fn IDWriteColorGlyphRunEnumerator::query_interface(self : IDWriteColorGlyphRunEnumerator, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  self.0.query_interface(iid)
+}
+
+///|
+/// Query this COM object for another typed COM interface `T`.
+pub fn[T : @Win32Runtime.ComInterface] IDWriteColorGlyphRunEnumerator::cast(self : IDWriteColorGlyphRunEnumerator) -> T raise @Win32Runtime.Win32Failure {
+  self.0.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteColorGlyphRunEnumerator::query_as(self : IDWriteColorGlyphRunEnumerator) -> T raise @Win32Runtime.Win32Failure {
+  self.0.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteColorGlyphRunEnumerator::cast_as(self : IDWriteColorGlyphRunEnumerator) -> T? {
+  try Some(self.0.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
+/// vtable[0]: `IDWriteColorGlyphRunEnumerator::QueryInterface`
+pub fn IDWriteColorGlyphRunEnumerator::query_interface_v0(self : IDWriteColorGlyphRunEnumerator, riid : UInt64, ppv_object : UInt64) -> Int32 {
+  self.0.call2(0, riid, ppv_object)
+}
+
+///|
+/// vtable[1]: `IDWriteColorGlyphRunEnumerator::AddRef`
+pub fn IDWriteColorGlyphRunEnumerator::add_ref(self : IDWriteColorGlyphRunEnumerator) -> UInt32 {
+  self.0.call0(1).reinterpret_as_uint()
+}
+
+// vtable[2]: Release -> see IDWriteColorGlyphRunEnumerator::release()
+
+///|
+/// vtable[3]: `IDWriteColorGlyphRunEnumerator::MoveNext`
+/// Move to the next glyph run in the enumerator.
+/// Docs: <https://learn.microsoft.com/windows/win32/DirectWrite/idwritecolorglyphrunenumerator-movenext>
+pub fn IDWriteColorGlyphRunEnumerator::move_next(self : IDWriteColorGlyphRunEnumerator, has_run : UInt64) -> Int32 {
+  self.0.call1(3, has_run)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IDWriteColorGlyphRunEnumerator::MoveNext`.
+pub fn IDWriteColorGlyphRunEnumerator::move_next_checked(self : IDWriteColorGlyphRunEnumerator) -> Bool raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.move_next(w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
+}
+
+///|
+/// vtable[4]: `IDWriteColorGlyphRunEnumerator::GetCurrentRun`
+/// Returns the current glyph run of the enumerator.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite_2/nf-dwrite_2-idwritecolorglyphrunenumerator-getcurrentrun>
+pub fn IDWriteColorGlyphRunEnumerator::get_current_run(self : IDWriteColorGlyphRunEnumerator, color_glyph_run : UInt64) -> Int32 {
+  self.0.call1(4, color_glyph_run)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IDWriteColorGlyphRunEnumerator::GetCurrentRun`.
+pub fn IDWriteColorGlyphRunEnumerator::get_current_run_checked(self : IDWriteColorGlyphRunEnumerator, color_glyph_run : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.get_current_run(color_glyph_run))
+}
+
+///|
+pub extend IDWriteColorGlyphRunEnumerator with @Win32Runtime.AsComPtr::{tap}
+
+///|
 /// `IID_IDWriteFactory` = `{b859ee5a-d838-4b5b-a2e8-1adc7d93db48}`.
 pub fn iid_id_write_factory() -> @Win32Runtime.Guid {
   @Win32Runtime.Guid::new(
@@ -1299,10 +1713,10 @@ pub fn IDWriteFactory::get_system_font_collection(self : IDWriteFactory, font_co
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory::GetSystemFontCollection`.
 pub fn IDWriteFactory::get_system_font_collection_checked(self : IDWriteFactory, check_for_updates : Bool) -> IDWriteFontCollection raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_system_font_collection(@Win32Runtime.fixed_bytes_ptr(w_out_0), if check_for_updates { 1 } else { 0 }))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_system_font_collection(w_out_0, if check_for_updates { 1 } else { 0 }))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1316,10 +1730,10 @@ pub fn IDWriteFactory::create_custom_font_collection(self : IDWriteFactory, coll
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory::CreateCustomFontCollection`.
 pub fn IDWriteFactory::create_custom_font_collection_checked(self : IDWriteFactory, collection_loader : UInt64, collection_key : UInt64, collection_key_size : UInt32) -> IDWriteFontCollection raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_custom_font_collection(collection_loader, collection_key, collection_key_size, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_custom_font_collection(collection_loader, collection_key, collection_key_size, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1360,13 +1774,13 @@ pub fn IDWriteFactory::create_font_file_reference(self : IDWriteFactory, file_pa
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory::CreateFontFileReference`.
-pub fn IDWriteFactory::create_font_file_reference_checked(self : IDWriteFactory, file_path : String, last_write_time : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDWriteFactory::create_font_file_reference_checked(self : IDWriteFactory, file_path : String, last_write_time : UInt64) -> IDWriteFontFile raise @Win32Runtime.Win32Failure {
   let w_str_0 = @Win32Runtime.to_wide_cstr(file_path)
   defer @Win32Runtime.keep_alive(w_str_0)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_font_file_reference(@Win32Runtime.wide_cstr_ptr(w_str_0), last_write_time, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_font_file_reference(@Win32Runtime.wide_cstr_ptr(w_str_0), last_write_time, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontFile::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1379,11 +1793,11 @@ pub fn IDWriteFactory::create_custom_font_file_reference(self : IDWriteFactory, 
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory::CreateCustomFontFileReference`.
-pub fn IDWriteFactory::create_custom_font_file_reference_checked(self : IDWriteFactory, font_file_reference_key : UInt64, font_file_reference_key_size : UInt32, font_file_loader : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_custom_font_file_reference(font_file_reference_key, font_file_reference_key_size, font_file_loader, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory::create_custom_font_file_reference_checked(self : IDWriteFactory, font_file_reference_key : UInt64, font_file_reference_key_size : UInt32, font_file_loader : UInt64) -> IDWriteFontFile raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_custom_font_file_reference(font_file_reference_key, font_file_reference_key_size, font_file_loader, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontFile::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1397,10 +1811,10 @@ pub fn IDWriteFactory::create_font_face(self : IDWriteFactory, font_face_type : 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory::CreateFontFace`.
 pub fn IDWriteFactory::create_font_face_checked(self : IDWriteFactory, font_face_type : Int32, number_of_files : UInt32, font_files : UInt64, face_index : UInt32, font_face_simulation_flags : Int32) -> IDWriteFontFace raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_font_face(font_face_type, number_of_files, font_files, face_index, font_face_simulation_flags, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteFontFace::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_font_face(font_face_type, number_of_files, font_files, face_index, font_face_simulation_flags, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontFace::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1413,11 +1827,11 @@ pub fn IDWriteFactory::create_rendering_params(self : IDWriteFactory, rendering_
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory::CreateRenderingParams`.
-pub fn IDWriteFactory::create_rendering_params_checked(self : IDWriteFactory) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_rendering_params(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory::create_rendering_params_checked(self : IDWriteFactory) -> IDWriteRenderingParams raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_rendering_params(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteRenderingParams::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1430,11 +1844,11 @@ pub fn IDWriteFactory::create_monitor_rendering_params(self : IDWriteFactory, mo
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory::CreateMonitorRenderingParams`.
-pub fn IDWriteFactory::create_monitor_rendering_params_checked(self : IDWriteFactory, monitor : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_monitor_rendering_params(monitor, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory::create_monitor_rendering_params_checked(self : IDWriteFactory, monitor : UInt64) -> IDWriteRenderingParams raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_monitor_rendering_params(monitor, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteRenderingParams::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1447,11 +1861,11 @@ pub fn IDWriteFactory::create_custom_rendering_params(self : IDWriteFactory, gam
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory::CreateCustomRenderingParams`.
-pub fn IDWriteFactory::create_custom_rendering_params_checked(self : IDWriteFactory, gamma : Float, enhanced_contrast : Float, clear_type_level : Float, pixel_geometry : Int32, rendering_mode : Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_custom_rendering_params(gamma, enhanced_contrast, clear_type_level, pixel_geometry, rendering_mode, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory::create_custom_rendering_params_checked(self : IDWriteFactory, gamma : Float, enhanced_contrast : Float, clear_type_level : Float, pixel_geometry : Int32, rendering_mode : Int32) -> IDWriteRenderingParams raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_custom_rendering_params(gamma, enhanced_contrast, clear_type_level, pixel_geometry, rendering_mode, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteRenderingParams::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1498,10 +1912,10 @@ pub fn IDWriteFactory::create_text_format_checked(self : IDWriteFactory, font_fa
   defer @Win32Runtime.keep_alive_com(font_collection.as_com_ptr())
   let w_str_6 = @Win32Runtime.to_wide_cstr(locale_name)
   defer @Win32Runtime.keep_alive(w_str_6)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_text_format(@Win32Runtime.wide_cstr_ptr(w_str_0), font_collection.raw_ptr(), font_weight, font_style, font_stretch, font_size, @Win32Runtime.wide_cstr_ptr(w_str_6), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteTextFormat::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_text_format(@Win32Runtime.wide_cstr_ptr(w_str_0), font_collection.raw_ptr(), font_weight, font_style, font_stretch, font_size, @Win32Runtime.wide_cstr_ptr(w_str_6), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteTextFormat::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1514,11 +1928,11 @@ pub fn IDWriteFactory::create_typography(self : IDWriteFactory, typography : UIn
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory::CreateTypography`.
-pub fn IDWriteFactory::create_typography_checked(self : IDWriteFactory) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_typography(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory::create_typography_checked(self : IDWriteFactory) -> IDWriteTypography raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_typography(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteTypography::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1531,11 +1945,11 @@ pub fn IDWriteFactory::get_gdi_interop(self : IDWriteFactory, gdi_interop : UInt
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory::GetGdiInterop`.
-pub fn IDWriteFactory::get_gdi_interop_checked(self : IDWriteFactory) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_gdi_interop(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory::get_gdi_interop_checked(self : IDWriteFactory) -> IDWriteGdiInterop raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_gdi_interop(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteGdiInterop::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1552,10 +1966,10 @@ pub fn IDWriteFactory::create_text_layout_checked(self : IDWriteFactory, string 
   let w_str_0 = @Win32Runtime.to_wide_cstr(string)
   defer @Win32Runtime.keep_alive(w_str_0)
   defer @Win32Runtime.keep_alive_com(text_format.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_text_layout(@Win32Runtime.wide_cstr_ptr(w_str_0), string_length, text_format.raw_ptr(), max_width, max_height, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteTextLayout::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_text_layout(@Win32Runtime.wide_cstr_ptr(w_str_0), string_length, text_format.raw_ptr(), max_width, max_height, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteTextLayout::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1572,10 +1986,10 @@ pub fn IDWriteFactory::create_gdi_compatible_text_layout_checked(self : IDWriteF
   let w_str_0 = @Win32Runtime.to_wide_cstr(string)
   defer @Win32Runtime.keep_alive(w_str_0)
   defer @Win32Runtime.keep_alive_com(text_format.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_gdi_compatible_text_layout(@Win32Runtime.wide_cstr_ptr(w_str_0), string_length, text_format.raw_ptr(), layout_width, layout_height, pixels_per_dip, transform, if use_gdi_natural { 1 } else { 0 }, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteTextLayout::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_gdi_compatible_text_layout(@Win32Runtime.wide_cstr_ptr(w_str_0), string_length, text_format.raw_ptr(), layout_width, layout_height, pixels_per_dip, transform, if use_gdi_natural { 1 } else { 0 }, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteTextLayout::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1590,10 +2004,10 @@ pub fn IDWriteFactory::create_ellipsis_trimming_sign(self : IDWriteFactory, text
 /// Checked `HRESULT` wrapper for `IDWriteFactory::CreateEllipsisTrimmingSign`.
 pub fn IDWriteFactory::create_ellipsis_trimming_sign_checked(self : IDWriteFactory, text_format : IDWriteTextFormat) -> IDWriteInlineObject raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(text_format.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_ellipsis_trimming_sign(text_format.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteInlineObject::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_ellipsis_trimming_sign(text_format.raw_ptr(), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteInlineObject::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1606,11 +2020,11 @@ pub fn IDWriteFactory::create_text_analyzer(self : IDWriteFactory, text_analyzer
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory::CreateTextAnalyzer`.
-pub fn IDWriteFactory::create_text_analyzer_checked(self : IDWriteFactory) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_text_analyzer(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory::create_text_analyzer_checked(self : IDWriteFactory) -> IDWriteTextAnalyzer raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_text_analyzer(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteTextAnalyzer::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1623,13 +2037,13 @@ pub fn IDWriteFactory::create_number_substitution(self : IDWriteFactory, substit
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory::CreateNumberSubstitution`.
-pub fn IDWriteFactory::create_number_substitution_checked(self : IDWriteFactory, substitution_method : Int32, locale_name : String, ignore_user_override : Bool) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDWriteFactory::create_number_substitution_checked(self : IDWriteFactory, substitution_method : Int32, locale_name : String, ignore_user_override : Bool) -> IDWriteNumberSubstitution raise @Win32Runtime.Win32Failure {
   let w_str_1 = @Win32Runtime.to_wide_cstr(locale_name)
   defer @Win32Runtime.keep_alive(w_str_1)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_number_substitution(substitution_method, @Win32Runtime.wide_cstr_ptr(w_str_1), if ignore_user_override { 1 } else { 0 }, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_number_substitution(substitution_method, @Win32Runtime.wide_cstr_ptr(w_str_1), if ignore_user_override { 1 } else { 0 }, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteNumberSubstitution::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1642,11 +2056,11 @@ pub fn IDWriteFactory::create_glyph_run_analysis(self : IDWriteFactory, glyph_ru
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory::CreateGlyphRunAnalysis`.
-pub fn IDWriteFactory::create_glyph_run_analysis_checked(self : IDWriteFactory, glyph_run : UInt64, pixels_per_dip : Float, transform : UInt64, rendering_mode : Int32, measuring_mode : Int32, baseline_origin_x : Float, baseline_origin_y : Float) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_glyph_run_analysis(glyph_run, pixels_per_dip, transform, rendering_mode, measuring_mode, baseline_origin_x, baseline_origin_y, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory::create_glyph_run_analysis_checked(self : IDWriteFactory, glyph_run : UInt64, pixels_per_dip : Float, transform : UInt64, rendering_mode : Int32, measuring_mode : Int32, baseline_origin_x : Float, baseline_origin_y : Float) -> IDWriteGlyphRunAnalysis raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_glyph_run_analysis(glyph_run, pixels_per_dip, transform, rendering_mode, measuring_mode, baseline_origin_x, baseline_origin_y, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteGlyphRunAnalysis::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1810,10 +2224,10 @@ pub fn IDWriteFactory1::get_system_font_collection(self : IDWriteFactory1, font_
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory1::GetSystemFontCollection`.
 pub fn IDWriteFactory1::get_system_font_collection_checked(self : IDWriteFactory1, check_for_updates : Bool) -> IDWriteFontCollection raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_system_font_collection(@Win32Runtime.fixed_bytes_ptr(w_out_0), if check_for_updates { 1 } else { 0 }))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_system_font_collection(w_out_0, if check_for_updates { 1 } else { 0 }))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1825,10 +2239,10 @@ pub fn IDWriteFactory1::create_custom_font_collection(self : IDWriteFactory1, co
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory1::CreateCustomFontCollection`.
 pub fn IDWriteFactory1::create_custom_font_collection_checked(self : IDWriteFactory1, collection_loader : UInt64, collection_key : UInt64, collection_key_size : UInt32) -> IDWriteFontCollection raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_custom_font_collection(collection_loader, collection_key, collection_key_size, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_custom_font_collection(collection_loader, collection_key, collection_key_size, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1863,13 +2277,13 @@ pub fn IDWriteFactory1::create_font_file_reference(self : IDWriteFactory1, file_
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory1::CreateFontFileReference`.
-pub fn IDWriteFactory1::create_font_file_reference_checked(self : IDWriteFactory1, file_path : String, last_write_time : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDWriteFactory1::create_font_file_reference_checked(self : IDWriteFactory1, file_path : String, last_write_time : UInt64) -> IDWriteFontFile raise @Win32Runtime.Win32Failure {
   let w_str_0 = @Win32Runtime.to_wide_cstr(file_path)
   defer @Win32Runtime.keep_alive(w_str_0)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_font_file_reference(@Win32Runtime.wide_cstr_ptr(w_str_0), last_write_time, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_font_file_reference(@Win32Runtime.wide_cstr_ptr(w_str_0), last_write_time, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontFile::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1880,11 +2294,11 @@ pub fn IDWriteFactory1::create_custom_font_file_reference(self : IDWriteFactory1
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory1::CreateCustomFontFileReference`.
-pub fn IDWriteFactory1::create_custom_font_file_reference_checked(self : IDWriteFactory1, font_file_reference_key : UInt64, font_file_reference_key_size : UInt32, font_file_loader : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_custom_font_file_reference(font_file_reference_key, font_file_reference_key_size, font_file_loader, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory1::create_custom_font_file_reference_checked(self : IDWriteFactory1, font_file_reference_key : UInt64, font_file_reference_key_size : UInt32, font_file_loader : UInt64) -> IDWriteFontFile raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_custom_font_file_reference(font_file_reference_key, font_file_reference_key_size, font_file_loader, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontFile::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1896,10 +2310,10 @@ pub fn IDWriteFactory1::create_font_face(self : IDWriteFactory1, font_face_type 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory1::CreateFontFace`.
 pub fn IDWriteFactory1::create_font_face_checked(self : IDWriteFactory1, font_face_type : Int32, number_of_files : UInt32, font_files : UInt64, face_index : UInt32, font_face_simulation_flags : Int32) -> IDWriteFontFace raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_font_face(font_face_type, number_of_files, font_files, face_index, font_face_simulation_flags, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteFontFace::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_font_face(font_face_type, number_of_files, font_files, face_index, font_face_simulation_flags, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontFace::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1910,11 +2324,11 @@ pub fn IDWriteFactory1::create_rendering_params(self : IDWriteFactory1, renderin
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory1::CreateRenderingParams`.
-pub fn IDWriteFactory1::create_rendering_params_checked(self : IDWriteFactory1) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_rendering_params(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory1::create_rendering_params_checked(self : IDWriteFactory1) -> IDWriteRenderingParams raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_rendering_params(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteRenderingParams::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1925,11 +2339,11 @@ pub fn IDWriteFactory1::create_monitor_rendering_params(self : IDWriteFactory1, 
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory1::CreateMonitorRenderingParams`.
-pub fn IDWriteFactory1::create_monitor_rendering_params_checked(self : IDWriteFactory1, monitor : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_monitor_rendering_params(monitor, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory1::create_monitor_rendering_params_checked(self : IDWriteFactory1, monitor : UInt64) -> IDWriteRenderingParams raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_monitor_rendering_params(monitor, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteRenderingParams::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1942,11 +2356,11 @@ pub fn IDWriteFactory1::create_custom_rendering_params(self : IDWriteFactory1, g
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory1::CreateCustomRenderingParams`.
-pub fn IDWriteFactory1::create_custom_rendering_params_checked(self : IDWriteFactory1, gamma : Float, enhanced_contrast : Float, clear_type_level : Float, pixel_geometry : Int32, rendering_mode : Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_custom_rendering_params(gamma, enhanced_contrast, clear_type_level, pixel_geometry, rendering_mode, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory1::create_custom_rendering_params_checked(self : IDWriteFactory1, gamma : Float, enhanced_contrast : Float, clear_type_level : Float, pixel_geometry : Int32, rendering_mode : Int32) -> IDWriteRenderingParams raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_custom_rendering_params(gamma, enhanced_contrast, clear_type_level, pixel_geometry, rendering_mode, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteRenderingParams::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1987,10 +2401,10 @@ pub fn IDWriteFactory1::create_text_format_checked(self : IDWriteFactory1, font_
   defer @Win32Runtime.keep_alive_com(font_collection.as_com_ptr())
   let w_str_6 = @Win32Runtime.to_wide_cstr(locale_name)
   defer @Win32Runtime.keep_alive(w_str_6)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_text_format(@Win32Runtime.wide_cstr_ptr(w_str_0), font_collection.raw_ptr(), font_weight, font_style, font_stretch, font_size, @Win32Runtime.wide_cstr_ptr(w_str_6), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteTextFormat::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_text_format(@Win32Runtime.wide_cstr_ptr(w_str_0), font_collection.raw_ptr(), font_weight, font_style, font_stretch, font_size, @Win32Runtime.wide_cstr_ptr(w_str_6), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteTextFormat::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2001,11 +2415,11 @@ pub fn IDWriteFactory1::create_typography(self : IDWriteFactory1, typography : U
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory1::CreateTypography`.
-pub fn IDWriteFactory1::create_typography_checked(self : IDWriteFactory1) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_typography(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory1::create_typography_checked(self : IDWriteFactory1) -> IDWriteTypography raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_typography(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteTypography::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2016,11 +2430,11 @@ pub fn IDWriteFactory1::get_gdi_interop(self : IDWriteFactory1, gdi_interop : UI
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory1::GetGdiInterop`.
-pub fn IDWriteFactory1::get_gdi_interop_checked(self : IDWriteFactory1) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_gdi_interop(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory1::get_gdi_interop_checked(self : IDWriteFactory1) -> IDWriteGdiInterop raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_gdi_interop(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteGdiInterop::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2035,10 +2449,10 @@ pub fn IDWriteFactory1::create_text_layout_checked(self : IDWriteFactory1, strin
   let w_str_0 = @Win32Runtime.to_wide_cstr(string)
   defer @Win32Runtime.keep_alive(w_str_0)
   defer @Win32Runtime.keep_alive_com(text_format.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_text_layout(@Win32Runtime.wide_cstr_ptr(w_str_0), string_length, text_format.raw_ptr(), max_width, max_height, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteTextLayout::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_text_layout(@Win32Runtime.wide_cstr_ptr(w_str_0), string_length, text_format.raw_ptr(), max_width, max_height, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteTextLayout::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2053,10 +2467,10 @@ pub fn IDWriteFactory1::create_gdi_compatible_text_layout_checked(self : IDWrite
   let w_str_0 = @Win32Runtime.to_wide_cstr(string)
   defer @Win32Runtime.keep_alive(w_str_0)
   defer @Win32Runtime.keep_alive_com(text_format.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_gdi_compatible_text_layout(@Win32Runtime.wide_cstr_ptr(w_str_0), string_length, text_format.raw_ptr(), layout_width, layout_height, pixels_per_dip, transform, if use_gdi_natural { 1 } else { 0 }, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteTextLayout::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_gdi_compatible_text_layout(@Win32Runtime.wide_cstr_ptr(w_str_0), string_length, text_format.raw_ptr(), layout_width, layout_height, pixels_per_dip, transform, if use_gdi_natural { 1 } else { 0 }, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteTextLayout::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2069,10 +2483,10 @@ pub fn IDWriteFactory1::create_ellipsis_trimming_sign(self : IDWriteFactory1, te
 /// Checked `HRESULT` wrapper for `IDWriteFactory1::CreateEllipsisTrimmingSign`.
 pub fn IDWriteFactory1::create_ellipsis_trimming_sign_checked(self : IDWriteFactory1, text_format : IDWriteTextFormat) -> IDWriteInlineObject raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(text_format.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_ellipsis_trimming_sign(text_format.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteInlineObject::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_ellipsis_trimming_sign(text_format.raw_ptr(), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteInlineObject::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2083,11 +2497,11 @@ pub fn IDWriteFactory1::create_text_analyzer(self : IDWriteFactory1, text_analyz
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory1::CreateTextAnalyzer`.
-pub fn IDWriteFactory1::create_text_analyzer_checked(self : IDWriteFactory1) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_text_analyzer(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory1::create_text_analyzer_checked(self : IDWriteFactory1) -> IDWriteTextAnalyzer raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_text_analyzer(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteTextAnalyzer::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2098,13 +2512,13 @@ pub fn IDWriteFactory1::create_number_substitution(self : IDWriteFactory1, subst
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory1::CreateNumberSubstitution`.
-pub fn IDWriteFactory1::create_number_substitution_checked(self : IDWriteFactory1, substitution_method : Int32, locale_name : String, ignore_user_override : Bool) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDWriteFactory1::create_number_substitution_checked(self : IDWriteFactory1, substitution_method : Int32, locale_name : String, ignore_user_override : Bool) -> IDWriteNumberSubstitution raise @Win32Runtime.Win32Failure {
   let w_str_1 = @Win32Runtime.to_wide_cstr(locale_name)
   defer @Win32Runtime.keep_alive(w_str_1)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_number_substitution(substitution_method, @Win32Runtime.wide_cstr_ptr(w_str_1), if ignore_user_override { 1 } else { 0 }, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_number_substitution(substitution_method, @Win32Runtime.wide_cstr_ptr(w_str_1), if ignore_user_override { 1 } else { 0 }, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteNumberSubstitution::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2115,11 +2529,11 @@ pub fn IDWriteFactory1::create_glyph_run_analysis(self : IDWriteFactory1, glyph_
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory1::CreateGlyphRunAnalysis`.
-pub fn IDWriteFactory1::create_glyph_run_analysis_checked(self : IDWriteFactory1, glyph_run : UInt64, pixels_per_dip : Float, transform : UInt64, rendering_mode : Int32, measuring_mode : Int32, baseline_origin_x : Float, baseline_origin_y : Float) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_glyph_run_analysis(glyph_run, pixels_per_dip, transform, rendering_mode, measuring_mode, baseline_origin_x, baseline_origin_y, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory1::create_glyph_run_analysis_checked(self : IDWriteFactory1, glyph_run : UInt64, pixels_per_dip : Float, transform : UInt64, rendering_mode : Int32, measuring_mode : Int32, baseline_origin_x : Float, baseline_origin_y : Float) -> IDWriteGlyphRunAnalysis raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_glyph_run_analysis(glyph_run, pixels_per_dip, transform, rendering_mode, measuring_mode, baseline_origin_x, baseline_origin_y, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteGlyphRunAnalysis::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2133,10 +2547,10 @@ pub fn IDWriteFactory1::get_eudc_font_collection(self : IDWriteFactory1, font_co
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory1::GetEudcFontCollection`.
 pub fn IDWriteFactory1::get_eudc_font_collection_checked(self : IDWriteFactory1, check_for_updates : Bool) -> IDWriteFontCollection raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_eudc_font_collection(@Win32Runtime.fixed_bytes_ptr(w_out_0), if check_for_updates { 1 } else { 0 }))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_eudc_font_collection(w_out_0, if check_for_updates { 1 } else { 0 }))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2149,11 +2563,11 @@ pub fn IDWriteFactory1::create_custom_rendering_params_v25(self : IDWriteFactory
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory1::CreateCustomRenderingParams`.
-pub fn IDWriteFactory1::create_custom_rendering_params_v25_checked(self : IDWriteFactory1, gamma : Float, enhanced_contrast : Float, enhanced_contrast_grayscale : Float, clear_type_level : Float, pixel_geometry : Int32, rendering_mode : Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_custom_rendering_params_v25(gamma, enhanced_contrast, enhanced_contrast_grayscale, clear_type_level, pixel_geometry, rendering_mode, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory1::create_custom_rendering_params_v25_checked(self : IDWriteFactory1, gamma : Float, enhanced_contrast : Float, enhanced_contrast_grayscale : Float, clear_type_level : Float, pixel_geometry : Int32, rendering_mode : Int32) -> IDWriteRenderingParams1 raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_custom_rendering_params_v25(gamma, enhanced_contrast, enhanced_contrast_grayscale, clear_type_level, pixel_geometry, rendering_mode, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteRenderingParams1::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2317,10 +2731,10 @@ pub fn IDWriteFactory2::get_system_font_collection(self : IDWriteFactory2, font_
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory2::GetSystemFontCollection`.
 pub fn IDWriteFactory2::get_system_font_collection_checked(self : IDWriteFactory2, check_for_updates : Bool) -> IDWriteFontCollection raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_system_font_collection(@Win32Runtime.fixed_bytes_ptr(w_out_0), if check_for_updates { 1 } else { 0 }))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_system_font_collection(w_out_0, if check_for_updates { 1 } else { 0 }))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2332,10 +2746,10 @@ pub fn IDWriteFactory2::create_custom_font_collection(self : IDWriteFactory2, co
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory2::CreateCustomFontCollection`.
 pub fn IDWriteFactory2::create_custom_font_collection_checked(self : IDWriteFactory2, collection_loader : UInt64, collection_key : UInt64, collection_key_size : UInt32) -> IDWriteFontCollection raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_custom_font_collection(collection_loader, collection_key, collection_key_size, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_custom_font_collection(collection_loader, collection_key, collection_key_size, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2370,13 +2784,13 @@ pub fn IDWriteFactory2::create_font_file_reference(self : IDWriteFactory2, file_
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory2::CreateFontFileReference`.
-pub fn IDWriteFactory2::create_font_file_reference_checked(self : IDWriteFactory2, file_path : String, last_write_time : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDWriteFactory2::create_font_file_reference_checked(self : IDWriteFactory2, file_path : String, last_write_time : UInt64) -> IDWriteFontFile raise @Win32Runtime.Win32Failure {
   let w_str_0 = @Win32Runtime.to_wide_cstr(file_path)
   defer @Win32Runtime.keep_alive(w_str_0)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_font_file_reference(@Win32Runtime.wide_cstr_ptr(w_str_0), last_write_time, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_font_file_reference(@Win32Runtime.wide_cstr_ptr(w_str_0), last_write_time, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontFile::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2387,11 +2801,11 @@ pub fn IDWriteFactory2::create_custom_font_file_reference(self : IDWriteFactory2
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory2::CreateCustomFontFileReference`.
-pub fn IDWriteFactory2::create_custom_font_file_reference_checked(self : IDWriteFactory2, font_file_reference_key : UInt64, font_file_reference_key_size : UInt32, font_file_loader : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_custom_font_file_reference(font_file_reference_key, font_file_reference_key_size, font_file_loader, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory2::create_custom_font_file_reference_checked(self : IDWriteFactory2, font_file_reference_key : UInt64, font_file_reference_key_size : UInt32, font_file_loader : UInt64) -> IDWriteFontFile raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_custom_font_file_reference(font_file_reference_key, font_file_reference_key_size, font_file_loader, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontFile::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2403,10 +2817,10 @@ pub fn IDWriteFactory2::create_font_face(self : IDWriteFactory2, font_face_type 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory2::CreateFontFace`.
 pub fn IDWriteFactory2::create_font_face_checked(self : IDWriteFactory2, font_face_type : Int32, number_of_files : UInt32, font_files : UInt64, face_index : UInt32, font_face_simulation_flags : Int32) -> IDWriteFontFace raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_font_face(font_face_type, number_of_files, font_files, face_index, font_face_simulation_flags, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteFontFace::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_font_face(font_face_type, number_of_files, font_files, face_index, font_face_simulation_flags, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontFace::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2417,11 +2831,11 @@ pub fn IDWriteFactory2::create_rendering_params(self : IDWriteFactory2, renderin
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory2::CreateRenderingParams`.
-pub fn IDWriteFactory2::create_rendering_params_checked(self : IDWriteFactory2) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_rendering_params(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory2::create_rendering_params_checked(self : IDWriteFactory2) -> IDWriteRenderingParams raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_rendering_params(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteRenderingParams::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2432,11 +2846,11 @@ pub fn IDWriteFactory2::create_monitor_rendering_params(self : IDWriteFactory2, 
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory2::CreateMonitorRenderingParams`.
-pub fn IDWriteFactory2::create_monitor_rendering_params_checked(self : IDWriteFactory2, monitor : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_monitor_rendering_params(monitor, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory2::create_monitor_rendering_params_checked(self : IDWriteFactory2, monitor : UInt64) -> IDWriteRenderingParams raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_monitor_rendering_params(monitor, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteRenderingParams::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2449,11 +2863,11 @@ pub fn IDWriteFactory2::create_custom_rendering_params(self : IDWriteFactory2, g
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory2::CreateCustomRenderingParams`.
-pub fn IDWriteFactory2::create_custom_rendering_params_checked(self : IDWriteFactory2, gamma : Float, enhanced_contrast : Float, clear_type_level : Float, pixel_geometry : Int32, rendering_mode : Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_custom_rendering_params(gamma, enhanced_contrast, clear_type_level, pixel_geometry, rendering_mode, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory2::create_custom_rendering_params_checked(self : IDWriteFactory2, gamma : Float, enhanced_contrast : Float, clear_type_level : Float, pixel_geometry : Int32, rendering_mode : Int32) -> IDWriteRenderingParams raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_custom_rendering_params(gamma, enhanced_contrast, clear_type_level, pixel_geometry, rendering_mode, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteRenderingParams::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2494,10 +2908,10 @@ pub fn IDWriteFactory2::create_text_format_checked(self : IDWriteFactory2, font_
   defer @Win32Runtime.keep_alive_com(font_collection.as_com_ptr())
   let w_str_6 = @Win32Runtime.to_wide_cstr(locale_name)
   defer @Win32Runtime.keep_alive(w_str_6)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_text_format(@Win32Runtime.wide_cstr_ptr(w_str_0), font_collection.raw_ptr(), font_weight, font_style, font_stretch, font_size, @Win32Runtime.wide_cstr_ptr(w_str_6), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteTextFormat::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_text_format(@Win32Runtime.wide_cstr_ptr(w_str_0), font_collection.raw_ptr(), font_weight, font_style, font_stretch, font_size, @Win32Runtime.wide_cstr_ptr(w_str_6), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteTextFormat::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2508,11 +2922,11 @@ pub fn IDWriteFactory2::create_typography(self : IDWriteFactory2, typography : U
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory2::CreateTypography`.
-pub fn IDWriteFactory2::create_typography_checked(self : IDWriteFactory2) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_typography(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory2::create_typography_checked(self : IDWriteFactory2) -> IDWriteTypography raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_typography(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteTypography::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2523,11 +2937,11 @@ pub fn IDWriteFactory2::get_gdi_interop(self : IDWriteFactory2, gdi_interop : UI
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory2::GetGdiInterop`.
-pub fn IDWriteFactory2::get_gdi_interop_checked(self : IDWriteFactory2) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_gdi_interop(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory2::get_gdi_interop_checked(self : IDWriteFactory2) -> IDWriteGdiInterop raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_gdi_interop(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteGdiInterop::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2542,10 +2956,10 @@ pub fn IDWriteFactory2::create_text_layout_checked(self : IDWriteFactory2, strin
   let w_str_0 = @Win32Runtime.to_wide_cstr(string)
   defer @Win32Runtime.keep_alive(w_str_0)
   defer @Win32Runtime.keep_alive_com(text_format.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_text_layout(@Win32Runtime.wide_cstr_ptr(w_str_0), string_length, text_format.raw_ptr(), max_width, max_height, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteTextLayout::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_text_layout(@Win32Runtime.wide_cstr_ptr(w_str_0), string_length, text_format.raw_ptr(), max_width, max_height, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteTextLayout::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2560,10 +2974,10 @@ pub fn IDWriteFactory2::create_gdi_compatible_text_layout_checked(self : IDWrite
   let w_str_0 = @Win32Runtime.to_wide_cstr(string)
   defer @Win32Runtime.keep_alive(w_str_0)
   defer @Win32Runtime.keep_alive_com(text_format.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_gdi_compatible_text_layout(@Win32Runtime.wide_cstr_ptr(w_str_0), string_length, text_format.raw_ptr(), layout_width, layout_height, pixels_per_dip, transform, if use_gdi_natural { 1 } else { 0 }, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteTextLayout::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_gdi_compatible_text_layout(@Win32Runtime.wide_cstr_ptr(w_str_0), string_length, text_format.raw_ptr(), layout_width, layout_height, pixels_per_dip, transform, if use_gdi_natural { 1 } else { 0 }, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteTextLayout::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2576,10 +2990,10 @@ pub fn IDWriteFactory2::create_ellipsis_trimming_sign(self : IDWriteFactory2, te
 /// Checked `HRESULT` wrapper for `IDWriteFactory2::CreateEllipsisTrimmingSign`.
 pub fn IDWriteFactory2::create_ellipsis_trimming_sign_checked(self : IDWriteFactory2, text_format : IDWriteTextFormat) -> IDWriteInlineObject raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(text_format.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_ellipsis_trimming_sign(text_format.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteInlineObject::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_ellipsis_trimming_sign(text_format.raw_ptr(), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteInlineObject::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2590,11 +3004,11 @@ pub fn IDWriteFactory2::create_text_analyzer(self : IDWriteFactory2, text_analyz
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory2::CreateTextAnalyzer`.
-pub fn IDWriteFactory2::create_text_analyzer_checked(self : IDWriteFactory2) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_text_analyzer(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory2::create_text_analyzer_checked(self : IDWriteFactory2) -> IDWriteTextAnalyzer raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_text_analyzer(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteTextAnalyzer::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2605,13 +3019,13 @@ pub fn IDWriteFactory2::create_number_substitution(self : IDWriteFactory2, subst
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory2::CreateNumberSubstitution`.
-pub fn IDWriteFactory2::create_number_substitution_checked(self : IDWriteFactory2, substitution_method : Int32, locale_name : String, ignore_user_override : Bool) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDWriteFactory2::create_number_substitution_checked(self : IDWriteFactory2, substitution_method : Int32, locale_name : String, ignore_user_override : Bool) -> IDWriteNumberSubstitution raise @Win32Runtime.Win32Failure {
   let w_str_1 = @Win32Runtime.to_wide_cstr(locale_name)
   defer @Win32Runtime.keep_alive(w_str_1)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_number_substitution(substitution_method, @Win32Runtime.wide_cstr_ptr(w_str_1), if ignore_user_override { 1 } else { 0 }, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_number_substitution(substitution_method, @Win32Runtime.wide_cstr_ptr(w_str_1), if ignore_user_override { 1 } else { 0 }, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteNumberSubstitution::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2624,11 +3038,11 @@ pub fn IDWriteFactory2::create_glyph_run_analysis(self : IDWriteFactory2, glyph_
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory2::CreateGlyphRunAnalysis`.
-pub fn IDWriteFactory2::create_glyph_run_analysis_checked(self : IDWriteFactory2, glyph_run : UInt64, pixels_per_dip : Float, transform : UInt64, rendering_mode : Int32, measuring_mode : Int32, baseline_origin_x : Float, baseline_origin_y : Float) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_glyph_run_analysis(glyph_run, pixels_per_dip, transform, rendering_mode, measuring_mode, baseline_origin_x, baseline_origin_y, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory2::create_glyph_run_analysis_checked(self : IDWriteFactory2, glyph_run : UInt64, pixels_per_dip : Float, transform : UInt64, rendering_mode : Int32, measuring_mode : Int32, baseline_origin_x : Float, baseline_origin_y : Float) -> IDWriteGlyphRunAnalysis raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_glyph_run_analysis(glyph_run, pixels_per_dip, transform, rendering_mode, measuring_mode, baseline_origin_x, baseline_origin_y, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteGlyphRunAnalysis::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2640,10 +3054,10 @@ pub fn IDWriteFactory2::get_eudc_font_collection(self : IDWriteFactory2, font_co
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory2::GetEudcFontCollection`.
 pub fn IDWriteFactory2::get_eudc_font_collection_checked(self : IDWriteFactory2, check_for_updates : Bool) -> IDWriteFontCollection raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_eudc_font_collection(@Win32Runtime.fixed_bytes_ptr(w_out_0), if check_for_updates { 1 } else { 0 }))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_eudc_font_collection(w_out_0, if check_for_updates { 1 } else { 0 }))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2656,11 +3070,11 @@ pub fn IDWriteFactory2::create_custom_rendering_params_v25(self : IDWriteFactory
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory2::CreateCustomRenderingParams`.
-pub fn IDWriteFactory2::create_custom_rendering_params_v25_checked(self : IDWriteFactory2, gamma : Float, enhanced_contrast : Float, enhanced_contrast_grayscale : Float, clear_type_level : Float, pixel_geometry : Int32, rendering_mode : Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_custom_rendering_params_v25(gamma, enhanced_contrast, enhanced_contrast_grayscale, clear_type_level, pixel_geometry, rendering_mode, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory2::create_custom_rendering_params_v25_checked(self : IDWriteFactory2, gamma : Float, enhanced_contrast : Float, enhanced_contrast_grayscale : Float, clear_type_level : Float, pixel_geometry : Int32, rendering_mode : Int32) -> IDWriteRenderingParams1 raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_custom_rendering_params_v25(gamma, enhanced_contrast, enhanced_contrast_grayscale, clear_type_level, pixel_geometry, rendering_mode, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteRenderingParams1::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2674,10 +3088,10 @@ pub fn IDWriteFactory2::get_system_font_fallback(self : IDWriteFactory2, font_fa
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory2::GetSystemFontFallback`.
 pub fn IDWriteFactory2::get_system_font_fallback_checked(self : IDWriteFactory2) -> IDWriteFontFallback raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_system_font_fallback(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteFontFallback::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_system_font_fallback(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontFallback::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2691,10 +3105,10 @@ pub fn IDWriteFactory2::create_font_fallback_builder(self : IDWriteFactory2, fon
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory2::CreateFontFallbackBuilder`.
 pub fn IDWriteFactory2::create_font_fallback_builder_checked(self : IDWriteFactory2) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_font_fallback_builder(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_font_fallback_builder(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2707,11 +3121,11 @@ pub fn IDWriteFactory2::translate_color_glyph_run(self : IDWriteFactory2, baseli
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory2::TranslateColorGlyphRun`.
-pub fn IDWriteFactory2::translate_color_glyph_run_checked(self : IDWriteFactory2, baseline_origin_x : Float, baseline_origin_y : Float, glyph_run : UInt64, glyph_run_description : UInt64, measuring_mode : Int32, world_to_device_transform : UInt64, color_palette_index : UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.translate_color_glyph_run(baseline_origin_x, baseline_origin_y, glyph_run, glyph_run_description, measuring_mode, world_to_device_transform, color_palette_index, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory2::translate_color_glyph_run_checked(self : IDWriteFactory2, baseline_origin_x : Float, baseline_origin_y : Float, glyph_run : UInt64, glyph_run_description : UInt64, measuring_mode : Int32, world_to_device_transform : UInt64, color_palette_index : UInt32) -> IDWriteColorGlyphRunEnumerator raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.translate_color_glyph_run(baseline_origin_x, baseline_origin_y, glyph_run, glyph_run_description, measuring_mode, world_to_device_transform, color_palette_index, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteColorGlyphRunEnumerator::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2724,11 +3138,11 @@ pub fn IDWriteFactory2::create_custom_rendering_params_v29(self : IDWriteFactory
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory2::CreateCustomRenderingParams`.
-pub fn IDWriteFactory2::create_custom_rendering_params_v29_checked(self : IDWriteFactory2, gamma : Float, enhanced_contrast : Float, grayscale_enhanced_contrast : Float, clear_type_level : Float, pixel_geometry : Int32, rendering_mode : Int32, grid_fit_mode : Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_custom_rendering_params_v29(gamma, enhanced_contrast, grayscale_enhanced_contrast, clear_type_level, pixel_geometry, rendering_mode, grid_fit_mode, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory2::create_custom_rendering_params_v29_checked(self : IDWriteFactory2, gamma : Float, enhanced_contrast : Float, grayscale_enhanced_contrast : Float, clear_type_level : Float, pixel_geometry : Int32, rendering_mode : Int32, grid_fit_mode : Int32) -> IDWriteRenderingParams2 raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_custom_rendering_params_v29(gamma, enhanced_contrast, grayscale_enhanced_contrast, clear_type_level, pixel_geometry, rendering_mode, grid_fit_mode, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteRenderingParams2::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2741,11 +3155,11 @@ pub fn IDWriteFactory2::create_glyph_run_analysis_v30(self : IDWriteFactory2, gl
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory2::CreateGlyphRunAnalysis`.
-pub fn IDWriteFactory2::create_glyph_run_analysis_v30_checked(self : IDWriteFactory2, glyph_run : UInt64, transform : UInt64, rendering_mode : Int32, measuring_mode : Int32, grid_fit_mode : Int32, antialias_mode : Int32, baseline_origin_x : Float, baseline_origin_y : Float) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_glyph_run_analysis_v30(glyph_run, transform, rendering_mode, measuring_mode, grid_fit_mode, antialias_mode, baseline_origin_x, baseline_origin_y, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory2::create_glyph_run_analysis_v30_checked(self : IDWriteFactory2, glyph_run : UInt64, transform : UInt64, rendering_mode : Int32, measuring_mode : Int32, grid_fit_mode : Int32, antialias_mode : Int32, baseline_origin_x : Float, baseline_origin_y : Float) -> IDWriteGlyphRunAnalysis raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_glyph_run_analysis_v30(glyph_run, transform, rendering_mode, measuring_mode, grid_fit_mode, antialias_mode, baseline_origin_x, baseline_origin_y, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteGlyphRunAnalysis::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2911,10 +3325,10 @@ pub fn IDWriteFactory3::get_system_font_collection(self : IDWriteFactory3, font_
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory3::GetSystemFontCollection`.
 pub fn IDWriteFactory3::get_system_font_collection_checked(self : IDWriteFactory3, check_for_updates : Bool) -> IDWriteFontCollection raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_system_font_collection(@Win32Runtime.fixed_bytes_ptr(w_out_0), if check_for_updates { 1 } else { 0 }))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_system_font_collection(w_out_0, if check_for_updates { 1 } else { 0 }))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2926,10 +3340,10 @@ pub fn IDWriteFactory3::create_custom_font_collection(self : IDWriteFactory3, co
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory3::CreateCustomFontCollection`.
 pub fn IDWriteFactory3::create_custom_font_collection_checked(self : IDWriteFactory3, collection_loader : UInt64, collection_key : UInt64, collection_key_size : UInt32) -> IDWriteFontCollection raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_custom_font_collection(collection_loader, collection_key, collection_key_size, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_custom_font_collection(collection_loader, collection_key, collection_key_size, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2964,13 +3378,13 @@ pub fn IDWriteFactory3::create_font_file_reference(self : IDWriteFactory3, file_
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory3::CreateFontFileReference`.
-pub fn IDWriteFactory3::create_font_file_reference_checked(self : IDWriteFactory3, file_path : String, last_write_time : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDWriteFactory3::create_font_file_reference_checked(self : IDWriteFactory3, file_path : String, last_write_time : UInt64) -> IDWriteFontFile raise @Win32Runtime.Win32Failure {
   let w_str_0 = @Win32Runtime.to_wide_cstr(file_path)
   defer @Win32Runtime.keep_alive(w_str_0)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_font_file_reference(@Win32Runtime.wide_cstr_ptr(w_str_0), last_write_time, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_font_file_reference(@Win32Runtime.wide_cstr_ptr(w_str_0), last_write_time, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontFile::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2981,11 +3395,11 @@ pub fn IDWriteFactory3::create_custom_font_file_reference(self : IDWriteFactory3
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory3::CreateCustomFontFileReference`.
-pub fn IDWriteFactory3::create_custom_font_file_reference_checked(self : IDWriteFactory3, font_file_reference_key : UInt64, font_file_reference_key_size : UInt32, font_file_loader : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_custom_font_file_reference(font_file_reference_key, font_file_reference_key_size, font_file_loader, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory3::create_custom_font_file_reference_checked(self : IDWriteFactory3, font_file_reference_key : UInt64, font_file_reference_key_size : UInt32, font_file_loader : UInt64) -> IDWriteFontFile raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_custom_font_file_reference(font_file_reference_key, font_file_reference_key_size, font_file_loader, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontFile::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2997,10 +3411,10 @@ pub fn IDWriteFactory3::create_font_face(self : IDWriteFactory3, font_face_type 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory3::CreateFontFace`.
 pub fn IDWriteFactory3::create_font_face_checked(self : IDWriteFactory3, font_face_type : Int32, number_of_files : UInt32, font_files : UInt64, face_index : UInt32, font_face_simulation_flags : Int32) -> IDWriteFontFace raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_font_face(font_face_type, number_of_files, font_files, face_index, font_face_simulation_flags, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteFontFace::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_font_face(font_face_type, number_of_files, font_files, face_index, font_face_simulation_flags, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontFace::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3011,11 +3425,11 @@ pub fn IDWriteFactory3::create_rendering_params(self : IDWriteFactory3, renderin
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory3::CreateRenderingParams`.
-pub fn IDWriteFactory3::create_rendering_params_checked(self : IDWriteFactory3) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_rendering_params(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory3::create_rendering_params_checked(self : IDWriteFactory3) -> IDWriteRenderingParams raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_rendering_params(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteRenderingParams::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3026,11 +3440,11 @@ pub fn IDWriteFactory3::create_monitor_rendering_params(self : IDWriteFactory3, 
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory3::CreateMonitorRenderingParams`.
-pub fn IDWriteFactory3::create_monitor_rendering_params_checked(self : IDWriteFactory3, monitor : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_monitor_rendering_params(monitor, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory3::create_monitor_rendering_params_checked(self : IDWriteFactory3, monitor : UInt64) -> IDWriteRenderingParams raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_monitor_rendering_params(monitor, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteRenderingParams::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3043,11 +3457,11 @@ pub fn IDWriteFactory3::create_custom_rendering_params(self : IDWriteFactory3, g
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory3::CreateCustomRenderingParams`.
-pub fn IDWriteFactory3::create_custom_rendering_params_checked(self : IDWriteFactory3, gamma : Float, enhanced_contrast : Float, clear_type_level : Float, pixel_geometry : Int32, rendering_mode : Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_custom_rendering_params(gamma, enhanced_contrast, clear_type_level, pixel_geometry, rendering_mode, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory3::create_custom_rendering_params_checked(self : IDWriteFactory3, gamma : Float, enhanced_contrast : Float, clear_type_level : Float, pixel_geometry : Int32, rendering_mode : Int32) -> IDWriteRenderingParams raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_custom_rendering_params(gamma, enhanced_contrast, clear_type_level, pixel_geometry, rendering_mode, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteRenderingParams::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3088,10 +3502,10 @@ pub fn IDWriteFactory3::create_text_format_checked(self : IDWriteFactory3, font_
   defer @Win32Runtime.keep_alive_com(font_collection.as_com_ptr())
   let w_str_6 = @Win32Runtime.to_wide_cstr(locale_name)
   defer @Win32Runtime.keep_alive(w_str_6)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_text_format(@Win32Runtime.wide_cstr_ptr(w_str_0), font_collection.raw_ptr(), font_weight, font_style, font_stretch, font_size, @Win32Runtime.wide_cstr_ptr(w_str_6), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteTextFormat::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_text_format(@Win32Runtime.wide_cstr_ptr(w_str_0), font_collection.raw_ptr(), font_weight, font_style, font_stretch, font_size, @Win32Runtime.wide_cstr_ptr(w_str_6), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteTextFormat::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3102,11 +3516,11 @@ pub fn IDWriteFactory3::create_typography(self : IDWriteFactory3, typography : U
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory3::CreateTypography`.
-pub fn IDWriteFactory3::create_typography_checked(self : IDWriteFactory3) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_typography(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory3::create_typography_checked(self : IDWriteFactory3) -> IDWriteTypography raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_typography(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteTypography::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3117,11 +3531,11 @@ pub fn IDWriteFactory3::get_gdi_interop(self : IDWriteFactory3, gdi_interop : UI
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory3::GetGdiInterop`.
-pub fn IDWriteFactory3::get_gdi_interop_checked(self : IDWriteFactory3) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_gdi_interop(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory3::get_gdi_interop_checked(self : IDWriteFactory3) -> IDWriteGdiInterop raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_gdi_interop(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteGdiInterop::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3136,10 +3550,10 @@ pub fn IDWriteFactory3::create_text_layout_checked(self : IDWriteFactory3, strin
   let w_str_0 = @Win32Runtime.to_wide_cstr(string)
   defer @Win32Runtime.keep_alive(w_str_0)
   defer @Win32Runtime.keep_alive_com(text_format.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_text_layout(@Win32Runtime.wide_cstr_ptr(w_str_0), string_length, text_format.raw_ptr(), max_width, max_height, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteTextLayout::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_text_layout(@Win32Runtime.wide_cstr_ptr(w_str_0), string_length, text_format.raw_ptr(), max_width, max_height, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteTextLayout::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3154,10 +3568,10 @@ pub fn IDWriteFactory3::create_gdi_compatible_text_layout_checked(self : IDWrite
   let w_str_0 = @Win32Runtime.to_wide_cstr(string)
   defer @Win32Runtime.keep_alive(w_str_0)
   defer @Win32Runtime.keep_alive_com(text_format.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_gdi_compatible_text_layout(@Win32Runtime.wide_cstr_ptr(w_str_0), string_length, text_format.raw_ptr(), layout_width, layout_height, pixels_per_dip, transform, if use_gdi_natural { 1 } else { 0 }, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteTextLayout::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_gdi_compatible_text_layout(@Win32Runtime.wide_cstr_ptr(w_str_0), string_length, text_format.raw_ptr(), layout_width, layout_height, pixels_per_dip, transform, if use_gdi_natural { 1 } else { 0 }, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteTextLayout::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3170,10 +3584,10 @@ pub fn IDWriteFactory3::create_ellipsis_trimming_sign(self : IDWriteFactory3, te
 /// Checked `HRESULT` wrapper for `IDWriteFactory3::CreateEllipsisTrimmingSign`.
 pub fn IDWriteFactory3::create_ellipsis_trimming_sign_checked(self : IDWriteFactory3, text_format : IDWriteTextFormat) -> IDWriteInlineObject raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(text_format.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_ellipsis_trimming_sign(text_format.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteInlineObject::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_ellipsis_trimming_sign(text_format.raw_ptr(), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteInlineObject::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3184,11 +3598,11 @@ pub fn IDWriteFactory3::create_text_analyzer(self : IDWriteFactory3, text_analyz
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory3::CreateTextAnalyzer`.
-pub fn IDWriteFactory3::create_text_analyzer_checked(self : IDWriteFactory3) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_text_analyzer(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory3::create_text_analyzer_checked(self : IDWriteFactory3) -> IDWriteTextAnalyzer raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_text_analyzer(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteTextAnalyzer::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3199,13 +3613,13 @@ pub fn IDWriteFactory3::create_number_substitution(self : IDWriteFactory3, subst
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory3::CreateNumberSubstitution`.
-pub fn IDWriteFactory3::create_number_substitution_checked(self : IDWriteFactory3, substitution_method : Int32, locale_name : String, ignore_user_override : Bool) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDWriteFactory3::create_number_substitution_checked(self : IDWriteFactory3, substitution_method : Int32, locale_name : String, ignore_user_override : Bool) -> IDWriteNumberSubstitution raise @Win32Runtime.Win32Failure {
   let w_str_1 = @Win32Runtime.to_wide_cstr(locale_name)
   defer @Win32Runtime.keep_alive(w_str_1)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_number_substitution(substitution_method, @Win32Runtime.wide_cstr_ptr(w_str_1), if ignore_user_override { 1 } else { 0 }, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_number_substitution(substitution_method, @Win32Runtime.wide_cstr_ptr(w_str_1), if ignore_user_override { 1 } else { 0 }, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteNumberSubstitution::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3218,11 +3632,11 @@ pub fn IDWriteFactory3::create_glyph_run_analysis(self : IDWriteFactory3, glyph_
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory3::CreateGlyphRunAnalysis`.
-pub fn IDWriteFactory3::create_glyph_run_analysis_checked(self : IDWriteFactory3, glyph_run : UInt64, pixels_per_dip : Float, transform : UInt64, rendering_mode : Int32, measuring_mode : Int32, baseline_origin_x : Float, baseline_origin_y : Float) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_glyph_run_analysis(glyph_run, pixels_per_dip, transform, rendering_mode, measuring_mode, baseline_origin_x, baseline_origin_y, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory3::create_glyph_run_analysis_checked(self : IDWriteFactory3, glyph_run : UInt64, pixels_per_dip : Float, transform : UInt64, rendering_mode : Int32, measuring_mode : Int32, baseline_origin_x : Float, baseline_origin_y : Float) -> IDWriteGlyphRunAnalysis raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_glyph_run_analysis(glyph_run, pixels_per_dip, transform, rendering_mode, measuring_mode, baseline_origin_x, baseline_origin_y, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteGlyphRunAnalysis::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3234,10 +3648,10 @@ pub fn IDWriteFactory3::get_eudc_font_collection(self : IDWriteFactory3, font_co
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory3::GetEudcFontCollection`.
 pub fn IDWriteFactory3::get_eudc_font_collection_checked(self : IDWriteFactory3, check_for_updates : Bool) -> IDWriteFontCollection raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_eudc_font_collection(@Win32Runtime.fixed_bytes_ptr(w_out_0), if check_for_updates { 1 } else { 0 }))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_eudc_font_collection(w_out_0, if check_for_updates { 1 } else { 0 }))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3250,11 +3664,11 @@ pub fn IDWriteFactory3::create_custom_rendering_params_v25(self : IDWriteFactory
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory3::CreateCustomRenderingParams`.
-pub fn IDWriteFactory3::create_custom_rendering_params_v25_checked(self : IDWriteFactory3, gamma : Float, enhanced_contrast : Float, enhanced_contrast_grayscale : Float, clear_type_level : Float, pixel_geometry : Int32, rendering_mode : Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_custom_rendering_params_v25(gamma, enhanced_contrast, enhanced_contrast_grayscale, clear_type_level, pixel_geometry, rendering_mode, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory3::create_custom_rendering_params_v25_checked(self : IDWriteFactory3, gamma : Float, enhanced_contrast : Float, enhanced_contrast_grayscale : Float, clear_type_level : Float, pixel_geometry : Int32, rendering_mode : Int32) -> IDWriteRenderingParams1 raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_custom_rendering_params_v25(gamma, enhanced_contrast, enhanced_contrast_grayscale, clear_type_level, pixel_geometry, rendering_mode, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteRenderingParams1::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3266,10 +3680,10 @@ pub fn IDWriteFactory3::get_system_font_fallback(self : IDWriteFactory3, font_fa
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory3::GetSystemFontFallback`.
 pub fn IDWriteFactory3::get_system_font_fallback_checked(self : IDWriteFactory3) -> IDWriteFontFallback raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_system_font_fallback(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteFontFallback::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_system_font_fallback(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontFallback::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3281,10 +3695,10 @@ pub fn IDWriteFactory3::create_font_fallback_builder(self : IDWriteFactory3, fon
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory3::CreateFontFallbackBuilder`.
 pub fn IDWriteFactory3::create_font_fallback_builder_checked(self : IDWriteFactory3) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_font_fallback_builder(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_font_fallback_builder(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3295,11 +3709,11 @@ pub fn IDWriteFactory3::translate_color_glyph_run(self : IDWriteFactory3, baseli
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory3::TranslateColorGlyphRun`.
-pub fn IDWriteFactory3::translate_color_glyph_run_checked(self : IDWriteFactory3, baseline_origin_x : Float, baseline_origin_y : Float, glyph_run : UInt64, glyph_run_description : UInt64, measuring_mode : Int32, world_to_device_transform : UInt64, color_palette_index : UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.translate_color_glyph_run(baseline_origin_x, baseline_origin_y, glyph_run, glyph_run_description, measuring_mode, world_to_device_transform, color_palette_index, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory3::translate_color_glyph_run_checked(self : IDWriteFactory3, baseline_origin_x : Float, baseline_origin_y : Float, glyph_run : UInt64, glyph_run_description : UInt64, measuring_mode : Int32, world_to_device_transform : UInt64, color_palette_index : UInt32) -> IDWriteColorGlyphRunEnumerator raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.translate_color_glyph_run(baseline_origin_x, baseline_origin_y, glyph_run, glyph_run_description, measuring_mode, world_to_device_transform, color_palette_index, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteColorGlyphRunEnumerator::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3312,11 +3726,11 @@ pub fn IDWriteFactory3::create_custom_rendering_params_v29(self : IDWriteFactory
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory3::CreateCustomRenderingParams`.
-pub fn IDWriteFactory3::create_custom_rendering_params_v29_checked(self : IDWriteFactory3, gamma : Float, enhanced_contrast : Float, grayscale_enhanced_contrast : Float, clear_type_level : Float, pixel_geometry : Int32, rendering_mode : Int32, grid_fit_mode : Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_custom_rendering_params_v29(gamma, enhanced_contrast, grayscale_enhanced_contrast, clear_type_level, pixel_geometry, rendering_mode, grid_fit_mode, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory3::create_custom_rendering_params_v29_checked(self : IDWriteFactory3, gamma : Float, enhanced_contrast : Float, grayscale_enhanced_contrast : Float, clear_type_level : Float, pixel_geometry : Int32, rendering_mode : Int32, grid_fit_mode : Int32) -> IDWriteRenderingParams2 raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_custom_rendering_params_v29(gamma, enhanced_contrast, grayscale_enhanced_contrast, clear_type_level, pixel_geometry, rendering_mode, grid_fit_mode, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteRenderingParams2::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3329,11 +3743,11 @@ pub fn IDWriteFactory3::create_glyph_run_analysis_v30(self : IDWriteFactory3, gl
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory3::CreateGlyphRunAnalysis`.
-pub fn IDWriteFactory3::create_glyph_run_analysis_v30_checked(self : IDWriteFactory3, glyph_run : UInt64, transform : UInt64, rendering_mode : Int32, measuring_mode : Int32, grid_fit_mode : Int32, antialias_mode : Int32, baseline_origin_x : Float, baseline_origin_y : Float) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_glyph_run_analysis_v30(glyph_run, transform, rendering_mode, measuring_mode, grid_fit_mode, antialias_mode, baseline_origin_x, baseline_origin_y, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory3::create_glyph_run_analysis_v30_checked(self : IDWriteFactory3, glyph_run : UInt64, transform : UInt64, rendering_mode : Int32, measuring_mode : Int32, grid_fit_mode : Int32, antialias_mode : Int32, baseline_origin_x : Float, baseline_origin_y : Float) -> IDWriteGlyphRunAnalysis raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_glyph_run_analysis_v30(glyph_run, transform, rendering_mode, measuring_mode, grid_fit_mode, antialias_mode, baseline_origin_x, baseline_origin_y, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteGlyphRunAnalysis::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3346,11 +3760,11 @@ pub fn IDWriteFactory3::create_glyph_run_analysis_v31(self : IDWriteFactory3, gl
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory3::CreateGlyphRunAnalysis`.
-pub fn IDWriteFactory3::create_glyph_run_analysis_v31_checked(self : IDWriteFactory3, glyph_run : UInt64, transform : UInt64, rendering_mode : Int32, measuring_mode : Int32, grid_fit_mode : Int32, antialias_mode : Int32, baseline_origin_x : Float, baseline_origin_y : Float) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_glyph_run_analysis_v31(glyph_run, transform, rendering_mode, measuring_mode, grid_fit_mode, antialias_mode, baseline_origin_x, baseline_origin_y, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory3::create_glyph_run_analysis_v31_checked(self : IDWriteFactory3, glyph_run : UInt64, transform : UInt64, rendering_mode : Int32, measuring_mode : Int32, grid_fit_mode : Int32, antialias_mode : Int32, baseline_origin_x : Float, baseline_origin_y : Float) -> IDWriteGlyphRunAnalysis raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_glyph_run_analysis_v31(glyph_run, transform, rendering_mode, measuring_mode, grid_fit_mode, antialias_mode, baseline_origin_x, baseline_origin_y, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteGlyphRunAnalysis::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3363,11 +3777,11 @@ pub fn IDWriteFactory3::create_custom_rendering_params_v32(self : IDWriteFactory
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory3::CreateCustomRenderingParams`.
-pub fn IDWriteFactory3::create_custom_rendering_params_v32_checked(self : IDWriteFactory3, gamma : Float, enhanced_contrast : Float, grayscale_enhanced_contrast : Float, clear_type_level : Float, pixel_geometry : Int32, rendering_mode : Int32, grid_fit_mode : Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_custom_rendering_params_v32(gamma, enhanced_contrast, grayscale_enhanced_contrast, clear_type_level, pixel_geometry, rendering_mode, grid_fit_mode, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory3::create_custom_rendering_params_v32_checked(self : IDWriteFactory3, gamma : Float, enhanced_contrast : Float, grayscale_enhanced_contrast : Float, clear_type_level : Float, pixel_geometry : Int32, rendering_mode : Int32, grid_fit_mode : Int32) -> IDWriteRenderingParams3 raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_custom_rendering_params_v32(gamma, enhanced_contrast, grayscale_enhanced_contrast, clear_type_level, pixel_geometry, rendering_mode, grid_fit_mode, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteRenderingParams3::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3380,11 +3794,12 @@ pub fn IDWriteFactory3::create_font_face_reference(self : IDWriteFactory3, font_
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory3::CreateFontFaceReference`.
-pub fn IDWriteFactory3::create_font_face_reference_checked(self : IDWriteFactory3, font_file : UInt64, face_index : UInt32, font_simulations : Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_font_face_reference(font_file, face_index, font_simulations, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory3::create_font_face_reference_checked(self : IDWriteFactory3, font_file : IDWriteFontFile, face_index : UInt32, font_simulations : Int32) -> IDWriteFontFaceReference raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(font_file.as_com_ptr())
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_font_face_reference(font_file.raw_ptr(), face_index, font_simulations, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontFaceReference::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3397,13 +3812,13 @@ pub fn IDWriteFactory3::create_font_face_reference_v34(self : IDWriteFactory3, f
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory3::CreateFontFaceReference`.
-pub fn IDWriteFactory3::create_font_face_reference_v34_checked(self : IDWriteFactory3, file_path : String, last_write_time : UInt64, face_index : UInt32, font_simulations : Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDWriteFactory3::create_font_face_reference_v34_checked(self : IDWriteFactory3, file_path : String, last_write_time : UInt64, face_index : UInt32, font_simulations : Int32) -> IDWriteFontFaceReference raise @Win32Runtime.Win32Failure {
   let w_str_0 = @Win32Runtime.to_wide_cstr(file_path)
   defer @Win32Runtime.keep_alive(w_str_0)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_font_face_reference_v34(@Win32Runtime.wide_cstr_ptr(w_str_0), last_write_time, face_index, font_simulations, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_font_face_reference_v34(@Win32Runtime.wide_cstr_ptr(w_str_0), last_write_time, face_index, font_simulations, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontFaceReference::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3416,11 +3831,11 @@ pub fn IDWriteFactory3::get_system_font_set(self : IDWriteFactory3, font_set : U
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory3::GetSystemFontSet`.
-pub fn IDWriteFactory3::get_system_font_set_checked(self : IDWriteFactory3) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_system_font_set(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory3::get_system_font_set_checked(self : IDWriteFactory3) -> IDWriteFontSet raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_system_font_set(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontSet::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3434,10 +3849,10 @@ pub fn IDWriteFactory3::create_font_set_builder(self : IDWriteFactory3, font_set
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory3::CreateFontSetBuilder`.
 pub fn IDWriteFactory3::create_font_set_builder_checked(self : IDWriteFactory3) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_font_set_builder(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_font_set_builder(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3450,11 +3865,12 @@ pub fn IDWriteFactory3::create_font_collection_from_font_set(self : IDWriteFacto
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory3::CreateFontCollectionFromFontSet`.
-pub fn IDWriteFactory3::create_font_collection_from_font_set_checked(self : IDWriteFactory3, font_set : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_font_collection_from_font_set(font_set, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory3::create_font_collection_from_font_set_checked(self : IDWriteFactory3, font_set : IDWriteFontSet) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(font_set.as_com_ptr())
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_font_collection_from_font_set(font_set.raw_ptr(), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3468,10 +3884,10 @@ pub fn IDWriteFactory3::get_system_font_collection_v38(self : IDWriteFactory3, i
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory3::GetSystemFontCollection`.
 pub fn IDWriteFactory3::get_system_font_collection_v38_checked(self : IDWriteFactory3, include_downloadable_fonts : Bool, check_for_updates : Bool) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_system_font_collection_v38(if include_downloadable_fonts { 1 } else { 0 }, @Win32Runtime.fixed_bytes_ptr(w_out_0), if check_for_updates { 1 } else { 0 }))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_system_font_collection_v38(if include_downloadable_fonts { 1 } else { 0 }, w_out_0, if check_for_updates { 1 } else { 0 }))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3485,10 +3901,10 @@ pub fn IDWriteFactory3::get_font_download_queue(self : IDWriteFactory3, font_dow
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory3::GetFontDownloadQueue`.
 pub fn IDWriteFactory3::get_font_download_queue_checked(self : IDWriteFactory3) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_font_download_queue(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_font_download_queue(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3652,10 +4068,10 @@ pub fn IDWriteFactory4::get_system_font_collection(self : IDWriteFactory4, font_
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory4::GetSystemFontCollection`.
 pub fn IDWriteFactory4::get_system_font_collection_checked(self : IDWriteFactory4, check_for_updates : Bool) -> IDWriteFontCollection raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_system_font_collection(@Win32Runtime.fixed_bytes_ptr(w_out_0), if check_for_updates { 1 } else { 0 }))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_system_font_collection(w_out_0, if check_for_updates { 1 } else { 0 }))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3667,10 +4083,10 @@ pub fn IDWriteFactory4::create_custom_font_collection(self : IDWriteFactory4, co
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory4::CreateCustomFontCollection`.
 pub fn IDWriteFactory4::create_custom_font_collection_checked(self : IDWriteFactory4, collection_loader : UInt64, collection_key : UInt64, collection_key_size : UInt32) -> IDWriteFontCollection raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_custom_font_collection(collection_loader, collection_key, collection_key_size, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_custom_font_collection(collection_loader, collection_key, collection_key_size, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3705,13 +4121,13 @@ pub fn IDWriteFactory4::create_font_file_reference(self : IDWriteFactory4, file_
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory4::CreateFontFileReference`.
-pub fn IDWriteFactory4::create_font_file_reference_checked(self : IDWriteFactory4, file_path : String, last_write_time : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDWriteFactory4::create_font_file_reference_checked(self : IDWriteFactory4, file_path : String, last_write_time : UInt64) -> IDWriteFontFile raise @Win32Runtime.Win32Failure {
   let w_str_0 = @Win32Runtime.to_wide_cstr(file_path)
   defer @Win32Runtime.keep_alive(w_str_0)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_font_file_reference(@Win32Runtime.wide_cstr_ptr(w_str_0), last_write_time, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_font_file_reference(@Win32Runtime.wide_cstr_ptr(w_str_0), last_write_time, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontFile::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3722,11 +4138,11 @@ pub fn IDWriteFactory4::create_custom_font_file_reference(self : IDWriteFactory4
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory4::CreateCustomFontFileReference`.
-pub fn IDWriteFactory4::create_custom_font_file_reference_checked(self : IDWriteFactory4, font_file_reference_key : UInt64, font_file_reference_key_size : UInt32, font_file_loader : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_custom_font_file_reference(font_file_reference_key, font_file_reference_key_size, font_file_loader, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory4::create_custom_font_file_reference_checked(self : IDWriteFactory4, font_file_reference_key : UInt64, font_file_reference_key_size : UInt32, font_file_loader : UInt64) -> IDWriteFontFile raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_custom_font_file_reference(font_file_reference_key, font_file_reference_key_size, font_file_loader, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontFile::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3738,10 +4154,10 @@ pub fn IDWriteFactory4::create_font_face(self : IDWriteFactory4, font_face_type 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory4::CreateFontFace`.
 pub fn IDWriteFactory4::create_font_face_checked(self : IDWriteFactory4, font_face_type : Int32, number_of_files : UInt32, font_files : UInt64, face_index : UInt32, font_face_simulation_flags : Int32) -> IDWriteFontFace raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_font_face(font_face_type, number_of_files, font_files, face_index, font_face_simulation_flags, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteFontFace::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_font_face(font_face_type, number_of_files, font_files, face_index, font_face_simulation_flags, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontFace::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3752,11 +4168,11 @@ pub fn IDWriteFactory4::create_rendering_params(self : IDWriteFactory4, renderin
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory4::CreateRenderingParams`.
-pub fn IDWriteFactory4::create_rendering_params_checked(self : IDWriteFactory4) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_rendering_params(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory4::create_rendering_params_checked(self : IDWriteFactory4) -> IDWriteRenderingParams raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_rendering_params(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteRenderingParams::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3767,11 +4183,11 @@ pub fn IDWriteFactory4::create_monitor_rendering_params(self : IDWriteFactory4, 
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory4::CreateMonitorRenderingParams`.
-pub fn IDWriteFactory4::create_monitor_rendering_params_checked(self : IDWriteFactory4, monitor : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_monitor_rendering_params(monitor, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory4::create_monitor_rendering_params_checked(self : IDWriteFactory4, monitor : UInt64) -> IDWriteRenderingParams raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_monitor_rendering_params(monitor, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteRenderingParams::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3782,11 +4198,11 @@ pub fn IDWriteFactory4::create_custom_rendering_params(self : IDWriteFactory4, g
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory4::CreateCustomRenderingParams`.
-pub fn IDWriteFactory4::create_custom_rendering_params_checked(self : IDWriteFactory4, gamma : Float, enhanced_contrast : Float, clear_type_level : Float, pixel_geometry : Int32, rendering_mode : Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_custom_rendering_params(gamma, enhanced_contrast, clear_type_level, pixel_geometry, rendering_mode, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory4::create_custom_rendering_params_checked(self : IDWriteFactory4, gamma : Float, enhanced_contrast : Float, clear_type_level : Float, pixel_geometry : Int32, rendering_mode : Int32) -> IDWriteRenderingParams raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_custom_rendering_params(gamma, enhanced_contrast, clear_type_level, pixel_geometry, rendering_mode, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteRenderingParams::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3827,10 +4243,10 @@ pub fn IDWriteFactory4::create_text_format_checked(self : IDWriteFactory4, font_
   defer @Win32Runtime.keep_alive_com(font_collection.as_com_ptr())
   let w_str_6 = @Win32Runtime.to_wide_cstr(locale_name)
   defer @Win32Runtime.keep_alive(w_str_6)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_text_format(@Win32Runtime.wide_cstr_ptr(w_str_0), font_collection.raw_ptr(), font_weight, font_style, font_stretch, font_size, @Win32Runtime.wide_cstr_ptr(w_str_6), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteTextFormat::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_text_format(@Win32Runtime.wide_cstr_ptr(w_str_0), font_collection.raw_ptr(), font_weight, font_style, font_stretch, font_size, @Win32Runtime.wide_cstr_ptr(w_str_6), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteTextFormat::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3841,11 +4257,11 @@ pub fn IDWriteFactory4::create_typography(self : IDWriteFactory4, typography : U
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory4::CreateTypography`.
-pub fn IDWriteFactory4::create_typography_checked(self : IDWriteFactory4) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_typography(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory4::create_typography_checked(self : IDWriteFactory4) -> IDWriteTypography raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_typography(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteTypography::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3856,11 +4272,11 @@ pub fn IDWriteFactory4::get_gdi_interop(self : IDWriteFactory4, gdi_interop : UI
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory4::GetGdiInterop`.
-pub fn IDWriteFactory4::get_gdi_interop_checked(self : IDWriteFactory4) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_gdi_interop(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory4::get_gdi_interop_checked(self : IDWriteFactory4) -> IDWriteGdiInterop raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_gdi_interop(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteGdiInterop::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3875,10 +4291,10 @@ pub fn IDWriteFactory4::create_text_layout_checked(self : IDWriteFactory4, strin
   let w_str_0 = @Win32Runtime.to_wide_cstr(string)
   defer @Win32Runtime.keep_alive(w_str_0)
   defer @Win32Runtime.keep_alive_com(text_format.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_text_layout(@Win32Runtime.wide_cstr_ptr(w_str_0), string_length, text_format.raw_ptr(), max_width, max_height, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteTextLayout::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_text_layout(@Win32Runtime.wide_cstr_ptr(w_str_0), string_length, text_format.raw_ptr(), max_width, max_height, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteTextLayout::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3893,10 +4309,10 @@ pub fn IDWriteFactory4::create_gdi_compatible_text_layout_checked(self : IDWrite
   let w_str_0 = @Win32Runtime.to_wide_cstr(string)
   defer @Win32Runtime.keep_alive(w_str_0)
   defer @Win32Runtime.keep_alive_com(text_format.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_gdi_compatible_text_layout(@Win32Runtime.wide_cstr_ptr(w_str_0), string_length, text_format.raw_ptr(), layout_width, layout_height, pixels_per_dip, transform, if use_gdi_natural { 1 } else { 0 }, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteTextLayout::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_gdi_compatible_text_layout(@Win32Runtime.wide_cstr_ptr(w_str_0), string_length, text_format.raw_ptr(), layout_width, layout_height, pixels_per_dip, transform, if use_gdi_natural { 1 } else { 0 }, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteTextLayout::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3909,10 +4325,10 @@ pub fn IDWriteFactory4::create_ellipsis_trimming_sign(self : IDWriteFactory4, te
 /// Checked `HRESULT` wrapper for `IDWriteFactory4::CreateEllipsisTrimmingSign`.
 pub fn IDWriteFactory4::create_ellipsis_trimming_sign_checked(self : IDWriteFactory4, text_format : IDWriteTextFormat) -> IDWriteInlineObject raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(text_format.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_ellipsis_trimming_sign(text_format.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteInlineObject::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_ellipsis_trimming_sign(text_format.raw_ptr(), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteInlineObject::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3923,11 +4339,11 @@ pub fn IDWriteFactory4::create_text_analyzer(self : IDWriteFactory4, text_analyz
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory4::CreateTextAnalyzer`.
-pub fn IDWriteFactory4::create_text_analyzer_checked(self : IDWriteFactory4) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_text_analyzer(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory4::create_text_analyzer_checked(self : IDWriteFactory4) -> IDWriteTextAnalyzer raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_text_analyzer(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteTextAnalyzer::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3938,13 +4354,13 @@ pub fn IDWriteFactory4::create_number_substitution(self : IDWriteFactory4, subst
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory4::CreateNumberSubstitution`.
-pub fn IDWriteFactory4::create_number_substitution_checked(self : IDWriteFactory4, substitution_method : Int32, locale_name : String, ignore_user_override : Bool) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDWriteFactory4::create_number_substitution_checked(self : IDWriteFactory4, substitution_method : Int32, locale_name : String, ignore_user_override : Bool) -> IDWriteNumberSubstitution raise @Win32Runtime.Win32Failure {
   let w_str_1 = @Win32Runtime.to_wide_cstr(locale_name)
   defer @Win32Runtime.keep_alive(w_str_1)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_number_substitution(substitution_method, @Win32Runtime.wide_cstr_ptr(w_str_1), if ignore_user_override { 1 } else { 0 }, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_number_substitution(substitution_method, @Win32Runtime.wide_cstr_ptr(w_str_1), if ignore_user_override { 1 } else { 0 }, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteNumberSubstitution::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3955,11 +4371,11 @@ pub fn IDWriteFactory4::create_glyph_run_analysis(self : IDWriteFactory4, glyph_
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory4::CreateGlyphRunAnalysis`.
-pub fn IDWriteFactory4::create_glyph_run_analysis_checked(self : IDWriteFactory4, glyph_run : UInt64, pixels_per_dip : Float, transform : UInt64, rendering_mode : Int32, measuring_mode : Int32, baseline_origin_x : Float, baseline_origin_y : Float) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_glyph_run_analysis(glyph_run, pixels_per_dip, transform, rendering_mode, measuring_mode, baseline_origin_x, baseline_origin_y, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory4::create_glyph_run_analysis_checked(self : IDWriteFactory4, glyph_run : UInt64, pixels_per_dip : Float, transform : UInt64, rendering_mode : Int32, measuring_mode : Int32, baseline_origin_x : Float, baseline_origin_y : Float) -> IDWriteGlyphRunAnalysis raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_glyph_run_analysis(glyph_run, pixels_per_dip, transform, rendering_mode, measuring_mode, baseline_origin_x, baseline_origin_y, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteGlyphRunAnalysis::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3971,10 +4387,10 @@ pub fn IDWriteFactory4::get_eudc_font_collection(self : IDWriteFactory4, font_co
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory4::GetEudcFontCollection`.
 pub fn IDWriteFactory4::get_eudc_font_collection_checked(self : IDWriteFactory4, check_for_updates : Bool) -> IDWriteFontCollection raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_eudc_font_collection(@Win32Runtime.fixed_bytes_ptr(w_out_0), if check_for_updates { 1 } else { 0 }))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_eudc_font_collection(w_out_0, if check_for_updates { 1 } else { 0 }))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3985,11 +4401,11 @@ pub fn IDWriteFactory4::create_custom_rendering_params_v25(self : IDWriteFactory
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory4::CreateCustomRenderingParams`.
-pub fn IDWriteFactory4::create_custom_rendering_params_v25_checked(self : IDWriteFactory4, gamma : Float, enhanced_contrast : Float, enhanced_contrast_grayscale : Float, clear_type_level : Float, pixel_geometry : Int32, rendering_mode : Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_custom_rendering_params_v25(gamma, enhanced_contrast, enhanced_contrast_grayscale, clear_type_level, pixel_geometry, rendering_mode, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory4::create_custom_rendering_params_v25_checked(self : IDWriteFactory4, gamma : Float, enhanced_contrast : Float, enhanced_contrast_grayscale : Float, clear_type_level : Float, pixel_geometry : Int32, rendering_mode : Int32) -> IDWriteRenderingParams1 raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_custom_rendering_params_v25(gamma, enhanced_contrast, enhanced_contrast_grayscale, clear_type_level, pixel_geometry, rendering_mode, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteRenderingParams1::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4001,10 +4417,10 @@ pub fn IDWriteFactory4::get_system_font_fallback(self : IDWriteFactory4, font_fa
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory4::GetSystemFontFallback`.
 pub fn IDWriteFactory4::get_system_font_fallback_checked(self : IDWriteFactory4) -> IDWriteFontFallback raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_system_font_fallback(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteFontFallback::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_system_font_fallback(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontFallback::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4016,10 +4432,10 @@ pub fn IDWriteFactory4::create_font_fallback_builder(self : IDWriteFactory4, fon
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory4::CreateFontFallbackBuilder`.
 pub fn IDWriteFactory4::create_font_fallback_builder_checked(self : IDWriteFactory4) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_font_fallback_builder(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_font_fallback_builder(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4032,11 +4448,11 @@ pub fn IDWriteFactory4::translate_color_glyph_run(self : IDWriteFactory4, baseli
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory4::TranslateColorGlyphRun`.
-pub fn IDWriteFactory4::translate_color_glyph_run_checked(self : IDWriteFactory4, baseline_origin_x : Float, baseline_origin_y : Float, glyph_run : UInt64, glyph_run_description : UInt64, measuring_mode : Int32, world_to_device_transform : UInt64, color_palette_index : UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.translate_color_glyph_run(baseline_origin_x, baseline_origin_y, glyph_run, glyph_run_description, measuring_mode, world_to_device_transform, color_palette_index, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory4::translate_color_glyph_run_checked(self : IDWriteFactory4, baseline_origin_x : Float, baseline_origin_y : Float, glyph_run : UInt64, glyph_run_description : UInt64, measuring_mode : Int32, world_to_device_transform : UInt64, color_palette_index : UInt32) -> IDWriteColorGlyphRunEnumerator raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.translate_color_glyph_run(baseline_origin_x, baseline_origin_y, glyph_run, glyph_run_description, measuring_mode, world_to_device_transform, color_palette_index, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteColorGlyphRunEnumerator::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4047,11 +4463,11 @@ pub fn IDWriteFactory4::create_custom_rendering_params_v29(self : IDWriteFactory
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory4::CreateCustomRenderingParams`.
-pub fn IDWriteFactory4::create_custom_rendering_params_v29_checked(self : IDWriteFactory4, gamma : Float, enhanced_contrast : Float, grayscale_enhanced_contrast : Float, clear_type_level : Float, pixel_geometry : Int32, rendering_mode : Int32, grid_fit_mode : Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_custom_rendering_params_v29(gamma, enhanced_contrast, grayscale_enhanced_contrast, clear_type_level, pixel_geometry, rendering_mode, grid_fit_mode, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory4::create_custom_rendering_params_v29_checked(self : IDWriteFactory4, gamma : Float, enhanced_contrast : Float, grayscale_enhanced_contrast : Float, clear_type_level : Float, pixel_geometry : Int32, rendering_mode : Int32, grid_fit_mode : Int32) -> IDWriteRenderingParams2 raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_custom_rendering_params_v29(gamma, enhanced_contrast, grayscale_enhanced_contrast, clear_type_level, pixel_geometry, rendering_mode, grid_fit_mode, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteRenderingParams2::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4062,11 +4478,11 @@ pub fn IDWriteFactory4::create_glyph_run_analysis_v30(self : IDWriteFactory4, gl
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory4::CreateGlyphRunAnalysis`.
-pub fn IDWriteFactory4::create_glyph_run_analysis_v30_checked(self : IDWriteFactory4, glyph_run : UInt64, transform : UInt64, rendering_mode : Int32, measuring_mode : Int32, grid_fit_mode : Int32, antialias_mode : Int32, baseline_origin_x : Float, baseline_origin_y : Float) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_glyph_run_analysis_v30(glyph_run, transform, rendering_mode, measuring_mode, grid_fit_mode, antialias_mode, baseline_origin_x, baseline_origin_y, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory4::create_glyph_run_analysis_v30_checked(self : IDWriteFactory4, glyph_run : UInt64, transform : UInt64, rendering_mode : Int32, measuring_mode : Int32, grid_fit_mode : Int32, antialias_mode : Int32, baseline_origin_x : Float, baseline_origin_y : Float) -> IDWriteGlyphRunAnalysis raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_glyph_run_analysis_v30(glyph_run, transform, rendering_mode, measuring_mode, grid_fit_mode, antialias_mode, baseline_origin_x, baseline_origin_y, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteGlyphRunAnalysis::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4077,11 +4493,11 @@ pub fn IDWriteFactory4::create_glyph_run_analysis_v31(self : IDWriteFactory4, gl
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory4::CreateGlyphRunAnalysis`.
-pub fn IDWriteFactory4::create_glyph_run_analysis_v31_checked(self : IDWriteFactory4, glyph_run : UInt64, transform : UInt64, rendering_mode : Int32, measuring_mode : Int32, grid_fit_mode : Int32, antialias_mode : Int32, baseline_origin_x : Float, baseline_origin_y : Float) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_glyph_run_analysis_v31(glyph_run, transform, rendering_mode, measuring_mode, grid_fit_mode, antialias_mode, baseline_origin_x, baseline_origin_y, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory4::create_glyph_run_analysis_v31_checked(self : IDWriteFactory4, glyph_run : UInt64, transform : UInt64, rendering_mode : Int32, measuring_mode : Int32, grid_fit_mode : Int32, antialias_mode : Int32, baseline_origin_x : Float, baseline_origin_y : Float) -> IDWriteGlyphRunAnalysis raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_glyph_run_analysis_v31(glyph_run, transform, rendering_mode, measuring_mode, grid_fit_mode, antialias_mode, baseline_origin_x, baseline_origin_y, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteGlyphRunAnalysis::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4092,11 +4508,11 @@ pub fn IDWriteFactory4::create_custom_rendering_params_v32(self : IDWriteFactory
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory4::CreateCustomRenderingParams`.
-pub fn IDWriteFactory4::create_custom_rendering_params_v32_checked(self : IDWriteFactory4, gamma : Float, enhanced_contrast : Float, grayscale_enhanced_contrast : Float, clear_type_level : Float, pixel_geometry : Int32, rendering_mode : Int32, grid_fit_mode : Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_custom_rendering_params_v32(gamma, enhanced_contrast, grayscale_enhanced_contrast, clear_type_level, pixel_geometry, rendering_mode, grid_fit_mode, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory4::create_custom_rendering_params_v32_checked(self : IDWriteFactory4, gamma : Float, enhanced_contrast : Float, grayscale_enhanced_contrast : Float, clear_type_level : Float, pixel_geometry : Int32, rendering_mode : Int32, grid_fit_mode : Int32) -> IDWriteRenderingParams3 raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_custom_rendering_params_v32(gamma, enhanced_contrast, grayscale_enhanced_contrast, clear_type_level, pixel_geometry, rendering_mode, grid_fit_mode, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteRenderingParams3::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4107,11 +4523,12 @@ pub fn IDWriteFactory4::create_font_face_reference(self : IDWriteFactory4, font_
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory4::CreateFontFaceReference`.
-pub fn IDWriteFactory4::create_font_face_reference_checked(self : IDWriteFactory4, font_file : UInt64, face_index : UInt32, font_simulations : Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_font_face_reference(font_file, face_index, font_simulations, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory4::create_font_face_reference_checked(self : IDWriteFactory4, font_file : IDWriteFontFile, face_index : UInt32, font_simulations : Int32) -> IDWriteFontFaceReference raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(font_file.as_com_ptr())
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_font_face_reference(font_file.raw_ptr(), face_index, font_simulations, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontFaceReference::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4122,13 +4539,13 @@ pub fn IDWriteFactory4::create_font_face_reference_v34(self : IDWriteFactory4, f
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory4::CreateFontFaceReference`.
-pub fn IDWriteFactory4::create_font_face_reference_v34_checked(self : IDWriteFactory4, file_path : String, last_write_time : UInt64, face_index : UInt32, font_simulations : Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDWriteFactory4::create_font_face_reference_v34_checked(self : IDWriteFactory4, file_path : String, last_write_time : UInt64, face_index : UInt32, font_simulations : Int32) -> IDWriteFontFaceReference raise @Win32Runtime.Win32Failure {
   let w_str_0 = @Win32Runtime.to_wide_cstr(file_path)
   defer @Win32Runtime.keep_alive(w_str_0)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_font_face_reference_v34(@Win32Runtime.wide_cstr_ptr(w_str_0), last_write_time, face_index, font_simulations, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_font_face_reference_v34(@Win32Runtime.wide_cstr_ptr(w_str_0), last_write_time, face_index, font_simulations, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontFaceReference::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4139,11 +4556,11 @@ pub fn IDWriteFactory4::get_system_font_set(self : IDWriteFactory4, font_set : U
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory4::GetSystemFontSet`.
-pub fn IDWriteFactory4::get_system_font_set_checked(self : IDWriteFactory4) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_system_font_set(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory4::get_system_font_set_checked(self : IDWriteFactory4) -> IDWriteFontSet raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_system_font_set(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontSet::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4155,10 +4572,10 @@ pub fn IDWriteFactory4::create_font_set_builder(self : IDWriteFactory4, font_set
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory4::CreateFontSetBuilder`.
 pub fn IDWriteFactory4::create_font_set_builder_checked(self : IDWriteFactory4) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_font_set_builder(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_font_set_builder(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4169,11 +4586,12 @@ pub fn IDWriteFactory4::create_font_collection_from_font_set(self : IDWriteFacto
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory4::CreateFontCollectionFromFontSet`.
-pub fn IDWriteFactory4::create_font_collection_from_font_set_checked(self : IDWriteFactory4, font_set : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_font_collection_from_font_set(font_set, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory4::create_font_collection_from_font_set_checked(self : IDWriteFactory4, font_set : IDWriteFontSet) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(font_set.as_com_ptr())
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_font_collection_from_font_set(font_set.raw_ptr(), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4185,10 +4603,10 @@ pub fn IDWriteFactory4::get_system_font_collection_v38(self : IDWriteFactory4, i
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory4::GetSystemFontCollection`.
 pub fn IDWriteFactory4::get_system_font_collection_v38_checked(self : IDWriteFactory4, include_downloadable_fonts : Bool, check_for_updates : Bool) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_system_font_collection_v38(if include_downloadable_fonts { 1 } else { 0 }, @Win32Runtime.fixed_bytes_ptr(w_out_0), if check_for_updates { 1 } else { 0 }))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_system_font_collection_v38(if include_downloadable_fonts { 1 } else { 0 }, w_out_0, if check_for_updates { 1 } else { 0 }))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4200,10 +4618,10 @@ pub fn IDWriteFactory4::get_font_download_queue(self : IDWriteFactory4, font_dow
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory4::GetFontDownloadQueue`.
 pub fn IDWriteFactory4::get_font_download_queue_checked(self : IDWriteFactory4) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_font_download_queue(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_font_download_queue(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4218,10 +4636,10 @@ pub fn IDWriteFactory4::translate_color_glyph_run_v40(self : IDWriteFactory4, ba
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory4::TranslateColorGlyphRun`.
 pub fn IDWriteFactory4::translate_color_glyph_run_v40_checked(self : IDWriteFactory4, baseline_origin : Bytes, glyph_run : UInt64, glyph_run_description : UInt64, desired_glyph_image_formats : Int32, measuring_mode : Int32, world_and_dpi_transform : UInt64, color_palette_index : UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.translate_color_glyph_run_v40(baseline_origin, glyph_run, glyph_run_description, desired_glyph_image_formats, measuring_mode, world_and_dpi_transform, color_palette_index, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.translate_color_glyph_run_v40(baseline_origin, glyph_run, glyph_run_description, desired_glyph_image_formats, measuring_mode, world_and_dpi_transform, color_palette_index, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4415,10 +4833,10 @@ pub fn IDWriteFactory5::get_system_font_collection(self : IDWriteFactory5, font_
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory5::GetSystemFontCollection`.
 pub fn IDWriteFactory5::get_system_font_collection_checked(self : IDWriteFactory5, check_for_updates : Bool) -> IDWriteFontCollection raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_system_font_collection(@Win32Runtime.fixed_bytes_ptr(w_out_0), if check_for_updates { 1 } else { 0 }))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_system_font_collection(w_out_0, if check_for_updates { 1 } else { 0 }))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4430,10 +4848,10 @@ pub fn IDWriteFactory5::create_custom_font_collection(self : IDWriteFactory5, co
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory5::CreateCustomFontCollection`.
 pub fn IDWriteFactory5::create_custom_font_collection_checked(self : IDWriteFactory5, collection_loader : UInt64, collection_key : UInt64, collection_key_size : UInt32) -> IDWriteFontCollection raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_custom_font_collection(collection_loader, collection_key, collection_key_size, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_custom_font_collection(collection_loader, collection_key, collection_key_size, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4468,13 +4886,13 @@ pub fn IDWriteFactory5::create_font_file_reference(self : IDWriteFactory5, file_
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory5::CreateFontFileReference`.
-pub fn IDWriteFactory5::create_font_file_reference_checked(self : IDWriteFactory5, file_path : String, last_write_time : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDWriteFactory5::create_font_file_reference_checked(self : IDWriteFactory5, file_path : String, last_write_time : UInt64) -> IDWriteFontFile raise @Win32Runtime.Win32Failure {
   let w_str_0 = @Win32Runtime.to_wide_cstr(file_path)
   defer @Win32Runtime.keep_alive(w_str_0)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_font_file_reference(@Win32Runtime.wide_cstr_ptr(w_str_0), last_write_time, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_font_file_reference(@Win32Runtime.wide_cstr_ptr(w_str_0), last_write_time, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontFile::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4485,11 +4903,11 @@ pub fn IDWriteFactory5::create_custom_font_file_reference(self : IDWriteFactory5
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory5::CreateCustomFontFileReference`.
-pub fn IDWriteFactory5::create_custom_font_file_reference_checked(self : IDWriteFactory5, font_file_reference_key : UInt64, font_file_reference_key_size : UInt32, font_file_loader : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_custom_font_file_reference(font_file_reference_key, font_file_reference_key_size, font_file_loader, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory5::create_custom_font_file_reference_checked(self : IDWriteFactory5, font_file_reference_key : UInt64, font_file_reference_key_size : UInt32, font_file_loader : UInt64) -> IDWriteFontFile raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_custom_font_file_reference(font_file_reference_key, font_file_reference_key_size, font_file_loader, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontFile::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4501,10 +4919,10 @@ pub fn IDWriteFactory5::create_font_face(self : IDWriteFactory5, font_face_type 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory5::CreateFontFace`.
 pub fn IDWriteFactory5::create_font_face_checked(self : IDWriteFactory5, font_face_type : Int32, number_of_files : UInt32, font_files : UInt64, face_index : UInt32, font_face_simulation_flags : Int32) -> IDWriteFontFace raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_font_face(font_face_type, number_of_files, font_files, face_index, font_face_simulation_flags, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteFontFace::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_font_face(font_face_type, number_of_files, font_files, face_index, font_face_simulation_flags, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontFace::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4515,11 +4933,11 @@ pub fn IDWriteFactory5::create_rendering_params(self : IDWriteFactory5, renderin
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory5::CreateRenderingParams`.
-pub fn IDWriteFactory5::create_rendering_params_checked(self : IDWriteFactory5) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_rendering_params(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory5::create_rendering_params_checked(self : IDWriteFactory5) -> IDWriteRenderingParams raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_rendering_params(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteRenderingParams::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4530,11 +4948,11 @@ pub fn IDWriteFactory5::create_monitor_rendering_params(self : IDWriteFactory5, 
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory5::CreateMonitorRenderingParams`.
-pub fn IDWriteFactory5::create_monitor_rendering_params_checked(self : IDWriteFactory5, monitor : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_monitor_rendering_params(monitor, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory5::create_monitor_rendering_params_checked(self : IDWriteFactory5, monitor : UInt64) -> IDWriteRenderingParams raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_monitor_rendering_params(monitor, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteRenderingParams::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4545,11 +4963,11 @@ pub fn IDWriteFactory5::create_custom_rendering_params(self : IDWriteFactory5, g
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory5::CreateCustomRenderingParams`.
-pub fn IDWriteFactory5::create_custom_rendering_params_checked(self : IDWriteFactory5, gamma : Float, enhanced_contrast : Float, clear_type_level : Float, pixel_geometry : Int32, rendering_mode : Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_custom_rendering_params(gamma, enhanced_contrast, clear_type_level, pixel_geometry, rendering_mode, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory5::create_custom_rendering_params_checked(self : IDWriteFactory5, gamma : Float, enhanced_contrast : Float, clear_type_level : Float, pixel_geometry : Int32, rendering_mode : Int32) -> IDWriteRenderingParams raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_custom_rendering_params(gamma, enhanced_contrast, clear_type_level, pixel_geometry, rendering_mode, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteRenderingParams::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4590,10 +5008,10 @@ pub fn IDWriteFactory5::create_text_format_checked(self : IDWriteFactory5, font_
   defer @Win32Runtime.keep_alive_com(font_collection.as_com_ptr())
   let w_str_6 = @Win32Runtime.to_wide_cstr(locale_name)
   defer @Win32Runtime.keep_alive(w_str_6)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_text_format(@Win32Runtime.wide_cstr_ptr(w_str_0), font_collection.raw_ptr(), font_weight, font_style, font_stretch, font_size, @Win32Runtime.wide_cstr_ptr(w_str_6), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteTextFormat::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_text_format(@Win32Runtime.wide_cstr_ptr(w_str_0), font_collection.raw_ptr(), font_weight, font_style, font_stretch, font_size, @Win32Runtime.wide_cstr_ptr(w_str_6), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteTextFormat::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4604,11 +5022,11 @@ pub fn IDWriteFactory5::create_typography(self : IDWriteFactory5, typography : U
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory5::CreateTypography`.
-pub fn IDWriteFactory5::create_typography_checked(self : IDWriteFactory5) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_typography(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory5::create_typography_checked(self : IDWriteFactory5) -> IDWriteTypography raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_typography(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteTypography::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4619,11 +5037,11 @@ pub fn IDWriteFactory5::get_gdi_interop(self : IDWriteFactory5, gdi_interop : UI
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory5::GetGdiInterop`.
-pub fn IDWriteFactory5::get_gdi_interop_checked(self : IDWriteFactory5) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_gdi_interop(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory5::get_gdi_interop_checked(self : IDWriteFactory5) -> IDWriteGdiInterop raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_gdi_interop(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteGdiInterop::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4638,10 +5056,10 @@ pub fn IDWriteFactory5::create_text_layout_checked(self : IDWriteFactory5, strin
   let w_str_0 = @Win32Runtime.to_wide_cstr(string)
   defer @Win32Runtime.keep_alive(w_str_0)
   defer @Win32Runtime.keep_alive_com(text_format.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_text_layout(@Win32Runtime.wide_cstr_ptr(w_str_0), string_length, text_format.raw_ptr(), max_width, max_height, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteTextLayout::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_text_layout(@Win32Runtime.wide_cstr_ptr(w_str_0), string_length, text_format.raw_ptr(), max_width, max_height, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteTextLayout::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4656,10 +5074,10 @@ pub fn IDWriteFactory5::create_gdi_compatible_text_layout_checked(self : IDWrite
   let w_str_0 = @Win32Runtime.to_wide_cstr(string)
   defer @Win32Runtime.keep_alive(w_str_0)
   defer @Win32Runtime.keep_alive_com(text_format.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_gdi_compatible_text_layout(@Win32Runtime.wide_cstr_ptr(w_str_0), string_length, text_format.raw_ptr(), layout_width, layout_height, pixels_per_dip, transform, if use_gdi_natural { 1 } else { 0 }, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteTextLayout::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_gdi_compatible_text_layout(@Win32Runtime.wide_cstr_ptr(w_str_0), string_length, text_format.raw_ptr(), layout_width, layout_height, pixels_per_dip, transform, if use_gdi_natural { 1 } else { 0 }, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteTextLayout::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4672,10 +5090,10 @@ pub fn IDWriteFactory5::create_ellipsis_trimming_sign(self : IDWriteFactory5, te
 /// Checked `HRESULT` wrapper for `IDWriteFactory5::CreateEllipsisTrimmingSign`.
 pub fn IDWriteFactory5::create_ellipsis_trimming_sign_checked(self : IDWriteFactory5, text_format : IDWriteTextFormat) -> IDWriteInlineObject raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(text_format.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_ellipsis_trimming_sign(text_format.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteInlineObject::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_ellipsis_trimming_sign(text_format.raw_ptr(), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteInlineObject::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4686,11 +5104,11 @@ pub fn IDWriteFactory5::create_text_analyzer(self : IDWriteFactory5, text_analyz
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory5::CreateTextAnalyzer`.
-pub fn IDWriteFactory5::create_text_analyzer_checked(self : IDWriteFactory5) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_text_analyzer(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory5::create_text_analyzer_checked(self : IDWriteFactory5) -> IDWriteTextAnalyzer raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_text_analyzer(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteTextAnalyzer::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4701,13 +5119,13 @@ pub fn IDWriteFactory5::create_number_substitution(self : IDWriteFactory5, subst
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory5::CreateNumberSubstitution`.
-pub fn IDWriteFactory5::create_number_substitution_checked(self : IDWriteFactory5, substitution_method : Int32, locale_name : String, ignore_user_override : Bool) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDWriteFactory5::create_number_substitution_checked(self : IDWriteFactory5, substitution_method : Int32, locale_name : String, ignore_user_override : Bool) -> IDWriteNumberSubstitution raise @Win32Runtime.Win32Failure {
   let w_str_1 = @Win32Runtime.to_wide_cstr(locale_name)
   defer @Win32Runtime.keep_alive(w_str_1)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_number_substitution(substitution_method, @Win32Runtime.wide_cstr_ptr(w_str_1), if ignore_user_override { 1 } else { 0 }, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_number_substitution(substitution_method, @Win32Runtime.wide_cstr_ptr(w_str_1), if ignore_user_override { 1 } else { 0 }, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteNumberSubstitution::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4718,11 +5136,11 @@ pub fn IDWriteFactory5::create_glyph_run_analysis(self : IDWriteFactory5, glyph_
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory5::CreateGlyphRunAnalysis`.
-pub fn IDWriteFactory5::create_glyph_run_analysis_checked(self : IDWriteFactory5, glyph_run : UInt64, pixels_per_dip : Float, transform : UInt64, rendering_mode : Int32, measuring_mode : Int32, baseline_origin_x : Float, baseline_origin_y : Float) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_glyph_run_analysis(glyph_run, pixels_per_dip, transform, rendering_mode, measuring_mode, baseline_origin_x, baseline_origin_y, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory5::create_glyph_run_analysis_checked(self : IDWriteFactory5, glyph_run : UInt64, pixels_per_dip : Float, transform : UInt64, rendering_mode : Int32, measuring_mode : Int32, baseline_origin_x : Float, baseline_origin_y : Float) -> IDWriteGlyphRunAnalysis raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_glyph_run_analysis(glyph_run, pixels_per_dip, transform, rendering_mode, measuring_mode, baseline_origin_x, baseline_origin_y, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteGlyphRunAnalysis::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4734,10 +5152,10 @@ pub fn IDWriteFactory5::get_eudc_font_collection(self : IDWriteFactory5, font_co
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory5::GetEudcFontCollection`.
 pub fn IDWriteFactory5::get_eudc_font_collection_checked(self : IDWriteFactory5, check_for_updates : Bool) -> IDWriteFontCollection raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_eudc_font_collection(@Win32Runtime.fixed_bytes_ptr(w_out_0), if check_for_updates { 1 } else { 0 }))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_eudc_font_collection(w_out_0, if check_for_updates { 1 } else { 0 }))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4748,11 +5166,11 @@ pub fn IDWriteFactory5::create_custom_rendering_params_v25(self : IDWriteFactory
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory5::CreateCustomRenderingParams`.
-pub fn IDWriteFactory5::create_custom_rendering_params_v25_checked(self : IDWriteFactory5, gamma : Float, enhanced_contrast : Float, enhanced_contrast_grayscale : Float, clear_type_level : Float, pixel_geometry : Int32, rendering_mode : Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_custom_rendering_params_v25(gamma, enhanced_contrast, enhanced_contrast_grayscale, clear_type_level, pixel_geometry, rendering_mode, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory5::create_custom_rendering_params_v25_checked(self : IDWriteFactory5, gamma : Float, enhanced_contrast : Float, enhanced_contrast_grayscale : Float, clear_type_level : Float, pixel_geometry : Int32, rendering_mode : Int32) -> IDWriteRenderingParams1 raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_custom_rendering_params_v25(gamma, enhanced_contrast, enhanced_contrast_grayscale, clear_type_level, pixel_geometry, rendering_mode, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteRenderingParams1::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4764,10 +5182,10 @@ pub fn IDWriteFactory5::get_system_font_fallback(self : IDWriteFactory5, font_fa
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory5::GetSystemFontFallback`.
 pub fn IDWriteFactory5::get_system_font_fallback_checked(self : IDWriteFactory5) -> IDWriteFontFallback raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_system_font_fallback(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteFontFallback::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_system_font_fallback(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontFallback::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4779,10 +5197,10 @@ pub fn IDWriteFactory5::create_font_fallback_builder(self : IDWriteFactory5, fon
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory5::CreateFontFallbackBuilder`.
 pub fn IDWriteFactory5::create_font_fallback_builder_checked(self : IDWriteFactory5) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_font_fallback_builder(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_font_fallback_builder(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4793,11 +5211,11 @@ pub fn IDWriteFactory5::translate_color_glyph_run(self : IDWriteFactory5, baseli
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory5::TranslateColorGlyphRun`.
-pub fn IDWriteFactory5::translate_color_glyph_run_checked(self : IDWriteFactory5, baseline_origin_x : Float, baseline_origin_y : Float, glyph_run : UInt64, glyph_run_description : UInt64, measuring_mode : Int32, world_to_device_transform : UInt64, color_palette_index : UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.translate_color_glyph_run(baseline_origin_x, baseline_origin_y, glyph_run, glyph_run_description, measuring_mode, world_to_device_transform, color_palette_index, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory5::translate_color_glyph_run_checked(self : IDWriteFactory5, baseline_origin_x : Float, baseline_origin_y : Float, glyph_run : UInt64, glyph_run_description : UInt64, measuring_mode : Int32, world_to_device_transform : UInt64, color_palette_index : UInt32) -> IDWriteColorGlyphRunEnumerator raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.translate_color_glyph_run(baseline_origin_x, baseline_origin_y, glyph_run, glyph_run_description, measuring_mode, world_to_device_transform, color_palette_index, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteColorGlyphRunEnumerator::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4808,11 +5226,11 @@ pub fn IDWriteFactory5::create_custom_rendering_params_v29(self : IDWriteFactory
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory5::CreateCustomRenderingParams`.
-pub fn IDWriteFactory5::create_custom_rendering_params_v29_checked(self : IDWriteFactory5, gamma : Float, enhanced_contrast : Float, grayscale_enhanced_contrast : Float, clear_type_level : Float, pixel_geometry : Int32, rendering_mode : Int32, grid_fit_mode : Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_custom_rendering_params_v29(gamma, enhanced_contrast, grayscale_enhanced_contrast, clear_type_level, pixel_geometry, rendering_mode, grid_fit_mode, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory5::create_custom_rendering_params_v29_checked(self : IDWriteFactory5, gamma : Float, enhanced_contrast : Float, grayscale_enhanced_contrast : Float, clear_type_level : Float, pixel_geometry : Int32, rendering_mode : Int32, grid_fit_mode : Int32) -> IDWriteRenderingParams2 raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_custom_rendering_params_v29(gamma, enhanced_contrast, grayscale_enhanced_contrast, clear_type_level, pixel_geometry, rendering_mode, grid_fit_mode, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteRenderingParams2::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4823,11 +5241,11 @@ pub fn IDWriteFactory5::create_glyph_run_analysis_v30(self : IDWriteFactory5, gl
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory5::CreateGlyphRunAnalysis`.
-pub fn IDWriteFactory5::create_glyph_run_analysis_v30_checked(self : IDWriteFactory5, glyph_run : UInt64, transform : UInt64, rendering_mode : Int32, measuring_mode : Int32, grid_fit_mode : Int32, antialias_mode : Int32, baseline_origin_x : Float, baseline_origin_y : Float) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_glyph_run_analysis_v30(glyph_run, transform, rendering_mode, measuring_mode, grid_fit_mode, antialias_mode, baseline_origin_x, baseline_origin_y, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory5::create_glyph_run_analysis_v30_checked(self : IDWriteFactory5, glyph_run : UInt64, transform : UInt64, rendering_mode : Int32, measuring_mode : Int32, grid_fit_mode : Int32, antialias_mode : Int32, baseline_origin_x : Float, baseline_origin_y : Float) -> IDWriteGlyphRunAnalysis raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_glyph_run_analysis_v30(glyph_run, transform, rendering_mode, measuring_mode, grid_fit_mode, antialias_mode, baseline_origin_x, baseline_origin_y, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteGlyphRunAnalysis::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4838,11 +5256,11 @@ pub fn IDWriteFactory5::create_glyph_run_analysis_v31(self : IDWriteFactory5, gl
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory5::CreateGlyphRunAnalysis`.
-pub fn IDWriteFactory5::create_glyph_run_analysis_v31_checked(self : IDWriteFactory5, glyph_run : UInt64, transform : UInt64, rendering_mode : Int32, measuring_mode : Int32, grid_fit_mode : Int32, antialias_mode : Int32, baseline_origin_x : Float, baseline_origin_y : Float) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_glyph_run_analysis_v31(glyph_run, transform, rendering_mode, measuring_mode, grid_fit_mode, antialias_mode, baseline_origin_x, baseline_origin_y, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory5::create_glyph_run_analysis_v31_checked(self : IDWriteFactory5, glyph_run : UInt64, transform : UInt64, rendering_mode : Int32, measuring_mode : Int32, grid_fit_mode : Int32, antialias_mode : Int32, baseline_origin_x : Float, baseline_origin_y : Float) -> IDWriteGlyphRunAnalysis raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_glyph_run_analysis_v31(glyph_run, transform, rendering_mode, measuring_mode, grid_fit_mode, antialias_mode, baseline_origin_x, baseline_origin_y, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteGlyphRunAnalysis::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4853,11 +5271,11 @@ pub fn IDWriteFactory5::create_custom_rendering_params_v32(self : IDWriteFactory
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory5::CreateCustomRenderingParams`.
-pub fn IDWriteFactory5::create_custom_rendering_params_v32_checked(self : IDWriteFactory5, gamma : Float, enhanced_contrast : Float, grayscale_enhanced_contrast : Float, clear_type_level : Float, pixel_geometry : Int32, rendering_mode : Int32, grid_fit_mode : Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_custom_rendering_params_v32(gamma, enhanced_contrast, grayscale_enhanced_contrast, clear_type_level, pixel_geometry, rendering_mode, grid_fit_mode, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory5::create_custom_rendering_params_v32_checked(self : IDWriteFactory5, gamma : Float, enhanced_contrast : Float, grayscale_enhanced_contrast : Float, clear_type_level : Float, pixel_geometry : Int32, rendering_mode : Int32, grid_fit_mode : Int32) -> IDWriteRenderingParams3 raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_custom_rendering_params_v32(gamma, enhanced_contrast, grayscale_enhanced_contrast, clear_type_level, pixel_geometry, rendering_mode, grid_fit_mode, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteRenderingParams3::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4868,11 +5286,12 @@ pub fn IDWriteFactory5::create_font_face_reference(self : IDWriteFactory5, font_
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory5::CreateFontFaceReference`.
-pub fn IDWriteFactory5::create_font_face_reference_checked(self : IDWriteFactory5, font_file : UInt64, face_index : UInt32, font_simulations : Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_font_face_reference(font_file, face_index, font_simulations, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory5::create_font_face_reference_checked(self : IDWriteFactory5, font_file : IDWriteFontFile, face_index : UInt32, font_simulations : Int32) -> IDWriteFontFaceReference raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(font_file.as_com_ptr())
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_font_face_reference(font_file.raw_ptr(), face_index, font_simulations, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontFaceReference::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4883,13 +5302,13 @@ pub fn IDWriteFactory5::create_font_face_reference_v34(self : IDWriteFactory5, f
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory5::CreateFontFaceReference`.
-pub fn IDWriteFactory5::create_font_face_reference_v34_checked(self : IDWriteFactory5, file_path : String, last_write_time : UInt64, face_index : UInt32, font_simulations : Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDWriteFactory5::create_font_face_reference_v34_checked(self : IDWriteFactory5, file_path : String, last_write_time : UInt64, face_index : UInt32, font_simulations : Int32) -> IDWriteFontFaceReference raise @Win32Runtime.Win32Failure {
   let w_str_0 = @Win32Runtime.to_wide_cstr(file_path)
   defer @Win32Runtime.keep_alive(w_str_0)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_font_face_reference_v34(@Win32Runtime.wide_cstr_ptr(w_str_0), last_write_time, face_index, font_simulations, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_font_face_reference_v34(@Win32Runtime.wide_cstr_ptr(w_str_0), last_write_time, face_index, font_simulations, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontFaceReference::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4900,11 +5319,11 @@ pub fn IDWriteFactory5::get_system_font_set(self : IDWriteFactory5, font_set : U
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory5::GetSystemFontSet`.
-pub fn IDWriteFactory5::get_system_font_set_checked(self : IDWriteFactory5) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_system_font_set(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory5::get_system_font_set_checked(self : IDWriteFactory5) -> IDWriteFontSet raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_system_font_set(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontSet::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4918,10 +5337,10 @@ pub fn IDWriteFactory5::create_font_set_builder(self : IDWriteFactory5, font_set
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory5::CreateFontSetBuilder`.
 pub fn IDWriteFactory5::create_font_set_builder_checked(self : IDWriteFactory5) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_font_set_builder(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_font_set_builder(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4932,11 +5351,12 @@ pub fn IDWriteFactory5::create_font_collection_from_font_set(self : IDWriteFacto
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory5::CreateFontCollectionFromFontSet`.
-pub fn IDWriteFactory5::create_font_collection_from_font_set_checked(self : IDWriteFactory5, font_set : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_font_collection_from_font_set(font_set, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFactory5::create_font_collection_from_font_set_checked(self : IDWriteFactory5, font_set : IDWriteFontSet) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(font_set.as_com_ptr())
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_font_collection_from_font_set(font_set.raw_ptr(), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4948,10 +5368,10 @@ pub fn IDWriteFactory5::get_system_font_collection_v38(self : IDWriteFactory5, i
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory5::GetSystemFontCollection`.
 pub fn IDWriteFactory5::get_system_font_collection_v38_checked(self : IDWriteFactory5, include_downloadable_fonts : Bool, check_for_updates : Bool) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_system_font_collection_v38(if include_downloadable_fonts { 1 } else { 0 }, @Win32Runtime.fixed_bytes_ptr(w_out_0), if check_for_updates { 1 } else { 0 }))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_system_font_collection_v38(if include_downloadable_fonts { 1 } else { 0 }, w_out_0, if check_for_updates { 1 } else { 0 }))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4963,10 +5383,10 @@ pub fn IDWriteFactory5::get_font_download_queue(self : IDWriteFactory5, font_dow
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory5::GetFontDownloadQueue`.
 pub fn IDWriteFactory5::get_font_download_queue_checked(self : IDWriteFactory5) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_font_download_queue(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_font_download_queue(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4979,10 +5399,10 @@ pub fn IDWriteFactory5::translate_color_glyph_run_v40(self : IDWriteFactory5, ba
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory5::TranslateColorGlyphRun`.
 pub fn IDWriteFactory5::translate_color_glyph_run_v40_checked(self : IDWriteFactory5, baseline_origin : Bytes, glyph_run : UInt64, glyph_run_description : UInt64, desired_glyph_image_formats : Int32, measuring_mode : Int32, world_and_dpi_transform : UInt64, color_palette_index : UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.translate_color_glyph_run_v40(baseline_origin, glyph_run, glyph_run_description, desired_glyph_image_formats, measuring_mode, world_and_dpi_transform, color_palette_index, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.translate_color_glyph_run_v40(baseline_origin, glyph_run, glyph_run_description, desired_glyph_image_formats, measuring_mode, world_and_dpi_transform, color_palette_index, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5022,10 +5442,10 @@ pub fn IDWriteFactory5::create_font_set_builder_v43(self : IDWriteFactory5, font
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory5::CreateFontSetBuilder`.
 pub fn IDWriteFactory5::create_font_set_builder_v43_checked(self : IDWriteFactory5) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_font_set_builder_v43(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_font_set_builder_v43(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5039,10 +5459,10 @@ pub fn IDWriteFactory5::create_in_memory_font_file_loader(self : IDWriteFactory5
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory5::CreateInMemoryFontFileLoader`.
 pub fn IDWriteFactory5::create_in_memory_font_file_loader_checked(self : IDWriteFactory5) -> IDWriteInMemoryFontFileLoader raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_in_memory_font_file_loader(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteInMemoryFontFileLoader::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_in_memory_font_file_loader(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteInMemoryFontFileLoader::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5060,10 +5480,10 @@ pub fn IDWriteFactory5::create_http_font_file_loader_checked(self : IDWriteFacto
   defer @Win32Runtime.keep_alive_opt(w_str_0)
   let w_str_1 = extra_headers.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(w_str_1)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_http_font_file_loader(@Win32Runtime.wide_cstr_ptr_opt(w_str_0), @Win32Runtime.wide_cstr_ptr_opt(w_str_1), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_http_font_file_loader(@Win32Runtime.wide_cstr_ptr_opt(w_str_0), @Win32Runtime.wide_cstr_ptr_opt(w_str_1), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5085,10 +5505,10 @@ pub fn IDWriteFactory5::unpack_font_file(self : IDWriteFactory5, container_type 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFactory5::UnpackFontFile`.
 pub fn IDWriteFactory5::unpack_font_file_checked(self : IDWriteFactory5, container_type : Int32, file_data : UInt64, file_data_size : UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.unpack_font_file(container_type, file_data, file_data_size, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.unpack_font_file(container_type, file_data, file_data_size, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5256,10 +5676,10 @@ pub fn IDWriteFontCollection::get_font_family(self : IDWriteFontCollection, inde
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFontCollection::GetFontFamily`.
 pub fn IDWriteFontCollection::get_font_family_checked(self : IDWriteFontCollection, index : UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_font_family(index, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_font_family(index, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5275,12 +5695,12 @@ pub fn IDWriteFontCollection::find_family_name(self : IDWriteFontCollection, fam
 pub fn IDWriteFontCollection::find_family_name_checked(self : IDWriteFontCollection, family_name : String) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure {
   let w_str_0 = @Win32Runtime.to_wide_cstr(family_name)
   defer @Win32Runtime.keep_alive(w_str_0)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  let w_out_1 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.find_family_name(@Win32Runtime.wide_cstr_ptr(w_str_0), @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  (@Win32Runtime.read_u32_le_fixed(w_out_0, 0), (@Win32Runtime.read_i32_le_fixed(w_out_1, 0) != 0))
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  let w_out_1 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_1)
+  @Win32Runtime.check_hresult(self.find_family_name(@Win32Runtime.wide_cstr_ptr(w_str_0), w_out_0, w_out_1))
+  (@Win32Runtime.com_out_slot_read_u32(w_out_0), (@Win32Runtime.com_out_slot_read_i32(w_out_1) != 0))
 }
 
 ///|
@@ -5295,10 +5715,10 @@ pub fn IDWriteFontCollection::get_font_from_font_face(self : IDWriteFontCollecti
 /// Checked `HRESULT` wrapper for `IDWriteFontCollection::GetFontFromFontFace`.
 pub fn IDWriteFontCollection::get_font_from_font_face_checked(self : IDWriteFontCollection, font_face : IDWriteFontFace) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(font_face.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_font_from_font_face(font_face.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_font_from_font_face(font_face.raw_ptr(), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5547,17 +5967,17 @@ pub fn IDWriteFontFace::try_get_font_table(self : IDWriteFontFace, open_type_tab
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFontFace::TryGetFontTable`.
-pub fn IDWriteFontFace::try_get_font_table_checked(self : IDWriteFontFace, open_type_table_tag : UInt32) -> (@Win32Runtime.ComPtr, UInt32, @Win32Runtime.ComPtr, Bool) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  let w_out_1 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  let w_out_2 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_2)
-  let w_out_3 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_3)
-  @Win32Runtime.check_hresult(self.try_get_font_table(open_type_table_tag, @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1), @Win32Runtime.fixed_bytes_ptr(w_out_2), @Win32Runtime.fixed_bytes_ptr(w_out_3)))
-  (match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }, @Win32Runtime.read_u32_le_fixed(w_out_1, 0), match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_2, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }, (@Win32Runtime.read_i32_le_fixed(w_out_3, 0) != 0))
+pub fn IDWriteFontFace::try_get_font_table_checked(self : IDWriteFontFace, open_type_table_tag : UInt32) -> (UInt64, UInt32, UInt64, Bool) raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  let w_out_1 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_1)
+  let w_out_2 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_2)
+  let w_out_3 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_3)
+  @Win32Runtime.check_hresult(self.try_get_font_table(open_type_table_tag, w_out_0, w_out_1, w_out_2, w_out_3))
+  (@Win32Runtime.com_out_slot_read_u64(w_out_0), @Win32Runtime.com_out_slot_read_u32(w_out_1), @Win32Runtime.com_out_slot_read_u64(w_out_2), (@Win32Runtime.com_out_slot_read_i32(w_out_3) != 0))
 }
 
 ///|
@@ -5592,11 +6012,12 @@ pub fn IDWriteFontFace::get_recommended_rendering_mode(self : IDWriteFontFace, e
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFontFace::GetRecommendedRenderingMode`.
-pub fn IDWriteFontFace::get_recommended_rendering_mode_checked(self : IDWriteFontFace, em_size : Float, pixels_per_dip : Float, measuring_mode : Int32, rendering_params : UInt64) -> Int32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_recommended_rendering_mode(em_size, pixels_per_dip, measuring_mode, rendering_params, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
+pub fn IDWriteFontFace::get_recommended_rendering_mode_checked(self : IDWriteFontFace, em_size : Float, pixels_per_dip : Float, measuring_mode : Int32, rendering_params : IDWriteRenderingParams) -> Int32 raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(rendering_params.as_com_ptr())
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_recommended_rendering_mode(em_size, pixels_per_dip, measuring_mode, rendering_params.raw_ptr(), w_out_0))
+  @Win32Runtime.com_out_slot_read_i32(w_out_0)
 }
 
 ///|
@@ -5856,17 +6277,17 @@ pub fn IDWriteFontFace3::try_get_font_table(self : IDWriteFontFace3, open_type_t
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFontFace3::TryGetFontTable`.
-pub fn IDWriteFontFace3::try_get_font_table_checked(self : IDWriteFontFace3, open_type_table_tag : UInt32) -> (@Win32Runtime.ComPtr, UInt32, @Win32Runtime.ComPtr, Bool) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  let w_out_1 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  let w_out_2 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_2)
-  let w_out_3 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_3)
-  @Win32Runtime.check_hresult(self.try_get_font_table(open_type_table_tag, @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1), @Win32Runtime.fixed_bytes_ptr(w_out_2), @Win32Runtime.fixed_bytes_ptr(w_out_3)))
-  (match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }, @Win32Runtime.read_u32_le_fixed(w_out_1, 0), match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_2, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }, (@Win32Runtime.read_i32_le_fixed(w_out_3, 0) != 0))
+pub fn IDWriteFontFace3::try_get_font_table_checked(self : IDWriteFontFace3, open_type_table_tag : UInt32) -> (UInt64, UInt32, UInt64, Bool) raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  let w_out_1 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_1)
+  let w_out_2 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_2)
+  let w_out_3 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_3)
+  @Win32Runtime.check_hresult(self.try_get_font_table(open_type_table_tag, w_out_0, w_out_1, w_out_2, w_out_3))
+  (@Win32Runtime.com_out_slot_read_u64(w_out_0), @Win32Runtime.com_out_slot_read_u32(w_out_1), @Win32Runtime.com_out_slot_read_u64(w_out_2), (@Win32Runtime.com_out_slot_read_i32(w_out_3) != 0))
 }
 
 ///|
@@ -5897,11 +6318,12 @@ pub fn IDWriteFontFace3::get_recommended_rendering_mode(self : IDWriteFontFace3,
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFontFace3::GetRecommendedRenderingMode`.
-pub fn IDWriteFontFace3::get_recommended_rendering_mode_checked(self : IDWriteFontFace3, em_size : Float, pixels_per_dip : Float, measuring_mode : Int32, rendering_params : UInt64) -> Int32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_recommended_rendering_mode(em_size, pixels_per_dip, measuring_mode, rendering_params, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
+pub fn IDWriteFontFace3::get_recommended_rendering_mode_checked(self : IDWriteFontFace3, em_size : Float, pixels_per_dip : Float, measuring_mode : Int32, rendering_params : IDWriteRenderingParams) -> Int32 raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(rendering_params.as_com_ptr())
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_recommended_rendering_mode(em_size, pixels_per_dip, measuring_mode, rendering_params.raw_ptr(), w_out_0))
+  @Win32Runtime.com_out_slot_read_i32(w_out_0)
 }
 
 ///|
@@ -5964,10 +6386,10 @@ pub fn IDWriteFontFace3::get_unicode_ranges(self : IDWriteFontFace3, max_range_c
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFontFace3::GetUnicodeRanges`.
 pub fn IDWriteFontFace3::get_unicode_ranges_checked(self : IDWriteFontFace3, max_range_count : UInt32, unicode_ranges? : UInt64 = 0UL) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_unicode_ranges(max_range_count, unicode_ranges, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_unicode_ranges(max_range_count, unicode_ranges, w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -6029,10 +6451,10 @@ pub fn IDWriteFontFace3::get_recommended_rendering_mode_v27(self : IDWriteFontFa
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFontFace3::GetRecommendedRenderingMode`.
 pub fn IDWriteFontFace3::get_recommended_rendering_mode_v27_checked(self : IDWriteFontFace3, font_em_size : Float, dpi_x : Float, dpi_y : Float, transform : UInt64, is_sideways : Bool, outline_threshold : Int32, measuring_mode : Int32) -> Int32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_recommended_rendering_mode_v27(font_em_size, dpi_x, dpi_y, transform, if is_sideways { 1 } else { 0 }, outline_threshold, measuring_mode, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_recommended_rendering_mode_v27(font_em_size, dpi_x, dpi_y, transform, if is_sideways { 1 } else { 0 }, outline_threshold, measuring_mode, w_out_0))
+  @Win32Runtime.com_out_slot_read_i32(w_out_0)
 }
 
 ///|
@@ -6093,13 +6515,14 @@ pub fn IDWriteFontFace3::get_recommended_rendering_mode_v34(self : IDWriteFontFa
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFontFace3::GetRecommendedRenderingMode`.
-pub fn IDWriteFontFace3::get_recommended_rendering_mode_v34_checked(self : IDWriteFontFace3, font_em_size : Float, dpi_x : Float, dpi_y : Float, transform : UInt64, is_sideways : Bool, outline_threshold : Int32, measuring_mode : Int32, rendering_params : UInt64) -> (Int32, Int32) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  let w_out_1 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_recommended_rendering_mode_v34(font_em_size, dpi_x, dpi_y, transform, if is_sideways { 1 } else { 0 }, outline_threshold, measuring_mode, rendering_params, @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0), @Win32Runtime.read_i32_le_fixed(w_out_1, 0))
+pub fn IDWriteFontFace3::get_recommended_rendering_mode_v34_checked(self : IDWriteFontFace3, font_em_size : Float, dpi_x : Float, dpi_y : Float, transform : UInt64, is_sideways : Bool, outline_threshold : Int32, measuring_mode : Int32, rendering_params : IDWriteRenderingParams) -> (Int32, Int32) raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(rendering_params.as_com_ptr())
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  let w_out_1 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_1)
+  @Win32Runtime.check_hresult(self.get_recommended_rendering_mode_v34(font_em_size, dpi_x, dpi_y, transform, if is_sideways { 1 } else { 0 }, outline_threshold, measuring_mode, rendering_params.raw_ptr(), w_out_0, w_out_1))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0), @Win32Runtime.com_out_slot_read_i32(w_out_1))
 }
 
 ///|
@@ -6112,11 +6535,11 @@ pub fn IDWriteFontFace3::get_font_face_reference(self : IDWriteFontFace3, font_f
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFontFace3::GetFontFaceReference`.
-pub fn IDWriteFontFace3::get_font_face_reference_checked(self : IDWriteFontFace3) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_font_face_reference(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IDWriteFontFace3::get_font_face_reference_checked(self : IDWriteFontFace3) -> IDWriteFontFaceReference raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_font_face_reference(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontFaceReference::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -6162,10 +6585,10 @@ pub fn IDWriteFontFace3::get_family_names(self : IDWriteFontFace3, names : UInt6
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFontFace3::GetFamilyNames`.
 pub fn IDWriteFontFace3::get_family_names_checked(self : IDWriteFontFace3) -> IDWriteLocalizedStrings raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_family_names(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteLocalizedStrings::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_family_names(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteLocalizedStrings::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -6179,10 +6602,10 @@ pub fn IDWriteFontFace3::get_face_names(self : IDWriteFontFace3, names : UInt64)
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFontFace3::GetFaceNames`.
 pub fn IDWriteFontFace3::get_face_names_checked(self : IDWriteFontFace3) -> IDWriteLocalizedStrings raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_face_names(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteLocalizedStrings::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_face_names(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteLocalizedStrings::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -6196,12 +6619,12 @@ pub fn IDWriteFontFace3::get_informational_strings(self : IDWriteFontFace3, info
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFontFace3::GetInformationalStrings`.
 pub fn IDWriteFontFace3::get_informational_strings_checked(self : IDWriteFontFace3, informational_string_id : Int32) -> (IDWriteLocalizedStrings, Bool) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  let w_out_1 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_informational_strings(informational_string_id, @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  (match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteLocalizedStrings::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }, (@Win32Runtime.read_i32_le_fixed(w_out_1, 0) != 0))
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  let w_out_1 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_1)
+  @Win32Runtime.check_hresult(self.get_informational_strings(informational_string_id, w_out_0, w_out_1))
+  (match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteLocalizedStrings::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }, (@Win32Runtime.com_out_slot_read_i32(w_out_1) != 0))
 }
 
 ///|
@@ -6222,13 +6645,14 @@ pub fn IDWriteFontFace3::get_recommended_rendering_mode_v44(self : IDWriteFontFa
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFontFace3::GetRecommendedRenderingMode`.
-pub fn IDWriteFontFace3::get_recommended_rendering_mode_v44_checked(self : IDWriteFontFace3, font_em_size : Float, dpi_x : Float, dpi_y : Float, transform : UInt64, is_sideways : Bool, outline_threshold : Int32, measuring_mode : Int32, rendering_params : UInt64) -> (Int32, Int32) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  let w_out_1 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_recommended_rendering_mode_v44(font_em_size, dpi_x, dpi_y, transform, if is_sideways { 1 } else { 0 }, outline_threshold, measuring_mode, rendering_params, @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0), @Win32Runtime.read_i32_le_fixed(w_out_1, 0))
+pub fn IDWriteFontFace3::get_recommended_rendering_mode_v44_checked(self : IDWriteFontFace3, font_em_size : Float, dpi_x : Float, dpi_y : Float, transform : UInt64, is_sideways : Bool, outline_threshold : Int32, measuring_mode : Int32, rendering_params : IDWriteRenderingParams) -> (Int32, Int32) raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(rendering_params.as_com_ptr())
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  let w_out_1 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_1)
+  @Win32Runtime.check_hresult(self.get_recommended_rendering_mode_v44(font_em_size, dpi_x, dpi_y, transform, if is_sideways { 1 } else { 0 }, outline_threshold, measuring_mode, rendering_params.raw_ptr(), w_out_0, w_out_1))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0), @Win32Runtime.com_out_slot_read_i32(w_out_1))
 }
 
 ///|
@@ -6260,10 +6684,10 @@ pub fn IDWriteFontFace3::are_characters_local(self : IDWriteFontFace3, character
 pub fn IDWriteFontFace3::are_characters_local_checked(self : IDWriteFontFace3, characters : String, character_count : UInt32, enqueue_if_not_local : Bool) -> Bool raise @Win32Runtime.Win32Failure {
   let w_str_0 = @Win32Runtime.to_wide_cstr(characters)
   defer @Win32Runtime.keep_alive(w_str_0)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.are_characters_local(@Win32Runtime.wide_cstr_ptr(w_str_0), character_count, if enqueue_if_not_local { 1 } else { 0 }, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.are_characters_local(@Win32Runtime.wide_cstr_ptr(w_str_0), character_count, if enqueue_if_not_local { 1 } else { 0 }, w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -6277,14 +6701,329 @@ pub fn IDWriteFontFace3::are_glyphs_local(self : IDWriteFontFace3, glyph_indices
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteFontFace3::AreGlyphsLocal`.
 pub fn IDWriteFontFace3::are_glyphs_local_checked(self : IDWriteFontFace3, glyph_indices : UInt64, glyph_count : UInt32, enqueue_if_not_local : Bool) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.are_glyphs_local(glyph_indices, glyph_count, if enqueue_if_not_local { 1 } else { 0 }, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.are_glyphs_local(glyph_indices, glyph_count, if enqueue_if_not_local { 1 } else { 0 }, w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
 pub extend IDWriteFontFace3 with @Win32Runtime.AsComPtr::{tap}
+
+///|
+/// `IID_IDWriteFontFaceReference` = `{5e7fa7ca-dde3-424c-89f0-9fcd6fed58cd}`.
+pub fn iid_id_write_font_face_reference() -> @Win32Runtime.Guid {
+  @Win32Runtime.Guid::new(
+    0x5E7FA7CAU,
+    0xDDE3,
+    0x424C,
+    b'\x89',
+    b'\xF0',
+    b'\x9F',
+    b'\xCD',
+    b'\x6F',
+    b'\xED',
+    b'\x58',
+    b'\xCD',
+  )
+}
+
+///|
+/// COM interface `IDWriteFontFaceReference` (inherits `IUnknown`).
+/// Represents a reference to a font face.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite_3/nn-dwrite_3-idwritefontfacereference>
+pub struct IDWriteFontFaceReference(@Win32Runtime.ComPtr)
+
+///|
+/// Adopt an owned `ComPtr` that already is a `IDWriteFontFaceReference` (no QueryInterface).
+pub fn IDWriteFontFaceReference::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDWriteFontFaceReference {
+  IDWriteFontFaceReference(ptr)
+}
+
+///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
+pub fn IDWriteFontFaceReference::from_raw(raw : UInt64) -> IDWriteFontFaceReference? {
+  match @Win32Runtime.ComPtr::from_raw(raw) {
+    Some(ptr) => Some(IDWriteFontFaceReference(ptr))
+    None => None
+  }
+}
+
+///|
+/// The underlying `ComPtr` (still owned by `self`).
+pub fn IDWriteFontFaceReference::as_com_ptr(self : IDWriteFontFaceReference) -> @Win32Runtime.ComPtr {
+  self.0
+}
+
+///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
+pub fn IDWriteFontFaceReference::raw_ptr(self : IDWriteFontFaceReference) -> UInt64 {
+  self.0.raw()
+}
+
+///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
+pub fn IDWriteFontFaceReference::release(self : IDWriteFontFaceReference) -> UInt32 {
+  self.0.release()
+}
+
+///|
+/// IID of `IDWriteFontFaceReference`.
+pub fn IDWriteFontFaceReference::iid() -> @Win32Runtime.Guid {
+  iid_id_write_font_face_reference()
+}
+
+///|
+/// `QueryInterface` `obj` for `IDWriteFontFaceReference`.
+pub fn IDWriteFontFaceReference::query(obj : @Win32Runtime.ComPtr) -> IDWriteFontFaceReference raise @Win32Runtime.Win32Failure {
+  IDWriteFontFaceReference(obj.query_interface(IDWriteFontFaceReference::iid()))
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IDWriteFontFaceReference with com_iid(_) {
+  IDWriteFontFaceReference::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IDWriteFontFaceReference with com_from_ptr(p) {
+  IDWriteFontFaceReference::from_com_ptr(p)
+}
+
+///|
+#deprecated("use IDWriteFontFaceReference::iid / IDWriteFontFaceReference::from_com_ptr")
+pub extend IDWriteFontFaceReference with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteFontFaceReference with iid() {
+  IDWriteFontFaceReference::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteFontFaceReference with from_com_ptr(p) {
+  IDWriteFontFaceReference::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteFontFaceReference with as_com_ptr(self) {
+  self.0
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDWriteFontFaceReference with as_com_ptr(self) {
+  self.0
+}
+
+///|
+/// `IUnknown::QueryInterface` for an arbitrary IID.
+pub fn IDWriteFontFaceReference::query_interface(self : IDWriteFontFaceReference, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  self.0.query_interface(iid)
+}
+
+///|
+/// Query this COM object for another typed COM interface `T`.
+pub fn[T : @Win32Runtime.ComInterface] IDWriteFontFaceReference::cast(self : IDWriteFontFaceReference) -> T raise @Win32Runtime.Win32Failure {
+  self.0.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFontFaceReference::query_as(self : IDWriteFontFaceReference) -> T raise @Win32Runtime.Win32Failure {
+  self.0.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFontFaceReference::cast_as(self : IDWriteFontFaceReference) -> T? {
+  try Some(self.0.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
+/// vtable[0]: `IDWriteFontFaceReference::QueryInterface`
+pub fn IDWriteFontFaceReference::query_interface_v0(self : IDWriteFontFaceReference, riid : UInt64, ppv_object : UInt64) -> Int32 {
+  self.0.call2(0, riid, ppv_object)
+}
+
+///|
+/// vtable[1]: `IDWriteFontFaceReference::AddRef`
+pub fn IDWriteFontFaceReference::add_ref(self : IDWriteFontFaceReference) -> UInt32 {
+  self.0.call0(1).reinterpret_as_uint()
+}
+
+// vtable[2]: Release -> see IDWriteFontFaceReference::release()
+
+///|
+/// vtable[3]: `IDWriteFontFaceReference::CreateFontFace`
+/// Creates a font face from the reference for use with layout, shaping, or rendering.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite_3/nf-dwrite_3-idwritefontfacereference-createfontface>
+pub fn IDWriteFontFaceReference::create_font_face(self : IDWriteFontFaceReference, font_face : UInt64) -> Int32 {
+  self.0.call1(3, font_face)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IDWriteFontFaceReference::CreateFontFace`.
+pub fn IDWriteFontFaceReference::create_font_face_checked(self : IDWriteFontFaceReference) -> IDWriteFontFace3 raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_font_face(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontFace3::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+}
+
+///|
+/// vtable[4]: `IDWriteFontFaceReference::CreateFontFaceWithSimulations`
+/// Creates a font face with alternate font simulations, for example, to explicitly simulate a bold font face out of a regular variant.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite_3/nf-dwrite_3-idwritefontfacereference-createfontfacewithsimulations>
+pub fn IDWriteFontFaceReference::create_font_face_with_simulations(self : IDWriteFontFaceReference, font_face_simulation_flags : Int32, font_face : UInt64) -> Int32 {
+  self.0.call2(4, font_face_simulation_flags.to_int64().reinterpret_as_uint64(), font_face)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IDWriteFontFaceReference::CreateFontFaceWithSimulations`.
+pub fn IDWriteFontFaceReference::create_font_face_with_simulations_checked(self : IDWriteFontFaceReference, font_face_simulation_flags : Int32) -> IDWriteFontFace3 raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_font_face_with_simulations(font_face_simulation_flags, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontFace3::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+}
+
+///|
+/// vtable[5]: `IDWriteFontFaceReference::Equals`
+pub fn IDWriteFontFaceReference::equals(self : IDWriteFontFaceReference, font_face_reference : UInt64) -> Int32 {
+  self.0.call1(5, font_face_reference)
+}
+
+///|
+/// vtable[6]: `IDWriteFontFaceReference::GetFontFaceIndex`
+/// Obtains the zero-based index of the font face in its font file or files. If the font files contain a single face, the return value is zero.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite_3/nf-dwrite_3-idwritefontfacereference-getfontfaceindex>
+pub fn IDWriteFontFaceReference::get_font_face_index(self : IDWriteFontFaceReference) -> UInt32 {
+  self.0.call0(6).reinterpret_as_uint()
+}
+
+///|
+/// vtable[7]: `IDWriteFontFaceReference::GetSimulations`
+/// Obtains the algorithmic style simulation flags of a font face. (IDWriteFontFaceReference.GetSimulations)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite_3/nf-dwrite_3-idwritefontfacereference-getsimulations>
+pub fn IDWriteFontFaceReference::get_simulations(self : IDWriteFontFaceReference) -> Int32 {
+  self.0.call0(7)
+}
+
+///|
+/// vtable[8]: `IDWriteFontFaceReference::GetFontFile`
+/// Obtains the font file representing a font face.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite_3/nf-dwrite_3-idwritefontfacereference-getfontfile>
+pub fn IDWriteFontFaceReference::get_font_file(self : IDWriteFontFaceReference, font_file : UInt64) -> Int32 {
+  self.0.call1(8, font_file)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IDWriteFontFaceReference::GetFontFile`.
+pub fn IDWriteFontFaceReference::get_font_file_checked(self : IDWriteFontFaceReference) -> IDWriteFontFile raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_font_file(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontFile::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+}
+
+///|
+/// vtable[9]: `IDWriteFontFaceReference::GetLocalFileSize`
+/// Get the local size of the font face in bytes, which will always be less than or equal to GetFullSize. If the locality is remote, this value is zero. If full, this value will equal GetFileSize.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite_3/nf-dwrite_3-idwritefontfacereference-getlocalfilesize>
+pub fn IDWriteFontFaceReference::get_local_file_size(self : IDWriteFontFaceReference) -> UInt64 {
+  self.0.callf_i64(9, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0).reinterpret_as_uint64()
+}
+
+///|
+/// vtable[10]: `IDWriteFontFaceReference::GetFileSize`
+/// Get the total size of the font face in bytes.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite_3/nf-dwrite_3-idwritefontfacereference-getfilesize>
+pub fn IDWriteFontFaceReference::get_file_size(self : IDWriteFontFaceReference) -> UInt64 {
+  self.0.callf_i64(10, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0).reinterpret_as_uint64()
+}
+
+///|
+/// vtable[11]: `IDWriteFontFaceReference::GetFileTime`
+/// Get the last modified date.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite_3/nf-dwrite_3-idwritefontfacereference-getfiletime>
+pub fn IDWriteFontFaceReference::get_file_time(self : IDWriteFontFaceReference, last_write_time : UInt64) -> Int32 {
+  self.0.call1(11, last_write_time)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IDWriteFontFaceReference::GetFileTime`.
+pub fn IDWriteFontFaceReference::get_file_time_checked(self : IDWriteFontFaceReference, last_write_time : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.get_file_time(last_write_time))
+}
+
+///|
+/// vtable[12]: `IDWriteFontFaceReference::GetLocality`
+/// Get the locality of this font face reference.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite_3/nf-dwrite_3-idwritefontfacereference-getlocality>
+pub fn IDWriteFontFaceReference::get_locality(self : IDWriteFontFaceReference) -> Int32 {
+  self.0.call0(12)
+}
+
+///|
+/// vtable[13]: `IDWriteFontFaceReference::EnqueueFontDownloadRequest`
+/// Adds a request to the font download queue (IDWriteFontDownloadQueue). (IDWriteFontFaceReference.EnqueueFontDownloadRequest)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite_3/nf-dwrite_3-idwritefontfacereference-enqueuefontdownloadrequest>
+pub fn IDWriteFontFaceReference::enqueue_font_download_request(self : IDWriteFontFaceReference) -> Int32 {
+  self.0.call0(13)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IDWriteFontFaceReference::EnqueueFontDownloadRequest`.
+pub fn IDWriteFontFaceReference::enqueue_font_download_request_checked(self : IDWriteFontFaceReference) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.enqueue_font_download_request())
+}
+
+///|
+/// vtable[14]: `IDWriteFontFaceReference::EnqueueCharacterDownloadRequest`
+/// Adds a request to the font download queue (IDWriteFontDownloadQueue). (IDWriteFontFaceReference.EnqueueCharacterDownloadRequest)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite_3/nf-dwrite_3-idwritefontfacereference-enqueuecharacterdownloadrequest>
+pub fn IDWriteFontFaceReference::enqueue_character_download_request(self : IDWriteFontFaceReference, characters : UInt64, character_count : UInt32) -> Int32 {
+  self.0.call2(14, characters, character_count.to_uint64())
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IDWriteFontFaceReference::EnqueueCharacterDownloadRequest`.
+pub fn IDWriteFontFaceReference::enqueue_character_download_request_checked(self : IDWriteFontFaceReference, characters : String, character_count : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  let w_str_0 = @Win32Runtime.to_wide_cstr(characters)
+  defer @Win32Runtime.keep_alive(w_str_0)
+  @Win32Runtime.check_hresult(self.enqueue_character_download_request(@Win32Runtime.wide_cstr_ptr(w_str_0), character_count))
+}
+
+///|
+/// vtable[15]: `IDWriteFontFaceReference::EnqueueGlyphDownloadRequest`
+/// Adds a request to the font download queue (IDWriteFontDownloadQueue). (IDWriteFontFaceReference.EnqueueGlyphDownloadRequest)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite_3/nf-dwrite_3-idwritefontfacereference-enqueueglyphdownloadrequest>
+pub fn IDWriteFontFaceReference::enqueue_glyph_download_request(self : IDWriteFontFaceReference, glyph_indices : UInt64, glyph_count : UInt32) -> Int32 {
+  self.0.call2(15, glyph_indices, glyph_count.to_uint64())
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IDWriteFontFaceReference::EnqueueGlyphDownloadRequest`.
+pub fn IDWriteFontFaceReference::enqueue_glyph_download_request_checked(self : IDWriteFontFaceReference, glyph_indices : UInt64, glyph_count : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.enqueue_glyph_download_request(glyph_indices, glyph_count))
+}
+
+///|
+/// vtable[16]: `IDWriteFontFaceReference::EnqueueFileFragmentDownloadRequest`
+/// Adds a request to the font download queue (IDWriteFontDownloadQueue). (IDWriteFontFaceReference.EnqueueFileFragmentDownloadRequest)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite_3/nf-dwrite_3-idwritefontfacereference-enqueuefilefragmentdownloadrequest>
+pub fn IDWriteFontFaceReference::enqueue_file_fragment_download_request(self : IDWriteFontFaceReference, file_offset : UInt64, fragment_size : UInt64) -> Int32 {
+  self.0.call2(16, file_offset, fragment_size)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IDWriteFontFaceReference::EnqueueFileFragmentDownloadRequest`.
+pub fn IDWriteFontFaceReference::enqueue_file_fragment_download_request_checked(self : IDWriteFontFaceReference, file_offset : UInt64, fragment_size : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.enqueue_file_fragment_download_request(file_offset, fragment_size))
+}
+
+///|
+pub extend IDWriteFontFaceReference with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IDWriteFontFallback` = `{efa008f9-f7a1-48bf-b05c-f224713cc0ff}`.
@@ -6443,16 +7182,963 @@ pub fn IDWriteFontFallback::map_characters_checked(self : IDWriteFontFallback, a
   defer @Win32Runtime.keep_alive_com(base_font_collection.as_com_ptr())
   let w_str_4 = base_family_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(w_str_4)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  let w_out_1 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.map_characters(analysis_source, text_position, text_length, base_font_collection.raw_ptr(), @Win32Runtime.wide_cstr_ptr_opt(w_str_4), base_weight, base_style, base_stretch, mapped_length, @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  (match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }, @Win32Runtime.read_f32_le_fixed(w_out_1, 0))
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  let w_out_1 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_1)
+  @Win32Runtime.check_hresult(self.map_characters(analysis_source, text_position, text_length, base_font_collection.raw_ptr(), @Win32Runtime.wide_cstr_ptr_opt(w_str_4), base_weight, base_style, base_stretch, mapped_length, w_out_0, w_out_1))
+  (match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }, @Win32Runtime.com_out_slot_read_f32(w_out_1))
 }
 
 ///|
 pub extend IDWriteFontFallback with @Win32Runtime.AsComPtr::{tap}
+
+///|
+/// `IID_IDWriteFontFile` = `{739d886a-cef5-47dc-8769-1a8b41bebbb0}`.
+pub fn iid_id_write_font_file() -> @Win32Runtime.Guid {
+  @Win32Runtime.Guid::new(
+    0x739D886AU,
+    0xCEF5,
+    0x47DC,
+    b'\x87',
+    b'\x69',
+    b'\x1A',
+    b'\x8B',
+    b'\x41',
+    b'\xBE',
+    b'\xBB',
+    b'\xB0',
+  )
+}
+
+///|
+/// COM interface `IDWriteFontFile` (inherits `IUnknown`).
+/// Represents a font file. Applications such as font managers or font viewers can call IDWriteFontFile::Analyze to find out if a particular file is a font file, and whether it is a font type that is supported by the font system.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nn-dwrite-idwritefontfile>
+pub struct IDWriteFontFile(@Win32Runtime.ComPtr)
+
+///|
+/// Adopt an owned `ComPtr` that already is a `IDWriteFontFile` (no QueryInterface).
+pub fn IDWriteFontFile::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDWriteFontFile {
+  IDWriteFontFile(ptr)
+}
+
+///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
+pub fn IDWriteFontFile::from_raw(raw : UInt64) -> IDWriteFontFile? {
+  match @Win32Runtime.ComPtr::from_raw(raw) {
+    Some(ptr) => Some(IDWriteFontFile(ptr))
+    None => None
+  }
+}
+
+///|
+/// The underlying `ComPtr` (still owned by `self`).
+pub fn IDWriteFontFile::as_com_ptr(self : IDWriteFontFile) -> @Win32Runtime.ComPtr {
+  self.0
+}
+
+///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
+pub fn IDWriteFontFile::raw_ptr(self : IDWriteFontFile) -> UInt64 {
+  self.0.raw()
+}
+
+///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
+pub fn IDWriteFontFile::release(self : IDWriteFontFile) -> UInt32 {
+  self.0.release()
+}
+
+///|
+/// IID of `IDWriteFontFile`.
+pub fn IDWriteFontFile::iid() -> @Win32Runtime.Guid {
+  iid_id_write_font_file()
+}
+
+///|
+/// `QueryInterface` `obj` for `IDWriteFontFile`.
+pub fn IDWriteFontFile::query(obj : @Win32Runtime.ComPtr) -> IDWriteFontFile raise @Win32Runtime.Win32Failure {
+  IDWriteFontFile(obj.query_interface(IDWriteFontFile::iid()))
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IDWriteFontFile with com_iid(_) {
+  IDWriteFontFile::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IDWriteFontFile with com_from_ptr(p) {
+  IDWriteFontFile::from_com_ptr(p)
+}
+
+///|
+#deprecated("use IDWriteFontFile::iid / IDWriteFontFile::from_com_ptr")
+pub extend IDWriteFontFile with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteFontFile with iid() {
+  IDWriteFontFile::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteFontFile with from_com_ptr(p) {
+  IDWriteFontFile::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteFontFile with as_com_ptr(self) {
+  self.0
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDWriteFontFile with as_com_ptr(self) {
+  self.0
+}
+
+///|
+/// `IUnknown::QueryInterface` for an arbitrary IID.
+pub fn IDWriteFontFile::query_interface(self : IDWriteFontFile, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  self.0.query_interface(iid)
+}
+
+///|
+/// Query this COM object for another typed COM interface `T`.
+pub fn[T : @Win32Runtime.ComInterface] IDWriteFontFile::cast(self : IDWriteFontFile) -> T raise @Win32Runtime.Win32Failure {
+  self.0.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFontFile::query_as(self : IDWriteFontFile) -> T raise @Win32Runtime.Win32Failure {
+  self.0.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFontFile::cast_as(self : IDWriteFontFile) -> T? {
+  try Some(self.0.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
+/// vtable[0]: `IDWriteFontFile::QueryInterface`
+pub fn IDWriteFontFile::query_interface_v0(self : IDWriteFontFile, riid : UInt64, ppv_object : UInt64) -> Int32 {
+  self.0.call2(0, riid, ppv_object)
+}
+
+///|
+/// vtable[1]: `IDWriteFontFile::AddRef`
+pub fn IDWriteFontFile::add_ref(self : IDWriteFontFile) -> UInt32 {
+  self.0.call0(1).reinterpret_as_uint()
+}
+
+// vtable[2]: Release -> see IDWriteFontFile::release()
+
+///|
+/// vtable[3]: `IDWriteFontFile::GetReferenceKey`
+/// Obtains the pointer to the reference key of a font file. The returned pointer is valid until the font file object is released.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritefontfile-getreferencekey>
+pub fn IDWriteFontFile::get_reference_key(self : IDWriteFontFile, font_file_reference_key : UInt64, font_file_reference_key_size : UInt64) -> Int32 {
+  self.0.call2(3, font_file_reference_key, font_file_reference_key_size)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IDWriteFontFile::GetReferenceKey`.
+pub fn IDWriteFontFile::get_reference_key_checked(self : IDWriteFontFile) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  let w_out_1 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_1)
+  @Win32Runtime.check_hresult(self.get_reference_key(w_out_0, w_out_1))
+  (@Win32Runtime.com_out_slot_read_u64(w_out_0), @Win32Runtime.com_out_slot_read_u32(w_out_1))
+}
+
+///|
+/// vtable[4]: `IDWriteFontFile::GetLoader`
+/// Obtains the file loader associated with a font file object.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritefontfile-getloader>
+pub fn IDWriteFontFile::get_loader(self : IDWriteFontFile, font_file_loader : UInt64) -> Int32 {
+  self.0.call1(4, font_file_loader)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IDWriteFontFile::GetLoader`.
+pub fn IDWriteFontFile::get_loader_checked(self : IDWriteFontFile) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_loader(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+}
+
+///|
+/// vtable[5]: `IDWriteFontFile::Analyze`
+/// Analyzes a file and returns whether it represents a font, and whether the font type is supported by the font system.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritefontfile-analyze>
+pub fn IDWriteFontFile::analyze(self : IDWriteFontFile, is_supported_font_type : UInt64, font_file_type : UInt64, font_face_type : UInt64, number_of_faces : UInt64) -> Int32 {
+  self.0.call4(5, is_supported_font_type, font_file_type, font_face_type, number_of_faces)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IDWriteFontFile::Analyze`.
+pub fn IDWriteFontFile::analyze_checked(self : IDWriteFontFile, font_face_type? : UInt64 = 0UL) -> (Bool, Int32, UInt32) raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  let w_out_1 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_1)
+  let w_out_2 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_2)
+  @Win32Runtime.check_hresult(self.analyze(w_out_0, w_out_1, font_face_type, w_out_2))
+  ((@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0), @Win32Runtime.com_out_slot_read_i32(w_out_1), @Win32Runtime.com_out_slot_read_u32(w_out_2))
+}
+
+///|
+pub extend IDWriteFontFile with @Win32Runtime.AsComPtr::{tap}
+
+///|
+/// `IID_IDWriteFontSet` = `{53585141-d9f8-4095-8321-d73cf6bd116b}`.
+pub fn iid_id_write_font_set() -> @Win32Runtime.Guid {
+  @Win32Runtime.Guid::new(
+    0x53585141U,
+    0xD9F8,
+    0x4095,
+    b'\x83',
+    b'\x21',
+    b'\xD7',
+    b'\x3C',
+    b'\xF6',
+    b'\xBD',
+    b'\x11',
+    b'\x6B',
+  )
+}
+
+///|
+/// COM interface `IDWriteFontSet` (inherits `IUnknown`).
+/// Represents a font set. (IDWriteFontSet)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite_3/nn-dwrite_3-idwritefontset>
+pub struct IDWriteFontSet(@Win32Runtime.ComPtr)
+
+///|
+/// Adopt an owned `ComPtr` that already is a `IDWriteFontSet` (no QueryInterface).
+pub fn IDWriteFontSet::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDWriteFontSet {
+  IDWriteFontSet(ptr)
+}
+
+///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
+pub fn IDWriteFontSet::from_raw(raw : UInt64) -> IDWriteFontSet? {
+  match @Win32Runtime.ComPtr::from_raw(raw) {
+    Some(ptr) => Some(IDWriteFontSet(ptr))
+    None => None
+  }
+}
+
+///|
+/// The underlying `ComPtr` (still owned by `self`).
+pub fn IDWriteFontSet::as_com_ptr(self : IDWriteFontSet) -> @Win32Runtime.ComPtr {
+  self.0
+}
+
+///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
+pub fn IDWriteFontSet::raw_ptr(self : IDWriteFontSet) -> UInt64 {
+  self.0.raw()
+}
+
+///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
+pub fn IDWriteFontSet::release(self : IDWriteFontSet) -> UInt32 {
+  self.0.release()
+}
+
+///|
+/// IID of `IDWriteFontSet`.
+pub fn IDWriteFontSet::iid() -> @Win32Runtime.Guid {
+  iid_id_write_font_set()
+}
+
+///|
+/// `QueryInterface` `obj` for `IDWriteFontSet`.
+pub fn IDWriteFontSet::query(obj : @Win32Runtime.ComPtr) -> IDWriteFontSet raise @Win32Runtime.Win32Failure {
+  IDWriteFontSet(obj.query_interface(IDWriteFontSet::iid()))
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IDWriteFontSet with com_iid(_) {
+  IDWriteFontSet::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IDWriteFontSet with com_from_ptr(p) {
+  IDWriteFontSet::from_com_ptr(p)
+}
+
+///|
+#deprecated("use IDWriteFontSet::iid / IDWriteFontSet::from_com_ptr")
+pub extend IDWriteFontSet with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteFontSet with iid() {
+  IDWriteFontSet::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteFontSet with from_com_ptr(p) {
+  IDWriteFontSet::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteFontSet with as_com_ptr(self) {
+  self.0
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDWriteFontSet with as_com_ptr(self) {
+  self.0
+}
+
+///|
+/// `IUnknown::QueryInterface` for an arbitrary IID.
+pub fn IDWriteFontSet::query_interface(self : IDWriteFontSet, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  self.0.query_interface(iid)
+}
+
+///|
+/// Query this COM object for another typed COM interface `T`.
+pub fn[T : @Win32Runtime.ComInterface] IDWriteFontSet::cast(self : IDWriteFontSet) -> T raise @Win32Runtime.Win32Failure {
+  self.0.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFontSet::query_as(self : IDWriteFontSet) -> T raise @Win32Runtime.Win32Failure {
+  self.0.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFontSet::cast_as(self : IDWriteFontSet) -> T? {
+  try Some(self.0.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
+/// vtable[0]: `IDWriteFontSet::QueryInterface`
+pub fn IDWriteFontSet::query_interface_v0(self : IDWriteFontSet, riid : UInt64, ppv_object : UInt64) -> Int32 {
+  self.0.call2(0, riid, ppv_object)
+}
+
+///|
+/// vtable[1]: `IDWriteFontSet::AddRef`
+pub fn IDWriteFontSet::add_ref(self : IDWriteFontSet) -> UInt32 {
+  self.0.call0(1).reinterpret_as_uint()
+}
+
+// vtable[2]: Release -> see IDWriteFontSet::release()
+
+///|
+/// vtable[3]: `IDWriteFontSet::GetFontCount`
+/// Get the number of total fonts in the set.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite_3/nf-dwrite_3-idwritefontset-getfontcount>
+pub fn IDWriteFontSet::get_font_count(self : IDWriteFontSet) -> UInt32 {
+  self.0.call0(3).reinterpret_as_uint()
+}
+
+///|
+/// vtable[4]: `IDWriteFontSet::GetFontFaceReference`
+/// Gets a reference to the font at the specified index, which may be local or remote.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite_3/nf-dwrite_3-idwritefontset-getfontfacereference>
+pub fn IDWriteFontSet::get_font_face_reference(self : IDWriteFontSet, list_index : UInt32, font_face_reference : UInt64) -> Int32 {
+  self.0.call2(4, list_index.to_uint64(), font_face_reference)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IDWriteFontSet::GetFontFaceReference`.
+pub fn IDWriteFontSet::get_font_face_reference_checked(self : IDWriteFontSet, list_index : UInt32) -> IDWriteFontFaceReference raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_font_face_reference(list_index, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontFaceReference::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+}
+
+///|
+/// vtable[5]: `IDWriteFontSet::FindFontFaceReference`
+/// Gets the index of the matching font face reference in the font set, with the same file, face index, and simulations. (IDWriteFontSet.FindFontFaceReference)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite_3/nf-dwrite_3-idwritefontset-findfontfacereference>
+pub fn IDWriteFontSet::find_font_face_reference(self : IDWriteFontSet, font_face_reference : UInt64, list_index : UInt64, exists : UInt64) -> Int32 {
+  self.0.call3(5, font_face_reference, list_index, exists)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IDWriteFontSet::FindFontFaceReference`.
+pub fn IDWriteFontSet::find_font_face_reference_checked(self : IDWriteFontSet, font_face_reference : IDWriteFontFaceReference) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(font_face_reference.as_com_ptr())
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  let w_out_1 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_1)
+  @Win32Runtime.check_hresult(self.find_font_face_reference(font_face_reference.raw_ptr(), w_out_0, w_out_1))
+  (@Win32Runtime.com_out_slot_read_u32(w_out_0), (@Win32Runtime.com_out_slot_read_i32(w_out_1) != 0))
+}
+
+///|
+/// vtable[6]: `IDWriteFontSet::FindFontFace`
+/// Gets the index of the matching font face reference in the font set, with the same file, face index, and simulations. (IDWriteFontSet.FindFontFace)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite_3/nf-dwrite_3-idwritefontset-findfontface>
+pub fn IDWriteFontSet::find_font_face(self : IDWriteFontSet, font_face : UInt64, list_index : UInt64, exists : UInt64) -> Int32 {
+  self.0.call3(6, font_face, list_index, exists)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IDWriteFontSet::FindFontFace`.
+pub fn IDWriteFontSet::find_font_face_checked(self : IDWriteFontSet, font_face : IDWriteFontFace) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(font_face.as_com_ptr())
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  let w_out_1 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_1)
+  @Win32Runtime.check_hresult(self.find_font_face(font_face.raw_ptr(), w_out_0, w_out_1))
+  (@Win32Runtime.com_out_slot_read_u32(w_out_0), (@Win32Runtime.com_out_slot_read_i32(w_out_1) != 0))
+}
+
+///|
+/// vtable[7]: `IDWriteFontSet::GetPropertyValues`
+/// Returns the property values of a specific font item index. (overload 1/3)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite_3/nf-dwrite_3-idwritefontset-getpropertyvalues(dwrite_font_property_id_wcharconst_idwritestringlist)>
+pub fn IDWriteFontSet::get_property_values(self : IDWriteFontSet, property_id : Int32, values : UInt64) -> Int32 {
+  self.0.call2(7, property_id.to_int64().reinterpret_as_uint64(), values)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IDWriteFontSet::GetPropertyValues`.
+pub fn IDWriteFontSet::get_property_values_checked(self : IDWriteFontSet, property_id : Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_property_values(property_id, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+}
+
+///|
+/// vtable[8]: `IDWriteFontSet::GetPropertyValues`
+/// Returns the property values of a specific font item index. (overload 1/3)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite_3/nf-dwrite_3-idwritefontset-getpropertyvalues(dwrite_font_property_id_wcharconst_idwritestringlist)>
+pub fn IDWriteFontSet::get_property_values_v8(self : IDWriteFontSet, property_id : Int32, preferred_locale_names : UInt64, values : UInt64) -> Int32 {
+  self.0.call3(8, property_id.to_int64().reinterpret_as_uint64(), preferred_locale_names, values)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IDWriteFontSet::GetPropertyValues`.
+pub fn IDWriteFontSet::get_property_values_v8_checked(self : IDWriteFontSet, property_id : Int32, preferred_locale_names : String) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  let w_str_1 = @Win32Runtime.to_wide_cstr(preferred_locale_names)
+  defer @Win32Runtime.keep_alive(w_str_1)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_property_values_v8(property_id, @Win32Runtime.wide_cstr_ptr(w_str_1), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+}
+
+///|
+/// vtable[9]: `IDWriteFontSet::GetPropertyValues`
+/// Returns the property values of a specific font item index. (overload 1/3)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite_3/nf-dwrite_3-idwritefontset-getpropertyvalues(dwrite_font_property_id_wcharconst_idwritestringlist)>
+pub fn IDWriteFontSet::get_property_values_v9(self : IDWriteFontSet, list_index : UInt32, property_id : Int32, exists : UInt64, values : UInt64) -> Int32 {
+  self.0.call4(9, list_index.to_uint64(), property_id.to_int64().reinterpret_as_uint64(), exists, values)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IDWriteFontSet::GetPropertyValues`.
+pub fn IDWriteFontSet::get_property_values_v9_checked(self : IDWriteFontSet, list_index : UInt32, property_id : Int32) -> (Bool, IDWriteLocalizedStrings) raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  let w_out_1 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_1)
+  @Win32Runtime.check_hresult(self.get_property_values_v9(list_index, property_id, w_out_0, w_out_1))
+  ((@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0), match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_1)) { Some(p) => IDWriteLocalizedStrings::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) })
+}
+
+///|
+/// vtable[10]: `IDWriteFontSet::GetPropertyOccurrenceCount`
+/// Returns how many times a given property value occurs in the set.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite_3/nf-dwrite_3-idwritefontset-getpropertyoccurrencecount>
+pub fn IDWriteFontSet::get_property_occurrence_count(self : IDWriteFontSet, property : UInt64, property_occurrence_count : UInt64) -> Int32 {
+  self.0.call2(10, property, property_occurrence_count)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IDWriteFontSet::GetPropertyOccurrenceCount`.
+pub fn IDWriteFontSet::get_property_occurrence_count_checked(self : IDWriteFontSet, property : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_property_occurrence_count(property, w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
+}
+
+///|
+/// vtable[11]: `IDWriteFontSet::GetMatchingFonts`
+/// Returns a subset of fonts filtered by the given properties. (overload 2/2)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite_3/nf-dwrite_3-idwritefontset-getmatchingfonts(dwrite_font_propertyconst_uint32_idwritefontset)>
+pub fn IDWriteFontSet::get_matching_fonts(self : IDWriteFontSet, family_name : UInt64, font_weight : Int32, font_stretch : Int32, font_style : Int32, filtered_set : UInt64) -> Int32 {
+  self.0.call5(11, family_name, font_weight.to_int64().reinterpret_as_uint64(), font_stretch.to_int64().reinterpret_as_uint64(), font_style.to_int64().reinterpret_as_uint64(), filtered_set)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IDWriteFontSet::GetMatchingFonts`.
+pub fn IDWriteFontSet::get_matching_fonts_checked(self : IDWriteFontSet, family_name : String, font_weight : Int32, font_stretch : Int32, font_style : Int32) -> IDWriteFontSet raise @Win32Runtime.Win32Failure {
+  let w_str_0 = @Win32Runtime.to_wide_cstr(family_name)
+  defer @Win32Runtime.keep_alive(w_str_0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_matching_fonts(@Win32Runtime.wide_cstr_ptr(w_str_0), font_weight, font_stretch, font_style, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontSet::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+}
+
+///|
+/// vtable[12]: `IDWriteFontSet::GetMatchingFonts`
+/// Returns a subset of fonts filtered by the given properties. (overload 2/2)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite_3/nf-dwrite_3-idwritefontset-getmatchingfonts(dwrite_font_propertyconst_uint32_idwritefontset)>
+pub fn IDWriteFontSet::get_matching_fonts_v12(self : IDWriteFontSet, properties : UInt64, property_count : UInt32, filtered_set : UInt64) -> Int32 {
+  self.0.call3(12, properties, property_count.to_uint64(), filtered_set)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IDWriteFontSet::GetMatchingFonts`.
+pub fn IDWriteFontSet::get_matching_fonts_v12_checked(self : IDWriteFontSet, properties : UInt64, property_count : UInt32) -> IDWriteFontSet raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_matching_fonts_v12(properties, property_count, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontSet::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+}
+
+///|
+pub extend IDWriteFontSet with @Win32Runtime.AsComPtr::{tap}
+
+///|
+/// `IID_IDWriteGdiInterop` = `{1edd9491-9853-4299-898f-6432983b6f3a}`.
+pub fn iid_id_write_gdi_interop() -> @Win32Runtime.Guid {
+  @Win32Runtime.Guid::new(
+    0x1EDD9491U,
+    0x9853,
+    0x4299,
+    b'\x89',
+    b'\x8F',
+    b'\x64',
+    b'\x32',
+    b'\x98',
+    b'\x3B',
+    b'\x6F',
+    b'\x3A',
+  )
+}
+
+///|
+/// COM interface `IDWriteGdiInterop` (inherits `IUnknown`).
+/// Provides interoperability with GDI, such as methods to convert a font face to a LOGFONT structure, or to convert a GDI font description into a font face. It is also used to create bitmap render target objects. (IDWriteGdiInterop)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nn-dwrite-idwritegdiinterop>
+pub struct IDWriteGdiInterop(@Win32Runtime.ComPtr)
+
+///|
+/// Adopt an owned `ComPtr` that already is a `IDWriteGdiInterop` (no QueryInterface).
+pub fn IDWriteGdiInterop::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDWriteGdiInterop {
+  IDWriteGdiInterop(ptr)
+}
+
+///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
+pub fn IDWriteGdiInterop::from_raw(raw : UInt64) -> IDWriteGdiInterop? {
+  match @Win32Runtime.ComPtr::from_raw(raw) {
+    Some(ptr) => Some(IDWriteGdiInterop(ptr))
+    None => None
+  }
+}
+
+///|
+/// The underlying `ComPtr` (still owned by `self`).
+pub fn IDWriteGdiInterop::as_com_ptr(self : IDWriteGdiInterop) -> @Win32Runtime.ComPtr {
+  self.0
+}
+
+///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
+pub fn IDWriteGdiInterop::raw_ptr(self : IDWriteGdiInterop) -> UInt64 {
+  self.0.raw()
+}
+
+///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
+pub fn IDWriteGdiInterop::release(self : IDWriteGdiInterop) -> UInt32 {
+  self.0.release()
+}
+
+///|
+/// IID of `IDWriteGdiInterop`.
+pub fn IDWriteGdiInterop::iid() -> @Win32Runtime.Guid {
+  iid_id_write_gdi_interop()
+}
+
+///|
+/// `QueryInterface` `obj` for `IDWriteGdiInterop`.
+pub fn IDWriteGdiInterop::query(obj : @Win32Runtime.ComPtr) -> IDWriteGdiInterop raise @Win32Runtime.Win32Failure {
+  IDWriteGdiInterop(obj.query_interface(IDWriteGdiInterop::iid()))
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IDWriteGdiInterop with com_iid(_) {
+  IDWriteGdiInterop::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IDWriteGdiInterop with com_from_ptr(p) {
+  IDWriteGdiInterop::from_com_ptr(p)
+}
+
+///|
+#deprecated("use IDWriteGdiInterop::iid / IDWriteGdiInterop::from_com_ptr")
+pub extend IDWriteGdiInterop with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteGdiInterop with iid() {
+  IDWriteGdiInterop::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteGdiInterop with from_com_ptr(p) {
+  IDWriteGdiInterop::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteGdiInterop with as_com_ptr(self) {
+  self.0
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDWriteGdiInterop with as_com_ptr(self) {
+  self.0
+}
+
+///|
+/// `IUnknown::QueryInterface` for an arbitrary IID.
+pub fn IDWriteGdiInterop::query_interface(self : IDWriteGdiInterop, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  self.0.query_interface(iid)
+}
+
+///|
+/// Query this COM object for another typed COM interface `T`.
+pub fn[T : @Win32Runtime.ComInterface] IDWriteGdiInterop::cast(self : IDWriteGdiInterop) -> T raise @Win32Runtime.Win32Failure {
+  self.0.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteGdiInterop::query_as(self : IDWriteGdiInterop) -> T raise @Win32Runtime.Win32Failure {
+  self.0.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteGdiInterop::cast_as(self : IDWriteGdiInterop) -> T? {
+  try Some(self.0.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
+/// vtable[0]: `IDWriteGdiInterop::QueryInterface`
+pub fn IDWriteGdiInterop::query_interface_v0(self : IDWriteGdiInterop, riid : UInt64, ppv_object : UInt64) -> Int32 {
+  self.0.call2(0, riid, ppv_object)
+}
+
+///|
+/// vtable[1]: `IDWriteGdiInterop::AddRef`
+pub fn IDWriteGdiInterop::add_ref(self : IDWriteGdiInterop) -> UInt32 {
+  self.0.call0(1).reinterpret_as_uint()
+}
+
+// vtable[2]: Release -> see IDWriteGdiInterop::release()
+
+///|
+/// vtable[3]: `IDWriteGdiInterop::CreateFontFromLOGFONT`
+/// Creates a font object that matches the properties specified by the LOGFONT structure. (IDWriteGdiInterop.CreateFontFromLOGFONT)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritegdiinterop-createfontfromlogfont>
+pub fn IDWriteGdiInterop::create_font_from_logfont(self : IDWriteGdiInterop, log_font : UInt64, font : UInt64) -> Int32 {
+  self.0.call2(3, log_font, font)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IDWriteGdiInterop::CreateFontFromLOGFONT`.
+pub fn IDWriteGdiInterop::create_font_from_logfont_checked(self : IDWriteGdiInterop, log_font : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_font_from_logfont(log_font, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+}
+
+///|
+/// vtable[4]: `IDWriteGdiInterop::ConvertFontToLOGFONT`
+/// Initializes a LOGFONT structure based on the GDI-compatible properties of the specified font. (IDWriteGdiInterop.ConvertFontToLOGFONT)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritegdiinterop-convertfonttologfont>
+pub fn IDWriteGdiInterop::convert_font_to_logfont(self : IDWriteGdiInterop, font : UInt64, log_font : UInt64, is_system_font : UInt64) -> Int32 {
+  self.0.call3(4, font, log_font, is_system_font)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IDWriteGdiInterop::ConvertFontToLOGFONT`.
+pub fn IDWriteGdiInterop::convert_font_to_logfont_checked(self : IDWriteGdiInterop, font : UInt64, log_font : UInt64) -> Bool raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.convert_font_to_logfont(font, log_font, w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
+}
+
+///|
+/// vtable[5]: `IDWriteGdiInterop::ConvertFontFaceToLOGFONT`
+/// Initializes a LOGFONT structure based on the GDI-compatible properties of the specified font. (IDWriteGdiInterop.ConvertFontFaceToLOGFONT)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritegdiinterop-convertfontfacetologfont>
+pub fn IDWriteGdiInterop::convert_font_face_to_logfont(self : IDWriteGdiInterop, font : UInt64, log_font : UInt64) -> Int32 {
+  self.0.call2(5, font, log_font)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IDWriteGdiInterop::ConvertFontFaceToLOGFONT`.
+pub fn IDWriteGdiInterop::convert_font_face_to_logfont_checked(self : IDWriteGdiInterop, font : IDWriteFontFace, log_font : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(font.as_com_ptr())
+  @Win32Runtime.check_hresult(self.convert_font_face_to_logfont(font.raw_ptr(), log_font))
+}
+
+///|
+/// vtable[6]: `IDWriteGdiInterop::CreateFontFaceFromHdc`
+/// Creates an IDWriteFontFace object that corresponds to the currently selected HFONT of the specified HDC.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritegdiinterop-createfontfacefromhdc>
+pub fn IDWriteGdiInterop::create_font_face_from_hdc(self : IDWriteGdiInterop, hdc : UInt64, font_face : UInt64) -> Int32 {
+  self.0.call2(6, hdc, font_face)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IDWriteGdiInterop::CreateFontFaceFromHdc`.
+pub fn IDWriteGdiInterop::create_font_face_from_hdc_checked(self : IDWriteGdiInterop, hdc : UInt64) -> IDWriteFontFace raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_font_face_from_hdc(hdc, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontFace::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+}
+
+///|
+/// vtable[7]: `IDWriteGdiInterop::CreateBitmapRenderTarget`
+/// Creates an object that encapsulates a bitmap and memory DC (device context) which can be used for rendering glyphs.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritegdiinterop-createbitmaprendertarget>
+pub fn IDWriteGdiInterop::create_bitmap_render_target(self : IDWriteGdiInterop, hdc : UInt64, width : UInt32, height : UInt32, render_target : UInt64) -> Int32 {
+  self.0.call4(7, hdc, width.to_uint64(), height.to_uint64(), render_target)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IDWriteGdiInterop::CreateBitmapRenderTarget`.
+pub fn IDWriteGdiInterop::create_bitmap_render_target_checked(self : IDWriteGdiInterop, hdc : UInt64, width : UInt32, height : UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_bitmap_render_target(hdc, width, height, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+}
+
+///|
+pub extend IDWriteGdiInterop with @Win32Runtime.AsComPtr::{tap}
+
+///|
+/// `IID_IDWriteGlyphRunAnalysis` = `{7d97dbf7-e085-42d4-81e3-6a883bded118}`.
+pub fn iid_id_write_glyph_run_analysis() -> @Win32Runtime.Guid {
+  @Win32Runtime.Guid::new(
+    0x7D97DBF7U,
+    0xE085,
+    0x42D4,
+    b'\x81',
+    b'\xE3',
+    b'\x6A',
+    b'\x88',
+    b'\x3B',
+    b'\xDE',
+    b'\xD1',
+    b'\x18',
+  )
+}
+
+///|
+/// COM interface `IDWriteGlyphRunAnalysis` (inherits `IUnknown`).
+/// Contains low-level information used to render a glyph run.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nn-dwrite-idwriteglyphrunanalysis>
+pub struct IDWriteGlyphRunAnalysis(@Win32Runtime.ComPtr)
+
+///|
+/// Adopt an owned `ComPtr` that already is a `IDWriteGlyphRunAnalysis` (no QueryInterface).
+pub fn IDWriteGlyphRunAnalysis::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDWriteGlyphRunAnalysis {
+  IDWriteGlyphRunAnalysis(ptr)
+}
+
+///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
+pub fn IDWriteGlyphRunAnalysis::from_raw(raw : UInt64) -> IDWriteGlyphRunAnalysis? {
+  match @Win32Runtime.ComPtr::from_raw(raw) {
+    Some(ptr) => Some(IDWriteGlyphRunAnalysis(ptr))
+    None => None
+  }
+}
+
+///|
+/// The underlying `ComPtr` (still owned by `self`).
+pub fn IDWriteGlyphRunAnalysis::as_com_ptr(self : IDWriteGlyphRunAnalysis) -> @Win32Runtime.ComPtr {
+  self.0
+}
+
+///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
+pub fn IDWriteGlyphRunAnalysis::raw_ptr(self : IDWriteGlyphRunAnalysis) -> UInt64 {
+  self.0.raw()
+}
+
+///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
+pub fn IDWriteGlyphRunAnalysis::release(self : IDWriteGlyphRunAnalysis) -> UInt32 {
+  self.0.release()
+}
+
+///|
+/// IID of `IDWriteGlyphRunAnalysis`.
+pub fn IDWriteGlyphRunAnalysis::iid() -> @Win32Runtime.Guid {
+  iid_id_write_glyph_run_analysis()
+}
+
+///|
+/// `QueryInterface` `obj` for `IDWriteGlyphRunAnalysis`.
+pub fn IDWriteGlyphRunAnalysis::query(obj : @Win32Runtime.ComPtr) -> IDWriteGlyphRunAnalysis raise @Win32Runtime.Win32Failure {
+  IDWriteGlyphRunAnalysis(obj.query_interface(IDWriteGlyphRunAnalysis::iid()))
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IDWriteGlyphRunAnalysis with com_iid(_) {
+  IDWriteGlyphRunAnalysis::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IDWriteGlyphRunAnalysis with com_from_ptr(p) {
+  IDWriteGlyphRunAnalysis::from_com_ptr(p)
+}
+
+///|
+#deprecated("use IDWriteGlyphRunAnalysis::iid / IDWriteGlyphRunAnalysis::from_com_ptr")
+pub extend IDWriteGlyphRunAnalysis with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteGlyphRunAnalysis with iid() {
+  IDWriteGlyphRunAnalysis::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteGlyphRunAnalysis with from_com_ptr(p) {
+  IDWriteGlyphRunAnalysis::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteGlyphRunAnalysis with as_com_ptr(self) {
+  self.0
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDWriteGlyphRunAnalysis with as_com_ptr(self) {
+  self.0
+}
+
+///|
+/// `IUnknown::QueryInterface` for an arbitrary IID.
+pub fn IDWriteGlyphRunAnalysis::query_interface(self : IDWriteGlyphRunAnalysis, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  self.0.query_interface(iid)
+}
+
+///|
+/// Query this COM object for another typed COM interface `T`.
+pub fn[T : @Win32Runtime.ComInterface] IDWriteGlyphRunAnalysis::cast(self : IDWriteGlyphRunAnalysis) -> T raise @Win32Runtime.Win32Failure {
+  self.0.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteGlyphRunAnalysis::query_as(self : IDWriteGlyphRunAnalysis) -> T raise @Win32Runtime.Win32Failure {
+  self.0.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteGlyphRunAnalysis::cast_as(self : IDWriteGlyphRunAnalysis) -> T? {
+  try Some(self.0.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
+/// vtable[0]: `IDWriteGlyphRunAnalysis::QueryInterface`
+pub fn IDWriteGlyphRunAnalysis::query_interface_v0(self : IDWriteGlyphRunAnalysis, riid : UInt64, ppv_object : UInt64) -> Int32 {
+  self.0.call2(0, riid, ppv_object)
+}
+
+///|
+/// vtable[1]: `IDWriteGlyphRunAnalysis::AddRef`
+pub fn IDWriteGlyphRunAnalysis::add_ref(self : IDWriteGlyphRunAnalysis) -> UInt32 {
+  self.0.call0(1).reinterpret_as_uint()
+}
+
+// vtable[2]: Release -> see IDWriteGlyphRunAnalysis::release()
+
+///|
+/// vtable[3]: `IDWriteGlyphRunAnalysis::GetAlphaTextureBounds`
+/// Gets the bounding rectangle of the physical pixels affected by the glyph run.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwriteglyphrunanalysis-getalphatexturebounds>
+pub fn IDWriteGlyphRunAnalysis::get_alpha_texture_bounds(self : IDWriteGlyphRunAnalysis, texture_type : Int32, texture_bounds : UInt64) -> Int32 {
+  self.0.call2(3, texture_type.to_int64().reinterpret_as_uint64(), texture_bounds)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IDWriteGlyphRunAnalysis::GetAlphaTextureBounds`.
+pub fn IDWriteGlyphRunAnalysis::get_alpha_texture_bounds_checked(self : IDWriteGlyphRunAnalysis, texture_type : Int32, texture_bounds : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.get_alpha_texture_bounds(texture_type, texture_bounds))
+}
+
+///|
+/// vtable[4]: `IDWriteGlyphRunAnalysis::CreateAlphaTexture`
+/// Creates an alpha texture of the specified type for glyphs within a specified bounding rectangle.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwriteglyphrunanalysis-createalphatexture>
+pub fn IDWriteGlyphRunAnalysis::create_alpha_texture(self : IDWriteGlyphRunAnalysis, texture_type : Int32, texture_bounds : UInt64, alpha_values : UInt64, buffer_size : UInt32) -> Int32 {
+  self.0.call4(4, texture_type.to_int64().reinterpret_as_uint64(), texture_bounds, alpha_values, buffer_size.to_uint64())
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IDWriteGlyphRunAnalysis::CreateAlphaTexture`.
+pub fn IDWriteGlyphRunAnalysis::create_alpha_texture_checked(self : IDWriteGlyphRunAnalysis, texture_type : Int32, texture_bounds : UInt64, alpha_values : UInt64, buffer_size : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.create_alpha_texture(texture_type, texture_bounds, alpha_values, buffer_size))
+}
+
+///|
+/// vtable[5]: `IDWriteGlyphRunAnalysis::GetAlphaBlendParams`
+/// Gets alpha blending properties required for ClearType blending.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwriteglyphrunanalysis-getalphablendparams>
+pub fn IDWriteGlyphRunAnalysis::get_alpha_blend_params(self : IDWriteGlyphRunAnalysis, rendering_params : UInt64, blend_gamma : UInt64, blend_enhanced_contrast : UInt64, blend_clear_type_level : UInt64) -> Int32 {
+  self.0.call4(5, rendering_params, blend_gamma, blend_enhanced_contrast, blend_clear_type_level)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IDWriteGlyphRunAnalysis::GetAlphaBlendParams`.
+pub fn IDWriteGlyphRunAnalysis::get_alpha_blend_params_checked(self : IDWriteGlyphRunAnalysis, rendering_params : IDWriteRenderingParams) -> (Float, Float, Float) raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(rendering_params.as_com_ptr())
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  let w_out_1 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_1)
+  let w_out_2 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_2)
+  @Win32Runtime.check_hresult(self.get_alpha_blend_params(rendering_params.raw_ptr(), w_out_0, w_out_1, w_out_2))
+  (@Win32Runtime.com_out_slot_read_f32(w_out_0), @Win32Runtime.com_out_slot_read_f32(w_out_1), @Win32Runtime.com_out_slot_read_f32(w_out_2))
+}
+
+///|
+pub extend IDWriteGlyphRunAnalysis with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IDWriteInMemoryFontFileLoader` = `{dc102f47-a12d-4b1c-822d-9e117e33043f}`.
@@ -6606,10 +8292,10 @@ pub fn IDWriteInMemoryFontFileLoader::create_stream_from_key(self : IDWriteInMem
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteInMemoryFontFileLoader::CreateStreamFromKey`.
 pub fn IDWriteInMemoryFontFileLoader::create_stream_from_key_checked(self : IDWriteInMemoryFontFileLoader, font_file_reference_key : UInt64, font_file_reference_key_size : UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_stream_from_key(font_file_reference_key, font_file_reference_key_size, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_stream_from_key(font_file_reference_key, font_file_reference_key_size, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -6622,12 +8308,12 @@ pub fn IDWriteInMemoryFontFileLoader::create_in_memory_font_file_reference(self 
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteInMemoryFontFileLoader::CreateInMemoryFontFileReference`.
-pub fn IDWriteInMemoryFontFileLoader::create_in_memory_font_file_reference_checked(self : IDWriteInMemoryFontFileLoader, factory : IDWriteFactory, font_data : UInt64, font_data_size : UInt32, owner_object : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IDWriteInMemoryFontFileLoader::create_in_memory_font_file_reference_checked(self : IDWriteInMemoryFontFileLoader, factory : IDWriteFactory, font_data : UInt64, font_data_size : UInt32, owner_object : UInt64) -> IDWriteFontFile raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(factory.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_in_memory_font_file_reference(factory.raw_ptr(), font_data, font_data_size, owner_object, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_in_memory_font_file_reference(factory.raw_ptr(), font_data, font_data_size, owner_object, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontFile::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -6838,12 +8524,12 @@ pub fn IDWriteInlineObject::get_break_conditions(self : IDWriteInlineObject, bre
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteInlineObject::GetBreakConditions`.
 pub fn IDWriteInlineObject::get_break_conditions_checked(self : IDWriteInlineObject) -> (Int32, Int32) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  let w_out_1 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_break_conditions(@Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0), @Win32Runtime.read_i32_le_fixed(w_out_1, 0))
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  let w_out_1 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_1)
+  @Win32Runtime.check_hresult(self.get_break_conditions(w_out_0, w_out_1))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0), @Win32Runtime.com_out_slot_read_i32(w_out_1))
 }
 
 ///|
@@ -7013,12 +8699,12 @@ pub fn IDWriteLocalizedStrings::find_locale_name(self : IDWriteLocalizedStrings,
 pub fn IDWriteLocalizedStrings::find_locale_name_checked(self : IDWriteLocalizedStrings, locale_name : String) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure {
   let w_str_0 = @Win32Runtime.to_wide_cstr(locale_name)
   defer @Win32Runtime.keep_alive(w_str_0)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  let w_out_1 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.find_locale_name(@Win32Runtime.wide_cstr_ptr(w_str_0), @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  (@Win32Runtime.read_u32_le_fixed(w_out_0, 0), (@Win32Runtime.read_i32_le_fixed(w_out_1, 0) != 0))
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  let w_out_1 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_1)
+  @Win32Runtime.check_hresult(self.find_locale_name(@Win32Runtime.wide_cstr_ptr(w_str_0), w_out_0, w_out_1))
+  (@Win32Runtime.com_out_slot_read_u32(w_out_0), (@Win32Runtime.com_out_slot_read_i32(w_out_1) != 0))
 }
 
 ///|
@@ -7032,10 +8718,10 @@ pub fn IDWriteLocalizedStrings::get_locale_name_length(self : IDWriteLocalizedSt
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteLocalizedStrings::GetLocaleNameLength`.
 pub fn IDWriteLocalizedStrings::get_locale_name_length_checked(self : IDWriteLocalizedStrings, index : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_locale_name_length(index, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_locale_name_length(index, w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -7063,10 +8749,10 @@ pub fn IDWriteLocalizedStrings::get_string_length(self : IDWriteLocalizedStrings
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteLocalizedStrings::GetStringLength`.
 pub fn IDWriteLocalizedStrings::get_string_length_checked(self : IDWriteLocalizedStrings, index : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_string_length(index, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_string_length(index, w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -7085,6 +8771,152 @@ pub fn IDWriteLocalizedStrings::get_string_checked(self : IDWriteLocalizedString
 
 ///|
 pub extend IDWriteLocalizedStrings with @Win32Runtime.AsComPtr::{tap}
+
+///|
+/// `IID_IDWriteNumberSubstitution` = `{14885cc9-bab0-4f90-b6ed-5c366a2cd03d}`.
+pub fn iid_id_write_number_substitution() -> @Win32Runtime.Guid {
+  @Win32Runtime.Guid::new(
+    0x14885CC9U,
+    0xBAB0,
+    0x4F90,
+    b'\xB6',
+    b'\xED',
+    b'\x5C',
+    b'\x36',
+    b'\x6A',
+    b'\x2C',
+    b'\xD0',
+    b'\x3D',
+  )
+}
+
+///|
+/// COM interface `IDWriteNumberSubstitution` (inherits `IUnknown`).
+/// Holds the appropriate digits and numeric punctuation for a specified locale.
+/// Docs: <https://learn.microsoft.com/windows/win32/DirectWrite/idwritenumbersubstitution>
+pub struct IDWriteNumberSubstitution(@Win32Runtime.ComPtr)
+
+///|
+/// Adopt an owned `ComPtr` that already is a `IDWriteNumberSubstitution` (no QueryInterface).
+pub fn IDWriteNumberSubstitution::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDWriteNumberSubstitution {
+  IDWriteNumberSubstitution(ptr)
+}
+
+///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
+pub fn IDWriteNumberSubstitution::from_raw(raw : UInt64) -> IDWriteNumberSubstitution? {
+  match @Win32Runtime.ComPtr::from_raw(raw) {
+    Some(ptr) => Some(IDWriteNumberSubstitution(ptr))
+    None => None
+  }
+}
+
+///|
+/// The underlying `ComPtr` (still owned by `self`).
+pub fn IDWriteNumberSubstitution::as_com_ptr(self : IDWriteNumberSubstitution) -> @Win32Runtime.ComPtr {
+  self.0
+}
+
+///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
+pub fn IDWriteNumberSubstitution::raw_ptr(self : IDWriteNumberSubstitution) -> UInt64 {
+  self.0.raw()
+}
+
+///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
+pub fn IDWriteNumberSubstitution::release(self : IDWriteNumberSubstitution) -> UInt32 {
+  self.0.release()
+}
+
+///|
+/// IID of `IDWriteNumberSubstitution`.
+pub fn IDWriteNumberSubstitution::iid() -> @Win32Runtime.Guid {
+  iid_id_write_number_substitution()
+}
+
+///|
+/// `QueryInterface` `obj` for `IDWriteNumberSubstitution`.
+pub fn IDWriteNumberSubstitution::query(obj : @Win32Runtime.ComPtr) -> IDWriteNumberSubstitution raise @Win32Runtime.Win32Failure {
+  IDWriteNumberSubstitution(obj.query_interface(IDWriteNumberSubstitution::iid()))
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IDWriteNumberSubstitution with com_iid(_) {
+  IDWriteNumberSubstitution::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IDWriteNumberSubstitution with com_from_ptr(p) {
+  IDWriteNumberSubstitution::from_com_ptr(p)
+}
+
+///|
+#deprecated("use IDWriteNumberSubstitution::iid / IDWriteNumberSubstitution::from_com_ptr")
+pub extend IDWriteNumberSubstitution with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteNumberSubstitution with iid() {
+  IDWriteNumberSubstitution::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteNumberSubstitution with from_com_ptr(p) {
+  IDWriteNumberSubstitution::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteNumberSubstitution with as_com_ptr(self) {
+  self.0
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDWriteNumberSubstitution with as_com_ptr(self) {
+  self.0
+}
+
+///|
+/// `IUnknown::QueryInterface` for an arbitrary IID.
+pub fn IDWriteNumberSubstitution::query_interface(self : IDWriteNumberSubstitution, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  self.0.query_interface(iid)
+}
+
+///|
+/// Query this COM object for another typed COM interface `T`.
+pub fn[T : @Win32Runtime.ComInterface] IDWriteNumberSubstitution::cast(self : IDWriteNumberSubstitution) -> T raise @Win32Runtime.Win32Failure {
+  self.0.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteNumberSubstitution::query_as(self : IDWriteNumberSubstitution) -> T raise @Win32Runtime.Win32Failure {
+  self.0.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteNumberSubstitution::cast_as(self : IDWriteNumberSubstitution) -> T? {
+  try Some(self.0.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
+/// vtable[0]: `IDWriteNumberSubstitution::QueryInterface`
+pub fn IDWriteNumberSubstitution::query_interface_v0(self : IDWriteNumberSubstitution, riid : UInt64, ppv_object : UInt64) -> Int32 {
+  self.0.call2(0, riid, ppv_object)
+}
+
+///|
+/// vtable[1]: `IDWriteNumberSubstitution::AddRef`
+pub fn IDWriteNumberSubstitution::add_ref(self : IDWriteNumberSubstitution) -> UInt32 {
+  self.0.call0(1).reinterpret_as_uint()
+}
+
+// vtable[2]: Release -> see IDWriteNumberSubstitution::release()
+
+///|
+pub extend IDWriteNumberSubstitution with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IDWritePixelSnapping` = `{eaf3a2da-ecf4-4d24-b644-b34f6842024b}`.
@@ -7238,10 +9070,10 @@ pub fn IDWritePixelSnapping::is_pixel_snapping_disabled(self : IDWritePixelSnapp
 ///|
 /// Checked `HRESULT` wrapper for `IDWritePixelSnapping::IsPixelSnappingDisabled`.
 pub fn IDWritePixelSnapping::is_pixel_snapping_disabled_checked(self : IDWritePixelSnapping, client_drawing_context : UInt64) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.is_pixel_snapping_disabled(client_drawing_context, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.is_pixel_snapping_disabled(client_drawing_context, w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -7269,14 +9101,996 @@ pub fn IDWritePixelSnapping::get_pixels_per_dip(self : IDWritePixelSnapping, cli
 ///|
 /// Checked `HRESULT` wrapper for `IDWritePixelSnapping::GetPixelsPerDip`.
 pub fn IDWritePixelSnapping::get_pixels_per_dip_checked(self : IDWritePixelSnapping, client_drawing_context : UInt64) -> Float raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_pixels_per_dip(client_drawing_context, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_f32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_pixels_per_dip(client_drawing_context, w_out_0))
+  @Win32Runtime.com_out_slot_read_f32(w_out_0)
 }
 
 ///|
 pub extend IDWritePixelSnapping with @Win32Runtime.AsComPtr::{tap}
+
+///|
+/// `IID_IDWriteRenderingParams` = `{2f0da53a-2add-47cd-82ee-d9ec34688e75}`.
+pub fn iid_id_write_rendering_params() -> @Win32Runtime.Guid {
+  @Win32Runtime.Guid::new(
+    0x2F0DA53AU,
+    0x2ADD,
+    0x47CD,
+    b'\x82',
+    b'\xEE',
+    b'\xD9',
+    b'\xEC',
+    b'\x34',
+    b'\x68',
+    b'\x8E',
+    b'\x75',
+  )
+}
+
+///|
+/// COM interface `IDWriteRenderingParams` (inherits `IUnknown`).
+/// Represents text rendering settings such as ClearType level, enhanced contrast, and gamma correction for glyph rasterization and filtering.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nn-dwrite-idwriterenderingparams>
+pub struct IDWriteRenderingParams(@Win32Runtime.ComPtr)
+
+///|
+/// Adopt an owned `ComPtr` that already is a `IDWriteRenderingParams` (no QueryInterface).
+pub fn IDWriteRenderingParams::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDWriteRenderingParams {
+  IDWriteRenderingParams(ptr)
+}
+
+///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
+pub fn IDWriteRenderingParams::from_raw(raw : UInt64) -> IDWriteRenderingParams? {
+  match @Win32Runtime.ComPtr::from_raw(raw) {
+    Some(ptr) => Some(IDWriteRenderingParams(ptr))
+    None => None
+  }
+}
+
+///|
+/// The underlying `ComPtr` (still owned by `self`).
+pub fn IDWriteRenderingParams::as_com_ptr(self : IDWriteRenderingParams) -> @Win32Runtime.ComPtr {
+  self.0
+}
+
+///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
+pub fn IDWriteRenderingParams::raw_ptr(self : IDWriteRenderingParams) -> UInt64 {
+  self.0.raw()
+}
+
+///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
+pub fn IDWriteRenderingParams::release(self : IDWriteRenderingParams) -> UInt32 {
+  self.0.release()
+}
+
+///|
+/// IID of `IDWriteRenderingParams`.
+pub fn IDWriteRenderingParams::iid() -> @Win32Runtime.Guid {
+  iid_id_write_rendering_params()
+}
+
+///|
+/// `QueryInterface` `obj` for `IDWriteRenderingParams`.
+pub fn IDWriteRenderingParams::query(obj : @Win32Runtime.ComPtr) -> IDWriteRenderingParams raise @Win32Runtime.Win32Failure {
+  IDWriteRenderingParams(obj.query_interface(IDWriteRenderingParams::iid()))
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IDWriteRenderingParams with com_iid(_) {
+  IDWriteRenderingParams::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IDWriteRenderingParams with com_from_ptr(p) {
+  IDWriteRenderingParams::from_com_ptr(p)
+}
+
+///|
+#deprecated("use IDWriteRenderingParams::iid / IDWriteRenderingParams::from_com_ptr")
+pub extend IDWriteRenderingParams with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteRenderingParams with iid() {
+  IDWriteRenderingParams::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteRenderingParams with from_com_ptr(p) {
+  IDWriteRenderingParams::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteRenderingParams with as_com_ptr(self) {
+  self.0
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDWriteRenderingParams with as_com_ptr(self) {
+  self.0
+}
+
+///|
+/// `IUnknown::QueryInterface` for an arbitrary IID.
+pub fn IDWriteRenderingParams::query_interface(self : IDWriteRenderingParams, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  self.0.query_interface(iid)
+}
+
+///|
+/// Query this COM object for another typed COM interface `T`.
+pub fn[T : @Win32Runtime.ComInterface] IDWriteRenderingParams::cast(self : IDWriteRenderingParams) -> T raise @Win32Runtime.Win32Failure {
+  self.0.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteRenderingParams::query_as(self : IDWriteRenderingParams) -> T raise @Win32Runtime.Win32Failure {
+  self.0.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteRenderingParams::cast_as(self : IDWriteRenderingParams) -> T? {
+  try Some(self.0.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
+/// vtable[0]: `IDWriteRenderingParams::QueryInterface`
+pub fn IDWriteRenderingParams::query_interface_v0(self : IDWriteRenderingParams, riid : UInt64, ppv_object : UInt64) -> Int32 {
+  self.0.call2(0, riid, ppv_object)
+}
+
+///|
+/// vtable[1]: `IDWriteRenderingParams::AddRef`
+pub fn IDWriteRenderingParams::add_ref(self : IDWriteRenderingParams) -> UInt32 {
+  self.0.call0(1).reinterpret_as_uint()
+}
+
+// vtable[2]: Release -> see IDWriteRenderingParams::release()
+
+///|
+/// vtable[3]: `IDWriteRenderingParams::GetGamma`
+/// Gets the gamma value used for gamma correction. Valid values must be greater than zero and cannot exceed 256.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwriterenderingparams-getgamma>
+pub fn IDWriteRenderingParams::get_gamma(self : IDWriteRenderingParams) -> Float {
+  self.0.callf_f32(3, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
+}
+
+///|
+/// vtable[4]: `IDWriteRenderingParams::GetEnhancedContrast`
+/// Gets the enhanced contrast property of the rendering parameters object. Valid values are greater than or equal to zero.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwriterenderingparams-getenhancedcontrast>
+pub fn IDWriteRenderingParams::get_enhanced_contrast(self : IDWriteRenderingParams) -> Float {
+  self.0.callf_f32(4, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
+}
+
+///|
+/// vtable[5]: `IDWriteRenderingParams::GetClearTypeLevel`
+/// Gets the ClearType level of the rendering parameters object.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwriterenderingparams-getcleartypelevel>
+pub fn IDWriteRenderingParams::get_clear_type_level(self : IDWriteRenderingParams) -> Float {
+  self.0.callf_f32(5, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
+}
+
+///|
+/// vtable[6]: `IDWriteRenderingParams::GetPixelGeometry`
+/// Gets the pixel geometry of the rendering parameters object.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwriterenderingparams-getpixelgeometry>
+pub fn IDWriteRenderingParams::get_pixel_geometry(self : IDWriteRenderingParams) -> Int32 {
+  self.0.call0(6)
+}
+
+///|
+/// vtable[7]: `IDWriteRenderingParams::GetRenderingMode`
+/// Gets the rendering mode of the rendering parameters object.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwriterenderingparams-getrenderingmode>
+pub fn IDWriteRenderingParams::get_rendering_mode(self : IDWriteRenderingParams) -> Int32 {
+  self.0.call0(7)
+}
+
+///|
+pub extend IDWriteRenderingParams with @Win32Runtime.AsComPtr::{tap}
+
+///|
+/// `IID_IDWriteRenderingParams1` = `{94413cf4-a6fc-4248-8b50-6674348fcad3}`.
+pub fn iid_id_write_rendering_params1() -> @Win32Runtime.Guid {
+  @Win32Runtime.Guid::new(
+    0x94413CF4U,
+    0xA6FC,
+    0x4248,
+    b'\x8B',
+    b'\x50',
+    b'\x66',
+    b'\x74',
+    b'\x34',
+    b'\x8F',
+    b'\xCA',
+    b'\xD3',
+  )
+}
+
+///|
+/// COM interface `IDWriteRenderingParams1` (inherits `IDWriteRenderingParams`).
+/// Represents text rendering settings for glyph rasterization and filtering. (IDWriteRenderingParams1)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite_1/nn-dwrite_1-idwriterenderingparams1>
+pub struct IDWriteRenderingParams1(@Win32Runtime.ComPtr)
+
+///|
+/// Adopt an owned `ComPtr` that already is a `IDWriteRenderingParams1` (no QueryInterface).
+pub fn IDWriteRenderingParams1::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDWriteRenderingParams1 {
+  IDWriteRenderingParams1(ptr)
+}
+
+///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
+pub fn IDWriteRenderingParams1::from_raw(raw : UInt64) -> IDWriteRenderingParams1? {
+  match @Win32Runtime.ComPtr::from_raw(raw) {
+    Some(ptr) => Some(IDWriteRenderingParams1(ptr))
+    None => None
+  }
+}
+
+///|
+/// The underlying `ComPtr` (still owned by `self`).
+pub fn IDWriteRenderingParams1::as_com_ptr(self : IDWriteRenderingParams1) -> @Win32Runtime.ComPtr {
+  self.0
+}
+
+///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
+pub fn IDWriteRenderingParams1::raw_ptr(self : IDWriteRenderingParams1) -> UInt64 {
+  self.0.raw()
+}
+
+///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
+pub fn IDWriteRenderingParams1::release(self : IDWriteRenderingParams1) -> UInt32 {
+  self.0.release()
+}
+
+///|
+/// IID of `IDWriteRenderingParams1`.
+pub fn IDWriteRenderingParams1::iid() -> @Win32Runtime.Guid {
+  iid_id_write_rendering_params1()
+}
+
+///|
+/// `QueryInterface` `obj` for `IDWriteRenderingParams1`.
+pub fn IDWriteRenderingParams1::query(obj : @Win32Runtime.ComPtr) -> IDWriteRenderingParams1 raise @Win32Runtime.Win32Failure {
+  IDWriteRenderingParams1(obj.query_interface(IDWriteRenderingParams1::iid()))
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IDWriteRenderingParams1 with com_iid(_) {
+  IDWriteRenderingParams1::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IDWriteRenderingParams1 with com_from_ptr(p) {
+  IDWriteRenderingParams1::from_com_ptr(p)
+}
+
+///|
+#deprecated("use IDWriteRenderingParams1::iid / IDWriteRenderingParams1::from_com_ptr")
+pub extend IDWriteRenderingParams1 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteRenderingParams1 with iid() {
+  IDWriteRenderingParams1::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteRenderingParams1 with from_com_ptr(p) {
+  IDWriteRenderingParams1::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteRenderingParams1 with as_com_ptr(self) {
+  self.0
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDWriteRenderingParams1 with as_com_ptr(self) {
+  self.0
+}
+
+///|
+/// `IUnknown::QueryInterface` for an arbitrary IID.
+pub fn IDWriteRenderingParams1::query_interface(self : IDWriteRenderingParams1, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  self.0.query_interface(iid)
+}
+
+///|
+/// Query this COM object for another typed COM interface `T`.
+pub fn[T : @Win32Runtime.ComInterface] IDWriteRenderingParams1::cast(self : IDWriteRenderingParams1) -> T raise @Win32Runtime.Win32Failure {
+  self.0.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteRenderingParams1::query_as(self : IDWriteRenderingParams1) -> T raise @Win32Runtime.Win32Failure {
+  self.0.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteRenderingParams1::cast_as(self : IDWriteRenderingParams1) -> T? {
+  try Some(self.0.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
+/// Upcast `IDWriteRenderingParams1` to its base interface `IDWriteRenderingParams` (increments refcount).
+pub fn IDWriteRenderingParams1::to_id_write_rendering_params(self : IDWriteRenderingParams1) -> IDWriteRenderingParams {
+  IDWriteRenderingParams::from_com_ptr(self.0.clone())
+}
+
+///|
+/// vtable[0]: `IDWriteRenderingParams1::QueryInterface`
+pub fn IDWriteRenderingParams1::query_interface_v0(self : IDWriteRenderingParams1, riid : UInt64, ppv_object : UInt64) -> Int32 {
+  self.0.call2(0, riid, ppv_object)
+}
+
+///|
+/// vtable[1]: `IDWriteRenderingParams1::AddRef`
+pub fn IDWriteRenderingParams1::add_ref(self : IDWriteRenderingParams1) -> UInt32 {
+  self.0.call0(1).reinterpret_as_uint()
+}
+
+// vtable[2]: Release -> see IDWriteRenderingParams1::release()
+
+///|
+/// vtable[3]: `IDWriteRenderingParams1::GetGamma`
+pub fn IDWriteRenderingParams1::get_gamma(self : IDWriteRenderingParams1) -> Float {
+  self.0.callf_f32(3, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
+}
+
+///|
+/// vtable[4]: `IDWriteRenderingParams1::GetEnhancedContrast`
+pub fn IDWriteRenderingParams1::get_enhanced_contrast(self : IDWriteRenderingParams1) -> Float {
+  self.0.callf_f32(4, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
+}
+
+///|
+/// vtable[5]: `IDWriteRenderingParams1::GetClearTypeLevel`
+pub fn IDWriteRenderingParams1::get_clear_type_level(self : IDWriteRenderingParams1) -> Float {
+  self.0.callf_f32(5, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
+}
+
+///|
+/// vtable[6]: `IDWriteRenderingParams1::GetPixelGeometry`
+pub fn IDWriteRenderingParams1::get_pixel_geometry(self : IDWriteRenderingParams1) -> Int32 {
+  self.0.call0(6)
+}
+
+///|
+/// vtable[7]: `IDWriteRenderingParams1::GetRenderingMode`
+pub fn IDWriteRenderingParams1::get_rendering_mode(self : IDWriteRenderingParams1) -> Int32 {
+  self.0.call0(7)
+}
+
+///|
+/// vtable[8]: `IDWriteRenderingParams1::GetGrayscaleEnhancedContrast`
+/// Gets the amount of contrast enhancement to use for grayscale antialiasing.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite_1/nf-dwrite_1-idwriterenderingparams1-getgrayscaleenhancedcontrast>
+pub fn IDWriteRenderingParams1::get_grayscale_enhanced_contrast(self : IDWriteRenderingParams1) -> Float {
+  self.0.callf_f32(8, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
+}
+
+///|
+pub extend IDWriteRenderingParams1 with @Win32Runtime.AsComPtr::{tap}
+
+///|
+/// `IID_IDWriteRenderingParams2` = `{f9d711c3-9777-40ae-87e8-3e5af9bf0948}`.
+pub fn iid_id_write_rendering_params2() -> @Win32Runtime.Guid {
+  @Win32Runtime.Guid::new(
+    0xF9D711C3U,
+    0x9777,
+    0x40AE,
+    b'\x87',
+    b'\xE8',
+    b'\x3E',
+    b'\x5A',
+    b'\xF9',
+    b'\xBF',
+    b'\x09',
+    b'\x48',
+  )
+}
+
+///|
+/// COM interface `IDWriteRenderingParams2` (inherits `IDWriteRenderingParams1`).
+/// Represents text rendering settings for glyph rasterization and filtering. (IDWriteRenderingParams2)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite_2/nn-dwrite_2-idwriterenderingparams2>
+pub struct IDWriteRenderingParams2(@Win32Runtime.ComPtr)
+
+///|
+/// Adopt an owned `ComPtr` that already is a `IDWriteRenderingParams2` (no QueryInterface).
+pub fn IDWriteRenderingParams2::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDWriteRenderingParams2 {
+  IDWriteRenderingParams2(ptr)
+}
+
+///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
+pub fn IDWriteRenderingParams2::from_raw(raw : UInt64) -> IDWriteRenderingParams2? {
+  match @Win32Runtime.ComPtr::from_raw(raw) {
+    Some(ptr) => Some(IDWriteRenderingParams2(ptr))
+    None => None
+  }
+}
+
+///|
+/// The underlying `ComPtr` (still owned by `self`).
+pub fn IDWriteRenderingParams2::as_com_ptr(self : IDWriteRenderingParams2) -> @Win32Runtime.ComPtr {
+  self.0
+}
+
+///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
+pub fn IDWriteRenderingParams2::raw_ptr(self : IDWriteRenderingParams2) -> UInt64 {
+  self.0.raw()
+}
+
+///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
+pub fn IDWriteRenderingParams2::release(self : IDWriteRenderingParams2) -> UInt32 {
+  self.0.release()
+}
+
+///|
+/// IID of `IDWriteRenderingParams2`.
+pub fn IDWriteRenderingParams2::iid() -> @Win32Runtime.Guid {
+  iid_id_write_rendering_params2()
+}
+
+///|
+/// `QueryInterface` `obj` for `IDWriteRenderingParams2`.
+pub fn IDWriteRenderingParams2::query(obj : @Win32Runtime.ComPtr) -> IDWriteRenderingParams2 raise @Win32Runtime.Win32Failure {
+  IDWriteRenderingParams2(obj.query_interface(IDWriteRenderingParams2::iid()))
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IDWriteRenderingParams2 with com_iid(_) {
+  IDWriteRenderingParams2::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IDWriteRenderingParams2 with com_from_ptr(p) {
+  IDWriteRenderingParams2::from_com_ptr(p)
+}
+
+///|
+#deprecated("use IDWriteRenderingParams2::iid / IDWriteRenderingParams2::from_com_ptr")
+pub extend IDWriteRenderingParams2 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteRenderingParams2 with iid() {
+  IDWriteRenderingParams2::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteRenderingParams2 with from_com_ptr(p) {
+  IDWriteRenderingParams2::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteRenderingParams2 with as_com_ptr(self) {
+  self.0
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDWriteRenderingParams2 with as_com_ptr(self) {
+  self.0
+}
+
+///|
+/// `IUnknown::QueryInterface` for an arbitrary IID.
+pub fn IDWriteRenderingParams2::query_interface(self : IDWriteRenderingParams2, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  self.0.query_interface(iid)
+}
+
+///|
+/// Query this COM object for another typed COM interface `T`.
+pub fn[T : @Win32Runtime.ComInterface] IDWriteRenderingParams2::cast(self : IDWriteRenderingParams2) -> T raise @Win32Runtime.Win32Failure {
+  self.0.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteRenderingParams2::query_as(self : IDWriteRenderingParams2) -> T raise @Win32Runtime.Win32Failure {
+  self.0.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteRenderingParams2::cast_as(self : IDWriteRenderingParams2) -> T? {
+  try Some(self.0.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
+/// Upcast `IDWriteRenderingParams2` to its base interface `IDWriteRenderingParams1` (increments refcount).
+pub fn IDWriteRenderingParams2::to_id_write_rendering_params1(self : IDWriteRenderingParams2) -> IDWriteRenderingParams1 {
+  IDWriteRenderingParams1::from_com_ptr(self.0.clone())
+}
+
+///|
+/// vtable[0]: `IDWriteRenderingParams2::QueryInterface`
+pub fn IDWriteRenderingParams2::query_interface_v0(self : IDWriteRenderingParams2, riid : UInt64, ppv_object : UInt64) -> Int32 {
+  self.0.call2(0, riid, ppv_object)
+}
+
+///|
+/// vtable[1]: `IDWriteRenderingParams2::AddRef`
+pub fn IDWriteRenderingParams2::add_ref(self : IDWriteRenderingParams2) -> UInt32 {
+  self.0.call0(1).reinterpret_as_uint()
+}
+
+// vtable[2]: Release -> see IDWriteRenderingParams2::release()
+
+///|
+/// vtable[3]: `IDWriteRenderingParams2::GetGamma`
+pub fn IDWriteRenderingParams2::get_gamma(self : IDWriteRenderingParams2) -> Float {
+  self.0.callf_f32(3, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
+}
+
+///|
+/// vtable[4]: `IDWriteRenderingParams2::GetEnhancedContrast`
+pub fn IDWriteRenderingParams2::get_enhanced_contrast(self : IDWriteRenderingParams2) -> Float {
+  self.0.callf_f32(4, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
+}
+
+///|
+/// vtable[5]: `IDWriteRenderingParams2::GetClearTypeLevel`
+pub fn IDWriteRenderingParams2::get_clear_type_level(self : IDWriteRenderingParams2) -> Float {
+  self.0.callf_f32(5, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
+}
+
+///|
+/// vtable[6]: `IDWriteRenderingParams2::GetPixelGeometry`
+pub fn IDWriteRenderingParams2::get_pixel_geometry(self : IDWriteRenderingParams2) -> Int32 {
+  self.0.call0(6)
+}
+
+///|
+/// vtable[7]: `IDWriteRenderingParams2::GetRenderingMode`
+pub fn IDWriteRenderingParams2::get_rendering_mode(self : IDWriteRenderingParams2) -> Int32 {
+  self.0.call0(7)
+}
+
+///|
+/// vtable[8]: `IDWriteRenderingParams2::GetGrayscaleEnhancedContrast`
+pub fn IDWriteRenderingParams2::get_grayscale_enhanced_contrast(self : IDWriteRenderingParams2) -> Float {
+  self.0.callf_f32(8, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
+}
+
+///|
+/// vtable[9]: `IDWriteRenderingParams2::GetGridFitMode`
+/// Gets the grid fitting mode.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite_2/nf-dwrite_2-idwriterenderingparams2-getgridfitmode>
+pub fn IDWriteRenderingParams2::get_grid_fit_mode(self : IDWriteRenderingParams2) -> Int32 {
+  self.0.call0(9)
+}
+
+///|
+pub extend IDWriteRenderingParams2 with @Win32Runtime.AsComPtr::{tap}
+
+///|
+/// `IID_IDWriteRenderingParams3` = `{b7924baa-391b-412a-8c5c-e44cc2d867dc}`.
+pub fn iid_id_write_rendering_params3() -> @Win32Runtime.Guid {
+  @Win32Runtime.Guid::new(
+    0xB7924BAAU,
+    0x391B,
+    0x412A,
+    b'\x8C',
+    b'\x5C',
+    b'\xE4',
+    b'\x4C',
+    b'\xC2',
+    b'\xD8',
+    b'\x67',
+    b'\xDC',
+  )
+}
+
+///|
+/// COM interface `IDWriteRenderingParams3` (inherits `IDWriteRenderingParams2`).
+/// Represents text rendering settings for glyph rasterization and filtering. (IDWriteRenderingParams3)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite_3/nn-dwrite_3-idwriterenderingparams3>
+pub struct IDWriteRenderingParams3(@Win32Runtime.ComPtr)
+
+///|
+/// Adopt an owned `ComPtr` that already is a `IDWriteRenderingParams3` (no QueryInterface).
+pub fn IDWriteRenderingParams3::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDWriteRenderingParams3 {
+  IDWriteRenderingParams3(ptr)
+}
+
+///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
+pub fn IDWriteRenderingParams3::from_raw(raw : UInt64) -> IDWriteRenderingParams3? {
+  match @Win32Runtime.ComPtr::from_raw(raw) {
+    Some(ptr) => Some(IDWriteRenderingParams3(ptr))
+    None => None
+  }
+}
+
+///|
+/// The underlying `ComPtr` (still owned by `self`).
+pub fn IDWriteRenderingParams3::as_com_ptr(self : IDWriteRenderingParams3) -> @Win32Runtime.ComPtr {
+  self.0
+}
+
+///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
+pub fn IDWriteRenderingParams3::raw_ptr(self : IDWriteRenderingParams3) -> UInt64 {
+  self.0.raw()
+}
+
+///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
+pub fn IDWriteRenderingParams3::release(self : IDWriteRenderingParams3) -> UInt32 {
+  self.0.release()
+}
+
+///|
+/// IID of `IDWriteRenderingParams3`.
+pub fn IDWriteRenderingParams3::iid() -> @Win32Runtime.Guid {
+  iid_id_write_rendering_params3()
+}
+
+///|
+/// `QueryInterface` `obj` for `IDWriteRenderingParams3`.
+pub fn IDWriteRenderingParams3::query(obj : @Win32Runtime.ComPtr) -> IDWriteRenderingParams3 raise @Win32Runtime.Win32Failure {
+  IDWriteRenderingParams3(obj.query_interface(IDWriteRenderingParams3::iid()))
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IDWriteRenderingParams3 with com_iid(_) {
+  IDWriteRenderingParams3::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IDWriteRenderingParams3 with com_from_ptr(p) {
+  IDWriteRenderingParams3::from_com_ptr(p)
+}
+
+///|
+#deprecated("use IDWriteRenderingParams3::iid / IDWriteRenderingParams3::from_com_ptr")
+pub extend IDWriteRenderingParams3 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteRenderingParams3 with iid() {
+  IDWriteRenderingParams3::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteRenderingParams3 with from_com_ptr(p) {
+  IDWriteRenderingParams3::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteRenderingParams3 with as_com_ptr(self) {
+  self.0
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDWriteRenderingParams3 with as_com_ptr(self) {
+  self.0
+}
+
+///|
+/// `IUnknown::QueryInterface` for an arbitrary IID.
+pub fn IDWriteRenderingParams3::query_interface(self : IDWriteRenderingParams3, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  self.0.query_interface(iid)
+}
+
+///|
+/// Query this COM object for another typed COM interface `T`.
+pub fn[T : @Win32Runtime.ComInterface] IDWriteRenderingParams3::cast(self : IDWriteRenderingParams3) -> T raise @Win32Runtime.Win32Failure {
+  self.0.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteRenderingParams3::query_as(self : IDWriteRenderingParams3) -> T raise @Win32Runtime.Win32Failure {
+  self.0.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteRenderingParams3::cast_as(self : IDWriteRenderingParams3) -> T? {
+  try Some(self.0.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
+/// Upcast `IDWriteRenderingParams3` to its base interface `IDWriteRenderingParams2` (increments refcount).
+pub fn IDWriteRenderingParams3::to_id_write_rendering_params2(self : IDWriteRenderingParams3) -> IDWriteRenderingParams2 {
+  IDWriteRenderingParams2::from_com_ptr(self.0.clone())
+}
+
+///|
+/// vtable[0]: `IDWriteRenderingParams3::QueryInterface`
+pub fn IDWriteRenderingParams3::query_interface_v0(self : IDWriteRenderingParams3, riid : UInt64, ppv_object : UInt64) -> Int32 {
+  self.0.call2(0, riid, ppv_object)
+}
+
+///|
+/// vtable[1]: `IDWriteRenderingParams3::AddRef`
+pub fn IDWriteRenderingParams3::add_ref(self : IDWriteRenderingParams3) -> UInt32 {
+  self.0.call0(1).reinterpret_as_uint()
+}
+
+// vtable[2]: Release -> see IDWriteRenderingParams3::release()
+
+///|
+/// vtable[3]: `IDWriteRenderingParams3::GetGamma`
+pub fn IDWriteRenderingParams3::get_gamma(self : IDWriteRenderingParams3) -> Float {
+  self.0.callf_f32(3, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
+}
+
+///|
+/// vtable[4]: `IDWriteRenderingParams3::GetEnhancedContrast`
+pub fn IDWriteRenderingParams3::get_enhanced_contrast(self : IDWriteRenderingParams3) -> Float {
+  self.0.callf_f32(4, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
+}
+
+///|
+/// vtable[5]: `IDWriteRenderingParams3::GetClearTypeLevel`
+pub fn IDWriteRenderingParams3::get_clear_type_level(self : IDWriteRenderingParams3) -> Float {
+  self.0.callf_f32(5, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
+}
+
+///|
+/// vtable[6]: `IDWriteRenderingParams3::GetPixelGeometry`
+pub fn IDWriteRenderingParams3::get_pixel_geometry(self : IDWriteRenderingParams3) -> Int32 {
+  self.0.call0(6)
+}
+
+///|
+/// vtable[7]: `IDWriteRenderingParams3::GetRenderingMode`
+pub fn IDWriteRenderingParams3::get_rendering_mode(self : IDWriteRenderingParams3) -> Int32 {
+  self.0.call0(7)
+}
+
+///|
+/// vtable[8]: `IDWriteRenderingParams3::GetGrayscaleEnhancedContrast`
+pub fn IDWriteRenderingParams3::get_grayscale_enhanced_contrast(self : IDWriteRenderingParams3) -> Float {
+  self.0.callf_f32(8, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
+}
+
+///|
+/// vtable[9]: `IDWriteRenderingParams3::GetGridFitMode`
+pub fn IDWriteRenderingParams3::get_grid_fit_mode(self : IDWriteRenderingParams3) -> Int32 {
+  self.0.call0(9)
+}
+
+///|
+/// vtable[10]: `IDWriteRenderingParams3::GetRenderingMode1`
+/// Gets the rendering mode.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite_3/nf-dwrite_3-idwriterenderingparams3-getrenderingmode1>
+pub fn IDWriteRenderingParams3::get_rendering_mode1(self : IDWriteRenderingParams3) -> Int32 {
+  self.0.call0(10)
+}
+
+///|
+pub extend IDWriteRenderingParams3 with @Win32Runtime.AsComPtr::{tap}
+
+///|
+/// `IID_IDWriteTextAnalyzer` = `{b7e6163e-7f46-43b4-84b3-e4e6249c365d}`.
+pub fn iid_id_write_text_analyzer() -> @Win32Runtime.Guid {
+  @Win32Runtime.Guid::new(
+    0xB7E6163EU,
+    0x7F46,
+    0x43B4,
+    b'\x84',
+    b'\xB3',
+    b'\xE4',
+    b'\xE6',
+    b'\x24',
+    b'\x9C',
+    b'\x36',
+    b'\x5D',
+  )
+}
+
+///|
+/// COM interface `IDWriteTextAnalyzer` (inherits `IUnknown`).
+/// Analyzes various text properties for complex script processing such as bidirectional (bidi) support for languages like Arabic, determination of line break opportunities, glyph placement, and number substitution.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nn-dwrite-idwritetextanalyzer>
+pub struct IDWriteTextAnalyzer(@Win32Runtime.ComPtr)
+
+///|
+/// Adopt an owned `ComPtr` that already is a `IDWriteTextAnalyzer` (no QueryInterface).
+pub fn IDWriteTextAnalyzer::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDWriteTextAnalyzer {
+  IDWriteTextAnalyzer(ptr)
+}
+
+///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
+pub fn IDWriteTextAnalyzer::from_raw(raw : UInt64) -> IDWriteTextAnalyzer? {
+  match @Win32Runtime.ComPtr::from_raw(raw) {
+    Some(ptr) => Some(IDWriteTextAnalyzer(ptr))
+    None => None
+  }
+}
+
+///|
+/// The underlying `ComPtr` (still owned by `self`).
+pub fn IDWriteTextAnalyzer::as_com_ptr(self : IDWriteTextAnalyzer) -> @Win32Runtime.ComPtr {
+  self.0
+}
+
+///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
+pub fn IDWriteTextAnalyzer::raw_ptr(self : IDWriteTextAnalyzer) -> UInt64 {
+  self.0.raw()
+}
+
+///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
+pub fn IDWriteTextAnalyzer::release(self : IDWriteTextAnalyzer) -> UInt32 {
+  self.0.release()
+}
+
+///|
+/// IID of `IDWriteTextAnalyzer`.
+pub fn IDWriteTextAnalyzer::iid() -> @Win32Runtime.Guid {
+  iid_id_write_text_analyzer()
+}
+
+///|
+/// `QueryInterface` `obj` for `IDWriteTextAnalyzer`.
+pub fn IDWriteTextAnalyzer::query(obj : @Win32Runtime.ComPtr) -> IDWriteTextAnalyzer raise @Win32Runtime.Win32Failure {
+  IDWriteTextAnalyzer(obj.query_interface(IDWriteTextAnalyzer::iid()))
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IDWriteTextAnalyzer with com_iid(_) {
+  IDWriteTextAnalyzer::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IDWriteTextAnalyzer with com_from_ptr(p) {
+  IDWriteTextAnalyzer::from_com_ptr(p)
+}
+
+///|
+#deprecated("use IDWriteTextAnalyzer::iid / IDWriteTextAnalyzer::from_com_ptr")
+pub extend IDWriteTextAnalyzer with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteTextAnalyzer with iid() {
+  IDWriteTextAnalyzer::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteTextAnalyzer with from_com_ptr(p) {
+  IDWriteTextAnalyzer::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteTextAnalyzer with as_com_ptr(self) {
+  self.0
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDWriteTextAnalyzer with as_com_ptr(self) {
+  self.0
+}
+
+///|
+/// `IUnknown::QueryInterface` for an arbitrary IID.
+pub fn IDWriteTextAnalyzer::query_interface(self : IDWriteTextAnalyzer, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  self.0.query_interface(iid)
+}
+
+///|
+/// Query this COM object for another typed COM interface `T`.
+pub fn[T : @Win32Runtime.ComInterface] IDWriteTextAnalyzer::cast(self : IDWriteTextAnalyzer) -> T raise @Win32Runtime.Win32Failure {
+  self.0.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteTextAnalyzer::query_as(self : IDWriteTextAnalyzer) -> T raise @Win32Runtime.Win32Failure {
+  self.0.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteTextAnalyzer::cast_as(self : IDWriteTextAnalyzer) -> T? {
+  try Some(self.0.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
+/// vtable[0]: `IDWriteTextAnalyzer::QueryInterface`
+pub fn IDWriteTextAnalyzer::query_interface_v0(self : IDWriteTextAnalyzer, riid : UInt64, ppv_object : UInt64) -> Int32 {
+  self.0.call2(0, riid, ppv_object)
+}
+
+///|
+/// vtable[1]: `IDWriteTextAnalyzer::AddRef`
+pub fn IDWriteTextAnalyzer::add_ref(self : IDWriteTextAnalyzer) -> UInt32 {
+  self.0.call0(1).reinterpret_as_uint()
+}
+
+// vtable[2]: Release -> see IDWriteTextAnalyzer::release()
+
+///|
+/// vtable[3]: `IDWriteTextAnalyzer::AnalyzeScript`
+/// Analyzes a text range for script boundaries, reading text attributes from the source and reporting the Unicode script ID to the sink callback SetScript.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritetextanalyzer-analyzescript>
+pub fn IDWriteTextAnalyzer::analyze_script(self : IDWriteTextAnalyzer, analysis_source : UInt64, text_position : UInt32, text_length : UInt32, analysis_sink : UInt64) -> Int32 {
+  self.0.call4(3, analysis_source, text_position.to_uint64(), text_length.to_uint64(), analysis_sink)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IDWriteTextAnalyzer::AnalyzeScript`.
+pub fn IDWriteTextAnalyzer::analyze_script_checked(self : IDWriteTextAnalyzer, analysis_source : UInt64, text_position : UInt32, text_length : UInt32, analysis_sink : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.analyze_script(analysis_source, text_position, text_length, analysis_sink))
+}
+
+///|
+/// vtable[4]: `IDWriteTextAnalyzer::AnalyzeBidi`
+/// Analyzes a text range for script directionality, reading attributes from the source and reporting levels to the sink callback SetBidiLevel.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritetextanalyzer-analyzebidi>
+pub fn IDWriteTextAnalyzer::analyze_bidi(self : IDWriteTextAnalyzer, analysis_source : UInt64, text_position : UInt32, text_length : UInt32, analysis_sink : UInt64) -> Int32 {
+  self.0.call4(4, analysis_source, text_position.to_uint64(), text_length.to_uint64(), analysis_sink)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IDWriteTextAnalyzer::AnalyzeBidi`.
+pub fn IDWriteTextAnalyzer::analyze_bidi_checked(self : IDWriteTextAnalyzer, analysis_source : UInt64, text_position : UInt32, text_length : UInt32, analysis_sink : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.analyze_bidi(analysis_source, text_position, text_length, analysis_sink))
+}
+
+///|
+/// vtable[5]: `IDWriteTextAnalyzer::AnalyzeNumberSubstitution`
+/// Analyzes a text range for spans where number substitution is applicable, reading attributes from the source and reporting substitutable ranges to the sink callback SetNumberSubstitution.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritetextanalyzer-analyzenumbersubstitution>
+pub fn IDWriteTextAnalyzer::analyze_number_substitution(self : IDWriteTextAnalyzer, analysis_source : UInt64, text_position : UInt32, text_length : UInt32, analysis_sink : UInt64) -> Int32 {
+  self.0.call4(5, analysis_source, text_position.to_uint64(), text_length.to_uint64(), analysis_sink)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IDWriteTextAnalyzer::AnalyzeNumberSubstitution`.
+pub fn IDWriteTextAnalyzer::analyze_number_substitution_checked(self : IDWriteTextAnalyzer, analysis_source : UInt64, text_position : UInt32, text_length : UInt32, analysis_sink : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.analyze_number_substitution(analysis_source, text_position, text_length, analysis_sink))
+}
+
+///|
+/// vtable[6]: `IDWriteTextAnalyzer::AnalyzeLineBreakpoints`
+/// Analyzes a text range for potential breakpoint opportunities, reading attributes from the source and reporting breakpoint opportunities to the sink callback SetLineBreakpoints.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritetextanalyzer-analyzelinebreakpoints>
+pub fn IDWriteTextAnalyzer::analyze_line_breakpoints(self : IDWriteTextAnalyzer, analysis_source : UInt64, text_position : UInt32, text_length : UInt32, analysis_sink : UInt64) -> Int32 {
+  self.0.call4(6, analysis_source, text_position.to_uint64(), text_length.to_uint64(), analysis_sink)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IDWriteTextAnalyzer::AnalyzeLineBreakpoints`.
+pub fn IDWriteTextAnalyzer::analyze_line_breakpoints_checked(self : IDWriteTextAnalyzer, analysis_source : UInt64, text_position : UInt32, text_length : UInt32, analysis_sink : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.analyze_line_breakpoints(analysis_source, text_position, text_length, analysis_sink))
+}
+
+// skipped IDWriteTextAnalyzer::GetGlyphs (vtable[7]): 17 params (>12)
+
+// skipped IDWriteTextAnalyzer::GetGlyphPlacements (vtable[8]): 18 params (>12)
+
+// skipped IDWriteTextAnalyzer::GetGdiCompatibleGlyphPlacements (vtable[9]): 21 params (>12)
+
+///|
+pub extend IDWriteTextAnalyzer with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IDWriteTextFormat` = `{9c906818-31d7-4fd3-a151-7c5e225db55a}`.
@@ -7593,10 +10407,10 @@ pub fn IDWriteTextFormat::get_trimming(self : IDWriteTextFormat, trimming_option
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextFormat::GetTrimming`.
 pub fn IDWriteTextFormat::get_trimming_checked(self : IDWriteTextFormat, trimming_options : UInt64) -> IDWriteInlineObject raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_trimming(trimming_options, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteInlineObject::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_trimming(trimming_options, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteInlineObject::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -7610,14 +10424,14 @@ pub fn IDWriteTextFormat::get_line_spacing(self : IDWriteTextFormat, line_spacin
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextFormat::GetLineSpacing`.
 pub fn IDWriteTextFormat::get_line_spacing_checked(self : IDWriteTextFormat) -> (Int32, Float, Float) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  let w_out_1 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  let w_out_2 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_2)
-  @Win32Runtime.check_hresult(self.get_line_spacing(@Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1), @Win32Runtime.fixed_bytes_ptr(w_out_2)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0), @Win32Runtime.read_f32_le_fixed(w_out_1, 0), @Win32Runtime.read_f32_le_fixed(w_out_2, 0))
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  let w_out_1 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_1)
+  let w_out_2 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_2)
+  @Win32Runtime.check_hresult(self.get_line_spacing(w_out_0, w_out_1, w_out_2))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0), @Win32Runtime.com_out_slot_read_f32(w_out_1), @Win32Runtime.com_out_slot_read_f32(w_out_2))
 }
 
 ///|
@@ -7631,10 +10445,10 @@ pub fn IDWriteTextFormat::get_font_collection(self : IDWriteTextFormat, font_col
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextFormat::GetFontCollection`.
 pub fn IDWriteTextFormat::get_font_collection_checked(self : IDWriteTextFormat) -> IDWriteFontCollection raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_font_collection(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_font_collection(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -8007,10 +10821,10 @@ pub fn IDWriteTextLayout::get_trimming(self : IDWriteTextLayout, trimming_option
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout::GetTrimming`.
 pub fn IDWriteTextLayout::get_trimming_checked(self : IDWriteTextLayout, trimming_options : UInt64) -> IDWriteInlineObject raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_trimming(trimming_options, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteInlineObject::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_trimming(trimming_options, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteInlineObject::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -8022,14 +10836,14 @@ pub fn IDWriteTextLayout::get_line_spacing(self : IDWriteTextLayout, line_spacin
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout::GetLineSpacing`.
 pub fn IDWriteTextLayout::get_line_spacing_checked(self : IDWriteTextLayout) -> (Int32, Float, Float) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  let w_out_1 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  let w_out_2 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_2)
-  @Win32Runtime.check_hresult(self.get_line_spacing(@Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1), @Win32Runtime.fixed_bytes_ptr(w_out_2)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0), @Win32Runtime.read_f32_le_fixed(w_out_1, 0), @Win32Runtime.read_f32_le_fixed(w_out_2, 0))
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  let w_out_1 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_1)
+  let w_out_2 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_2)
+  @Win32Runtime.check_hresult(self.get_line_spacing(w_out_0, w_out_1, w_out_2))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0), @Win32Runtime.com_out_slot_read_f32(w_out_1), @Win32Runtime.com_out_slot_read_f32(w_out_2))
 }
 
 ///|
@@ -8043,10 +10857,10 @@ pub fn IDWriteTextLayout::get_font_collection(self : IDWriteTextLayout, font_col
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout::GetFontCollection`.
 pub fn IDWriteTextLayout::get_font_collection_checked(self : IDWriteTextLayout) -> IDWriteFontCollection raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_font_collection(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_font_collection(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -8318,8 +11132,9 @@ pub fn IDWriteTextLayout::set_typography(self : IDWriteTextLayout, typography : 
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout::SetTypography`.
-pub fn IDWriteTextLayout::set_typography_checked(self : IDWriteTextLayout, typography : UInt64, text_range : DWRITE_TEXT_RANGE) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(self.set_typography(typography, text_range.to_bytes()))
+pub fn IDWriteTextLayout::set_typography_checked(self : IDWriteTextLayout, typography : IDWriteTypography, text_range : DWRITE_TEXT_RANGE) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(typography.as_com_ptr())
+  @Win32Runtime.check_hresult(self.set_typography(typography.raw_ptr(), text_range.to_bytes()))
 }
 
 ///|
@@ -8366,12 +11181,12 @@ pub fn IDWriteTextLayout::get_font_collection_v44(self : IDWriteTextLayout, curr
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout::GetFontCollection`.
 pub fn IDWriteTextLayout::get_font_collection_v44_checked(self : IDWriteTextLayout, current_position : UInt32) -> (IDWriteFontCollection, DWRITE_TEXT_RANGE) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
   let w_out_1 = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_font_collection_v44(current_position, @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  (match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }, DWRITE_TEXT_RANGE::from_fixed(w_out_1))
+  @Win32Runtime.check_hresult(self.get_font_collection_v44(current_position, w_out_0, @Win32Runtime.fixed_bytes_ptr(w_out_1)))
+  (match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }, DWRITE_TEXT_RANGE::from_fixed(w_out_1))
 }
 
 ///|
@@ -8385,12 +11200,12 @@ pub fn IDWriteTextLayout::get_font_family_name_length_v45(self : IDWriteTextLayo
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout::GetFontFamilyNameLength`.
 pub fn IDWriteTextLayout::get_font_family_name_length_v45_checked(self : IDWriteTextLayout, current_position : UInt32) -> (UInt32, DWRITE_TEXT_RANGE) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
   let w_out_1 = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_font_family_name_length_v45(current_position, @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  (@Win32Runtime.read_u32_le_fixed(w_out_0, 0), DWRITE_TEXT_RANGE::from_fixed(w_out_1))
+  @Win32Runtime.check_hresult(self.get_font_family_name_length_v45(current_position, w_out_0, @Win32Runtime.fixed_bytes_ptr(w_out_1)))
+  (@Win32Runtime.com_out_slot_read_u32(w_out_0), DWRITE_TEXT_RANGE::from_fixed(w_out_1))
 }
 
 ///|
@@ -8421,12 +11236,12 @@ pub fn IDWriteTextLayout::get_font_weight_v47(self : IDWriteTextLayout, current_
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout::GetFontWeight`.
 pub fn IDWriteTextLayout::get_font_weight_v47_checked(self : IDWriteTextLayout, current_position : UInt32) -> (Int32, DWRITE_TEXT_RANGE) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
   let w_out_1 = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_font_weight_v47(current_position, @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0), DWRITE_TEXT_RANGE::from_fixed(w_out_1))
+  @Win32Runtime.check_hresult(self.get_font_weight_v47(current_position, w_out_0, @Win32Runtime.fixed_bytes_ptr(w_out_1)))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0), DWRITE_TEXT_RANGE::from_fixed(w_out_1))
 }
 
 ///|
@@ -8440,12 +11255,12 @@ pub fn IDWriteTextLayout::get_font_style_v48(self : IDWriteTextLayout, current_p
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout::GetFontStyle`.
 pub fn IDWriteTextLayout::get_font_style_v48_checked(self : IDWriteTextLayout, current_position : UInt32) -> (Int32, DWRITE_TEXT_RANGE) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
   let w_out_1 = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_font_style_v48(current_position, @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0), DWRITE_TEXT_RANGE::from_fixed(w_out_1))
+  @Win32Runtime.check_hresult(self.get_font_style_v48(current_position, w_out_0, @Win32Runtime.fixed_bytes_ptr(w_out_1)))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0), DWRITE_TEXT_RANGE::from_fixed(w_out_1))
 }
 
 ///|
@@ -8459,12 +11274,12 @@ pub fn IDWriteTextLayout::get_font_stretch_v49(self : IDWriteTextLayout, current
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout::GetFontStretch`.
 pub fn IDWriteTextLayout::get_font_stretch_v49_checked(self : IDWriteTextLayout, current_position : UInt32) -> (Int32, DWRITE_TEXT_RANGE) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
   let w_out_1 = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_font_stretch_v49(current_position, @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0), DWRITE_TEXT_RANGE::from_fixed(w_out_1))
+  @Win32Runtime.check_hresult(self.get_font_stretch_v49(current_position, w_out_0, @Win32Runtime.fixed_bytes_ptr(w_out_1)))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0), DWRITE_TEXT_RANGE::from_fixed(w_out_1))
 }
 
 ///|
@@ -8478,12 +11293,12 @@ pub fn IDWriteTextLayout::get_font_size_v50(self : IDWriteTextLayout, current_po
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout::GetFontSize`.
 pub fn IDWriteTextLayout::get_font_size_v50_checked(self : IDWriteTextLayout, current_position : UInt32) -> (Float, DWRITE_TEXT_RANGE) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
   let w_out_1 = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_font_size_v50(current_position, @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  (@Win32Runtime.read_f32_le_fixed(w_out_0, 0), DWRITE_TEXT_RANGE::from_fixed(w_out_1))
+  @Win32Runtime.check_hresult(self.get_font_size_v50(current_position, w_out_0, @Win32Runtime.fixed_bytes_ptr(w_out_1)))
+  (@Win32Runtime.com_out_slot_read_f32(w_out_0), DWRITE_TEXT_RANGE::from_fixed(w_out_1))
 }
 
 ///|
@@ -8497,12 +11312,12 @@ pub fn IDWriteTextLayout::get_underline(self : IDWriteTextLayout, current_positi
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout::GetUnderline`.
 pub fn IDWriteTextLayout::get_underline_checked(self : IDWriteTextLayout, current_position : UInt32) -> (Bool, DWRITE_TEXT_RANGE) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
   let w_out_1 = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_underline(current_position, @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  ((@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0), DWRITE_TEXT_RANGE::from_fixed(w_out_1))
+  @Win32Runtime.check_hresult(self.get_underline(current_position, w_out_0, @Win32Runtime.fixed_bytes_ptr(w_out_1)))
+  ((@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0), DWRITE_TEXT_RANGE::from_fixed(w_out_1))
 }
 
 ///|
@@ -8516,12 +11331,12 @@ pub fn IDWriteTextLayout::get_strikethrough(self : IDWriteTextLayout, current_po
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout::GetStrikethrough`.
 pub fn IDWriteTextLayout::get_strikethrough_checked(self : IDWriteTextLayout, current_position : UInt32) -> (Bool, DWRITE_TEXT_RANGE) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
   let w_out_1 = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_strikethrough(current_position, @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  ((@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0), DWRITE_TEXT_RANGE::from_fixed(w_out_1))
+  @Win32Runtime.check_hresult(self.get_strikethrough(current_position, w_out_0, @Win32Runtime.fixed_bytes_ptr(w_out_1)))
+  ((@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0), DWRITE_TEXT_RANGE::from_fixed(w_out_1))
 }
 
 ///|
@@ -8535,12 +11350,12 @@ pub fn IDWriteTextLayout::get_drawing_effect(self : IDWriteTextLayout, current_p
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout::GetDrawingEffect`.
 pub fn IDWriteTextLayout::get_drawing_effect_checked(self : IDWriteTextLayout, current_position : UInt32) -> (@Win32Runtime.ComPtr, DWRITE_TEXT_RANGE) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
   let w_out_1 = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_drawing_effect(current_position, @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  (match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }, DWRITE_TEXT_RANGE::from_fixed(w_out_1))
+  @Win32Runtime.check_hresult(self.get_drawing_effect(current_position, w_out_0, @Win32Runtime.fixed_bytes_ptr(w_out_1)))
+  (match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }, DWRITE_TEXT_RANGE::from_fixed(w_out_1))
 }
 
 ///|
@@ -8554,12 +11369,12 @@ pub fn IDWriteTextLayout::get_inline_object(self : IDWriteTextLayout, current_po
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout::GetInlineObject`.
 pub fn IDWriteTextLayout::get_inline_object_checked(self : IDWriteTextLayout, current_position : UInt32) -> (IDWriteInlineObject, DWRITE_TEXT_RANGE) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
   let w_out_1 = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_inline_object(current_position, @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  (match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteInlineObject::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }, DWRITE_TEXT_RANGE::from_fixed(w_out_1))
+  @Win32Runtime.check_hresult(self.get_inline_object(current_position, w_out_0, @Win32Runtime.fixed_bytes_ptr(w_out_1)))
+  (match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteInlineObject::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }, DWRITE_TEXT_RANGE::from_fixed(w_out_1))
 }
 
 ///|
@@ -8572,13 +11387,13 @@ pub fn IDWriteTextLayout::get_typography(self : IDWriteTextLayout, current_posit
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout::GetTypography`.
-pub fn IDWriteTextLayout::get_typography_checked(self : IDWriteTextLayout, current_position : UInt32) -> (@Win32Runtime.ComPtr, DWRITE_TEXT_RANGE) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+pub fn IDWriteTextLayout::get_typography_checked(self : IDWriteTextLayout, current_position : UInt32) -> (IDWriteTypography, DWRITE_TEXT_RANGE) raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
   let w_out_1 = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_typography(current_position, @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  (match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }, DWRITE_TEXT_RANGE::from_fixed(w_out_1))
+  @Win32Runtime.check_hresult(self.get_typography(current_position, w_out_0, @Win32Runtime.fixed_bytes_ptr(w_out_1)))
+  (match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteTypography::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }, DWRITE_TEXT_RANGE::from_fixed(w_out_1))
 }
 
 ///|
@@ -8592,12 +11407,12 @@ pub fn IDWriteTextLayout::get_locale_name_length_v56(self : IDWriteTextLayout, c
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout::GetLocaleNameLength`.
 pub fn IDWriteTextLayout::get_locale_name_length_v56_checked(self : IDWriteTextLayout, current_position : UInt32) -> (UInt32, DWRITE_TEXT_RANGE) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
   let w_out_1 = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_locale_name_length_v56(current_position, @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  (@Win32Runtime.read_u32_le_fixed(w_out_0, 0), DWRITE_TEXT_RANGE::from_fixed(w_out_1))
+  @Win32Runtime.check_hresult(self.get_locale_name_length_v56(current_position, w_out_0, @Win32Runtime.fixed_bytes_ptr(w_out_1)))
+  (@Win32Runtime.com_out_slot_read_u32(w_out_0), DWRITE_TEXT_RANGE::from_fixed(w_out_1))
 }
 
 ///|
@@ -8643,10 +11458,10 @@ pub fn IDWriteTextLayout::get_line_metrics(self : IDWriteTextLayout, line_metric
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout::GetLineMetrics`.
 pub fn IDWriteTextLayout::get_line_metrics_checked(self : IDWriteTextLayout, max_line_count : UInt32, line_metrics? : UInt64 = 0UL) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_line_metrics(line_metrics, max_line_count, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_line_metrics(line_metrics, max_line_count, w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -8691,10 +11506,10 @@ pub fn IDWriteTextLayout::get_cluster_metrics(self : IDWriteTextLayout, cluster_
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout::GetClusterMetrics`.
 pub fn IDWriteTextLayout::get_cluster_metrics_checked(self : IDWriteTextLayout, max_cluster_count : UInt32, cluster_metrics? : UInt64 = 0UL) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_cluster_metrics(cluster_metrics, max_cluster_count, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_cluster_metrics(cluster_metrics, max_cluster_count, w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -8708,10 +11523,10 @@ pub fn IDWriteTextLayout::determine_min_width(self : IDWriteTextLayout, min_widt
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout::DetermineMinWidth`.
 pub fn IDWriteTextLayout::determine_min_width_checked(self : IDWriteTextLayout) -> Float raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.determine_min_width(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_f32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.determine_min_width(w_out_0))
+  @Win32Runtime.com_out_slot_read_f32(w_out_0)
 }
 
 ///|
@@ -8725,14 +11540,14 @@ pub fn IDWriteTextLayout::hit_test_point(self : IDWriteTextLayout, point_x : Flo
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout::HitTestPoint`.
 pub fn IDWriteTextLayout::hit_test_point_checked(self : IDWriteTextLayout, point_x : Float, point_y : Float) -> (Bool, Bool, DWRITE_HIT_TEST_METRICS) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  let w_out_1 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_1)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  let w_out_1 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_1)
   let w_out_2 = FixedArray::make(36, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(w_out_2)
-  @Win32Runtime.check_hresult(self.hit_test_point(point_x, point_y, @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1), @Win32Runtime.fixed_bytes_ptr(w_out_2)))
-  ((@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0), (@Win32Runtime.read_i32_le_fixed(w_out_1, 0) != 0), DWRITE_HIT_TEST_METRICS::from_fixed(w_out_2))
+  @Win32Runtime.check_hresult(self.hit_test_point(point_x, point_y, w_out_0, w_out_1, @Win32Runtime.fixed_bytes_ptr(w_out_2)))
+  ((@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0), (@Win32Runtime.com_out_slot_read_i32(w_out_1) != 0), DWRITE_HIT_TEST_METRICS::from_fixed(w_out_2))
 }
 
 ///|
@@ -8746,14 +11561,14 @@ pub fn IDWriteTextLayout::hit_test_text_position(self : IDWriteTextLayout, text_
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout::HitTestTextPosition`.
 pub fn IDWriteTextLayout::hit_test_text_position_checked(self : IDWriteTextLayout, text_position : UInt32, is_trailing_hit : Bool) -> (Float, Float, DWRITE_HIT_TEST_METRICS) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  let w_out_1 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_1)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  let w_out_1 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_1)
   let w_out_2 = FixedArray::make(36, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(w_out_2)
-  @Win32Runtime.check_hresult(self.hit_test_text_position(text_position, if is_trailing_hit { 1 } else { 0 }, @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1), @Win32Runtime.fixed_bytes_ptr(w_out_2)))
-  (@Win32Runtime.read_f32_le_fixed(w_out_0, 0), @Win32Runtime.read_f32_le_fixed(w_out_1, 0), DWRITE_HIT_TEST_METRICS::from_fixed(w_out_2))
+  @Win32Runtime.check_hresult(self.hit_test_text_position(text_position, if is_trailing_hit { 1 } else { 0 }, w_out_0, w_out_1, @Win32Runtime.fixed_bytes_ptr(w_out_2)))
+  (@Win32Runtime.com_out_slot_read_f32(w_out_0), @Win32Runtime.com_out_slot_read_f32(w_out_1), DWRITE_HIT_TEST_METRICS::from_fixed(w_out_2))
 }
 
 ///|
@@ -8767,10 +11582,10 @@ pub fn IDWriteTextLayout::hit_test_text_range(self : IDWriteTextLayout, text_pos
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout::HitTestTextRange`.
 pub fn IDWriteTextLayout::hit_test_text_range_checked(self : IDWriteTextLayout, text_position : UInt32, text_length : UInt32, origin_x : Float, origin_y : Float, max_hit_test_metrics_count : UInt32, hit_test_metrics? : UInt64 = 0UL) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.hit_test_text_range(text_position, text_length, origin_x, origin_y, hit_test_metrics, max_hit_test_metrics_count, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.hit_test_text_range(text_position, text_length, origin_x, origin_y, hit_test_metrics, max_hit_test_metrics_count, w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -9067,10 +11882,10 @@ pub fn IDWriteTextLayout1::get_trimming(self : IDWriteTextLayout1, trimming_opti
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout1::GetTrimming`.
 pub fn IDWriteTextLayout1::get_trimming_checked(self : IDWriteTextLayout1, trimming_options : UInt64) -> IDWriteInlineObject raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_trimming(trimming_options, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteInlineObject::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_trimming(trimming_options, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteInlineObject::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -9082,14 +11897,14 @@ pub fn IDWriteTextLayout1::get_line_spacing(self : IDWriteTextLayout1, line_spac
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout1::GetLineSpacing`.
 pub fn IDWriteTextLayout1::get_line_spacing_checked(self : IDWriteTextLayout1) -> (Int32, Float, Float) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  let w_out_1 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  let w_out_2 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_2)
-  @Win32Runtime.check_hresult(self.get_line_spacing(@Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1), @Win32Runtime.fixed_bytes_ptr(w_out_2)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0), @Win32Runtime.read_f32_le_fixed(w_out_1, 0), @Win32Runtime.read_f32_le_fixed(w_out_2, 0))
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  let w_out_1 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_1)
+  let w_out_2 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_2)
+  @Win32Runtime.check_hresult(self.get_line_spacing(w_out_0, w_out_1, w_out_2))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0), @Win32Runtime.com_out_slot_read_f32(w_out_1), @Win32Runtime.com_out_slot_read_f32(w_out_2))
 }
 
 ///|
@@ -9101,10 +11916,10 @@ pub fn IDWriteTextLayout1::get_font_collection(self : IDWriteTextLayout1, font_c
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout1::GetFontCollection`.
 pub fn IDWriteTextLayout1::get_font_collection_checked(self : IDWriteTextLayout1) -> IDWriteFontCollection raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_font_collection(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_font_collection(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -9334,8 +12149,9 @@ pub fn IDWriteTextLayout1::set_typography(self : IDWriteTextLayout1, typography 
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout1::SetTypography`.
-pub fn IDWriteTextLayout1::set_typography_checked(self : IDWriteTextLayout1, typography : UInt64, text_range : DWRITE_TEXT_RANGE) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(self.set_typography(typography, text_range.to_bytes()))
+pub fn IDWriteTextLayout1::set_typography_checked(self : IDWriteTextLayout1, typography : IDWriteTypography, text_range : DWRITE_TEXT_RANGE) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(typography.as_com_ptr())
+  @Win32Runtime.check_hresult(self.set_typography(typography.raw_ptr(), text_range.to_bytes()))
 }
 
 ///|
@@ -9374,12 +12190,12 @@ pub fn IDWriteTextLayout1::get_font_collection_v44(self : IDWriteTextLayout1, cu
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout1::GetFontCollection`.
 pub fn IDWriteTextLayout1::get_font_collection_v44_checked(self : IDWriteTextLayout1, current_position : UInt32) -> (IDWriteFontCollection, DWRITE_TEXT_RANGE) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
   let w_out_1 = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_font_collection_v44(current_position, @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  (match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }, DWRITE_TEXT_RANGE::from_fixed(w_out_1))
+  @Win32Runtime.check_hresult(self.get_font_collection_v44(current_position, w_out_0, @Win32Runtime.fixed_bytes_ptr(w_out_1)))
+  (match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteFontCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }, DWRITE_TEXT_RANGE::from_fixed(w_out_1))
 }
 
 ///|
@@ -9391,12 +12207,12 @@ pub fn IDWriteTextLayout1::get_font_family_name_length_v45(self : IDWriteTextLay
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout1::GetFontFamilyNameLength`.
 pub fn IDWriteTextLayout1::get_font_family_name_length_v45_checked(self : IDWriteTextLayout1, current_position : UInt32) -> (UInt32, DWRITE_TEXT_RANGE) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
   let w_out_1 = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_font_family_name_length_v45(current_position, @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  (@Win32Runtime.read_u32_le_fixed(w_out_0, 0), DWRITE_TEXT_RANGE::from_fixed(w_out_1))
+  @Win32Runtime.check_hresult(self.get_font_family_name_length_v45(current_position, w_out_0, @Win32Runtime.fixed_bytes_ptr(w_out_1)))
+  (@Win32Runtime.com_out_slot_read_u32(w_out_0), DWRITE_TEXT_RANGE::from_fixed(w_out_1))
 }
 
 ///|
@@ -9423,12 +12239,12 @@ pub fn IDWriteTextLayout1::get_font_weight_v47(self : IDWriteTextLayout1, curren
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout1::GetFontWeight`.
 pub fn IDWriteTextLayout1::get_font_weight_v47_checked(self : IDWriteTextLayout1, current_position : UInt32) -> (Int32, DWRITE_TEXT_RANGE) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
   let w_out_1 = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_font_weight_v47(current_position, @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0), DWRITE_TEXT_RANGE::from_fixed(w_out_1))
+  @Win32Runtime.check_hresult(self.get_font_weight_v47(current_position, w_out_0, @Win32Runtime.fixed_bytes_ptr(w_out_1)))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0), DWRITE_TEXT_RANGE::from_fixed(w_out_1))
 }
 
 ///|
@@ -9440,12 +12256,12 @@ pub fn IDWriteTextLayout1::get_font_style_v48(self : IDWriteTextLayout1, current
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout1::GetFontStyle`.
 pub fn IDWriteTextLayout1::get_font_style_v48_checked(self : IDWriteTextLayout1, current_position : UInt32) -> (Int32, DWRITE_TEXT_RANGE) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
   let w_out_1 = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_font_style_v48(current_position, @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0), DWRITE_TEXT_RANGE::from_fixed(w_out_1))
+  @Win32Runtime.check_hresult(self.get_font_style_v48(current_position, w_out_0, @Win32Runtime.fixed_bytes_ptr(w_out_1)))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0), DWRITE_TEXT_RANGE::from_fixed(w_out_1))
 }
 
 ///|
@@ -9457,12 +12273,12 @@ pub fn IDWriteTextLayout1::get_font_stretch_v49(self : IDWriteTextLayout1, curre
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout1::GetFontStretch`.
 pub fn IDWriteTextLayout1::get_font_stretch_v49_checked(self : IDWriteTextLayout1, current_position : UInt32) -> (Int32, DWRITE_TEXT_RANGE) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
   let w_out_1 = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_font_stretch_v49(current_position, @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0), DWRITE_TEXT_RANGE::from_fixed(w_out_1))
+  @Win32Runtime.check_hresult(self.get_font_stretch_v49(current_position, w_out_0, @Win32Runtime.fixed_bytes_ptr(w_out_1)))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0), DWRITE_TEXT_RANGE::from_fixed(w_out_1))
 }
 
 ///|
@@ -9474,12 +12290,12 @@ pub fn IDWriteTextLayout1::get_font_size_v50(self : IDWriteTextLayout1, current_
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout1::GetFontSize`.
 pub fn IDWriteTextLayout1::get_font_size_v50_checked(self : IDWriteTextLayout1, current_position : UInt32) -> (Float, DWRITE_TEXT_RANGE) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
   let w_out_1 = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_font_size_v50(current_position, @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  (@Win32Runtime.read_f32_le_fixed(w_out_0, 0), DWRITE_TEXT_RANGE::from_fixed(w_out_1))
+  @Win32Runtime.check_hresult(self.get_font_size_v50(current_position, w_out_0, @Win32Runtime.fixed_bytes_ptr(w_out_1)))
+  (@Win32Runtime.com_out_slot_read_f32(w_out_0), DWRITE_TEXT_RANGE::from_fixed(w_out_1))
 }
 
 ///|
@@ -9491,12 +12307,12 @@ pub fn IDWriteTextLayout1::get_underline(self : IDWriteTextLayout1, current_posi
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout1::GetUnderline`.
 pub fn IDWriteTextLayout1::get_underline_checked(self : IDWriteTextLayout1, current_position : UInt32) -> (Bool, DWRITE_TEXT_RANGE) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
   let w_out_1 = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_underline(current_position, @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  ((@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0), DWRITE_TEXT_RANGE::from_fixed(w_out_1))
+  @Win32Runtime.check_hresult(self.get_underline(current_position, w_out_0, @Win32Runtime.fixed_bytes_ptr(w_out_1)))
+  ((@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0), DWRITE_TEXT_RANGE::from_fixed(w_out_1))
 }
 
 ///|
@@ -9508,12 +12324,12 @@ pub fn IDWriteTextLayout1::get_strikethrough(self : IDWriteTextLayout1, current_
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout1::GetStrikethrough`.
 pub fn IDWriteTextLayout1::get_strikethrough_checked(self : IDWriteTextLayout1, current_position : UInt32) -> (Bool, DWRITE_TEXT_RANGE) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
   let w_out_1 = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_strikethrough(current_position, @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  ((@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0), DWRITE_TEXT_RANGE::from_fixed(w_out_1))
+  @Win32Runtime.check_hresult(self.get_strikethrough(current_position, w_out_0, @Win32Runtime.fixed_bytes_ptr(w_out_1)))
+  ((@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0), DWRITE_TEXT_RANGE::from_fixed(w_out_1))
 }
 
 ///|
@@ -9525,12 +12341,12 @@ pub fn IDWriteTextLayout1::get_drawing_effect(self : IDWriteTextLayout1, current
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout1::GetDrawingEffect`.
 pub fn IDWriteTextLayout1::get_drawing_effect_checked(self : IDWriteTextLayout1, current_position : UInt32) -> (@Win32Runtime.ComPtr, DWRITE_TEXT_RANGE) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
   let w_out_1 = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_drawing_effect(current_position, @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  (match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }, DWRITE_TEXT_RANGE::from_fixed(w_out_1))
+  @Win32Runtime.check_hresult(self.get_drawing_effect(current_position, w_out_0, @Win32Runtime.fixed_bytes_ptr(w_out_1)))
+  (match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }, DWRITE_TEXT_RANGE::from_fixed(w_out_1))
 }
 
 ///|
@@ -9542,12 +12358,12 @@ pub fn IDWriteTextLayout1::get_inline_object(self : IDWriteTextLayout1, current_
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout1::GetInlineObject`.
 pub fn IDWriteTextLayout1::get_inline_object_checked(self : IDWriteTextLayout1, current_position : UInt32) -> (IDWriteInlineObject, DWRITE_TEXT_RANGE) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
   let w_out_1 = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_inline_object(current_position, @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  (match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDWriteInlineObject::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }, DWRITE_TEXT_RANGE::from_fixed(w_out_1))
+  @Win32Runtime.check_hresult(self.get_inline_object(current_position, w_out_0, @Win32Runtime.fixed_bytes_ptr(w_out_1)))
+  (match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteInlineObject::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }, DWRITE_TEXT_RANGE::from_fixed(w_out_1))
 }
 
 ///|
@@ -9558,13 +12374,13 @@ pub fn IDWriteTextLayout1::get_typography(self : IDWriteTextLayout1, current_pos
 
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout1::GetTypography`.
-pub fn IDWriteTextLayout1::get_typography_checked(self : IDWriteTextLayout1, current_position : UInt32) -> (@Win32Runtime.ComPtr, DWRITE_TEXT_RANGE) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+pub fn IDWriteTextLayout1::get_typography_checked(self : IDWriteTextLayout1, current_position : UInt32) -> (IDWriteTypography, DWRITE_TEXT_RANGE) raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
   let w_out_1 = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_typography(current_position, @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  (match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }, DWRITE_TEXT_RANGE::from_fixed(w_out_1))
+  @Win32Runtime.check_hresult(self.get_typography(current_position, w_out_0, @Win32Runtime.fixed_bytes_ptr(w_out_1)))
+  (match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IDWriteTypography::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }, DWRITE_TEXT_RANGE::from_fixed(w_out_1))
 }
 
 ///|
@@ -9576,12 +12392,12 @@ pub fn IDWriteTextLayout1::get_locale_name_length_v56(self : IDWriteTextLayout1,
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout1::GetLocaleNameLength`.
 pub fn IDWriteTextLayout1::get_locale_name_length_v56_checked(self : IDWriteTextLayout1, current_position : UInt32) -> (UInt32, DWRITE_TEXT_RANGE) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
   let w_out_1 = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_locale_name_length_v56(current_position, @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  (@Win32Runtime.read_u32_le_fixed(w_out_0, 0), DWRITE_TEXT_RANGE::from_fixed(w_out_1))
+  @Win32Runtime.check_hresult(self.get_locale_name_length_v56(current_position, w_out_0, @Win32Runtime.fixed_bytes_ptr(w_out_1)))
+  (@Win32Runtime.com_out_slot_read_u32(w_out_0), DWRITE_TEXT_RANGE::from_fixed(w_out_1))
 }
 
 ///|
@@ -9621,10 +12437,10 @@ pub fn IDWriteTextLayout1::get_line_metrics(self : IDWriteTextLayout1, line_metr
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout1::GetLineMetrics`.
 pub fn IDWriteTextLayout1::get_line_metrics_checked(self : IDWriteTextLayout1, max_line_count : UInt32, line_metrics? : UInt64 = 0UL) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_line_metrics(line_metrics, max_line_count, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_line_metrics(line_metrics, max_line_count, w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -9663,10 +12479,10 @@ pub fn IDWriteTextLayout1::get_cluster_metrics(self : IDWriteTextLayout1, cluste
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout1::GetClusterMetrics`.
 pub fn IDWriteTextLayout1::get_cluster_metrics_checked(self : IDWriteTextLayout1, max_cluster_count : UInt32, cluster_metrics? : UInt64 = 0UL) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_cluster_metrics(cluster_metrics, max_cluster_count, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_cluster_metrics(cluster_metrics, max_cluster_count, w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -9678,10 +12494,10 @@ pub fn IDWriteTextLayout1::determine_min_width(self : IDWriteTextLayout1, min_wi
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout1::DetermineMinWidth`.
 pub fn IDWriteTextLayout1::determine_min_width_checked(self : IDWriteTextLayout1) -> Float raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.determine_min_width(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_f32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.determine_min_width(w_out_0))
+  @Win32Runtime.com_out_slot_read_f32(w_out_0)
 }
 
 ///|
@@ -9693,14 +12509,14 @@ pub fn IDWriteTextLayout1::hit_test_point(self : IDWriteTextLayout1, point_x : F
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout1::HitTestPoint`.
 pub fn IDWriteTextLayout1::hit_test_point_checked(self : IDWriteTextLayout1, point_x : Float, point_y : Float) -> (Bool, Bool, DWRITE_HIT_TEST_METRICS) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  let w_out_1 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_1)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  let w_out_1 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_1)
   let w_out_2 = FixedArray::make(36, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(w_out_2)
-  @Win32Runtime.check_hresult(self.hit_test_point(point_x, point_y, @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1), @Win32Runtime.fixed_bytes_ptr(w_out_2)))
-  ((@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0), (@Win32Runtime.read_i32_le_fixed(w_out_1, 0) != 0), DWRITE_HIT_TEST_METRICS::from_fixed(w_out_2))
+  @Win32Runtime.check_hresult(self.hit_test_point(point_x, point_y, w_out_0, w_out_1, @Win32Runtime.fixed_bytes_ptr(w_out_2)))
+  ((@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0), (@Win32Runtime.com_out_slot_read_i32(w_out_1) != 0), DWRITE_HIT_TEST_METRICS::from_fixed(w_out_2))
 }
 
 ///|
@@ -9712,14 +12528,14 @@ pub fn IDWriteTextLayout1::hit_test_text_position(self : IDWriteTextLayout1, tex
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout1::HitTestTextPosition`.
 pub fn IDWriteTextLayout1::hit_test_text_position_checked(self : IDWriteTextLayout1, text_position : UInt32, is_trailing_hit : Bool) -> (Float, Float, DWRITE_HIT_TEST_METRICS) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  let w_out_1 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_1)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  let w_out_1 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_1)
   let w_out_2 = FixedArray::make(36, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(w_out_2)
-  @Win32Runtime.check_hresult(self.hit_test_text_position(text_position, if is_trailing_hit { 1 } else { 0 }, @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1), @Win32Runtime.fixed_bytes_ptr(w_out_2)))
-  (@Win32Runtime.read_f32_le_fixed(w_out_0, 0), @Win32Runtime.read_f32_le_fixed(w_out_1, 0), DWRITE_HIT_TEST_METRICS::from_fixed(w_out_2))
+  @Win32Runtime.check_hresult(self.hit_test_text_position(text_position, if is_trailing_hit { 1 } else { 0 }, w_out_0, w_out_1, @Win32Runtime.fixed_bytes_ptr(w_out_2)))
+  (@Win32Runtime.com_out_slot_read_f32(w_out_0), @Win32Runtime.com_out_slot_read_f32(w_out_1), DWRITE_HIT_TEST_METRICS::from_fixed(w_out_2))
 }
 
 ///|
@@ -9731,10 +12547,10 @@ pub fn IDWriteTextLayout1::hit_test_text_range(self : IDWriteTextLayout1, text_p
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout1::HitTestTextRange`.
 pub fn IDWriteTextLayout1::hit_test_text_range_checked(self : IDWriteTextLayout1, text_position : UInt32, text_length : UInt32, origin_x : Float, origin_y : Float, max_hit_test_metrics_count : UInt32, hit_test_metrics? : UInt64 = 0UL) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.hit_test_text_range(text_position, text_length, origin_x, origin_y, hit_test_metrics, max_hit_test_metrics_count, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.hit_test_text_range(text_position, text_length, origin_x, origin_y, hit_test_metrics, max_hit_test_metrics_count, w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -9763,12 +12579,12 @@ pub fn IDWriteTextLayout1::get_pair_kerning(self : IDWriteTextLayout1, current_p
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout1::GetPairKerning`.
 pub fn IDWriteTextLayout1::get_pair_kerning_checked(self : IDWriteTextLayout1, current_position : UInt32) -> (Bool, DWRITE_TEXT_RANGE) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
   let w_out_1 = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_pair_kerning(current_position, @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  ((@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0), DWRITE_TEXT_RANGE::from_fixed(w_out_1))
+  @Win32Runtime.check_hresult(self.get_pair_kerning(current_position, w_out_0, @Win32Runtime.fixed_bytes_ptr(w_out_1)))
+  ((@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0), DWRITE_TEXT_RANGE::from_fixed(w_out_1))
 }
 
 ///|
@@ -9797,16 +12613,16 @@ pub fn IDWriteTextLayout1::get_character_spacing(self : IDWriteTextLayout1, curr
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextLayout1::GetCharacterSpacing`.
 pub fn IDWriteTextLayout1::get_character_spacing_checked(self : IDWriteTextLayout1, current_position : UInt32) -> (Float, Float, Float, DWRITE_TEXT_RANGE) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  let w_out_1 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  let w_out_2 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_2)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  let w_out_1 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_1)
+  let w_out_2 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_2)
   let w_out_3 = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(w_out_3)
-  @Win32Runtime.check_hresult(self.get_character_spacing(current_position, @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1), @Win32Runtime.fixed_bytes_ptr(w_out_2), @Win32Runtime.fixed_bytes_ptr(w_out_3)))
-  (@Win32Runtime.read_f32_le_fixed(w_out_0, 0), @Win32Runtime.read_f32_le_fixed(w_out_1, 0), @Win32Runtime.read_f32_le_fixed(w_out_2, 0), DWRITE_TEXT_RANGE::from_fixed(w_out_3))
+  @Win32Runtime.check_hresult(self.get_character_spacing(current_position, w_out_0, w_out_1, w_out_2, @Win32Runtime.fixed_bytes_ptr(w_out_3)))
+  (@Win32Runtime.com_out_slot_read_f32(w_out_0), @Win32Runtime.com_out_slot_read_f32(w_out_1), @Win32Runtime.com_out_slot_read_f32(w_out_2), DWRITE_TEXT_RANGE::from_fixed(w_out_3))
 }
 
 ///|
@@ -9970,10 +12786,10 @@ pub fn IDWriteTextRenderer::is_pixel_snapping_disabled(self : IDWriteTextRendere
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextRenderer::IsPixelSnappingDisabled`.
 pub fn IDWriteTextRenderer::is_pixel_snapping_disabled_checked(self : IDWriteTextRenderer, client_drawing_context : UInt64) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.is_pixel_snapping_disabled(client_drawing_context, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.is_pixel_snapping_disabled(client_drawing_context, w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -9997,10 +12813,10 @@ pub fn IDWriteTextRenderer::get_pixels_per_dip(self : IDWriteTextRenderer, clien
 ///|
 /// Checked `HRESULT` wrapper for `IDWriteTextRenderer::GetPixelsPerDip`.
 pub fn IDWriteTextRenderer::get_pixels_per_dip_checked(self : IDWriteTextRenderer, client_drawing_context : UInt64) -> Float raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_pixels_per_dip(client_drawing_context, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_f32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_pixels_per_dip(client_drawing_context, w_out_0))
+  @Win32Runtime.com_out_slot_read_f32(w_out_0)
 }
 
 ///|
@@ -10062,6 +12878,189 @@ pub fn IDWriteTextRenderer::draw_inline_object_checked(self : IDWriteTextRendere
 
 ///|
 pub extend IDWriteTextRenderer with @Win32Runtime.AsComPtr::{tap}
+
+///|
+/// `IID_IDWriteTypography` = `{55f1112b-1dc2-4b3c-9541-f46894ed85b6}`.
+pub fn iid_id_write_typography() -> @Win32Runtime.Guid {
+  @Win32Runtime.Guid::new(
+    0x55F1112BU,
+    0x1DC2,
+    0x4B3C,
+    b'\x95',
+    b'\x41',
+    b'\xF4',
+    b'\x68',
+    b'\x94',
+    b'\xED',
+    b'\x85',
+    b'\xB6',
+  )
+}
+
+///|
+/// COM interface `IDWriteTypography` (inherits `IUnknown`).
+/// Represents a font typography setting.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nn-dwrite-idwritetypography>
+pub struct IDWriteTypography(@Win32Runtime.ComPtr)
+
+///|
+/// Adopt an owned `ComPtr` that already is a `IDWriteTypography` (no QueryInterface).
+pub fn IDWriteTypography::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDWriteTypography {
+  IDWriteTypography(ptr)
+}
+
+///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
+pub fn IDWriteTypography::from_raw(raw : UInt64) -> IDWriteTypography? {
+  match @Win32Runtime.ComPtr::from_raw(raw) {
+    Some(ptr) => Some(IDWriteTypography(ptr))
+    None => None
+  }
+}
+
+///|
+/// The underlying `ComPtr` (still owned by `self`).
+pub fn IDWriteTypography::as_com_ptr(self : IDWriteTypography) -> @Win32Runtime.ComPtr {
+  self.0
+}
+
+///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
+pub fn IDWriteTypography::raw_ptr(self : IDWriteTypography) -> UInt64 {
+  self.0.raw()
+}
+
+///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
+pub fn IDWriteTypography::release(self : IDWriteTypography) -> UInt32 {
+  self.0.release()
+}
+
+///|
+/// IID of `IDWriteTypography`.
+pub fn IDWriteTypography::iid() -> @Win32Runtime.Guid {
+  iid_id_write_typography()
+}
+
+///|
+/// `QueryInterface` `obj` for `IDWriteTypography`.
+pub fn IDWriteTypography::query(obj : @Win32Runtime.ComPtr) -> IDWriteTypography raise @Win32Runtime.Win32Failure {
+  IDWriteTypography(obj.query_interface(IDWriteTypography::iid()))
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IDWriteTypography with com_iid(_) {
+  IDWriteTypography::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IDWriteTypography with com_from_ptr(p) {
+  IDWriteTypography::from_com_ptr(p)
+}
+
+///|
+#deprecated("use IDWriteTypography::iid / IDWriteTypography::from_com_ptr")
+pub extend IDWriteTypography with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteTypography with iid() {
+  IDWriteTypography::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteTypography with from_com_ptr(p) {
+  IDWriteTypography::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteTypography with as_com_ptr(self) {
+  self.0
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDWriteTypography with as_com_ptr(self) {
+  self.0
+}
+
+///|
+/// `IUnknown::QueryInterface` for an arbitrary IID.
+pub fn IDWriteTypography::query_interface(self : IDWriteTypography, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  self.0.query_interface(iid)
+}
+
+///|
+/// Query this COM object for another typed COM interface `T`.
+pub fn[T : @Win32Runtime.ComInterface] IDWriteTypography::cast(self : IDWriteTypography) -> T raise @Win32Runtime.Win32Failure {
+  self.0.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteTypography::query_as(self : IDWriteTypography) -> T raise @Win32Runtime.Win32Failure {
+  self.0.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteTypography::cast_as(self : IDWriteTypography) -> T? {
+  try Some(self.0.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
+/// vtable[0]: `IDWriteTypography::QueryInterface`
+pub fn IDWriteTypography::query_interface_v0(self : IDWriteTypography, riid : UInt64, ppv_object : UInt64) -> Int32 {
+  self.0.call2(0, riid, ppv_object)
+}
+
+///|
+/// vtable[1]: `IDWriteTypography::AddRef`
+pub fn IDWriteTypography::add_ref(self : IDWriteTypography) -> UInt32 {
+  self.0.call0(1).reinterpret_as_uint()
+}
+
+// vtable[2]: Release -> see IDWriteTypography::release()
+
+///|
+/// vtable[3]: `IDWriteTypography::AddFontFeature`
+/// Adds an OpenType font feature.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritetypography-addfontfeature>
+/// `font_feature`: `DWRITE_FONT_FEATURE` by value (8 bytes, passed in an integer register).
+pub fn IDWriteTypography::add_font_feature(self : IDWriteTypography, font_feature : Bytes) -> Int32 {
+  self.0.call1(3, @Win32Runtime.struct_arg(font_feature, 8))
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IDWriteTypography::AddFontFeature`.
+pub fn IDWriteTypography::add_font_feature_checked(self : IDWriteTypography, font_feature : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.add_font_feature(font_feature))
+}
+
+///|
+/// vtable[4]: `IDWriteTypography::GetFontFeatureCount`
+/// Gets the number of OpenType font features for the current font.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritetypography-getfontfeaturecount>
+pub fn IDWriteTypography::get_font_feature_count(self : IDWriteTypography) -> UInt32 {
+  self.0.call0(4).reinterpret_as_uint()
+}
+
+///|
+/// vtable[5]: `IDWriteTypography::GetFontFeature`
+/// Gets the font feature at the specified index.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritetypography-getfontfeature>
+pub fn IDWriteTypography::get_font_feature(self : IDWriteTypography, font_feature_index : UInt32, font_feature : UInt64) -> Int32 {
+  self.0.call2(5, font_feature_index.to_uint64(), font_feature)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IDWriteTypography::GetFontFeature`.
+pub fn IDWriteTypography::get_font_feature_checked(self : IDWriteTypography, font_feature_index : UInt32, font_feature : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.get_font_feature(font_feature_index, font_feature))
+}
+
+///|
+pub extend IDWriteTypography with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// MoonBit implementation callbacks for Win32 COM interface `IDWriteInlineObject`.

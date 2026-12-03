@@ -187,10 +187,10 @@ pub fn IAudioEndpointVolume::get_channel_count(self : IAudioEndpointVolume, pn_c
 ///|
 /// Checked `HRESULT` wrapper for `IAudioEndpointVolume::GetChannelCount`.
 pub fn IAudioEndpointVolume::get_channel_count_checked(self : IAudioEndpointVolume) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_channel_count(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_channel_count(w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -232,10 +232,10 @@ pub fn IAudioEndpointVolume::get_master_volume_level(self : IAudioEndpointVolume
 ///|
 /// Checked `HRESULT` wrapper for `IAudioEndpointVolume::GetMasterVolumeLevel`.
 pub fn IAudioEndpointVolume::get_master_volume_level_checked(self : IAudioEndpointVolume) -> Float raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_master_volume_level(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_f32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_master_volume_level(w_out_0))
+  @Win32Runtime.com_out_slot_read_f32(w_out_0)
 }
 
 ///|
@@ -249,10 +249,10 @@ pub fn IAudioEndpointVolume::get_master_volume_level_scalar(self : IAudioEndpoin
 ///|
 /// Checked `HRESULT` wrapper for `IAudioEndpointVolume::GetMasterVolumeLevelScalar`.
 pub fn IAudioEndpointVolume::get_master_volume_level_scalar_checked(self : IAudioEndpointVolume) -> Float raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_master_volume_level_scalar(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_f32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_master_volume_level_scalar(w_out_0))
+  @Win32Runtime.com_out_slot_read_f32(w_out_0)
 }
 
 ///|
@@ -294,10 +294,10 @@ pub fn IAudioEndpointVolume::get_channel_volume_level(self : IAudioEndpointVolum
 ///|
 /// Checked `HRESULT` wrapper for `IAudioEndpointVolume::GetChannelVolumeLevel`.
 pub fn IAudioEndpointVolume::get_channel_volume_level_checked(self : IAudioEndpointVolume, n_channel : UInt32) -> Float raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_channel_volume_level(n_channel, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_f32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_channel_volume_level(n_channel, w_out_0))
+  @Win32Runtime.com_out_slot_read_f32(w_out_0)
 }
 
 ///|
@@ -311,10 +311,10 @@ pub fn IAudioEndpointVolume::get_channel_volume_level_scalar(self : IAudioEndpoi
 ///|
 /// Checked `HRESULT` wrapper for `IAudioEndpointVolume::GetChannelVolumeLevelScalar`.
 pub fn IAudioEndpointVolume::get_channel_volume_level_scalar_checked(self : IAudioEndpointVolume, n_channel : UInt32) -> Float raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_channel_volume_level_scalar(n_channel, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_f32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_channel_volume_level_scalar(n_channel, w_out_0))
+  @Win32Runtime.com_out_slot_read_f32(w_out_0)
 }
 
 ///|
@@ -342,10 +342,10 @@ pub fn IAudioEndpointVolume::get_mute(self : IAudioEndpointVolume, pb_mute : UIn
 ///|
 /// Checked `HRESULT` wrapper for `IAudioEndpointVolume::GetMute`.
 pub fn IAudioEndpointVolume::get_mute_checked(self : IAudioEndpointVolume) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_mute(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_mute(w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -359,12 +359,12 @@ pub fn IAudioEndpointVolume::get_volume_step_info(self : IAudioEndpointVolume, p
 ///|
 /// Checked `HRESULT` wrapper for `IAudioEndpointVolume::GetVolumeStepInfo`.
 pub fn IAudioEndpointVolume::get_volume_step_info_checked(self : IAudioEndpointVolume) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  let w_out_1 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  @Win32Runtime.check_hresult(self.get_volume_step_info(@Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1)))
-  (@Win32Runtime.read_u32_le_fixed(w_out_0, 0), @Win32Runtime.read_u32_le_fixed(w_out_1, 0))
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  let w_out_1 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_1)
+  @Win32Runtime.check_hresult(self.get_volume_step_info(w_out_0, w_out_1))
+  (@Win32Runtime.com_out_slot_read_u32(w_out_0), @Win32Runtime.com_out_slot_read_u32(w_out_1))
 }
 
 ///|
@@ -406,10 +406,10 @@ pub fn IAudioEndpointVolume::query_hardware_support(self : IAudioEndpointVolume,
 ///|
 /// Checked `HRESULT` wrapper for `IAudioEndpointVolume::QueryHardwareSupport`.
 pub fn IAudioEndpointVolume::query_hardware_support_checked(self : IAudioEndpointVolume) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.query_hardware_support(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.query_hardware_support(w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -423,14 +423,14 @@ pub fn IAudioEndpointVolume::get_volume_range(self : IAudioEndpointVolume, pfl_v
 ///|
 /// Checked `HRESULT` wrapper for `IAudioEndpointVolume::GetVolumeRange`.
 pub fn IAudioEndpointVolume::get_volume_range_checked(self : IAudioEndpointVolume) -> (Float, Float, Float) raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  let w_out_1 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_1)
-  let w_out_2 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_2)
-  @Win32Runtime.check_hresult(self.get_volume_range(@Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1), @Win32Runtime.fixed_bytes_ptr(w_out_2)))
-  (@Win32Runtime.read_f32_le_fixed(w_out_0, 0), @Win32Runtime.read_f32_le_fixed(w_out_1, 0), @Win32Runtime.read_f32_le_fixed(w_out_2, 0))
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  let w_out_1 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_1)
+  let w_out_2 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_2)
+  @Win32Runtime.check_hresult(self.get_volume_range(w_out_0, w_out_1, w_out_2))
+  (@Win32Runtime.com_out_slot_read_f32(w_out_0), @Win32Runtime.com_out_slot_read_f32(w_out_1), @Win32Runtime.com_out_slot_read_f32(w_out_2))
 }
 
 ///|

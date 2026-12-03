@@ -797,10 +797,10 @@ pub fn IMFAttributes::get_item_type(self : IMFAttributes, guid_key : UInt64, p_t
 ///|
 /// Checked `HRESULT` wrapper for `IMFAttributes::GetItemType`.
 pub fn IMFAttributes::get_item_type_checked(self : IMFAttributes, guid_key : UInt64) -> Int32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_item_type(guid_key, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_item_type(guid_key, w_out_0))
+  @Win32Runtime.com_out_slot_read_i32(w_out_0)
 }
 
 ///|
@@ -814,10 +814,10 @@ pub fn IMFAttributes::compare_item(self : IMFAttributes, guid_key : UInt64, valu
 ///|
 /// Checked `HRESULT` wrapper for `IMFAttributes::CompareItem`.
 pub fn IMFAttributes::compare_item_checked(self : IMFAttributes, guid_key : UInt64, value : UInt64) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.compare_item(guid_key, value, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.compare_item(guid_key, value, w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -832,10 +832,10 @@ pub fn IMFAttributes::compare(self : IMFAttributes, p_theirs : UInt64, match_typ
 /// Checked `HRESULT` wrapper for `IMFAttributes::Compare`.
 pub fn IMFAttributes::compare_checked(self : IMFAttributes, p_theirs : IMFAttributes, match_type : Int32) -> Bool raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(p_theirs.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.compare(p_theirs.raw_ptr(), match_type, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.compare(p_theirs.raw_ptr(), match_type, w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -849,10 +849,10 @@ pub fn IMFAttributes::get_uint32(self : IMFAttributes, guid_key : UInt64, pun_va
 ///|
 /// Checked `HRESULT` wrapper for `IMFAttributes::GetUINT32`.
 pub fn IMFAttributes::get_uint32_checked(self : IMFAttributes, guid_key : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_uint32(guid_key, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_uint32(guid_key, w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -866,10 +866,10 @@ pub fn IMFAttributes::get_uint64(self : IMFAttributes, guid_key : UInt64, pun_va
 ///|
 /// Checked `HRESULT` wrapper for `IMFAttributes::GetUINT64`.
 pub fn IMFAttributes::get_uint64_checked(self : IMFAttributes, guid_key : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_uint64(guid_key, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u64_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_uint64(guid_key, w_out_0))
+  @Win32Runtime.com_out_slot_read_u64(w_out_0)
 }
 
 ///|
@@ -883,10 +883,10 @@ pub fn IMFAttributes::get_double(self : IMFAttributes, guid_key : UInt64, pf_val
 ///|
 /// Checked `HRESULT` wrapper for `IMFAttributes::GetDouble`.
 pub fn IMFAttributes::get_double_checked(self : IMFAttributes, guid_key : UInt64) -> Double raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_double(guid_key, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_f64_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_double(guid_key, w_out_0))
+  @Win32Runtime.com_out_slot_read_f64(w_out_0)
 }
 
 ///|
@@ -914,10 +914,10 @@ pub fn IMFAttributes::get_string_length(self : IMFAttributes, guid_key : UInt64,
 ///|
 /// Checked `HRESULT` wrapper for `IMFAttributes::GetStringLength`.
 pub fn IMFAttributes::get_string_length_checked(self : IMFAttributes, guid_key : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_string_length(guid_key, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_string_length(guid_key, w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -945,10 +945,10 @@ pub fn IMFAttributes::get_allocated_string(self : IMFAttributes, guid_key : UInt
 ///|
 /// Checked `HRESULT` wrapper for `IMFAttributes::GetAllocatedString`.
 pub fn IMFAttributes::get_allocated_string_checked(self : IMFAttributes, guid_key : UInt64, ppwsz_value : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_allocated_string(guid_key, ppwsz_value, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_allocated_string(guid_key, ppwsz_value, w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -962,10 +962,10 @@ pub fn IMFAttributes::get_blob_size(self : IMFAttributes, guid_key : UInt64, pcb
 ///|
 /// Checked `HRESULT` wrapper for `IMFAttributes::GetBlobSize`.
 pub fn IMFAttributes::get_blob_size_checked(self : IMFAttributes, guid_key : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_blob_size(guid_key, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_blob_size(guid_key, w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -993,10 +993,10 @@ pub fn IMFAttributes::get_allocated_blob(self : IMFAttributes, guid_key : UInt64
 ///|
 /// Checked `HRESULT` wrapper for `IMFAttributes::GetAllocatedBlob`.
 pub fn IMFAttributes::get_allocated_blob_checked(self : IMFAttributes, guid_key : UInt64, pp_buf : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_allocated_blob(guid_key, pp_buf, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_allocated_blob(guid_key, pp_buf, w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -1010,10 +1010,10 @@ pub fn IMFAttributes::get_unknown(self : IMFAttributes, guid_key : UInt64, riid 
 ///|
 /// Checked `HRESULT` wrapper for `IMFAttributes::GetUnknown`.
 pub fn IMFAttributes::get_unknown_checked(self : IMFAttributes, guid_key : UInt64, riid : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_unknown(guid_key, riid, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_unknown(guid_key, riid, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1197,10 +1197,10 @@ pub fn IMFAttributes::get_count(self : IMFAttributes, pc_items : UInt64) -> Int3
 ///|
 /// Checked `HRESULT` wrapper for `IMFAttributes::GetCount`.
 pub fn IMFAttributes::get_count_checked(self : IMFAttributes) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_count(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_count(w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -1403,10 +1403,10 @@ pub fn IMFDXGIDeviceManager::get_video_service(self : IMFDXGIDeviceManager, h_de
 ///|
 /// Checked `HRESULT` wrapper for `IMFDXGIDeviceManager::GetVideoService`.
 pub fn IMFDXGIDeviceManager::get_video_service_checked(self : IMFDXGIDeviceManager, h_device : UInt64, riid : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_video_service(h_device, riid, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_video_service(h_device, riid, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1420,10 +1420,10 @@ pub fn IMFDXGIDeviceManager::lock_device(self : IMFDXGIDeviceManager, h_device :
 ///|
 /// Checked `HRESULT` wrapper for `IMFDXGIDeviceManager::LockDevice`.
 pub fn IMFDXGIDeviceManager::lock_device_checked(self : IMFDXGIDeviceManager, h_device : UInt64, riid : UInt64, f_block : Bool) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.lock_device(h_device, riid, @Win32Runtime.fixed_bytes_ptr(w_out_0), if f_block { 1 } else { 0 }))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.lock_device(h_device, riid, w_out_0, if f_block { 1 } else { 0 }))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1436,11 +1436,11 @@ pub fn IMFDXGIDeviceManager::open_device_handle(self : IMFDXGIDeviceManager, ph_
 
 ///|
 /// Checked `HRESULT` wrapper for `IMFDXGIDeviceManager::OpenDeviceHandle`.
-pub fn IMFDXGIDeviceManager::open_device_handle_checked(self : IMFDXGIDeviceManager) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.open_device_handle(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IMFDXGIDeviceManager::open_device_handle_checked(self : IMFDXGIDeviceManager) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.open_device_handle(w_out_0))
+  @Win32Runtime.com_out_slot_read_u64(w_out_0)
 }
 
 ///|
@@ -1670,10 +1670,10 @@ pub fn IMFMediaBuffer::get_current_length(self : IMFMediaBuffer, pcb_current_len
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaBuffer::GetCurrentLength`.
 pub fn IMFMediaBuffer::get_current_length_checked(self : IMFMediaBuffer) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_current_length(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_current_length(w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -1701,10 +1701,10 @@ pub fn IMFMediaBuffer::get_max_length(self : IMFMediaBuffer, pcb_max_length : UI
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaBuffer::GetMaxLength`.
 pub fn IMFMediaBuffer::get_max_length_checked(self : IMFMediaBuffer) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_max_length(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_max_length(w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -1864,10 +1864,10 @@ pub fn IMFMediaEngine::get_error(self : IMFMediaEngine, pp_error : UInt64) -> In
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaEngine::GetError`.
 pub fn IMFMediaEngine::get_error_checked(self : IMFMediaEngine) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_error(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_error(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1967,10 +1967,10 @@ pub fn IMFMediaEngine::get_buffered(self : IMFMediaEngine, pp_buffered : UInt64)
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaEngine::GetBuffered`.
 pub fn IMFMediaEngine::get_buffered_checked(self : IMFMediaEngine) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_buffered(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_buffered(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -1998,10 +1998,10 @@ pub fn IMFMediaEngine::can_play_type(self : IMFMediaEngine, type_ : UInt64, p_an
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaEngine::CanPlayType`.
 pub fn IMFMediaEngine::can_play_type_checked(self : IMFMediaEngine, type_ : UInt64) -> Int32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.can_play_type(type_, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.can_play_type(type_, w_out_0))
+  @Win32Runtime.com_out_slot_read_i32(w_out_0)
 }
 
 ///|
@@ -2121,10 +2121,10 @@ pub fn IMFMediaEngine::get_played(self : IMFMediaEngine, pp_played : UInt64) -> 
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaEngine::GetPlayed`.
 pub fn IMFMediaEngine::get_played_checked(self : IMFMediaEngine) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_played(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_played(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2138,10 +2138,10 @@ pub fn IMFMediaEngine::get_seekable(self : IMFMediaEngine, pp_seekable : UInt64)
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaEngine::GetSeekable`.
 pub fn IMFMediaEngine::get_seekable_checked(self : IMFMediaEngine) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_seekable(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_seekable(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2351,10 +2351,10 @@ pub fn IMFMediaEngine::on_video_stream_tick(self : IMFMediaEngine, p_pts : UInt6
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaEngine::OnVideoStreamTick`.
 pub fn IMFMediaEngine::on_video_stream_tick_checked(self : IMFMediaEngine) -> Int64 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.on_video_stream_tick(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i64_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.on_video_stream_tick(w_out_0))
+  @Win32Runtime.com_out_slot_read_i64(w_out_0)
 }
 
 ///|
@@ -2515,10 +2515,10 @@ pub fn IMFMediaEngineClassFactory::create_instance(self : IMFMediaEngineClassFac
 /// Checked `HRESULT` wrapper for `IMFMediaEngineClassFactory::CreateInstance`.
 pub fn IMFMediaEngineClassFactory::create_instance_checked(self : IMFMediaEngineClassFactory, dw_flags : UInt32, p_attr : IMFAttributes) -> IMFMediaEngine raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(p_attr.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_instance(dw_flags, p_attr.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IMFMediaEngine::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_instance(dw_flags, p_attr.raw_ptr(), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IMFMediaEngine::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2532,10 +2532,10 @@ pub fn IMFMediaEngineClassFactory::create_time_range(self : IMFMediaEngineClassF
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaEngineClassFactory::CreateTimeRange`.
 pub fn IMFMediaEngineClassFactory::create_time_range_checked(self : IMFMediaEngineClassFactory) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_time_range(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_time_range(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2549,10 +2549,10 @@ pub fn IMFMediaEngineClassFactory::create_error(self : IMFMediaEngineClassFactor
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaEngineClassFactory::CreateError`.
 pub fn IMFMediaEngineClassFactory::create_error_checked(self : IMFMediaEngineClassFactory) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_error(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_error(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2716,10 +2716,10 @@ pub fn IMFMediaEngineEx::get_error(self : IMFMediaEngineEx, pp_error : UInt64) -
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaEngineEx::GetError`.
 pub fn IMFMediaEngineEx::get_error_checked(self : IMFMediaEngineEx) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_error(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_error(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2803,10 +2803,10 @@ pub fn IMFMediaEngineEx::get_buffered(self : IMFMediaEngineEx, pp_buffered : UIn
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaEngineEx::GetBuffered`.
 pub fn IMFMediaEngineEx::get_buffered_checked(self : IMFMediaEngineEx) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_buffered(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_buffered(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2830,10 +2830,10 @@ pub fn IMFMediaEngineEx::can_play_type(self : IMFMediaEngineEx, type_ : UInt64, 
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaEngineEx::CanPlayType`.
 pub fn IMFMediaEngineEx::can_play_type_checked(self : IMFMediaEngineEx, type_ : UInt64) -> Int32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.can_play_type(type_, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.can_play_type(type_, w_out_0))
+  @Win32Runtime.com_out_slot_read_i32(w_out_0)
 }
 
 ///|
@@ -2929,10 +2929,10 @@ pub fn IMFMediaEngineEx::get_played(self : IMFMediaEngineEx, pp_played : UInt64)
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaEngineEx::GetPlayed`.
 pub fn IMFMediaEngineEx::get_played_checked(self : IMFMediaEngineEx) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_played(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_played(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2944,10 +2944,10 @@ pub fn IMFMediaEngineEx::get_seekable(self : IMFMediaEngineEx, pp_seekable : UIn
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaEngineEx::GetSeekable`.
 pub fn IMFMediaEngineEx::get_seekable_checked(self : IMFMediaEngineEx) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_seekable(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_seekable(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3121,10 +3121,10 @@ pub fn IMFMediaEngineEx::on_video_stream_tick(self : IMFMediaEngineEx, p_pts : U
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaEngineEx::OnVideoStreamTick`.
 pub fn IMFMediaEngineEx::on_video_stream_tick_checked(self : IMFMediaEngineEx) -> Int64 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.on_video_stream_tick(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i64_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.on_video_stream_tick(w_out_0))
+  @Win32Runtime.com_out_slot_read_i64(w_out_0)
 }
 
 ///|
@@ -3224,10 +3224,10 @@ pub fn IMFMediaEngineEx::get_resource_characteristics(self : IMFMediaEngineEx, p
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaEngineEx::GetResourceCharacteristics`.
 pub fn IMFMediaEngineEx::get_resource_characteristics_checked(self : IMFMediaEngineEx) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_resource_characteristics(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_resource_characteristics(w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -3255,10 +3255,10 @@ pub fn IMFMediaEngineEx::get_number_of_streams(self : IMFMediaEngineEx, pdw_stre
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaEngineEx::GetNumberOfStreams`.
 pub fn IMFMediaEngineEx::get_number_of_streams_checked(self : IMFMediaEngineEx) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_number_of_streams(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_number_of_streams(w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -3286,10 +3286,10 @@ pub fn IMFMediaEngineEx::get_stream_selection(self : IMFMediaEngineEx, dw_stream
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaEngineEx::GetStreamSelection`.
 pub fn IMFMediaEngineEx::get_stream_selection_checked(self : IMFMediaEngineEx, dw_stream_index : UInt32) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_stream_selection(dw_stream_index, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_stream_selection(dw_stream_index, w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -3331,10 +3331,10 @@ pub fn IMFMediaEngineEx::is_protected(self : IMFMediaEngineEx, p_protected : UIn
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaEngineEx::IsProtected`.
 pub fn IMFMediaEngineEx::is_protected_checked(self : IMFMediaEngineEx) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.is_protected(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.is_protected(w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -3404,10 +3404,10 @@ pub fn IMFMediaEngineEx::get_timeline_marker_timer(self : IMFMediaEngineEx, p_ti
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaEngineEx::GetTimelineMarkerTimer`.
 pub fn IMFMediaEngineEx::get_timeline_marker_timer_checked(self : IMFMediaEngineEx) -> Double raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_timeline_marker_timer(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_f64_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_timeline_marker_timer(w_out_0))
+  @Win32Runtime.com_out_slot_read_f64(w_out_0)
 }
 
 ///|
@@ -3443,10 +3443,10 @@ pub fn IMFMediaEngineEx::get_stereo3d_frame_packing_mode(self : IMFMediaEngineEx
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaEngineEx::GetStereo3DFramePackingMode`.
 pub fn IMFMediaEngineEx::get_stereo3d_frame_packing_mode_checked(self : IMFMediaEngineEx) -> Int32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_stereo3d_frame_packing_mode(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_stereo3d_frame_packing_mode(w_out_0))
+  @Win32Runtime.com_out_slot_read_i32(w_out_0)
 }
 
 ///|
@@ -3474,10 +3474,10 @@ pub fn IMFMediaEngineEx::get_stereo3d_render_mode(self : IMFMediaEngineEx, outpu
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaEngineEx::GetStereo3DRenderMode`.
 pub fn IMFMediaEngineEx::get_stereo3d_render_mode_checked(self : IMFMediaEngineEx) -> Int32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_stereo3d_render_mode(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_stereo3d_render_mode(w_out_0))
+  @Win32Runtime.com_out_slot_read_i32(w_out_0)
 }
 
 ///|
@@ -3518,11 +3518,11 @@ pub fn IMFMediaEngineEx::get_video_swapchain_handle(self : IMFMediaEngineEx, ph_
 
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaEngineEx::GetVideoSwapchainHandle`.
-pub fn IMFMediaEngineEx::get_video_swapchain_handle_checked(self : IMFMediaEngineEx) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_video_swapchain_handle(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IMFMediaEngineEx::get_video_swapchain_handle_checked(self : IMFMediaEngineEx) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_video_swapchain_handle(w_out_0))
+  @Win32Runtime.com_out_slot_read_u64(w_out_0)
 }
 
 ///|
@@ -3550,10 +3550,10 @@ pub fn IMFMediaEngineEx::get_audio_stream_category(self : IMFMediaEngineEx, p_ca
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaEngineEx::GetAudioStreamCategory`.
 pub fn IMFMediaEngineEx::get_audio_stream_category_checked(self : IMFMediaEngineEx) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_audio_stream_category(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_audio_stream_category(w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -3581,10 +3581,10 @@ pub fn IMFMediaEngineEx::get_audio_endpoint_role(self : IMFMediaEngineEx, p_role
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaEngineEx::GetAudioEndpointRole`.
 pub fn IMFMediaEngineEx::get_audio_endpoint_role_checked(self : IMFMediaEngineEx) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_audio_endpoint_role(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_audio_endpoint_role(w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -3612,10 +3612,10 @@ pub fn IMFMediaEngineEx::get_real_time_mode(self : IMFMediaEngineEx, pf_enabled 
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaEngineEx::GetRealTimeMode`.
 pub fn IMFMediaEngineEx::get_real_time_mode_checked(self : IMFMediaEngineEx) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_real_time_mode(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_real_time_mode(w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -3975,10 +3975,10 @@ pub fn IMFMediaSource::get_event(self : IMFMediaSource, dw_flags : UInt32, pp_ev
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaSource::GetEvent`.
 pub fn IMFMediaSource::get_event_checked(self : IMFMediaSource, dw_flags : UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_event(dw_flags, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_event(dw_flags, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4002,10 +4002,10 @@ pub fn IMFMediaSource::end_get_event(self : IMFMediaSource, p_result : UInt64, p
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaSource::EndGetEvent`.
 pub fn IMFMediaSource::end_get_event_checked(self : IMFMediaSource, p_result : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.end_get_event(p_result, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.end_get_event(p_result, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4031,10 +4031,10 @@ pub fn IMFMediaSource::get_characteristics(self : IMFMediaSource, pdw_characteri
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaSource::GetCharacteristics`.
 pub fn IMFMediaSource::get_characteristics_checked(self : IMFMediaSource) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_characteristics(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_characteristics(w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -4048,10 +4048,10 @@ pub fn IMFMediaSource::create_presentation_descriptor(self : IMFMediaSource, pp_
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaSource::CreatePresentationDescriptor`.
 pub fn IMFMediaSource::create_presentation_descriptor_checked(self : IMFMediaSource) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_presentation_descriptor(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_presentation_descriptor(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4283,10 +4283,10 @@ pub fn IMFMediaType::get_item_type(self : IMFMediaType, guid_key : UInt64, p_typ
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaType::GetItemType`.
 pub fn IMFMediaType::get_item_type_checked(self : IMFMediaType, guid_key : UInt64) -> Int32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_item_type(guid_key, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_item_type(guid_key, w_out_0))
+  @Win32Runtime.com_out_slot_read_i32(w_out_0)
 }
 
 ///|
@@ -4298,10 +4298,10 @@ pub fn IMFMediaType::compare_item(self : IMFMediaType, guid_key : UInt64, value 
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaType::CompareItem`.
 pub fn IMFMediaType::compare_item_checked(self : IMFMediaType, guid_key : UInt64, value : UInt64) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.compare_item(guid_key, value, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.compare_item(guid_key, value, w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -4314,10 +4314,10 @@ pub fn IMFMediaType::compare(self : IMFMediaType, p_theirs : UInt64, match_type 
 /// Checked `HRESULT` wrapper for `IMFMediaType::Compare`.
 pub fn IMFMediaType::compare_checked(self : IMFMediaType, p_theirs : IMFAttributes, match_type : Int32) -> Bool raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(p_theirs.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.compare(p_theirs.raw_ptr(), match_type, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.compare(p_theirs.raw_ptr(), match_type, w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -4329,10 +4329,10 @@ pub fn IMFMediaType::get_uint32(self : IMFMediaType, guid_key : UInt64, pun_valu
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaType::GetUINT32`.
 pub fn IMFMediaType::get_uint32_checked(self : IMFMediaType, guid_key : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_uint32(guid_key, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_uint32(guid_key, w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -4344,10 +4344,10 @@ pub fn IMFMediaType::get_uint64(self : IMFMediaType, guid_key : UInt64, pun_valu
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaType::GetUINT64`.
 pub fn IMFMediaType::get_uint64_checked(self : IMFMediaType, guid_key : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_uint64(guid_key, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u64_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_uint64(guid_key, w_out_0))
+  @Win32Runtime.com_out_slot_read_u64(w_out_0)
 }
 
 ///|
@@ -4359,10 +4359,10 @@ pub fn IMFMediaType::get_double(self : IMFMediaType, guid_key : UInt64, pf_value
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaType::GetDouble`.
 pub fn IMFMediaType::get_double_checked(self : IMFMediaType, guid_key : UInt64) -> Double raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_double(guid_key, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_f64_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_double(guid_key, w_out_0))
+  @Win32Runtime.com_out_slot_read_f64(w_out_0)
 }
 
 ///|
@@ -4386,10 +4386,10 @@ pub fn IMFMediaType::get_string_length(self : IMFMediaType, guid_key : UInt64, p
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaType::GetStringLength`.
 pub fn IMFMediaType::get_string_length_checked(self : IMFMediaType, guid_key : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_string_length(guid_key, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_string_length(guid_key, w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -4413,10 +4413,10 @@ pub fn IMFMediaType::get_allocated_string(self : IMFMediaType, guid_key : UInt64
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaType::GetAllocatedString`.
 pub fn IMFMediaType::get_allocated_string_checked(self : IMFMediaType, guid_key : UInt64, ppwsz_value : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_allocated_string(guid_key, ppwsz_value, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_allocated_string(guid_key, ppwsz_value, w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -4428,10 +4428,10 @@ pub fn IMFMediaType::get_blob_size(self : IMFMediaType, guid_key : UInt64, pcb_b
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaType::GetBlobSize`.
 pub fn IMFMediaType::get_blob_size_checked(self : IMFMediaType, guid_key : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_blob_size(guid_key, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_blob_size(guid_key, w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -4455,10 +4455,10 @@ pub fn IMFMediaType::get_allocated_blob(self : IMFMediaType, guid_key : UInt64, 
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaType::GetAllocatedBlob`.
 pub fn IMFMediaType::get_allocated_blob_checked(self : IMFMediaType, guid_key : UInt64, pp_buf : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_allocated_blob(guid_key, pp_buf, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_allocated_blob(guid_key, pp_buf, w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -4470,10 +4470,10 @@ pub fn IMFMediaType::get_unknown(self : IMFMediaType, guid_key : UInt64, riid : 
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaType::GetUnknown`.
 pub fn IMFMediaType::get_unknown_checked(self : IMFMediaType, guid_key : UInt64, riid : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_unknown(guid_key, riid, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_unknown(guid_key, riid, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4631,10 +4631,10 @@ pub fn IMFMediaType::get_count(self : IMFMediaType, pc_items : UInt64) -> Int32 
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaType::GetCount`.
 pub fn IMFMediaType::get_count_checked(self : IMFMediaType) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_count(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_count(w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -4687,10 +4687,10 @@ pub fn IMFMediaType::is_compressed_format(self : IMFMediaType, pf_compressed : U
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaType::IsCompressedFormat`.
 pub fn IMFMediaType::is_compressed_format_checked(self : IMFMediaType) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.is_compressed_format(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.is_compressed_format(w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -4705,10 +4705,10 @@ pub fn IMFMediaType::is_equal(self : IMFMediaType, p_i_media_type : UInt64, pdw_
 /// Checked `HRESULT` wrapper for `IMFMediaType::IsEqual`.
 pub fn IMFMediaType::is_equal_checked(self : IMFMediaType, p_i_media_type : IMFMediaType) -> UInt32 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(p_i_media_type.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.is_equal(p_i_media_type.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.is_equal(p_i_media_type.raw_ptr(), w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -4725,11 +4725,11 @@ pub fn IMFMediaType::get_representation(self : IMFMediaType, guid_representation
 
 ///|
 /// Checked `HRESULT` wrapper for `IMFMediaType::GetRepresentation`.
-pub fn IMFMediaType::get_representation_checked(self : IMFMediaType, guid_representation : Bytes) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_representation(guid_representation, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+pub fn IMFMediaType::get_representation_checked(self : IMFMediaType, guid_representation : Bytes) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_representation(guid_representation, w_out_0))
+  @Win32Runtime.com_out_slot_read_u64(w_out_0)
 }
 
 ///|
@@ -4923,10 +4923,10 @@ pub fn IMFSample::get_item_type(self : IMFSample, guid_key : UInt64, p_type : UI
 ///|
 /// Checked `HRESULT` wrapper for `IMFSample::GetItemType`.
 pub fn IMFSample::get_item_type_checked(self : IMFSample, guid_key : UInt64) -> Int32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_item_type(guid_key, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_item_type(guid_key, w_out_0))
+  @Win32Runtime.com_out_slot_read_i32(w_out_0)
 }
 
 ///|
@@ -4938,10 +4938,10 @@ pub fn IMFSample::compare_item(self : IMFSample, guid_key : UInt64, value : UInt
 ///|
 /// Checked `HRESULT` wrapper for `IMFSample::CompareItem`.
 pub fn IMFSample::compare_item_checked(self : IMFSample, guid_key : UInt64, value : UInt64) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.compare_item(guid_key, value, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.compare_item(guid_key, value, w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -4954,10 +4954,10 @@ pub fn IMFSample::compare(self : IMFSample, p_theirs : UInt64, match_type : Int3
 /// Checked `HRESULT` wrapper for `IMFSample::Compare`.
 pub fn IMFSample::compare_checked(self : IMFSample, p_theirs : IMFAttributes, match_type : Int32) -> Bool raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(p_theirs.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.compare(p_theirs.raw_ptr(), match_type, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.compare(p_theirs.raw_ptr(), match_type, w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -4969,10 +4969,10 @@ pub fn IMFSample::get_uint32(self : IMFSample, guid_key : UInt64, pun_value : UI
 ///|
 /// Checked `HRESULT` wrapper for `IMFSample::GetUINT32`.
 pub fn IMFSample::get_uint32_checked(self : IMFSample, guid_key : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_uint32(guid_key, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_uint32(guid_key, w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -4984,10 +4984,10 @@ pub fn IMFSample::get_uint64(self : IMFSample, guid_key : UInt64, pun_value : UI
 ///|
 /// Checked `HRESULT` wrapper for `IMFSample::GetUINT64`.
 pub fn IMFSample::get_uint64_checked(self : IMFSample, guid_key : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_uint64(guid_key, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u64_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_uint64(guid_key, w_out_0))
+  @Win32Runtime.com_out_slot_read_u64(w_out_0)
 }
 
 ///|
@@ -4999,10 +4999,10 @@ pub fn IMFSample::get_double(self : IMFSample, guid_key : UInt64, pf_value : UIn
 ///|
 /// Checked `HRESULT` wrapper for `IMFSample::GetDouble`.
 pub fn IMFSample::get_double_checked(self : IMFSample, guid_key : UInt64) -> Double raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_double(guid_key, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_f64_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_double(guid_key, w_out_0))
+  @Win32Runtime.com_out_slot_read_f64(w_out_0)
 }
 
 ///|
@@ -5026,10 +5026,10 @@ pub fn IMFSample::get_string_length(self : IMFSample, guid_key : UInt64, pcch_le
 ///|
 /// Checked `HRESULT` wrapper for `IMFSample::GetStringLength`.
 pub fn IMFSample::get_string_length_checked(self : IMFSample, guid_key : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_string_length(guid_key, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_string_length(guid_key, w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -5053,10 +5053,10 @@ pub fn IMFSample::get_allocated_string(self : IMFSample, guid_key : UInt64, ppws
 ///|
 /// Checked `HRESULT` wrapper for `IMFSample::GetAllocatedString`.
 pub fn IMFSample::get_allocated_string_checked(self : IMFSample, guid_key : UInt64, ppwsz_value : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_allocated_string(guid_key, ppwsz_value, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_allocated_string(guid_key, ppwsz_value, w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -5068,10 +5068,10 @@ pub fn IMFSample::get_blob_size(self : IMFSample, guid_key : UInt64, pcb_blob_si
 ///|
 /// Checked `HRESULT` wrapper for `IMFSample::GetBlobSize`.
 pub fn IMFSample::get_blob_size_checked(self : IMFSample, guid_key : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_blob_size(guid_key, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_blob_size(guid_key, w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -5095,10 +5095,10 @@ pub fn IMFSample::get_allocated_blob(self : IMFSample, guid_key : UInt64, pp_buf
 ///|
 /// Checked `HRESULT` wrapper for `IMFSample::GetAllocatedBlob`.
 pub fn IMFSample::get_allocated_blob_checked(self : IMFSample, guid_key : UInt64, pp_buf : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_allocated_blob(guid_key, pp_buf, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_allocated_blob(guid_key, pp_buf, w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -5110,10 +5110,10 @@ pub fn IMFSample::get_unknown(self : IMFSample, guid_key : UInt64, riid : UInt64
 ///|
 /// Checked `HRESULT` wrapper for `IMFSample::GetUnknown`.
 pub fn IMFSample::get_unknown_checked(self : IMFSample, guid_key : UInt64, riid : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_unknown(guid_key, riid, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_unknown(guid_key, riid, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5271,10 +5271,10 @@ pub fn IMFSample::get_count(self : IMFSample, pc_items : UInt64) -> Int32 {
 ///|
 /// Checked `HRESULT` wrapper for `IMFSample::GetCount`.
 pub fn IMFSample::get_count_checked(self : IMFSample) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_count(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_count(w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -5313,10 +5313,10 @@ pub fn IMFSample::get_sample_flags(self : IMFSample, pdw_sample_flags : UInt64) 
 ///|
 /// Checked `HRESULT` wrapper for `IMFSample::GetSampleFlags`.
 pub fn IMFSample::get_sample_flags_checked(self : IMFSample) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_sample_flags(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_sample_flags(w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -5344,10 +5344,10 @@ pub fn IMFSample::get_sample_time(self : IMFSample, phns_sample_time : UInt64) -
 ///|
 /// Checked `HRESULT` wrapper for `IMFSample::GetSampleTime`.
 pub fn IMFSample::get_sample_time_checked(self : IMFSample) -> Int64 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_sample_time(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i64_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_sample_time(w_out_0))
+  @Win32Runtime.com_out_slot_read_i64(w_out_0)
 }
 
 ///|
@@ -5375,10 +5375,10 @@ pub fn IMFSample::get_sample_duration(self : IMFSample, phns_sample_duration : U
 ///|
 /// Checked `HRESULT` wrapper for `IMFSample::GetSampleDuration`.
 pub fn IMFSample::get_sample_duration_checked(self : IMFSample) -> Int64 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_sample_duration(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i64_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_sample_duration(w_out_0))
+  @Win32Runtime.com_out_slot_read_i64(w_out_0)
 }
 
 ///|
@@ -5406,10 +5406,10 @@ pub fn IMFSample::get_buffer_count(self : IMFSample, pdw_buffer_count : UInt64) 
 ///|
 /// Checked `HRESULT` wrapper for `IMFSample::GetBufferCount`.
 pub fn IMFSample::get_buffer_count_checked(self : IMFSample) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_buffer_count(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_buffer_count(w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -5423,10 +5423,10 @@ pub fn IMFSample::get_buffer_by_index(self : IMFSample, dw_index : UInt32, pp_bu
 ///|
 /// Checked `HRESULT` wrapper for `IMFSample::GetBufferByIndex`.
 pub fn IMFSample::get_buffer_by_index_checked(self : IMFSample, dw_index : UInt32) -> IMFMediaBuffer raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_buffer_by_index(dw_index, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IMFMediaBuffer::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_buffer_by_index(dw_index, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IMFMediaBuffer::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5440,10 +5440,10 @@ pub fn IMFSample::convert_to_contiguous_buffer(self : IMFSample, pp_buffer : UIn
 ///|
 /// Checked `HRESULT` wrapper for `IMFSample::ConvertToContiguousBuffer`.
 pub fn IMFSample::convert_to_contiguous_buffer_checked(self : IMFSample) -> IMFMediaBuffer raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.convert_to_contiguous_buffer(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IMFMediaBuffer::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.convert_to_contiguous_buffer(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IMFMediaBuffer::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5500,10 +5500,10 @@ pub fn IMFSample::get_total_length(self : IMFSample, pcb_total_length : UInt64) 
 ///|
 /// Checked `HRESULT` wrapper for `IMFSample::GetTotalLength`.
 pub fn IMFSample::get_total_length_checked(self : IMFSample) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_total_length(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_total_length(w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -5678,10 +5678,10 @@ pub fn IMFSourceReader::get_stream_selection(self : IMFSourceReader, dw_stream_i
 ///|
 /// Checked `HRESULT` wrapper for `IMFSourceReader::GetStreamSelection`.
 pub fn IMFSourceReader::get_stream_selection_checked(self : IMFSourceReader, dw_stream_index : UInt32) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_stream_selection(dw_stream_index, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_stream_selection(dw_stream_index, w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -5709,10 +5709,10 @@ pub fn IMFSourceReader::get_native_media_type(self : IMFSourceReader, dw_stream_
 ///|
 /// Checked `HRESULT` wrapper for `IMFSourceReader::GetNativeMediaType`.
 pub fn IMFSourceReader::get_native_media_type_checked(self : IMFSourceReader, dw_stream_index : UInt32, dw_media_type_index : UInt32) -> IMFMediaType raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_native_media_type(dw_stream_index, dw_media_type_index, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IMFMediaType::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_native_media_type(dw_stream_index, dw_media_type_index, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IMFMediaType::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5726,10 +5726,10 @@ pub fn IMFSourceReader::get_current_media_type(self : IMFSourceReader, dw_stream
 ///|
 /// Checked `HRESULT` wrapper for `IMFSourceReader::GetCurrentMediaType`.
 pub fn IMFSourceReader::get_current_media_type_checked(self : IMFSourceReader, dw_stream_index : UInt32) -> IMFMediaType raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_current_media_type(dw_stream_index, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IMFMediaType::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_current_media_type(dw_stream_index, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IMFMediaType::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5772,10 +5772,10 @@ pub fn IMFSourceReader::read_sample(self : IMFSourceReader, dw_stream_index : UI
 ///|
 /// Checked `HRESULT` wrapper for `IMFSourceReader::ReadSample`.
 pub fn IMFSourceReader::read_sample_checked(self : IMFSourceReader, dw_stream_index : UInt32, dw_control_flags : UInt32, pdw_actual_stream_index? : UInt64 = 0UL, pdw_stream_flags? : UInt64 = 0UL, pll_timestamp? : UInt64 = 0UL) -> IMFSample raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.read_sample(dw_stream_index, dw_control_flags, pdw_actual_stream_index, pdw_stream_flags, pll_timestamp, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IMFSample::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.read_sample(dw_stream_index, dw_control_flags, pdw_actual_stream_index, pdw_stream_flags, pll_timestamp, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => IMFSample::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5803,10 +5803,10 @@ pub fn IMFSourceReader::get_service_for_stream(self : IMFSourceReader, dw_stream
 ///|
 /// Checked `HRESULT` wrapper for `IMFSourceReader::GetServiceForStream`.
 pub fn IMFSourceReader::get_service_for_stream_checked(self : IMFSourceReader, dw_stream_index : UInt32, guid_service : UInt64, riid : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_service_for_stream(dw_stream_index, guid_service, riid, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_service_for_stream(dw_stream_index, guid_service, riid, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
