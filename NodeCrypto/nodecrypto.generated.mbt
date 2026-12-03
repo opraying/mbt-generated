@@ -50,7 +50,7 @@ pub fn Hash::update(self : Hash, data : String) -> Hash raise @JsRuntime.JsError
 
 ///|
 extern "js" fn nodecrypto_hash_digest(hash_self : Hash) -> Bytes =
-  #| (hash_self) => ((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(hash_self.digest())
+  #| (hash_self) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(hash_self.digest())
 
 ///|
 /// Calls `crypto.Hash.prototype.digest()`.
@@ -109,7 +109,7 @@ pub fn Cipheriv::set_aad(self : Cipheriv, buffer : Bytes) -> Cipheriv raise @JsR
 
 ///|
 extern "js" fn nodecrypto_cipheriv_get_auth_tag(cipheriv_self : Cipheriv) -> Bytes =
-  #| (cipheriv_self) => ((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(cipheriv_self.getAuthTag())
+  #| (cipheriv_self) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(cipheriv_self.getAuthTag())
 
 ///|
 /// Calls `crypto.Cipheriv.prototype.getAuthTag()`.
@@ -192,7 +192,7 @@ pub fn random_uuid() -> String raise @JsRuntime.JsError {
 
 ///|
 extern "js" fn nodecrypto_nodecrypto_random_bytes(__m : @JsRuntime.Any, size : Int) -> Bytes =
-  #| (__m, size) => ((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(__m.randomBytes(size))
+  #| (__m, size) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(__m.randomBytes(size))
 
 ///|
 /// Calls `crypto.randomBytes()`.
@@ -218,7 +218,7 @@ pub fn create_hash(algorithm : String) -> Hash raise @JsRuntime.JsError {
 
 ///|
 extern "js" fn nodecrypto_nodecrypto_pbkdf2_sync(__m : @JsRuntime.Any, password : String, salt : String, iterations : Int, keylen : Int, digest : String) -> Bytes =
-  #| (__m, password, salt, iterations, keylen, digest) => ((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(__m.pbkdf2Sync(password, salt, iterations, keylen, digest))
+  #| (__m, password, salt, iterations, keylen, digest) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(__m.pbkdf2Sync(password, salt, iterations, keylen, digest))
 
 ///|
 /// Calls `crypto.pbkdf2Sync()`.
@@ -244,7 +244,7 @@ pub fn timing_safe_equal(a : Bytes, b : Bytes) -> Bool raise @JsRuntime.JsError 
 
 ///|
 extern "js" fn nodecrypto_nodecrypto_scrypt_sync(__m : @JsRuntime.Any, password : String, salt : String, keylen : Int) -> Bytes =
-  #| (__m, password, salt, keylen) => ((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(__m.scryptSync(password, salt, keylen))
+  #| (__m, password, salt, keylen) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(__m.scryptSync(password, salt, keylen))
 
 ///|
 /// Calls `crypto.scryptSync()`.
@@ -309,7 +309,7 @@ pub fn get_ciphers() -> Array[String] raise @JsRuntime.JsError {
 
 ///|
 extern "js" fn nodecrypto_nodecrypto_random_fill_sync(__m : @JsRuntime.Any, buffer : FixedArray[Byte]) -> FixedArray[Byte] =
-  #| (__m, buffer) => ((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(__m.randomFillSync(buffer))
+  #| (__m, buffer) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(__m.randomFillSync(buffer))
 
 ///|
 /// Calls `crypto.randomFillSync()`.
@@ -374,7 +374,7 @@ pub fn generate_key_pair_sync(type_ : String, options? : @JsRuntime.Any) -> @JsR
 
 ///|
 extern "js" fn nodecrypto_nodecrypto_sign_one_shot(__m : @JsRuntime.Any, algorithm : @JsRuntime.Any, data : Bytes, key : @JsRuntime.Any) -> Bytes =
-  #| (__m, algorithm, data, key) => ((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(__m.sign(algorithm == null ? undefined : algorithm, data, key))
+  #| (__m, algorithm, data, key) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(__m.sign(algorithm == null ? undefined : algorithm, data, key))
 
 ///|
 /// Calls `crypto.signOneShot()`.

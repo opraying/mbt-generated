@@ -1235,7 +1235,7 @@ pub fn ImageData::height(self : ImageData) -> Int {
 
 ///|
 extern "js" fn canvas_imagedata_get_data(imagedata_self : ImageData) -> FixedArray[Byte] =
-  #| (imagedata_self) => ((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(imagedata_self.data)
+  #| (imagedata_self) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(imagedata_self.data)
 
 ///|
 /// Reads `ImageData.prototype.data`.

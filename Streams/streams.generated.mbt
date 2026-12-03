@@ -922,7 +922,7 @@ pub fn[S : @JsRuntime.JsValue] ReadableStreamBYOBRequest::cast(value : S) -> Rea
 
 ///|
 extern "js" fn streams_readablestreambyobrequest_get_view(readablestreambyobrequest_self : ReadableStreamBYOBRequest) -> @JsRuntime.Any =
-  #| (readablestreambyobrequest_self) => ((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(readablestreambyobrequest_self.view)
+  #| (readablestreambyobrequest_self) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(readablestreambyobrequest_self.view)
 
 ///|
 /// Reads `ReadableStreamBYOBRequest.prototype.view`.

@@ -15,7 +15,7 @@ pub fn file_url_to_path(url : String) -> String raise @JsRuntime.JsError {
 
 ///|
 extern "js" fn nodeurl_nodeurl_file_url_to_path_buffer(__m : @JsRuntime.Any, url : String) -> Bytes =
-  #| (__m, url) => ((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(__m.fileURLToPathBuffer(url))
+  #| (__m, url) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(__m.fileURLToPathBuffer(url))
 
 ///|
 /// Calls `url.fileURLToPathBuffer()`.

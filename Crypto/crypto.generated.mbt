@@ -238,7 +238,7 @@ pub fn Crypto::subtle(self : Crypto) -> SubtleCrypto {
 
 ///|
 extern "js" fn crypto_crypto_get_random_values(crypto_self : Crypto, array : FixedArray[Byte]) -> FixedArray[Byte] =
-  #| (crypto_self, array) => ((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(crypto_self.getRandomValues(array))
+  #| (crypto_self, array) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(crypto_self.getRandomValues(array))
 
 ///|
 /// Calls `Crypto.prototype.getRandomValues()`.
@@ -372,7 +372,7 @@ pub fn[S : @JsRuntime.JsValue] SubtleCrypto::cast(value : S) -> SubtleCrypto? {
 
 ///|
 extern "js" fn crypto_subtlecrypto_encrypt(subtlecrypto_self : SubtleCrypto, algorithm : RawAlgorithmIdentifier, key : CryptoKey, data : Bytes) -> @JsRuntime.Promise[Bytes] =
-  #| (subtlecrypto_self, algorithm, key, data) => subtlecrypto_self.encrypt(algorithm, key, data).then((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
+  #| (subtlecrypto_self, algorithm, key, data) => subtlecrypto_self.encrypt(algorithm, key, data).then((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
 
 ///|
 /// Calls `SubtleCrypto.prototype.encrypt()`.
@@ -383,7 +383,7 @@ pub async fn[A : ToAlgorithmIdentifier] SubtleCrypto::encrypt(self : SubtleCrypt
 
 ///|
 extern "js" fn crypto_subtlecrypto_decrypt(subtlecrypto_self : SubtleCrypto, algorithm : RawAlgorithmIdentifier, key : CryptoKey, data : Bytes) -> @JsRuntime.Promise[Bytes] =
-  #| (subtlecrypto_self, algorithm, key, data) => subtlecrypto_self.decrypt(algorithm, key, data).then((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
+  #| (subtlecrypto_self, algorithm, key, data) => subtlecrypto_self.decrypt(algorithm, key, data).then((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
 
 ///|
 /// Calls `SubtleCrypto.prototype.decrypt()`.
@@ -394,7 +394,7 @@ pub async fn[A : ToAlgorithmIdentifier] SubtleCrypto::decrypt(self : SubtleCrypt
 
 ///|
 extern "js" fn crypto_subtlecrypto_sign(subtlecrypto_self : SubtleCrypto, algorithm : RawAlgorithmIdentifier, key : CryptoKey, data : Bytes) -> @JsRuntime.Promise[Bytes] =
-  #| (subtlecrypto_self, algorithm, key, data) => subtlecrypto_self.sign(algorithm, key, data).then((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
+  #| (subtlecrypto_self, algorithm, key, data) => subtlecrypto_self.sign(algorithm, key, data).then((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
 
 ///|
 /// Calls `SubtleCrypto.prototype.sign()`.
@@ -416,7 +416,7 @@ pub async fn[A : ToAlgorithmIdentifier] SubtleCrypto::verify(self : SubtleCrypto
 
 ///|
 extern "js" fn crypto_subtlecrypto_digest(subtlecrypto_self : SubtleCrypto, algorithm : RawAlgorithmIdentifier, data : Bytes) -> @JsRuntime.Promise[Bytes] =
-  #| (subtlecrypto_self, algorithm, data) => subtlecrypto_self.digest(algorithm, data).then((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
+  #| (subtlecrypto_self, algorithm, data) => subtlecrypto_self.digest(algorithm, data).then((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
 
 ///|
 /// Calls `SubtleCrypto.prototype.digest()`.
@@ -449,7 +449,7 @@ pub async fn[A : ToAlgorithmIdentifier, A2 : ToAlgorithmIdentifier] SubtleCrypto
 
 ///|
 extern "js" fn crypto_subtlecrypto_derive_bits(subtlecrypto_self : SubtleCrypto, algorithm : RawAlgorithmIdentifier, base_key : CryptoKey, length : @JsRuntime.Any) -> @JsRuntime.Promise[Bytes] =
-  #| (subtlecrypto_self, algorithm, base_key, length) => subtlecrypto_self.deriveBits(algorithm, base_key, length).then((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
+  #| (subtlecrypto_self, algorithm, base_key, length) => subtlecrypto_self.deriveBits(algorithm, base_key, length).then((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
 
 ///|
 /// Calls `SubtleCrypto.prototype.deriveBits()`.
@@ -482,7 +482,7 @@ pub async fn SubtleCrypto::export_key(self : SubtleCrypto, format : String, key 
 
 ///|
 extern "js" fn crypto_subtlecrypto_wrap_key(subtlecrypto_self : SubtleCrypto, format : String, key : CryptoKey, wrapping_key : CryptoKey, wrap_algorithm : RawAlgorithmIdentifier) -> @JsRuntime.Promise[Bytes] =
-  #| (subtlecrypto_self, format, key, wrapping_key, wrap_algorithm) => subtlecrypto_self.wrapKey(format, key, wrapping_key, wrap_algorithm).then((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
+  #| (subtlecrypto_self, format, key, wrapping_key, wrap_algorithm) => subtlecrypto_self.wrapKey(format, key, wrapping_key, wrap_algorithm).then((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
 
 ///|
 /// Calls `SubtleCrypto.prototype.wrapKey()`.

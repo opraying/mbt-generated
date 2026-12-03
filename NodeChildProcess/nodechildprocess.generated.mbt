@@ -246,7 +246,7 @@ pub fn exec_sync(command : String) -> String raise @JsRuntime.JsError {
 
 ///|
 extern "js" fn nodechildprocess_child_process_exec_sync_bytes(__m : @JsRuntime.Any, command : String) -> Bytes =
-  #| (__m, command) => ((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(__m.execSync(command))
+  #| (__m, command) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(__m.execSync(command))
 
 ///|
 /// Calls `child_process.execSyncBytes()`.
@@ -333,7 +333,7 @@ pub fn exec_file_sync(file : String, args? : ArrayView[String]) -> String raise 
 
 ///|
 extern "js" fn nodechildprocess_child_process_exec_file_sync_bytes(__m : @JsRuntime.Any, file : String, args : @JsRuntime.Any) -> Bytes =
-  #| (__m, file, args) => ((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))((args === undefined ? __m.execFileSync(file) : __m.execFileSync(file, args)))
+  #| (__m, file, args) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))((args === undefined ? __m.execFileSync(file) : __m.execFileSync(file, args)))
 
 ///|
 /// Calls `child_process.execFileSyncBytes()`.

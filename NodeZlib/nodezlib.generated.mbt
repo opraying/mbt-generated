@@ -2,7 +2,7 @@
 
 ///|
 extern "js" fn nodezlib_zlib_gzip_sync(__m : @JsRuntime.Any, data : Bytes) -> Bytes =
-  #| (__m, data) => ((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(__m.gzipSync(data))
+  #| (__m, data) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(__m.gzipSync(data))
 
 ///|
 /// Calls `zlib.gzipSync()`.
@@ -15,7 +15,7 @@ pub fn gzip_sync(data : Bytes) -> Bytes raise @JsRuntime.JsError {
 
 ///|
 extern "js" fn nodezlib_zlib_gunzip_sync(__m : @JsRuntime.Any, data : Bytes) -> Bytes =
-  #| (__m, data) => ((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(__m.gunzipSync(data))
+  #| (__m, data) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(__m.gunzipSync(data))
 
 ///|
 /// Calls `zlib.gunzipSync()`.
@@ -28,7 +28,7 @@ pub fn gunzip_sync(data : Bytes) -> Bytes raise @JsRuntime.JsError {
 
 ///|
 extern "js" fn nodezlib_zlib_deflate_sync(__m : @JsRuntime.Any, data : Bytes) -> Bytes =
-  #| (__m, data) => ((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(__m.deflateSync(data))
+  #| (__m, data) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(__m.deflateSync(data))
 
 ///|
 /// Calls `zlib.deflateSync()`.
@@ -41,7 +41,7 @@ pub fn deflate_sync(data : Bytes) -> Bytes raise @JsRuntime.JsError {
 
 ///|
 extern "js" fn nodezlib_zlib_inflate_sync(__m : @JsRuntime.Any, data : Bytes) -> Bytes =
-  #| (__m, data) => ((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(__m.inflateSync(data))
+  #| (__m, data) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(__m.inflateSync(data))
 
 ///|
 /// Calls `zlib.inflateSync()`.
@@ -54,7 +54,7 @@ pub fn inflate_sync(data : Bytes) -> Bytes raise @JsRuntime.JsError {
 
 ///|
 extern "js" fn nodezlib_zlib_brotli_compress_sync(__m : @JsRuntime.Any, data : Bytes) -> Bytes =
-  #| (__m, data) => ((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(__m.brotliCompressSync(data))
+  #| (__m, data) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(__m.brotliCompressSync(data))
 
 ///|
 /// Calls `zlib.brotliCompressSync()`.
@@ -67,7 +67,7 @@ pub fn brotli_compress_sync(data : Bytes) -> Bytes raise @JsRuntime.JsError {
 
 ///|
 extern "js" fn nodezlib_zlib_brotli_decompress_sync(__m : @JsRuntime.Any, data : Bytes) -> Bytes =
-  #| (__m, data) => ((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(__m.brotliDecompressSync(data))
+  #| (__m, data) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(__m.brotliDecompressSync(data))
 
 ///|
 /// Calls `zlib.brotliDecompressSync()`.
@@ -80,7 +80,7 @@ pub fn brotli_decompress_sync(data : Bytes) -> Bytes raise @JsRuntime.JsError {
 
 ///|
 extern "js" fn nodezlib_zlib_zstd_compress_sync(__m : @JsRuntime.Any, data : Bytes) -> Bytes =
-  #| (__m, data) => ((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(__m.zstdCompressSync(data))
+  #| (__m, data) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(__m.zstdCompressSync(data))
 
 ///|
 /// Calls `zlib.zstdCompressSync()`.
@@ -93,7 +93,7 @@ pub fn zstd_compress_sync(data : Bytes) -> Bytes raise @JsRuntime.JsError {
 
 ///|
 extern "js" fn nodezlib_zlib_zstd_decompress_sync(__m : @JsRuntime.Any, data : Bytes) -> Bytes =
-  #| (__m, data) => ((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(__m.zstdDecompressSync(data))
+  #| (__m, data) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(__m.zstdDecompressSync(data))
 
 ///|
 /// Calls `zlib.zstdDecompressSync()`.

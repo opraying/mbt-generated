@@ -185,7 +185,7 @@ pub fn TextEncoder::new() -> TextEncoder raise @JsRuntime.JsError {
 
 ///|
 extern "js" fn encoding_textencoder_encode(textencoder_self : TextEncoder, input : @JsRuntime.Any) -> Bytes =
-  #| (textencoder_self, input) => ((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(textencoder_self.encode(input))
+  #| (textencoder_self, input) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(textencoder_self.encode(input))
 
 ///|
 /// Calls `TextEncoder.prototype.encode()`.

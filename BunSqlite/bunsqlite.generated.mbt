@@ -230,7 +230,7 @@ pub fn Database::prepare(self : Database, sql : String) -> Statement raise @JsRu
 
 ///|
 extern "js" fn bunsqlite_database_serialize(database_self : Database, name : @JsRuntime.Any) -> Bytes =
-  #| (database_self, name) => ((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))((name === undefined ? database_self.serialize() : database_self.serialize(name)))
+  #| (database_self, name) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))((name === undefined ? database_self.serialize() : database_self.serialize(name)))
 
 ///|
 /// Calls `sqlite.Database.prototype.serialize()`.

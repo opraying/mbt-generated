@@ -28,7 +28,7 @@ pub fn read_file_sync(path : String) -> String raise @JsRuntime.JsError {
 
 ///|
 extern "js" fn nodefs_fs_read_file_sync_bytes(__m : @JsRuntime.Any, path : String) -> Bytes =
-  #| (__m, path) => ((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(__m.readFileSync(path))
+  #| (__m, path) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(__m.readFileSync(path))
 
 ///|
 /// Calls `fs.readFileSyncBytes()`.

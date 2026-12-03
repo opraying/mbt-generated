@@ -127,7 +127,7 @@ pub fn get_heap_code_statistics() -> @JsRuntime.Any raise @JsRuntime.JsError {
 
 ///|
 extern "js" fn nodev8_v8_serialize(__m : @JsRuntime.Any, value : @JsRuntime.Any) -> Bytes =
-  #| (__m, value) => ((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(__m.serialize(value))
+  #| (__m, value) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(__m.serialize(value))
 
 ///|
 /// Calls `v8.serialize()`.

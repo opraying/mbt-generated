@@ -280,7 +280,7 @@ pub async fn Blob::text(self : Blob) -> String raise @JsRuntime.JsError {
 
 ///|
 extern "js" fn blob_blob_array_buffer(blob_self : Blob) -> @JsRuntime.Promise[Bytes] =
-  #| (blob_self) => blob_self.arrayBuffer().then((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
+  #| (blob_self) => blob_self.arrayBuffer().then((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
 
 ///|
 /// Calls `Blob.prototype.arrayBuffer()`.
@@ -302,7 +302,7 @@ pub fn Blob::text_stream(self : Blob) -> @Streams.ReadableStream raise @JsRuntim
 
 ///|
 extern "js" fn blob_blob_bytes(blob_self : Blob) -> @JsRuntime.Promise[Bytes] =
-  #| (blob_self) => blob_self.bytes().then((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
+  #| (blob_self) => blob_self.bytes().then((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
 
 ///|
 /// Calls `Blob.prototype.bytes()`.
@@ -453,7 +453,7 @@ pub async fn File::text(self : File) -> String raise @JsRuntime.JsError {
 
 ///|
 extern "js" fn blob_file_array_buffer(file_self : File) -> @JsRuntime.Promise[Bytes] =
-  #| (file_self) => file_self.arrayBuffer().then((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
+  #| (file_self) => file_self.arrayBuffer().then((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
 
 ///|
 /// Calls `File.prototype.arrayBuffer()`.
@@ -475,7 +475,7 @@ pub fn File::text_stream(self : File) -> @Streams.ReadableStream raise @JsRuntim
 
 ///|
 extern "js" fn blob_file_bytes(file_self : File) -> @JsRuntime.Promise[Bytes] =
-  #| (file_self) => file_self.bytes().then((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
+  #| (file_self) => file_self.bytes().then((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
 
 ///|
 /// Calls `File.prototype.bytes()`.

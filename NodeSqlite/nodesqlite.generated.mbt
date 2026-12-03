@@ -350,7 +350,7 @@ pub fn DatabaseSync::load_extension(self : DatabaseSync, path : String) -> Unit 
 
 ///|
 extern "js" fn nodesqlite_databasesync_serialize(databasesync_self : DatabaseSync, db_name : @JsRuntime.Any) -> Bytes =
-  #| (databasesync_self, db_name) => ((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))((db_name === undefined ? databasesync_self.serialize() : databasesync_self.serialize(db_name)))
+  #| (databasesync_self, db_name) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))((db_name === undefined ? databasesync_self.serialize() : databasesync_self.serialize(db_name)))
 
 ///|
 /// Calls `sqlite.DatabaseSync.prototype.serialize()`.

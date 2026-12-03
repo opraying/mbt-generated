@@ -1269,7 +1269,7 @@ pub fn Request::body_used(self : Request) -> Bool {
 
 ///|
 extern "js" fn fetch_request_array_buffer(request_self : Request) -> @JsRuntime.Promise[Bytes] =
-  #| (request_self) => request_self.arrayBuffer().then((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
+  #| (request_self) => request_self.arrayBuffer().then((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
 
 ///|
 /// Calls `Request.prototype.arrayBuffer()`.
@@ -1291,7 +1291,7 @@ pub async fn Request::blob(self : Request) -> @Blob.Blob raise @JsRuntime.JsErro
 
 ///|
 extern "js" fn fetch_request_bytes(request_self : Request) -> @JsRuntime.Promise[Bytes] =
-  #| (request_self) => request_self.bytes().then((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
+  #| (request_self) => request_self.bytes().then((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
 
 ///|
 /// Calls `Request.prototype.bytes()`.
@@ -1701,7 +1701,7 @@ pub fn Response::body_used(self : Response) -> Bool {
 
 ///|
 extern "js" fn fetch_response_array_buffer(response_self : Response) -> @JsRuntime.Promise[Bytes] =
-  #| (response_self) => response_self.arrayBuffer().then((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
+  #| (response_self) => response_self.arrayBuffer().then((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
 
 ///|
 /// Calls `Response.prototype.arrayBuffer()`.
@@ -1723,7 +1723,7 @@ pub async fn Response::blob(self : Response) -> @Blob.Blob raise @JsRuntime.JsEr
 
 ///|
 extern "js" fn fetch_response_bytes(response_self : Response) -> @JsRuntime.Promise[Bytes] =
-  #| (response_self) => response_self.bytes().then((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
+  #| (response_self) => response_self.bytes().then((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
 
 ///|
 /// Calls `Response.prototype.bytes()`.

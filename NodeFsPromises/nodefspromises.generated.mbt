@@ -15,7 +15,7 @@ pub async fn read_file(path : String) -> String raise @JsRuntime.JsError {
 
 ///|
 extern "js" fn nodefspromises_fspromises_read_file_bytes(__m : @JsRuntime.Any, path : String) -> @JsRuntime.Promise[Bytes] =
-  #| (__m, path) => __m.readFile(path).then((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
+  #| (__m, path) => __m.readFile(path).then((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
 
 ///|
 /// Calls `fs/promises.readFileBytes()`.

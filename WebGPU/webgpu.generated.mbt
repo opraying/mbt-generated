@@ -1976,7 +1976,7 @@ pub async fn GPUBuffer::map_async(self : GPUBuffer, mode : Int, offset? : Double
 
 ///|
 extern "js" fn webgpu_gpubuffer_get_mapped_range(gpubuffer_self : GPUBuffer, offset : @JsRuntime.Any, size : @JsRuntime.Any) -> FixedArray[Byte] =
-  #| (gpubuffer_self, offset, size) => ((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(gpubuffer_self.getMappedRange(offset, size))
+  #| (gpubuffer_self, offset, size) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(gpubuffer_self.getMappedRange(offset, size))
 
 ///|
 /// Calls `GPUBuffer.prototype.getMappedRange()`.

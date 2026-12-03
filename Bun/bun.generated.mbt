@@ -387,7 +387,7 @@ pub fn deep_match(subset : @JsRuntime.Any, object : @JsRuntime.Any) -> Bool rais
 
 ///|
 extern "js" fn bun_bun_gzip_sync(data : Bytes) -> Bytes =
-  #| (data) => ((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(Bun.gzipSync(data))
+  #| (data) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(Bun.gzipSync(data))
 
 ///|
 /// Calls `Bun.gzipSync()`.
@@ -400,7 +400,7 @@ pub fn gzip_sync(data : Bytes) -> Bytes raise @JsRuntime.JsError {
 
 ///|
 extern "js" fn bun_bun_gunzip_sync(data : Bytes) -> Bytes =
-  #| (data) => ((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(Bun.gunzipSync(data))
+  #| (data) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(Bun.gunzipSync(data))
 
 ///|
 /// Calls `Bun.gunzipSync()`.
@@ -413,7 +413,7 @@ pub fn gunzip_sync(data : Bytes) -> Bytes raise @JsRuntime.JsError {
 
 ///|
 extern "js" fn bun_bun_deflate_sync(data : Bytes) -> Bytes =
-  #| (data) => ((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(Bun.deflateSync(data))
+  #| (data) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(Bun.deflateSync(data))
 
 ///|
 /// Calls `Bun.deflateSync()`.
@@ -426,7 +426,7 @@ pub fn deflate_sync(data : Bytes) -> Bytes raise @JsRuntime.JsError {
 
 ///|
 extern "js" fn bun_bun_inflate_sync(data : Bytes) -> Bytes =
-  #| (data) => ((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(Bun.inflateSync(data))
+  #| (data) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(Bun.inflateSync(data))
 
 ///|
 /// Calls `Bun.inflateSync()`.
@@ -442,7 +442,7 @@ extern "js" fn bun_bun_zstd_compress_sync(data : Bytes, level : @JsRuntime.Any) 
   #| (data, level) => {
   #|   let _i;
   #|   if (level !== undefined) (_i || (_i = {})).level = level;
-  #|   return ((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))((_i === undefined ? Bun.zstdCompressSync(data) : Bun.zstdCompressSync(data, _i)));
+  #|   return ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))((_i === undefined ? Bun.zstdCompressSync(data) : Bun.zstdCompressSync(data, _i)));
   #| }
 
 ///|
@@ -456,7 +456,7 @@ pub fn zstd_compress_sync(data : Bytes, level? : Int) -> Bytes raise @JsRuntime.
 
 ///|
 extern "js" fn bun_bun_zstd_decompress_sync(data : Bytes) -> Bytes =
-  #| (data) => ((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(Bun.zstdDecompressSync(data))
+  #| (data) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(Bun.zstdDecompressSync(data))
 
 ///|
 /// Calls `Bun.zstdDecompressSync()`.
@@ -472,7 +472,7 @@ extern "js" fn bun_bun_zstd_compress(data : Bytes, level : @JsRuntime.Any) -> @J
   #| (data, level) => {
   #|   let _i;
   #|   if (level !== undefined) (_i || (_i = {})).level = level;
-  #|   return (_i === undefined ? Bun.zstdCompress(data) : Bun.zstdCompress(data, _i)).then((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)));
+  #|   return (_i === undefined ? Bun.zstdCompress(data) : Bun.zstdCompress(data, _i)).then((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)));
   #| }
 
 ///|
@@ -486,7 +486,7 @@ pub async fn zstd_compress(data : Bytes, level? : Int) -> Bytes raise @JsRuntime
 
 ///|
 extern "js" fn bun_bun_zstd_decompress(data : Bytes) -> @JsRuntime.Promise[Bytes] =
-  #| (data) => Bun.zstdDecompress(data).then((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
+  #| (data) => Bun.zstdDecompress(data).then((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
 
 ///|
 /// Calls `Bun.zstdDecompress()`.
@@ -512,7 +512,7 @@ pub fn hash(input : Bytes, seed? : Double) -> Int64 raise @JsRuntime.JsError {
 
 ///|
 extern "js" fn bun_bun_sha(input : Bytes) -> Bytes =
-  #| (input) => ((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(Bun.sha(input))
+  #| (input) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(Bun.sha(input))
 
 ///|
 /// Calls `Bun.sha()`.
@@ -665,7 +665,7 @@ pub async fn readable_stream_to_text(stream : @Streams.ReadableStream) -> String
 
 ///|
 extern "js" fn bun_bun_readable_stream_to_bytes(stream : @Streams.ReadableStream) -> @JsRuntime.Promise[Bytes] =
-  #| (stream) => Bun.readableStreamToBytes(stream).then((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
+  #| (stream) => Bun.readableStreamToBytes(stream).then((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
 
 ///|
 /// Calls `Bun.readableStreamToBytes()`.
@@ -1271,7 +1271,7 @@ pub fn Archive::new(entries : @JsRuntime.Any, compress? : String, level? : Int) 
 
 ///|
 extern "js" fn bun_archive_bytes(archive_self : Archive) -> @JsRuntime.Promise[Bytes] =
-  #| (archive_self) => archive_self.bytes().then((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
+  #| (archive_self) => archive_self.bytes().then((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
 
 ///|
 /// Calls `Bun.Archive.prototype.bytes()`.
@@ -1414,7 +1414,7 @@ pub async fn BunFile::text(self : BunFile) -> String raise @JsRuntime.JsError {
 
 ///|
 extern "js" fn bun_bunfile_bytes(bunfile_self : BunFile) -> @JsRuntime.Promise[Bytes] =
-  #| (bunfile_self) => bunfile_self.bytes().then((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
+  #| (bunfile_self) => bunfile_self.bytes().then((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
 
 ///|
 /// Calls `Bun.BunFile.prototype.bytes()`.
@@ -2465,7 +2465,7 @@ pub fn CryptoHasher::update(self : CryptoHasher, input : Bytes) -> CryptoHasher 
 
 ///|
 extern "js" fn bun_cryptohasher_digest(cryptohasher_self : CryptoHasher) -> Bytes =
-  #| (cryptohasher_self) => ((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(cryptohasher_self.digest())
+  #| (cryptohasher_self) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(cryptohasher_self.digest())
 
 ///|
 /// Calls `Bun.CryptoHasher.prototype.digest()`.
@@ -2538,7 +2538,7 @@ pub fn SyncSubprocess::success(self : SyncSubprocess) -> Bool {
 
 ///|
 extern "js" fn bun_syncsubprocess_get_stdout(syncsubprocess_self : SyncSubprocess) -> Bytes =
-  #| (syncsubprocess_self) => ((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(syncsubprocess_self.stdout)
+  #| (syncsubprocess_self) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(syncsubprocess_self.stdout)
 
 ///|
 /// Reads `Bun.SyncSubprocess.prototype.stdout`.
@@ -2549,7 +2549,7 @@ pub fn SyncSubprocess::stdout(self : SyncSubprocess) -> Bytes {
 
 ///|
 extern "js" fn bun_syncsubprocess_get_stderr(syncsubprocess_self : SyncSubprocess) -> Bytes =
-  #| (syncsubprocess_self) => ((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(syncsubprocess_self.stderr)
+  #| (syncsubprocess_self) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(syncsubprocess_self.stderr)
 
 ///|
 /// Reads `Bun.SyncSubprocess.prototype.stderr`.
@@ -2649,7 +2649,7 @@ pub fn ArrayBufferSink::flush(self : ArrayBufferSink) -> @JsRuntime.Any raise @J
 
 ///|
 extern "js" fn bun_arraybuffersink_end(arraybuffersink_self : ArrayBufferSink) -> Bytes =
-  #| (arraybuffersink_self) => ((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(arraybuffersink_self.end())
+  #| (arraybuffersink_self) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(arraybuffersink_self.end())
 
 ///|
 /// Calls `Bun.ArrayBufferSink.prototype.end()`.
